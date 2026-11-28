@@ -1,6 +1,6 @@
 # Vie Agentic Skill (VAS) - Catalog
 
-Tổng hợp **4,129** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
+Tổng hợp **4,154** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
 
 | Danh mục | Số lượng | Lệnh cài đặt nhanh |
 | :--- | :---: | :--- |
@@ -67,7 +67,7 @@ Tổng hợp **4,129** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **frontend** | 48 skills | `./vas install --category frontend --target codex` |
 | **fullstack** | 1 skills | `./vas install --category fullstack --target codex` |
 | **game-development** | 284 skills | `./vas install --category game-development --target codex` |
-| **general** | 84 skills | `./vas install --category general --target codex` |
+| **general** | 109 skills | `./vas install --category general --target codex` |
 | **granular-workflow-bundle** | 16 skills | `./vas install --category granular-workflow-bundle --target codex` |
 | **graphics-processing** | 38 skills | `./vas install --category graphics-processing --target codex` |
 | **growth** | 3 skills | `./vas install --category growth --target codex` |
@@ -2907,11 +2907,13 @@ Tổng hợp **4,129** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `vertical-slice` | `safe` | Pre-production validation — end-to-end build to confirm the full loop is achi... |
 | `visual-novel` | `unknown` | Build a visual novel: a branching script, character and background display, a... |
 
-### GENERAL (84 skills)
+### GENERAL (109 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
 | `academy-guide` | `safe` | Stop and check this skill before finishing any reply to a question about how ... |
+| `ads-incrementality-check` | `safe` | Test whether an ad campaign makes the phone ring or only takes credit for cal... |
+| `ai-search` | `safe` | Checks whether ChatGPT, Perplexity, Gemini and Google's AI answers name and c... |
 | `anatomy` | `safe` | Build crafted, highly detailed, interactive isometric SVG figures that explai... |
 | `anatomy-reveal` | `safe` | Build any physical object (a product, a tool, furniture, an instrument, a sho... |
 | `animated-motion-diagram` | `safe` | Tạo sơ đồ kiến trúc động (Animated Motion Diagram) phong cách bản vẽ kỹ thuật... |
@@ -2921,15 +2923,21 @@ Tổng hợp **4,129** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `captions-overlay` | `safe` | Overlay doctrine for captions in HyperFrames videos — the caption MODEL (drop... |
 | `changelog-video` | `safe` | Turn a weekly changelog .md into a finished branded changelog video (square 1... |
 | `code-to-design` | `safe` | Convert frontend code (Vite, React, Angular, Vue, etc.) to a Stitch Design by... |
+| `competitive-intel` | `safe` | Tear down 3-6 competitors with parallel research agents (homepage messaging, ... |
+| `content-atomizer` | `safe` | Turns one piece of finished content (blog post, newsletter, podcast, video) i... |
+| `creative` | `safe` | AI creative production engine for product photos, product video, social graph... |
 | `cut-the-curve` | `safe` | The technique catalog: five velocity-matched SEAMS (zoom-through, INVERSE zoo... |
 | `design` | `safe` | Comprehensive design skill: brand identity, design tokens, UI styling, logo g... |
 | `diagram-design` | `safe` | Create branded architecture, architecture delta, IT current-state, flowchart,... |
+| `direct-response-copy` | `safe` | Write copy that converts (landing pages, sales pages, emails, ads, headlines,... |
 | `discernment-nudge` | `safe` | After you give a substantive answer or draft that the user may act on — advic... |
 | `docx` | `safe` | Create or inspect a local DOCX document using python-docx. Use for paragraphs... |
+| `email-sequences` | `safe` | Build email (and text) sequences that turn leads into customers, including we... |
 | `extension-to-functions-codebase` | `safe` | Skill for converting an installed Firebase Extension (or extension source) in... |
 | `extract-design-md` | `safe` | Extract a comprehensive design system (DESIGN.md) directly from frontend sour... |
 | `extract-static-html` | `safe` | Extract self-contained static HTML from a built web application or React comp... |
 | `figma` | `safe` | Bring Figma into a HyperFrames video - rendered assets, brand tokens, compone... |
+| `find-local-clients` | `safe` | For agencies and freelancers. Picks one trade and one town, gathers the busin... |
 | `firebase-ai-logic-basics` | `safe` | Official skill for integrating Firebase AI Logic (Gemini API) into web applic... |
 | `firebase-app-hosting-basics` | `safe` | Deploys and manages full-stack web applications (Next.js, Angular) with Serve... |
 | `firebase-auth-basics` | `safe` | Guide for setting up and using Firebase Authentication. Use this skill when t... |
@@ -2941,7 +2949,10 @@ Tổng hợp **4,129** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `firebase-remote-config-basics` | `safe` | Manages Firebase Remote Config templates, feature flags, loading strategies, ... |
 | `firebase-security-rules-auditor` | `safe` | Audits Firebase (Firestore, Cloud Storage) security rules for vulnerabilities... |
 | `firestore-rules-creation` | `safe` | Designs, authors, refactors, and hardens production-grade Cloud Firestore Sec... |
+| `first-screen-check` | `safe` | Looks at a local business's site, or the page its ad opens, the way a custome... |
 | `generate-design` | `safe` | Generate new screens from text prompts or images, edit existing screens with ... |
+| `google-ads-tracking` | `safe` | Audit and repair the conversion signal in a local service business's Google A... |
+| `google-business-profile` | `safe` | Audits a local business's Google Business Profile against the top 3 businesse... |
 | `hairline-adopt` | `safe` | Use when someone has an SVG (an icon, a logo, an illustration) and wants it a... |
 | `hairline-create` | `safe` | Use when someone asks for a new Hairline figure, or runs /hairline-create wit... |
 | `hyperframes` | `safe` | Read first to make, edit, animate or render any video with HyperFrames (HTML ... |
@@ -2950,11 +2961,17 @@ Tổng hợp **4,129** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `hyperframes-registry` | `safe` | About 450 ready-made HyperFrames blocks and components installed as editable ... |
 | `img2threejs` | `safe` | Turn an object or character reference image into a quality-gated, animation-r... |
 | `impeccable` | `safe` | Use when the user wants to design, redesign, shape, critique, audit, polish, ... |
+| `keyword-research` | `safe` | Maps what people search for and ask about a business as a topic map rather th... |
+| `landing-page` | `safe` | Turn an offer into a shipped landing page with section architecture chosen by... |
 | `lemo-opuscar` | `safe` | Direct and produce a short film made entirely in code, in one of the styles o... |
+| `local-seo-plan` | `safe` | Builds a decided 90-day local SEO plan. Weighs search demand against proof th... |
+| `long-form-article` | `safe` | Plans, researches and drafts one long guide (3,000 to 5,000 words) for an X A... |
 | `manage-design-system` | `safe` | Manage design systems in Stitch using MCP tools. Includes retrieval of assets... |
 | `media-use` | `safe` | Get or make any media for a HyperFrames video - music, sound effects, images,... |
+| `meta-ads` | `safe` | Launch and verify Meta (Facebook and Instagram) ad campaigns end to end throu... |
 | `motion-design` | `safe` | Applies motion design principles to create emotionally-driven, technically so... |
 | `motion-doctrine` | `safe` | GATEWAY — load FIRST before composing any HyperFrames animation or video. The... |
+| `newsletter` | `safe` | Write publication-ready newsletter editions, roundup, deep-dive, personal ess... |
 | `oversized-cursor` | `safe` | House-style oversized macOS cursor technique for HyperFrames launch videos. L... |
 | `pdf` | `safe` | Read text from ordinary PDF files or create a simple PDF with Python. Use for... |
 | `penpot-anti-slop` | `safe` | Opt-in layer that keeps Penpot designs from looking generically AI-generated:... |
@@ -2971,6 +2988,9 @@ Tổng hợp **4,129** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `penpot-migrate` | `safe` | Migrate a Figma design into Penpot with high fidelity: Figma Auto Layout → Pe... |
 | `penpot-rename-layers` | `safe` | Semantically rename Penpot layers to HTML element names (nav, header, main, s... |
 | `penpot-router` | `safe` | Thin dispatcher / entry point for any Penpot request. Use FIRST on any Penpot... |
+| `performance-review` | `safe` | Turn real performance data (pasted CSV exports, dashboard screenshots, or rea... |
+| `pitch-the-fix` | `safe` | For agencies and freelancers. Finds the owner of a local business, then write... |
+| `positioning-angles` | `safe` | Find the angle and the offer that make something sell. Researches what compet... |
 | `pptx` | `safe` | Build or inspect a simple PowerPoint presentation with python-pptx. Use for l... |
 | `react-components` | `safe` | Converts Stitch designs into modular Vite and React components, or syncs/upda... |
 | `react-native` | `safe` | Convert Stitch HTML designs to React Native components, or syncs/updates exis... |
@@ -2984,11 +3004,16 @@ Tổng hợp **4,129** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `remotion-to-hyperframes` | `safe` | Bring existing video code or footage into HyperFrames and verify it frame by ... |
 | `remotion-upgrade` | `safe` | Upgrade Remotion, and related packages |
 | `retrieving-developer-knowledge` | `safe` | Searches, retrieves, and synthesizes official Google developer documentation ... |
+| `reviews` | `safe` | Finds where a local business's Google reviews stall against the top 3 in the ... |
 | `seam-craft` | `safe` | Render-correctness doctrine for scene-to-scene seams in HyperFrames launch vi... |
+| `service-area-pages` | `safe` | Writes town and service-area pages for a local business that each say somethi... |
 | `shadcn-ui` | `safe` | Expert guidance for integrating and building applications with shadcn/ui comp... |
+| `site-audit` | `safe` | Crawls a website the way Google and the AI crawlers see it and returns a shor... |
 | `site-md` | `safe` | Analyze a project description or site requirements and synthesize a project c... |
 | `slides` | `safe` | Create strategic HTML presentations with Chart.js, design tokens, responsive ... |
 | `slideshow` | `safe` | Build a HyperFrames slideshow to present live - slides, fragment reveals, bra... |
+| `speed-to-lead` | `safe` | Find the calls, forms and messages a business misses or answers too slowly, t... |
+| `start-here` | `safe` | The front door of Boring Marketing Skills. Reads any business (SaaS, online, ... |
 | `taste-design` | `safe` | Semantic Design System Skill for Google Stitch. Generates agent-friendly DESI... |
 | `ui-styling` | `safe` | Create beautiful, accessible user interfaces with shadcn/ui components (built... |
 | `upload-to-stitch` | `safe` | Upload local assets (images, mockups, extracted HTML, design markdown) to a S... |

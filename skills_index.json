@@ -736,6 +736,16 @@
     "source_path": "skills/en/21-ads-audit-global/SKILL.md"
   },
   {
+    "id": "ads-incrementality-check",
+    "canonical_id": "ads-incrementality-check",
+    "name": "ads-incrementality-check",
+    "path": "skills/ads-incrementality-check",
+    "description": "Test whether an ad campaign makes the phone ring or only takes credit for calls that would come anyway, using a planned pause and the business's own phone log as the denominator. Plans the pause window, cleans the call log into four daily measures, controls for season and day of week, reads before against during against after, and turns the result into a keep, cut or resume decision with a cost per extra call. Use when Performance Max, branded search or Google Business Profile actions claim most of the conversions, when the platform reports leads the business can't find, or before resuming or raising a campaign's budget.",
+    "category": "general",
+    "tags": [],
+    "risk": "safe"
+  },
+  {
     "id": "advanced-analytics-dashboard",
     "canonical_id": "advanced-analytics-dashboard",
     "name": "advanced-analytics-dashboard",
@@ -9861,6 +9871,16 @@
     "source_repo": "BagelHole/DevOps-Security-Agent-Skills",
     "license": "MIT",
     "license_source": "https://github.com/BagelHole/DevOps-Security-Agent-Skills/blob/main/LICENSE"
+  },
+  {
+    "id": "ai-search",
+    "canonical_id": "ai-search",
+    "name": "ai-search",
+    "path": "skills/ai-search",
+    "description": "Checks whether ChatGPT, Perplexity, Gemini and Google's AI answers name and cite a business for the questions its buyers ask, scores that over the answers actually observed, finds why the winners win, fixes what's fixable on existing pages and listings, and monitors the result. Works for online businesses and, with city-specific question sets that include Google Maps' Ask feature, for local ones. Use when someone asks whether AI assistants recommend them, why a competitor gets recommended instead, or how to get cited.",
+    "category": "general",
+    "tags": [],
+    "risk": "safe"
   },
   {
     "id": "ai-security-hardening",
@@ -24189,6 +24209,16 @@
     "author": "WHOISABHISHEKADHIKARI"
   },
   {
+    "id": "competitive-intel",
+    "canonical_id": "competitive-intel",
+    "name": "competitive-intel",
+    "path": "skills/competitive-intel",
+    "description": "Tear down 3-6 competitors with parallel research agents (homepage messaging, pricing, ads they pay to run, lead magnets, launches, AI-citation presence) and synthesize the exploitable gaps into ./brand/competitors.md. Use when you need to know what competitors actually say and sell before positioning, pricing, or writing copy; also runs a non-interactive diff mode for scheduled competitor watching, an ad-recon mode for paid-ads counter-positioning, and a local mode for service businesses (the top 3 in the map pack and the top paid ads for a service and city, their promises, prices, review pace, and the top complaints across their reviews).",
+    "category": "general",
+    "tags": [],
+    "risk": "safe"
+  },
+  {
     "id": "competitive-landscape",
     "canonical_id": "competitive-landscape",
     "name": "competitive-landscape",
@@ -24762,6 +24792,16 @@
     ],
     "risk": "critical",
     "source": "community"
+  },
+  {
+    "id": "content-atomizer",
+    "canonical_id": "content-atomizer",
+    "name": "content-atomizer",
+    "path": "skills/content-atomizer",
+    "description": "Turns one piece of finished content (blog post, newsletter, podcast, video) into platform-native social assets for the 2-3 platforms the brand actually operates, with depth on a few platforms instead of rephrased spray across eight. Use when source content exists and needs distribution, when a post's comments need ranked reply drafts, or when a week of posts should be planned from one source.",
+    "category": "general",
+    "tags": [],
+    "risk": "safe"
   },
   {
     "id": "content-audit",
@@ -25636,6 +25676,16 @@
     "license_source": "https://github.com/Donchitos/Claude-Code-Game-Studios/blob/05ad7c8a5b8aa2aa86bbd3439ae7cf7295cac418/LICENSE",
     "source_revision": "05ad7c8a5b8aa2aa86bbd3439ae7cf7295cac418",
     "source_path": ".claude/skills/create-stories/SKILL.md"
+  },
+  {
+    "id": "creative",
+    "canonical_id": "creative",
+    "name": "creative",
+    "path": "skills/creative",
+    "description": "AI creative production engine for product photos, product video, social graphics, talking heads, ad creative, and video ads cut from real or generated footage in code and rendered to MP4 for free, through one tiered pipeline with a vision-QA loop that looks at every asset before you see it. Ad creative is built from 336 live Meta ads we viewed (21 formats with real examples, a hook bank, a script that pulls competitors' live ads from the Meta Ad Library, a batch plan that mixes long-running stills with fresh UGC, and a visual check every ad must pass). Use whenever visual assets or ad creative need to be made, edited, planned, or batch-produced for a brand or campaign.",
+    "category": "general",
+    "tags": [],
+    "risk": "safe"
   },
   {
     "id": "creator-profile-teardown",
@@ -29591,6 +29641,16 @@
     "license_source": "https://github.com/zhaoxuya520/reverse-skill/blob/main/LICENSE"
   },
   {
+    "id": "direct-response-copy",
+    "canonical_id": "direct-response-copy",
+    "name": "direct-response-copy",
+    "path": "skills/direct-response-copy",
+    "description": "Write copy that converts (landing pages, sales pages, emails, ads, headlines, CTAs) in the customer's own words, matched to the ad or email that sends the traffic. A claim gate keeps every shipped line to verified facts (stronger ideas go on a To make this true list), and a private score-and-rewrite loop lifts the draft. Includes local-service patterns for copy that makes the phone ring. Approved page copy hands off to /landing-page to build. Use when someone needs to sell in writing, wants copy scored, or has ads that get clicks but no sales or calls.",
+    "category": "general",
+    "tags": [],
+    "risk": "safe"
+  },
+  {
     "id": "disaster-recovery",
     "canonical_id": "disaster-recovery",
     "name": "disaster-recovery",
@@ -31005,6 +31065,16 @@
     ],
     "risk": "none",
     "source": "community"
+  },
+  {
+    "id": "email-sequences",
+    "canonical_id": "email-sequences",
+    "name": "email-sequences",
+    "path": "skills/email-sequences",
+    "description": "Build email (and text) sequences that turn leads into customers, including welcome, nurture, conversion, launch, re-engagement and post-purchase, plus local-service follow-ups (quote and treatment-plan follow-up, appointment reminders, review ask, seasonal reminder, win-back, missed-call text-back) and a cold outbound mode for prospecting sequences. Covers every reasonable reading of the request and leads with the revenue lever. Checks SPF, DKIM and DMARC on the real sending domain and can push drafts to Kit or Beehiiv. Use when a lead magnet needs a welcome sequence, an offer needs a sales sequence, quotes or treatment plans aren't closing, a list needs re-engaging, or an agency needs a cold email sequence.",
+    "category": "general",
+    "tags": [],
+    "risk": "safe"
   },
   {
     "id": "email-systems",
@@ -32747,6 +32817,16 @@
     "author": "merc1305"
   },
   {
+    "id": "find-local-clients",
+    "canonical_id": "find-local-clients",
+    "name": "find-local-clients",
+    "path": "skills/find-local-clients",
+    "description": "For agencies and freelancers. Picks one trade and one town, gathers the businesses from free sources (search results, license lists, directories, the map pack checked by hand), and ranks who is losing the most customers, with a can-pay tier and the single biggest problem per business backed by evidence anyone can re-check. Use when you need local clients to pitch, want a prospect list for a trade and a town, or ask which businesses in a town need marketing help.",
+    "category": "general",
+    "tags": [],
+    "risk": "safe"
+  },
+  {
     "id": "find-matching-tenders",
     "canonical_id": "find-matching-tenders",
     "name": "find-matching-tenders",
@@ -33007,6 +33087,16 @@
     "source_repo": "zhaoxuya520/reverse-skill",
     "license": "MIT",
     "license_source": "https://github.com/zhaoxuya520/reverse-skill/blob/main/LICENSE"
+  },
+  {
+    "id": "first-screen-check",
+    "canonical_id": "first-screen-check",
+    "name": "first-screen-check",
+    "path": "skills/first-screen-check",
+    "description": "Looks at a local business's site, or the page its ad opens, the way a customer sees it on a phone, and reports what the first screen is missing (the number with tap-to-call, the promise the ad made, the star rating and other proof, a way to book) plus the site faults that quietly break trust, as a short ranked list with one thing to fix first. Use when the site or the ads aren't making the phone ring, when someone wants a page checked on a phone, or when sizing up a prospect's site before a pitch.",
+    "category": "general",
+    "tags": [],
+    "risk": "safe"
   },
   {
     "id": "fitness-analyzer",
@@ -37713,6 +37803,16 @@
     "source_path": "skills/ads/google-ads-api-quickstart/SKILL.md"
   },
   {
+    "id": "google-ads-tracking",
+    "canonical_id": "google-ads-tracking",
+    "name": "google-ads-tracking",
+    "path": "skills/google-ads-tracking",
+    "description": "Audit and repair the conversion signal in a local service business's Google Ads account so it counts the calls, phone taps, form fills and bookings that are real leads, and bids on them. Maps every path a lead takes, reads which conversion actions are primary and which goals actually bid, fixes the tag and proves it with Tag Assistant, then decides the bid strategy and whether more budget would help at all. Use when Google Ads shows zero or strange conversions, when campaigns bid on clicks, before switching to Maximize conversions, before raising a budget, or when taking over an account from someone else.",
+    "category": "general",
+    "tags": [],
+    "risk": "safe"
+  },
+  {
     "id": "google-agents-cli-onboarding",
     "canonical_id": "google-agents-cli-onboarding",
     "name": "google-agents-cli-onboarding",
@@ -37803,6 +37903,16 @@
     "path": "skills/google-antigravity-sdk",
     "description": "Design, implement, and debug autonomous AI agents and multi-agent systems using the Google Antigravity (AGY) SDK. ACTIVATE this skill when the user wants to create, configure, or orchestrate Google Antigravity agents.",
     "category": "ai-ml",
+    "tags": [],
+    "risk": "safe"
+  },
+  {
+    "id": "google-business-profile",
+    "canonical_id": "google-business-profile",
+    "name": "google-business-profile",
+    "path": "skills/google-business-profile",
+    "description": "Audits a local business's Google Business Profile against the top 3 businesses in the map pack for its main service and city, ranks the gaps by what will bring in calls, and writes four weeks of Google posts from real jobs. Use when a business isn't showing up on Google Maps, wants its Google profile checked or fixed, needs Google posts written, or an agency is onboarding a local client.",
+    "category": "general",
     "tags": [],
     "risk": "safe"
   },
@@ -43743,6 +43853,16 @@
     "source": "original"
   },
   {
+    "id": "keyword-research",
+    "canonical_id": "keyword-research",
+    "name": "keyword-research",
+    "path": "skills/keyword-research",
+    "description": "Maps what people search for and ask about a business as a topic map rather than a 5,000-row keyword list, using free autocomplete and Search Console first, covering both Google searches and the questions people put to AI assistants, going deep only on the topics worth acting on, and ending in ready-to-write briefs. Use when planning content, choosing what to write about, finding content gaps, or building an SEO and AI-search plan, for an online business or a local one.",
+    "category": "general",
+    "tags": [],
+    "risk": "safe"
+  },
+  {
     "id": "kich-ban-sale-chatbot",
     "canonical_id": "kich-ban-sale-chatbot",
     "name": "kich-ban-sale-chatbot",
@@ -44057,6 +44177,16 @@
     "license": "MIT",
     "license_source": "https://github.com/LambdaTest/agent-skills/blob/main/LICENSE",
     "author": "tanveer-farooq"
+  },
+  {
+    "id": "landing-page",
+    "canonical_id": "landing-page",
+    "name": "landing-page",
+    "path": "skills/landing-page",
+    "description": "Turn an offer into a shipped landing page with section architecture chosen by offer type and awareness level, a first screen that repeats the ad's promise word for word, a deployable build (single-file HTML or Next.js) with A/B variant routes, and an optional deploy; includes a teardown mode that scores any live page section-by-section into a prioritized rewrite plan (the conversion-audit capability), and a local section for service businesses (call-first page vs quote form vs booking, plus a phone first-screen checklist). Use when the user wants a page built, has approved copy that needs to become a working page, has ads that get clicks but no sign-ups or calls, or has a live page that isn't converting.",
+    "category": "general",
+    "tags": [],
+    "risk": "safe"
   },
   {
     "id": "landing-page-brief-global",
@@ -45602,6 +45732,16 @@
     "source": "community"
   },
   {
+    "id": "local-seo-plan",
+    "canonical_id": "local-seo-plan",
+    "name": "local-seo-plan",
+    "path": "skills/local-seo-plan",
+    "description": "Builds a decided 90-day local SEO plan. Weighs search demand against proof that the business does the work in each place, then delivers the one fix-first move, the complete ordered page list (URL, title tag, target week), a field-by-field Google profile checklist and a dated week-by-week calendar, with town pages gated behind a publishing standard. Use when a plumber, roofer, HVAC company, dentist or any service-area business asks what pages to build, whether to make city pages, what to fix on its Google profile first, or why it isn't showing up in nearby towns.",
+    "category": "general",
+    "tags": [],
+    "risk": "safe"
+  },
+  {
     "id": "localize",
     "canonical_id": "localize",
     "name": "localize",
@@ -45845,6 +45985,16 @@
     ],
     "risk": "critical",
     "source": "community"
+  },
+  {
+    "id": "long-form-article",
+    "canonical_id": "long-form-article",
+    "name": "long-form-article",
+    "path": "skills/long-form-article",
+    "description": "Plans, researches and drafts one long guide (3,000 to 5,000 words) for an X Article, a LinkedIn article, a blog or a newsletter, with a point a reader could repeat, named and dated sources, a proven structure from the size of the gap to \"start this week\", copyable prompts or steps, an honest \"what breaks\", and optional images. Use when you want a long-form piece, a playbook, a masterplan or a definitive guide that becomes the go-to resource on a topic.",
+    "category": "general",
+    "tags": [],
+    "risk": "safe"
   },
   {
     "id": "longbridge",
@@ -48025,6 +48175,16 @@
     "source": "dklymentiev/mesh-memory (MIT)"
   },
   {
+    "id": "meta-ads",
+    "canonical_id": "meta-ads",
+    "name": "meta-ads",
+    "path": "skills/meta-ads",
+    "description": "Launch and verify Meta (Facebook and Instagram) ad campaigns end to end through the Marketing API. Covers the Business Manager permission chain, Special Ad Category rules, campaign creation that survives Meta's rejections, the steps that only exist in the browser, crop-safe creative, and pixel plus Conversions API tracking proven on the live site. Works for any advertiser; worked examples include a local service lead ad and an online store. Use when setting up Meta API access, creating or debugging campaigns from code, running hiring or financing ads, or checking whether Meta tracking really fires.",
+    "category": "general",
+    "tags": [],
+    "risk": "safe"
+  },
+  {
     "id": "metasploit-framework",
     "canonical_id": "metasploit-framework",
     "name": "metasploit-framework",
@@ -50050,6 +50210,16 @@
     "source": "community",
     "source_repo": "tellmefrankie/news-engine",
     "author": "tellmefrankie"
+  },
+  {
+    "id": "newsletter",
+    "canonical_id": "newsletter",
+    "name": "newsletter",
+    "path": "skills/newsletter",
+    "description": "Write publication-ready newsletter editions, roundup, deep-dive, personal essay, curated links, news briefing, or hybrid, in the brand's voice, sourced from live pages, and informed by the list's own click data when an ESP key exists. Use it to draft an edition, pick a format, or answer newsletter strategy questions (platform, growth, monetization).",
+    "category": "general",
+    "tags": [],
+    "risk": "safe"
   },
   {
     "id": "nexrad-mosaic-access",
@@ -53194,6 +53364,16 @@
     "source": "community"
   },
   {
+    "id": "performance-review",
+    "canonical_id": "performance-review",
+    "name": "performance-review",
+    "path": "skills/performance-review",
+    "description": "Turn real performance data (pasted CSV exports, dashboard screenshots, or read-only API pulls from GSC, GA4, PostHog, Beehiiv and Kit) into an honest diagnosis, structured priors written to learnings.md, and 3-5 ranked next actions mapped to concrete skill invocations. Use after anything ships and has numbers (a campaign, a content batch, a sequence, an ad test), or on a monthly schedule. This is the skill that closes the loop, because every generator skill reads the priors it writes. Reads every channel's claimed results against the business's own count (the phone log for a local business, new-customer orders online) before giving any channel credit.",
+    "category": "general",
+    "tags": [],
+    "risk": "safe"
+  },
+  {
     "id": "performance-testing-review-ai-review",
     "canonical_id": "performance-testing-review-ai-review",
     "name": "performance-testing-review-ai-review",
@@ -53693,6 +53873,16 @@
     ],
     "risk": "safe",
     "source": "community"
+  },
+  {
+    "id": "pitch-the-fix",
+    "canonical_id": "pitch-the-fix",
+    "name": "pitch-the-fix",
+    "path": "skills/pitch-the-fix",
+    "description": "For agencies and freelancers. Finds the owner of a local business, then writes a short cold email about ONE thing that's broken (with the evidence from their own phone screen or their own ad), offers one scoped fix with a way to show it worked, and plans two follow-ups. Includes a fix menu an agency can sell. Use when you have a prospect and need the first email, want to pitch a local business, or need to find who owns it.",
+    "category": "general",
+    "tags": [],
+    "risk": "safe"
   },
   {
     "id": "pixeltable",
@@ -54284,6 +54474,16 @@
     "license_source": "https://github.com/minhnv0807/ai-business-skills/blob/fe33cb1a47e6140d3693651acbb743e2b1b5b26f/LICENSE",
     "source_revision": "fe33cb1a47e6140d3693651acbb743e2b1b5b26f",
     "source_path": "skills/vi/58-positioning/SKILL.md"
+  },
+  {
+    "id": "positioning-angles",
+    "canonical_id": "positioning-angles",
+    "name": "positioning-angles",
+    "path": "skills/positioning-angles",
+    "description": "Find the angle and the offer that make something sell. Researches what competitors say and pay to say, mines their bad reviews for the fears nobody answers, reads how jaded the market is, then writes 3-5 angles with one starred. Shipped lines use only verified facts, and a stronger idea the business can't back yet goes on a To make this true list with what it would take. Has a local-service mode (job types, map-pack competitors, trade guarantees). Use when launching a product or service, building an offer or lead magnet, before writing a page, or when marketing isn't converting.",
+    "category": "general",
+    "tags": [],
+    "risk": "safe"
   },
   {
     "id": "positioning-global",
@@ -58150,6 +58350,16 @@
     "source_repo": "Dimillian/Skills",
     "license": "MIT",
     "license_source": "https://github.com/Dimillian/Skills/blob/main/LICENSE"
+  },
+  {
+    "id": "reviews",
+    "canonical_id": "reviews",
+    "name": "reviews",
+    "path": "skills/reviews",
+    "description": "Finds where a local business's Google reviews stall against the top 3 in the map pack (new reviews in the last 90 days, unanswered reviews, a thin profile), drafts the owner replies in the business's voice, mines rivals' reviews for the complaints worth promising against, and sets up the ask after every job with timing, channel and scripts that stay inside Google's rules. Use when reviews have slowed, replies are behind, a rival with more reviews keeps showing up first on Google Maps, or the owner wants more reviews without putting the profile at risk.",
+    "category": "general",
+    "tags": [],
+    "risk": "safe"
   },
   {
     "id": "revops",
@@ -64872,6 +65082,16 @@
     "source": "community"
   },
   {
+    "id": "service-area-pages",
+    "canonical_id": "service-area-pages",
+    "name": "service-area-pages",
+    "path": "skills/service-area-pages",
+    "description": "Writes town and service-area pages for a local business that each say something true and specific about that town, folds the towns that can't into one honest areas-we-serve page, and checks the set for duplicates before anything ships. Use when a plumber, roofer, HVAC company or other service-area business needs city pages, wants to fix town pages that are all the same, or has a local SEO plan that calls for them.",
+    "category": "general",
+    "tags": [],
+    "risk": "safe"
+  },
+  {
     "id": "service-mesh",
     "canonical_id": "service-mesh",
     "name": "service-mesh",
@@ -65443,6 +65663,16 @@
     ],
     "risk": "safe",
     "source": "https://github.com/coreyhaines31/marketingskills"
+  },
+  {
+    "id": "site-audit",
+    "canonical_id": "site-audit",
+    "name": "site-audit",
+    "path": "skills/site-audit",
+    "description": "Crawls a website the way Google and the AI crawlers see it and returns a short, ranked fix list in plain words. It covers pages blocked from Google, noindex and canonical mistakes, AI crawlers blocked in robots.txt or at the CDN, sitemap health, broken links, duplicate and thin pages, Core Web Vitals from Google's free PageSpeed API, and the content signals that make a page worth citing. Use for a technical SEO audit, when pages aren't showing up on Google, to check whether AI crawlers can reach the site, or to re-check a site after fixes and see what changed.",
+    "category": "general",
+    "tags": [],
+    "risk": "safe"
   },
   {
     "id": "site-md",
@@ -66814,6 +67044,16 @@
     "source": "community"
   },
   {
+    "id": "speed-to-lead",
+    "canonical_id": "speed-to-lead",
+    "name": "speed-to-lead",
+    "path": "skills/speed-to-lead",
+    "description": "Find the calls, forms and messages a business misses or answers too slowly, then set up the fix, covering missed-call text-back, after-hours handling, a follow-up cadence for open quotes, and one named owner for every callback. Works from a call log export and a spreadsheet; the phone system's own features, Zapier or Composio automate it if wanted. Use when leads go cold, calls go to voicemail, after-hours calls are lost, quotes are sent and never chased, or ads bring calls that don't turn into jobs.",
+    "category": "general",
+    "tags": [],
+    "risk": "safe"
+  },
+  {
     "id": "spline-3d-integration",
     "canonical_id": "spline-3d-integration",
     "name": "spline-3d-integration",
@@ -67241,6 +67481,16 @@
     "license_source": "https://github.com/Donchitos/Claude-Code-Game-Studios/blob/05ad7c8a5b8aa2aa86bbd3439ae7cf7295cac418/LICENSE",
     "source_revision": "05ad7c8a5b8aa2aa86bbd3439ae7cf7295cac418",
     "source_path": ".claude/skills/start/SKILL.md"
+  },
+  {
+    "id": "start-here",
+    "canonical_id": "start-here",
+    "name": "start-here",
+    "path": "skills/start-here",
+    "description": "The front door of Boring Marketing Skills. Reads any business (SaaS, online, creator, agency or local) from its site and what its customers say in about 3 minutes, writes the brand files every other skill uses, and routes any marketing request to the right skill or workflow, including the local-business pack and the agency path. Runs the deeper four-agent foundation on request, reviews a site, drafts a prospect proposal and says which tools would help most. Use on first run, when you don't know where to start, for any vague marketing request, or to onboard a new client.",
+    "category": "general",
+    "tags": [],
+    "risk": "safe"
   },
   {
     "id": "startup-analyst",

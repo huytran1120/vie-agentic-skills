@@ -1,0 +1,388 @@
+{
+  "source_repo": "boringmarketer/boring-marketing-skills",
+  "source_url": "https://github.com/boringmarketer/boring-marketing-skills",
+  "revision": "bd5aaedab44368d76326d98d488697158b886679",
+  "author": "Boring Marketing, LLC",
+  "author_url": "https://github.com/boringmarketer",
+  "license": "MIT",
+  "license_source": "https://github.com/boringmarketer/boring-marketing-skills/blob/main/LICENSE",
+  "skill_count": 25,
+  "skipped": [
+    {
+      "id": "audience-research",
+      "reason": "Existing skill in catalog (minhnv0807/ai-business-skills)"
+    },
+    {
+      "id": "brand-voice",
+      "reason": "Existing skill in catalog (minhnv0807/ai-business-skills)"
+    },
+    {
+      "id": "lead-magnet",
+      "reason": "Existing skill in catalog (minhnv0807/ai-business-skills)"
+    },
+    {
+      "id": "paid-ads",
+      "reason": "Existing skill in catalog"
+    },
+    {
+      "id": "programmatic-seo",
+      "reason": "Existing skill in catalog"
+    },
+    {
+      "id": "seo-content",
+      "reason": "Existing skill in catalog (AgriciDaniel/claude-seo)"
+    },
+    {
+      "id": "social-content",
+      "reason": "Existing skill in catalog"
+    }
+  ],
+  "namespaces": {},
+  "skills": [
+    {
+      "id": "ads-incrementality-check",
+      "source_path": "skills/ads-incrementality-check/SKILL.md",
+      "file_count": 4,
+      "sha256_files": {
+        "LICENSE": "5f762facdd3aaaa304a17e2117498b6073e7d64f25fcd5c3355c0715fc8efa17",
+        "SKILL.md": "eeeaa18d106534ff5561fd86ca2073dfbf856be62da96e1c61233ec3e08eaf0b",
+        "references/pause-test-worksheet.md": "3dfeb3126bb6464969ebb921f587d6f00aab4b1720523cef741e54c392c93e8b",
+        "scripts/call_log.py": "b0f70e2d9f1b37e71c268b03e1f340151621ff0dbaad0a4b330ed7dcffbc78fb"
+      }
+    },
+    {
+      "id": "ai-search",
+      "source_path": "skills/ai-search/SKILL.md",
+      "file_count": 7,
+      "sha256_files": {
+        "LICENSE": "5f762facdd3aaaa304a17e2117498b6073e7d64f25fcd5c3355c0715fc8efa17",
+        "SKILL.md": "de5d945b985142fb3ba55249bb02c54a9443a66c85cbf6213eba520e1115ea4d",
+        "references/aeo-facts.md": "49846025140193cb61bd153bf4ecc2a87794443988e52a0c8c3a979f7fc0ecd5",
+        "references/aeo-judgment.md": "e7b096dcf1a04ab4336d6d826342673178ea41e967bc0fcca1edfaf9312e2b20",
+        "references/audit-examples.md": "a7658623fdfac5fc7399c338548fff548e585ba8b147a0638bba4281b92aad15",
+        "references/local-ai-facts.md": "6f643b1eaff9a70aa5bffc72ff522308729825c16ec028f18280d403a561ea6f",
+        "references/local-prompt-sets.md": "b5a2f34b78445a7ccad0b9f279d75e2e98f70ebe64e682712d006e9e32c5228e"
+      }
+    },
+    {
+      "id": "competitive-intel",
+      "source_path": "skills/competitive-intel/SKILL.md",
+      "file_count": 4,
+      "sha256_files": {
+        "LICENSE": "5f762facdd3aaaa304a17e2117498b6073e7d64f25fcd5c3355c0715fc8efa17",
+        "SKILL.md": "5b42aeeaf9b95bb7bcef40ae151db55a77438a1790bf2d55d025ed34bba798aa",
+        "references/local-teardown.md": "0e7f0a3229ef640c7767ac21e427f50bc8f88221e0c3c2e967305f034f0c793f",
+        "references/teardown-judgment.md": "d488612a16302bd1de1fcbbccfe63db275e2f1e8b1cdc913dd995e663c81adf1"
+      }
+    },
+    {
+      "id": "content-atomizer",
+      "source_path": "skills/content-atomizer/SKILL.md",
+      "file_count": 5,
+      "sha256_files": {
+        "LICENSE": "5f762facdd3aaaa304a17e2117498b6073e7d64f25fcd5c3355c0715fc8efa17",
+        "SKILL.md": "4d714c51a05d5623ceee84c9fcded1ef86cd2ab9ea6991fd60d7899e3d73c5e9",
+        "references/platform-facts.md": "9455bf5b8be1b464f364678d98f37e3e912e66d27ef251bc7b9e87f59de2c307",
+        "references/platform-templates.md": "fee0bdde6a2671746ef5b2ec94c8a9557688580e181ad371e1c6d4dbde870447",
+        "references/slop-patterns.md": "c78b0c376a401ea6cbf9fc0ba7533c46b5c20a057473c45f1a5a811eb7b1c881"
+      }
+    },
+    {
+      "id": "creative",
+      "source_path": "skills/creative/SKILL.md",
+      "file_count": 17,
+      "sha256_files": {
+        "LICENSE": "5f762facdd3aaaa304a17e2117498b6073e7d64f25fcd5c3355c0715fc8efa17",
+        "SKILL.md": "431ff2d4b1c26362c19834555fac17df15a8c3720e02723437645529e9023ca0",
+        "modes/ad-creative.md": "290679d3060b80c476ef193dff37ebc7b68862fa2a784738d7ceb2050441e3ca",
+        "modes/motion-ads.md": "f48861bca892a8aad6754d4a91b7e293b831254e0c9f262842c6ff1e7159b9a5",
+        "modes/product-photo.md": "e9bb7a79aa8116fca815fd743ead1763a9830b766209357bae433968308e0ceb",
+        "modes/product-video.md": "075758a51db88e2d70de7970e0abe2117ded6f12d0cb1feadb978eda179edb8c",
+        "modes/social-graphics.md": "ba09581bf113ef08fee7f9aa788367fc321b22bfc64077abe5108d78a3b5e89b",
+        "modes/talking-head.md": "76f89b00d94723c089079a9f1d6314dc26fcf5920980587d4a96e0411951acc4",
+        "references/MODEL_REGISTRY.md": "1ab56be92d4f3920e4251314372edc74c47ee3f6bdcff2d0a8d8bcd9d55acbe4",
+        "references/VISUAL_INTELLIGENCE.md": "8cab0f8eaa9b14c7783c9fc6767a5cfd4c8bfc53878399cf1f6c4774002c9a0a",
+        "references/ad-formats.md": "fadd19c844478ec9c319a810552d7012fb940ff3a0d77e1d2875881309c4f08d",
+        "references/api-workflow.md": "da1746fc1e55dfe08e9cc2dafed11b2c33cc5f4a86583e21fa1299c72959c62a",
+        "references/hooks.md": "ad808937681e1ff62c6f133b489d318c332b81ad739ac079c4c72e32572bc7e7",
+        "references/model-routing.md": "e476ef2cc69117b7b19d349e9e440b8f098beb5a5d2bc06624ab63997f3cca77",
+        "references/motion-ads-starter.html": "2633e6e559a2fdf1c5460c6ac4c4c2c583c4d6921008f1157e6d46ccd94ef4f0",
+        "scripts/ad_library.py": "696fc0580cf32e8be28f81b1672e4ce5754a000fe562a095978e33f382ea3c03",
+        "scripts/verify_models.sh": "23b58538f2c0bb848398d05b2a2fa56f447a8b7c47c187184d53f73c9c24ff3b"
+      }
+    },
+    {
+      "id": "direct-response-copy",
+      "source_path": "skills/direct-response-copy/SKILL.md",
+      "file_count": 7,
+      "sha256_files": {
+        "LICENSE": "5f762facdd3aaaa304a17e2117498b6073e7d64f25fcd5c3355c0715fc8efa17",
+        "SKILL.md": "42aaa97d3e415b5c6625df77956617ea07d575e67a6e47bafee22800fe6b8c4d",
+        "references/COPYWRITING_PLAYBOOK.md": "2ceaf768e54ba6a2ae0f0568d1748d7d90134cde0f15735b5f7360562233d6d6",
+        "references/block-grammar.md": "cbbd12f0753501447962084595816dabc6fbcd13e4dd808114e4507f676e597b",
+        "references/calibration-anchors.md": "e5c07ac886341bd5c66426a77fd0fe37c2b4a7eeb46672aa2ea1878cb2e16e8d",
+        "references/local-patterns.md": "c0ac213d8b373c5f17578f4ab84724bf8c7aef33095dfd442ed87f5b24cfb605",
+        "references/worked-example.md": "411e7a0d11b7067ad1df1a68f34f48fb2d64998128d55f139e22fbd6898e67c3"
+      }
+    },
+    {
+      "id": "email-sequences",
+      "source_path": "skills/email-sequences/SKILL.md",
+      "file_count": 7,
+      "sha256_files": {
+        "LICENSE": "5f762facdd3aaaa304a17e2117498b6073e7d64f25fcd5c3355c0715fc8efa17",
+        "SKILL.md": "c2e762ae0aaf52676077eaee03bcda1f460c0e74111d923b5f4c82bd6021ce34",
+        "references/cold-outbound.md": "a1b39989f5279abe0c3dde7deb2ceed68ec88d5d30e038918e290ca8b295ca47",
+        "references/deliverability-2026.md": "fdb0de3660f7af8c2888ec8e2b3f414868c3610e81e626106aba865234317c81",
+        "references/esp-apis.md": "9f9d0612e9c6a6fb934cb539fde73ee92801e19355a3ff53a0b323f611ce8554",
+        "references/local-templates.md": "706df947c6e480a24be54e0c77a289af1f7fcb8797df8bbf6cd13b407bbcfce9",
+        "scripts/deliverability_check.sh": "3552580d0ec30472a8bd2fdd1463651d7e085470435d2d0a1544d9613fa25957"
+      }
+    },
+    {
+      "id": "find-local-clients",
+      "source_path": "skills/find-local-clients/SKILL.md",
+      "file_count": 6,
+      "sha256_files": {
+        "LICENSE": "5f762facdd3aaaa304a17e2117498b6073e7d64f25fcd5c3355c0715fc8efa17",
+        "SKILL.md": "86a5f6fa714425cca8f70f873b50ece72a5a70386dd628295637809ea2fdb786",
+        "references/free-sources-facts.md": "fc4e30eff26b49d11dde8770018836c19b586c87732e23f91f21f345ba8884a7",
+        "references/scoring.md": "3309b1ac73a6331c063dd35c5057328ecd0683528d831a4619e9ce6ebf7a9b37",
+        "scripts/places_search.py": "a5940039ee4ee5ef241910b084ba01e7a5e60eca8bb4f5d657c57630acf2dd12",
+        "scripts/site_check.py": "b5be3dcc41df6be91b289864a6f7933c492a4014df0cec237719fb9044f66f3f"
+      }
+    },
+    {
+      "id": "first-screen-check",
+      "source_path": "skills/first-screen-check/SKILL.md",
+      "file_count": 5,
+      "sha256_files": {
+        "LICENSE": "5f762facdd3aaaa304a17e2117498b6073e7d64f25fcd5c3355c0715fc8efa17",
+        "SKILL.md": "d7d926d3264335e28cc676e4ce919b8bef782ee8bb11cfeec94befe5cf9ffcb7",
+        "references/checks.md": "435f5187115f39a0dc6b75bcdf8deac5406449fb52517f5dddc46489ebb15aea",
+        "references/site-faults.md": "dcc422101a20dd73957b7eb1263b20e24e31aaacabc7cf85bb00ffdadb592640",
+        "scripts/page_facts.py": "c34cff133f16c5e509f701b4c9c0fc1089ed1677f0aba27b9d4a097fb759f954"
+      }
+    },
+    {
+      "id": "google-ads-tracking",
+      "source_path": "skills/google-ads-tracking/SKILL.md",
+      "file_count": 4,
+      "sha256_files": {
+        "LICENSE": "5f762facdd3aaaa304a17e2117498b6073e7d64f25fcd5c3355c0715fc8efa17",
+        "SKILL.md": "c378c46581e426669c5a015299b92f8e1b954375d4b9ab23e22977fd322334d4",
+        "references/api-path.md": "c033c8591d3fa40c0124aaa24c70dad722345f7ed43859ef90ea65fb5610d550",
+        "references/google-ads-facts.md": "b34a67da884430e19b1e82abbef888180eb734eb80bce7cf94f3b4263e935bf7"
+      }
+    },
+    {
+      "id": "google-business-profile",
+      "source_path": "skills/google-business-profile/SKILL.md",
+      "file_count": 5,
+      "sha256_files": {
+        "LICENSE": "5f762facdd3aaaa304a17e2117498b6073e7d64f25fcd5c3355c0715fc8efa17",
+        "SKILL.md": "694b9b1303567c00ad445e26c57fc159e76b4e5d3f8e2969f4052b50e81c4f5e",
+        "references/audit-fields.md": "3d1d202d1393563d1b23dad4a0470a504dc1047ec16edae7d6f87e60144ee18d",
+        "references/gbp-facts.md": "d98d4e27fae5d8f5a0255c2fa72dd857fcfd4dc31e04c8dd9fc29db562a31f1e",
+        "references/post-craft.md": "1a12932b92d825eb4cb580d2dd23d4e588e7ecc7463000c0085376e3d5d564c5"
+      }
+    },
+    {
+      "id": "keyword-research",
+      "source_path": "skills/keyword-research/SKILL.md",
+      "file_count": 6,
+      "sha256_files": {
+        "LICENSE": "5f762facdd3aaaa304a17e2117498b6073e7d64f25fcd5c3355c0715fc8efa17",
+        "SKILL.md": "1b22fc6d242e3910a285b341a90cad2f11e8fad2a8a46abdb6a48eb41703d7db",
+        "references/coverage-map.md": "b49681955b9b45db50ef251f00b9548258e82109b88d432a95af092437a09d68",
+        "references/facts.md": "2d4648e0d784b267be7cfc3d7d1a072bb6604ab8697fe12650b6c7e24f11748a",
+        "references/topic-plays.md": "21cef70ff1493323bf84220a3c060931ae989bddcfc2e88cd96af7b9035e6828",
+        "scripts/suggest.py": "2846113a9515258033bc0b501c1485e2f95e8b6ef442e9944a2f7bd0a1d0037f"
+      }
+    },
+    {
+      "id": "landing-page",
+      "source_path": "skills/landing-page/SKILL.md",
+      "file_count": 4,
+      "sha256_files": {
+        "LICENSE": "5f762facdd3aaaa304a17e2117498b6073e7d64f25fcd5c3355c0715fc8efa17",
+        "SKILL.md": "cea3206a7c4c2b992305f26b758b4fe8a218b8820a033f4f53685a49a090a733",
+        "references/landing-page-build.md": "8cd7f3c69e2fd9d1ec6ca65cfef80de26bdb05444224cf98fa2f5e2770a65358",
+        "references/local-pages.md": "ffba17e394abeced2d0fc6c73cbf8004fe45d68c890b73deb338e466d8b0ce96"
+      }
+    },
+    {
+      "id": "local-seo-plan",
+      "source_path": "skills/local-seo-plan/SKILL.md",
+      "file_count": 6,
+      "sha256_files": {
+        "LICENSE": "5f762facdd3aaaa304a17e2117498b6073e7d64f25fcd5c3355c0715fc8efa17",
+        "SKILL.md": "48add06773fe8528c71fa588b4a03df12b2cbeed92e4d81c46abb5485ae77cec",
+        "references/decision-examples.md": "7ba7c12559c73d1d935ac554023a73768bfa7078173205588da5c6b5678c21f0",
+        "references/quality-bar.md": "519928aede5e72ebcab99b756f9592eb70be56d629ca0429b131713340f9fd71",
+        "references/reading-local-data.md": "d3a0c9e17c5b8761aa41e15c6449cb215dcfa939b13e13252fb545f9b9ed0f3a",
+        "references/recovery-lessons.md": "a68a6ca1c504af12b1460e19145212e85487f2796056123084615493e969a6b4"
+      }
+    },
+    {
+      "id": "long-form-article",
+      "source_path": "skills/long-form-article/SKILL.md",
+      "file_count": 9,
+      "sha256_files": {
+        "LICENSE": "5f762facdd3aaaa304a17e2117498b6073e7d64f25fcd5c3355c0715fc8efa17",
+        "SKILL.md": "cb68dbfdedf61a60bdaebe5e03d635c78c1e65e7e470bc5efb0195b0bbd8a276",
+        "references/images.md": "f9880e0a84c7d62fe8887722285546d67ba513d1fba78b71dcb86b3d669536ab",
+        "references/platform-notes.md": "b7bc54642608cbee1a6fb12800b019fcb03857b153b9af634b949e5f49a0cc13",
+        "references/research-sources.md": "6ffce29467d2c48d7a978ded46c67af0cbf4cc5ffaa76b0c62b9842250333887",
+        "references/structure.md": "51465a38b3bf0a567f372ed23f34e58f3150653240310435d008a394b8213856",
+        "references/writing-rules.md": "35f44c0b872ead5fffa33a0efd1274ec080801ef8690a3fca9b83ff8bbde4980",
+        "references/x-articles-build.md": "8c93063a3177a0eae8fc8af9cc5478023ba0d54505a84657c2062e092d3bbc79",
+        "scripts/scan.py": "bf50d10dd0a6e5ff4d9c658e680973fc0d4a0a8fea910326c45b0754d8083f79"
+      }
+    },
+    {
+      "id": "meta-ads",
+      "source_path": "skills/meta-ads/SKILL.md",
+      "file_count": 12,
+      "sha256_files": {
+        "LICENSE": "5f762facdd3aaaa304a17e2117498b6073e7d64f25fcd5c3355c0715fc8efa17",
+        "SKILL.md": "345c120f5e4d719e6a1c1775fd81a75ca705b4e4ad289ee95610e6fee8185132",
+        "references/browser.md": "663f398bf078ca9e179c0b3ec8f2f373911523033c3cf907a7532ecd1dde831e",
+        "references/creative.md": "e5bb441d3679199329e5a2139a6b149a3df50fe1961dd5d7105901114f7cc272",
+        "references/meta-facts.md": "683e6dd80868b3f451a852ca290ac72893f7c8d07ba3185591f8310c6422f7dd",
+        "references/publishing.md": "5a49bb0275b6d4049a287cc3e967c4eca8eef5ad91d16a28a173db4ca94a5557",
+        "references/setup.md": "3b86e0eb6dc5685085d1c202998aabc36b500c745f2e7fe8a20ff2ed04b5d138",
+        "references/tracking.md": "097de32f7203637595b0d64ddf901538f214612c5c8fc3b77e9f2432000d5266",
+        "scripts/campaign.example.json": "c7585a9a4be81c9e5f6f45d7f159ca78067e970439d42a4bc9e57cae41375c32",
+        "scripts/campaign.mjs": "6e79936c100f2a939aaca11e91c77e3d690c9770ce8d68985f6c418ad800f883",
+        "scripts/preflight.mjs": "1888f0267e682c984e7c70e7e3332906ef568cd29d1dd87ca49edcc8771ef178",
+        "scripts/verify-tracking.js": "e9a8d49e3d03f471dc9190575c8673917d50b8041f9ba9f33303a61c71d32a30"
+      }
+    },
+    {
+      "id": "newsletter",
+      "source_path": "skills/newsletter/SKILL.md",
+      "file_count": 4,
+      "sha256_files": {
+        "LICENSE": "5f762facdd3aaaa304a17e2117498b6073e7d64f25fcd5c3355c0715fc8efa17",
+        "SKILL.md": "34eb6d3645fde8120ea8296487c69ceba1b499b33ddb3ffb6845f80628e0f7a1",
+        "references/archetype-patterns.md": "c584e115e2c5927936009113a210df6a0deee567f343bcd7e9b3dbb41026ebd1",
+        "references/newsletter-strategy.md": "6ed8bf25fd00a0443d95f352f054c6499da637b4b5feba2c5b8bf361992d9bd4"
+      }
+    },
+    {
+      "id": "performance-review",
+      "source_path": "skills/performance-review/SKILL.md",
+      "file_count": 3,
+      "sha256_files": {
+        "LICENSE": "5f762facdd3aaaa304a17e2117498b6073e7d64f25fcd5c3355c0715fc8efa17",
+        "SKILL.md": "b287d5f3882c576f7c51760421c0d47e06bdf1ed6fdb1b4773f21329c6fab99b",
+        "references/metrics-judgment.md": "f56917bd72231deeb9369da806ca6d9701161bef43df3dde066e91c9d0ac8347"
+      }
+    },
+    {
+      "id": "pitch-the-fix",
+      "source_path": "skills/pitch-the-fix/SKILL.md",
+      "file_count": 5,
+      "sha256_files": {
+        "LICENSE": "5f762facdd3aaaa304a17e2117498b6073e7d64f25fcd5c3355c0715fc8efa17",
+        "SKILL.md": "ac3a90845cf7d7d10c387da77c597a6dc407c4920e5e4f89e6eb9f993e3c6339",
+        "references/email-rubric.md": "a6b5618a0af9c712b30dbe80d59407a4d5481bced4d1815ecc0dc7b7eb53ee24",
+        "references/fix-menu.md": "172beac0dec5942540026323e36c257c5115a465c8132bc8c965e5f168b56c47",
+        "references/owner-lookup.md": "4879cd0b6b0f1de90aec69870776a84158f8c8f1cbefeba06cb8f5ee0f5c4ea5"
+      }
+    },
+    {
+      "id": "positioning-angles",
+      "source_path": "skills/positioning-angles/SKILL.md",
+      "file_count": 8,
+      "sha256_files": {
+        "LICENSE": "5f762facdd3aaaa304a17e2117498b6073e7d64f25fcd5c3355c0715fc8efa17",
+        "SKILL.md": "92390ea1663455b7533fbef9d355da749771d15690546b6d26f903934236d2d9",
+        "references/aeo-positioning.md": "8a3b2de3e75613fb3eb98119178d57e530c1707781086343fedb63f0f75ecf48",
+        "references/angle-frameworks.md": "d737d4e8ba9a69764d7f1c9f9431480b193714c7e2606899391afe44eaa063cd",
+        "references/dunford-positioning.md": "861f3e9fddb5f497c67e5b71e16cf8305719bd7a6d930143c8e0f1b07386b170",
+        "references/hormozi-offer.md": "b17ea00ec0d4c28367f96ca7cfc9fc41ba958a355635229ed15dd5b28585dc38",
+        "references/schwartz-sophistication.md": "81fd1e5c5077d912f5fb422a24263ea8852c0895513212b472a5d972eeb7753a",
+        "references/unique-mechanism.md": "1fe071ca50ef4c5909eb4105b8a7995ba70bb826d421f158d94185ebb1c2ce3f"
+      }
+    },
+    {
+      "id": "reviews",
+      "source_path": "skills/reviews/SKILL.md",
+      "file_count": 5,
+      "sha256_files": {
+        "LICENSE": "5f762facdd3aaaa304a17e2117498b6073e7d64f25fcd5c3355c0715fc8efa17",
+        "SKILL.md": "36a5ae7b906783f5bfce7adfb2a2ab516bc2be337d98786b061032003e3f773e",
+        "references/ask-playbook.md": "05765fa1b61ede0b611a0c6478aece3e04ab776715f134d45e673b8889f6d063",
+        "references/reply-playbook.md": "4d10c8c4ea2588593ebe75b2d77693fe4fd41bb8db358b371f6deb68c2fd8759",
+        "references/review-policy-facts.md": "6b0f38180891e6b21ad55f00efd9bf265ee84fdceb6c8498f367557b6d040ec6"
+      }
+    },
+    {
+      "id": "service-area-pages",
+      "source_path": "skills/service-area-pages/SKILL.md",
+      "file_count": 5,
+      "sha256_files": {
+        "LICENSE": "5f762facdd3aaaa304a17e2117498b6073e7d64f25fcd5c3355c0715fc8efa17",
+        "SKILL.md": "56edda0282d076a2740514555ab8c0fe2dd99c57d52f6aca190b64a32523f5f8",
+        "references/page-anatomy.md": "5bc91657229d832033fba9b3570f3c4b1209d65f2e4460ddba4e0515be7fdedd",
+        "references/technical-checks.md": "0326ee5d4e3fe05e661ec66c08a202f9faab6d495695b431306dc3722e8c6a00",
+        "scripts/overlap.py": "4a806f1236e688e03b34530918df6a26859dbd80108920eb646872a01a04eb82"
+      }
+    },
+    {
+      "id": "site-audit",
+      "source_path": "skills/site-audit/SKILL.md",
+      "file_count": 6,
+      "sha256_files": {
+        "LICENSE": "5f762facdd3aaaa304a17e2117498b6073e7d64f25fcd5c3355c0715fc8efa17",
+        "SKILL.md": "3f8a777a8704dfa10ed4e2838dd44ec57a9562fd64399e257b05ef0ab20042c1",
+        "references/checks.md": "0fb6de7eec06c209e72c3524308d6e3ad54fe168df862120b41eee7d5978a837",
+        "references/crawler-facts.md": "c1c6adc48ebaef9ef348bbdf2d493bcff8fad756ebd7b8b1e38713d046b4ed5a",
+        "references/schema-and-entity.md": "d2671f15a478204b1995faea925608de198b3475db697881669df4d45476cbd8",
+        "scripts/crawl_audit.py": "8e09fee51e07f3f2a0339ab8567c19b3580fc8687345df2265f3344da7730455"
+      }
+    },
+    {
+      "id": "speed-to-lead",
+      "source_path": "skills/speed-to-lead/SKILL.md",
+      "file_count": 6,
+      "sha256_files": {
+        "LICENSE": "5f762facdd3aaaa304a17e2117498b6073e7d64f25fcd5c3355c0715fc8efa17",
+        "SKILL.md": "29b135f6ea392d36a2b3e7d47b2d63fef2b99f3d3133ed6c52a5ff6c539c6b02",
+        "references/call-log-recipe.md": "4ad380cfd969051c1cc65ae54ffe8ad5d172ecffe931cc20d0057f57d1755035",
+        "references/speed-evidence.md": "5135e2a69f8131ab290271018bc1599f1282000104cd21f6ca3af703ac237385",
+        "references/text-back-and-follow-up.md": "f9e49dcdfaf4de858a9c939aa9ea717017415aed7c6ac8af3499d3a2c495a6cd",
+        "scripts/call_log.py": "a2db8b1619976baa2665df9c38d07032656ff2d13dbbf2d03f0eb93dd1e72e58"
+      }
+    },
+    {
+      "id": "start-here",
+      "source_path": "skills/start-here/SKILL.md",
+      "file_count": 20,
+      "sha256_files": {
+        "LICENSE": "5f762facdd3aaaa304a17e2117498b6073e7d64f25fcd5c3355c0715fc8efa17",
+        "SKILL.md": "3292e5f679ad7f6b041343a51f83e80431c16c98f1e8a37bae1bfa9d1d4c2586",
+        "references/brand-memory.md": "389ebbf38253556d681fc7a10ab19171349120c9304ef1fa30160a2d2bb8f988",
+        "references/deep-foundation.md": "30ccacc806699cb15b9d06ea1431b672bf00ae1863d696f03f7d886eab2e7f99",
+        "references/output-format.md": "65a0aa4ad7abad833236171ff400e6ae78091508ae813802ef4372e746aef73f",
+        "references/proposal-template.md": "51f7ace90f2141a2d1a586a520e46b239cbf9be8503e439495de2a5e94563386",
+        "references/site-review.md": "e6581b6317bd41de19c8857d77c3b68c8a6868bf030f9e45962a1d2785b20747",
+        "references/taste-loop.md": "1504bc76d52af8aa03d74417fed41f761b41838f78d122c9388a9393588c250c",
+        "references/workflows.md": "b87daa721ecf721646b3e7324897f9f2b3c1be005498a160fb01432f61ee9be3",
+        "references/schemas/ad-matrix.schema.json": "c6ad1c3f421a6cfe42cfd10476d3d883f44e00f869c19a80ec99c654c06c909f",
+        "references/schemas/brand-manifest.schema.json": "744fceb14f99f84f9fac3abb9e40d60a11283794d667737df682e2d8463f3417",
+        "references/schemas/campaign-brief.schema.json": "832f22fa615463c7336ee084f0e5cac80bd189e9efb7a713e3f4a7126cf49ac3",
+        "references/schemas/content-brief.schema.json": "90650838d2246d05b6a0c3b76614366eebfa300a3b8378f600fffaae80f46b5d",
+        "references/schemas/email-sequence-summary.schema.json": "439e99e1f2d58d685858f520cc2b8797d9de89f6b720fbe7fb07f775b3601e1e",
+        "references/schemas/keyword-plan.schema.json": "fefaee986f19656f3b6b346c0653e2e5d9c4094d21ffdaee031fc281eb98ab52",
+        "references/schemas/voc.schema.json": "4cdf720a59a9f0aa02c391149ea7af161927e8e1edaf100fa8300adf04faa04b",
+        "references/schemas/voice-profile.schema.json": "b786dfcd6f28ed82b2bb662e1f8393cd3e06952001a29528085b7e2119aa061c",
+        "scripts/brand_context.py": "82ea0c7ca3b1613dc84a59cef010faf69aba51865989e6cc4274c3d5c6816385",
+        "scripts/capability.py": "52d85127f5347323645ed621272b1026d1aa000436d770f583827a5ec1fa3971",
+        "scripts/route.py": "60090e07d3138b8f842bf6d94f499fdfebebe2474795dbdfc7f2e5c31eb0a9ef"
+      }
+    }
+  ]
+}
