@@ -1,6 +1,6 @@
 # Vie Agentic Skill (VAS) - Catalog
 
-Tổng hợp **4,128** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
+Tổng hợp **4,129** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
 
 | Danh mục | Số lượng | Lệnh cài đặt nhanh |
 | :--- | :---: | :--- |
@@ -67,7 +67,7 @@ Tổng hợp **4,128** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **frontend** | 48 skills | `./vas install --category frontend --target codex` |
 | **fullstack** | 1 skills | `./vas install --category fullstack --target codex` |
 | **game-development** | 284 skills | `./vas install --category game-development --target codex` |
-| **general** | 83 skills | `./vas install --category general --target codex` |
+| **general** | 84 skills | `./vas install --category general --target codex` |
 | **granular-workflow-bundle** | 16 skills | `./vas install --category granular-workflow-bundle --target codex` |
 | **graphics-processing** | 38 skills | `./vas install --category graphics-processing --target codex` |
 | **growth** | 3 skills | `./vas install --category growth --target codex` |
@@ -2907,7 +2907,7 @@ Tổng hợp **4,128** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `vertical-slice` | `safe` | Pre-production validation — end-to-end build to confirm the full loop is achi... |
 | `visual-novel` | `unknown` | Build a visual novel: a branching script, character and background display, a... |
 
-### GENERAL (83 skills)
+### GENERAL (84 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -2975,6 +2975,7 @@ Tổng hợp **4,128** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `react-components` | `safe` | Converts Stitch designs into modular Vite and React components, or syncs/upda... |
 | `react-native` | `safe` | Convert Stitch HTML designs to React Native components, or syncs/updates exis... |
 | `react-vite-dashboard` | `safe` | Convert Stitch designs into production React + Vite dashboards with TanStack ... |
+| `refactoring-ui` | `safe` | Design rulebook and diagnostic layer for web UI, distilled from Refactoring U... |
 | `remotion-maps` | `safe` | Remotion Map animation knowledge |
 | `remotion-markup` | `safe` | Content, animation and effects best practices |
 | `remotion-multimedia` | `safe` | Interacting with Mediabunny |
