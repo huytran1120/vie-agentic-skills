@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "sections": {
     "official": [
+      "- **[kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill)**: MIT official source for the [](skills/logo-design/SKILL.md) skill \u2014 professional logo and brand-mark design from brief to production SVG, with 1,400+ categorized reference marks, SVG auditing, variant exporters and presentation generators by Kaan Kiziltug.",
       "- **[boringmarketer/boring-marketing-skills](https://github.com/boringmarketer/boring-marketing-skills)**: MIT official source for 25 performance marketing and SEO skills (, , , , , , , etc.) by Boring Marketing, LLC.",
       "- **[edisonmbli/refactoring-ui-skill](https://github.com/edisonmbli/refactoring-ui-skill)**: MIT official source for the [](skills/refactoring-ui/SKILL.md) skill \u2014 executable design constraint and diagnostic layer for web UI, distilled from Refactoring UI by Adam Wathan & Steve Schoger, with Tailwind mappings and token emitters.",
       "- **[fclairamb/solidping-plugin](https://github.com/fclairamb/solidping-plugin/tree/main/skills/solidping-monitoring)**: MIT official source for the `solidping` skill - uptime checks across 40+ types, results, incidents, diagnosis and status pages through the hosted SolidPing MCP server, with every write confirmed by the person first. SolidPing itself is AGPL-3.0.",

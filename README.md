@@ -2,7 +2,7 @@
 
 **Thư viện kỹ năng cho trợ lý AI lập trình, có hướng dẫn sử dụng bằng tiếng Việt.**
 
-VAS tập hợp **4.154 skill** thuộc **119 danh mục**, do [Huy Tran](https://github.com/huytran1120) tuyển chọn và duy trì. Bạn có thể tìm quy trình phù hợp với công việc, đọc nội dung rồi cài vào dự án đang dùng với Antigravity, Codex, Claude Code, Cursor, Windsurf, Cline hoặc GitHub Copilot CLI.
+VAS tập hợp **4.155 skill** thuộc **119 danh mục**, do [Huy Tran](https://github.com/huytran1120) tuyển chọn và duy trì. Bạn có thể tìm quy trình phù hợp với công việc, đọc nội dung rồi cài vào dự án đang dùng với Antigravity, Codex, Claude Code, Cursor, Windsurf, Cline hoặc GitHub Copilot CLI.
 
 **[Mở thư viện skill trên Vercel](https://vie-agentic-skills.vercel.app/)** · [Blog / Hướng dẫn](https://vie-agentic-skills.vercel.app/blog/) · [GitHub Pages — bản cũ](https://huytran1120.github.io/vie-agentic-skills/?lang=vi) · [Xem toàn bộ danh mục](CATALOG.md) · [Báo lỗi hoặc đề xuất](https://github.com/huytran1120/vie-agentic-skills/issues)
 
@@ -238,6 +238,7 @@ Các hướng dẫn chi tiết được tách riêng để bạn chỉ mở ph�
 | Blender 5.x Skills (EL4CTEO) | 28 | 28 quy trình kỹ thuật chuyên sâu cho Blender 5.2 LTS / 5.3 `bpy` (slotted actions, geometry nodes, rigging, baking, PBR, weather FX, pipeline automation); xem [nguồn và bản ghi nhập](data/el4cteo-blender-import.json) |
 | [Refactoring UI](skills/refactoring-ui/SKILL.md) | 1 | Bộ quy tắc và chẩn đoán giao diện web (visual hierarchy, spacing, typography, contrast, shadows) chuyển hóa từ Refactoring UI kèm script sinh token; xem [nguồn và bản ghi nhập](data/refactoring-ui-import.json) |
 | [Boring Marketing Skills](data/boring-marketing-import.json) | 25 | Bộ kỹ năng marketing thực chiến, đo lường gia tăng (incrementality), SEO/AEO/GEO (AI search visibility), Meta Ads, Google Ads và content từ Boring Marketing, LLC; xem [nguồn và bản ghi nhập](data/boring-marketing-import.json) |
+| [Logo Design](skills/logo-design/SKILL.md) | 1 | Thiết kế logo và bộ nhận diện thương hiệu chuyên nghiệp từ bản brief đến vector SVG hoàn thiện, kèm thư viện 1.400+ logo thực tế và script kiểm định SVG; xem [nguồn và bản ghi nhập](data/logo-design-import.json) |
 
 Các tài liệu kiểm tra kỹ thuật dùng chung nằm trong [references/](references/), gồm kiểm thử, bảo mật, hiệu năng, khả năng tiếp cận, vận hành và điều phối agent.
 

@@ -1,6 +1,6 @@
 # Vie Agentic Skill (VAS) - Catalog
 
-Tổng hợp **4,154** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
+Tổng hợp **4,155** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
 
 | Danh mục | Số lượng | Lệnh cài đặt nhanh |
 | :--- | :---: | :--- |
@@ -67,7 +67,7 @@ Tổng hợp **4,154** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **frontend** | 48 skills | `./vas install --category frontend --target codex` |
 | **fullstack** | 1 skills | `./vas install --category fullstack --target codex` |
 | **game-development** | 284 skills | `./vas install --category game-development --target codex` |
-| **general** | 109 skills | `./vas install --category general --target codex` |
+| **general** | 110 skills | `./vas install --category general --target codex` |
 | **granular-workflow-bundle** | 16 skills | `./vas install --category granular-workflow-bundle --target codex` |
 | **graphics-processing** | 38 skills | `./vas install --category graphics-processing --target codex` |
 | **growth** | 3 skills | `./vas install --category growth --target codex` |
@@ -2907,7 +2907,7 @@ Tổng hợp **4,154** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `vertical-slice` | `safe` | Pre-production validation — end-to-end build to confirm the full loop is achi... |
 | `visual-novel` | `unknown` | Build a visual novel: a branching script, character and background display, a... |
 
-### GENERAL (109 skills)
+### GENERAL (110 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -2965,6 +2965,7 @@ Tổng hợp **4,154** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `landing-page` | `safe` | Turn an offer into a shipped landing page with section architecture chosen by... |
 | `lemo-opuscar` | `safe` | Direct and produce a short film made entirely in code, in one of the styles o... |
 | `local-seo-plan` | `safe` | Builds a decided 90-day local SEO plan. Weighs search demand against proof th... |
+| `logo-design` | `safe` | Professional logo and brand-mark design, from brief to production files. Guid... |
 | `long-form-article` | `safe` | Plans, researches and drafts one long guide (3,000 to 5,000 words) for an X A... |
 | `manage-design-system` | `safe` | Manage design systems in Stitch using MCP tools. Includes retrieval of assets... |
 | `media-use` | `safe` | Get or make any media for a HyperFrames video - music, sound effects, images,... |
