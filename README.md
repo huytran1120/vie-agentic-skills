@@ -2,7 +2,7 @@
 
 **Thư viện kỹ năng cho trợ lý AI lập trình, có hướng dẫn sử dụng bằng tiếng Việt.**
 
-VAS tập hợp **4.155 skill** thuộc **119 danh mục**, do [Huy Tran](https://github.com/huytran1120) tuyển chọn và duy trì. Bạn có thể tìm quy trình phù hợp với công việc, đọc nội dung rồi cài vào dự án đang dùng với Antigravity, Codex, Claude Code, Cursor, Windsurf, Cline hoặc GitHub Copilot CLI.
+VAS tập hợp **4.159 skill** thuộc **119 danh mục**, do [Huy Tran](https://github.com/huytran1120) tuyển chọn và duy trì. Bạn có thể tìm quy trình phù hợp với công việc, đọc nội dung rồi cài vào dự án đang dùng với Antigravity, Codex, Claude Code, Cursor, Windsurf, Cline hoặc GitHub Copilot CLI.
 
 **[Mở thư viện skill trên Vercel](https://vie-agentic-skills.vercel.app/)** · [Blog / Hướng dẫn](https://vie-agentic-skills.vercel.app/blog/) · [GitHub Pages — bản cũ](https://huytran1120.github.io/vie-agentic-skills/?lang=vi) · [Xem toàn bộ danh mục](CATALOG.md) · [Báo lỗi hoặc đề xuất](https://github.com/huytran1120/vie-agentic-skills/issues)
 
@@ -160,6 +160,8 @@ Tìm theo công việc bạn cần làm trước, sau đó đọc mô tả và y
 | Xử lý video và âm thanh với FFmpeg | [`ffmpeg-skill`](skills/ffmpeg-skill/SKILL.md) |
 | Tạo sơ đồ kiến trúc động | [`animated-motion-diagram`](skills/animated-motion-diagram/SKILL.md) |
 | Ôn luyện và học tập phương pháp Socrates | [`socratic-tutor`](skills/socratic-tutor/SKILL.md) |
+
+Ví dụ thiết kế giao diện: [10 repo GitHub cho Codex và Claude Code](https://vie-agentic-skills.vercel.app/blog/thiet-ke-ui-voi-ai-10-repo-github/) hướng dẫn chọn skill, viết DESIGN.md và kiểm tra giao diện bằng một ví dụ trang giá.
 
 Một số danh mục để tra cứu:
 

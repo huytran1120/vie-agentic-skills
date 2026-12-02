@@ -70,6 +70,10 @@ test('Vietnamese task search surfaces relevant skills with or without accents', 
     ['Cách phân tích video bằng FFmpeg?', 'watch'],
     ['kiểm thử web', 'webapp-testing'],
     ['thiết kế frontend', 'frontend-design'],
+    ['viết DESIGN.md', 'awesome-design-md'],
+    ['thêm hiệu ứng React', 'magic-ui'],
+    ['tìm component React bằng MCP', '21st-ui'],
+    ['so sanh phuong an giao dien', 'superdesign'],
     ['triển khai Docker', 'docker-expert'],
     ['kiểm tra pull request', 'code-review'],
     ['kiểm tra dữ liệu bảng tính', 'xlsx'],
@@ -662,7 +666,7 @@ test('YouTube collection retains its pinned source, standalone install paths and
   const youtube = catalog.filterSkills(skills, { sources: ['youtube'] });
   assert.equal(youtube.length, 11);
   assert.equal(catalog.filterSkills(skills, { query: 'youtube-agent-skill' }).length, 11);
-  assert.equal(skills.length, 4155);
+  assert.equal(skills.length, 4159);
   for (const skill of youtube) {
     assert.ok(skill.id.startsWith('youtube-agent-skill/'));
     assert.equal(skill.source_repo, 'Jakeschincariol/youtube-agent-skill');

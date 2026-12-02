@@ -59,6 +59,29 @@
     "source": "personal"
   },
   {
+    "id": "21st-ui",
+    "canonical_id": "21st-ui",
+    "name": "21st-ui",
+    "path": "skills/21st-ui",
+    "description": "Find, install, and generate UI with 21st.dev. Use when the user asks for a UI component (pricing table, hero, navbar, dashboard, form, etc.), wants design inspiration, needs a brand logo as an SVG component, or wants to generate new UI from a prompt.",
+    "category": "web-development",
+    "tags": [
+      "react",
+      "tailwind",
+      "mcp",
+      "components",
+      "ui"
+    ],
+    "risk": "safe",
+    "source": "https://github.com/21st-dev/magic-mcp/tree/6b5299e8a83ceffa73d4fc4e148905bb3eeeeb55/skills/21st-ui",
+    "source_repo": "21st-dev/magic-mcp",
+    "source_revision": "6b5299e8a83ceffa73d4fc4e148905bb3eeeeb55",
+    "source_path": "skills/21st-ui",
+    "author": "21st.dev",
+    "license": "ISC",
+    "license_source": "https://github.com/21st-dev/magic-mcp/blob/6b5299e8a83ceffa73d4fc4e148905bb3eeeeb55/LICENSE"
+  },
+  {
     "id": "2slides-ppt-generator",
     "canonical_id": "2slides-ppt-generator",
     "name": "2slides-ppt-generator",
@@ -13427,6 +13450,28 @@
     ],
     "risk": "safe",
     "source": "community"
+  },
+  {
+    "id": "awesome-design-md",
+    "canonical_id": "awesome-design-md",
+    "name": "awesome-design-md",
+    "path": "skills/awesome-design-md",
+    "description": "Use design-system examples from VoltAgent's awesome-design-md to write an original, project-owned DESIGN.md with semantic tokens, component rules, and checks for responsive and accessible UI.",
+    "category": "design",
+    "tags": [
+      "design",
+      "design-system",
+      "design-md",
+      "frontend",
+      "accessibility"
+    ],
+    "risk": "safe",
+    "license": "MIT",
+    "author": "Vie Agentic Skill contributors",
+    "source": "local-original",
+    "source_repo": "VoltAgent/awesome-design-md",
+    "source_revision": "2f5d1079d7401716c2fc6f49a7fa4e0974c28e61",
+    "source_path": "README.md"
   },
   {
     "id": "aws-agentic-ai",
@@ -46493,6 +46538,29 @@
     "source": "community"
   },
   {
+    "id": "magic-ui",
+    "canonical_id": "magic-ui",
+    "name": "magic-ui",
+    "path": "skills/magic-ui",
+    "description": "Use this skill when users want to add, customize, or troubleshoot Magic UI components in React/Next.js projects. It covers component selection, shadcn registry installation (`@magicui/*`), integration patterns, and practical quality checks for accessibility and maintainability.",
+    "category": "web-development",
+    "tags": [
+      "react",
+      "tailwind",
+      "animation",
+      "components",
+      "shadcn"
+    ],
+    "risk": "safe",
+    "source": "https://github.com/magicuidesign/magicui/tree/2ef6969696aa8ddea19dbaf9a77536285e318694/skills/magic-ui",
+    "source_repo": "magicuidesign/magicui",
+    "source_revision": "2ef6969696aa8ddea19dbaf9a77536285e318694",
+    "source_path": "skills/magic-ui",
+    "author": "Magic UI",
+    "license": "MIT",
+    "license_source": "https://github.com/magicuidesign/magicui/blob/2ef6969696aa8ddea19dbaf9a77536285e318694/LICENSE.md"
+  },
+  {
     "id": "magic-ui-generator",
     "canonical_id": "magic-ui-generator",
     "name": "magic-ui-generator",
@@ -68312,6 +68380,28 @@
     "license": "MIT",
     "license_source": "https://github.com/supercorp-ai/supercov/blob/main/LICENSE",
     "author": "Supercorp"
+  },
+  {
+    "id": "superdesign",
+    "canonical_id": "superdesign",
+    "name": "superdesign",
+    "path": "skills/superdesign",
+    "description": "Design or redesign frontend UI, presentations, and graphics on the Superdesign canvas with a choice of leading AI models. Use whenever the user wants to design a page, feature, flow, slide deck, or brand-new product; improve or reproduce existing UI; compare design results across top models; explore visual variants; set or extract a design system; build reusable components or multi-page flows; create presentations; or create posters and marketing graphics, even if they never say the word 'design tool'. Also supports generating supporting image or video assets when a design needs them.",
+    "category": "design",
+    "tags": [
+      "ui",
+      "prototype",
+      "design-system",
+      "canvas"
+    ],
+    "risk": "safe",
+    "source": "https://github.com/superdesigndev/superdesign-skill/tree/f9f05cd988c247dce6c072eaf9ac6b162f2ffc4b/skills/superdesign",
+    "source_repo": "superdesigndev/superdesign-skill",
+    "source_revision": "f9f05cd988c247dce6c072eaf9ac6b162f2ffc4b",
+    "source_path": "skills/superdesign",
+    "author": "Superdesign",
+    "license": "MIT",
+    "license_source": "https://github.com/superdesigndev/superdesign-skill/blob/f9f05cd988c247dce6c072eaf9ac6b162f2ffc4b/LICENSE"
   },
   {
     "id": "superpowers-lab",

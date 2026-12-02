@@ -1,6 +1,6 @@
 # Vie Agentic Skill (VAS) - Catalog
 
-Tổng hợp **4,155** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
+Tổng hợp **4,159** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
 
 | Danh mục | Số lượng | Lệnh cài đặt nhanh |
 | :--- | :---: | :--- |
@@ -49,7 +49,7 @@ Tổng hợp **4,155** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **database-processing** | 6 skills | `./vas install --category database-processing --target codex` |
 | **databases** | 3 skills | `./vas install --category databases --target codex` |
 | **debugging** | 4 skills | `./vas install --category debugging --target codex` |
-| **design** | 69 skills | `./vas install --category design --target codex` |
+| **design** | 71 skills | `./vas install --category design --target codex` |
 | **design-it** | 48 skills | `./vas install --category design-it --target codex` |
 | **developer-tools** | 14 skills | `./vas install --category developer-tools --target codex` |
 | **development** | 230 skills | `./vas install --category development --target codex` |
@@ -118,7 +118,7 @@ Tổng hợp **4,155** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **video** | 2 skills | `./vas install --category video --target codex` |
 | **voice-agents** | 7 skills | `./vas install --category voice-agents --target codex` |
 | **web** | 1 skills | `./vas install --category web --target codex` |
-| **web-development** | 67 skills | `./vas install --category web-development --target codex` |
+| **web-development** | 69 skills | `./vas install --category web-development --target codex` |
 | **workflow** | 72 skills | `./vas install --category workflow --target codex` |
 | **workflow-automation** | 1 skills | `./vas install --category workflow-automation --target codex` |
 | **workflow-bundle** | 9 skills | `./vas install --category workflow-bundle --target codex` |
@@ -1700,7 +1700,7 @@ Tổng hợp **4,155** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `logic-locate` | `safe` | Locate the root cause of a CONFIRMED failure via backward-then-forward semi-f... |
 | `phase-gated-debugging` | `safe` | Use when debugging any bug. Enforces a 5-phase protocol where code edits are ... |
 
-### DESIGN (69 skills)
+### DESIGN (71 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -1720,6 +1720,7 @@ Tổng hợp **4,155** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `agency-whimsy-injector` | `safe` | Expert creative specialist focused on adding personality, delight, and playfu... |
 | `agent-reels` | `critical` | Find animation and video references on 1human, consult a human-agent shared l... |
 | `antigravity-design-expert` | `safe` | Core UI/UX engineering skill for building highly interactive, spatial, weight... |
+| `awesome-design-md` | `safe` | Use design-system examples from VoltAgent's awesome-design-md to write an ori... |
 | `baseline-ui` | `critical` | Quickly deslop UI code by fixing spacing, hierarchy, typography, and small la... |
 | `big-pics-little-words` | `safe` | Explain the current subject in HTML with large visuals and minimal text while... |
 | `blender-mcp` | `safe` | Connect Blender 3D to any LLM via Model Context Protocol (MCP) for prompt-dri... |
@@ -1755,6 +1756,7 @@ Tổng hợp **4,155** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `rayden-use` | `safe` | Build and maintain Rayden UI components and screens in Figma via Figma MCP wi... |
 | `stitch-ui-design` | `safe` | Expert guidance for crafting effective prompts in Google Stitch, the AI-power... |
 | `store-screenshots` | `low` | Plans, writes and designs App Store and Google Play screenshots that explain ... |
+| `superdesign` | `safe` | Design or redesign frontend UI, presentations, and graphics on the Superdesig... |
 | `theme-factory` | `critical` | Toolkit for styling artifacts with a theme. These artifacts can be slides, do... |
 | `ui-page` | `critical` | Scaffold a new mobile page/screen using the StyleSeed layout patterns |
 | `ui-pattern` | `critical` | Generate a composed UI pattern (card layout, list, form section, grid, etc.) ... |
@@ -4699,10 +4701,11 @@ Tổng hợp **4,155** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | :--- | :---: | :--- |
 | `url-to-markdown` | `safe` | Fetch a public webpage as clean Markdown for an agent: read, summarize, quote... |
 
-### WEB-DEVELOPMENT (67 skills)
+### WEB-DEVELOPMENT (69 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
+| `21st-ui` | `safe` | Find, install, and generate UI with 21st.dev. Use when the user asks for a UI... |
 | `accesslint-audit` | `safe` | Find and fix WCAG 2.2 accessibility issues. Two modes — report (sweep a codeb... |
 | `angular` | `safe` | Modern Angular (v20+) expert with deep knowledge of Signals, Standalone Compo... |
 | `angular-best-practices` | `safe` | Angular performance optimization and best practices guide. Use when writing, ... |
@@ -4729,6 +4732,7 @@ Tổng hợp **4,155** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `frontend-ui-engineering` | `critical` | Builds production-quality, accessible, responsive user-facing UIs. Use when b... |
 | `iconsax-library` | `safe` | Extensive icon library and AI-driven icon generation skill for premium UI/UX ... |
 | `jest-skill` | `critical` | Generates Jest unit and integration tests in JavaScript or TypeScript. Covers... |
+| `magic-ui` | `safe` | Use this skill when users want to add, customize, or troubleshoot Magic UI co... |
 | `magic-ui-generator` | `safe` | Utilizes Magic by 21st.dev to generate, compare, and integrate multiple produ... |
 | `pagespeed-enhancer` | `safe` | Scan, audit, and fix web performance issues across all four Lighthouse/PageSp... |
 | `photopea-embedded-editor` | `critical` | Embed Photopea in web apps using photopea.js. Covers embedding, file I/O, scr... |

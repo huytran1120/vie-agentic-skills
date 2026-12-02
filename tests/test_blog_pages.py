@@ -49,6 +49,7 @@ SLUGS = (
     "minh-hoa-isometric-animation-phan-cung-anatomy",
     "tu-vibe-coder-den-agentic-engineer",
     "quy-trinh-motion-graphics-va-blender-5-bang-ai-agent",
+    "thiet-ke-ui-voi-ai-10-repo-github",
 )
 LINKED_SKILLS = {
     "webapp-testing",

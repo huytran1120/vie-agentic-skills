@@ -1,0 +1,63 @@
+{
+  "skills": [
+    {
+      "id": "magic-ui",
+      "source_repo": "magicuidesign/magicui",
+      "source_revision": "2ef6969696aa8ddea19dbaf9a77536285e318694",
+      "source_path": "skills/magic-ui",
+      "license": "MIT",
+      "license_source": "https://github.com/magicuidesign/magicui/blob/2ef6969696aa8ddea19dbaf9a77536285e318694/LICENSE.md",
+      "file_count": 5,
+      "size_bytes": 10405,
+      "sha256_files": {
+        "LICENSE": "0147b84235ed916b8b4e89c1f80655351c5afe7d211b629be61f553a227b34ba",
+        "NOTICE.md": "f7430aef3db693601378ac8513bdaa8aadf5ffd8899aff86d55d108fd2090f28",
+        "SKILL.md": "50034b2c8ed7b2257e30035229581094e80e7b8ec4f6952d6641a0f421e6da6c",
+        "references/components.md": "18f1d89252939416d4e972a7934df3a91b54d8099a85749fbbe685ae92bfaf85",
+        "references/recipes.md": "a6114bb724cfd8c40a6fc3ce2180f751f28fbecb808f4876098f8245295dad95"
+      }
+    },
+    {
+      "id": "21st-ui",
+      "source_repo": "21st-dev/magic-mcp",
+      "source_revision": "6b5299e8a83ceffa73d4fc4e148905bb3eeeeb55",
+      "source_path": "skills/21st-ui",
+      "license": "ISC",
+      "license_source": "https://github.com/21st-dev/magic-mcp/blob/6b5299e8a83ceffa73d4fc4e148905bb3eeeeb55/LICENSE",
+      "file_count": 3,
+      "size_bytes": 5610,
+      "sha256_files": {
+        "LICENSE": "e9412a67f017b2651af15c086fa9af56f7fcb03849d220ad037dd626dc9729f2",
+        "NOTICE.md": "635dab547e5d4c153163b7b9107aff8f36d64e9a901fc27e3dcf7c0c47f9a818",
+        "SKILL.md": "733fdaaaa1e9865c45d00685b78e694ece64972c7c218bd99b279854b0b784cd"
+      }
+    },
+    {
+      "id": "superdesign",
+      "source_repo": "superdesigndev/superdesign-skill",
+      "source_revision": "f9f05cd988c247dce6c072eaf9ac6b162f2ffc4b",
+      "source_path": "skills/superdesign",
+      "license": "MIT",
+      "license_source": "https://github.com/superdesigndev/superdesign-skill/blob/f9f05cd988c247dce6c072eaf9ac6b162f2ffc4b/LICENSE",
+      "file_count": 15,
+      "size_bytes": 146564,
+      "sha256_files": {
+        "INIT.md": "fa40e7c282d2520544167084d21a8b277e13a6ea299058c5021dd793f86c99c7",
+        "LICENSE": "40ef0633533bfca94a5152b8ecc9032beb30533cab3575e4f14f324ecd94afab",
+        "NOTICE.md": "2ad3a4985e355b3107961c15d3eb9c455c0a1292ea58d19e6949c0967a313fe9",
+        "SKILL.md": "8632a953afdef556818efdfc4d0d808e47ebdc605059342ae595a360fe30f000",
+        "SUPERDESIGN.md": "b243e0dba9889115c8b363ebe6e1b3b286b59c54293b76927e78a3febabea610",
+        "agents/openai.yaml": "0e1c60a46d7837a3b47fb5a034d9b210b06af8fef7b33090122f9672ca5abb84",
+        "references/ASSET_GENERATION.md": "6389181194ad3a560172575ec2f48fabdf9a50932fd79036dd1548c12e1d67ad",
+        "references/COMPONENTS.md": "03935ff4b869327b31146cf7ee7020aa90044b6921567f96d4180810685bf7fb",
+        "references/GRAPHIC.md": "841a92ec43e6febb5d96c0b326e5aa8c714eba324f13a1982724d0450c5ed7f0",
+        "references/INIT.md": "b262b4dc10705eac6caeaa7f55cae1814a71b186667d27b6a89ed776ef9f48ec",
+        "references/PRESENTATION.md": "ef64f94148c5cec0b29523b6a518daa8ddb1ec96a4d592ab38ff5078bc1e028a",
+        "references/RESUME.md": "84c7b05038bb81f5c8067f385923be09f17ef2fe10c872504bbab3ab6986c3da",
+        "references/SUPERDESIGN.md": "f8b6552dac35617c583914d06e4cfbc0e95150ae8ec1c43a31c58116c68ab974",
+        "references/WEBSITE.md": "5cd4a0fd36249bd18c1f6d2f683b3c9d96c9d136fa7a7ba5832966b09e16b4fe",
+        "references/design-with-your-model.md": "87d3cacaf5082faa91365062175f12537da3651920ef8a809b15967c87493a3b"
+      }
+    }
+  ]
+}
