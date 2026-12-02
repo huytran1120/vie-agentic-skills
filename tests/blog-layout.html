@@ -12,7 +12,8 @@
     for (let attempt = 0; attempt < 200 && !condition(); attempt++) await wait(25);
     if (!condition()) throw new Error(message);
   };
-  const saved = new Map(['vas-language', 'vas-theme'].map(key => [key, localStorage.getItem(key)]));
+  const saved = new Map(['vas-language', 'vas-theme', 'vas-guide-context'].map(key => [key, localStorage.getItem(key)]));
+  const savedGuideSession = sessionStorage.getItem('vas-guide-context');
   const base = new URL(new URLSearchParams(location.search).has('artifact') ? '../_site/' : '../docs/', location.href);
   const index = new URL('blog/', base);
   const primary = 'https://vie-agentic-skills.vercel.app/';
@@ -62,8 +63,12 @@
       const url = new URL(link.href);
       check(link.tagName === 'A' && link.hasAttribute('href'), `${label}: navigation must be a native anchor`);
       check(url.origin === base.origin, `${label}: internal navigation must stay on the current deployment`);
-      check(url.searchParams.get('lang') === locale && url.searchParams.get('agent') === agent,
-        `${label}: ${link.getAttribute('href')} must preserve language and agent`);
+      if (link.hasAttribute('data-clean-guide-link')) {
+        check(!url.search && !url.hash, `${label}: article discovery must use the canonical route`);
+      } else {
+        check(url.searchParams.get('lang') === locale && url.searchParams.get('agent') === agent,
+          `${label}: ${link.getAttribute('href')} must preserve language and agent`);
+      }
       if (link.hasAttribute('data-catalog-skill')) {
         check(url.searchParams.get('skill') === link.dataset.catalogSkill, `${label}: skill link must retain its canonical identity`);
         check(url.pathname === base.pathname, `${label}: skill link must reach the catalog root`);
@@ -100,7 +105,11 @@
         check(doc.documentElement.lang === locale, `${url.pathname}: language toggle must update the document`);
         const h1 = doc.querySelector('h1');
         if (locale === 'en') check(h1.innerText.trim() !== initialHeading, `${url.pathname}: English must update the visible heading`);
-        check(new URL(win.location.href).searchParams.get('lang') === locale, `${url.pathname}: current URL must retain the selected language`);
+        if (doc.querySelector('[data-clean-guide-url]')) {
+          check(!win.location.search, `${url.pathname}: language switching must keep the canonical URL`);
+        } else {
+          check(new URL(win.location.href).searchParams.get('lang') === locale, `${url.pathname}: current URL must retain the selected language`);
+        }
         contextLinks(doc, locale, `${url.pathname} ${locale}`);
         for (const width of contract.widths) {
           frame.style.width = `${width}px`;
@@ -176,6 +185,32 @@
     if (!Array.isArray(contract.widths) || !contract.widths.length || !Array.isArray(contract.languages) || !contract.languages.length) {
       throw new Error('The shared UI contract must define viewport widths and languages');
     }
+    // Follow the canonical Manim link without URL parameters, then verify that a
+    // real skill link still opens the reader with the original blog preferences.
+    for (const locale of contract.languages) {
+      const frame = await load(destination(index, locale));
+      try {
+        const manimUrl = new URL('tao-video-khoa-hoc-manim-3b1b/', index);
+        const link = [...frame.contentDocument.querySelectorAll('.guide-list [data-guide-link]')]
+          .find(anchor => new URL(anchor.href).pathname === manimUrl.pathname);
+        check(link?.href === manimUrl.href, `${locale}: blog must link to the canonical Manim URL`);
+        if (!link) continue;
+        await navigate(frame, link);
+        const doc = frame.contentDocument;
+        check(frame.contentWindow.location.href === manimUrl.href && doc.documentElement.lang === locale,
+          `${locale}: canonical Manim route must keep the active language`);
+        const skill = [...doc.querySelectorAll('[data-catalog-skill="research-explainer"]')].find(visible);
+        check(Boolean(skill), `${locale}: Manim must have a visible link to the article's skill`);
+        if (!skill) continue;
+        await navigate(frame, skill);
+        await waitFor(() => frame.contentDocument.getElementById('agent-select')?.value === agent,
+          `${locale}: Manim must pass the active agent to the skill reader`);
+        const url = new URL(frame.contentWindow.location.href);
+        check(url.searchParams.get('skill') === 'research-explainer' && url.searchParams.get('lang') === locale
+          && frame.contentDocument.documentElement.lang === locale && !frame.contentDocument.getElementById('detail-view').hidden,
+          `${locale}: Manim must open the correct skill in the selected language`);
+      } finally { remove(frame); }
+    }
     const discovery = await load(destination(index));
     let articles;
     try {
@@ -242,6 +277,8 @@
       if (value === null) localStorage.removeItem(key);
       else localStorage.setItem(key, value);
     }
+    if (savedGuideSession === null) sessionStorage.removeItem('vas-guide-context');
+    else sessionStorage.setItem('vas-guide-context', savedGuideSession);
   }
   document.getElementById('layout-result').textContent = JSON.stringify({ errors, measurements });
   document.documentElement.dataset.layoutComplete = 'true';

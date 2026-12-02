@@ -37,7 +37,7 @@
     "search.docker": ["Triển khai Docker", "Docker deployment"],
 
     'page.title': ['Vie Agentic Skill — Thư viện skill AI cho Codex, Claude', 'Vie Agentic Skill — AI Skills for Codex, Claude and Cursor'],
-    'page.description': ['Tìm 4.128 skill cho Codex, Claude Code, Cursor và AI coding agents: lập trình, kiểm thử, DevOps, bảo mật. Đọc runbook, sao chép prompt và cài vào dự án.', 'Find 4,128 skills for Codex, Claude Code, Cursor and AI coding agents: development, testing, DevOps and security. Read runbooks and copy install prompts.'],
+    'page.description': ['Tìm skill cho Codex, Claude Code, Cursor và AI coding agents: lập trình, kiểm thử, DevOps, bảo mật. Đọc runbook, sao chép prompt và cài vào dự án.', 'Find skills for Codex, Claude Code, Cursor and AI coding agents: development, testing, DevOps and security. Read runbooks and copy install prompts.'],
     'page.ogTitle': ['Vie Agentic Skill — Thư viện skill AI', 'Vie Agentic Skill — AI Agent Skills'],
     'page.ogDescription': ['Tìm skill, sao chép prompt và cài vào AI agent của bạn. Không cần clone repo.', 'Find a skill, copy a prompt, and install it in your AI agent. No repository clone needed.'],
     'page.twitterDescription': ['Tìm skill, sao chép prompt và cài vào AI agent của bạn. Không cần clone repo.', 'Find a skill, copy a prompt, and install it in your AI agent. No repository clone needed.'],
@@ -67,12 +67,14 @@
     'hero.release': ['94 skill Blender · Khám phá bộ sưu tập', '94 Blender skills · Explore the collection'],
     'hero.for': ['cho', 'for'],
     'hero.agent': ['Đổi agent mục tiêu. Hiện tại: {agent}', 'Change target agent. Current: {agent}'],
-    'hero.description': ['4.128 skill kỹ thuật cho AI coding agents.', '4,128 technical skills for AI coding agents.'],
+    'hero.description': ['Thư viện skill kỹ thuật cho AI coding agents.', 'A library of technical skills for AI coding agents.'],
+    'hero.descriptionCount': ['Thư viện {count} skill kỹ thuật cho AI coding agents.', '{count} technical skills for AI coding agents.'],
     'hero.workflow': ['Đọc runbook, chọn agent rồi sao chép prompt vào dự án.', 'Read a runbook, choose your agent and copy the prompt into your project.'],
     'hero.explore': ['Tìm skill cho dự án', 'Find skills for your project'],
     'hero.categories': ['119 danh mục · Python 3 CLI', '119 categories · Python 3 CLI'],
     'hero.install': ['Hướng dẫn cài đặt', 'Installation guide'],
-    'stats.runbooks': ['4.128 runbook', '4,128 runbooks'],
+    'stats.runbooks': ['Kho runbook', 'Runbook library'],
+    'stats.runbooksCount': ['Kho {count} runbook', '{count} {noun}'],
     'stats.tasks': ['Quy trình theo tác vụ và stack.', 'Workflows by task and stack.'],
     'stats.agents': ['Nhiều coding agent', 'Multiple coding agents'],
     'stats.agentsDescription': ['Codex, Claude, Cursor và hơn nữa.', 'Codex, Claude, Cursor and more.'],
@@ -83,7 +85,7 @@
     'catalog.description': ['Tìm theo nhu cầu, công nghệ hoặc tên skill. Mở runbook để xem quy trình, yêu cầu và cách cài.', 'Search by task, technology or skill name. Open a runbook for its workflow, prerequisites and installation.'],
     'catalog.full': ['Toàn bộ catalog ↗', 'Full catalog ↗'],
     'catalog.loading': ['Đang tải danh mục…', 'Loading the catalog…'],
-    'catalog.loadingInitial': ['Đang tải 4.128 runbook…', 'Loading 4,128 runbooks…'],
+    'catalog.loadingCount': ['Đang tải {count} runbook…', 'Loading {count} {noun}…'],
     'catalog.errorTitle': ['Chưa tải được danh mục', 'The catalog could not be loaded'],
     'catalog.errorHelp': ['Kiểm tra kết nối rồi thử lại, hoặc đọc danh mục và hướng dẫn local.', 'Check your connection and try again, or read the catalog and local setup guide.'],
     'catalog.retry': ['Tải lại danh mục', 'Reload the catalog'],
@@ -129,6 +131,7 @@
     'results.list': ['Xem danh sách', 'List view'],
     'results.grid': ['Xem dạng lưới', 'Grid view'],
     'results.emptyTitle': ['Chưa có skill khớp với bộ lọc', 'No skills match your filters'],
+    'results.tryQuery': ['Tìm “{query}”', 'Search for “{query}”'],
     'results.emptyHelp': ['Thử từ khóa ngắn hơn như “react”, “docker”, hoặc xóa bộ lọc.', 'Try a shorter query such as “react” or “docker”, or clear your filters.'],
     'results.showAll': ['Xem tất cả skill', 'Show all skills'],
     'results.more': ['Xem tiếp', 'Show more'],
@@ -317,7 +320,17 @@
     const language = new URLSearchParams(search).get('lang');
     return ['vi', 'en'].includes(language) ? language : ['vi', 'en'].includes(preferred) ? preferred : 'vi';
   }
-  function apply(document, language) {
+  function catalogText(key, language, total) {
+    if (!Number.isSafeInteger(total) || total < 1) return translate(key, language);
+    const count = total.toLocaleString(language === 'en' ? 'en-US' : 'vi-VN');
+    return translate(`${key}Count`, language, { count, noun: total === 1 ? 'runbook' : 'runbooks' });
+  }
+  function applyCatalogCount(document, language, total) {
+    for (const element of document.querySelectorAll('[data-i18n-catalog]')) {
+      element.textContent = catalogText(element.getAttribute('data-i18n-catalog'), language, total);
+    }
+  }
+  function apply(document, language, catalogTotal) {
     document.documentElement.lang = language;
     document.title = translate('page.title', language);
     for (const element of document.querySelectorAll('[data-i18n]')) {
@@ -330,8 +343,9 @@
     }
     const locale = document.querySelector('meta[property="og:locale"]');
     if (locale) locale.content = language === 'en' ? 'en_US' : 'vi_VN';
+    applyCatalogCount(document, language, catalogTotal);
   }
-  const api = { messages, translate, resolveLanguage, apply };
+  const api = { messages, translate, resolveLanguage, catalogText, applyCatalogCount, apply };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else globalThis.VASI18n = api;
 })();

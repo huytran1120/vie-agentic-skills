@@ -22,7 +22,19 @@
     { id: 'workflow', label: 'Quy trình & tiện ích', categories: ['workflow', 'productivity', 'automation'] }
   ];
   const recommended = ['ui-ux-pro-max', 'code-review', 'cloudflare-security-audit', 'webapp-testing', 'frontend-design', 'setup-pre-commit', 'impeccable', 'research', 'landing-page-design', 'writing-for-agents', 'web-performance-optimization'];
-
+  const vietnameseTasks = new Map(Object.entries({
+    watch: ['phân tích video', 'phân tích nội dung video', 'tóm tắt video', 'tóm tắt nội dung video', 'chép lời video', 'trích phụ đề video'],
+    'webapp-testing': ['kiểm thử web', 'kiểm thử ứng dụng web', 'kiểm tra giao diện web'],
+    'frontend-design': ['thiết kế frontend', 'thiết kế giao diện web', 'thiết kế giao diện frontend', 'tạo giao diện web'],
+    'docker-expert': ['triển khai docker', 'triển khai ứng dụng bằng docker', 'đóng gói ứng dụng bằng docker'],
+    'code-review': ['kiểm tra pull request', 'rà soát pull request', 'review pull request', 'rà soát mã nguồn'],
+    'systematic-debugging': ['gỡ lỗi', 'tìm nguyên nhân lỗi'],
+    xlsx: ['kiểm tra bảng tính', 'kiểm tra dữ liệu bảng tính', 'đọc bảng tính excel', 'đọc tệp xlsx', 'tạo bảng tính excel'],
+    skillevaluator: ['kiểm tra skill', 'đánh giá skill', 'chấm điểm skill', 'kiểm thử agent skill'],
+    'motion-prompt': ['tìm hiệu ứng chuyển động', 'hiệu ứng chuyển cảnh', 'hiệu ứng canvas 2d'],
+    'research-explainer': ['tạo video giải thích khoa học', 'làm video khoa học'],
+    'claude-awesome-video-creation': ['tạo video hướng dẫn', 'dựng video hướng dẫn', 'tạo video giới thiệu tính năng']
+  }).map(([id, tasks]) => [id, tasks.map(label => ({ label, phrase: normalize(label) }))]));
 
   function normalize(value) {
     return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
@@ -31,38 +43,63 @@
     const group = groups.find(item => item.id === groupId);
     return groupId === 'all' || Boolean(group && group.categories.includes(skill.category));
   }
+  function taskSearchPhrase(query) {
+    return query.trim().replace(/\s+/g, ' ').replace(/^(?:(?:toi|minh) (?:muon|can)|lam sao de|tim skill (?:de|cho)|cach|can) /, '').replace(/[.!?]+$/, '').trim();
+  }
+  function suggestedTask(skills, query) {
+    const phrase = taskSearchPhrase(normalize(query));
+    let best;
+    for (const [id, tasks] of vietnameseTasks) {
+      for (const task of tasks) {
+        if (phrase.startsWith(`${task.phrase} `) && task.phrase.length > (best?.phrase.length ?? 0)
+          && skills.some(skill => skill.id === id)) best = task;
+      }
+    }
+    return best?.label;
+  }
+  function matchesVietnameseTask(query, alias, text) {
+    if (query === alias) return true;
+    if (!query.startsWith(`${alias} `)) return false;
+    const qualifiers = query.slice(alias.length + 1).replace(/^(?:bang|voi|tren|cho) /, '');
+    return qualifiers.split(' ').every(word => text.includes(word));
+  }
+  function searchRank(skill, phrase, words, taskMatch) {
+    const names = [normalize(skill.id), normalize(skill.name)];
+    if (names.includes(phrase)) return 0;
+    if (names.some(name => name.startsWith(phrase))) return 1;
+    if (taskMatch) return 2;
+    if (names.some(name => words.every(word => name.includes(word)))) return 3;
+    const tags = normalize([skill.category, ...(skill.tags || [])].join(' '));
+    return words.every(word => tags.includes(word)) ? 4 : 5;
+  }
   function filterSkills(skills, { query = '', group = 'all', category = 'all', sort = 'recommended', sources = [] } = {}) {
-    const words = normalize(query).trim().split(/\s+/).filter(Boolean);
-    const matches = skills.filter(skill => {
-      if (!matchesGroup(skill, group) || (category !== 'all' && skill.category !== category)) return false;
-      if (sources.length && !sources.some(source => matchesSource(skill, source))) return false;
-      const summaries = i18n.messages[`summary.${skill.id}`] || [];
-      const text = normalize([skill.id, skill.name, skill.description, ...summaries, skill.category, skill.source, skill.source_repo, skill.author, ...(skill.tags || [])].join(' '));
-      return words.every(word => text.includes(word));
-    });
-    return matches.sort((a, b) => {
+    const phrase = normalize(query).trim();
+    const words = phrase.split(/\s+/).filter(Boolean);
+    const taskQuery = taskSearchPhrase(phrase);
+    const matches = [];
+    for (const skill of skills) {
+      if (!matchesGroup(skill, group) || (category !== 'all' && skill.category !== category)) continue;
+      if (sources.length && !sources.some(source => matchesSource(skill, source))) continue;
+      let rank = 0;
+      if (words.length) {
+        const summaries = i18n.messages[`summary.${skill.id}`] || [];
+        const text = normalize([skill.id, skill.name, skill.description, ...summaries, skill.category, skill.source, skill.source_repo, skill.author, ...(skill.tags || [])].join(' '));
+        const taskMatch = vietnameseTasks.get(skill.id)?.some(task => matchesVietnameseTask(taskQuery, task.phrase, text));
+        if (!taskMatch && !words.every(word => text.includes(word))) continue;
+        if (sort === 'recommended') rank = searchRank(skill, phrase, words, taskMatch);
+      }
+      matches.push({ skill, rank });
+    }
+    return matches.sort(({ skill: a, rank: rankA }, { skill: b, rank: rankB }) => {
       if (sort === 'recommended') {
-        if (words.length) {
-          const relevance = skill => {
-            const names = [normalize(skill.id), normalize(skill.name)];
-            const phrase = normalize(query).trim();
-            if (names.includes(phrase)) return 0;
-            if (names.some(name => name.startsWith(phrase))) return 1;
-            if (names.some(name => words.every(word => name.includes(word)))) return 2;
-            const tags = normalize([skill.category, ...(skill.tags || [])].join(' '));
-            if (words.every(word => tags.includes(word))) return 3;
-            return 4;
-          };
-          const difference = relevance(a) - relevance(b);
-          if (difference) return difference;
-        }
+        if (rankA !== rankB) return rankA - rankB;
         const aRank = recommended.indexOf(a.id);
         const bRank = recommended.indexOf(b.id);
         const difference = (aRank < 0 ? recommended.length : aRank) - (bRank < 0 ? recommended.length : bRank);
         if (difference) return difference;
       }
       return a.id.localeCompare(b.id, 'en') * (sort === 'za' ? -1 : 1);
-    });
+    }).map(({ skill }) => skill);
   }
   function shellQuote(value) {
     return /^[a-zA-Z0-9_./-]+$/.test(value) ? value : "'" + value.replace(/'/g, "'\\''") + "'";
@@ -390,6 +427,8 @@
   const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
   const t = (key, values) => i18n.translate(key, state.language, values);
   const count = number => number.toLocaleString(state.language === 'en' ? 'en-US' : 'vi-VN');
+  const catalogTotal = () => state.loaded ? state.skills.length : Number(document.documentElement.dataset.catalogTotal);
+  const catalogLoading = () => i18n.catalogText('catalog.loading', state.language, catalogTotal());
   const groupLabel = group => t(`group.${group.id}`);
   const agentLabel = ([id, label]) => id === 'all' ? t('all') : label;
   const runbookNoun = total => total === 1 ? 'runbook' : 'runbooks';
@@ -447,7 +486,7 @@
   function applyLanguage() {
     const afterInstallationOpen = document.querySelector('#installation-after')?.open;
     const cliOpen = document.querySelector('#cli-installation')?.open;
-    i18n.apply(document, state.language);
+    i18n.apply(document, state.language, catalogTotal());
     syncWebsiteNotice();
     const toggle = byId('language-toggle');
     toggle.textContent = state.language === 'vi' ? 'EN' : 'VI';
@@ -462,7 +501,7 @@
       if (afterInstallationOpen && byId('installation-after')) byId('installation-after').open = true;
       if (cliOpen && byId('cli-installation')) byId('cli-installation').open = true;
     } else {
-      byId('results-status').textContent = t(byId('error-state').hidden ? 'catalog.loading' : 'catalog.error');
+      byId('results-status').textContent = byId('error-state').hidden ? catalogLoading() : t('catalog.error');
     }
     if (byId('filters-dialog').open) renderMobileFilters();
     syncHeroAgent();
@@ -579,6 +618,13 @@
     byId('reset-filters').disabled = !chips.length;
     byId('active-filter-count').hidden = !chips.length; byId('active-filter-count').textContent = chips.length;
     byId('empty-state').hidden = filtered.length !== 0;
+    const suggestion = !filtered.length && state.query ? suggestedTask(state.skills, state.query) : null;
+    const retrySearch = byId('empty-query');
+    retrySearch.hidden = !suggestion;
+    if (suggestion) {
+      retrySearch.setAttribute('data-query', suggestion);
+      retrySearch.textContent = t('results.tryQuery', { query: suggestion });
+    }
     byId('skills-results').classList.toggle('is-grid', state.view === 'grid');
     byId('skills-results').innerHTML = visible.map(skill => `<article class="skill-row" data-skill="${escapeHtml(skill.id)}"><div class="skill-symbol">${icon(skillIcon(skill))}</div><div class="skill-info"><h3><button class="skill-name" data-open-skill="${escapeHtml(skill.id)}">${escapeHtml(skill.id)}</button></h3><p class="skill-description">${escapeHtml(Object.hasOwn(i18n.messages, `summary.${skill.id}`) ? t(`summary.${skill.id}`) : skill.description)}</p><div class="skill-metadata"><div class="skill-tags">${[skill.category, ...(skill.tags || []).filter(tag => tag !== skill.category)].slice(0, 3).map(tag => `<span>${escapeHtml(tag)}</span>`).join('')}</div>${skill.author ? `<span class="skill-author">${escapeHtml(t('skill.source', { author: skill.author }))}${skill.license === 'MIT' ? ' · MIT' : ''}</span>` : ''}</div></div><div class="skill-actions">${quickCopyButton(skill)}<button class="button secondary skill-open" data-open-skill="${escapeHtml(skill.id)}" aria-label="${escapeHtml(t('skill.openLabel', { id: skill.id }))}"><span aria-hidden="true">↗</span>${t('skill.open')}</button></div></article>`).join('');
     byId('pagination-controls').hidden = !visible.length; byId('pagination-status').textContent = t('results.pagination', { visible: count(visible.length), total: count(filtered.length), noun: runbookNoun(filtered.length) });
@@ -694,13 +740,14 @@
   async function loadCatalog() {
     if (loadingPromise) return loadingPromise;
     byId('loading-state').hidden = false; byId('error-state').hidden = true; byId('empty-state').hidden = true;
-    byId('skills-results').setAttribute('aria-busy', 'true'); byId('results-status').textContent = t('catalog.loading');
+    byId('skills-results').setAttribute('aria-busy', 'true'); byId('results-status').textContent = catalogLoading();
     loadingPromise = (async () => {
       try {
         const response = await fetch('./skills.min.json'); if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data = await response.json();
         if (!Array.isArray(data) || !data.length || data.some(skill => !skill || typeof skill.id !== 'string' || !skill.id || typeof skill.category !== 'string' || (skill.tags && (!Array.isArray(skill.tags) || skill.tags.some(tag => typeof tag !== 'string'))))) throw new Error(t('catalog.invalid'));
         data.forEach(skill => skillUrl(skill, skillBase)); state.skills = data; state.loaded = true;
+        i18n.applyCatalogCount(document, state.language, catalogTotal());
         renderNavigation(); renderCategories();
         if (byId('filters-dialog').open) renderMobileFilters();
         validateState(); byId('search-input').value = state.query; renderResults(); revealLibraryFragment();

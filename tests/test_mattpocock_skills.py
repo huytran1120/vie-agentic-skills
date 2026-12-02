@@ -128,7 +128,9 @@ class MattPocockCatalogTests(unittest.TestCase):
         script = (ROOT / "docs/catalog.js").read_text(encoding="utf-8")
         self.assertIn("skill.category", script)
         self.assertIn("counts.set", script)
-        self.assertIn(f"{len(self.index):,}", page)
+        # The homepage total is inserted in build_pages; test_pages_build
+        # checks that a catalog change updates the rendered count.
+        self.assertIn('data-catalog-count="vi"', page)
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         vietnamese_total = f"{len(self.index):,}".replace(",", ".")
         self.assertIn(f"**{vietnamese_total} skill**", readme)

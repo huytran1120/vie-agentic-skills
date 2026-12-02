@@ -155,6 +155,13 @@
       const focusForm = search.closest('form');
       const focusStyle = kw.getComputedStyle(focusForm);
       check(focusForm.matches(':focus-within') && focusStyle.borderTopColor === VASUIContract.rgb(contract.themes[kd.documentElement.dataset.theme || 'light']['--accent']), 'Focused search must expose its accent border');
+      search.value = 'phân tích video bằng xyztest';
+      search.dispatchEvent(new kw.Event('input', { bubbles: true }));
+      const retrySearch = kd.getElementById('empty-query');
+      check(!kd.getElementById('empty-state').hidden && !retrySearch.hidden && retrySearch.textContent.includes('phân tích video'), 'A task with no matching qualifier must offer a shorter Vietnamese query');
+      retrySearch.click();
+      check(search.value === 'phân tích video' && kd.querySelector('#skills-results [data-skill]')?.dataset.skill === 'watch'
+        && kd.activeElement === search, 'Retrying the suggested task must find Watch and return focus to search');
       for (const width of [390, 320]) {
         keyboardFrame.style.width = `${width}px`;
         await wait(80);

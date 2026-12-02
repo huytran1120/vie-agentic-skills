@@ -217,6 +217,13 @@ def installation_manifests(root, revision=None):
     return manifests
 
 
+def render_catalog_counts(source, total):
+    counts = {"vi": f"{total:,}".replace(",", "."), "en": f"{total:,}"}
+    source = source.replace('data-catalog-total="0"', f'data-catalog-total="{total}"')
+    return re.sub(r'(<span data-catalog-count="(vi|en)">)[^<]*(</span>)',
+                  lambda match: match[1] + counts[match[2]] + match[3], source)
+
+
 def build(root=ROOT, revision=None, report=False):
     budget = load_size_budget(root)
     analytics = web_analytics_snippet(root)
@@ -233,6 +240,7 @@ def build(root=ROOT, revision=None, report=False):
     if html.count('data-skill-base=".."') != 1:
         raise ValueError("Missing or ambiguous local skill-root marker")
     html = html.replace('data-skill-base=".."', 'data-skill-base="."')
+    html = render_catalog_counts(html, len(manifests))
     documents = ("README.md", "README_EN.md", "CATALOG.md", "LICENSE")
     for name in documents:
         html = html.replace(f'href="../{name}"', f'href="./{name}"')
@@ -269,10 +277,7 @@ def build(root=ROOT, revision=None, report=False):
                 raise ValueError(f"Missing or invalid guide asset: {page}: {value}")
             version = sha256(asset.read_bytes()).hexdigest()[:12]
             return f'{match.group(1)}="{value}?v={version}"'
-        source = re.sub(r'(<span data-catalog-count="(vi|en)">)[^<]*(</span>)',
-                        lambda match: match.group(1) +
-                        (f"{len(manifests):,}".replace(",", ".") if match.group(2) == "vi"
-                         else f"{len(manifests):,}") + match.group(3), page.read_text())
+        source = render_catalog_counts(page.read_text(), len(manifests))
         source = re.sub(r'(href|src)="([^"?#]+\.(?:css|js))"', version_guide_asset, source)
         page.write_text(inject_web_analytics(source, analytics))
 

@@ -62,6 +62,28 @@ test('search discovers the localized summaries displayed on real skill cards', (
   assert.ok(catalog.filterSkills(skills, { query: 'thiết kế' }).some(skill => skill.id === 'ui-ux-pro-max'));
 });
 
+test('Vietnamese task search surfaces relevant skills with or without accents', () => {
+  const cases = [
+    ['phân tích video', 'watch'],
+    ['tom tat video', 'watch'],
+    ['Mình muốn tóm tắt video YouTube', 'watch'],
+    ['Cách phân tích video bằng FFmpeg?', 'watch'],
+    ['kiểm thử web', 'webapp-testing'],
+    ['thiết kế frontend', 'frontend-design'],
+    ['triển khai Docker', 'docker-expert'],
+    ['kiểm tra pull request', 'code-review'],
+    ['kiểm tra dữ liệu bảng tính', 'xlsx'],
+    ['đánh giá skill', 'skillevaluator'],
+    ['tạo video giải thích khoa học', 'research-explainer']
+  ];
+  for (const [query, expected] of cases) {
+    assert.ok(catalog.filterSkills(skills, { query }).slice(0, 3).some(skill => skill.id === expected), query);
+  }
+  const videoSkill = skills.find(skill => skill.id === 'watch');
+  assert.equal(catalog.filterSkills([videoSkill], { query: 'phân tích video bằng Docker' }).length, 0);
+  assert.equal(catalog.filterSkills([videoSkill], { query: 'tóm tắt video', category: 'security' }).length, 0);
+});
+
 test('group filters use explicit categories and exact category remains available', () => {
   const security = catalog.filterSkills(skills, { group: 'security' });
   assert.equal(security.length, skills.filter(skill => skill.category === 'security').length);
@@ -655,7 +677,6 @@ test('YouTube collection retains its pinned source, standalone install paths and
     assert.deepEqual(state.sources, ['youtube']);
     assert.equal(state.selected, youtube[0].id);
     assert.ok(i18n.translate('collections.youtube', language).startsWith('11 '));
-    assert.ok(i18n.translate('stats.runbooks', language).includes(language === 'vi' ? '4.128' : '4,128'));
   }
   assert.equal(catalog.filterSkills(skills, { sources: ['youtube'], category: 'security' }).length, 0);
   const html = fs.readFileSync(path.join(root, 'docs/index.html'), 'utf8');
@@ -1003,6 +1024,11 @@ test('every interface message and static translation binding supports both langu
   for (const [, key] of html.matchAll(/data-i18n(?:-(?:aria-label|title|placeholder|content|copy-message))?="([^"]+)"/g)) {
     assert.ok(Object.hasOwn(i18n.messages, key), key);
     assert.doesNotThrow(() => i18n.translate(key, 'en'), key);
+  }
+  for (const [, key] of html.matchAll(/data-i18n-catalog="([^"]+)"/g)) {
+    assert.ok(i18n.catalogText(key, 'vi', 1234).includes('1.234'), key);
+    assert.ok(i18n.catalogText(key, 'en', 1234).includes('1,234'), key);
+    assert.doesNotThrow(() => i18n.catalogText(key, 'vi', 0), key);
   }
   assert.ok(html.indexOf('src="./i18n.js"') < html.indexOf('src="./catalog.js"'));
   assert.ok(html.includes('id="language-toggle"'));

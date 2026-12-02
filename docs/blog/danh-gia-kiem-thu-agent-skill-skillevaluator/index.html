@@ -2,33 +2,45 @@
 <html lang="vi" data-theme="light">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Đánh giá và kiểm thử AI Agent Skill chuẩn NVIDIA với SkillEvaluator — VAS</title>
-<meta name="description" content="Hướng dẫn sử dụng skill skillevaluator từ NVIDIA để kiểm thử toàn diện agent skill: từ chấm điểm chất lượng và quét bảo mật tĩnh (Tier 1), chống trùng lặp kiến thức (Tier 2), đến đo lường Skill Lift trong sandbox thực nghiệm (Tier 3).">
+<title>NVIDIA SkillEvaluator: Cách kiểm thử agent skill — VAS</title>
+<meta name="description" content="Dùng NVIDIA SkillEvaluator để kiểm tra SKILL.md, tìm hướng dẫn trùng lặp và đo Skill Lift. Chọn tầng phù hợp và bắt đầu kiểm tra mà không cần khóa API.">
 <meta name="robots" content="index, follow"><meta name="theme-color" content="#f3efea">
 <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/danh-gia-kiem-thu-agent-skill-skillevaluator/">
 <link rel="icon" href="../../assets/brand/vas-icon.png"><link rel="stylesheet" href="../../catalog.css"><link rel="stylesheet" href="../blog.css">
-<meta property="og:type" content="article"><meta property="og:site_name" content="Vie Agentic Skill"><meta property="og:title" content="Đánh giá và kiểm thử AI Agent Skill chuẩn NVIDIA với SkillEvaluator"><meta property="og:description" content="Hướng dẫn sử dụng skill skillevaluator từ NVIDIA để kiểm thử toàn diện agent skill: từ chấm điểm chất lượng và quét bảo mật tĩnh (Tier 1), chống trùng lặp kiến thức (Tier 2), đến đo lường Skill Lift trong sandbox thực nghiệm (Tier 3)."><meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/danh-gia-kiem-thu-agent-skill-skillevaluator/"><meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Đánh giá và kiểm thử AI Agent Skill chuẩn NVIDIA với SkillEvaluator"><meta name="twitter:description" content="Hướng dẫn sử dụng skill skillevaluator từ NVIDIA để kiểm thử toàn diện agent skill: từ chấm điểm chất lượng và quét bảo mật tĩnh (Tier 1), chống trùng lặp kiến thức (Tier 2), đến đo lường Skill Lift trong sandbox thực nghiệm (Tier 3)."><meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/social-preview.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Đánh giá và kiểm thử AI Agent Skill chuẩn NVIDIA với SkillEvaluator","description":"Hướng dẫn sử dụng skill skillevaluator từ NVIDIA để kiểm thử toàn diện agent skill: từ chấm điểm chất lượng và quét bảo mật tĩnh (Tier 1), chống trùng lặp kiến thức (Tier 2), đến đo lường Skill Lift trong sandbox thực nghiệm (Tier 3).","url":"https://vie-agentic-skills.vercel.app/blog/danh-gia-kiem-thu-agent-skill-skillevaluator/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/danh-gia-kiem-thu-agent-skill-skillevaluator/","inLanguage":"vi-VN","datePublished":"2026-11-11","dateModified":"2026-11-11","author":{"@type":"Organization","name":"Vie Agentic Skill"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/social-preview.png"}</script>
+<meta property="og:type" content="article"><meta property="og:site_name" content="Vie Agentic Skill"><meta property="og:title" content="NVIDIA SkillEvaluator: Cách kiểm thử agent skill"><meta property="og:description" content="Dùng NVIDIA SkillEvaluator để kiểm tra SKILL.md, tìm hướng dẫn trùng lặp và đo Skill Lift. Chọn tầng phù hợp và bắt đầu kiểm tra mà không cần khóa API."><meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/danh-gia-kiem-thu-agent-skill-skillevaluator/"><meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="NVIDIA SkillEvaluator: Cách kiểm thử agent skill"><meta name="twitter:description" content="Dùng NVIDIA SkillEvaluator để kiểm tra SKILL.md, tìm hướng dẫn trùng lặp và đo Skill Lift. Chọn tầng phù hợp và bắt đầu kiểm tra mà không cần khóa API."><meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/social-preview.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"NVIDIA SkillEvaluator: Cách kiểm thử agent skill","description":"Dùng NVIDIA SkillEvaluator để kiểm tra SKILL.md, tìm hướng dẫn trùng lặp và đo Skill Lift. Chọn tầng phù hợp và bắt đầu kiểm tra mà không cần khóa API.","url":"https://vie-agentic-skills.vercel.app/blog/danh-gia-kiem-thu-agent-skill-skillevaluator/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/danh-gia-kiem-thu-agent-skill-skillevaluator/","inLanguage":"vi-VN","datePublished":"2026-11-11","dateModified":"2026-12-02","author":{"@type":"Organization","name":"Vie Agentic Skill"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/social-preview.png"}</script>
 <script src="../blog.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
 <header class="site-header guide-header"><div class="shell header-inner"><a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a><nav class="guide-nav" aria-label="Điều hướng"><a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">4.079</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">4,079</span> skills</span></a><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav><div class="header-actions"><button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button><button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button></div></div></header>
-<main id="guide-main" class="shell guide-main" tabindex="-1" data-page-titles='{&quot;vi&quot;: &quot;Đánh giá và kiểm thử AI Agent Skill chuẩn NVIDIA với SkillEvaluator — VAS&quot;, &quot;en&quot;: &quot;Evaluating and Benchmarking AI Agent Skills the NVIDIA Way with SkillEvaluator — VAS&quot;}' data-page-descriptions='{&quot;vi&quot;: &quot;Hướng dẫn sử dụng skill skillevaluator từ NVIDIA để kiểm thử toàn diện agent skill: từ chấm điểm chất lượng và quét bảo mật tĩnh (Tier 1), chống trùng lặp kiến thức (Tier 2), đến đo lường Skill Lift trong sandbox thực nghiệm (Tier 3).&quot;, &quot;en&quot;: &quot;Guide to using the skillevaluator skill by NVIDIA to evaluate agent skills: static quality scoring and security scanning (Tier 1), deduplication (Tier 2), and live sandbox Skill Lift benchmarking (Tier 3).&quot;}'>
+<main id="guide-main" class="shell guide-main" tabindex="-1" data-page-titles='{&quot;vi&quot;: &quot;NVIDIA SkillEvaluator: Cách kiểm thử agent skill — VAS&quot;, &quot;en&quot;: &quot;NVIDIA SkillEvaluator: Test and Benchmark Agent Skills — VAS&quot;}' data-page-descriptions='{&quot;vi&quot;: &quot;Dùng NVIDIA SkillEvaluator để kiểm tra SKILL.md, tìm hướng dẫn trùng lặp và đo Skill Lift. Chọn tầng phù hợp và bắt đầu kiểm tra mà không cần khóa API.&quot;, &quot;en&quot;: &quot;Use NVIDIA SkillEvaluator to check SKILL.md, find overlapping guidance and measure Skill Lift. Choose the right tier and start without an API key.&quot;}'>
 <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
 <header class="guide-heading">
 <p class="guide-eyebrow"><span data-language="vi">Kiểm thử &amp; Đánh giá Agent</span><span data-language="en" hidden>Agent Testing &amp; Benchmarking</span></p>
-<h1><span data-language="vi">Đánh giá và kiểm thử AI Agent Skill chuẩn NVIDIA với SkillEvaluator</span><span data-language="en" hidden>Evaluating and Benchmarking AI Agent Skills the NVIDIA Way with SkillEvaluator</span></h1>
+<h1><span data-language="vi">NVIDIA SkillEvaluator: Cách kiểm thử agent skill</span><span data-language="en" hidden>NVIDIA SkillEvaluator: Test and Benchmark Agent Skills</span></h1>
 <p class="guide-byline"><span data-language="vi">Biên soạn bởi Vie Agentic Skill · Dựa trên runbook trong catalog</span><span data-language="en" hidden>Prepared by Vie Agentic Skill · Based on catalog runbooks</span></p>
 </header>
 <div class="guide-layout">
 <article class="guide-prose">
 <div data-language="vi">
-<p class="guide-lead">Khi kho kỹ năng dành cho AI coding agent phát triển lên hàng nghìn quy trình, câu hỏi quan trọng nhất không còn là "làm sao viết thêm một skill", mà là "làm sao chứng minh skill đó thực sự giúp agent giải quyết bài toán tốt hơn mà không gây xung đột hay rủi ro bảo mật".</p>
+<p class="guide-lead">NVIDIA SkillEvaluator là bộ công cụ dùng để kiểm tra chất lượng của <code>SKILL.md</code>, tìm hướng dẫn trùng lặp và đo xem skill có giúp agent làm tốt hơn trên cùng một bộ tác vụ hay không.</p>
+<h2 id="bat-dau-tier">Nên bắt đầu ở tầng nào?</h2>
+<ul>
+<li><strong>Kiểm tra một skill mới:</strong> Chạy <code>quality-check</code> để rà cấu trúc và xem các điểm cần sửa. Bước này không cần khóa API hay Docker. Sau đó chạy <a href="#tier1-static">Tier 1 với các bộ quét đã thiết lập</a> nếu cần thêm bằng chứng về bảo mật.</li>
+<li><strong>So sánh với catalog hiện có:</strong> Dùng <a href="#tier2-tier3">Tier 2</a> khi cần tìm các phần chỉ dẫn lặp hoặc chồng chéo.</li>
+<li><strong>Đo tác động lên kết quả:</strong> Dùng <a href="#tier2-tier3">Tier 3</a> để chạy cùng bộ tác vụ với hai cấu hình, có và không có skill, rồi so sánh kết quả.</li>
+</ul>
 </div>
 <div data-language="en" hidden>
-<p class="guide-lead">As catalogs of AI coding agent skills expand into thousands of runbooks, the critical challenge shifts from authoring new skills to proving that a skill genuinely improves task outcomes without introducing collisions or security vulnerabilities.</p>
+<p class="guide-lead">NVIDIA SkillEvaluator checks the quality of a <code>SKILL.md</code>, identifies overlapping instructions and measures whether a skill improves agent performance on the same set of tasks.</p>
+<h2 id="choose-a-tier">Which tier should you start with?</h2>
+<ul>
+<li><strong>Check a new skill:</strong> Run <code>quality-check</code> to review structure and see what needs fixing. This step needs no API key or Docker. Run <a href="#tier1-static">Tier 1 with scanners configured</a> when you also need security evidence.</li>
+<li><strong>Compare the skill with your catalog:</strong> Use <a href="#tier2-tier3">Tier 2</a> to find repeated or overlapping guidance.</li>
+<li><strong>Measure the impact:</strong> Use <a href="#tier2-tier3">Tier 3</a> to run the same tasks with and without the skill and compare results.</li>
+</ul>
 </div>
 <nav class="guide-toc" aria-label="Mục lục bài viết">
 <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
@@ -131,7 +143,7 @@
 
 <h2 id="tier1-static"><span data-language="vi">3. Tier 1: Kiểm tra tĩnh, quét bảo mật không cần API Key</span><span data-language="en" hidden>3. Tier 1: Static Quality, Security, and Keyless Scanning</span></h2>
 <div data-language="vi">
-<p>Một điểm xuất sắc của SkillEvaluator là bạn có thể thực hiện kiểm định Tier 1 hoàn toàn không cần tài khoản hay khóa API trả phí. Lệnh <code>quality-check</code> phân tích cấu trúc tài liệu của <code>SKILL.md</code> theo các tiêu chí khách quan:</p>
+<p>Lệnh <code>quality-check</code> phân tích cấu trúc của <code>SKILL.md</code> theo các tiêu chí dưới đây. Khi chạy Tier 1 với <code>--no-llm</code>, bạn vẫn cần chuẩn bị bộ quét cho phiên bản đang dùng. Nếu một bộ quét không chạy được, báo cáo ghi <code>INCOMPLETE</code>. Xem <a href="https://github.com/NVIDIA/SkillEvaluator#quickstart">hướng dẫn khởi động của NVIDIA</a> để kiểm tra các yêu cầu.</p>
 <ul>
 <li>Có đầy đủ các phần bắt buộc như <code>## Prerequisites</code>, <code>## Limitations</code>, <code>## Troubleshooting</code> không?</li>
 <li>Phần <code>description</code> có nêu rõ tác vụ cụ thể hay chỉ nhồi nhét từ khóa quảng cáo?</li>
@@ -154,7 +166,7 @@ skillevaluator validate ./skills/my-skill --tiers 1 -r json,markdown,sarif -o ./
 </div>
 </div>
 <div data-language="en" hidden>
-<p>A major advantage of SkillEvaluator is that Tier 1 validation runs entirely offline without paid API accounts. The <code>quality-check</code> command scores <code>SKILL.md</code> against objective structural criteria:</p>
+<p>The <code>quality-check</code> command scores <code>SKILL.md</code> against the structural criteria below. Tier 1 with <code>--no-llm</code> still requires scanners for your installed release. If a scanner cannot run, the report marks the check <code>INCOMPLETE</code>. See the <a href="https://github.com/NVIDIA/SkillEvaluator#quickstart">NVIDIA quickstart</a> for setup requirements.</p>
 <ul>
 <li>Presence of mandatory sections including <code>## Prerequisites</code>, <code>## Limitations</code>, and <code>## Troubleshooting</code>.</li>
 <li>Whether the frontmatter <code>description</code> defines clear task boundaries rather than speculative keyword stuffing.</li>

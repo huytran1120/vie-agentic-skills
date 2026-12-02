@@ -136,6 +136,34 @@ class PagesBuildTests(unittest.TestCase):
             PAGES.build(root, revision=REVISION)
             self.assertNotEqual(first, (output / "blog/example/index.html").read_text())
 
+    def test_homepage_uses_the_catalog_total_for_hero_loading_and_footer(self):
+        with tempfile.TemporaryDirectory(prefix="vie-catalog-count-") as temp:
+            root = Path(temp)
+            self.fixture(root)
+            template = (ROOT / "docs/index.html").read_text()
+            (root / "docs/index.html").write_text(template)
+            index_path = root / "skills_index.json"
+            skills = json.loads(index_path.read_text())
+
+            def assert_count():
+                output = PAGES.build(root, revision=REVISION)
+                html = (output / "index.html").read_text()
+                count = len(skills)
+                marker = f'<span data-catalog-count="vi">{count}</span>'
+                self.assertIn(f'data-catalog-total="{count}"', html)
+                self.assertIn(f"Thư viện {marker} skill kỹ thuật", html)
+                self.assertIn(f"Đang tải {marker} runbook", html)
+                self.assertIn(f"Kho {marker} runbook", html)
+                self.assertEqual((root / "docs/index.html").read_text(), template)
+
+            assert_count()
+            skill = root / "skills/third"
+            skill.mkdir()
+            (skill / "SKILL.md").write_text("Third skill")
+            skills.append({"id": "third", "path": "skills/third"})
+            index_path.write_text(json.dumps(skills))
+            assert_count()
+
     def test_size_budget_boundaries_and_actionable_reports(self):
         with tempfile.TemporaryDirectory(prefix="vie-size-budget-") as temp:
             output = Path(temp)

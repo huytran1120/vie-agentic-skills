@@ -3,10 +3,44 @@
   const main = document.getElementById('guide-main');
   const toggle = document.getElementById('blog-language');
   const theme = document.getElementById('blog-theme');
+  const cleanGuide = main.hasAttribute('data-clean-guide-url');
+  const cleanLink = '[data-clean-guide-link]';
+  const contextKey = 'vas-guide-context';
+  const agents = ['antigravity', 'codex', 'claude', 'cursor', 'windsurf', 'cline', 'copilot', 'all'];
+  const params = new URLSearchParams(location.search);
+  function savedContext() {
+    if (history.state?.vasGuide) return history.state.vasGuide;
+    for (const storage of ['sessionStorage', 'localStorage']) {
+      try {
+        const context = window[storage].getItem(contextKey);
+        if (context) return JSON.parse(context);
+      } catch (_) { /* Storage can be unavailable. */ }
+    }
+    return null;
+  }
+  const context = cleanGuide ? savedContext() : null;
   let saved;
   try { saved = localStorage.getItem('vas-language'); } catch (_) { /* Private storage can be unavailable. */ }
-  let language = new URLSearchParams(location.search).get('lang') || saved;
+  let language = params.get('lang') || context?.language || saved;
   language = language === 'en' ? 'en' : 'vi';
+  const agent = [params.get('agent'), context?.agent].find(value => agents.includes(value));
+  function rememberGuideContext() {
+    if (!cleanGuide && !document.querySelector(cleanLink)) return;
+    const current = { language, agent };
+    for (const storage of ['sessionStorage', 'localStorage']) {
+      try { window[storage].setItem(contextKey, JSON.stringify(current)); }
+      catch (_) { /* Explicit URL context still works without storage. */ }
+    }
+    if (cleanGuide) {
+      const url = new URL(location.href);
+      url.searchParams.delete('lang');
+      url.searchParams.delete('agent');
+      const previous = history.state?.vasGuide;
+      if (url.href !== location.href || previous?.language !== language || previous?.agent !== agent) {
+        history.replaceState({ ...history.state, vasGuide: current }, '', url);
+      }
+    }
+  }
   function applyLanguage() {
     document.documentElement.lang = language;
     document.querySelectorAll('[data-language]').forEach(node => { node.hidden = node.dataset.language !== language; });
@@ -22,21 +56,23 @@
     const companion = document.querySelector('.guide-companion');
     if (companion) companion.setAttribute('aria-label', language === 'vi' ? 'Skill liên quan' : 'Related skill');
     theme.setAttribute('aria-label', language === 'vi' ? (document.documentElement.dataset.theme === 'dark' ? 'Bật giao diện sáng' : 'Bật giao diện tối') : (document.documentElement.dataset.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'));
-    const agent = new URLSearchParams(location.search).get('agent');
-    const validAgent = ['antigravity', 'codex', 'claude', 'cursor', 'windsurf', 'cline', 'copilot', 'all'].includes(agent);
     document.querySelectorAll('[data-home], [data-catalog-skill], [data-blog], [data-guide-link]').forEach(link => {
+      if (link.matches(cleanLink)) return;
       const url = new URL(link.getAttribute('href'), location.href);
       url.searchParams.set('lang', language);
-      if (validAgent) url.searchParams.set('agent', agent);
+      if (agent) url.searchParams.set('agent', agent);
       link.href = url.href;
     });
+    rememberGuideContext();
   }
   toggle.addEventListener('click', () => {
     language = language === 'vi' ? 'en' : 'vi';
     try { localStorage.setItem('vas-language', language); } catch (_) { /* Keep in-page switching available. */ }
-    const url = new URL(location.href);
-    url.searchParams.set('lang', language);
-    history.replaceState(null, '', url);
+    if (!cleanGuide) {
+      const url = new URL(location.href);
+      url.searchParams.set('lang', language);
+      history.replaceState(history.state, '', url);
+    }
     applyLanguage();
   });
   theme.addEventListener('click', () => {
@@ -45,5 +81,6 @@
     theme.setAttribute('aria-pressed', String(dark));
     applyLanguage();
   });
+  window.addEventListener('pageshow', rememberGuideContext);
   applyLanguage();
 }());
