@@ -54,6 +54,7 @@ SLUGS = (
     "dong-goi-docker-chuan-production-voi-ai-agent",
     "toi-uu-truy-van-bigquery-sql-voi-ai-agent",
     "xu-ly-video-va-am-thanh-tu-dong-voi-ffmpeg-va-ai",
+    "10-anthropic-agent-skills-quan-trong-nhat",
 )
 LINKED_SKILLS = {
     "webapp-testing",
