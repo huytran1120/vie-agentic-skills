@@ -50,6 +50,10 @@ SLUGS = (
     "tu-vibe-coder-den-agentic-engineer",
     "quy-trinh-motion-graphics-va-blender-5-bang-ai-agent",
     "thiet-ke-ui-voi-ai-10-repo-github",
+    "ra-soat-bao-mat-cloudflare-voi-ai-agent",
+    "dong-goi-docker-chuan-production-voi-ai-agent",
+    "toi-uu-truy-van-bigquery-sql-voi-ai-agent",
+    "xu-ly-video-va-am-thanh-tu-dong-voi-ffmpeg-va-ai",
 )
 LINKED_SKILLS = {
     "webapp-testing",

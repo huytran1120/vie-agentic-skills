@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tối ưu truy vấn BigQuery SQL với AI Agent: Giảm chi phí quét dữ liệu — VAS</title>
+  <meta name="description" content="Chiến lược tối ưu truy vấn BigQuery SQL cùng AI agent: phân vùng partitioning, phân cụm clustering, tránh SELECT * và phân tích Execution Plan để tiết kiệm chi phí.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/toi-uu-truy-van-bigquery-sql-voi-ai-agent/">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Tối ưu truy vấn BigQuery SQL với AI Agent: Giảm chi phí quét dữ liệu">
+  <meta property="og:description" content="Chiến lược tối ưu truy vấn BigQuery SQL cùng AI agent: phân vùng partitioning, phân cụm clustering, tránh SELECT * và phân tích Execution Plan để tiết kiệm chi phí.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/toi-uu-truy-van-bigquery-sql-voi-ai-agent/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tối ưu truy vấn BigQuery SQL với AI Agent: Giảm chi phí quét dữ liệu">
+  <meta name="twitter:description" content="Chiến lược tối ưu truy vấn BigQuery SQL cùng AI agent: phân vùng partitioning, phân cụm clustering, tránh SELECT * và phân tích Execution Plan để tiết kiệm chi phí.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/social-preview.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Tối ưu truy vấn BigQuery SQL với AI Agent: Giảm chi phí quét dữ liệu","description":"Chiến lược tối ưu truy vấn BigQuery SQL cùng AI agent: phân vùng partitioning, phân cụm clustering, tránh SELECT * và phân tích Execution Plan để tiết kiệm chi phí.","url":"https://vie-agentic-skills.vercel.app/blog/toi-uu-truy-van-bigquery-sql-voi-ai-agent/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/toi-uu-truy-van-bigquery-sql-voi-ai-agent/","inLanguage":["vi","en"],"datePublished":"2026-12-03","dateModified":"2026-12-03","author":{"@type":"Organization","name":"Vie Agentic Skill"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/social-preview.png"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">4.159</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">4,159</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1" data-page-titles='{"vi":"Tối ưu truy vấn BigQuery SQL với AI Agent: Giảm chi phí quét dữ liệu — VAS","en":"BigQuery SQL Optimization with AI Agents: Reducing Data Scan Costs — VAS"}' data-page-descriptions='{"vi":"Chiến lược tối ưu truy vấn BigQuery SQL cùng AI agent: phân vùng partitioning, phân cụm clustering, tránh SELECT * và phân tích Execution Plan để tiết kiệm chi phí.","en":"Strategic BigQuery SQL query optimization with AI agents: table partitioning, clustering, avoiding SELECT *, and execution plan analysis to reduce data scan costs."}'>
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Dữ liệu &amp; BigQuery</span><span data-language="en" hidden>Data &amp; BigQuery</span></p>
+    <h1><span data-language="vi">Tối ưu truy vấn BigQuery SQL với AI Agent: Giảm chi phí quét dữ liệu</span><span data-language="en" hidden>BigQuery SQL Optimization with AI Agents: Reducing Data Scan Costs</span></h1>
+    <p class="guide-byline"><span data-language="vi">Biên soạn bởi Vie Agentic Skill</span><span data-language="en" hidden>Prepared by Vie Agentic Skill</span></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <p class="guide-lead" data-language="vi">Google BigQuery tính tiền chủ yếu dựa trên số lượng byte dữ liệu mà mỗi câu lệnh SQL phải quét qua (scanned bytes). Một câu truy vấn bất cẩn chứa <code>SELECT *</code> hoặc thiếu điều kiện lọc theo phân vùng ngày (partition filter) có thể quét hàng trăm gigabyte đến terabyte dữ liệu, tiêu tốn ngân sách công ty trong chớp mắt. Kết hợp AI agent cùng skill <a data-catalog-skill="bigquery-sql" href="../../?lang=vi&amp;skill=bigquery-sql&amp;agent=codex">bigquery-sql</a> giúp lập trình viên tự động rà soát, viết lại SQL tối ưu và kiểm tra trước dung lượng quét (dry run) trước khi nhấn chạy.</p>
+      <p class="guide-lead" data-language="en" hidden>Google BigQuery pricing primarily revolves around total bytes processed per SQL query. An unoptimized query executing <code>SELECT *</code> without partition filters can scan hundreds of gigabytes or terabytes within seconds, incurring substantial cloud bills. Pairing your AI coding agent with the <a data-catalog-skill="bigquery-sql" href="../../?lang=en&amp;skill=bigquery-sql&amp;agent=codex">bigquery-sql</a> skill lets developers systematically refactor inefficient queries, enforce dry-run validations, and slash processed data footprints.</p>
+
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#column-projection"><span data-language="vi">1. Loại bỏ SELECT * và chỉ chiếu cột cần thiết</span><span data-language="en" hidden>1. Eliminate SELECT * and Project Only Needed Columns</span></a></li>
+          <li><a href="#partitioning-clustering"><span data-language="vi">2. Tận dụng Partitioning và Clustering</span><span data-language="en" hidden>2. Leverage Table Partitioning and Clustering</span></a></li>
+          <li><a href="#join-optimization"><span data-language="vi">3. Tối ưu phép nối bảng (JOIN) và Window Functions</span><span data-language="en" hidden>3. Optimize JOIN Strategies and Window Functions</span></a></li>
+          <li><a href="#dry-run-workflow"><span data-language="vi">4. Quy trình chạy thử Dry Run an toàn</span><span data-language="en" hidden>4. Safe Dry Run Validation Workflow</span></a></li>
+          <li><a href="#install-bigquery"><span data-language="vi">Cài đặt skill vào dự án</span><span data-language="en" hidden>Install the skill into your project</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="column-projection"><span data-language="vi">1. Loại bỏ SELECT * và chỉ chiếu cột cần thiết</span><span data-language="en" hidden>1. Eliminate SELECT * and Project Only Needed Columns</span></h2>
+      <div data-language="vi">
+        <p>BigQuery là cơ sở dữ liệu định dạng cột (columnar storage). Khác với MySQL hay PostgreSQL truyền thống lưu theo hàng, BigQuery chỉ đọc và tính tiền đúng những cột được chỉ định trong mệnh đề <code>SELECT</code>. Khi bạn viết <code>SELECT *</code> hoặc dùng <code>LIMIT 10</code>, BigQuery vẫn buộc phải quét qua toàn bộ dữ liệu của tất cả các cột trong bảng trước khi trả về kết quả.</p>
+        <p>Quy tắc đầu tiên khi làm việc với AI agent là yêu cầu agent đối chiếu bảng schema và chỉ liệt kê chính xác các trường dữ liệu cần thiết:</p>
+        <pre><code>-- KÉM: Quét 100% dung lượng tất cả các cột của bảng 500GB
+SELECT * FROM `my_project.analytics.events`
+WHERE event_date = '2026-12-01' LIMIT 100;
+
+-- TỐI ƯU: Chỉ quét đúng 3 cột cần tính toán (giảm >90% chi phí)
+SELECT
+  user_id,
+  event_name,
+  event_timestamp
+FROM `my_project.analytics.events`
+WHERE event_date = '2026-12-01';</code></pre>
+      </div>
+      <div data-language="en" hidden>
+        <p>BigQuery uses columnar data storage. Unlike row-oriented databases like MySQL or PostgreSQL, BigQuery reads and bills strictly for the columns specified in the <code>SELECT</code> clause. Running <code>SELECT *</code> alongside <code>LIMIT 10</code> still forces BigQuery to scan full columnar data across the entire table before truncating.</p>
+        <p>The primary rule when prompting AI assistants is requiring explicit column projections aligned with table schemas:</p>
+        <pre><code>-- ANTI-PATTERN: Scans 100% of bytes across all columns in a 500GB table
+SELECT * FROM `my_project.analytics.events`
+WHERE event_date = '2026-12-01' LIMIT 100;
+
+-- OPTIMIZED: Scans only three target columns (cutting costs by &gt;90%)
+SELECT
+  user_id,
+  event_name,
+  event_timestamp
+FROM `my_project.analytics.events`
+WHERE event_date = '2026-12-01';</code></pre>
+      </div>
+
+      <h2 id="partitioning-clustering"><span data-language="vi">2. Tận dụng Partitioning và Clustering</span><span data-language="en" hidden>2. Leverage Table Partitioning and Clustering</span></h2>
+      <div data-language="vi">
+        <p>Phân vùng bảng (Partitioning) chia dữ liệu thành các khối theo thời gian (ví dụ ngày phát sinh sự kiện <code>_PARTITIONDATE</code>). Khi câu lệnh SQL có điều kiện lọc theo phân vùng trong mệnh đề <code>WHERE</code>, BigQuery sẽ tự động bỏ qua toàn bộ các phân vùng không liên quan (partition pruning).</p>
+        <p>Phân cụm (Clustering) sắp xếp dữ liệu nội bộ trong từng phân vùng theo các cột thường xuyên lọc như <code>country_code</code> hoặc <code>user_tier</code>. Kết hợp cả hai kỹ thuật giúp giảm dung lượng quét từ hàng terabyte xuống còn vài chục megabyte:</p>
+        <pre><code>-- Tận dụng Partitioning và Clustering
+SELECT
+  user_id,
+  COUNT(event_id) AS total_events
+FROM `my_project.analytics.events_clustered`
+WHERE event_date BETWEEN '2026-12-01' AND '2026-12-03'
+  AND country_code = 'VN'
+GROUP BY user_id;</code></pre>
+      </div>
+      <div data-language="en" hidden>
+        <p>Table partitioning splits tables into discreet segments based on date or timestamp columns. When queries include partition filters within <code>WHERE</code> clauses, BigQuery performs partition pruning, discarding unrelated dates entirely.</p>
+        <p>Clustering organizes data blocks inside partitions by frequently queried keys such as <code>country_code</code> or <code>user_tier</code>. Combining partitioning with clustering reduces scanned data volume from terabytes to megabytes:</p>
+        <pre><code>-- Utilizing partition pruning and clustered index scans
+SELECT
+  user_id,
+  COUNT(event_id) AS total_events
+FROM `my_project.analytics.events_clustered`
+WHERE event_date BETWEEN '2026-12-01' AND '2026-12-03'
+  AND country_code = 'VN'
+GROUP BY user_id;</code></pre>
+      </div>
+
+      <h2 id="join-optimization"><span data-language="vi">3. Tối ưu phép nối bảng (JOIN) và Window Functions</span><span data-language="en" hidden>3. Optimize JOIN Strategies and Window Functions</span></h2>
+      <div data-language="vi">
+        <p>Khi thực hiện phép nối giữa hai bảng dữ liệu lớn, thứ tự đặt bảng trong mệnh đề <code>FROM</code> và <code>JOIN</code> ảnh hưởng trực tiếp đến hiệu năng:</p>
+        <ul>
+          <li><strong>Đặt bảng lớn trước:</strong> Đặt bảng có số lượng bản ghi lớn nhất ở mệnh đề <code>FROM</code> đầu tiên, và nối với bảng nhỏ hơn ở phía sau. BigQuery sẽ broadcast bảng nhỏ đến các worker nodes để xử lý song song.</li>
+          <li><strong>Lọc trước khi JOIN:</strong> Không JOIN hai bảng khổng lồ rồi mới lọc <code>WHERE</code>. Hãy dùng Subquery hoặc Common Table Expressions (CTE) có điều kiện lọc trước để giảm số dòng cần trộn.</li>
+          <li><strong>Tránh JOIN trên chuỗi dài:</strong> Nên ưu tiên JOIN trên các khóa định danh kiểu số nguyên (INT64) hoặc hash thay vì các chuỗi URL hoặc văn bản tự do.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <p>When joining multiple large datasets, table ordering and pre-filtering dictate memory usage and slot allocation:</p>
+        <ul>
+          <li><strong>Position the Largest Table First:</strong> Place the largest dataset immediately following <code>FROM</code>, joining smaller dimension tables subsequently. BigQuery broadcasts smaller tables across compute workers for distributed execution.</li>
+          <li><strong>Filter Before Joining:</strong> Never join raw unpruned tables. Use subqueries or Common Table Expressions (CTEs) containing partition filters before executing joins.</li>
+          <li><strong>Join on Numeric Keys:</strong> Prefer INT64 identifiers or hash digests over string URLs and descriptive text fields.</li>
+        </ul>
+      </div>
+
+      <h2 id="dry-run-workflow"><span data-language="vi">4. Quy trình chạy thử Dry Run an toàn</span><span data-language="en" hidden>4. Safe Dry Run Validation Workflow</span></h2>
+      <div data-language="vi">
+        <p>Để đảm bảo không bao giờ phát sinh chi phí bất ngờ, skill <a data-catalog-skill="bigquery-sql" href="../../?lang=vi&amp;skill=bigquery-sql&amp;agent=codex">bigquery-sql</a> hướng dẫn AI agent luôn thực hiện lệnh Dry Run thông qua Google Cloud CLI hoặc thư viện client trước khi gửi lệnh thực thi thật:</p>
+        <pre><code># Kiểm tra trước dung lượng quét (dry run hoàn toàn miễn phí)
+bq query \
+  --use_legacy_sql=false \
+  --dry_run \
+  "SELECT user_id FROM \`my_project.analytics.events\` WHERE event_date = '2026-12-01'"</code></pre>
+        <p>Lệnh dry run sẽ trả về dòng thông báo: <em>"Query will process 2.4 GB when run."</em> Nếu con số vượt quá hạn mức cho phép của dự án (ví dụ > 50 GB cho một truy vấn ad-hoc), agent sẽ dừng lại và đề xuất phương án tối ưu lại điều kiện lọc.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>To eliminate budget surprises, the <a data-catalog-skill="bigquery-sql" href="../../?lang=en&amp;skill=bigquery-sql&amp;agent=codex">bigquery-sql</a> playbook enforces dry-run validations before submitting production queries:</p>
+        <pre><code># Inspect estimated bytes processed without incurring costs
+bq query \
+  --use_legacy_sql=false \
+  --dry_run \
+  "SELECT user_id FROM \`my_project.analytics.events\` WHERE event_date = '2026-12-01'"</code></pre>
+        <p>The command returns: <em>"Query will process 2.4 GB when run."</em> If the projection exceeds team budget boundaries (e.g., > 50 GB for ad-hoc exploration), the agent halts execution and refines query filters.</p>
+      </div>
+
+      <h2 id="install-bigquery"><span data-language="vi">Cài đặt skill vào dự án</span><span data-language="en" hidden>Install the skill into your project</span></h2>
+      <div data-language="vi">
+        <p>Cài đặt skill <a data-catalog-skill="bigquery-sql" href="../../?lang=vi&amp;skill=bigquery-sql&amp;agent=codex">bigquery-sql</a> vào agent để hỗ trợ viết và rà soát SQL:</p>
+        <pre><code># Cài đặt cho Antigravity hoặc OpenAI Codex
+./vas install bigquery-sql --target workspace --mode copy
+
+# Cài đặt cho Claude Code
+./vas install bigquery-sql --target claude --mode copy</code></pre>
+        <p>Sau đó dán truy vấn SQL của bạn và yêu cầu: <em>"Phân tích câu lệnh SQL này, kiểm tra partition filter và tối ưu hóa để giảm dung lượng scanned bytes."</em></p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Install the <a data-catalog-skill="bigquery-sql" href="../../?lang=en&amp;skill=bigquery-sql&amp;agent=codex">bigquery-sql</a> skill into your workspace:</p>
+        <pre><code># Install for Antigravity or OpenAI Codex
+./vas install bigquery-sql --target workspace --mode copy
+
+# Install for Claude Code
+./vas install bigquery-sql --target claude --mode copy</code></pre>
+        <p>Then paste your SQL and instruct your agent: <em>"Analyze this query, enforce partition pruning, and optimize column projections to reduce data scan costs."</em></p>
+      </div>
+    </article>
+
+    <aside class="guide-companion" aria-label="Skill liên quan">
+      <p class="guide-eyebrow"><span data-language="vi">Tối ưu dữ liệu</span><span data-language="en" hidden>Data optimization</span></p>
+      <h2><a data-catalog-skill="bigquery-sql" href="../../?lang=vi&amp;skill=bigquery-sql&amp;agent=codex">bigquery-sql</a></h2>
+      <p><span data-language="vi">Cẩm nang thiết kế truy vấn BigQuery chuẩn hóa, phân tích execution plan và tối ưu chi phí quét dữ liệu.</span><span data-language="en" hidden>BigQuery query design playbooks, execution plan diagnosis, and scanned bytes reduction tactics.</span></p>
+      <a class="button primary" data-catalog-skill="bigquery-sql" href="../../?lang=vi&amp;skill=bigquery-sql&amp;agent=codex"><span data-language="vi">Xem skill và cài đặt →</span><span data-language="en" hidden>Read skill and install →</span></a>
+      <a class="text-link" href="#dry-run-workflow"><span data-language="vi">Xem lệnh kiểm tra Dry Run ↓</span><span data-language="en" hidden>Jump to Dry Run verification ↓</span></a>
+    </aside>
+  </div>
+
+  <section class="guide-related" aria-labelledby="related-title">
+    <h2 id="related-title"><span data-language="vi">Đọc tiếp</span><span data-language="en" hidden>Read next</span></h2>
+    <div class="guide-related-links">
+      <a href="../van-hanh-google-cloud-an-toan-gcloud-cli/" data-guide-link><span data-language="vi">Vận hành Google Cloud an toàn qua gcloud CLI</span><span data-language="en" hidden>Safe Google Cloud operations with gcloud CLI</span></a>
+      <a href="../ghi-json-an-toan-nhieu-tien-trinh-python/" data-guide-link><span data-language="vi">Ghi JSON an toàn đa tiến trình trong Python</span><span data-language="en" hidden>Safe multi-process JSON writing in Python</span></a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body>
+</html>
