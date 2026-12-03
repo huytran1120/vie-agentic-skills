@@ -103,17 +103,31 @@ ffmpeg -i input.mov -c:v libx264 -crf 23 -preset medium \
       <h2 id="audio-loudness"><span data-language="vi">3. Chuẩn hóa âm lượng EBU R128 cho Podcast</span><span data-language="en" hidden>3. EBU R128 Audio Loudness Normalization</span></h2>
       <div data-language="vi">
         <p>Âm lượng không đều giữa các đoạn đối thoại hoặc tiếng rè, tiếng nổ quá lớn (clipping) là lỗi thường gặp ở các podcast hay video khóa học. Tiêu chuẩn quốc tế <strong>EBU R128</strong> (hoặc ITU-R BS.1770) đo lường độ lớn cảm nhận thực tế của tai người (LUFS) thay vì chỉ đo đỉnh âm lượng đơn thuần (peak).</p>
-        <p>FFmpeg hỗ trợ bộ lọc <code>loudnorm</code> hai lượt (two-pass) để tự động cân bằng âm thanh về chuẩn phát hành trực tuyến (-16 LUFS cho podcast hoặc -14 LUFS cho YouTube):</p>
-        <pre><code># Chuẩn hóa âm thanh video về chuẩn -16 LUFS
+        <p>Với nhu cầu nhanh thông thường, bạn có thể chạy bộ lọc <code>loudnorm</code> một lượt (single-pass) để cân bằng âm thanh về chuẩn -16 LUFS cho podcast (hoặc -14 LUFS cho YouTube):</p>
+        <pre><code># Chuẩn hóa âm lượng một lượt (nhanh)
 ffmpeg -i input.mp4 -af loudnorm=I=-16:LRA=11:TP=-1.5 \
   -c:v copy -c:a aac -b:a 192k output-normalized.mp4</code></pre>
+        <p>Với các bản thu chuyên nghiệp cần độ chính xác cao, hãy áp dụng quy trình hai lượt (two-pass): lượt 1 đo đạc phân tích và xuất JSON chỉ số (<code>print_format=json</code>), lượt 2 điền các giá trị đo được (<code>measured_I</code>, <code>measured_LRA</code>, <code>measured_TP</code>, <code>measured_thresh</code>) để chuẩn hóa âm thanh mượt mà mà không làm biến dạng dải động.</p>
+        <pre><code># Lượt 1: Đo đạc thông số âm lượng (không tạo tệp video mới)
+ffmpeg -i input.mp4 -af loudnorm=I=-16:LRA=11:TP=-1.5:print_format=json -f null -
+
+# Lượt 2: Áp dụng các giá trị đo được từ lượt 1
+ffmpeg -i input.mp4 -af loudnorm=I=-16:LRA=11:TP=-1.5:measured_I=-18.2:measured_LRA=7.1:measured_TP=-0.8:measured_thresh=-28.5:offset=0.2 \
+  -c:v copy -c:a aac -b:a 192k output-master.mp4</code></pre>
       </div>
       <div data-language="en" hidden>
         <p>Uneven speech levels and acoustic clipping mar video tutorials and podcasts. The <strong>EBU R128</strong> (and ITU-R BS.1770) broadcasting standards measure perceptual integrated loudness (LUFS) rather than simple peak voltages.</p>
-        <p>FFmpeg provides the <code>loudnorm</code> filter to automatically calibrate sound dynamics to standard platform distribution targets (-16 LUFS for podcasts, -14 LUFS for YouTube):</p>
-        <pre><code># Calibrate video audio to -16 LUFS podcast standard
+        <p>For quick turnaround, execute a single-pass <code>loudnorm</code> filter targeting -16 LUFS for podcasts (or -14 LUFS for YouTube):</p>
+        <pre><code># Single-pass loudness normalization (quick)
 ffmpeg -i input.mp4 -af loudnorm=I=-16:LRA=11:TP=-1.5 \
   -c:v copy -c:a aac -b:a 192k output-normalized.mp4</code></pre>
+        <p>For broadcast-grade precision, employ a two-pass workflow: Pass 1 measures audio dynamics outputting JSON metadata (<code>print_format=json</code>), and Pass 2 injects the measured values (<code>measured_I</code>, <code>measured_LRA</code>, <code>measured_TP</code>, <code>measured_thresh</code>) for distortion-free dynamic range control.</p>
+        <pre><code># Pass 1: Measure loudness statistics (outputs JSON to terminal)
+ffmpeg -i input.mp4 -af loudnorm=I=-16:LRA=11:TP=-1.5:print_format=json -f null -
+
+# Pass 2: Apply measured values from Pass 1
+ffmpeg -i input.mp4 -af loudnorm=I=-16:LRA=11:TP=-1.5:measured_I=-18.2:measured_LRA=7.1:measured_TP=-0.8:measured_thresh=-28.5:offset=0.2 \
+  -c:v copy -c:a aac -b:a 192k output-master.mp4</code></pre>
       </div>
 
       <h2 id="keyframes-thumbnails"><span data-language="vi">4. Trích xuất ảnh bìa và tạo ảnh GIF động</span><span data-language="en" hidden>4. Thumbnail Extraction and Optimized Animated GIFs</span></h2>

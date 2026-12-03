@@ -83,8 +83,8 @@
       <h2 id="multi-stage"><span data-language="vi">1. Triển khai Multi-stage Build</span><span data-language="en" hidden>1. Implement Multi-stage Builds</span></h2>
       <div data-language="vi">
         <p>Nguyên tắc cốt lõi của Multi-stage Build là chia quá trình đóng gói thành hai hoặc nhiều giai đoạn riêng biệt: giai đoạn dựng (builder) chịu trách nhiệm tải dependencies và compile, còn giai đoạn chạy (runner) chỉ sao chép các tệp thực thi cuối cùng sang một image siêu nhẹ.</p>
-        <p>Dưới đây là mẫu Dockerfile cho ứng dụng Node.js/Next.js hoặc Go được tối ưu hóa cùng skill <a data-catalog-skill="docker-expert" href="../../?lang=vi&amp;skill=docker-expert&amp;agent=codex">docker-expert</a>:</p>
-        <pre><code># Giai đoạn 1: Build & Compile
+        <p>Dưới đây là mẫu Dockerfile multi-stage chuẩn cho các dịch vụ Node.js / TypeScript (như Express, Fastify, NestJS) biên dịch xuất ra thư mục <code>dist/index.js</code>, được tối ưu hóa cùng skill <a data-catalog-skill="docker-expert" href="../../?lang=vi&amp;skill=docker-expert&amp;agent=codex">docker-expert</a>:</p>
+        <pre><code># Giai đoạn 1: Build &amp; Compile (Node.js/TypeScript)
 FROM node:20-alpine AS builder
 WORKDIR /app
 COPY package*.json ./
@@ -103,11 +103,12 @@ COPY --from=builder --chown=appuser:appgroup /app/dist ./dist
 USER appuser
 EXPOSE 3000
 CMD ["node", "dist/index.js"]</code></pre>
+        <p><em>Lưu ý cho các framework khác:</em> Với Next.js, hãy bật <code>output: 'standalone'</code> trong <code>next.config.js</code> để chỉ sao chép thư mục <code>.next/standalone</code> thay vì toàn bộ node_modules. Với ứng dụng Go, hãy dùng <code>golang:alpine</code> biên dịch với cờ <code>CGO_ENABLED=0</code> và sao chép file binary độc lập sang image <code>scratch</code> hoặc <code>alpine</code> rỗng.</p>
       </div>
       <div data-language="en" hidden>
         <p>The foundation of multi-stage builds is decoupling compilation from runtime: a builder stage compiles assets, while a lightweight runner stage copies only production artifacts into a stripped image.</p>
-        <p>Here is a hardened Node.js/Next.js or Go Dockerfile pattern designed with <a data-catalog-skill="docker-expert" href="../../?lang=en&amp;skill=docker-expert&amp;agent=codex">docker-expert</a>:</p>
-        <pre><code># Stage 1: Build & Compile
+        <p>Here is a hardened multi-stage Dockerfile pattern for Node.js / TypeScript services (such as Express, Fastify, or NestJS) compiling to <code>dist/index.js</code>, designed with <a data-catalog-skill="docker-expert" href="../../?lang=en&amp;skill=docker-expert&amp;agent=codex">docker-expert</a>:</p>
+        <pre><code># Stage 1: Build &amp; Compile (Node.js/TypeScript)
 FROM node:20-alpine AS builder
 WORKDIR /app
 COPY package*.json ./
@@ -126,6 +127,7 @@ COPY --from=builder --chown=appuser:appgroup /app/dist ./dist
 USER appuser
 EXPOSE 3000
 CMD ["node", "dist/index.js"]</code></pre>
+        <p><em>Framework-specific notes:</em> For Next.js, enable <code>output: 'standalone'</code> in <code>next.config.js</code> and copy only the <code>.next/standalone</code> bundle. For Go services, use a <code>golang:alpine</code> builder with <code>CGO_ENABLED=0</code> and deploy the static binary into a minimal <code>scratch</code> or <code>alpine</code> base image.</p>
       </div>
 
       <h2 id="security-hardening"><span data-language="vi">2. Thiết lập Non-root User và bảo vệ Secrets</span><span data-language="en" hidden>2. Configure Non-root Users and Protect Secrets</span></h2>

@@ -138,21 +138,29 @@ GROUP BY user_id;</code></pre>
 
       <h2 id="dry-run-workflow"><span data-language="vi">4. Quy trình chạy thử Dry Run an toàn</span><span data-language="en" hidden>4. Safe Dry Run Validation Workflow</span></h2>
       <div data-language="vi">
-        <p>Để đảm bảo không bao giờ phát sinh chi phí bất ngờ, skill <a data-catalog-skill="bigquery-sql" href="../../?lang=vi&amp;skill=bigquery-sql&amp;agent=codex">bigquery-sql</a> hướng dẫn AI agent luôn thực hiện lệnh Dry Run thông qua Google Cloud CLI hoặc thư viện client trước khi gửi lệnh thực thi thật:</p>
-        <pre><code># Kiểm tra trước dung lượng quét (dry run hoàn toàn miễn phí)
+        <p>Để đảm bảo không bao giờ phát sinh chi phí bất ngờ, skill <a data-catalog-skill="bigquery-sql" href="../../?lang=vi&amp;skill=bigquery-sql&amp;agent=codex">bigquery-sql</a> hướng dẫn AI agent luôn thực hiện lệnh Dry Run thông qua Google Cloud CLI hoặc thư viện client trước khi gửi lệnh thực thi thật. Sử dụng cú pháp heredoc có trích dẫn (<code>&lt;&lt;'EOF'</code>) để shell không diễn giải dấu backtick quanh tên bảng:</p>
+        <pre><code># Kiểm tra trước dung lượng quét (dry run an toàn qua heredoc)
 bq query \
   --use_legacy_sql=false \
   --dry_run \
-  "SELECT user_id FROM \`my_project.analytics.events\` WHERE event_date = '2026-12-01'"</code></pre>
+  &lt;&lt;'EOF'
+SELECT user_id
+FROM `my_project.analytics.events`
+WHERE event_date = '2026-12-01'
+EOF</code></pre>
         <p>Lệnh dry run sẽ trả về dòng thông báo: <em>"Query will process 2.4 GB when run."</em> Nếu con số vượt quá hạn mức cho phép của dự án (ví dụ > 50 GB cho một truy vấn ad-hoc), agent sẽ dừng lại và đề xuất phương án tối ưu lại điều kiện lọc.</p>
       </div>
       <div data-language="en" hidden>
-        <p>To eliminate budget surprises, the <a data-catalog-skill="bigquery-sql" href="../../?lang=en&amp;skill=bigquery-sql&amp;agent=codex">bigquery-sql</a> playbook enforces dry-run validations before submitting production queries:</p>
+        <p>To eliminate budget surprises, the <a data-catalog-skill="bigquery-sql" href="../../?lang=en&amp;skill=bigquery-sql&amp;agent=codex">bigquery-sql</a> playbook enforces dry-run validations before submitting production queries. Pass the query via a quoted heredoc (<code>&lt;&lt;'EOF'</code>) to prevent the shell from expanding backticks around table identifiers:</p>
         <pre><code># Inspect estimated bytes processed without incurring costs
 bq query \
   --use_legacy_sql=false \
   --dry_run \
-  "SELECT user_id FROM \`my_project.analytics.events\` WHERE event_date = '2026-12-01'"</code></pre>
+  &lt;&lt;'EOF'
+SELECT user_id
+FROM `my_project.analytics.events`
+WHERE event_date = '2026-12-01'
+EOF</code></pre>
         <p>The command returns: <em>"Query will process 2.4 GB when run."</em> If the projection exceeds team budget boundaries (e.g., > 50 GB for ad-hoc exploration), the agent halts execution and refines query filters.</p>
       </div>
 

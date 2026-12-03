@@ -129,10 +129,10 @@ Flag immediate security alerts if origin IPs are exposed via utility subdomains.
           <li><strong>Thu thập dữ liệu:</strong> Agent đọc tệp cấu hình zone được export từ Cloudflare Dashboard hoặc Terraform/Pulumi state.</li>
           <li><strong>Đối chiếu Ledger:</strong> Kiểm tra từng tiêu chí kiểm toán (Check ID) theo bảng kiểm toán bảo mật có sẵn trong skill.</li>
           <li><strong>Tạo bằng chứng và đánh giá mức độ nghiêm trọng:</strong> Phân loại theo thang đo Critical, High, Medium, Low và Info. Mỗi phát hiện phải có đường dẫn tệp cấu hình hoặc bản ghi cụ thể kèm lệnh khắc phục.</li>
-          <li><strong>Xác minh kết quả:</strong> Chạy script kiểm tra hợp lệ được tích hợp sẵn trong skill để đảm bảo báo cáo không bị lỗi cú pháp hay thiếu thông tin bắt buộc.</li>
+          <li><strong>Xác minh kết quả:</strong> Chạy script kiểm tra hợp lệ được tích hợp sẵn trong skill đối với tệp báo cáo <code>findings.json</code> để đảm bảo kết quả rà soát không bị lỗi cú pháp hay thiếu thông tin bắt buộc.</li>
         </ol>
-        <pre><code># Lệnh xác thực báo cáo kết quả rà soát
-node skills/cloudflare-security-audit/validate-findings.test.cjs</code></pre>
+        <pre><code># Lệnh xác thực tệp báo cáo phát hiện bảo mật
+node skills/cloudflare-security-audit/validate-findings.cjs path/to/findings.json</code></pre>
       </div>
       <div data-language="en" hidden>
         <p>During an audit, your AI agent should follow a methodical multi-step process and format its discoveries using the standardized findings schema:</p>
@@ -140,10 +140,10 @@ node skills/cloudflare-security-audit/validate-findings.test.cjs</code></pre>
           <li><strong>Data Collection:</strong> The agent ingests zone settings exported from the Cloudflare API, Dashboard, or Terraform/Pulumi state files.</li>
           <li><strong>Ledger Reconciliation:</strong> Evaluates each security check ID against the coverage ledger defined within the skill.</li>
           <li><strong>Evidence &amp; Severity Scoring:</strong> Categorizes findings across Critical, High, Medium, Low, and Info tiers. Each finding requires line traces and recommended remediation steps.</li>
-          <li><strong>Report Validation:</strong> Executes the test suite included in the skill to verify findings documents satisfy schema constraints without syntax faults.</li>
+          <li><strong>Report Validation:</strong> Executes the validator script included in the skill against your generated <code>findings.json</code> report to ensure findings satisfy schema constraints without syntax faults.</li>
         </ol>
-        <pre><code># Command to validate security audit findings
-node skills/cloudflare-security-audit/validate-findings.test.cjs</code></pre>
+        <pre><code># Validate your generated security findings report
+node skills/cloudflare-security-audit/validate-findings.cjs path/to/findings.json</code></pre>
       </div>
 
       <h2 id="install-guide"><span data-language="vi">Cài đặt skill vào dự án</span><span data-language="en" hidden>Install the skill into your project</span></h2>
