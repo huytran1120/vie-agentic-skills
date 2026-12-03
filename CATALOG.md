@@ -1,6 +1,6 @@
 # Vie Agentic Skill (VAS) - Catalog
 
-Tổng hợp **4,159** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
+Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
 
 | Danh mục | Số lượng | Lệnh cài đặt nhanh |
 | :--- | :---: | :--- |
@@ -49,7 +49,7 @@ Tổng hợp **4,159** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **database-processing** | 6 skills | `./vas install --category database-processing --target codex` |
 | **databases** | 3 skills | `./vas install --category databases --target codex` |
 | **debugging** | 4 skills | `./vas install --category debugging --target codex` |
-| **design** | 71 skills | `./vas install --category design --target codex` |
+| **design** | 72 skills | `./vas install --category design --target codex` |
 | **design-it** | 48 skills | `./vas install --category design-it --target codex` |
 | **developer-tools** | 14 skills | `./vas install --category developer-tools --target codex` |
 | **development** | 230 skills | `./vas install --category development --target codex` |
@@ -1700,7 +1700,7 @@ Tổng hợp **4,159** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `logic-locate` | `safe` | Locate the root cause of a CONFIRMED failure via backward-then-forward semi-f... |
 | `phase-gated-debugging` | `safe` | Use when debugging any bug. Enforces a 5-phase protocol where code edits are ... |
 
-### DESIGN (71 skills)
+### DESIGN (72 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -1720,6 +1720,7 @@ Tổng hợp **4,159** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `agency-whimsy-injector` | `safe` | Expert creative specialist focused on adding personality, delight, and playfu... |
 | `agent-reels` | `critical` | Find animation and video references on 1human, consult a human-agent shared l... |
 | `antigravity-design-expert` | `safe` | Core UI/UX engineering skill for building highly interactive, spatial, weight... |
+| `apple-design` | `safe` | Reviews and improves iOS, macOS, and cross-platform UI/UX designs using Apple... |
 | `awesome-design-md` | `safe` | Use design-system examples from VoltAgent's awesome-design-md to write an ori... |
 | `baseline-ui` | `critical` | Quickly deslop UI code by fixing spacing, hierarchy, typography, and small la... |
 | `big-pics-little-words` | `safe` | Explain the current subject in HTML with large visuals and minimal text while... |
