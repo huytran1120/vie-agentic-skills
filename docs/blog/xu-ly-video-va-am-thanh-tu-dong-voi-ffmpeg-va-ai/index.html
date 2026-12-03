@@ -112,9 +112,9 @@ ffmpeg -i input.mp4 -af loudnorm=I=-16:LRA=11:TP=-1.5 \
 ffmpeg -i input.mp4 -af loudnorm=I=-16:LRA=11:TP=-1.5:print_format=json -f null -</code></pre>
         <p>Lượt 2 điền các giá trị đo được từ lượt 1 (thay các số mẫu bên dưới bằng giá trị JSON thật từ kết quả đo: <code>input_i</code> &rarr; <code>measured_I</code>, <code>input_lra</code> &rarr; <code>measured_LRA</code>, <code>input_tp</code> &rarr; <code>measured_TP</code>, <code>input_thresh</code> &rarr; <code>measured_thresh</code>, <code>target_offset</code> &rarr; <code>offset</code>):</p>
         <pre><code># Lượt 2: Áp dụng các giá trị đo được từ lượt 1 (ví dụ minh họa)
-ffmpeg -i input.mp4 -af loudnorm=I=-16:LRA=11:TP=-1.5:measured_I=-22.5:measured_LRA=6.8:measured_TP=-8.5:measured_thresh=-33.0:offset=0.0:print_format=json \
+ffmpeg -i input.mp4 -af loudnorm=I=-16:LRA=11:TP=-1.5:measured_I=-22.5:measured_LRA=6.8:measured_TP=-8.5:measured_thresh=-33.0:offset=0.0:linear=true:print_format=json \
   -c:v copy -c:a aac -b:a 192k output-master.mp4</code></pre>
-        <p><em>Kiểm tra chế độ chuẩn hóa:</em> Nếu mức tăng âm lượng không làm True Peak vượt quá ngưỡng <code>TP=-1.5</code>, FFmpeg sẽ chạy ở chế độ <code>normalization_type: "linear"</code> giúp giữ nguyên 100% dải động gốc. Ngược lại, nếu True Peak bị đẩy lên quá cao, FFmpeg sẽ tự động chuyển sang <code>normalization_type: "dynamic"</code> để nén âm thanh tránh méo tiếng.</p>
+        <p><em>Kiểm tra chế độ chuẩn hóa:</em> Khi đã truyền đủ số đo từ lượt một và bật <code>linear</code>, FFmpeg chỉ dùng chế độ <code>linear</code> nếu LRA đo được không vượt LRA mục tiêu và true peak sau khi áp dụng mức tăng hoặc giảm âm lượng không vượt ngưỡng <code>TP</code>. Nếu một trong hai điều kiện không đạt, FFmpeg chuyển sang <code>dynamic</code>. Kiểm tra trường <code>normalization_type</code> trong JSON của lượt hai để xác nhận.</p>
       </div>
       <div data-language="en" hidden>
         <p>Uneven speech levels and acoustic clipping mar video tutorials and podcasts. The <strong>EBU R128</strong> (and ITU-R BS.1770) broadcasting standards measure perceptual integrated loudness (LUFS) rather than simple peak voltages.</p>
@@ -127,9 +127,9 @@ ffmpeg -i input.mp4 -af loudnorm=I=-16:LRA=11:TP=-1.5 \
 ffmpeg -i input.mp4 -af loudnorm=I=-16:LRA=11:TP=-1.5:print_format=json -f null -</code></pre>
         <p>Pass 2 applies the measured values from Pass 1 (replace the illustrative numbers below with the exact JSON fields: <code>input_i</code> &rarr; <code>measured_I</code>, <code>input_lra</code> &rarr; <code>measured_LRA</code>, <code>input_tp</code> &rarr; <code>measured_TP</code>, <code>input_thresh</code> &rarr; <code>measured_thresh</code>, <code>target_offset</code> &rarr; <code>offset</code>):</p>
         <pre><code># Pass 2: Apply measured values from Pass 1 (illustrative values)
-ffmpeg -i input.mp4 -af loudnorm=I=-16:LRA=11:TP=-1.5:measured_I=-22.5:measured_LRA=6.8:measured_TP=-8.5:measured_thresh=-33.0:offset=0.0:print_format=json \
+ffmpeg -i input.mp4 -af loudnorm=I=-16:LRA=11:TP=-1.5:measured_I=-22.5:measured_LRA=6.8:measured_TP=-8.5:measured_thresh=-33.0:offset=0.0:linear=true:print_format=json \
   -c:v copy -c:a aac -b:a 192k output-master.mp4</code></pre>
-        <p><em>Verifying normalization type:</em> When the required gain does not cause True Peak to breach <code>TP=-1.5</code>, FFmpeg performs <code>normalization_type: "linear"</code>, preserving native dynamic relationships. If gain would cause clipping, FFmpeg safely falls back to <code>normalization_type: "dynamic"</code>, applying limiter compression.</p>
+        <p><em>Verifying normalization type:</em> With all first-pass measurements supplied and <code>linear</code> enabled, FFmpeg uses linear mode only if the measured LRA does not exceed the target LRA and the true peak after applying gain adjustment stays within the <code>TP</code> limit. If either condition fails, FFmpeg falls back to dynamic mode. Check <code>normalization_type</code> in the second-pass JSON to confirm.</p>
       </div>
 
       <h2 id="keyframes-thumbnails"><span data-language="vi">4. Trích xuất ảnh bìa và tạo ảnh GIF động</span><span data-language="en" hidden>4. Thumbnail Extraction and Optimized Animated GIFs</span></h2>
