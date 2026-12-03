@@ -107,13 +107,14 @@ ffmpeg -i input.mov -c:v libx264 -crf 23 -preset medium \
         <pre><code># Chuẩn hóa âm lượng một lượt (nhanh)
 ffmpeg -i input.mp4 -af loudnorm=I=-16:LRA=11:TP=-1.5 \
   -c:v copy -c:a aac -b:a 192k output-normalized.mp4</code></pre>
-        <p>Với các bản thu chuyên nghiệp cần độ chính xác cao, hãy áp dụng quy trình hai lượt (two-pass): lượt 1 đo đạc phân tích và xuất JSON chỉ số (<code>print_format=json</code>), lượt 2 điền các giá trị đo được (<code>measured_I</code>, <code>measured_LRA</code>, <code>measured_TP</code>, <code>measured_thresh</code>) để chuẩn hóa âm thanh mượt mà mà không làm biến dạng dải động.</p>
+        <p>Với các bản thu chuyên nghiệp cần độ chính xác cao và tránh nén động không mong muốn, hãy áp dụng quy trình hai lượt (two-pass). Lượt 1 phân tích và in ra JSON các chỉ số thực tế của tệp âm thanh:</p>
         <pre><code># Lượt 1: Đo đạc thông số âm lượng (không tạo tệp video mới)
-ffmpeg -i input.mp4 -af loudnorm=I=-16:LRA=11:TP=-1.5:print_format=json -f null -
-
-# Lượt 2: Áp dụng các giá trị đo được từ lượt 1
-ffmpeg -i input.mp4 -af loudnorm=I=-16:LRA=11:TP=-1.5:measured_I=-18.2:measured_LRA=7.1:measured_TP=-0.8:measured_thresh=-28.5:offset=0.2 \
+ffmpeg -i input.mp4 -af loudnorm=I=-16:LRA=11:TP=-1.5:print_format=json -f null -</code></pre>
+        <p>Lượt 2 điền các giá trị đo được từ lượt 1 (thay các số mẫu bên dưới bằng giá trị JSON thật từ kết quả đo: <code>input_i</code> &rarr; <code>measured_I</code>, <code>input_lra</code> &rarr; <code>measured_LRA</code>, <code>input_tp</code> &rarr; <code>measured_TP</code>, <code>input_thresh</code> &rarr; <code>measured_thresh</code>, <code>target_offset</code> &rarr; <code>offset</code>):</p>
+        <pre><code># Lượt 2: Áp dụng các giá trị đo được từ lượt 1 (ví dụ minh họa)
+ffmpeg -i input.mp4 -af loudnorm=I=-16:LRA=11:TP=-1.5:measured_I=-22.5:measured_LRA=6.8:measured_TP=-8.5:measured_thresh=-33.0:offset=0.0:print_format=json \
   -c:v copy -c:a aac -b:a 192k output-master.mp4</code></pre>
+        <p><em>Kiểm tra chế độ chuẩn hóa:</em> Nếu mức tăng âm lượng không làm True Peak vượt quá ngưỡng <code>TP=-1.5</code>, FFmpeg sẽ chạy ở chế độ <code>normalization_type: "linear"</code> giúp giữ nguyên 100% dải động gốc. Ngược lại, nếu True Peak bị đẩy lên quá cao, FFmpeg sẽ tự động chuyển sang <code>normalization_type: "dynamic"</code> để nén âm thanh tránh méo tiếng.</p>
       </div>
       <div data-language="en" hidden>
         <p>Uneven speech levels and acoustic clipping mar video tutorials and podcasts. The <strong>EBU R128</strong> (and ITU-R BS.1770) broadcasting standards measure perceptual integrated loudness (LUFS) rather than simple peak voltages.</p>
@@ -121,13 +122,14 @@ ffmpeg -i input.mp4 -af loudnorm=I=-16:LRA=11:TP=-1.5:measured_I=-18.2:measured_
         <pre><code># Single-pass loudness normalization (quick)
 ffmpeg -i input.mp4 -af loudnorm=I=-16:LRA=11:TP=-1.5 \
   -c:v copy -c:a aac -b:a 192k output-normalized.mp4</code></pre>
-        <p>For broadcast-grade precision, employ a two-pass workflow: Pass 1 measures audio dynamics outputting JSON metadata (<code>print_format=json</code>), and Pass 2 injects the measured values (<code>measured_I</code>, <code>measured_LRA</code>, <code>measured_TP</code>, <code>measured_thresh</code>) for distortion-free dynamic range control.</p>
+        <p>For broadcast-grade precision and transparent dynamics, employ a two-pass workflow. Pass 1 measures audio statistics and prints JSON metadata:</p>
         <pre><code># Pass 1: Measure loudness statistics (outputs JSON to terminal)
-ffmpeg -i input.mp4 -af loudnorm=I=-16:LRA=11:TP=-1.5:print_format=json -f null -
-
-# Pass 2: Apply measured values from Pass 1
-ffmpeg -i input.mp4 -af loudnorm=I=-16:LRA=11:TP=-1.5:measured_I=-18.2:measured_LRA=7.1:measured_TP=-0.8:measured_thresh=-28.5:offset=0.2 \
+ffmpeg -i input.mp4 -af loudnorm=I=-16:LRA=11:TP=-1.5:print_format=json -f null -</code></pre>
+        <p>Pass 2 applies the measured values from Pass 1 (replace the illustrative numbers below with the exact JSON fields: <code>input_i</code> &rarr; <code>measured_I</code>, <code>input_lra</code> &rarr; <code>measured_LRA</code>, <code>input_tp</code> &rarr; <code>measured_TP</code>, <code>input_thresh</code> &rarr; <code>measured_thresh</code>, <code>target_offset</code> &rarr; <code>offset</code>):</p>
+        <pre><code># Pass 2: Apply measured values from Pass 1 (illustrative values)
+ffmpeg -i input.mp4 -af loudnorm=I=-16:LRA=11:TP=-1.5:measured_I=-22.5:measured_LRA=6.8:measured_TP=-8.5:measured_thresh=-33.0:offset=0.0:print_format=json \
   -c:v copy -c:a aac -b:a 192k output-master.mp4</code></pre>
+        <p><em>Verifying normalization type:</em> When the required gain does not cause True Peak to breach <code>TP=-1.5</code>, FFmpeg performs <code>normalization_type: "linear"</code>, preserving native dynamic relationships. If gain would cause clipping, FFmpeg safely falls back to <code>normalization_type: "dynamic"</code>, applying limiter compression.</p>
       </div>
 
       <h2 id="keyframes-thumbnails"><span data-language="vi">4. Trích xuất ảnh bìa và tạo ảnh GIF động</span><span data-language="en" hidden>4. Thumbnail Extraction and Optimized Animated GIFs</span></h2>

@@ -46,8 +46,8 @@
   </header>
   <div class="guide-layout">
     <article class="guide-prose">
-      <p class="guide-lead" data-language="vi">Khi Anthropic công bố kho lưu trữ mã nguồn mở các Agent Skills chính thức, cộng đồng AI coding toàn cầu đã có trong tay những cẩm nang tiêu chuẩn để mở rộng năng lực của trợ lý AI. Không dừng lại ở việc sinh code thuần túy, mười kỹ năng được tuyển chọn dưới đây biến AI agent (như Claude Code, Codex, Cursor hay Antigravity) thành một trợ lý toàn năng: từ tự động hóa toàn bộ bộ tài liệu văn phòng (PDF, Excel, Word, Slides), tạo giao diện web không bị rập khuôn, đến tự thiết kế các công cụ MCP server độc lập.</p>
-      <p class="guide-lead" data-language="en" hidden>When Anthropic open-sourced their official agent skills repository, AI developers received a proven architectural playbook for expanding coding assistant capabilities. Far beyond code completion, these ten essential skills empower AI agents (such as Claude Code, Codex, Cursor, and Antigravity) to operate as comprehensive technical partners: automating complex office document pipelines (PDF, Excel, Word, Slides), crafting bespoke non-generic user interfaces, and bootstrapping custom Model Context Protocol (MCP) servers.</p>
+      <p class="guide-lead" data-language="vi">Khi Anthropic công bố kho lưu trữ mã nguồn mở các Agent Skills chính thức, cộng đồng AI coding toàn cầu đã có trong tay những cẩm nang tiêu chuẩn để mở rộng năng lực của trợ lý AI. Trong hệ sinh thái <strong>Vie Agentic Skill (VAS)</strong>, mười kỹ năng được tuyển chọn dưới đây kết hợp giữa <strong>6 kỹ năng chính thức từ Anthropic</strong> (giao diện, thương hiệu, MCP, meta-skill và media) cùng <strong>4 runbook xử lý tài liệu do VAS phát triển độc lập theo giấy phép MIT</strong> (PDF, Excel, Word, PowerPoint), mang lại một bộ công cụ toàn diện cho Claude Code, Codex, Cursor hay Antigravity.</p>
+      <p class="guide-lead" data-language="en" hidden>When Anthropic open-sourced their official agent skills repository, developers gained a standard pattern for expanding AI assistant capabilities. Within the <strong>Vie Agentic Skill (VAS)</strong> ecosystem, this curated collection pairs <strong>six official Anthropic skills</strong> (interface design, branding, MCP, meta-authoring, and media) with <strong>four independently authored MIT document runbooks</strong> (PDF, Excel, Word, PowerPoint), delivering a cohesive toolkit for Claude Code, Codex, Cursor, and Antigravity.</p>
 
       <nav class="guide-toc" aria-label="Mục lục / Table of contents">
         <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
@@ -154,11 +154,11 @@
 
       <h2 id="office-documents"><span data-language="vi">1. Bộ tứ xử lý tài liệu: PDF, Excel, Word và PowerPoint</span><span data-language="en" hidden>1. The Office Document Suite: PDF, Excel, Word, and PowerPoint</span></h2>
       <div data-language="vi">
-        <p>Làm việc với các tệp nhị phân độc quyền như DOCX, XLSX, PPTX và PDF từng là điểm yếu lớn của các mô hình ngôn ngữ lớn do dễ sinh ra tệp hỏng cấu trúc ZIP hoặc sai lệch cú pháp XML. Bộ bốn kỹ năng tài liệu giải quyết triệt để vấn đề này:</p>
+        <p>Làm việc với các định dạng văn phòng phổ biến (DOCX, XLSX, PPTX và PDF) trên môi trường local thường đòi hỏi sự thận trọng để tránh làm hỏng cấu trúc tệp. Trong VAS, bộ bốn runbook tài liệu được xây dựng độc lập theo giấy phép MIT mở, hướng dẫn agent thao tác an toàn bằng các thư viện Python chuyên dụng (<code>pypdf</code>, <code>openpyxl</code>, <code>python-docx</code>, <code>python-pptx</code>):</p>
         <ul>
           <li><strong><a data-catalog-skill="pdf" href="../../?lang=vi&amp;skill=pdf&amp;agent=codex">pdf</a>:</strong> Cung cấp quy trình trích xuất văn bản có cấu trúc, đọc bảng biểu, điền form tự động và ghép nhiều tệp PDF lại với nhau mà không cần OCR đắt đỏ.</li>
           <li><strong><a data-catalog-skill="xlsx" href="../../?lang=vi&amp;skill=xlsx&amp;agent=codex">xlsx</a>:</strong> Tạo các bảng tính Excel chuyên nghiệp có công thức tính toán thực tế (như <code>SUMIFS</code>, <code>VLOOKUP</code>, <code>INDEX/MATCH</code>), định dạng số tiền tệ và tự động căn chỉnh độ rộng cột thay vì chỉ xuất CSV thô sơ.</li>
-          <li><strong><a data-catalog-skill="docx" href="../../?lang=vi&amp;skill=docx&amp;agent=codex">docx</a>:</strong> Soạn thảo tài liệu văn bản chuẩn Microsoft Word, chèn tiêu đề phân cấp, bảng biểu và đặc biệt là hỗ trợ bật chế độ <em>Track Changes</em> kèm ghi chú bình luận (comments) phục vụ quy trình rà soát hợp đồng.</li>
+          <li><strong><a data-catalog-skill="docx" href="../../?lang=vi&amp;skill=docx&amp;agent=codex">docx</a>:</strong> Soạn thảo và kiểm tra tài liệu Word qua <code>python-docx</code>, quản lý phân cấp tiêu đề (Heading styles), dựng bảng biểu rõ ràng và kiểm tra tính toàn vẹn (round-trip validation); runbook đồng thời nêu rõ ranh giới giới hạn: không quản lý các macro phức tạp hay định dạng Track Changes nâng cao.</li>
           <li><strong><a data-catalog-skill="pptx" href="../../?lang=vi&amp;skill=pptx&amp;agent=codex">pptx</a>:</strong> Dựng bộ slide thuyết trình PowerPoint chỉn chu: chia layout 16:9, phân cấp kiểu chữ, đặt các khối hộp thông tin cân đối và phối màu sắc tương phản rõ ràng.</li>
         </ul>
         <pre><code># Prompt mẫu tự động hóa tạo báo cáo kinh doanh liên hoàn:
@@ -167,11 +167,11 @@ Dùng skill xlsx để lập bảng tính có công thức tổng và phân tíc
 Dùng skill pptx để dựng slide thuyết trình 5 trang tóm tắt các điểm nổi bật cho ban giám đốc.</code></pre>
       </div>
       <div data-language="en" hidden>
-        <p>Manipulating proprietary binary document formats like DOCX, XLSX, PPTX, and PDF was traditionally problematic for LLMs due to broken ZIP packaging or malformed XML syntax. This quad-skill suite provides reliable, programmatic execution:</p>
+        <p>Manipulating common office formats (DOCX, XLSX, PPTX, and PDF) in local environments requires careful handling to prevent structural corruption. In VAS, the four document runbooks are clean-room, independently authored MIT implementations guiding agents through safe execution via specialized Python libraries (<code>pypdf</code>, <code>openpyxl</code>, <code>python-docx</code>, <code>python-pptx</code>):</p>
         <ul>
           <li><strong><a data-catalog-skill="pdf" href="../../?lang=en&amp;skill=pdf&amp;agent=codex">pdf</a>:</strong> Delivers clean workflows for structured text extraction, tabular data parsing, automated form filling, and PDF merging without heavy OCR overhead.</li>
           <li><strong><a data-catalog-skill="xlsx" href="../../?lang=en&amp;skill=xlsx&amp;agent=codex">xlsx</a>:</strong> Builds enterprise spreadsheets featuring dynamic native formulas (such as <code>SUMIFS</code>, <code>VLOOKUP</code>, <code>INDEX/MATCH</code>), currency cell formatting, and auto-fitted columns rather than plain CSV dumps.</li>
-          <li><strong><a data-catalog-skill="docx" href="../../?lang=en&amp;skill=docx&amp;agent=codex">docx</a>:</strong> Authors standardized Microsoft Word documents, structured headers, clean tables, and enabled <em>Track Changes</em> with margin comments for collaborative legal and technical reviews.</li>
+          <li><strong><a data-catalog-skill="docx" href="../../?lang=en&amp;skill=docx&amp;agent=codex">docx</a>:</strong> Authors and inspects local Word documents via <code>python-docx</code>, structuring tiered heading styles, clean tables, and round-trip structural checks; setting clear boundaries that avoid unsupported macros or complex tracked change revisions.</li>
           <li><strong><a data-catalog-skill="pptx" href="../../?lang=en&amp;skill=pptx&amp;agent=codex">pptx</a>:</strong> Designs polished PowerPoint pitch decks adhering to 16:9 widescreen formats, rigorous typographic scale, aligned content cards, and crisp color palettes.</li>
         </ul>
         <pre><code># Multi-skill automated business reporting prompt:
@@ -230,30 +230,34 @@ Use the pptx skill to produce a clean 5-slide executive deck summarizing finding
 
       <h2 id="install-all-skills"><span data-language="vi">Cách cài đặt trọn bộ vào dự án</span><span data-language="en" hidden>How to install the skills in your project</span></h2>
       <div data-language="vi">
-        <p>Cả 10 kỹ năng trên đều đã có sẵn trong catalog chính thức của <strong>Vie Agentic Skill (VAS)</strong>. Bạn có thể cài đặt từng kỹ năng riêng lẻ hoặc cài đồng loạt bằng lệnh CLI duy nhất:</p>
-        <pre><code># Cài đặt bộ 10 kỹ năng Anthropic cho OpenAI Codex / Antigravity
+        <p>Cả 10 kỹ năng trên đều đã có sẵn trong catalog chính thức của <strong>Vie Agentic Skill (VAS)</strong>. Khi cài đặt bằng CLI từ thư mục kho VAS đã clone, hãy luôn truyền cờ <code>--dest</code> trỏ đến thư mục skill trong dự án thật của bạn (thay <code>/path/to/my-project</code> bằng đường dẫn thực tế):</p>
+        <pre><code># Cài đặt bộ 10 kỹ năng cho OpenAI Codex / Antigravity vào dự án đích
 ./vas install pdf xlsx docx pptx frontend-design brand-guidelines \
   skill-creator mcp-builder slack-gif-creator algorithmic-art \
-  --target workspace --mode copy
+  --target workspace --mode copy \
+  --dest "/path/to/my-project/.agents/skills"
 
-# Cài đặt cho Claude Code
+# Cài đặt cho Claude Code vào dự án đích
 ./vas install pdf xlsx docx pptx frontend-design brand-guidelines \
   skill-creator mcp-builder slack-gif-creator algorithmic-art \
-  --target claude --mode copy</code></pre>
-        <p>Nếu dùng giao diện web VAS, bạn chỉ cần mở từng trang kỹ năng, bấm <strong>Copy Agent Prompt</strong> và dán vào cửa sổ chat với AI agent để tự động tải về mà không cần thao tác dòng lệnh thủ công.</p>
+  --target claude --mode copy \
+  --dest "/path/to/my-project/.claude/skills"</code></pre>
+        <p>Nếu bỏ qua <code>--dest</code>, VAS sẽ tự động tính đường dẫn từ thư mục hiện hành (chính repo VAS) thay vì dự án của bạn. Nếu dùng giao diện web VAS, bạn chỉ cần mở từng trang kỹ năng, bấm <strong>Copy Agent Prompt</strong> và dán vào cửa sổ chat với AI agent để tự động tải về mà không cần thao tác dòng lệnh thủ công.</p>
       </div>
       <div data-language="en" hidden>
-        <p>All ten skills are pre-indexed and ready to install directly from the <strong>Vie Agentic Skill (VAS)</strong> catalog. Install them individually or in batches using a single CLI command:</p>
-        <pre><code># Install all 10 Anthropic skills for OpenAI Codex or Antigravity
+        <p>All ten skills are available in the <strong>Vie Agentic Skill (VAS)</strong> catalog. When running the CLI from your cloned VAS repository, always supply <code>--dest</code> targeting your actual project directory (replace <code>/path/to/my-project</code> with your real workspace path):</p>
+        <pre><code># Install all 10 skills for OpenAI Codex or Antigravity into your target project
 ./vas install pdf xlsx docx pptx frontend-design brand-guidelines \
   skill-creator mcp-builder slack-gif-creator algorithmic-art \
-  --target workspace --mode copy
+  --target workspace --mode copy \
+  --dest "/path/to/my-project/.agents/skills"
 
-# Install for Claude Code
+# Install for Claude Code into your target project
 ./vas install pdf xlsx docx pptx frontend-design brand-guidelines \
   skill-creator mcp-builder slack-gif-creator algorithmic-art \
-  --target claude --mode copy</code></pre>
-        <p>When browsing the VAS web catalog, click <strong>Copy Agent Prompt</strong> on any skill card and paste it directly into your agent chat session for instant automated installation.</p>
+  --target claude --mode copy \
+  --dest "/path/to/my-project/.claude/skills"</code></pre>
+        <p>Omitting <code>--dest</code> causes VAS to resolve paths relative to the current working directory (the VAS repository itself) rather than your intended application. When browsing the web catalog, click <strong>Copy Agent Prompt</strong> on any skill card to install seamlessly without manual terminal execution.</p>
       </div>
     </article>
 
