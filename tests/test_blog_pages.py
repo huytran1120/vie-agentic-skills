@@ -56,6 +56,7 @@ SLUGS = (
     "xu-ly-video-va-am-thanh-tu-dong-voi-ffmpeg-va-ai",
     "10-anthropic-agent-skills-quan-trong-nhat",
     "thiet-ke-ui-ux-chuan-apple-hig-voi-ai-agent",
+    "opendesign-khong-gian-thiet-ke-ai-agent",
 )
 LINKED_SKILLS = {
     "webapp-testing",
