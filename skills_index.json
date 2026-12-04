@@ -85389,6 +85389,27 @@
     "source_repo": "skills-manager"
   },
   {
+    "id": "skillshare",
+    "canonical_id": "skillshare",
+    "name": "skillshare",
+    "path": "skills/skillshare",
+    "description": "Manage skills, agents, extras, hooks, plugins, and MCP connection settings with the Skillshare CLI. Use when the user asks to configure or run Skillshare, install or sync resources across AI tools, manage shared memory notes, review a session for lessons or dream over saved memories, import MCP settings, manage targets and project folders, audit skills, recover backups, or troubleshoot Skillshare configuration and sync. Covers global and project modes, noninteractive automation, and guidance for the terminal UI.",
+    "category": "workflow",
+    "tags": [
+      "skillshare",
+      "cli",
+      "sync",
+      "mcp",
+      "agents",
+      "memory"
+    ],
+    "risk": "safe",
+    "author": "runkids",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/runkids/skillshare"
+  },
+  {
     "id": "skin-health-analyzer",
     "canonical_id": "skin-health-analyzer",
     "name": "skin-health-analyzer",

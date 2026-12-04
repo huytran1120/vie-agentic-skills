@@ -2,7 +2,7 @@
 
 **Thư viện skill và công cụ CLI cho trợ lý AI lập trình.**
 
-VAS tập hợp **5.594 skill** thuộc **119 danh mục**, từ rà soát mã nguồn, kiểm thử và phát triển giao diện đến xử lý dữ liệu, tài liệu và video. Mỗi skill có một tệp `SKILL.md` giải thích khi nào nên dùng, cần chuẩn bị gì, các bước thực hiện và cách kiểm tra kết quả. Một số skill có thêm script, ví dụ hoặc tài liệu tham khảo.
+VAS tập hợp **5.595 skill** thuộc **119 danh mục**, từ rà soát mã nguồn, kiểm thử và phát triển giao diện đến xử lý dữ liệu, tài liệu và video. Mỗi skill có một tệp `SKILL.md` giải thích khi nào nên dùng, cần chuẩn bị gì, các bước thực hiện và cách kiểm tra kết quả. Một số skill có thêm script, ví dụ hoặc tài liệu tham khảo.
 
 [![CI Tests & Catalog Verification](https://github.com/huytran1120/vie-agentic-skills/actions/workflows/test.yml/badge.svg)](https://github.com/huytran1120/vie-agentic-skills/actions/workflows/test.yml)
 

@@ -1,6 +1,6 @@
 # Vie Agentic Skill (VAS) - Catalog
 
-Tổng hợp **5,594** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
+Tổng hợp **5,595** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
 
 | Danh mục | Số lượng | Lệnh cài đặt nhanh |
 | :--- | :---: | :--- |
@@ -119,7 +119,7 @@ Tổng hợp **5,594** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **voice-agents** | 7 skills | `./vas install --category voice-agents --target codex` |
 | **web** | 1 skills | `./vas install --category web --target codex` |
 | **web-development** | 69 skills | `./vas install --category web-development --target codex` |
-| **workflow** | 522 skills | `./vas install --category workflow --target codex` |
+| **workflow** | 523 skills | `./vas install --category workflow --target codex` |
 | **workflow-automation** | 1 skills | `./vas install --category workflow-automation --target codex` |
 | **workflow-bundle** | 9 skills | `./vas install --category workflow-bundle --target codex` |
 | **writing** | 5 skills | `./vas install --category writing --target codex` |
@@ -5760,7 +5760,7 @@ Tổng hợp **5,594** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `web-artifacts-builder` | `critical` | Suite of tools for creating elaborate, multi-component claude.ai HTML artifac... |
 | `webdriverio-skill` | `critical` | Generates WebdriverIO (WDIO) automation tests in JavaScript or TypeScript. Su... |
 
-### WORKFLOW (522 skills)
+### WORKFLOW (523 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -6232,6 +6232,7 @@ Tổng hợp **5,594** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `skill-development` | `safe` | Create new skills, modify and improve existing skills, and measure skill perf... |
 | `skill-judge` | `safe` | Evaluate Agent Skill design quality against official specifications and best ... |
 | `skill-share` | `safe` | A skill that creates new Claude skills and automatically shares them on Slack... |
+| `skillshare` | `safe` | Manage skills, agents, extras, hooks, plugins, and MCP connection settings wi... |
 | `sora` | `safe` | Use when the user asks to generate, remix, poll, list, download, or delete So... |
 | `speech` | `safe` | Use when the user asks for text-to-speech narration or voiceover, accessibili... |
 | `spreadsheet` | `safe` | Use when tasks involve creating, editing, analyzing, or formatting spreadshee... |
