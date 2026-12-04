@@ -84,3 +84,7 @@ All ongoing website development and deployment target Vercel.
   `./vas status --target <agent>`
 - **To rebuild index after adding new skills**:
   `./vas sync`
+
+## Git & Contribution Rules
+
+- **Zero Bot Co-Authors**: Do NOT add `Co-Authored-By: Devin` or credit `devin-ai-integration[bot]` in any git commit messages. All commits must be attributed solely to the repository owner (`huytran1120`).
