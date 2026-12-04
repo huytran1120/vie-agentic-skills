@@ -1,12 +1,12 @@
 /* Guide pages share VAS colors and typography with the catalog. */
-.guide-header { border-bottom-color: var(--line); }
+.guide-header { border-bottom-color: var(--line); padding-top: env(safe-area-inset-top, 0px); }
 .guide-header .header-inner { gap: 32px; }
 .guide-nav { display: flex; align-items: center; gap: 28px; }
 .guide-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-size: 13px; text-decoration: none; }
 .guide-nav a:hover, .guide-nav a[aria-current="page"] { color: var(--ink); }
 .guide-main { padding-top: 36px; padding-bottom: 72px; }
 .guide-breadcrumb { display: flex; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: 12px; margin-bottom: 36px; }
-.guide-breadcrumb a { padding-block: 8px; }
+.guide-breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 8px; }
 .guide-eyebrow { color: var(--accent); font: 11px/1.6 var(--mono); margin-bottom: 14px; }
 .guide-heading { border-bottom: 1px solid var(--line); padding-bottom: 32px; margin-bottom: 36px; }
 .guide-heading h1, .guide-index h1 { max-width: 900px; font-size: clamp(32px, 4.5vw, 58px); line-height: 1.12; text-wrap: balance; }
@@ -26,11 +26,11 @@
 .guide-companion h2 { font: 600 17px/1.5 var(--mono); overflow-wrap: anywhere; }
 .guide-companion p:not(.guide-eyebrow) { color: var(--muted); font-size: 14px; margin-top: 14px; }
 .guide-companion .button { margin-top: 22px; width: 100%; }
-.guide-companion .text-link { display: inline-block; padding-block: 12px; }
+.guide-companion .text-link { display: inline-flex; align-items: center; min-height: 44px; padding-block: 12px; }
 .guide-related { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); }
 .guide-related h2 { font-size: 24px; margin-bottom: 24px; }
 .guide-related-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
-.guide-related-links a { color: var(--accent); font-size: 17px; line-height: 1.5; padding-block: 10px; }
+.guide-related-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-size: 17px; line-height: 1.5; padding-block: 10px; }
 .guide-index { padding-top: 72px; }
 .guide-index-intro { max-width: 65ch; color: var(--muted); font-size: 17px; margin-top: 26px; }
 .guide-list { margin-top: 52px; border-top: 1px solid var(--line); }
