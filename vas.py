@@ -1145,8 +1145,6 @@ def cmd_sync(args):
         print(f"{Colors.GREEN}✓ Successfully generated {catalog_md}{Colors.RESET}\n")
     except Exception as e:
         print(f"{Colors.YELLOW}Warning: Could not update CATALOG.md: {e}{Colors.RESET}\n")
-    except Exception as e:
-        print(f"{Colors.RED}✗ Error writing index: {e}{Colors.RESET}\n")
 
 
 def cmd_antigravity_guide(args):
