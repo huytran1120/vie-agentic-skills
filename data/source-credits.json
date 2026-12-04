@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "sections": {
     "official": [
+      "- **[SDF-01/GloriousAgentSkills](https://github.com/SDF-01/GloriousAgentSkills)**: MIT official source for 1,434 skills across computer vision, robotics, gamedev, algorithms, aws, and coding performance by SDF-01.",
       "- **[dickwu/apple-design-skill](https://github.com/dickwu/apple-design-skill)**: MIT official source for the [`apple-design`](skills/apple-design/SKILL.md) skill \u2014 cross-platform UI/UX design reviewer grounded in 123 pages of Apple's Human Interface Guidelines with translations for Flutter, React Native, Tauri, Electron, and SwiftUI by dickwu.",
       "- **[kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill)**: MIT official source for the [](skills/logo-design/SKILL.md) skill \u2014 professional logo and brand-mark design from brief to production SVG, with 1,400+ categorized reference marks, SVG auditing, variant exporters and presentation generators by Kaan Kiziltug.",
       "- **[boringmarketer/boring-marketing-skills](https://github.com/boringmarketer/boring-marketing-skills)**: MIT official source for 25 performance marketing and SEO skills (, , , , , , , etc.) by Boring Marketing, LLC.",

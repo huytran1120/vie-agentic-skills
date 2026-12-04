@@ -1,6 +1,6 @@
 # Vie Agentic Skill (VAS) - Catalog
 
-Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
+Tổng hợp **5,594** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
 
 | Danh mục | Số lượng | Lệnh cài đặt nhanh |
 | :--- | :---: | :--- |
@@ -12,14 +12,14 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **agent-tooling** | 3 skills | `./vas install --category agent-tooling --target codex` |
 | **ai** | 1 skills | `./vas install --category ai --target codex` |
 | **ai-agents** | 24 skills | `./vas install --category ai-agents --target codex` |
-| **ai-ml** | 164 skills | `./vas install --category ai-ml --target codex` |
+| **ai-ml** | 365 skills | `./vas install --category ai-ml --target codex` |
 | **ai-research** | 1 skills | `./vas install --category ai-research --target codex` |
 | **ai-testing** | 1 skills | `./vas install --category ai-testing --target codex` |
 | **analysis** | 3 skills | `./vas install --category analysis --target codex` |
 | **andruia** | 3 skills | `./vas install --category andruia --target codex` |
 | **antigravity** | 9 skills | `./vas install --category antigravity --target codex` |
 | **api-integration** | 45 skills | `./vas install --category api-integration --target codex` |
-| **app-builder** | 4 skills | `./vas install --category app-builder --target codex` |
+| **app-builder** | 5 skills | `./vas install --category app-builder --target codex` |
 | **architecture** | 41 skills | `./vas install --category architecture --target codex` |
 | **automation** | 65 skills | `./vas install --category automation --target codex` |
 | **backend** | 46 skills | `./vas install --category backend --target codex` |
@@ -29,7 +29,7 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **business** | 188 skills | `./vas install --category business --target codex` |
 | **business-strategy** | 3 skills | `./vas install --category business-strategy --target codex` |
 | **career-jobs** | 2 skills | `./vas install --category career-jobs --target codex` |
-| **cloud** | 211 skills | `./vas install --category cloud --target codex` |
+| **cloud** | 235 skills | `./vas install --category cloud --target codex` |
 | **code** | 18 skills | `./vas install --category code --target codex` |
 | **code-quality** | 45 skills | `./vas install --category code-quality --target codex` |
 | **coding** | 1 skills | `./vas install --category coding --target codex` |
@@ -49,10 +49,10 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **database-processing** | 6 skills | `./vas install --category database-processing --target codex` |
 | **databases** | 3 skills | `./vas install --category databases --target codex` |
 | **debugging** | 4 skills | `./vas install --category debugging --target codex` |
-| **design** | 72 skills | `./vas install --category design --target codex` |
+| **design** | 247 skills | `./vas install --category design --target codex` |
 | **design-it** | 48 skills | `./vas install --category design-it --target codex` |
-| **developer-tools** | 14 skills | `./vas install --category developer-tools --target codex` |
-| **development** | 230 skills | `./vas install --category development --target codex` |
+| **developer-tools** | 15 skills | `./vas install --category developer-tools --target codex` |
+| **development** | 318 skills | `./vas install --category development --target codex` |
 | **development-and-testing** | 6 skills | `./vas install --category development-and-testing --target codex` |
 | **devops** | 216 skills | `./vas install --category devops --target codex` |
 | **devtools** | 6 skills | `./vas install --category devtools --target codex` |
@@ -60,14 +60,14 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **document-verification** | 7 skills | `./vas install --category document-verification --target codex` |
 | **ecommerce** | 4 skills | `./vas install --category ecommerce --target codex` |
 | **education** | 13 skills | `./vas install --category education --target codex` |
-| **engineering** | 100 skills | `./vas install --category engineering --target codex` |
+| **engineering** | 107 skills | `./vas install --category engineering --target codex` |
 | **finance** | 38 skills | `./vas install --category finance --target codex` |
 | **framework** | 13 skills | `./vas install --category framework --target codex` |
 | **front-end** | 16 skills | `./vas install --category front-end --target codex` |
 | **frontend** | 48 skills | `./vas install --category frontend --target codex` |
 | **fullstack** | 1 skills | `./vas install --category fullstack --target codex` |
-| **game-development** | 284 skills | `./vas install --category game-development --target codex` |
-| **general** | 110 skills | `./vas install --category general --target codex` |
+| **game-development** | 769 skills | `./vas install --category game-development --target codex` |
+| **general** | 111 skills | `./vas install --category general --target codex` |
 | **granular-workflow-bundle** | 16 skills | `./vas install --category granular-workflow-bundle --target codex` |
 | **graphics-processing** | 38 skills | `./vas install --category graphics-processing --target codex` |
 | **growth** | 3 skills | `./vas install --category growth --target codex` |
@@ -108,7 +108,7 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **shopping** | 5 skills | `./vas install --category shopping --target codex` |
 | **skill-authoring** | 3 skills | `./vas install --category skill-authoring --target codex` |
 | **spreadsheet-processing** | 3 skills | `./vas install --category spreadsheet-processing --target codex` |
-| **super-code** | 16 skills | `./vas install --category super-code --target codex` |
+| **super-code** | 17 skills | `./vas install --category super-code --target codex` |
 | **test-automation** | 9 skills | `./vas install --category test-automation --target codex` |
 | **testing** | 60 skills | `./vas install --category testing --target codex` |
 | **tool-quality** | 1 skills | `./vas install --category tool-quality --target codex` |
@@ -119,7 +119,7 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **voice-agents** | 7 skills | `./vas install --category voice-agents --target codex` |
 | **web** | 1 skills | `./vas install --category web --target codex` |
 | **web-development** | 69 skills | `./vas install --category web-development --target codex` |
-| **workflow** | 72 skills | `./vas install --category workflow --target codex` |
+| **workflow** | 522 skills | `./vas install --category workflow --target codex` |
 | **workflow-automation** | 1 skills | `./vas install --category workflow-automation --target codex` |
 | **workflow-bundle** | 9 skills | `./vas install --category workflow-bundle --target codex` |
 | **writing** | 5 skills | `./vas install --category writing --target codex` |
@@ -313,7 +313,7 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `pydantic-ai` | `safe` | Build production-ready AI agents with PydanticAI — type-safe tool use, struct... |
 | `superpowers-lab` | `safe` | Evaluate experimental Claude workflow skills in an isolated lab with reproduc... |
 
-### AI-ML (164 skills)
+### AI-ML (365 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -401,6 +401,207 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `fal-platform` | `critical` | Platform APIs for model management, pricing, and usage tracking |
 | `fal-upscale` | `critical` | Upscale and enhance image and video resolution using AI |
 | `fal-workflow` | `critical` | Generate workflow JSON files for chaining AI models |
+| `gas-cv-ablations` | `safe` | Use for /gas-cv-ablations. Use when running ablations on an existing vision t... |
+| `gas-cv-action-recognition` | `safe` | Use for /gas-cv-action-recognition. Use when classifying an action in a short... |
+| `gas-cv-adapter-jax` | `safe` | Use for /gas-cv-adapter-jax. Use when the existing vision model is JAX or Fla... |
+| `gas-cv-adapter-nvidia` | `safe` | Use for /gas-cv-adapter-nvidia. Use when a vision model is exported with NVID... |
+| `gas-cv-adapter-onnx` | `safe` | Use for /gas-cv-adapter-onnx. Use when the only artifact is an ONNX file and ... |
+| `gas-cv-adapter-openmmlab` | `safe` | Use for /gas-cv-adapter-openmmlab. Use when an OpenMMLab config (MMDetection ... |
+| `gas-cv-adapter-paddle` | `safe` | Use for /gas-cv-adapter-paddle. Use when the vision model runs in PaddlePaddl... |
+| `gas-cv-adapter-template` | `safe` | Use for /gas-cv-adapter-template. Use when wrapping an in-house vision model ... |
+| `gas-cv-adapter-tensorflow` | `safe` | Use for /gas-cv-adapter-tensorflow. Use when the existing vision model is Ten... |
+| `gas-cv-adversarial` | `safe` | Use for /gas-cv-adversarial. Use when measuring how a vision model you operat... |
+| `gas-cv-aerial` | `safe` | Use for /gas-cv-aerial. Use when reading GeoTIFF or other aerial imagery, inc... |
+| `gas-cv-amp-debug` | `safe` | Use for /gas-cv-amp-debug. Use when mixed precision produces NaNs or a worse ... |
+| `gas-cv-anomaly-detection` | `safe` | Use for /gas-cv-anomaly-detection. Use when an existing line or scene should ... |
+| `gas-cv-ar-overlay` | `safe` | Use for /gas-cv-ar-overlay. Use when drawing a 3D graphic on a calibrated cam... |
+| `gas-cv-assess-existing` | `safe` | Use for /gas-cv-assess-existing. Use when auditing an existing computer visio... |
+| `gas-cv-augmentation` | `safe` | Use for /gas-cv-augmentation. Use when augmenting images for vision training ... |
+| `gas-cv-auto-label` | `safe` | Use for /gas-cv-auto-label. Use when a teacher model proposes boxes, masks, o... |
+| `gas-cv-background-matting` | `safe` | Use for /gas-cv-background-matting. Use when replacing or removing the backgr... |
+| `gas-cv-batch-infer` | `safe` | Use for /gas-cv-batch-infer. Use when scoring or transforming a large image s... |
+| `gas-cv-bev` | `safe` | Use for /gas-cv-bev. Use when predicting a bird's-eye occupancy or detection ... |
+| `gas-cv-bottleneck-diagnosis` | `safe` | Use for /gas-cv-bottleneck-diagnosis. Use when deciding whether an existing v... |
+| `gas-cv-calibration` | `safe` | Use for /gas-cv-calibration. Use when an existing vision model's scores do no... |
+| `gas-cv-camera-calibration` | `safe` | Use for /gas-cv-camera-calibration. Use when estimating camera intrinsics and... |
+| `gas-cv-change-detection` | `safe` | Use for /gas-cv-change-detection. Use when comparing two aligned images of th... |
+| `gas-cv-class-imbalance` | `safe` | Use for /gas-cv-class-imbalance. Use when an existing classifier or detector ... |
+| `gas-cv-classification` | `safe` | Use for /gas-cv-classification. Use when training or running image classifica... |
+| `gas-cv-clinical-workflow` | `safe` | Use for /gas-cv-clinical-workflow. Use when moving de-identified medical imag... |
+| `gas-cv-cloud-serve` | `safe` | Use for /gas-cv-cloud-serve. Use when hosting a vision model as a managed end... |
+| `gas-cv-compositing` | `safe` | Use for /gas-cv-compositing. Use when stacking several visual layers, includi... |
+| `gas-cv-consent` | `safe` | Use for /gas-cv-consent. Use when deciding whether images of people may be co... |
+| `gas-cv-construction` | `safe` | Use for /gas-cv-construction. Use when checking PPE or a work zone on a site ... |
+| `gas-cv-controlnet` | `safe` | Use for /gas-cv-controlnet. Use when conditioning a diffusion model on a cont... |
+| `gas-cv-coreml-app` | `safe` | Use for /gas-cv-coreml-app. Use when putting a Core ML vision model in an iOS... |
+| `gas-cv-counting` | `safe` | Use for /gas-cv-counting. Use when the product metric is a count of objects, ... |
+| `gas-cv-curriculum` | `safe` | Use for /gas-cv-curriculum. Use when ordering training examples from easier t... |
+| `gas-cv-data-contract` | `safe` | Use for /gas-cv-data-contract. Use when a vision dataset needs a versioned sc... |
+| `gas-cv-data-filtering` | `safe` | Use for /gas-cv-data-filtering. Use when the experiment is the image-text fil... |
+| `gas-cv-data-versioning` | `safe` | Use for /gas-cv-data-versioning. Use when pinning a vision dataset with DVC o... |
+| `gas-cv-dataset-card` | `safe` | Use for /gas-cv-dataset-card. Use when writing a dataset card for a vision se... |
+| `gas-cv-dataset-formats` | `safe` | Use for /gas-cv-dataset-formats. Use when reading or converting COCO, YOLO, o... |
+| `gas-cv-dataset-qa` | `safe` | Use for /gas-cv-dataset-qa. Use when reviewing a vision dataset in FiftyOne o... |
+| `gas-cv-deepstream` | `safe` | Use for /gas-cv-deepstream. Use when building a multi-stream NVIDIA DeepStrea... |
+| `gas-cv-dense-ssl` | `safe` | Use for /gas-cv-dense-ssl. Use when a long teacher-student vision run is losi... |
+| `gas-cv-depth-pointcloud` | `safe` | Use for /gas-cv-depth-pointcloud. Use when estimating monocular depth with De... |
+| `gas-cv-depth-sensors` | `safe` | Use for /gas-cv-depth-sensors. Use when reading depth from an Intel RealSense... |
+| `gas-cv-detection` | `safe` | Use for /gas-cv-detection. Use when detecting objects with bounding boxes usi... |
+| `gas-cv-detector-training` | `safe` | Use for /gas-cv-detector-training. Use when changing how a detector assigns b... |
+| `gas-cv-diffusion-finetune` | `safe` | Use for /gas-cv-diffusion-finetune. Use when fine-tuning a diffusion model to... |
+| `gas-cv-document-layout` | `safe` | Use for /gas-cv-document-layout. Use when detecting regions on a page such as... |
+| `gas-cv-domain-shift` | `safe` | Use for /gas-cv-domain-shift. Use when an existing vision model was trained o... |
+| `gas-cv-driving` | `safe` | Use for /gas-cv-driving. Use when scoping camera or lidar perception for a ve... |
+| `gas-cv-edge-deploy` | `safe` | Use for /gas-cv-edge-deploy. Use when deploying a vision model to a Raspberry... |
+| `gas-cv-ema` | `safe` | Use for /gas-cv-ema. Use when averaging weights with EMA or SWA and evaluatin... |
+| `gas-cv-error-analysis` | `safe` | Use for /gas-cv-error-analysis. Use when breaking down an existing vision mod... |
+| `gas-cv-eval-ade20k` | `safe` | Use for /gas-cv-eval-ade20k. Use when reporting semantic segmentation mIoU on... |
+| `gas-cv-eval-cityscapes` | `safe` | Use for /gas-cv-eval-cityscapes. Use when reporting Cityscapes semantic segme... |
+| `gas-cv-eval-coco` | `safe` | Use for /gas-cv-eval-coco. Use when scoring detection or instance segmentatio... |
+| `gas-cv-eval-dashboard` | `safe` | Use for /gas-cv-eval-dashboard. Use when presenting per-class and per-slice v... |
+| `gas-cv-eval-davis` | `safe` | Use for /gas-cv-eval-davis. Use when scoring video object segmentation on DAV... |
+| `gas-cv-eval-imagenet` | `safe` | Use for /gas-cv-eval-imagenet. Use when reporting ImageNet-1k top-1 with a st... |
+| `gas-cv-eval-kitti` | `safe` | Use for /gas-cv-eval-kitti. Use when scoring KITTI object detection with easy... |
+| `gas-cv-eval-lvis` | `safe` | Use for /gas-cv-eval-lvis. Use when scoring detection on LVIS, including rare... |
+| `gas-cv-eval-mot` | `safe` | Use for /gas-cv-eval-mot. Use when formatting tracker output for MOT17 or MOT... |
+| `gas-cv-eval-nuscenes` | `safe` | Use for /gas-cv-eval-nuscenes. Use when scoring 3D detection on nuScenes with... |
+| `gas-cv-eval-openimages` | `safe` | Use for /gas-cv-eval-openimages. Use when scoring detection on Open Images, i... |
+| `gas-cv-export-runtimes` | `safe` | Use for /gas-cv-export-runtimes. Use when exporting a vision model to ONNX, T... |
+| `gas-cv-faces` | `safe` | Use for /gas-cv-faces. Use when detecting faces or matching face embeddings a... |
+| `gas-cv-failure-mining` | `safe` | Use for /gas-cv-failure-mining. Use when clustering or grouping an existing m... |
+| `gas-cv-fairness` | `safe` | Use for /gas-cv-fairness. Use when comparing a vision model's errors across s... |
+| `gas-cv-few-shot` | `safe` | Use for /gas-cv-few-shot. Use when only a handful of labeled examples exist p... |
+| `gas-cv-fine-grained` | `safe` | Use for /gas-cv-fine-grained. Use when classes differ by a small part, such a... |
+| `gas-cv-fm-adaptation` | `safe` | Use for /gas-cv-fm-adaptation. Use when adapting an in-house vision encoder w... |
+| `gas-cv-fm-architecture` | `safe` | Use for /gas-cv-fm-architecture. Use when designing an in-house vision founda... |
+| `gas-cv-fm-checkpoint` | `safe` | Use for /gas-cv-fm-checkpoint. Use when changing a checkpoint's shape, stripp... |
+| `gas-cv-fm-continual` | `safe` | Use for /gas-cv-fm-continual. Use when updating a vision model on new data wi... |
+| `gas-cv-fm-continuous-training` | `safe` | Use for /gas-cv-fm-continuous-training. Use when closing the loop on an in-ho... |
+| `gas-cv-fm-data-curation` | `safe` | Use for /gas-cv-fm-data-curation. Use when deduplicating, quality-filtering, ... |
+| `gas-cv-fm-data-shards` | `safe` | Use for /gas-cv-fm-data-shards. Use when sharding a vision pretraining set as... |
+| `gas-cv-fm-data-sourcing` | `safe` | Use for /gas-cv-fm-data-sourcing. Use when licensing, selecting, or ingesting... |
+| `gas-cv-fm-distributed-train` | `safe` | Use for /gas-cv-fm-distributed-train. Use when launching multi-GPU or multi-n... |
+| `gas-cv-fm-embeddings-platform` | `safe` | Use for /gas-cv-fm-embeddings-platform. Use when serving an in-house vision e... |
+| `gas-cv-fm-evaluation` | `safe` | Use for /gas-cv-fm-evaluation. Use when scoring an in-house vision encoder on... |
+| `gas-cv-fm-merge` | `safe` | Use for /gas-cv-fm-merge. Use when averaging or merging two fine-tuned vision... |
+| `gas-cv-fm-patch` | `safe` | Use for /gas-cv-fm-patch. Use when choosing the patch size and positional emb... |
+| `gas-cv-fm-pretraining` | `safe` | Use for /gas-cv-fm-pretraining. Use when choosing or running self-supervised ... |
+| `gas-cv-fm-release` | `safe` | Use for /gas-cv-fm-release. Use when publishing an in-house vision checkpoint... |
+| `gas-cv-fm-router` | `safe` | Use for /gas-cv-fm-router. Use when deciding which in-house vision foundation... |
+| `gas-cv-fm-scaling` | `safe` | Use for /gas-cv-fm-scaling. Use when running a small scaling comparison of mo... |
+| `gas-cv-fm-stability` | `safe` | Use for /gas-cv-fm-stability. Use when an in-house ViT pretraining loss spike... |
+| `gas-cv-foundation-flywheel` | `safe` | Use for /gas-cv-foundation-flywheel. Use when running one iteration of an in-... |
+| `gas-cv-framework-map` | `safe` | Use for /gas-cv-framework-map. Use when applying a computer vision skill to a... |
+| `gas-cv-frontier-design` | `safe` | Use for /gas-cv-frontier-design. Use when writing the design doc for an in-ho... |
+| `gas-cv-frontier-eval` | `safe` | Use for /gas-cv-frontier-eval. Use when a frontier model score may be inflate... |
+| `gas-cv-frontier-router` | `safe` | Use for /gas-cv-frontier-router. Use when choosing which frontier-model desig... |
+| `gas-cv-generative-aug` | `safe` | Use for /gas-cv-generative-aug. Use when adding synthetic or generated images... |
+| `gas-cv-grasp` | `safe` | Use for /gas-cv-grasp. Use when proposing a gripper pose on an object from vi... |
+| `gas-cv-hailo-coral` | `safe` | Use for /gas-cv-hailo-coral. Use when compiling and running a vision model on... |
+| `gas-cv-image-retrieval` | `safe` | Use for /gas-cv-image-retrieval. Use when searching a gallery of images by em... |
+| `gas-cv-improve-loop` | `safe` | Use for /gas-cv-improve-loop. Use when iterating on an existing vision model:... |
+| `gas-cv-infer-cost` | `safe` | Use for /gas-cv-infer-cost. Use when computing the money or GPU-time cost of ... |
+| `gas-cv-inpainting` | `safe` | Use for /gas-cv-inpainting. Use when filling a masked region of an image with... |
+| `gas-cv-io-preprocess` | `safe` | Use for /gas-cv-io-preprocess. Use when reading or writing images and video, ... |
+| `gas-cv-jepa` | `safe` | Use for /gas-cv-jepa. Use when pretraining by predicting embeddings of masked... |
+| `gas-cv-keypoint-training` | `safe` | Use for /gas-cv-keypoint-training. Use when training a keypoint model, as opp... |
+| `gas-cv-label-noise` | `safe` | Use for /gas-cv-label-noise. Use when finding and cleaning wrong or missing l... |
+| `gas-cv-label-ontology` | `safe` | Use for /gas-cv-label-ontology. Use when defining, versioning, or changing th... |
+| `gas-cv-labeler-qa` | `safe` | Use for /gas-cv-labeler-qa. Use when measuring whether two labelers agree, be... |
+| `gas-cv-labeling` | `safe` | Use for /gas-cv-labeling. Use when collecting or labeling images for computer... |
+| `gas-cv-lane-detection` | `safe` | Use for /gas-cv-lane-detection. Use when marking lane lines in a forward-faci... |
+| `gas-cv-latency-accuracy` | `safe` | Use for /gas-cv-latency-accuracy. Use when choosing an accuracy versus latenc... |
+| `gas-cv-layer-align` | `safe` | Use for /gas-cv-layer-align. Use when the features you need are in an interme... |
+| `gas-cv-license` | `safe` | Use for /gas-cv-license. Use when deciding whether a vision dataset or a chec... |
+| `gas-cv-lidar` | `safe` | Use for /gas-cv-lidar. Use when detecting objects in a LiDAR point cloud. |
+| `gas-cv-lidar-fusion` | `safe` | Use for /gas-cv-lidar-fusion. Use when combining a LiDAR point cloud with a c... |
+| `gas-cv-litert-android` | `safe` | Use for /gas-cv-litert-android. Use when running a TFLite or LiteRT vision mo... |
+| `gas-cv-logistics` | `safe` | Use for /gas-cv-logistics. Use when reading parcel codes or checking parcels ... |
+| `gas-cv-long-tail` | `safe` | Use for /gas-cv-long-tail. Use when mining an unlabeled pool for rare classes... |
+| `gas-cv-loss-debug` | `safe` | Use for /gas-cv-loss-debug. Use when a vision loss is NaN, stuck at zero, or ... |
+| `gas-cv-lr-schedule` | `safe` | Use for /gas-cv-lr-schedule. Use when choosing or debugging the learning-rate... |
+| `gas-cv-manufacturing` | `safe` | Use for /gas-cv-manufacturing. Use when checking that the right parts are pre... |
+| `gas-cv-medical` | `safe` | Use for /gas-cv-medical. Use when loading medical images with MONAI or DICOM ... |
+| `gas-cv-metrics` | `safe` | Use for /gas-cv-metrics. Use when evaluating computer vision models with IoU,... |
+| `gas-cv-model-selection` | `safe` | Use for /gas-cv-model-selection. Use when choosing a computer vision library ... |
+| `gas-cv-model-serving` | `safe` | Use for /gas-cv-model-serving. Use when serving a vision model behind an HTTP... |
+| `gas-cv-motion-trails` | `safe` | Use for /gas-cv-motion-trails. Use when drawing a fading trail behind a track... |
+| `gas-cv-multi-label` | `safe` | Use for /gas-cv-multi-label. Use when one image can have several labels at on... |
+| `gas-cv-multicamera-sync` | `safe` | Use for /gas-cv-multicamera-sync. Use when calibrating extrinsics between two... |
+| `gas-cv-multicamera-tracking` | `safe` | Use for /gas-cv-multicamera-tracking. Use when associating tracks of the same... |
+| `gas-cv-multiview` | `safe` | Use for /gas-cv-multiview. Use when reconstructing a sparse point cloud or ca... |
+| `gas-cv-native-resolution` | `safe` | Use for /gas-cv-native-resolution. Use when the vision model should keep each... |
+| `gas-cv-nerf-gaussian` | `safe` | Use for /gas-cv-nerf-gaussian. Use when reconstructing a scene as NeRF or 3D ... |
+| `gas-cv-object-highlight` | `safe` | Use for /gas-cv-object-highlight. Use when filling a detected instance with a... |
+| `gas-cv-object-pose` | `safe` | Use for /gas-cv-object-pose. Use when estimating a full 6DoF object pose from... |
+| `gas-cv-ocr` | `safe` | Use for /gas-cv-ocr. Use when reading text in images with PaddleOCR, EasyOCR,... |
+| `gas-cv-ocr-scripts` | `safe` | Use for /gas-cv-ocr-scripts. Use when choosing an OCR model for a writing sys... |
+| `gas-cv-opencv` | `safe` | Use for /gas-cv-opencv. Use when doing classic computer vision with OpenCV: f... |
+| `gas-cv-openvino` | `safe` | Use for /gas-cv-openvino. Use when converting a vision model to OpenVINO and ... |
+| `gas-cv-optimizers` | `safe` | Use for /gas-cv-optimizers. Use when choosing AdamW or SGD for a vision model... |
+| `gas-cv-overfit` | `safe` | Use for /gas-cv-overfit. Use when deciding whether a vision model is memorizi... |
+| `gas-cv-panoptic` | `safe` | Use for /gas-cv-panoptic. Use when one model must label both thing instances ... |
+| `gas-cv-performance` | `safe` | Use for /gas-cv-performance. Use when a computer vision pipeline is too slow ... |
+| `gas-cv-pnp-pose` | `safe` | Use for /gas-cv-pnp-pose. Use when estimating the pose of a known 3D object o... |
+| `gas-cv-pose` | `safe` | Use for /gas-cv-pose. Use when estimating body, hand, or other keypoints with... |
+| `gas-cv-pose-effect` | `safe` | Use for /gas-cv-pose-effect. Use when a visual effect is driven by body or ha... |
+| `gas-cv-privacy-redaction` | `safe` | Use for /gas-cv-privacy-redaction. Use when blurring or removing faces, plate... |
+| `gas-cv-qat` | `safe` | Use for /gas-cv-qat. Use when training a vision model with quantization-aware... |
+| `gas-cv-realtime-camera` | `safe` | Use for /gas-cv-realtime-camera. Use when capturing a webcam, RTSP, or other ... |
+| `gas-cv-recipe-agriculture` | `safe` | Use for /gas-cv-recipe-agriculture. Use when detecting fruit, plants, weeds, ... |
+| `gas-cv-recipe-documents` | `safe` | Use for /gas-cv-recipe-documents. Use when turning photos of pages or forms i... |
+| `gas-cv-recipe-inspection` | `safe` | Use for /gas-cv-recipe-inspection. Use when building or improving an industri... |
+| `gas-cv-recipe-retail-shelf` | `safe` | Use for /gas-cv-recipe-retail-shelf. Use when detecting products or gaps on a... |
+| `gas-cv-recipe-site-camera` | `safe` | Use for /gas-cv-recipe-site-camera. Use when placing an authorized site camer... |
+| `gas-cv-recipe-sports` | `safe` | Use for /gas-cv-recipe-sports. Use when tracking players or the ball in sport... |
+| `gas-cv-recipe-traffic` | `safe` | Use for /gas-cv-recipe-traffic. Use when reading license plates or counting v... |
+| `gas-cv-referring-seg` | `safe` | Use for /gas-cv-referring-seg. Use when a text phrase should select one objec... |
+| `gas-cv-regularization` | `safe` | Use for /gas-cv-regularization. Use when adding weight decay, label smoothing... |
+| `gas-cv-reid` | `safe` | Use for /gas-cv-reid. Use when matching appearance embeddings across cameras ... |
+| `gas-cv-reproducibility` | `safe` | Use for /gas-cv-reproducibility. Use when making an existing vision training ... |
+| `gas-cv-responsible` | `safe` | Use for /gas-cv-responsible. Use when deciding whether a vision system is all... |
+| `gas-cv-retail-checkout` | `safe` | Use for /gas-cv-retail-checkout. Use when recognizing items at a checkout the... |
+| `gas-cv-robustness` | `safe` | Use for /gas-cv-robustness. Use when testing an existing vision model under b... |
+| `gas-cv-rotoscope` | `safe` | Use for /gas-cv-rotoscope. Use when cutting a mask by hand or by correction o... |
+| `gas-cv-sam-engine` | `safe` | Use for /gas-cv-sam-engine. Use when building a data loop that collects promp... |
+| `gas-cv-segmentation` | `safe` | Use for /gas-cv-segmentation. Use when predicting or training semantic or ins... |
+| `gas-cv-segmentation-training` | `safe` | Use for /gas-cv-segmentation-training. Use when training a semantic or instan... |
+| `gas-cv-semi-supervised` | `safe` | Use for /gas-cv-semi-supervised. Use when training on a small labeled set plu... |
+| `gas-cv-siglip` | `safe` | Use for /gas-cv-siglip. Use when choosing a sigmoid contrastive loss instead ... |
+| `gas-cv-significance` | `safe` | Use for /gas-cv-significance. Use when deciding whether a vision metric chang... |
+| `gas-cv-silhouette-outline` | `safe` | Use for /gas-cv-silhouette-outline. Use when drawing a real-time or offline o... |
+| `gas-cv-sim-data` | `safe` | Use for /gas-cv-sim-data. Use when generating labeled training images in Isaa... |
+| `gas-cv-sim-to-real` | `safe` | Use for /gas-cv-sim-to-real. Use when a vision model trained in simulation mu... |
+| `gas-cv-slam` | `safe` | Use for /gas-cv-slam. Use when building or running a visual SLAM system with ... |
+| `gas-cv-small-objects` | `safe` | Use for /gas-cv-small-objects. Use when an existing detector misses small obj... |
+| `gas-cv-sports-broadcast` | `safe` | Use for /gas-cv-sports-broadcast. Use when adding graphics to sports video th... |
+| `gas-cv-stabilize` | `safe` | Use for /gas-cv-stabilize. Use when reducing camera shake in a video without ... |
+| `gas-cv-stereo` | `safe` | Use for /gas-cv-stereo. Use when computing disparity or depth from a calibrat... |
+| `gas-cv-stream-scale` | `safe` | Use for /gas-cv-stream-scale. Use when one service must run vision on many ca... |
+| `gas-cv-style-transfer` | `safe` | Use for /gas-cv-style-transfer. Use when restyling an image or video frame. T... |
+| `gas-cv-super-resolution` | `safe` | Use for /gas-cv-super-resolution. Use when upscaling or restoring images befo... |
+| `gas-cv-system-architecture` | `safe` | Use for /gas-cv-system-architecture. Use when scaffolding a computer vision p... |
+| `gas-cv-temporal-detection` | `safe` | Use for /gas-cv-temporal-detection. Use when localizing an action in time ins... |
+| `gas-cv-tensorrt` | `safe` | Use for /gas-cv-tensorrt. Use when building a TensorRT engine for a vision mo... |
+| `gas-cv-token-merge` | `safe` | Use for /gas-cv-token-merge. Use when shortening a ViT sequence by merging si... |
+| `gas-cv-tracking` | `safe` | Use for /gas-cv-tracking. Use when assigning persistent ids to detected objec... |
+| `gas-cv-tracking-3d` | `safe` | Use for /gas-cv-tracking-3d. Use when keeping a 3D identity for objects acros... |
+| `gas-cv-tracking-metrics` | `safe` | Use for /gas-cv-tracking-metrics. Use when scoring a multi-object tracker wit... |
+| `gas-cv-training` | `safe` | Use for /gas-cv-training. Use when training or fine-tuning a computer vision ... |
+| `gas-cv-triton` | `safe` | Use for /gas-cv-triton. Use when serving a vision model from an NVIDIA Triton... |
+| `gas-cv-tta` | `safe` | Use for /gas-cv-tta. Use when averaging predictions over flips or scales at e... |
+| `gas-cv-video-data` | `safe` | Use for /gas-cv-video-data. Use when an existing video or multi-frame dataset... |
+| `gas-cv-video-world` | `safe` | Use for /gas-cv-video-world. Use when pretraining a video model that later su... |
+| `gas-cv-videomae` | `safe` | Use for /gas-cv-videomae. Use when loading or fine-tuning a VideoMAE video tr... |
+| `gas-cv-vision-language` | `safe` | Use for /gas-cv-vision-language. Use when embedding images with CLIP, OpenCLI... |
+| `gas-cv-vision-moe` | `safe` | Use for /gas-cv-vision-moe. Use when replacing dense ViT blocks with sparse e... |
+| `gas-cv-visual-odometry` | `safe` | Use for /gas-cv-visual-odometry. Use when estimating frame-to-frame camera mo... |
+| `gas-cv-visual-tokens` | `safe` | Use for /gas-cv-visual-tokens. Use when deciding whether a frontier generator... |
+| `gas-cv-vit-registers` | `safe` | Use for /gas-cv-vit-registers. Use when ViT feature maps show high-norm token... |
+| `gas-cv-vlm-design` | `safe` | Use for /gas-cv-vlm-design. Use when designing a vision-language model from a... |
+| `gas-cv-vlm-grounding` | `safe` | Use for /gas-cv-vlm-grounding. Use when a vision-language answer may be fluen... |
+| `gas-cv-web-infer` | `safe` | Use for /gas-cv-web-infer. Use when running a vision model in the browser wit... |
+| `gas-cv-wildlife` | `safe` | Use for /gas-cv-wildlife. Use when classifying species or counting animals in... |
 | `gemini-agents-api` | `safe` | Manages custom Agent resources on Gemini Enterprise Agent Platform. Use when ... |
 | `gemini-api` | `safe` | Use when the user asks about using Gemini in an enterprise environment or exp... |
 | `gemini-api-dev` | `critical` | Use this skill when building applications with Gemini API hosted models, incl... |
@@ -574,7 +775,7 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `youtube-full` | `safe` | Fetch YouTube transcripts, search videos, browse channels, and extract playli... |
 | `youtube-transcript-skills` | `safe` | Fetch YouTube video transcripts, search videos/channels, browse channels, and... |
 
-### APP-BUILDER (4 skills)
+### APP-BUILDER (5 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -582,6 +783,7 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `fastapi-templates` | `critical` | Create production-ready FastAPI projects with async patterns, dependency inje... |
 | `frontend-mobile-development-component-scaffold` | `critical` | Scaffold React and React Native components with TypeScript, accessibility, te... |
 | `javascript-typescript-typescript-scaffold` | `critical` | Scaffold TypeScript projects with build tooling, type checking, testing, and ... |
+| `templates` | `critical` | Project scaffolding templates for new applications. Use when creating new pro... |
 
 ### ARCHITECTURE (41 skills)
 
@@ -1088,25 +1290,45 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `healthcare-job-search` | `safe` | Find open US healthcare jobs (nursing, CNA, allied health, therapy, imaging, ... |
 | `neverapply` | `critical` | Find matching jobs, tailor resumes, prepare for interviews and apply to jobs ... |
 
-### CLOUD (211 skills)
+### CLOUD (235 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
 | `accidental-data-loss-prevention` | `safe` | **STOP AND VERIFY**: Before running any command or tool that results in irrev... |
 | `amazon-alexa` | `critical` | Integracao completa com Amazon Alexa para criar skills de voz inteligentes, t... |
+| `amazon-bedrock` | `safe` | Builds generative AI applications on Amazon Bedrock. Covers model invocation ... |
 | `api-gateway-troubleshooting` | `safe` | Diagnoses failing requests and deployment errors on Google Cloud API Gateway.... |
 | `application-design-center-design-deploy` | `safe` | Processes GCP infrastructure design and deployment workflows within Applicati... |
 | `aws-agentic-ai` | `critical` | AWS Bedrock AgentCore comprehensive expert for deploying and managing AI agen... |
+| `aws-ai-ml` | `safe` | Selects, deploys, and customizes AI models on Amazon SageMaker. Training or P... |
+| `aws-auth` | `safe` | Adds user authentication to web and mobile apps with Amazon Cognito (user poo... |
+| `aws-billing-and-cost-management` | `safe` | Analyze AWS costs, find savings, manage budgets, evaluate Savings Plans and R... |
+| `aws-blocks` | `safe` | Guides building full-stack applications with AWS Blocks — an Infrastructure-f... |
+| `aws-cdk` | `safe` | Authors, deploys, and troubleshoots AWS infrastructure using CDK with TypeScr... |
 | `aws-cdk-development` | `critical` | AWS Cloud Development Kit (CDK) expert for building cloud infrastructure with... |
+| `aws-cloudformation` | `safe` | Authors, validates, and troubleshoots AWS CloudFormation templates. Covers te... |
+| `aws-compute` | `safe` | Provisions, scales, and operates Amazon EC2 virtual-machine workloads: instan... |
+| `aws-containers` | `safe` | Builds, deploys, debugs, and optimizes containerized workloads on Amazon EKS,... |
 | `aws-cost-cleanup` | `critical` | Automated cleanup of unused AWS resources to reduce costs |
 | `aws-cost-operations` | `critical` | AWS cost optimization, monitoring, and operational excellence expert. Use whe... |
 | `aws-cost-optimizer` | `critical` | Comprehensive AWS cost analysis and optimization recommendations using AWS CL... |
+| `aws-database` | `safe` | Routes any task involving AWS databases — choosing, comparing, recommending, ... |
+| `aws-deployment` | `safe` | Configures CI/CD pipelines using AWS CodePipeline, CodeBuild, CodeDeploy, Cod... |
 | `aws-mcp-setup` | `critical` | Configure AWS MCP servers for documentation search and API access. Use when s... |
+| `aws-messaging-and-streaming` | `safe` | Guides general use of AWS messaging and streaming services. Covers Amazon SQS... |
+| `aws-networking` | `safe` | Routes AWS networking requests to the correct service skill for implementatio... |
+| `aws-observability` | `safe` | Builds, configures, debugs, and optimizes AWS observability - operator-sympto... |
 | `aws-penetration-testing` | `offensive` | Provide comprehensive techniques for penetration testing AWS cloud environmen... |
+| `aws-sdk-js-v3-usage` | `safe` | AWS SDK for JavaScript v3 development patterns. Use when writing JavaScript o... |
+| `aws-sdk-python-usage` | `safe` | AWS SDK for Python (boto3/botocore) development patterns. You MUST use this s... |
+| `aws-sdk-swift-usage` | `safe` | AWS SDK for Swift development patterns. Use when writing Swift code that uses... |
+| `aws-security` | `safe` | Covers AWS security services and workflows — Security Hub V2 (OCSF) findings,... |
 | `aws-serverless` | `critical` | Specialized skill for building production-ready serverless |
 | `aws-serverless-eda` | `critical` | AWS serverless and event-driven architecture expert based on Well-Architected... |
 | `aws-skills` | `safe` | Plan and review AWS architecture and infrastructure changes using the upstrea... |
 | `aws-sst-development` | `critical` | SST v4 (Ion) expert for managing AWS resources as code with the Pulumi-backed... |
+| `aws-storage` | `safe` | Selects, investigates, and compares AWS object, file, and block storage servi... |
+| `aws-well-architected-review` | `safe` | Performs a full AWS Well-Architected Framework review evaluating every framew... |
 | `azd-deployment` | `critical` | Prepare and verify authorized Azure Container Apps deployments with azd. Use ... |
 | `azure-ai-agents-persistent-dotnet` | `critical` | Azure AI Agents Persistent SDK for .NET. Low-level SDK for creating and manag... |
 | `azure-ai-agents-persistent-java` | `critical` | Azure AI Agents Persistent SDK for Java. Low-level SDK for creating and manag... |
@@ -1230,6 +1452,7 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `bigquery-data-transfer-service` | `safe` | Discovers and inspects BigQuery Data Transfer Service (DTS) configurations. |
 | `bigquery-sql` | `safe` | Provides BigQuery SQL query optimization techniques, execution best practices, |
 | `building-data-apps` | `safe` | Build modern data apps, dashboards, and interactive reports using either Reac... |
+| `buzz-agent-site-push` | `safe` | Lets Buzz agents ship AI Studio Dash changes to production by pushing to GitH... |
 | `cdk-patterns` | `critical` | Common AWS CDK patterns and constructs for building cloud infrastructure with... |
 | `cloud-architect` | `critical` | Expert cloud architect specializing in AWS/Azure/GCP multi-cloud infrastructu... |
 | `cloud-network-insights` | `safe` | Guides and automates setup, onboarding, and synthetic monitoring operations f... |
@@ -1293,6 +1516,7 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `hybrid-cloud-architect` | `critical` | Expert hybrid cloud architect specializing in complex multi-cloud solutions a... |
 | `hybrid-cloud-networking` | `critical` | Configure secure, high-performance connectivity between on-premises and cloud... |
 | `istio-traffic-management` | `critical` | Comprehensive guide to Istio traffic management for production service mesh d... |
+| `launch-with-aws` | `safe` | Migrates vibe-coded web applications to AWS. Handles the full workflow from a... |
 | `managing-python-dependencies` | `safe` | Ensures proper Python dependency management, avoiding global `pip install` an... |
 | `microsoft-azure-webjobs-extensions-authentication-events-dotnet` | `critical` | Microsoft Entra Authentication Events SDK for .NET. Azure Functions triggers ... |
 | `ml-best-practices` | `safe` | CRITICAL RULE: You MUST use this skill whenever the task involves any machine... |
@@ -1302,7 +1526,9 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `rclone-cli` | `critical` | Rclone command-line cloud storage manager reference and usage guide. Use this... |
 | `resolving-mcp-region-configs` | `safe` | Mandatory Step 0 pre-flight check for regional Google Cloud MCP servers (e.g.... |
 | `schema-mapping` | `safe` | Guides the process of analyzing, mapping, and documenting transformations |
+| `signing-in-to-aws` | `safe` | Gets AWS credentials for CLI/SDK access via `aws login`. Activates when a dev... |
 | `skill-repair` | `safe` | Use this to fix and re-install agent skills that have failed installation. Th... |
+| `studio-hq-weekly-sweep` | `safe` | Runs the user-initiated weekly Studio HQ status sweep. Reviews Google Drive P... |
 
 ### CODE (18 skills)
 
@@ -1700,7 +1926,7 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `logic-locate` | `safe` | Locate the root cause of a CONFIRMED failure via backward-then-forward semi-f... |
 | `phase-gated-debugging` | `safe` | Use when debugging any bug. Enforces a 5-phase protocol where code edits are ... |
 
-### DESIGN (72 skills)
+### DESIGN (247 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -1708,6 +1934,12 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `accessibility-compliance-accessibility-audit` | `safe` | Audit pages and user journeys against a declared WCAG scope. Use when identif... |
 | `accesslint-diff` | `safe` | Diff a live page's accessibility violations against a baseline — by default c... |
 | `accesslint-scan` | `critical` | Audit a live page for accessibility issues, locate each WCAG violation precis... |
+| `afd-app-frontend` | `safe` | Frontend rules for web apps that have a backend, from simple (forms, CRUD) to... |
+| `afd-design-direction` | `safe` | Design direction and anti-template rules for any frontend. Use before designi... |
+| `afd-motion` | `safe` | Motion, animation and interaction rules and recipes for web frontends, with t... |
+| `afd-static-sites` | `safe` | Frontend rules for static sites - landing pages, portfolios, blogs, docs and ... |
+| `afd-theme-systems` | `safe` | Architecture for design tokens, dark mode and multi-theme frontends where the... |
+| `afd-ui-review` | `safe` | Visual and UX audit to run before shipping frontend changes. Use after implem... |
 | `agency-brand-guardian` | `safe` | Expert brand strategist and guardian specializing in brand identity developme... |
 | `agency-image-prompt-engineer` | `safe` | Expert photography prompt engineer specializing in crafting detailed, evocati... |
 | `agency-inclusive-visuals-specialist` | `safe` | Representation expert who defeats systemic AI biases to generate culturally a... |
@@ -1719,46 +1951,213 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `agency-visual-storyteller` | `safe` | Expert visual communication specialist focused on creating compelling visual ... |
 | `agency-whimsy-injector` | `safe` | Expert creative specialist focused on adding personality, delight, and playfu... |
 | `agent-reels` | `critical` | Find animation and video references on 1human, consult a human-agent shared l... |
+| `anti-slop` | `safe` | Shared rules that keep the agent's work from reading as generic AI output, ro... |
+| `anti-slop-copy` | `safe` | Writes and reviews website, marketing and product copy, including interface t... |
+| `anti-slop-ui` | `safe` | Keeps websites and app screens from looking template-built while making them ... |
 | `antigravity-design-expert` | `safe` | Core UI/UX engineering skill for building highly interactive, spatial, weight... |
 | `apple-design` | `safe` | Reviews and improves iOS, macOS, and cross-platform UI/UX designs using Apple... |
 | `awesome-design-md` | `safe` | Use design-system examples from VoltAgent's awesome-design-md to write an ori... |
+| `awesome-frontend-design` | `safe` | Entry point for building distinctive, production-grade frontends (UI/UX, layo... |
 | `baseline-ui` | `critical` | Quickly deslop UI code by fixing spacing, hierarchy, typography, and small la... |
 | `big-pics-little-words` | `safe` | Explain the current subject in HTML with large visuals and minimal text while... |
 | `blender-mcp` | `safe` | Connect Blender 3D to any LLM via Model Context Protocol (MCP) for prompt-dri... |
+| `bold-designs` | `safe` | Make AI-generated frontends distinctive instead of generic: bold-over-safe ch... |
+| `bold-launch` | `safe` | Apply the Bold Launch design system. A saturated launch canvas with oversized... |
 | `canva-automation` | `critical` | Automate Canva tasks via Rube MCP (Composio): designs, exports, folders, bran... |
+| `color-system` | `safe` | Builds and audits a product's color system: notation and OKLCH, converting co... |
 | `design-artifact` | `safe` | Design principles and creative direction for building HTML artifacts — pages,... |
 | `design-md` | `safe` | Analyze Stitch projects and synthesize a semantic design system into DESIGN.m... |
 | `design-orchestration` | `none` | Orchestrates design workflows by routing work through brainstorming, multi-ag... |
 | `design-philosophy` | `none` | Visual philosophy and art-direction for frontend. Use when creating high-conc... |
 | `design-spatial` | `critical` | Design — spatial composition |
 | `design-spells` | `safe` | Curated micro-interactions and design details that add "magic" and personalit... |
+| `design-taste` | `safe` | Choose and apply distinct visual directions for websites, business interfaces... |
 | `design-thinking` | `critical` | Direction and intent for frontend design. Use with design when defining purpo... |
 | `design-to-motion` | `safe` | Turns a static design (a Figma frame, dashboard, card set, app screen, or a U... |
 | `deterministic-design` | `safe` | Measure rendered UI layout with reproducible spatial metrics and a separately... |
 | `diagram-generator` | `safe` | Generate, refine, validate, and render diagrams from natural language, notes,... |
 | `favicon` | `critical` | Generate favicons from a source image |
 | `figma-automation` | `critical` | Automate Figma tasks via Rube MCP (Composio): files, components, design token... |
+| `figma-designer` | `safe` | Design inside Figma the way this designer does: real variables, text styles, ... |
+| `finesse-ui` | `safe` | Build and refine high-craft web interfaces: brand sites, product dashboards a... |
 | `free-design-resources` | `safe` | Design resource register: resource and provider, licence type, commercial-use... |
+| `frontend-accessibility-standard` | `safe` | Use this skill to verify semantic markup, keyboard behavior, focus states, la... |
+| `frontend-atlas` | `safe` | Verified 2026 implementation cookbook for Awwwards-grade front ends (474 reci... |
+| `frontend-component-architecture` | `safe` | Use this skill to build small, composable, typed, maintainable components tha... |
+| `frontend-design-system-enforcement` | `safe` | Use this skill to use existing tokens, primitives, typography, spacing, color... |
+| `frontend-motion-standards` | `safe` | Use this skill to use animation only when it improves clarity, feedback, hier... |
+| `frontend-responsive-design-standard` | `safe` | Use this skill to verify mobile, tablet, desktop, and large-screen layouts wi... |
+| `frontend-ui-component-research` | `safe` | Use this skill to research approved UI libraries and adapt patterns to the pr... |
+| `gallery-focus` | `safe` | Apply the Gallery Focus design system. An image-dominant portfolio with a nar... |
+| `gas-design-3d-accessibility` | `safe` | Use for /gas-design-3d-accessibility. Use when making WebGL and 3D experience... |
+| `gas-design-3d-drei` | `safe` | Use for /gas-design-3d-drei. Use when speeding up R3F work with drei helpers:... |
+| `gas-design-3d-gltf-pipeline` | `safe` | Use for /gas-design-3d-gltf-pipeline. Use when preparing 3D models for the we... |
+| `gas-design-3d-lighting-pbr` | `safe` | Use for /gas-design-3d-lighting-pbr. Use when a 3D scene looks flat or fake a... |
+| `gas-design-3d-performance` | `safe` | Use for /gas-design-3d-performance. Use when a WebGL or R3F scene drops frame... |
+| `gas-design-3d-physics` | `safe` | Use for /gas-design-3d-physics. Use when adding physics to web 3D (product dr... |
+| `gas-design-3d-postprocessing` | `safe` | Use for /gas-design-3d-postprocessing. Use when adding post-processing to web... |
+| `gas-design-3d-product-viewer` | `safe` | Use for /gas-design-3d-product-viewer. Use when building an interactive 3D pr... |
+| `gas-design-3d-r3f` | `safe` | Use for /gas-design-3d-r3f. Use when building 3D in React with React Three Fi... |
+| `gas-design-3d-scroll-scenes` | `safe` | Use for /gas-design-3d-scroll-scenes. Use when building scroll-driven 3D stor... |
+| `gas-design-3d-shaders` | `safe` | Use for /gas-design-3d-shaders. Use when writing custom GLSL shaders for web ... |
+| `gas-design-3d-strategy` | `safe` | Use for /gas-design-3d-strategy. Use when someone wants a 3D or WebGL website... |
+| `gas-design-3d-threejs-core` | `safe` | Use for /gas-design-3d-threejs-core. Use when building a Three.js scene from ... |
+| `gas-design-3d-webgpu-tsl` | `safe` | Use for /gas-design-3d-webgpu-tsl. Use when targeting WebGPU in Three.js with... |
+| `gas-design-apple-accessibility` | `safe` | Use for /gas-design-apple-accessibility. Use when making Apple-platform UI ac... |
+| `gas-design-apple-buttons` | `safe` | Use for /gas-design-apple-buttons. Use when designing or reviewing buttons in... |
+| `gas-design-apple-layout` | `safe` | Use for /gas-design-apple-layout. Use when laying out Apple-platform or Apple... |
+| `gas-design-apple-materials` | `safe` | Use for /gas-design-apple-materials. Use when applying Liquid Glass or standa... |
+| `gas-design-apple-motion-haptics` | `safe` | Use for /gas-design-apple-motion-haptics. Use when adding motion and haptics ... |
+| `gas-design-apple-navigation` | `safe` | Use for /gas-design-apple-navigation. Use when choosing navigation structure ... |
+| `gas-design-apple-typography` | `safe` | Use for /gas-design-apple-typography. Use when setting type for Apple-platfor... |
+| `gas-design-apple-web-buttons` | `safe` | Use for /gas-design-apple-web-buttons. Use when building Apple-quality button... |
+| `gas-design-arch-form-function` | `safe` | Use for /gas-design-arch-form-function. Use when a design is decorative witho... |
+| `gas-design-arch-pattern-language` | `safe` | Use for /gas-design-arch-pattern-language. Use when structuring a design syst... |
+| `gas-design-arch-proportion` | `safe` | Use for /gas-design-arch-proportion. Use when choosing proportions for layout... |
+| `gas-design-arch-rams-principles` | `safe` | Use for /gas-design-arch-rams-principles. Use when running a design quality r... |
+| `gas-design-arch-shearing-layers` | `safe` | Use for /gas-design-arch-shearing-layers. Use when structuring a design syste... |
+| `gas-design-arch-space-rhythm` | `safe` | Use for /gas-design-arch-space-rhythm. Use when a layout lacks flow: apply ar... |
+| `gas-design-arch-vitruvian` | `safe` | Use for /gas-design-arch-vitruvian. Use when evaluating a product or interfac... |
+| `gas-design-arch-wayfinding` | `safe` | Use for /gas-design-arch-wayfinding. Use when users get lost in a large app o... |
+| `gas-design-art-bauhaus` | `safe` | Use for /gas-design-art-bauhaus. Use when applying Bauhaus principles to prod... |
+| `gas-design-art-brutalism` | `safe` | Use for /gas-design-art-brutalism. Use when a brand wants a brutalist or anti... |
+| `gas-design-art-color-albers` | `safe` | Use for /gas-design-art-color-albers. Use when color in a UI looks wrong in c... |
+| `gas-design-art-composition` | `safe` | Use for /gas-design-art-composition. Use when composing hero sections, poster... |
+| `gas-design-art-direction` | `safe` | Use for /gas-design-art-direction. Use when a product or site needs a distinc... |
+| `gas-design-art-editorial` | `safe` | Use for /gas-design-art-editorial. Use when designing editorial and long-form... |
+| `gas-design-art-generative` | `safe` | Use for /gas-design-art-generative. Use when creating generative or algorithm... |
+| `gas-design-art-moodboard` | `safe` | Use for /gas-design-art-moodboard. Use when collecting and synthesizing visua... |
+| `gas-design-art-movements` | `safe` | Use for /gas-design-art-movements. Use when borrowing from art and design mov... |
+| `gas-design-art-swiss-style` | `safe` | Use for /gas-design-art-swiss-style. Use when applying the Swiss Internationa... |
+| `gas-design-color-oklch` | `safe` | Use for /gas-design-color-oklch. Use when generating color ramps and themes i... |
+| `gas-design-color-theory` | `safe` | Use for /gas-design-color-theory. Use when building a product color system fr... |
+| `gas-design-contrast` | `safe` | Use for /gas-design-contrast. Use when checking or fixing color contrast for ... |
+| `gas-design-critique` | `safe` | Use for /gas-design-critique. Use when reviewing a finished screen or PR for ... |
+| `gas-design-dark-theme` | `safe` | Use for /gas-design-dark-theme. Use when designing a dark theme as its own sy... |
+| `gas-design-data-viz` | `safe` | Use for /gas-design-data-viz. Use when designing charts and dashboards: choos... |
+| `gas-design-ds-a11y-ci` | `safe` | Use for /gas-design-ds-a11y-ci. Use when adding automated accessibility check... |
+| `gas-design-ds-audit` | `safe` | Use for /gas-design-ds-audit. Use when assessing an existing UI codebase for ... |
+| `gas-design-ds-component-api` | `safe` | Use for /gas-design-ds-component-api. Use when designing the props API of des... |
+| `gas-design-ds-figma-handoff` | `safe` | Use for /gas-design-ds-figma-handoff. Use when moving designs from Figma to c... |
+| `gas-design-ds-governance` | `safe` | Use for /gas-design-ds-governance. Use when running a design system as a prod... |
+| `gas-design-ds-storybook` | `safe` | Use for /gas-design-ds-storybook. Use when documenting and developing design-... |
+| `gas-design-ds-theming` | `safe` | Use for /gas-design-ds-theming. Use when one design system must serve several... |
+| `gas-design-ds-token-pipeline` | `safe` | Use for /gas-design-ds-token-pipeline. Use when generating platform outputs f... |
+| `gas-design-ds-tokens` | `safe` | Use for /gas-design-ds-tokens. Use when defining design tokens: primitive, se... |
+| `gas-design-ds-visual-regression` | `safe` | Use for /gas-design-ds-visual-regression. Use when catching unintended visual... |
+| `gas-design-elevation-depth` | `safe` | Use for /gas-design-elevation-depth. Use when expressing depth and layering w... |
+| `gas-design-gestalt` | `safe` | Use for /gas-design-gestalt. Use when grouping and separating interface eleme... |
+| `gas-design-hcd-cognitive-load` | `safe` | Use for /gas-design-hcd-cognitive-load. Use when an interface demands too muc... |
+| `gas-design-hcd-dark-patterns` | `safe` | Use for /gas-design-hcd-dark-patterns. Use when reviewing a flow for deceptiv... |
+| `gas-design-hcd-heuristic-review` | `safe` | Use for /gas-design-hcd-heuristic-review. Use when evaluating an interface qu... |
+| `gas-design-hcd-inclusive` | `safe` | Use for /gas-design-hcd-inclusive. Use when designing for the full range of p... |
+| `gas-design-hcd-interviews` | `safe` | Use for /gas-design-hcd-interviews. Use when running user interviews: discuss... |
+| `gas-design-hcd-jobs-to-be-done` | `safe` | Use for /gas-design-hcd-jobs-to-be-done. Use when framing product and design ... |
+| `gas-design-hcd-journey-maps` | `safe` | Use for /gas-design-hcd-journey-maps. Use when mapping a user journey end to ... |
+| `gas-design-hcd-mental-models` | `safe` | Use for /gas-design-hcd-mental-models. Use when users misunderstand how a fea... |
+| `gas-design-hcd-process` | `safe` | Use for /gas-design-hcd-process. Use when running a project the human-centere... |
+| `gas-design-hcd-research-plan` | `safe` | Use for /gas-design-hcd-research-plan. Use when choosing UX research methods ... |
+| `gas-design-hcd-screen-readers` | `safe` | Use for /gas-design-hcd-screen-readers. Use when testing a web UI with screen... |
+| `gas-design-hcd-usability-testing` | `safe` | Use for /gas-design-hcd-usability-testing. Use when testing a design with use... |
+| `gas-design-hcd-ux-metrics` | `safe` | Use for /gas-design-hcd-ux-metrics. Use when measuring user experience: task ... |
+| `gas-design-hcd-wcag` | `safe` | Use for /gas-design-hcd-wcag. Use when meeting WCAG 2.2 AA in a product: the ... |
+| `gas-design-hig-principles` | `safe` | Use for /gas-design-hig-principles. Use when designing an app or site that sh... |
+| `gas-design-iconography` | `safe` | Use for /gas-design-iconography. Use when choosing or drawing an icon set: on... |
+| `gas-design-ix-button-states` | `safe` | Use for /gas-design-ix-button-states. Use when specifying every state of a bu... |
+| `gas-design-ix-carousels` | `safe` | Use for /gas-design-ix-carousels. Use when someone asks for a carousel or sli... |
+| `gas-design-ix-command-palette` | `safe` | Use for /gas-design-ix-command-palette. Use when adding a command palette (Cm... |
+| `gas-design-ix-data-tables` | `safe` | Use for /gas-design-ix-data-tables. Use when designing data tables for compar... |
+| `gas-design-ix-dialogs` | `safe` | Use for /gas-design-ix-dialogs. Use when choosing between modal dialogs, non-... |
+| `gas-design-ix-drag-drop` | `safe` | Use for /gas-design-ix-drag-drop. Use when building drag and drop (reorder li... |
+| `gas-design-ix-feedback-states` | `safe` | Use for /gas-design-ix-feedback-states. Use when designing the non-happy stat... |
+| `gas-design-ix-fitts` | `safe` | Use for /gas-design-ix-fitts. Use when sizing and placing click and touch tar... |
+| `gas-design-ix-forms` | `safe` | Use for /gas-design-ix-forms. Use when designing forms: field order, labels a... |
+| `gas-design-ix-gestures` | `safe` | Use for /gas-design-ix-gestures. Use when designing touch gestures (swipe, lo... |
+| `gas-design-ix-hick-choice` | `safe` | Use for /gas-design-ix-hick-choice. Use when menus, settings, pricing pages, ... |
+| `gas-design-ix-infinite-pagination` | `safe` | Use for /gas-design-ix-infinite-pagination. Use when choosing between paginat... |
+| `gas-design-ix-keyboard` | `safe` | Use for /gas-design-ix-keyboard. Use when making an interface fully keyboard ... |
+| `gas-design-ix-microcopy` | `safe` | Use for /gas-design-ix-microcopy. Use when writing interface text (buttons, l... |
+| `gas-design-ix-microinteractions` | `safe` | Use for /gas-design-ix-microinteractions. Use when designing small single-pur... |
+| `gas-design-ix-motion-timing` | `safe` | Use for /gas-design-ix-motion-timing. Use when choosing durations and easing ... |
+| `gas-design-ix-multistep` | `safe` | Use for /gas-design-ix-multistep. Use when a long task needs a wizard or mult... |
+| `gas-design-ix-navigation` | `safe` | Use for /gas-design-ix-navigation. Use when designing site or app navigation ... |
+| `gas-design-ix-onboarding` | `safe` | Use for /gas-design-ix-onboarding. Use when designing first-run and onboardin... |
+| `gas-design-ix-optimistic-ui` | `safe` | Use for /gas-design-ix-optimistic-ui. Use when making actions feel instant by... |
+| `gas-design-ix-popovers-tooltips` | `safe` | Use for /gas-design-ix-popovers-tooltips. Use when adding tooltips, toggletip... |
+| `gas-design-ix-principles` | `safe` | Use for /gas-design-ix-principles. Use when an interface is confusing to oper... |
+| `gas-design-ix-progressive-disclosure` | `safe` | Use for /gas-design-ix-progressive-disclosure. Use when a feature-rich screen... |
+| `gas-design-ix-response-time` | `safe` | Use for /gas-design-ix-response-time. Use when deciding how fast UI must resp... |
+| `gas-design-ix-scroll-driven` | `safe` | Use for /gas-design-ix-scroll-driven. Use when building scroll-linked effects... |
+| `gas-design-ix-search` | `safe` | Use for /gas-design-ix-search. Use when designing search: a visible input, au... |
+| `gas-design-ix-skeletons` | `safe` | Use for /gas-design-ix-skeletons. Use when choosing between skeleton screens,... |
+| `gas-design-ix-springs` | `safe` | Use for /gas-design-ix-springs. Use when UI motion should feel physical and i... |
+| `gas-design-ix-toasts` | `safe` | Use for /gas-design-ix-toasts. Use when designing toasts and transient notifi... |
+| `gas-design-ix-undo` | `safe` | Use for /gas-design-ix-undo. Use when deciding between confirmation dialogs a... |
+| `gas-design-ix-validation` | `safe` | Use for /gas-design-ix-validation. Use when designing form validation timing ... |
+| `gas-design-ix-view-transitions` | `safe` | Use for /gas-design-ix-view-transitions. Use when animating between states or... |
+| `gas-design-layout-grids` | `safe` | Use for /gas-design-layout-grids. Use when structuring pages with column grid... |
+| `gas-design-react-aria` | `safe` | Use for /gas-design-react-aria. Use when a custom React widget (select, combo... |
+| `gas-design-react-composition` | `safe` | Use for /gas-design-react-composition. Use when a component API is growing bo... |
+| `gas-design-react-effects` | `safe` | Use for /gas-design-react-effects. Use when a component has useEffect calls f... |
+| `gas-design-react-forms-actions` | `safe` | Use for /gas-design-react-forms-actions. Use when building React 19 forms wit... |
+| `gas-design-react-motion` | `safe` | Use for /gas-design-react-motion. Use when adding animation to React componen... |
+| `gas-design-react-performance` | `safe` | Use for /gas-design-react-performance. Use when a React UI feels slow (janky ... |
+| `gas-design-react-server-components` | `safe` | Use for /gas-design-react-server-components. Use when designing a React Serve... |
+| `gas-design-react-state` | `safe` | Use for /gas-design-react-state. Use when choosing where UI state lives (loca... |
+| `gas-design-react-suspense` | `safe` | Use for /gas-design-react-suspense. Use when designing loading states with Su... |
+| `gas-design-react-testing` | `safe` | Use for /gas-design-react-testing. Use when testing React UI the way users us... |
+| `gas-design-react-thinking` | `safe` | Use for /gas-design-react-thinking. Use when turning a mockup into a React co... |
+| `gas-design-react-transitions` | `safe` | Use for /gas-design-react-transitions. Use when typing, tab switches, or navi... |
+| `gas-design-sf-symbols` | `safe` | Use for /gas-design-sf-symbols. Use when choosing and configuring SF Symbols ... |
+| `gas-design-shadcn-blocks-charts` | `safe` | Use for /gas-design-shadcn-blocks-charts. Use when assembling pages from shad... |
+| `gas-design-shadcn-customize` | `safe` | Use for /gas-design-shadcn-customize. Use when extending a shadcn/ui componen... |
+| `gas-design-shadcn-data-table` | `safe` | Use for /gas-design-shadcn-data-table. Use when building a sortable, filterab... |
+| `gas-design-shadcn-forms` | `safe` | Use for /gas-design-shadcn-forms. Use when building forms with shadcn/ui Fiel... |
+| `gas-design-shadcn-primitives` | `safe` | Use for /gas-design-shadcn-primitives. Use when you need to understand or swa... |
+| `gas-design-shadcn-registry` | `safe` | Use for /gas-design-shadcn-registry. Use when sharing your own components, bl... |
+| `gas-design-shadcn-setup` | `safe` | Use for /gas-design-shadcn-setup. Use when adding shadcn/ui to a React projec... |
+| `gas-design-shadcn-theming` | `safe` | Use for /gas-design-shadcn-theming. Use when restyling shadcn/ui to a brand: ... |
+| `gas-design-spacing-system` | `safe` | Use for /gas-design-spacing-system. Use when defining a spacing scale (4 or 8... |
+| `gas-design-start` | `safe` | Use for /gas-design-start. Use when starting any frontend or design task in a... |
+| `gas-design-tailwind-component-variants` | `safe` | Use for /gas-design-tailwind-component-variants. Use when long Tailwind class... |
+| `gas-design-tailwind-dark-mode` | `safe` | Use for /gas-design-tailwind-dark-mode. Use when adding dark mode with Tailwi... |
+| `gas-design-tailwind-motion` | `safe` | Use for /gas-design-tailwind-motion. Use when adding transitions and keyframe... |
+| `gas-design-tailwind-responsive` | `safe` | Use for /gas-design-tailwind-responsive. Use when making a Tailwind layout re... |
+| `gas-design-tailwind-states-variants` | `safe` | Use for /gas-design-tailwind-states-variants. Use when styling interactive st... |
+| `gas-design-tailwind-theme-tokens` | `safe` | Use for /gas-design-tailwind-theme-tokens. Use when turning a design system's... |
+| `gas-design-tailwind-typography` | `safe` | Use for /gas-design-tailwind-typography. Use when styling long-form content (... |
+| `gas-design-tailwind-v4-setup` | `safe` | Use for /gas-design-tailwind-v4-setup. Use when installing or upgrading to Ta... |
+| `gas-design-type-pairing` | `safe` | Use for /gas-design-type-pairing. Use when selecting typefaces for a product ... |
+| `gas-design-type-scale` | `safe` | Use for /gas-design-type-scale. Use when defining a typographic scale (sizes,... |
+| `gas-design-visual-hierarchy` | `safe` | Use for /gas-design-visual-hierarchy. Use when a screen feels flat or busy an... |
 | `html` | `safe` | Create or redesign self-contained single-file HTML artifacts with a visual di... |
 | `html-diagram` | `safe` | Direct-invocation specialist for self-contained HTML diagrams whose layout, n... |
 | `html-plan` | `safe` | Direct-invocation specialist for clear, self-contained HTML plans that preser... |
 | `html-prototype` | `safe` | Direct-invocation specialist for polished, responsive, self-contained HTML mo... |
 | `html-wireframe` | `safe` | Direct-invocation specialist for low-fidelity, self-contained HTML wireframes... |
 | `landing-page-design` | `safe` | Complete system for building high converting landing pages: intake questions,... |
+| `landing-page-ui` | `safe` | Builds a product's marketing website so it reads as one designed piece: its o... |
 | `logo-to-stickers` | `safe` | Turn a brand mark or existing IP into consistent, playful paper stickers with... |
 | `lookdev` | `safe` | Human-in-the-loop web studio to tune AI-generated output by eye. Stand up a l... |
 | `lookdev-auto` | `safe` | Automated visual tuning: a vision or video model rates rendered variants in a... |
 | `loss-aversion-designer` | `safe` | Compare gain and loss framing and describe credible costs of inaction when an... |
+| `modern-css` | `safe` | Writes and reviews modern CSS and HTML with sourced guidance and browser supp... |
 | `motion-prompt` | `safe` | Vocabulary of 192 named visual effects (#001-#192) across motion graphics, ca... |
+| `narrative-pitch` | `safe` | Apply the Narrative Pitch design system. A bold narrative deck with poster-sc... |
 | `one-pager` | `safe` | Make a one-pager: one HTML page that shares an idea with teammates early, or ... |
 | `penpot` | `safe` | Integrate Penpot (the open-source Figma alternative) with AI agents via the o... |
 | `penpot-mcp` | `safe` | Integrate Penpot (the open-source Figma alternative) with AI agents via the o... |
 | `qrx` | `critical` | Make branded, print-ready art QR codes to validate before use with QRX (qrx.c... |
 | `rayden-use` | `safe` | Build and maintain Rayden UI components and screens in Figma via Figma MCP wi... |
+| `social-canvas` | `safe` | Apply the Social Canvas design system. An immersive, image-led mobile journal... |
 | `stitch-ui-design` | `safe` | Expert guidance for crafting effective prompts in Google Stitch, the AI-power... |
 | `store-screenshots` | `low` | Plans, writes and designs App Store and Google Play screenshots that explain ... |
 | `superdesign` | `safe` | Design or redesign frontend UI, presentations, and graphics on the Superdesig... |
 | `theme-factory` | `critical` | Toolkit for styling artifacts with a theme. These artifacts can be slides, do... |
+| `typeui-bold` | `safe` | Dark-surface, heavy-type design system for maximum visual impact: Archivo Bla... |
+| `ui-animation` | `safe` | Designs and builds website and web-app animations that feel deliberate and st... |
+| `ui-component-design` | `safe` | Research approved UI libraries and adapt proven component patterns before bui... |
+| `ui-design` | `safe` | UI design system toolkit for Senior UI Designer including design token genera... |
 | `ui-page` | `critical` | Scaffold a new mobile page/screen using the StyleSeed layout patterns |
 | `ui-pattern` | `critical` | Generate a composed UI pattern (card layout, list, form section, grid, etc.) ... |
 | `ui-score` | `critical` | Score a UI file's design quality 0-100 against StyleSeed's design language — ... |
@@ -1771,8 +2170,10 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `ux-flow` | `critical` | Design user flows and navigation structure following proven UX patterns |
 | `ux-persuasion-engineer` | `safe` | Audit decision friction and propose clear, accessible UX flows when layout, d... |
 | `uxui-principles` | `safe` | Evaluate interfaces against 168 research-backed UX/UI principles, detect anti... |
+| `viral-pop-landing` | `safe` | Build scroll-stopping DTC / social-ad style landing pages: packshot-led heroe... |
 | `visual-emotion-engineer` | `safe` | Create a visual direction brief for color, typography, imagery, and hierarchy... |
 | `vizcom` | `safe` | AI-powered product design tool for transforming sketches into full-fidelity 3... |
+| `warm-commerce` | `safe` | Apply the Warm Commerce design system. A tactile commerce system pairing warm... |
 | `wcag-audit-patterns` | `safe` | Comprehensive guide to auditing web content against WCAG 2.2 guidelines with ... |
 | `web-design-guidelines` | `safe` | Review files for compliance with Web Interface Guidelines. |
 | `webflow-automation` | `critical` | Automate Webflow CMS collections, site publishing, page management, asset upl... |
@@ -1830,7 +2231,7 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `design-it/widget-based-design` | `safe` | Web and App implementation guide for Widget-Based Design. Trigger when user w... |
 | `design-it/y2k-design` | `safe` | Web and App implementation guide for Y2K Design. Trigger when user wants chro... |
 
-### DEVELOPER-TOOLS (14 skills)
+### DEVELOPER-TOOLS (15 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -1845,17 +2246,19 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `github` | `safe` | Use the `gh` CLI for issues, pull requests, Actions runs, and GitHub API quer... |
 | `google-maps-platform` | `safe` | A collection of skills for architecting and implementing production-ready cod... |
 | `mcp-tool-developer` | `safe` | Build Model Context Protocol (MCP) servers and tools from scratch. Full-stack... |
+| `mermaid-diagram-specialist` | `safe` | Mermaid diagram specialist for creating flowcharts, sequence diagrams, ERDs, ... |
 | `migrate-to-rust` | `safe` | Clones, analyzes, plans, and migrates legacy codebases (C++, Fortran, Java, P... |
 | `skill-porter` | `critical` | Preview conservative tool-name translations and copy complete local skill bun... |
 | `tokenwise` | `critical` | Measurement-driven model router for Claude Code. Routes Haiku/Sonnet/Opus per... |
 
-### DEVELOPMENT (230 skills)
+### DEVELOPMENT (318 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
 | `agent-harness-fault-injection` | `safe` | Use when an agent workflow needs deterministic recovery evidence for sandbox,... |
 | `agents-md` | `critical` | Create, revise, or audit AGENTS.md files from repository evidence, verified c... |
 | `agenttrace-session-audit` | `safe` | Audit local AI coding-agent sessions with agenttrace for cost, tool failures,... |
+| `algorithm-selection` | `safe` | Pick algorithms from constraints: size, latency, memory, online vs batch, exa... |
 | `animated-github-profile` | `safe` | Build high-impact, animated GitHub profile READMEs that play like mini-movies... |
 | `api-contract-testing` | `safe` | Design and review API contract tests across providers and consumers. Use for ... |
 | `api-endpoint-builder` | `critical` | Builds reviewable REST API endpoint scaffolds with validation, error handling... |
@@ -1900,6 +2303,10 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `codebase-cleanup-refactor-clean` | `safe` | You are a code refactoring expert specializing in clean code principles, SOLI... |
 | `codebase-onboarding` | `unknown` | Onboard a developer to a repository using Ontoly graph summaries. Use |
 | `codebase-to-wordpress-converter` | `safe` | Expert skill for converting any codebase (React/HTML/Next.js) into a pixel-pe... |
+| `coding-loop-speed` | `safe` | Optimize the agent coding loop for logic, parallel work, and turn speed. Use ... |
+| `coding-practices-catalog` | `safe` | Route into the 1,500 coding best-practice catalog by language and pillar. Use... |
+| `coding-verify-loop` | `safe` | Fix failures with a tight edit-verify loop. Use when tests fail, builds break... |
+| `concurrency-scheduling` | `safe` | Concurrency and scheduling algorithms. Use for worker pools, priorities, and ... |
 | `cross-platform-contract-propagation-audit` | `safe` | Use when auditing whether a field, enum, flag, or API contract propagates con... |
 | `dbos-golang` | `critical` | Guide for building reliable, fault-tolerant Go applications with DBOS durable... |
 | `dbos-python` | `critical` | Guide for building reliable, fault-tolerant Python applications with DBOS dur... |
@@ -1915,6 +2322,7 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `dotnet-architect` | `critical` | Expert .NET backend architect specializing in C#, ASP.NET Core, Entity Framew... |
 | `dwarf-expert` | `critical` | Provides expertise for analyzing DWARF debug files and understanding the DWAR... |
 | `dx-optimizer` | `critical` | Developer Experience specialist. Improves tooling, setup, and workflows. Use ... |
+| `dynamic-programming` | `safe` | Dynamic programming and memoization. Use for optimal substructure problems. |
 | `ecl-harness-engineer` | `critical` | Create or audit ECL Agent Harness infrastructure: AGENTS.md, change tracking,... |
 | `effective-agent-skills` | `safe` | Author and review high-quality agent skills with triggers, progressive disclo... |
 | `electron-development` | `critical` | Master Electron desktop app development with secure IPC, contextIsolation, pr... |
@@ -1948,6 +2356,72 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `framework-migration-code-migrate` | `critical` | You are a code migration expert specializing in transitioning codebases betwe... |
 | `framework-migration-deps-upgrade` | `critical` | You are a dependency management expert specializing in safe, incremental upgr... |
 | `framework-migration-legacy-modernize` | `critical` | Orchestrate a comprehensive legacy system modernization using the strangler f... |
+| `gas-code-advanced-data-structures` | `safe` | Use for /gas-code-advanced-data-structures. Use when standard maps and arrays... |
+| `gas-code-advanced-type-systems` | `safe` | Use for /gas-code-advanced-type-systems. Use when you want the type checker t... |
+| `gas-code-allocation-reduction` | `safe` | Use for /gas-code-allocation-reduction. Use when profiles show heavy allocati... |
+| `gas-code-approximation-algorithms` | `safe` | Use for /gas-code-approximation-algorithms. Use when a problem is NP-hard at ... |
+| `gas-code-async-io` | `safe` | Use for /gas-code-async-io. Use when a service or tool spends its time waitin... |
+| `gas-code-autodiff` | `safe` | Use for /gas-code-autodiff. Use when you need exact derivatives of code for o... |
+| `gas-code-benchmarking` | `safe` | Use for /gas-code-benchmarking. Use when you need a benchmark whose numbers y... |
+| `gas-code-build-speed` | `safe` | Use for /gas-code-build-speed. Use when local or release builds are slow and ... |
+| `gas-code-cache-locality` | `safe` | Use for /gas-code-cache-locality. Use when a hot loop is memory bound and you... |
+| `gas-code-caching-memoization` | `safe` | Use for /gas-code-caching-memoization. Use when the same expensive result is ... |
+| `gas-code-ci-speed` | `safe` | Use for /gas-code-ci-speed. Use when CI pipelines take too long and you want ... |
+| `gas-code-clocks-ordering` | `safe` | Use for /gas-code-clocks-ordering. Use when distributed events must be ordere... |
+| `gas-code-compiler-optimization` | `safe` | Use for /gas-code-compiler-optimization. Use when the code is already reasona... |
+| `gas-code-compiler-techniques` | `safe` | Use for /gas-code-compiler-techniques. Use when building a parser, interprete... |
+| `gas-code-complexity-audit` | `safe` | Use for /gas-code-complexity-audit. Use when a slow path might hide a bad gro... |
+| `gas-code-concurrency-primitives` | `safe` | Use for /gas-code-concurrency-primitives. Use when threads share mutable stat... |
+| `gas-code-consensus` | `safe` | Use for /gas-code-consensus. Use when a system needs replicated state, leader... |
+| `gas-code-consistency-models` | `safe` | Use for /gas-code-consistency-models. Use when choosing or explaining what a ... |
+| `gas-code-coq-rocq` | `safe` | Use for /gas-code-coq-rocq. Use when working in the Rocq Prover (formerly Coq... |
+| `gas-code-cpu-profiling` | `safe` | Use for /gas-code-cpu-profiling. Use when you need to find which functions bu... |
+| `gas-code-crdts` | `safe` | Use for /gas-code-crdts. Use when replicas must accept writes independently, ... |
+| `gas-code-dafny-verification` | `safe` | Use for /gas-code-dafny-verification. Use when you want code-level verificati... |
+| `gas-code-deterministic-simulation` | `safe` | Use for /gas-code-deterministic-simulation. Use when a distributed or concurr... |
+| `gas-code-differential-testing` | `safe` | Use for /gas-code-differential-testing. Use when there is no easy oracle for ... |
+| `gas-code-experiment-rigor` | `safe` | Use for /gas-code-experiment-rigor. Use when comparing methods, models, or op... |
+| `gas-code-formal-methods-selection` | `safe` | Use for /gas-code-formal-methods-selection. Use when someone asks for formal ... |
+| `gas-code-fuzzing` | `safe` | Use for /gas-code-fuzzing. Use when code parses untrusted input or has comple... |
+| `gas-code-gpu-cuda-kernels` | `safe` | Use for /gas-code-gpu-cuda-kernels. Use when writing or tuning CUDA kernels a... |
+| `gas-code-gpu-triton-kernels` | `safe` | Use for /gas-code-gpu-triton-kernels. Use when a PyTorch workload needs a cus... |
+| `gas-code-hardware-counters` | `safe` | Use for /gas-code-hardware-counters. Use when a CPU-bound hot spot is found a... |
+| `gas-code-hpc-mpi` | `safe` | Use for /gas-code-hpc-mpi. Use when a scientific or simulation code must scal... |
+| `gas-code-jepsen-testing` | `safe` | Use for /gas-code-jepsen-testing. Use when you need evidence that a database,... |
+| `gas-code-lean-proofs` | `safe` | Use for /gas-code-lean-proofs. Use when a result needs a machine-checked proo... |
+| `gas-code-memory-profiling` | `safe` | Use for /gas-code-memory-profiling. Use when memory use is too high, grows ov... |
+| `gas-code-mutation-testing` | `safe` | Use for /gas-code-mutation-testing. Use when you want to know whether the tes... |
+| `gas-code-numerical-stability` | `safe` | Use for /gas-code-numerical-stability. Use when floating-point results are wr... |
+| `gas-code-optimization-solvers` | `safe` | Use for /gas-code-optimization-solvers. Use when a problem is really an optim... |
+| `gas-code-paper-to-code` | `safe` | Use for /gas-code-paper-to-code. Use when implementing an algorithm or model ... |
+| `gas-code-parallelism` | `safe` | Use for /gas-code-parallelism. Use when work is CPU bound and could use more ... |
+| `gas-code-perf-cpp` | `safe` | Use for /gas-code-perf-cpp. Use when C++ code needs to be faster and you want... |
+| `gas-code-perf-dotnet` | `safe` | Use for /gas-code-perf-dotnet. Use when C# or .NET code is slow or allocates ... |
+| `gas-code-perf-go` | `safe` | Use for /gas-code-perf-go. Use when Go code is slow or uses too much memory a... |
+| `gas-code-perf-js-ts` | `safe` | Use for /gas-code-perf-js-ts. Use when JavaScript or TypeScript runtime code ... |
+| `gas-code-perf-jvm` | `safe` | Use for /gas-code-perf-jvm. Use when Java, Kotlin, or Scala code on the JVM i... |
+| `gas-code-perf-loop` | `safe` | Use for /gas-code-perf-loop. Use when code is correct but too slow and you ne... |
+| `gas-code-perf-python` | `safe` | Use for /gas-code-perf-python. Use when Python code is too slow and you need ... |
+| `gas-code-perf-rust` | `safe` | Use for /gas-code-perf-rust. Use when Rust code is slower than expected and y... |
+| `gas-code-probabilistic-programming` | `safe` | Use for /gas-code-probabilistic-programming. Use when building Bayesian model... |
+| `gas-code-program-synthesis` | `safe` | Use for /gas-code-program-synthesis. Use when code should be generated from a... |
+| `gas-code-property-based-testing` | `safe` | Use for /gas-code-property-based-testing. Use when example-based tests are no... |
+| `gas-code-randomized-algorithms` | `safe` | Use for /gas-code-randomized-algorithms. Use when a deterministic algorithm i... |
+| `gas-code-reproducible-research` | `safe` | Use for /gas-code-reproducible-research. Use when research or scientific code... |
+| `gas-code-roofline-model` | `safe` | Use for /gas-code-roofline-model. Use when deciding whether a numeric kernel ... |
+| `gas-code-sanitizers` | `safe` | Use for /gas-code-sanitizers. Use when native or concurrent code may have mem... |
+| `gas-code-serialization-io` | `safe` | Use for /gas-code-serialization-io. Use when time goes to parsing, serializin... |
+| `gas-code-simd-vectorization` | `safe` | Use for /gas-code-simd-vectorization. Use when a numeric or byte-processing l... |
+| `gas-code-sketching-streaming` | `safe` | Use for /gas-code-sketching-streaming. Use when data is too big or too fast t... |
+| `gas-code-smt-solvers` | `safe` | Use for /gas-code-smt-solvers. Use when a problem can be stated as logical co... |
+| `gas-code-sparse-linear-algebra` | `safe` | Use for /gas-code-sparse-linear-algebra. Use when solving large linear system... |
+| `gas-code-sql-query-tuning` | `safe` | Use for /gas-code-sql-query-tuning. Use when a database query is slow and you... |
+| `gas-code-static-analysis` | `safe` | Use for /gas-code-static-analysis. Use when you want to find bugs across a co... |
+| `gas-code-string-algorithms` | `safe` | Use for /gas-code-string-algorithms. Use when text processing is a bottleneck... |
+| `gas-code-tail-latency` | `safe` | Use for /gas-code-tail-latency. Use when averages look fine but users see slo... |
+| `gas-code-test-suite-speed` | `safe` | Use for /gas-code-test-suite-speed. Use when the test suite is slow enough th... |
+| `gas-code-throughput-queueing` | `safe` | Use for /gas-code-throughput-queueing. Use when sizing or tuning a system for... |
+| `gas-code-tla-plus` | `safe` | Use for /gas-code-tla-plus. Use when designing or reviewing a concurrent or d... |
 | `gdb-cli` | `critical` | GDB debugging assistant for AI agents - analyze core dumps, debug live proces... |
 | `git-commit-message` | `safe` | Generates conventional-commit messages from staged changes: type prefix + Eng... |
 | `global-chat-agent-discovery` | `safe` | Discover and compare MCP servers and AI agents using Global Chat's cross-prot... |
@@ -1956,7 +2430,9 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `go-rod-master` | `critical` | Comprehensive guide for browser automation and web scraping with go-rod (Chro... |
 | `go-rust-reverse` | `safe` | Reverse engineer stripped Go and Rust binaries: runtime recognition, pclntab/... |
 | `graceful-shutdown` | `safe` | Implement graceful shutdown for servers and workers: drain connections, finis... |
+| `graph-pathfinding` | `safe` | Graph and motion pathfinding: BFS, Dijkstra, A*, D* Lite, RRT-family. Use for... |
 | `grpc-golang` | `safe` | Build production-ready gRPC services in Go with mTLS, streaming, and observab... |
+| `hashing-caching` | `safe` | Hashing, maps, and cache eviction. Use for membership, memo, and hot-key cach... |
 | `hig-components-content` | `safe` | Apple Human Interface Guidelines for content display components. |
 | `hig-components-controls` | `none` | Choose and review Apple selection and input controls: toggles, segmented cont... |
 | `hig-components-dialogs` | `none` | Apple HIG guidance for presentation components including alerts, action sheet... |
@@ -1981,6 +2457,16 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `javascript-testing-patterns` | `safe` | Comprehensive guide for implementing robust testing strategies in JavaScript/... |
 | `jq` | `safe` | Expert jq usage for JSON querying, filtering, transformation, and pipeline in... |
 | `kotlin-coroutines-expert` | `safe` | Expert patterns for Kotlin Coroutines and Flow, covering structured concurren... |
+| `language-c` | `safe` | C ownership discipline, sanitizers, contiguous data, and measured systems per... |
+| `language-cpp` | `safe` | Modern C++ |
+| `language-csharp` | `safe` | C# / .NET |
+| `language-go` | `safe` | Go stdlib-first design, context cancellation, bounded concurrency, and measur... |
+| `language-java` | `safe` | Java |
+| `language-optimization` | `safe` | Speed up language hot paths: complexity, allocation, I/O, concurrency. Use wh... |
+| `language-python` | `safe` | Python typing, stdlib-first design, asyncio/GIL-aware concurrency, and measur... |
+| `language-rust` | `safe` | Rust idioms, ownership, zero-cost abstractions, and measured hot paths. Use f... |
+| `language-sql` | `safe` | SQL shape and indexes |
+| `language-typescript` | `safe` | TypeScript strict typing, edge validation, AbortSignal I/O, and measured web/... |
 | `laravel-development-workflow` | `critical` | Build and fix existing Laravel applications through root-cause diagnosis, rep... |
 | `legacy-modernizer` | `safe` | Refactor legacy codebases, migrate outdated frameworks, and implement gradual... |
 | `lemmaly` | `safe` | Algorithm-first discipline: state Big-O, data structure, and algorithm family... |
@@ -2018,6 +2504,7 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `native-data-fetching` | `critical` | Use when implementing or debugging ANY network request, API call, or data fet... |
 | `nerdzao-elite` | `safe` | Software engineering and product design workflow and Senior Product Designer.... |
 | `nerdzao-elite-gemini-high` | `safe` | Modo Elite Coder + UX Pixel-Perfect otimizado especificamente para Gemini 3.1... |
+| `numerical-geometry` | `safe` | Numerical and computational geometry basics for robotics and graphics. |
 | `nx-workspace-patterns` | `critical` | Configure and optimize Nx monorepo workspaces. Use when setting up Nx, config... |
 | `obsess` | `critical` | Perfectionist mode for one target: checked attempts on a UI detail or hot pat... |
 | `ontoly-software-graph` | `critical` | Use Ontoly's deterministic Software Graph, MCP server, and agent skills for a... |
@@ -2061,10 +2548,13 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `shopify-firebase-app` | `critical` | Scaffold, extend and deploy Shopify embedded apps on Firebase with Nitrogen. ... |
 | `since-cutoff` | `safe` | Find which APIs of a project's pinned Python dependencies changed after the m... |
 | `skill-check` | `safe` | Validate Claude Code skills against the agentskills specification. Catches st... |
+| `sorting-searching` | `safe` | Sorting and searching primitives. Use for order statistics, binary search, an... |
 | `source-driven-development` | `critical` | Grounds every implementation decision in official documentation. Use when you... |
 | `spec-driven-loop` | `safe` | Freeze PRD, technical design, and acceptance criteria before medium-to-large ... |
 | `speckit-updater` | `critical` | SpecKit Safe Update |
 | `squirrel` | `safe` | Full-cycle AI coding skill: plans, builds, tests, lints, fixes bugs, and writ... |
+| `state-estimation` | `safe` | State estimation filters: Kalman, EKF, UKF, complementary. Use for IMU/odomet... |
+| `stdlib-first` | `safe` | Prefer the language standard library before adding packages. Use when install... |
 | `swift-concurrency-expert` | `safe` | Review and fix Swift concurrency issues such as actor isolation and Sendable ... |
 | `systems-programming-rust-project` | `critical` | You are a Rust project architecture expert specializing in scaffolding produc... |
 | `tdd` | `safe` | Test-driven development. Use when the user wants to build features or fix bug... |
@@ -2375,10 +2865,11 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `socratic-tutor` | `safe` | Structured Socratic tutoring when the user explicitly asks to be taught, quiz... |
 | `teach` | `safe` | Teach the user a new skill or concept, within this workspace. |
 
-### ENGINEERING (100 skills)
+### ENGINEERING (107 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
+| `adafruit` | `safe` | Adafruit hardware with CircuitPython or Arduino Adafruit libraries. Use for F... |
 | `agency-3d-scene-developer` | `safe` | Web 3D visualization specialist who creates immersive 3D scenes, terrain mode... |
 | `agency-ai-data-remediation-engineer` | `safe` | Specialist in self-healing data pipelines — uses air-gapped local SLMs and se... |
 | `agency-ai-engineer` | `safe` | Expert AI/ML engineer specializing in machine learning model development, dep... |
@@ -2462,9 +2953,15 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `ai-agent-tool-routing` | `safe` | Use when designing or reviewing an AI agent tool registry or MCP router: docu... |
 | `ai-code-generation-guardrails` | `safe` | Use when reviewing AI-generated code before merge or execution: plan AST/secu... |
 | `ai-prompt-regression-testing` | `safe` | Use when comparing prompt changes against a fixed evaluation set: record actu... |
+| `arduino` | `safe` | Arduino sketches and Wiring API. Use for Uno, Mega, Nano, and compatible boards. |
 | `cross-chain-relayer-audit` | `safe` | Cross-chain relayer bridge audit register: message hash verifications, replay... |
 | `defi-yield-strategy-allocator` | `safe` | Multi-vault automated yield strategy allocation register: APY benchmarks, imp... |
 | `observability-cloud-planning` | `safe` | Build a cloud, SLO, and incident-readiness register after intake. Use when an... |
+| `raspberry-pi` | `safe` | Raspberry Pi robotics: GPIO, cameras, HATs, Python/C on Linux. Use for Pi 3/4... |
+| `robotics-actuators` | `safe` | Servos, DC motors, steppers, ESCs. Use when commanding motion hardware safely. |
+| `robotics-control-pid` | `safe` | PID and cascaded control for robots. Use when tuning position, velocity, or h... |
+| `robotics-general` | `safe` | General robotics architecture: sense-plan-act, safety, timing. Use for robot ... |
+| `robotics-sensors-buses` | `safe` | Robot sensors on GPIO, I2C, SPI, UART. Use for IMU, encoders, ToF, cameras-as... |
 | `smart-contract-formal-verification` | `safe` | Foundry and Soroban formal invariant verification register: state transition ... |
 | `smart-contract-upgrade-governance` | `safe` | Soroban WASM upgrade governance register: executable bytecode hash, timelocke... |
 | `soroban-contract-audit` | `safe` | Soroban smart contract security audit register: authorization checks, panic p... |
@@ -2621,11 +3118,45 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | :--- | :---: | :--- |
 | `vibe-code-cleanup` | `safe` | Safe production cleanup and hardening for vibe-coded fullstack apps (Next.js,... |
 
-### GAME-DEVELOPMENT (284 skills)
+### GAME-DEVELOPMENT (769 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
+| `2d-games` | `none` | 2D game development principles. Sprites, tilemaps, physics, camera. |
+| `3d-cloth-material` | `safe` | Build convincing woven cloth in Three.js, with a thread-level weave normal ma... |
+| `3d-construction-sequence` | `safe` | Animate existing Three.js architecture or equipment assembling from a structu... |
+| `3d-falling-leaves` | `safe` | Build recognizable falling leaves in world space using instanced geometry, in... |
+| `3d-four-seasons` | `safe` | Add coordinated spring, summer, fall, and winter states to a 3D scene, blendi... |
+| `3d-games` | `none` | 3D game development principles. Rendering, shaders, physics, cameras. |
+| `3d-harbour-water` | `safe` | Build sheltered waterfronts in Three.js with depth-aware reflections of docks... |
+| `3d-high-poly-models` | `safe` | Create or integrate highly detailed 3D models with smooth silhouettes, shaped... |
+| `3d-high-resolution-textures` | `safe` | Build sharp, physically coherent high-resolution materials for 3D rendering w... |
+| `3d-kasumidera-ultra-realism` | `safe` | Build or art-direct walkable Three.js environments in Kasumidera’s painterly ... |
+| `3d-metal-material` | `safe` | Build hyperrealistic PBR metal in Three.js: steel, brass, gold, copper and ir... |
+| `3d-modular-buildings` | `safe` | Model human-scale buildings for a real-time 3D environment. Use for believabl... |
+| `3d-orbit-inspect-demo` | `safe` | Make a 3D object lean around on hover and open a full inspect view on click. ... |
+| `3d-paper-material` | `safe` | Build a paper sheet in Three.js that reads as paper up close — washi, cotton ... |
+| `3d-retina-resolution` | `safe` | Render a 3D canvas sharply on Retina and HiDPI displays, including explicit 2... |
+| `3d-sky-background` | `safe` | Create a camera-correct sky background for a 3D scene with a procedural atmos... |
+| `3d-sky-rays` | `safe` | Add sun shafts and crepuscular rays to a Three.js or equivalent 3D scene, usi... |
+| `3d-survey-scan` | `safe` | Add a replayable world-space survey pulse to an existing Three.js scene. Use ... |
+| `3d-ultra-realistic-water` | `safe` | Build an ultra-realistic open ocean in Three.js with a deep-water Gerstner sp... |
+| `3d-underwater-god-rays` | `safe` | Add volumetric underwater god rays to a Three.js scene, marching one drifting... |
+| `3d-virtual-tour` | `safe` | Build guided and interactive virtual tours through a 3D environment with auth... |
+| `3d-wood-lighting-scorecard` | `safe` | Light carved wood in a dark room in three.js, with procedural grain and pores... |
+| `3d-wood-material` | `safe` | Build convincing timber for Three.js as one procedural MeshPhysicalMaterial w... |
+| `action-3d` | `safe` | Make a 3D action game hold up: enemies and bots that reach, recover and read,... |
+| `add-mouse-driven-orbit` | `safe` | Add restrained mouse-driven orbit and parallax depth to a Three.js hero by da... |
+| `add-shader-cursor-trail` | `safe` | Add the Shaders WebGPU mouse effect used for the Tidal Commons hero: a white ... |
+| `ado-android-game-ship` | `safe` | Ship games on Android: Capacitor/Cordova wrappers, native Kotlin/Java activit... |
+| `ado-game-hud-panels` | `safe` | Design and implement game HUD panels, inventories, skill trees, dialog boxes,... |
+| `ado-game-logic-architecture` | `safe` | Structure game logic: loops, state machines, ECS/components, events, saves, a... |
+| `ado-game-sequencing` | `safe` | Design beat maps, tutorials, mission sequences, cutscene timing, and onboardi... |
+| `ado-game-themes` | `safe` | Choose and lock a game theme (setting, tone, fantasy rules, visual/audio pill... |
+| `ado-ios-game-ship` | `safe` | Ship games on Apple platforms: iOS/iPadOS Capacitor or native, Unity/Godot iO... |
+| `ado-web-game-architecture` | `safe` | Architecture for browser games: game loop, input, asset loading, audio, netwo... |
 | `adopt` | `safe` | Brownfield audit — do existing artifacts actually work? Numbered migration pl... |
+| `aesthetic-direction-framework` | `safe` | Define the sensory identity of a game — how it looks, sounds, and feels in se... |
 | `agency-blender-add-on-engineer` | `safe` | Blender tooling specialist - Builds Python add-ons, asset validators, exporte... |
 | `agency-economy-designer` | `safe` | Virtual economy architect - Masters currency systems, sources and sinks, mone... |
 | `agency-game-audio-engineer` | `safe` | Interactive audio specialist - Masters FMOD/Wwise integration, adaptive music... |
@@ -2633,6 +3164,7 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `agency-godot-gameplay-scripter` | `safe` | Composition and signal integrity specialist - Masters GDScript 2.0, C# integr... |
 | `agency-godot-multiplayer-engineer` | `safe` | Godot 4 networking specialist - Masters the MultiplayerAPI, scene replication... |
 | `agency-godot-shader-developer` | `safe` | Godot 4 visual effects specialist - Masters the Godot Shading Language (GLSL-... |
+| `agency-grid-layout-minimal` | `safe` | Create a minimal agency design system with a disciplined editorial grid, over... |
 | `agency-level-designer` | `safe` | Spatial storytelling and flow specialist - Masters layout theory, pacing arch... |
 | `agency-narrative-designer` | `safe` | Story systems and dialogue architect - Masters GDD-aligned narrative design, ... |
 | `agency-roblox-avatar-creator` | `safe` | Roblox UGC and avatar pipeline specialist - Masters Roblox''s avatar system, ... |
@@ -2648,36 +3180,204 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `agency-unreal-technical-artist` | `safe` | Unreal Engine visual pipeline specialist - Masters the Material Editor, Niaga... |
 | `agency-unreal-world-builder` | `safe` | Open-world and environment specialist - Masters UE5 World Partition, Landscap... |
 | `ai-behavior-trees-utility-ai` | `unknown` | Build a production behavior-tree runtime (Blackboard, action/condition leaves... |
+| `ambient-section-particles` | `safe` | Add a restrained particle atmosphere inside one section with configurable sha... |
+| `android-game-ship` | `safe` | Ship games on Android: Capacitor/Cordova wrappers, native Kotlin/Java activit... |
+| `animate-procedural-birds` | `safe` | Build and animate a small bird in Three.js with a recognizable species silhou... |
+| `animated-spritesheets` | `safe` | Generate a character's animation frames (idle, run, attack, death…) as one la... |
+| `animation` | `safe` | Make 2D sprite animation read well: frame budgets per clip, timing and spacin... |
+| `animation-on-scroll` | `safe` | Create an on-scroll animation trigger using IntersectionObserver with Tailwin... |
+| `animation-systems` | `safe` | Use when designing or implementing product-grade web motion like Stripe, Line... |
 | `architecture-decision` | `safe` | Create an ADR documenting a technical decision: context, alternatives conside... |
 | `art-bible` | `safe` | Author the Art Bible — visual identity gating asset production. Run before /m... |
+| `article-prompts-to-skills` | `safe` | Convert an article, tutorial, or prompt pack into focused reusable AgentSkill... |
+| `aseprite` | `safe` | Parse Aseprite files (.ase/.aseprite) — layers, cels, tags, slices, palettes,... |
+| `ask-me` | `safe` | Interview the user about a fuzzy game idea, one question at a time, until it ... |
 | `asset-audit` | `safe` | Audit assets against naming conventions, file size budgets, format standards.... |
+| `asset-pipeline` | `safe` | Audit 2D game art on disk: validate an asset manifest against PNGs, probe spr... |
 | `asset-spec` | `safe` | Per-asset visual specs plus AI generation prompts from GDDs and character pro... |
+| `atmosphere-background` | `safe` | Create a dark atmospheric background with drifting vertical light folds, scre... |
+| `audio` | `safe` | Give a browser game its sound: a sound effect, music or voice line is generat... |
 | `audio-design` | `unknown` | Implement game audio practice — bus/mixer architecture and gain in decibels, ... |
+| `audit-ai-design-slop` | `safe` | Audit websites, apps, screenshots, mockups, and design code for harmful AI-de... |
+| `audit-reference-originality` | `safe` | Audit a website or digital experience against its supplied source references ... |
+| `audit-verify-explain-grade-5` | `safe` | Audit work, verify claims with concrete evidence, and explain the result in s... |
+| `aura-asset-images` | `safe` | Use when you need high-quality stock-style images from Aura Assets (aura.buil... |
+| `author-game-levels` | `safe` | Author or revise readable, flat-world Three.js game levels. Use for movement ... |
+| `background-grid-webgl` | `safe` | Create a perspective WebGL background grid with fading lines, subtle particle... |
+| `balance` | `safe` | Tune a game to be fair and engaging - define balance goals, identify tuning k... |
 | `balance-check` | `safe` | Find balance outliers, broken progressions, degenerate strategies, economy im... |
+| `beam-glow-states` | `safe` | Create React loading, processing, selected, current, focus, and pressed state... |
+| `beautiful-shadows` | `safe` | Apply exact Tailwind arbitrary shadow utilities for polished, layered neutral... |
 | `bevy-ecs` | `unknown` | Structure a Bevy app around its Entity Component System: build the App with p... |
 | `bevy-ecs-expert` | `safe` | Master Bevy's Entity Component System (ECS) in Rust, covering Systems, Querie... |
+| `blender-export-to-engine` | `safe` | Exports models from Blender with the correct per-engine settings in one comma... |
+| `blender-scene-audit` | `safe` | Audits a Blender scene or .blend file for game-engine readiness and reports p... |
+| `blue-cloudy-clean-modern` | `safe` | Create a clean modern design system with a luminous blue sky atmosphere, soft... |
+| `blue-laser-clean-glass-layout` | `safe` | Create a clean dark glass layout system with a thin blue laser atmosphere, fr... |
+| `board-game-design` | `safe` | Designing tabletop games - from core mechanics to manufacturing, from prototy... |
+| `book-serif-index` | `safe` | Create an archival book-reader design system with serif-led pages, mono index... |
 | `brainstorm` | `safe` | Guides the user through finding and choosing a game concept. Use when the use... |
+| `bright-green-tech-system-webgl` | `safe` | Create a bright-green technical design system with structured split layouts, ... |
+| `browser-video-recording` | `safe` | Create polished 60 fps 4:3 4K browser screen-recording style videos from Code... |
 | `bug-report` | `safe` | Structured bug report from a description, or analyze code for potential bugs.... |
 | `bug-triage` | `safe` | Re-evaluate open bugs — priority vs severity, assign to sprints, surface syst... |
+| `build-3d-character-selector` | `safe` | Make an original 3D cast from identity and full-body references, prepare text... |
+| `build-awwwards-quality-sites` | `safe` | Art-direct and implement distinctive, motion-rich marketing, editorial, portf... |
+| `build-daily-inspiration-sites` | `safe` | Turn a completed daily UI inspiration capture into exactly five original land... |
+| `build-game-audio-feedback` | `safe` | Design or implement responsive audio feedback for a Three.js or web game. Use... |
+| `build-game-camera-controls` | `safe` | Implement or tune Three.js game cameras. Use for isometric framing, follow be... |
+| `build-game-changelog` | `safe` | Design, implement, backfill, audit, and release in-game changelogs with conti... |
+| `build-game-inventory` | `safe` | Build or repair game inventory, loot, equipment, tooltips, drag-and-drop, per... |
+| `build-game-map-editor` | `safe` | Build, extend, or audit production-linked browser map editors for Three.js an... |
+| `build-game-monster-system` | `safe` | Build, integrate, audit, or refactor rigged monsters for Three.js and web act... |
+| `build-gtk` | `safe` | Builds graph tools with Unity Graph Toolkit (GTK) on 6.6+, state machines on ... |
+| `build-hybrid-game-assets` | `safe` | Plan, create, integrate, or audit a hybrid asset pipeline for a Three.js or w... |
+| `build-interactive-particle-trail` | `safe` | Build a cursor or touch particle interaction that emits by distance along the... |
+| `build-isometric-arpg` | `safe` | Build or extend a playable isometric action RPG in Three.js, React, or simila... |
+| `build-lens-raindrops` | `safe` | Add camera-space water drops, rain on glass and windshield beads that bend th... |
+| `build-live-game` | `safe` | Builds and operates a live game backend on Unity Gaming Services. Make sure t... |
+| `build-mobile-threejs-games` | `safe` | Build, tune, or test a Three.js game for mobile web. Use for touch movement, ... |
+| `build-multiplayer-game` | `safe` | Builds Unity online multiplayer, from matchmaking to gameplay sync. Make sure... |
+| `build-point-cloud-scan` | `safe` | Build animated 3D scans from actual mesh topology in Three.js or WebGL. Use f... |
+| `build-rigged-game-assets` | `safe` | Create, integrate, or audit production-ready rigged 3D characters and monster... |
+| `build-threejs-enemy-systems` | `safe` | Build or refactor reusable, data-driven enemy archetype and moveset systems f... |
+| `build-threejs-scroll-worlds` | `safe` | Build rich, scroll-controlled real-time Three.js experiences as one persisten... |
+| `build-ultra-realistic-game-interiors` | `safe` | Build or refine photoreal, walkable first-person interiors in Three.js. Use f... |
+| `build-vesperfall-review-assets` | `safe` | Build truthful Vesperfall asset-library review pairs from transparent PNG ref... |
+| `build-wireframe-scan-reveal` | `safe` | Reveal Three.js geometry with an expanding world-space scan whose wire cage l... |
 | `camera-systems` | `unknown` | Build game cameras that feel good — 2D follow with a deadzone, look-ahead, sm... |
+| `capacitor-ios` | `safe` | Ship a Three.js + Vite app on Capacitor iOS: GLTF loading, animation UI, Orbi... |
 | `card-game` | `unknown` | Build a card game: card data, deck/hand/discard zones, draw/shuffle/reshuffle... |
+| `card-game-design` | `safe` | World-class expertise in TCG/CCG design, resource systems, and metagame balan... |
+| `card-grass` | `safe` | Use when a large terrain needs ground cover (meadow, hill grass, snow tufts) ... |
 | `changelog` | `safe` | Auto-generate a changelog from git commits and sprint data. Internal and play... |
+| `character-camera` | `safe` | First-person look and third-person orbit cameras for a walking character in T... |
+| `character-design` | `safe` | Create consistent characters with `vg generate`: reference and expression she... |
+| `character-design-narrative` | `safe` | Covers designing game characters: NPCs, companions, antagonists, player avata... |
+| `character-input` | `safe` | Keyboard actions and pointer look for a character controller in the browser: ... |
+| `character-kit` | `safe` | Put a playable walking character into any Three.js 0.187.0 WebGPU scene. Use ... |
+| `character-model` | `safe` | A procedural blocky humanoid for Three.js 0.187.0 WebGPU, built from boxes wi... |
+| `character-walking` | `safe` | Walking, running, crouching and jumping on a physics capsule in Three.js 0.18... |
+| `cinematic-gsap-lenis-motion-system` | `safe` | Create premium cinematic web motion systems with GSAP, ScrollTrigger, and Len... |
+| `cinematic-scroll-storytelling` | `safe` | Create cinematic scroll-driven landing pages with Lenis smooth scrolling, GSA... |
+| `cinematography` | `safe` | Write cinematic image and video prompts for `vg generate`: shot language, cam... |
+| `clean-minimal-beige-light-mode` | `safe` | Create a clean minimal beige light-mode design system with warm neutral shell... |
+| `cobejs` | `safe` | Use when adding a lightweight interactive globe with cobe (canvas setup, mark... |
+| `codex-gpt-image-2-5-flare` | `safe` | Generate or edit artwork with built-in Codex image gen, especially transparen... |
+| `combat-design` | `safe` | Expert in designing and implementing visceral, satisfying combat systems. Mas... |
+| `company-logos` | `safe` | Use Iconify Simple Icons logos (64x64) instead of text logos. |
+| `compose-a-woodland-landing-page` | `safe` | Compose a Sylva-style botanical landing page as a six-chapter field guide, al... |
+| `configure-2d-pixel-perfect` | `safe` | Sets up, diagnoses, and fixes pixel perfect 2D rendering with PixelPerfectCam... |
 | `consistency-check` | `safe` | Scan GDDs against the entity registry for cross-document conflicts. Grep-firs... |
+| `container-lines` | `safe` | Add vertical container-size guide lines with mini corner squares for precise,... |
 | `content-audit` | `safe` | Audit GDD content counts against what's implemented — planned vs built. |
+| `control-camera-lenses` | `safe` | Add photographic focal length, sensor fit, subject tracking and depth-aware s... |
+| `core-loop-designer` | `safe` | Define the fundamental action cycle — what the player does repeatedly and why... |
+| `corner-diagonals` | `safe` | Apply diagonal-cut corners and chamfered edges to buttons, cards, panels, and... |
+| `corner-lasers` | `safe` | Create a corner-anchored laser composition with thin beams, a bright emitter ... |
+| `craft-game-floors` | `safe` | Makes a Unity game playable and finished: core loop, art style, lighting, jui... |
+| `create-2d-physics` | `safe` | Creates and fixes Unity 2D physics in both systems, 2D Physics Core and the l... |
+| `create-ai-avatar` | `safe` | Make an AI avatar of yourself that looks and sounds like you. A HeyGen digita... |
 | `create-architecture` | `safe` | Author the architecture blueprint before code is written. Validates decisions... |
 | `create-control-manifest` | `safe` | Builds a short list of must-do and never-do coding rules per system from acce... |
 | `create-epics` | `safe` | Turns the GDDs and architecture into epics, one per architectural module. Use... |
 | `create-game-assets` | `unknown` | Plan, generate, source, normalize, and validate cohesive visual game assets. ... |
+| `create-game-vfx` | `safe` | Create readable, performance-safe Three.js game visual effects. Use for attac... |
 | `create-stories` | `safe` | Breaks one epic into implementable stories with acceptance criteria. Use when... |
+| `create-tile-palette-or-rule-tiles` | `safe` | Creates a 2D tile palette from sprites or textures, or makes tiles change bas... |
+| `create-ui` | `safe` | Creates, edits, and explains Unity game and editor UI in UI Toolkit, uGUI, or... |
+| `create-xr` | `safe` | Sets up a Unity project for XR. Use when user asks for XR, OpenXR, Quest grap... |
+| `creature-design` | `safe` | Designing anatomically plausible, visually distinctive creatures that communi... |
+| `css-alpha-masking` | `safe` | Apply CSS alpha masking with linear-gradient for horizontal or vertical edge ... |
+| `css-border-gradient` | `safe` | Apply subtle gradient-border treatments for premium web surfaces. Use when ca... |
+| `daily-ui-inspiration-capture` | `safe` | Create a recurring daily UI inspiration capture. Use when the user asks to ru... |
+| `danicat-brainstorm` | `safe` | Divergent ideation and option-generation engine that breaks LLM mode collapse... |
+| `danicat-design-docs` | `safe` | Author and manage Request for Comments (RFC) proposals and Architecture Decis... |
+| `danicat-deslopify` | `safe` | Editorial guide and rewriting workflow for removing AI cliches, tropes, and f... |
+| `danicat-discovery` | `safe` | Scientific and procedural problem-space exploration workflow that widens the ... |
+| `danicat-double-diamond` | `safe` | Universal multi-agent orchestration workflow based on the Double Diamond fram... |
+| `danicat-ebitengineer` | `safe` | Engineering architecture and best practices for building 2D games in Go using... |
+| `danicat-game-design` | `safe` | Interactive 2D game design workflow and Game Design Document (GDD) authoring ... |
+| `danicat-godoctor` | `safe` | Developer tooling and architectural safety rules for Go. Orchestrates high-le... |
+| `danicat-less-is-more` | `safe` | Craft philosophy focused on removing clutter, cutting visual pollution, and d... |
+| `danicat-lyria` | `safe` | Generate 44.1 kHz stereo music, full songs with lyrics, and instrumental trac... |
+| `danicat-nano-banana` | `safe` | Conversational image generation and multimodal editing with Google Nano Banan... |
+| `danicat-paint-studio` | `safe` | Open the interactive Paint Studio canvas both inline in the chat stream and a... |
+| `danicat-playtest-studio` | `safe` | Launch the Ebitengine 2D WASM Playtest & Visual Bug Annotation Studio UI exte... |
+| `danicat-procedural-art` | `safe` | Pure-code procedural graphics, sprite generation, and visual effects (VFX) gu... |
+| `danicat-procedural-composer` | `safe` | Pure-code procedural audio synthesis guide for sound effects (SFX) and polyph... |
+| `danicat-procedural-music` | `safe` | Pure-code procedural music composition guide and .music DSL for polyphonic BG... |
+| `danicat-procedural-sfx` | `safe` | Pure-code procedural game sound effect (SFX) synthesis engine and .sfx DSL fo... |
+| `danicat-spike` | `safe` | Pragmatic Agile spike workflow for retiring technical, design, or functional ... |
+| `danicat-sprite-animation` | `safe` | 2D sprite sheet management, frame animation sequencing, and Aseprite integrat... |
+| `danicat-sprite-design` | `safe` | Guide and .sprite engine for 2D game sprites, tilesets, and frame animations ... |
+| `danicat-swarm-coding` | `safe` | Hierarchical multi-agent engineering workflow that divides multi-system codeb... |
+| `danicat-vibe-game-developer` | `safe` | Workflow router and orchestrator for building 2D games in Go with Ebitengine.... |
+| `dark-blue-contrasting-clean` | `safe` | Create a dark-blue clean design system with strong contrast, cobalt gradient ... |
+| `dark-glass-clean-layout` | `safe` | Create a dark glass layout system with frosted premium shells, clean multi-co... |
 | `day-one-patch` | `safe` | Day-one launch patch — focused fix for known issues found after gold master. ... |
+| `deckbuilder-roguelike` | `safe` | 類 Slay the Spire 的卡牌構築 Roguelike 遊戲設計框架 |
 | `defold-core` | `unknown` | Build and debug the core of a Defold game in Lua: game.project settings, coll... |
+| `design-action-combat` | `safe` | Design, implement, tune, or test readable tactical action combat for web game... |
+| `design-coherence-engine` | `safe` | Meta-skill that wraps the Game Design Skill Suite (21 skills, 8 tiers). Manag... |
+| `design-docs` | `safe` | Author and manage Request for Comments (RFC) proposals and Architecture Decis... |
+| `design-first-ui-prompting` | `safe` | Use when you need design-first, spec-driven, skimmable prompts for UI generat... |
+| `design-game-encounters` | `safe` | Design, implement, tune, or test Three.js action-game encounters. Use for are... |
+| `design-iteration-tracker` | `safe` | Track what changed, why it changed, and what the result was. Prevent circular... |
+| `design-lenses` | `safe` | Critique a game's design through Schell's lenses, MDA and systems thinking, r... |
+| `design-pillars-architect` | `safe` | Distill a game vision into 3-5 actionable design pillars that constrain and g... |
 | `design-review` | `safe` | Reviews one design document for completeness, internal consistency, implement... |
+| `deslopify` | `safe` | Editorial guide and rewriting workflow for removing AI cliches, tropes, and f... |
 | `dev-story` | `safe` | Implements one story in code with tests, following its ADRs. Use when the use... |
 | `dialogue-systems` | `unknown` | Build branching dialogue and narrative — a node/choice graph with conditions,... |
+| `digital-twin` | `safe` | Build a digital twin of yourself, meaning photoreal stills of you in your own... |
+| `discovery` | `safe` | Scientific and procedural problem-space exploration workflow that widens the ... |
+| `distribute` | `safe` | Package a built browser game for somewhere other than vibedgames with `vg dis... |
+| `dither-ascii-ink-hover` | `safe` | Reveal warm dither dots and ASCII marks beneath the pointer on an illustratio... |
+| `dither-background` | `safe` | Create a dark monochrome procedural background with enlarged square pixels an... |
+| `dither-laser-dark-mode` | `safe` | Create a dark premium design system that combines near-black surfaces, subtle... |
+| `documentary-brutalist-agency` | `safe` | Create or redesign creative agency, production studio, architecture, culture,... |
+| `double-diamond` | `safe` | Universal multi-agent orchestration workflow based on the Double Diamond fram... |
+| `easter-egg-design` | `safe` | Expert in designing hidden features, secret codes, and delightful surprises i... |
 | `ebitengine-game` | `unknown` | Create, improve, debug and package playable 2D games in Go with Ebitengine (g... |
+| `ebitengineer` | `safe` | Engineering architecture and best practices for building 2D games in Go using... |
+| `economy-progression-designer` | `safe` | Design the mathematical backbone of a game — resource flows, power curves, un... |
+| `editorial-portfolio-chapters` | `safe` | Create or redesign creative-studio, agency, photographer, artist, and portfol... |
+| `editorial-service-booking` | `safe` | Create or redesign appointment-based service websites for salons, barbers, sp... |
+| `editorial-tech` | `safe` | Blend editorial magazine composition with precision product-tech detailing us... |
+| `elevenlabs-tts` | `safe` | Generate ElevenLabs text-to-speech audio from scripts or inline text using lo... |
+| `engineered-environments` | `safe` | Lay out believable large engineered environments in Three.js, as systems rath... |
 | `estimate` | `safe` | Estimate task effort from complexity, dependencies, velocity, risk. Structure... |
+| `falling-leaves` | `safe` | Build falling leaves that read as leaves, with each one tumbling on its own a... |
+| `far-shade` | `safe` | Use when a large streamed terrain needs hill, ridge and tree shade past the r... |
+| `fcs-game-balance` | `safe` | Analyzes the economy, difficulty curve, progression costs and reward schedule... |
+| `fcs-level-design` | `safe` | Level layout, pacing, encounter placement and difficulty curves for any genre... |
+| `finish-it` | `safe` | Get a stalled or sprawling game project to ship: diagnose the death loop, cut... |
+| `fire-paper-loader` | `safe` | Build a burning-paper ring loader whose GLSL flame is drawn by a Worker on an... |
+| `fire-smoke-skill-vfx` | `safe` | Build the effects of a fire skill as one visual language in Three.js. Flames ... |
+| `fix-3d-physics-collisions` | `safe` | Diagnoses and fixes 3D PhysX collision, trigger, and raycast problems. Use wh... |
+| `forest-floor-specimen` | `safe` | Model an animated 3D botanical study with fern fronds, folded pinnae, a moss ... |
+| `fork` | `safe` | Fork a deployed vibedgames game's source to build on it, or make your own dep... |
 | `fps-shooter` | `unknown` | Build a first-person shooter: move+mouse-look controller, hitscan or projecti... |
+| `framed-grid-layout` | `safe` | Create minimal framed grid layouts with thin visible boundary lines, L-shaped... |
+| `framed-tech-dark-border-gradient` | `safe` | Create a framed dark technical design system with border-gradient shells, asy... |
+| `funky-purple-container-tech` | `safe` | Create a dark container-led technical design system with fuchsia-purple accen... |
+| `galgame-master` | `safe` | Galgame 創作大師 — 角色類型庫、劇本架構、對話生成、美術指示 |
 | `game-ai` | `unknown` | Design NPC and enemy decision-making with finite state machines, behavior tre... |
+| `game-art` | `none` | Game art principles. Visual style selection, asset pipeline, animation workflow. |
+| `game-asset-pipeline` | `safe` | How to get game art, sound and music made and processed, for any game. Sprite... |
+| `game-audio` | `none` | Game audio principles. Sound design, music integration, adaptive audio systems. |
+| `game-balance` | `safe` | Design and tune game systems and economies: core loops, sources and sinks, co... |
+| `game-balance-analyst` | `safe` | Ensure meaningful choice — no dominant strategies, no dead options, no runawa... |
+| `game-content-design` | `safe` | Design, revise or generate a game repertoire of encounters, items, places, sc... |
+| `game-design` | `none` | Game design principles. GDD structure, balancing, player psychology, progress... |
+| `game-design-core` | `safe` | The foundational theory of interactive experience design - loops, motivation,... |
+| `game-design-fundamentals` | `safe` | Genre-agnostic game design procedures: the design and playtest loop, core loo... |
+| `game-designer` | `safe` | Professional game designer for mechanics, systems, and feature design. Use wh... |
+| `game-detail-bar` | `safe` | The attention-to-detail bar for building any game in any genre - presentation... |
+| `game-dev-character-model` | `safe` | Create a realistic, AAA-looking 3D character model for a game or web scene, f... |
+| `game-dev-combat-animation` | `safe` | Build, fix and review character combat animations (melee strikes, bow shots, ... |
+| `game-dev-combat-skill-polish` | `safe` | Score a game's combat skills and spells out of 10 with blind judges, then rai... |
 | `game-development` | `none` | Game development orchestrator. Routes by platform, dimension, and engine fit ... |
 | `game-development/2d-games` | `none` | 2D game development principles. Sprites, atlases, tilemaps, physics, cameras,... |
 | `game-development/3d-games` | `none` | 3D game development principles. Rendering, shaders, physics, cameras. |
@@ -2690,80 +3390,262 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `game-development/pc-games` | `safe` | PC and console game development principles. Engine selection, platform featur... |
 | `game-development/vr-ar` | `none` | VR/AR development principles. Comfort, interaction, performance requirements. |
 | `game-development/web-games` | `none` | Web browser game development. Framework selection (Phaser, PixiJS, Kaplay, Ca... |
+| `game-docs` | `safe` | Writes and maintains a game's design docs: a one-page GDD with a feature inde... |
+| `game-economy-design` | `safe` | Covers how players earn and spend in-game currency: faucets and sinks, inflat... |
 | `game-feel` | `unknown` | Add "juice" and game feel that makes actions satisfying — screen shake, hit-s... |
+| `game-hud-panels` | `safe` | Design and implement game HUD panels, inventories, skill trees, dialog boxes,... |
+| `game-idea` | `safe` | Turn a vague game concept into a testable concept - player fantasy, hook, gen... |
+| `game-information-design` | `safe` | Create or revise puzzles, investigations, hidden-state reasoning, learning ep... |
 | `game-jam` | `unknown` | Plan and ship a game under a jam deadline: lock scope to the clock, schedule ... |
+| `game-localization` | `safe` | Use for any task that touches a game's translations or player-facing text - a... |
+| `game-logic-architecture` | `safe` | Structure game logic: loops, state machines, ECS/components, events, saves, a... |
+| `game-market-analyst` | `safe` | Analyze the competitive landscape, identify market positioning, and validate ... |
+| `game-monetization` | `safe` | Expertise in F2P economics, virtual currencies, and ethical monetization stra... |
+| `game-participation-design` | `safe` | Design or revise shared play, player authority, matchmaking, access, assistan... |
+| `game-perf-budget` | `safe` | Diagnoses and fixes game performance problems with frame-time budgets and a m... |
+| `game-planner` | `safe` | 專業遊戲企劃框架，產出業界標準的遊戲設計文件 (GDD) |
+| `game-playbook` | `safe` | Build a browser game end to end from a one-line idea, plus the craft checklis... |
+| `game-repo-setup` | `safe` | Sets up or repairs version control for a game project - engine-correct .gitig... |
+| `game-sequencing` | `safe` | Design beat maps, tutorials, mission sequences, cutscene timing, and onboardi... |
+| `game-storytelling` | `safe` | Use when a game's story is the work: premise and pillars, branching topology,... |
+| `game-systems-design` | `safe` | Design or revise game resources, prices, storage, exchange, progression, loss... |
+| `game-themes` | `safe` | Choose and lock a game theme (setting, tone, fantasy rules, visual/audio pill... |
+| `game-ui` | `safe` | Design in-game interfaces: HUD zoning and hierarchy, meters and numerals, men... |
+| `game-ui-design` | `safe` | World-class game UI design expertise combining the clarity of Nintendo's UI p... |
 | `game-ui-ux` | `unknown` | Design and build game UI/UX — HUDs, menus, and overlays — that survive every ... |
+| `game-vision-architect` | `safe` | Define the foundational identity of a game — who it's for, why it should exis... |
+| `game-world-narrative-design` | `safe` | Create or revise world relationships, places, inhabitants, playable scenes, d... |
 | `gamedev-godot-export` | `unknown` | Export and build a Godot 4.7 project for distribution: install export templat... |
 | `gamedev-performance-optimization` | `unknown` | Find and fix game performance problems methodically — measure with the engine... |
+| `gamepad` | `safe` | Add touch controls (virtual joystick, d-pad, buttons) and physical gamepad su... |
+| `gameplay-design` | `safe` | Create or revise game actions, controls, actor behavior and knowledge, spaces... |
 | `gamestudio-architecture-review` | `safe` | Traceability matrix mapping GDD requirements to ADRs. Finds gaps, cross-ADR c... |
 | `gamestudio-code-review` | `safe` | Architectural code review — coding standards, SOLID, testability, performance... |
 | `gamestudio-design-system` | `safe` | Section-by-section GDD authoring for one system — walks through each required... |
 | `gamestudio-prototype` | `safe` | Concept prototype before GDDs — throwaway HTML, Engine or Paper build, PROCEE... |
 | `gamestudio-security-audit` | `safe` | Security audit — save tampering, cheat vectors, network exploits, data exposu... |
 | `gate-check` | `safe` | Ready to advance between development phases? PASS/CONCERNS/NOT ASSESSED/FAIL ... |
+| `gdd-author` | `safe` | Structure and maintain a living Game Design Document — the single source of t... |
+| `generate` | `safe` | Run the `vg generate` CLI: search models, inspect schemas and pricing, run en... |
+| `generate-editor-search-query` | `safe` | Generates Unity Search queries and opens the Search window to find assets or ... |
+| `generate-ledger-logo-register` | `safe` | Generate a family of original fictional wordmarks on a Seedream contact sheet... |
+| `generate-reference-inspired-brand-worlds` | `safe` | Generate multiple original brand campaign worlds from a supplied visual refer... |
+| `genjutsu-scene` | `safe` | Make a scene of Meng To himself inside any world, saying his line with his ow... |
+| `glass` | `safe` | Create realistic architectural, vehicle, train and porthole glass with Three.... |
+| `glass-dark-mode-clock` | `safe` | Create a dark glass design system with frosted shells, soft beam grids, circu... |
+| `glass-dark-ui` | `safe` | Build dark-mode glassmorphism interfaces with readable contrast, frosted surf... |
+| `globe-gl` | `safe` | Use when implementing globe.gl (Globe.GL) for 3D globe data visualization wit... |
+| `globe-particles` | `safe` | Create a globe-like 3D particle visualization with a dense luminous spherical... |
+| `godoctor` | `safe` | Developer tooling and architectural safety rules for Go. Automatically valida... |
 | `godot-2d-movement` | `unknown` | Implement 2D kinematic character movement in Godot 4.7 with CharacterBody2D a... |
 | `godot-3d-essentials` | `unknown` | Set up a Godot 4.7 3D scene: Node3D transforms, Camera3D, lighting (Direction... |
 | `godot-4-migration` | `safe` | Specialized guide for migrating Godot 3.x projects to Godot 4 (GDScript 2.0),... |
 | `godot-animation` | `unknown` | Animate in Godot 4.7 three ways: AnimationPlayer for keyframed clips (incl. C... |
 | `godot-audio` | `unknown` | Play and mix audio in Godot 4.7: AudioStreamPlayer (2D/3D variants), audio bu... |
 | `godot-csharp` | `unknown` | Use C#/.NET in Godot 4.7: partial classes extending nodes, the PascalCase lif... |
+| `godot-export` | `safe` | Export and build a Godot 4.7 project for distribution: install export templat... |
 | `godot-gdscript` | `unknown` | Write idiomatic GDScript for Godot 4.7: static typing, the node lifecycle (_r... |
 | `godot-gdscript-headless-testing` | `unknown` | Run GDScript test suites from the command line with `godot --headless`, using... |
 | `godot-gdscript-patterns` | `safe` | Master Godot 4 GDScript patterns including signals, scenes, state machines, a... |
+| `godot-headless-ci` | `safe` | Runs Godot 4 from the command line without the editor UI - importing assets, ... |
 | `godot-multiplayer` | `unknown` | Build networked games with Godot 4.7 high-level multiplayer: set up an ENetMu... |
 | `godot-nodes-scenes` | `unknown` | Structure a Godot 4.7 project with the scene tree and node composition: build... |
 | `godot-physics` | `unknown` | Use Godot 4.7 physics bodies and detection in 2D and 3D: RigidBody, StaticBod... |
+| `godot-project-lint` | `safe` | Use before exporting or shipping a Godot 4 game, after porting or pasting GDS... |
 | `godot-resources` | `unknown` | Design data-driven Godot 4.7 games with custom Resource classes: define typed... |
 | `godot-shaders` | `unknown` | Write Godot 4.7 shaders in the Godot Shading Language: canvas_item shaders fo... |
 | `godot-signals-groups` | `unknown` | Build event-driven, decoupled Godot 4.7 gameplay with signals and node groups... |
 | `godot-tilemap` | `unknown` | Build and edit tile-based 2D levels in Godot 4.7 with TileMapLayer and TileSe... |
 | `godot-ui-control` | `unknown` | Build Godot 4.7 user interfaces with Control nodes: anchors and offsets for r... |
+| `godot4-gdscript` | `safe` | Use for any task that writes, edits, ports or reviews GDScript in a Godot 4 p... |
+| `gooey-blob-system` | `safe` | Create a gooey blob system using SVG filters where multiple shapes merge into... |
+| `greenhouse` | `safe` | Build a believable procedural space or sci-fi greenhouse in Three.js: a ribbe... |
+| `gsap` | `safe` | Use when you need to add or debug professional web animations with GSAP (time... |
+| `gsap-scrolltrigger-storytelling` | `safe` | Build cinematic sticky product storytelling with GSAP ScrollTrigger, progress... |
 | `help` | `safe` | What should I do next? Use when stuck or you don't know what to do. |
+| `high-concept-pitch-writer` | `safe` | Compress a game vision into communication artifacts — the pitch that sells th... |
+| `high-contrast-skeuomorphic-clean` | `safe` | Create a high-contrast clean skeuomorphic design system with molded dark surf... |
+| `horizontal-scroll-scenes` | `safe` | Build scene-by-scene chapters that advance left to right on one fixed stage w... |
 | `hotfix` | `safe` | Emergency fix bypassing normal sprint process — hotfix branch, approvals trac... |
+| `html-demo` | `safe` | Show an app working on a web page by drawing it live in HTML instead of recor... |
+| `html-explainer-video` | `safe` | Turn a product, a feature or an idea into a finished one-minute explainer vid... |
+| `html-reel` | `safe` | Turn a tweet, a video, a YouTube video or a landing page into a 9:16 reel (In... |
+| `html-to-interaction-prompts` | `safe` | Convert a supplied HTML page or generated HTML reference into a screenshot-ba... |
+| `ice-frost-skill-vfx` | `safe` | Build the effects of an ice and frost skill as one visual language in Three.j... |
+| `illustration-bold-pop` | `safe` | Draws hand-authored SVG spot illustrations in a bold pop-geometric style for ... |
+| `illustration-flat` | `safe` | Draws flat vector illustrations as SVG cards (480x360): slim, long-limbed peo... |
+| `illustration-flat-with-black` | `safe` | Draws flat vector spot illustrations of tall, long-legged people doing design... |
+| `illustration-framed-panel` | `safe` | Draws original design-and-coding scenes as SVG cards (480x360) in a framed-pa... |
+| `illustration-grainy-gouache` | `safe` | Draws original cosy animal scenes as hand-authored SVG cards (480x360) in a g... |
+| `illustration-halftone-line` | `safe` | Draws hand-authored SVG spot illustrations in a halftone line style for desig... |
+| `illustration-ink-sketch` | `safe` | Draws hand-inked cartoon critters and living objects as SVG cards (480x360), ... |
+| `illustration-isometric-mono` | `safe` | Draws true-isometric diorama illustrations of developer and design workspaces... |
+| `illustration-line-interior` | `safe` | Draws original hand-written SVG spot scenes in the Line interior style, wide ... |
+| `illustration-one-line` | `safe` | Draws original hand-written SVG spot illustrations in the One-line style, joy... |
+| `illustration-outlined-cartoon` | `safe` | Draws original hand-authored SVG spot illustrations in an outlined cartoon st... |
+| `illustration-teal-spot` | `safe` | Draws original spot illustrations of one hero object as SVG cards (480x360) i... |
+| `illustration-two-colour-brush` | `safe` | Draws original design and coding scenes as hand-authored SVG cards (480x360) ... |
+| `illustration-vintage-emblem` | `safe` | Draws original hand-authored SVG badge illustrations in a vintage emblem styl... |
+| `image-first-grid-layout` | `safe` | Create an image-led grid design system with full-bleed photography, structura... |
+| `image-to-threejs` | `safe` | Turn a reference image into a rigged, procedural Three.js prop as TypeScript ... |
+| `implement-fog-of-war` | `safe` | Implement, tune, debug, or validate soft wall-aware fog of war and gameplay p... |
+| `implement-in-app-purchases` | `safe` | Implements, configures, and debugs Unity In-App Purchases, including subscrip... |
+| `import-and-optimize-cad-models` | `safe` | Imports and optimizes CAD models and point clouds with Asset Transformer Tool... |
+| `indirect-lighting` | `safe` | Baked diffuse global illumination for Three.js WebGPU scenes with the r187 Li... |
+| `initialize-ai-navigation` | `safe` | Sets up and configures Unity AI Navigation, including NavMesh surfaces, agent... |
 | `input-systems` | `unknown` | Architect game input — action mapping (abstracting keys into named actions), ... |
+| `instrument-game-telemetry` | `safe` | Adds telemetry events to a Unity game with the Insights Events package, cover... |
+| `interior-mapping` | `safe` | Fake rooms behind the windows of buildings that cannot be entered, with a lay... |
+| `ios-game-ship` | `safe` | Ship games on Apple platforms: iOS/iPadOS Capacitor or native, Unity/Godot iO... |
 | `itch-publish` | `unknown` | Publish and update a game on itch.io: create the project page and upload buil... |
+| `iterate-until-verified` | `safe` | Apply a prompt-agnostic execution and verification loop to any substantial ta... |
+| `jolt-driving` | `safe` | Use when a Three.js scene needs a drivable wheeled vehicle (car, truck, SUV, ... |
 | `launch-checklist` | `safe` | Launch readiness across every department: code, content, store, marketing, co... |
+| `less-is-more` | `safe` | Craft philosophy focused on removing clutter, cutting visual pollution, and d... |
 | `level-design` | `unknown` | Design and build playable levels — the blockout/whitebox-to-playable workflow... |
+| `level-encounter-planner` | `safe` | Structure spaces and encounters to deliver on pillars and pacing. The craft o... |
+| `levelplay-unity-integration` | `safe` | Integrates LevelPlay mediation into a Unity game and proposes where ads belon... |
+| `light-a-threejs-workspace` | `safe` | Construct a procedural Three.js desk interior with textured furniture, a wind... |
+| `light-mode-paper-technical` | `safe` | Create a light-mode technical design system with warm paper surfaces, dark ou... |
+| `lighting` | `safe` | Light a Three.js WebGPU scene: sun and sky fill, fixtures versus emission, po... |
+| `lightning-energy-skill-vfx` | `safe` | Build the effects of a close-combat energy skill as one visual language in Th... |
+| `liquid-metal-border` | `safe` | Add and tune animated liquid-metal WebGL borders with the React `metal-fx` pa... |
 | `localize` | `safe` | Localization pipeline — find hardcoded strings, extract string tables, cultur... |
+| `localize-unity-project` | `safe` | Sets up Unity Localization, including locales, String and Asset Tables, and C... |
+| `long-video-to-short` | `safe` | Turn a finished long video (a tutorial, a making-of, a first impression) into... |
+| `look` | `safe` | Art-direct a 3D browser game's image: turn a reference into pass/fail stateme... |
 | `love2d-core` | `unknown` | Structure and debug a LÖVE (Love2D) game in Lua: the love.load/update/draw lo... |
+| `lyria` | `safe` | Generative music and audio synthesis from text prompts or reference images us... |
+| `making-of-film` | `safe` | Make Meng To's 4–5 minute "how I made X" YouTube film from a finished project... |
+| `manage-cloud-build` | `safe` | Sets up Unity Build Automation build targets and diagnoses failed cloud build... |
+| `manage-sprite-atlas` | `safe` | Manages SpriteAtlas assets through a prebuild pipeline, covering master and v... |
 | `map-systems` | `safe` | Decompose a concept into individual systems, map dependencies, prioritize des... |
+| `marquee-loop` | `safe` | Apply seamless infinite marquee loops using duplicated items. |
+| `masked-reveal` | `safe` | Create masked staggered word reveals on scroll with GSAP ScrollTrigger. Use w... |
+| `material-composition` | `safe` | Combine realistic TSL materials into coherent multi-material objects in Three... |
 | `matterjs` | `safe` | 2D rigid body physics simulation with Matter.js. Covers Engine, World, Bodies... |
+| `mechanic-design` | `safe` | Specify individual game mechanics - player verbs, rules, inputs, feedback, ri... |
+| `media-workflow` | `safe` | Chain several `vg generate` steps into one production — ads, product shots, r... |
+| `megacity` | `safe` | Create dense futuristic residential and commercial architecture inspired by U... |
+| `mesh-gradient-dark-blue-clean` | `safe` | Create a futuristic, premium, clean dark-blue mesh-gradient design system acr... |
+| `metal` | `safe` | Create realistic procedural metal materials with Three.js TSL on WebGPU. Use ... |
+| `migrate-birp-to-urp` | `safe` | Plans, executes, and troubleshoots migration from the Built-in Render Pipelin... |
+| `miles-game-design` | `safe` | 遊戲設計理論、機制設計與玩家體驗 |
 | `milestone-review` | `safe` | Milestone progress review — completeness, quality metrics, risk, go/no-go rec... |
+| `minecraft-animation` | `safe` | Author animations for a Minecraft model — keyframes, interpolation, rotation ... |
 | `minecraft-bukkit-pro` | `safe` | Master Minecraft server plugin development with Bukkit, Spigot, and Paper APIs. |
+| `minecraft-model-builder` | `safe` | Build Minecraft models, mobs, entities, items, blocks, props and furniture fr... |
+| `minecraft-model-export` | `safe` | Export a built Minecraft model to the right format — native .bbmodel (openabl... |
+| `minecraft-model-preview` | `safe` | Render a Minecraft model to PNG previews without an editor and judge its qual... |
+| `minecraft-rig-and-bones` | `safe` | Build and structure the bone rig for a Minecraft model — pivots, parent hiera... |
+| `minecraft-surface-finishing` | `safe` | Fix the things that make a Minecraft model look wrong rather than merely inco... |
+| `minecraft-texture-atlas` | `safe` | Paint textures for a Minecraft model — build a PNG atlas, define material isl... |
+| `minecraft-uv-mapping` | `safe` | Assign UV windows to a Minecraft model's faces — skin-field policies, per-mat... |
+| `mobile-games` | `safe` | Mobile game development principles. Touch input, battery, performance, app st... |
+| `model-catalog` | `safe` | Pick a `vg generate` endpoint for a task, and the default endpoint IDs the me... |
+| `model-prompting` | `safe` | Prompt a specific model family well (Kling, GPT Image, Seedance…) once the en... |
+| `model-threejs-control-icons` | `safe` | Model and light detailed Three.js icons for small interface controls. Use for... |
+| `moss-glass-controls` | `safe` | Build Sylva-style dark glass action pills and woodland cards with an inset ri... |
+| `multiplayer` | `none` | Multiplayer game development principles. Architecture, networking, synchroniz... |
+| `mura-game-design` | `safe` | Create and develop a game concept, reconcile interacting game decisions, or a... |
+| `nano-banana` | `safe` | Conversational image generation and multimodal image editing tool using Googl... |
+| `narrative-design` | `safe` | The craft of weaving story into interactive systems where the player is both ... |
+| `narrative-systems-designer` | `safe` | Design the systems that deliver narrative — not the story itself, but the mac... |
+| `neoclassical-ledger-ui` | `safe` | Design parchment editorial interfaces with neoclassical object paintings, led... |
+| `nested-container-clean-agency` | `safe` | Create a clean agency design system built from nested containers, with an out... |
+| `nested-container-frames` | `safe` | Create a container-in-container layout system using nested frames. Use an out... |
+| `new-unity-project` | `safe` | Guides creating a new Unity project, from concept, platforms, and monetizatio... |
+| `no-ai-design-slop` | `safe` | Prevent and remove generic AI-generated design defaults, incoherent visual ch... |
+| `number-details` | `safe` | Add decorative 01, 02, 03 numeric detail markers. |
+| `ocean-water` | `safe` | Use when a Three.js WebGPU scene needs a large open sea or coast that follows... |
+| `omer-character-design` | `safe` | Creating memorable, readable, and emotionally resonant game characters that w... |
+| `omer-game-design` | `safe` | Building interactive experiences that engage, challenge, and delight playersU... |
+| `omer-level-design` | `safe` | World-class level design expertise - spatial storytelling, player flow, block... |
 | `onboard` | `safe` | Onboarding doc for a new contributor or agent — project state, conventions, p... |
+| `operational-enterprise-ai` | `safe` | Create or redesign enterprise AI, automation, security, and operations produc... |
+| `optimize-audio` | `safe` | Optimizes audio memory, CPU cost, and playback quality through import setting... |
+| `optimize-text-mesh-pro` | `safe` | Optimizes TextMeshPro rendering, memory, and font setup, including font asset... |
+| `optimize-threejs-games` | `safe` | Profile, diagnose, and improve Three.js or WebGL game performance without reg... |
+| `optimize-web` | `safe` | Optimizes Unity WebGL and WebGPU builds for smaller downloads, faster loading... |
+| `optimize-web-animations` | `safe` | Profile, audit, and optimize frontend page performance with emphasis on anima... |
+| `orange-clean-paper-saas` | `safe` | Create a clean paper-toned SaaS design system with warm neutrals, orange acce... |
+| `paint` | `safe` | Create realistic painted surfaces with Three.js TSL on WebGPU. Use for trains... |
+| `paint-studio` | `safe` | Open the interactive Paint Studio canvas both inline in the chat stream and a... |
+| `painted-product-showcase` | `safe` | Build interactive HTML product demos over expansive painted landscapes, with ... |
+| `paper-cinder-transition` | `safe` | Change between pages, chapters or scenes with a paper-burn transition, a ragg... |
 | `patch-notes` | `safe` | Player-facing patch notes from git history and changelogs. Translates develop... |
+| `pc-games` | `safe` | PC and console game development principles. Engine selection, platform featur... |
+| `perching-butterfly` | `safe` | Animate a small 3D butterfly that banks in flight, approaches an actual plant... |
 | `perf-profile` | `safe` | Performance profiling — find bottlenecks, measure against budgets, produce ra... |
+| `phaser` | `safe` | Build 2D browser games with Phaser 4: scenes, sprites, Arcade/Matter physics,... |
 | `phaser-arcade-physics` | `unknown` | Use Phaser 4 Arcade Physics: enable the world, give sprites bodies, set veloc... |
 | `phaser-core` | `unknown` | Set up and debug a Phaser 4 game: the Game config, the Scene lifecycle (init/... |
+| `photo-sky` | `safe` | Use when a scene needs a photographic sky that follows a day/night clock and ... |
 | `physics-tuning` | `unknown` | Tune game physics for stable, good-feeling motion — fixed vs variable timeste... |
+| `pipes` | `safe` | Create believable procedural pipework, ducts and conduits in Three.js: mains,... |
+| `pixel-art` | `safe` | Generate 2D pixel art assets with `vg generate`: characters, still sprites, b... |
+| `pixel-snapper` | `safe` | Recover the true low-resolution pixel grid from upscaled or AI-generated fake... |
 | `pixijs-rendering` | `unknown` | Build a PixiJS v8 render layer: create the async Application, load textures w... |
 | `platformer` | `unknown` | Build a 2D platformer: run/jump control with coyote time, jump buffering, and... |
+| `player-experience-modeler` | `safe` | Map the intended emotional journey and psychological engagement model for a g... |
+| `playtest` | `safe` | Drive a real browser against a game with `vg playtest`: smoke checks, scripte... |
+| `playtest-protocol-designer` | `safe` | Structure playtests to generate actionable data, not just "it was fun" or "it... |
 | `playtest-report` | `safe` | Structured playtest report template, or turn existing playtest notes into str... |
+| `playtest-studio` | `safe` | Launch the Ebitengine 2D WASM Playtest & Visual Bug Annotation Studio UI exte... |
+| `pointer-trail-emitter` | `safe` | Build a cursor trail whose spacing stays constant at any hand speed, by emitt... |
+| `pollen-pointer-trail` | `safe` | Emit a sparse, distance-spaced trail of airborne pollen from the pointer over... |
+| `pricing-page` | `safe` | Use when designing or rewriting a high-converting SaaS pricing page (structur... |
+| `procedural-art` | `safe` | Pure-code procedural graphics, sprite generation, and visual effects (VFX) gu... |
+| `procedural-composer` | `safe` | Pure-code procedural audio synthesis guide for sound effects (SFX) and polyph... |
 | `procedural-gen` | `unknown` | Generate game content procedurally — seeded deterministic RNG, value/Perlin/ ... |
+| `procedural-geometry` | `safe` | Create realistic procedural Three.js geometry for large engineered environmen... |
+| `procedural-music` | `safe` | Pure-code procedural music composition guide and .music DSL for polyphonic BG... |
+| `procedural-sfx` | `safe` | Pure-code procedural game sound effect (SFX) synthesis engine and .sfx DSL fo... |
+| `product-proof-saas` | `safe` | Create or redesign SaaS and AI product landing pages where a real workflow, i... |
+| `production` | `safe` | Run a long game build — one agent or many — so the person's notes land in few... |
+| `progression-design` | `safe` | Design how players advance over time - power curve, skill and knowledge progr... |
+| `progression-systems` | `safe` | Expert in designing compelling progression systems that create the "one more ... |
+| `progressive-blur` | `safe` | Create a layered CSS progressive blur (top or bottom) using multiple backdrop... |
+| `project-auditor-fixes` | `safe` | Runs a Project Auditor scan on a Unity project and fixes the reported issues ... |
 | `project-stage-detect` | `safe` | Analyze project state, detect stage, identify gaps, recommend next steps. 'Wh... |
 | `propagate-design-change` | `safe` | Finds architecture decisions (ADRs) made stale by a changed GDD and walks thr... |
 | `prototype-fast` | `unknown` | Build a playable prototype in about an hour to answer one question — is it fu... |
+| `prototype-scope-definer` | `safe` | Define the minimum buildable artifact that tests the core design hypothesis. ... |
+| `publish-project-to-github` | `safe` | Package a finished local project into an intentional GitHub repository, creat... |
 | `puzzle` | `unknown` | Build a puzzle game: grid/board state, move input, rule-based resolution (mat... |
+| `puzzle-design` | `safe` | Crafting puzzles that teach through play, create "aha" moments, and challenge... |
 | `pygame-core` | `unknown` | Structure a pygame (pygame-ce) game in Python: the init/event/update/draw loo... |
 | `qa-plan` | `safe` | QA test plan for a sprint — classifies stories by Logic/Integration/Visual/UI... |
+| `quest-narrative-coherence` | `safe` | Checks a quest, mission or story beat against the world-lore document and the... |
 | `quick-design` | `safe` | Lightweight spec for small changes — tuning adjustments, minor mechanics. Emb... |
 | `rapier` | `safe` | Cross-platform 2D and 3D physics engine written in Rust with fast WebAssembly... |
+| `refract-liquid-glass` | `safe` | Build sharp, draggable liquid-glass panels that bend a live backdrop through ... |
+| `regenerate-3d` | `safe` | Build a 3D character-selector scene entirely from `vg generate` output: styli... |
 | `regression-suite` | `safe` | Map test coverage to GDD critical paths, find fixed bugs lacking regression t... |
 | `release-checklist` | `safe` | Pre-release checklist — build verification, certification requirements, store... |
+| `release-threeui-demo` | `safe` | Release an interactive web project on ThreeUI with a direct HTML preview, a v... |
+| `relight-painted-surfaces` | `safe` | Add pointer-driven lighting to a 2D painting, sprite, or holographic card usi... |
 | `retrospective` | `safe` | Sprint or milestone retrospective from completed work, velocity, blockers. Ac... |
+| `reveal-hover-effect` | `safe` | Build cursor-following spotlight reveals that expose a second aligned image t... |
 | `reverse-document` | `safe` | Generate missing design or architecture docs from existing implementation — w... |
 | `review-all-gdds` | `safe` | Holistic cross-GDD review — contradictions between systems, dominant strategi... |
 | `roblox-characters` | `unknown` | Build respawn-safe Roblox character systems around Players, CharacterAdded/Ch... |
 | `roblox-datastores` | `unknown` | Persist player data in Roblox with DataStoreService: GetDataStore, GetAsync/ ... |
 | `roblox-luau` | `unknown` | Script a Roblox experience in Luau: get services, create and parent Instances... |
+| `roblox-luau-lint` | `safe` | Use on any Roblox project kept on disk (Rojo, *.project.json) when a script d... |
 | `roblox-networking` | `unknown` | Design and harden Roblox client/server networking with RemoteEvent, RemoteFun... |
 | `roblox-physics` | `unknown` | Implement Roblox physical simulation and queries with assemblies, anchoring, ... |
 | `roblox-simulator-economy` | `unknown` | Design, balance, and implement the economy of a Roblox simulator, tycoon, cli... |
 | `roblox-studio-workflow` | `unknown` | Modify living Roblox Studio projects safely: inspect Explorer and execution l... |
 | `roblox-ui` | `unknown` | Build production Roblox interfaces with ScreenGui/PlayerGui lifecycle, respon... |
 | `roguelike` | `unknown` | Build a roguelike: turn-based grid movement, procedural dungeons, permadeath,... |
+| `route-audio-to-mixer-groups` | `safe` | Routes Audio Sources into existing Audio Mixer Groups, classifying each sourc... |
 | `router` | `unknown` | Routes any game-development request to the right specialized skill(s): it det... |
 | `rpg` | `unknown` | Build an RPG: stats and leveling, inventory and equipment, quests, branching ... |
+| `rsc-game-design` | `safe` | Use when designing or repairing what makes a game fun — verbs and mechanics, ... |
+| `rsc-level-design` | `safe` | Use when designing a game level's space — blockout/greybox layout, pacing tha... |
+| `rules-formalizer` | `safe` | Write game rules with mathematical precision — unambiguous, complete, edge-ca... |
+| `sasch-game-design` | `safe` | Analyze, design, critique, balance, and rework video game mechanics, systems,... |
 | `save-systems` | `unknown` | Design save/load for game state — choosing what to serialize, file formats, s... |
 | `scenario-blender` | `safe` | Use when an agent works in an open Blender scene through the Scenario for Ble... |
 | `scenario-blender-2d-animation` | `safe` | Use when a 2D side-scroller shot, platformer cutscene, game trailer or parall... |
@@ -2855,21 +3737,62 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `scenario-zbrush-sculpting` | `safe` | Use when an agent sculpts organic forms in ZBrush 2026 (sculpt a head, bust o... |
 | `scenario-zbrush-stylized` | `safe` | Use when sculpting a stylized or cartoon character, bust, collectible or toy ... |
 | `scope-check` | `safe` | Scope creep check — current scope versus the original plan. Flags additions, ... |
+| `scope-feature-prioritizer` | `safe` | Decide what to build and in what order. The skill of cutting the right things... |
+| `scouten-level-design` | `safe` | Expert game level design for planning, building, verifying, critiquing and fi... |
+| `scroll-mesh-survey` | `safe` | Scrub a narrow topology scan across a visible 3D object and its companion edi... |
+| `scroll-progress-timeline` | `safe` | Turn any ordered process into a data-driven vertical or horizontal scroll sto... |
+| `scroll-scrubbed-object-handoff` | `safe` | Choreograph a reversible scroll handoff between layered illustrations, transf... |
+| `scroll-scrubbed-visual-sequence` | `safe` | Build reversible scroll-controlled visual transformations with a pinned or st... |
+| `scroll-scrubbed-word-reveal` | `safe` | Reveal marked-up text word by word as scroll progress advances, while preserv... |
+| `scroll-world-storytelling` | `safe` | Turn an article, case study, brand narrative, product journey, or long-form s... |
+| `segmented-field-menu` | `safe` | Create an inset upper-right navigation dock with compact icon-and-label segme... |
 | `settings` | `safe` | View or change project config — effective merged values, or set locally in pr... |
 | `setup-engine` | `safe` | Configure engine and version. Pins it in CLAUDE.md; WebSearch fills reference... |
+| `setup-vivox-voice-chat` | `safe` | Adds and configures in-game voice and text chat with Unity Vivox. Use when as... |
+| `shade-glass-button-press` | `safe` | Add fingertip-local press deformation and a refractive release wave to a glas... |
+| `shader-graph-create-custom-node` | `safe` | Generates custom Shader Graph nodes from HLSL code by reflection. Use when as... |
 | `shader-programming` | `unknown` | Write game shaders from cross-engine fundamentals — the vertex→fragment pipel... |
 | `shader-programming-glsl` | `safe` | Expert guide for writing efficient GLSL shaders (Vertex/Fragment) for web and... |
+| `shaders-cursor-ripples` | `safe` | Add cursor-following fluid WebGPU distortion over an existing image with the ... |
+| `ship-ready` | `safe` | Make a browser game release-grade: smooth frame-time tails, fast cold and war... |
+| `ship-web-games` | `safe` | Package, deploy, and verify a playable Three.js or web game. Use for release ... |
+| `signage` | `safe` | Create realistic signage, markings, labels and decals for futuristic Three.js... |
+| `skeuomorphic-ui` | `safe` | Create skeuomorphic web UI surfaces with layered gradients, stacked inner and... |
 | `skill-improve` | `safe` | Improve a skill via a test-fix-retest loop — static checks, targeted fixes, k... |
+| `skill-progression-trees` | `safe` | Covers the design and server-side build of game skill trees as prerequisite g... |
 | `skill-test` | `safe` | Validate skill files for structural compliance and behavioral correctness. Fo... |
 | `smoke-check` | `safe` | Critical-path smoke gate before QA hand-off — runs the automated suite. A fai... |
+| `snow-weather` | `safe` | Falling snow, blizzards, rain-or-snow weather spells and wheel spray for open... |
 | `soak-test` | `safe` | Soak test protocol for extended play — what to observe and log for slow leaks... |
+| `solar-duotone-bold` | `safe` | Use Iconify Solar Duotone Bold icon style. |
+| `spike` | `safe` | Pragmatic Agile spike workflow for retiring technical, design, or functional ... |
+| `split-layout-technical` | `safe` | Create a technical split-screen design system with dual panels, fine frame li... |
 | `sprint-plan` | `safe` | New or updated sprint plan from the current milestone, completed work, and av... |
 | `sprint-status` | `safe` | Fast, concise sprint snapshot — burndown and emerging risks for situational a... |
+| `sprite-animation` | `safe` | 2D sprite sheet management, frame animation sequencing, and Aseprite integrat... |
+| `sprite-design` | `safe` | Guide and .sprite engine for 2D game sprites, tilesets, and frame animations ... |
+| `sprite-editor` | `safe` | Edits sprite rectangles, names, borders, pivots, outlines, and slicing in a t... |
+| `sprite-segment-3x3grid` | `safe` | Segments a Sprite texture into a 3x3 grid and outputs a pattern of cells matc... |
+| `staggered-word-reveal` | `safe` | Create subtle editorial word-by-word text reveal animations where each word f... |
 | `start` | `safe` | Guides a first-time user through onboarding and picks the right workflow. Use... |
+| `station-maglev` | `safe` | Create realistic futuristic train stations, platforms, railway infrastructure... |
 | `steam-publish` | `unknown` | Publish or update a game on Steam with Steamworks and SteamPipe: configure de... |
+| `steam-release-checklist` | `safe` | Checks a game build before it goes to Steam - SteamPipe app_build/depot_build... |
+| `stitched-full-page-capture` | `safe` | Capture or repair reliable full-page screenshots for lazy-loaded, scroll-anim... |
 | `story-done` | `safe` | Closes a finished story: verifies each acceptance criterion, checks for desig... |
 | `story-readiness` | `safe` | Checks whether a story is ready to implement: clear acceptance criteria, no o... |
+| `storytelling` | `safe` | Build multi-shot narrative image, video and audio sequences with `vg generate... |
+| `streamer-bait-design` | `safe` | Design games optimized for streaming and content creation. Master proximity v... |
+| `studio-game-design` | `safe` | Define the overall design of a game from an approved concept - target player ... |
+| `studio-level-design` | `safe` | Design levels, maps, encounters, and puzzles that deliver the intended pacing... |
 | `survival-crafting` | `unknown` | Build a survival-crafting game: resource gathering, inventory, crafting and a... |
+| `swarm-coding` | `safe` | Orchestrates multi-agent hierarchical swarms using a divide-and-conquer archi... |
+| `sylva-field-guide-layout` | `safe` | Lay out a botanical editorial UI with continuous vertical rules, sparse diago... |
+| `systems-design` | `safe` | Design how game mechanics connect into systems - resources, economy sinks and... |
+| `systems-interaction-mapper` | `safe` | Map how all game systems affect each other. Identify feedback loops, emergent... |
+| `tabletop-rpg-design` | `safe` | Expert system designer for tabletop roleplaying games covering dice mechanics... |
+| `tailwindcss` | `safe` | Use when designing/implementing UI with Tailwind CSS (layout, typography, res... |
+| `teach-me` | `safe` | Teach the user to build browser games themselves across sessions, by building... |
 | `team-audio` | `safe` | Orchestrate the audio team — audio-director, sound-designer, technical-artist... |
 | `team-combat` | `safe` | Orchestrate the combat team — game-designer, gameplay-programmer, ai-programm... |
 | `team-level` | `safe` | Orchestrate the level team — level-designer, narrative-director, world-builde... |
@@ -2880,14 +3803,46 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `team-release` | `safe` | Orchestrate the release team — release-manager, qa-lead, devops-engineer, pro... |
 | `team-ui` | `safe` | Orchestrate the UI team through the UX pipeline — authoring, visual design, i... |
 | `tech-debt` | `safe` | Track, categorize and prioritize technical debt across the codebase — scans f... |
+| `tech-green-dark-mode-modern` | `safe` | Create a modern dark-mode technical design system with matte-black surfaces, ... |
+| `technical-design-bridge` | `safe` | Translate game design into implementation requirements without prescribing en... |
+| `technical-wireframe-info-layout` | `safe` | Create a monochrome technical wireframe design system with exploded 3D struct... |
 | `test-evidence-review` | `safe` | Quality review of test files and evidence — goes beyond existence, evaluates ... |
 | `test-flakiness` | `safe` | Find flaky tests from CI logs — aggregates pass rates, spots intermittent fai... |
 | `test-helpers` | `safe` | Generate engine-specific test helper libraries — assertion utilities, factory... |
+| `test-playable-web-games` | `safe` | Test a playable browser game end to end with deterministic fixtures and real ... |
 | `test-setup` | `safe` | Scaffold the test framework and CI — tests/ directory, engine test runner, Gi... |
+| `thinking-orbs` | `safe` | Add accessible animated AI loading and agent-status indicators with the React... |
+| `threejs` | `safe` | Use when building or debugging interactive 3D scenes on the web with Three.js... |
+| `threejs-accessibility` | `safe` | Make Three.js interactions usable with keyboards, assistive technology, reduc... |
+| `threejs-assets` | `safe` | Load, validate, compress, cache, and release glTF models, textures, decoder a... |
+| `threejs-audio` | `safe` | Add Three.js spatial audio, user-controlled playback, listener movement, and ... |
+| `threejs-debugging` | `safe` | Diagnose Three.js black canvases, missing meshes, wrong colors, flicker, pick... |
+| `threejs-deployment` | `safe` | Prepare and verify Three.js web builds, asset hosting, decoder paths, caching... |
+| `threejs-director` | `safe` | The entry point for any Three.js scene, game or simulation request. Use first... |
 | `threejs-gltf-loading` | `unknown` | Load glTF/GLB models in three.js with GLTFLoader and play their skinned anima... |
+| `threejs-html` | `safe` | Integrate Three.js with responsive HTML, Next.js or other frameworks, scroll ... |
+| `threejs-landscape` | `safe` | Build a live Three.js landscape that stays quiet behind a subject — a noise h... |
 | `threejs-materials-lighting` | `unknown` | Light and shade a three.js scene: choose materials (MeshStandardMaterial PBR ... |
+| `threejs-particles` | `safe` | Build Three.js particle systems, point clouds, large repeated datasets, and C... |
+| `threejs-performance` | `safe` | Profile and optimize Three.js frame time, GPU workload, asset memory, and res... |
+| `threejs-physics` | `safe` | Integrate Rapier or another physics engine with Three.js, including colliders... |
+| `threejs-product-viewer` | `safe` | Build Three.js product viewers with material variants, camera presets, hotspo... |
+| `threejs-r3f` | `safe` | Build or fix React Three Fiber scenes, Drei helpers, Suspense loading, events... |
+| `threejs-scene` | `safe` | Build or correct Three.js scene hierarchies, camera framing, coordinate trans... |
 | `threejs-scene-setup` | `unknown` | Stand up a three.js scene: import maps and the three/addons path, the Scene/P... |
+| `threejs-spatial-data` | `safe` | Integrate Three.js BIM/IFC, GIS, CAD, measurements, clipping, and large-coord... |
+| `threejs-testing` | `safe` | Test Three.js features with browser checks, deterministic visual fixtures, li... |
+| `threejs-towers` | `safe` | Generate architecture procedurally in Three.js and film it assembling — a sma... |
+| `threejs-weather` | `safe` | Put weather into a Three.js scene that reads as weather — rain anchored insid... |
+| `threejs-web` | `safe` | Plan and implement complete Three.js web experiences, or select focused skill... |
+| `threejs-webgpu` | `safe` | Build or migrate Three.js WebGPURenderer, TSL node materials, and GPU compute... |
+| `threejs-xr` | `safe` | Implement Three.js VR or AR sessions, XR input, reference spaces, hit testing... |
 | `tower-defense` | `unknown` | Build a tower defense: enemies pathing along lanes, wave spawning, towers tha... |
+| `trailer` | `safe` | Plan, capture, cut and review a game trailer or gameplay montage: make the ga... |
+| `tsl-materials` | `safe` | Create physically convincing custom materials and shaders with Three.js TSL n... |
+| `tune-enemy-ai` | `safe` | Build, debug, balance, or test combat enemy AI for playable action games. Use... |
+| `ui-ux-systems-designer` | `safe` | Design the information architecture and interaction model — how the player re... |
+| `unicorn-studio` | `safe` | Use when embedding and customizing Unicorn Studio interactive animations on t... |
 | `unity-ai-game-creator` | `safe` | Transform raw game ideas into complete Unity projects with AI-powered asset g... |
 | `unity-animation` | `unknown` | Drive Unity 6.3 LTS character animation with Animator Controllers: states, tr... |
 | `unity-build-pipeline` | `unknown` | Build and ship Unity 6.3 LTS players: build settings and scenes, player/quali... |
@@ -2905,12 +3860,39 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `unreal-enhanced-input` | `unknown` | Set up player input in Unreal Engine 5 with Enhanced Input: Input Actions, In... |
 | `unreal-niagara` | `unknown` | Create and control VFX in Unreal Engine 5 with Niagara: systems and emitters,... |
 | `unreal-packaging` | `unknown` | Package and ship an Unreal Engine 5 project: the Platforms menu Package Proje... |
+| `unreal-project-hygiene` | `safe` | Use when an Unreal Engine 5 project crashes at random or after a while (often... |
+| `unsplash-asset-images` | `safe` | Use when you need to pick high-quality Unsplash images for product/design ass... |
+| `url-to-motion-design` | `safe` | Turn a launch film, product video or post at a URL (an X or Twitter post, You... |
+| `urp-postprocessing` | `safe` | Sets up, configures, and debugs URP post-processing with the Volume framework... |
 | `ux-design` | `safe` | Section-by-section UX spec authoring for a screen, flow or HUD. Reads the pla... |
 | `ux-review` | `safe` | Validate a UX spec, HUD design or pattern library — accessibility, GDD alignm... |
+| `validate-urp-render-graph-renderer-feature` | `safe` | Reviews a Unity 6 URP ScriptableRendererFeature that uses the Render Graph AP... |
+| `vantajs` | `safe` | Use when adding animated WebGL background effects with Vanta.js (setup, param... |
 | `vertical-slice` | `safe` | Pre-production validation — end-to-end build to confirm the full loop is achi... |
+| `vfx` | `safe` | Build real-time effects in-engine, 2D (Phaser) or 3D (three.js) — explosions,... |
+| `vibe-game-developer` | `safe` | Master orchestrator and workflow router for building 2D games in Go with Ebit... |
+| `video-to-superprompt` | `safe` | Turn a reference video into a super detailed recreation or inspiration prompt... |
 | `visual-novel` | `unknown` | Build a visual novel: a branching script, character and background display, a... |
+| `vr-ar` | `none` | VR/AR development principles. Comfort, interaction, performance requirements. |
+| `water` | `safe` | Create realistic procedural water and wet surfaces with Three.js TSL on WebGP... |
+| `water-crystal-skill-vfx` | `safe` | Build the effects of a water and crystal skill as one visual language in Thre... |
+| `weapon-design` | `safe` | World-class weapon design expertise combining the silhouette mastery of FromS... |
+| `web-game-architecture` | `safe` | Architecture for browser games: game loop, input, asset loading, audio, netwo... |
+| `web-games` | `none` | Web browser game development principles. Framework selection, WebGPU, optimiz... |
+| `web-technique-to-skill` | `safe` | Turn a visual or interaction technique you already built into a reusable web-... |
+| `webgl-3d-object` | `safe` | Create a real 3D WebGL object with geometric mesh depth, physically based mat... |
+| `webgl-landing-steering` | `safe` | Use when creating or refining WebGL-heavy landing pages and you need to steer... |
+| `webgl-laser` | `safe` | Create a fixed full-screen WebGL laser background effect with a thin white-ho... |
+| `woodland-chapter-cameras` | `safe` | Stage a live Three.js valley with a creek, instanced trees and layered fog ac... |
+| `workflow-progress-screenshots` | `safe` | Show the user real screenshots of the work as it progresses, without being as... |
+| `workflow-score-to-target` | `safe` | Score work out of 10 against a clear rubric, then improve it round by round u... |
+| `workflow-ship-change` | `safe` | Ship every change the way the user requires, with the guardrails. Take screen... |
+| `workflow-threads-manager` | `safe` | Oversee the other Claude threads (sessions) working on the same project. Chec... |
+| `world-logic-checker` | `safe` | Keep the fiction internally consistent as the game scales. The rules of the w... |
+| `write-like-meng-on-x` | `safe` | Write, rewrite, review, or continuously refine X/Twitter posts in Meng To's c... |
+| `x-bookmark-quote-posts` | `safe` | Check a user's latest X/Twitter bookmarks and turn recent saved posts into so... |
 
-### GENERAL (110 skills)
+### GENERAL (111 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -3009,6 +3991,7 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `remotion-upgrade` | `safe` | Upgrade Remotion, and related packages |
 | `retrieving-developer-knowledge` | `safe` | Searches, retrieves, and synthesizes official Google developer documentation ... |
 | `reviews` | `safe` | Finds where a local business's Google reviews stall against the top 3 in the ... |
+| `scholar-evaluation` | `safe` | No description available |
 | `seam-craft` | `safe` | Render-correctness doctrine for scene-to-scene seams in HyperFrames launch vi... |
 | `service-area-pages` | `safe` | Writes town and service-area pages for a local business that each say somethi... |
 | `shadcn-ui` | `safe` | Expert guidance for integrating and building applications with shadcn/ui comp... |
@@ -4545,10 +5528,11 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `googlesheets-automation` | `critical` | Automate Google Sheets operations (read, write, format, filter, manage spread... |
 | `libreoffice/calc` | `safe` | Spreadsheet creation, format conversion (ODS/XLSX/CSV), formulas, data automa... |
 
-### SUPER-CODE (16 skills)
+### SUPER-CODE (17 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
+| `rust` | `safe` | Create realistic procedural rust, oxidation and corrosion with Three.js TSL o... |
 | `super-code/bash` | `safe` | Language-specific super-code guidelines for bash. |
 | `super-code/c` | `safe` | Language-specific super-code guidelines for c. |
 | `super-code/cpp` | `safe` | Language-specific super-code guidelines for cpp. |
@@ -4776,24 +5760,79 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `web-artifacts-builder` | `critical` | Suite of tools for creating elaborate, multi-component claude.ai HTML artifac... |
 | `webdriverio-skill` | `critical` | Generates WebdriverIO (WDIO) automation tests in JavaScript or TypeScript. Su... |
 
-### WORKFLOW (72 skills)
+### WORKFLOW (522 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
+| `academic-cv-builder` | `safe` | Format CVs for academic positions, including publications, grants, teaching, ... |
 | `acceptance-orchestrator` | `critical` | Use when a coding task should be driven end-to-end from issue intake through ... |
+| `accessibility` | `safe` | Audit and improve web accessibility following WCAG 2.1 guidelines. Use when a... |
+| `accessibility-auditor` | `safe` | Web accessibility specialist for WCAG compliance, ARIA implementation, and in... |
+| `adaptyv` | `safe` | Cloud laboratory platform for automated protein testing and validation. Use w... |
 | `address-github-comments` | `critical` | Use when you need to address review or issue comments on an open GitHub Pull ... |
+| `aeon` | `safe` | This skill should be used for time series machine learning tasks including cl... |
+| `agent-development` | `safe` | This skill should be used when the user asks to "create an agent", "add an ag... |
+| `agent-management` | `safe` | Create, manage, and orchestrate AI agents using the AI Maestro CLI. Use when ... |
+| `agent-md-refactor` | `safe` | Refactor bloated AGENTS.md, CLAUDE.md, or similar agent instruction files to ... |
+| `agent-messaging` | `safe` | Send and receive cryptographically signed messages between AI agents using th... |
 | `agent-skills-spec` | `safe` | Official Agent Skills format specification, authoring doctrine, and validatio... |
+| `agents-autogpt` | `safe` | Autonomous AI agent platform for building and deploying continuous agents. Us... |
+| `agents-crewai` | `safe` | Multi-agent orchestration framework for autonomous AI collaboration. Use when... |
+| `agents-langchain` | `safe` | Framework for building LLM-powered applications with agents, chains, and RAG.... |
+| `agents-llamaindex` | `safe` | Data framework for building LLM applications with RAG. Specializes in documen... |
+| `agile-product-owner` | `safe` | Agile product ownership toolkit for Senior Product Owner including INVEST-com... |
+| `agirails-agent-payments` | `safe` | No description available |
 | `ai-loop` | `safe` | Runs a bounded spec-build-review development loop with explicit scope, stop c... |
 | `airflow-dag-patterns` | `safe` | Build production Apache Airflow DAGs with best practices for operators, senso... |
+| `alphafold-database` | `safe` | Access AlphaFold's 200M+ AI-predicted protein structures. Retrieve structures... |
+| `android-cicd` | `safe` | Automated Android CI/CD pipeline to Google Play — supports TWA, React Native,... |
+| `anndata` | `safe` | This skill should be used when working with annotated data matrices in Python... |
 | `antigravity-workflows` | `none` | Use when asked to ship a SaaS MVP, audit application security, build an AI ag... |
+| `api-integration-specialist` | `safe` | Expert in integrating third-party APIs with proper authentication, error hand... |
+| `arboreto` | `safe` | Infer gene regulatory networks (GRNs) from gene expression data using scalabl... |
+| `artifacts-builder` | `safe` | Suite of tools for creating elaborate, multi-component claude.ai HTML artifac... |
 | `ask-questions-if-underspecified` | `safe` | Clarify requirements before implementing. Use when serious doubts arise. |
 | `atlas-ledger` | `critical` | Companion to atlas-contract. Auto-invoked by its Final Audit on caught drift;... |
+| `backend-to-frontend-handoff-docs` | `safe` | Create API handoff documentation for frontend developers. Use when backend wo... |
+| `benchling-integration` | `safe` | Benchling R&D platform integration. Access registry (DNA, proteins), inventor... |
+| `best-practices` | `safe` | Apply modern web development best practices for security, compatibility, and ... |
+| `biomni` | `safe` | Autonomous biomedical AI agent framework for executing complex research tasks... |
+| `biorxiv-database` | `safe` | Efficient database search tool for bioRxiv preprint server. Use this skill wh... |
+| `bioservices` | `safe` | Primary Python tool for 40+ bioinformatics services. Preferred for multi-data... |
 | `bitbucket-automation` | `critical` | Automate Bitbucket repositories, pull requests, branches, issues, and workspa... |
+| `bleu` | `safe` | Use this skill whenever a developer wants to turn an idea into a complete, pr... |
 | `brainstorming` | `critical` | Use before creative or constructive work (features, architecture, behavior). ... |
+| `brenda-database` | `safe` | Access BRENDA enzyme database via SOAP API. Retrieve kinetic parameters (Km, ... |
+| `bright-data-best-practices` | `safe` | Build production-ready Bright Data integrations with best practices baked in.... |
+| `bright-data-mcp` | `safe` | Bright Data MCP handles ALL web data operations. Replaces WebFetch, WebSearch... |
+| `brightdata-local-search` | `safe` | Set up and run local web searches using Bright Data SERP API with the unfancy... |
 | `build` | `critical` | Use when developing a major feature: research the project, create a phased im... |
+| `building-blog` | `safe` | Use when adding a blog to a Next.js + Sanity site, building a blog section fr... |
+| `c4-architecture` | `safe` | Generate architecture documentation using C4 model Mermaid diagrams. Use when... |
+| `capa-officer` | `safe` | Senior CAPA Officer specialist for managing Corrective and Preventive Actions... |
+| `career-changer-translator` | `safe` | Translate skills from one industry to another and identify transferable skill... |
+| `cellxgene-census` | `safe` | Query CZ CELLxGENE Census (61M+ cells). Filter by cell type/tissue/disease, r... |
+| `ceo-advisor` | `safe` | Executive leadership guidance for strategic decision-making, organizational d... |
+| `cf-crawl` | `safe` | Crawl entire websites using Cloudflare Browser Rendering /crawl API. Initiate... |
 | `changelog-automation` | `critical` | Automate changelog generation from commits, PRs, and releases following Keep ... |
+| `changelog-generator` | `safe` | Automatically creates user-facing changelogs from git commits by analyzing co... |
+| `claude-code-sessions` | `safe` | Search, analyze, and manage Claude Code session history. Use when the user wa... |
+| `claude-opus-4-5-migration` | `safe` | Migrate prompts and code from Claude Sonnet 4.0, Sonnet 4.5, or Opus 4.1 to O... |
+| `clinical-decision-support` | `safe` | Generate professional clinical decision support (CDS) documents for pharmaceu... |
+| `clinical-reports` | `safe` | Write comprehensive clinical reports including case reports (CARE guidelines)... |
+| `clinicaltrials-database` | `safe` | Query ClinicalTrials.gov via API v2. Search trials by condition, drug, locati... |
+| `clinpgx-database` | `safe` | Access ClinPGx pharmacogenomics data (successor to PharmGKB). Query gene-drug... |
 | `closed-loop-delivery` | `safe` | Use when a coding task must be completed against explicit acceptance criteria... |
+| `cloudflare-deploy` | `safe` | Deploy applications and infrastructure to Cloudflare using Workers, Pages, an... |
+| `cobrapy` | `safe` | Constraint-based metabolic modeling (COBRA). FBA, FVA, gene knockouts, flux s... |
+| `cocoindex` | `safe` | Comprehensive toolkit for developing with the CocoIndex library. Use when use... |
+| `codex` | `safe` | Use when the user asks to run Codex CLI (codex exec, codex resume) or referen... |
+| `command-creator` | `safe` | This skill should be used when creating a Claude Code slash command. Use when... |
+| `command-development` | `safe` | This skill should be used when the user asks to "create a slash command", "ad... |
 | `commit` | `critical` | Prepare or create commits using Sentry-style message conventions when the rep... |
+| `commit-smart` | `safe` | Analyze staged/unstaged changes and create semantic conventional commits with... |
+| `commit-work` | `safe` | Create high-quality git commits: review/stage intended changes, split into lo... |
+| `competitive-ads-extractor` | `safe` | Extracts and analyzes competitors' ads from ad libraries (Facebook, LinkedIn,... |
 | `conductor-implement` | `critical` | Execute tasks from a track's implementation plan following TDD workflow |
 | `conductor-manage` | `critical` | Manage track lifecycle: archive, restore, delete, rename, and cleanup |
 | `conductor-new-track` | `critical` | Create a new track with specification and phased implementation plan |
@@ -4801,19 +5840,125 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `conductor-setup` | `critical` | Configure a Rails project to work with Conductor (parallel coding agents) |
 | `conductor-status` | `safe` | Display project status, active tracks, and next actions |
 | `conductor-validator` | `safe` | Validates Conductor project artifacts for completeness, consistency, and corr... |
+| `content-research-writer` | `safe` | Assists in writing high-quality content by conducting research, adding citati... |
+| `context-architecture` | `safe` | Audit a codebase and bind every claim it makes about itself to a mechanism th... |
+| `core-web-vitals` | `safe` | Optimize Core Web Vitals (LCP, INP, CLS) for better page experience and searc... |
+| `cosmic-database` | `safe` | Access COSMIC cancer mutation database. Query somatic mutations, Cancer Gene ... |
+| `cover-letter-generator` | `safe` | Create personalized, compelling cover letters from a resume and job descripti... |
+| `crafting-effective-readmes` | `safe` | Use when writing or improving README files. Not all READMEs are the same — pr... |
 | `create-branch` | `critical` | Create a git branch following Sentry naming conventions. Use when asked to "c... |
 | `create-issue-gate` | `critical` | Use when starting a new implementation task and an issue must be created with... |
+| `create-plan` | `safe` | Create a concise plan. Use when a user explicitly asks for a plan related to ... |
 | `create-pr` | `critical` | Alias for pr-writer. Use when users explicitly ask for "create-pr" or referen... |
+| `creative-portfolio-resume` | `safe` | Balance visual design with ATS compatibility for creative roles. Use when the... |
 | `crossframe` | `safe` | Use when the user explicitly invokes CrossFrame or 跨尺度结构诊断 for Chinese-canoni... |
 | `crossframe-public` | `safe` | Use when CrossFrame Suite routes explicit Chinese analysis of public issues, ... |
 | `crossframe-review` | `safe` | Use when explicit CrossFrame output needs review for reasoning fidelity, evid... |
 | `crossframe-suite` | `safe` | Use when the user explicitly invokes CrossFrame Suite for Chinese structural ... |
+| `cto-advisor` | `safe` | Technical leadership guidance for engineering teams, architecture decisions, ... |
+| `daily-meeting-update` | `safe` | Interactive daily standup/meeting update generator. Use when user says 'daily... |
+| `dask` | `safe` | Parallel/distributed computing. Scale pandas/NumPy beyond memory, parallel Da... |
+| `data-feeds` | `safe` | Extract structured data from 40+ websites including Amazon, LinkedIn, Instagr... |
+| `data-privacy-compliance` | `safe` | Data privacy and regulatory compliance specialist for GDPR, CCPA, HIPAA, and ... |
+| `data-processing-nemo-curator` | `safe` | GPU-accelerated data curation for LLM training. Supports text/image/video/aud... |
+| `data-processing-ray-data` | `safe` | Scalable data processing for ML workloads. Streaming execution across CPU/GPU... |
+| `database-schema-designer` | `safe` | Design robust, scalable database schemas for SQL and NoSQL databases. Provide... |
+| `datacommons-client` | `safe` | Work with Data Commons, a platform providing programmatic access to public st... |
+| `datadog-cli` | `safe` | Datadog CLI for searching logs, querying metrics, tracing requests, and manag... |
+| `datamol` | `safe` | Pythonic wrapper around RDKit with simplified interface and sensible defaults... |
+| `deadline-prep` | `safe` | Generate a structured demo outline from your session's change log and git his... |
+| `deep-research-notebooklm` | `safe` | Deep research skill powered by NotebookLM MCP. Conducts structured multi-sour... |
+| `deepchem` | `safe` | Molecular machine learning toolkit. Property prediction (ADMET, toxicity), GN... |
+| `deeptools` | `safe` | NGS analysis toolkit. BAM to bigWig conversion, QC (correlation, PCA, fingerp... |
+| `denario` | `safe` | Multiagent AI system for scientific research assistance that automates resear... |
+| `dependabot-review` | `safe` | Review and manage Dependabot PRs. Categorizes by risk, checks CI status, auto... |
+| `dependency-updater` | `safe` | Smart dependency management for any language. Auto-detects project type, appl... |
+| `deploy` | `safe` | Deploy code to Railway using "railway up". Use when user wants to push code, ... |
+| `deployment` | `safe` | Manage Railway deployments - view logs, redeploy, restart, or remove deployme... |
 | `deprecation-and-migration` | `critical` | Manages deprecation and migration. Use when removing old systems, APIs, or fe... |
+| `design-mirror` | `safe` | Replicate the visual style of any website and apply it to your existing codeb... |
+| `design-system-starter` | `safe` | Create and evolve design systems with design tokens, component architecture, ... |
+| `design-to-code` | `safe` | Pixel-perfect Figma to React conversion using coderio. Generates production-r... |
+| `deslop` | `safe` | Remove AI-generated code slop from a branch. Use when cleaning up AI-generate... |
+| `develop-web-game` | `safe` | Use when Codex is building or iterating on a web game (HTML/JS) and needs a r... |
+| `developer-growth-analysis` | `safe` | Analyzes your recent Claude Code chat history to identify coding patterns, de... |
+| `devops-iac-engineer` | `safe` | Implements infrastructure as code using Terraform, Kubernetes, and cloud plat... |
+| `diagnosing-superpowers` | `safe` | Use when a superpowers session went wrong and your human partner wants to kno... |
+| `diagrammer` | `safe` | Render clean blueprint-style SVG diagrams from JSON specs. Use when users ask... |
+| `diffdock` | `safe` | Diffusion-based molecular docking. Predict protein-ligand binding poses from ... |
+| `difficult-workplace-conversations` | `safe` | Structured approach to workplace conflicts, performance discussions, and chal... |
+| `distributed-training-accelerate` | `safe` | Simplest distributed training API. 4 lines to add distributed support to any ... |
+| `distributed-training-deepspeed` | `safe` | Expert guidance for distributed training with DeepSpeed - ZeRO optimization s... |
+| `distributed-training-megatron-core` | `safe` | Trains large language models (2B-462B parameters) using NVIDIA Megatron-Core ... |
+| `distributed-training-pytorch-fsdp` | `safe` | Expert guidance for Fully Sharded Data Parallel training with PyTorch FSDP - ... |
+| `distributed-training-pytorch-lightning` | `safe` | High-level PyTorch framework with Trainer class, automatic distributed traini... |
+| `distributed-training-ray-train` | `safe` | Distributed training orchestration across clusters. Scales PyTorch/TensorFlow... |
+| `dnanexus-integration` | `safe` | DNAnexus cloud genomics platform. Build apps/applets, manage data (upload/dow... |
+| `doc` | `safe` | Use when the task involves reading, creating, or editing `.docx` documents, e... |
+| `docs-search` | `safe` | Search auto-generated codebase documentation for function signatures, API doc... |
+| `docx-official` | `safe` | Use this skill whenever the user wants to create, read, edit, or manipulate W... |
+| `domain` | `safe` | Add, view, or remove domains for Railway services. Use when user wants to add... |
+| `domain-name-brainstormer` | `safe` | Generates creative domain name ideas for your project and checks availability... |
+| `draw-io` | `safe` | draw.io diagram creation, editing, and review. Use for .drawio XML editing, P... |
+| `drugbank-database` | `safe` | Access and analyze comprehensive drug information from the DrugBank database ... |
+| `email-composer` | `safe` | Draft professional emails for various contexts including business, technical,... |
+| `emerging-techniques-knowledge-distillation` | `safe` | Compress large language models using knowledge distillation from teacher to s... |
+| `emerging-techniques-long-context` | `safe` | Extend context windows of transformer models using RoPE, YaRN, ALiBi, and pos... |
+| `emerging-techniques-model-merging` | `safe` | Merge multiple fine-tuned models using mergekit to combine capabilities witho... |
+| `emerging-techniques-model-pruning` | `safe` | Reduce LLM size and accelerate inference using pruning techniques like Wanda ... |
+| `emerging-techniques-moe-training` | `safe` | Train Mixture of Experts (MoE) models using DeepSpeed or HuggingFace. Use whe... |
+| `emerging-techniques-speculative-decoding` | `safe` | Accelerate LLM inference using speculative decoding, Medusa multiple heads, a... |
+| `ena-database` | `safe` | Access European Nucleotide Archive via API/FTP. Retrieve DNA/RNA sequences, r... |
+| `enterprise-communication-slack-gif-creator` | `safe` | Knowledge and utilities for creating animated GIFs optimized for Slack. Provi... |
+| `enterprise-communication-telegram-bot-builder` | `safe` | Expert in building Telegram bots that solve real problems - from simple autom... |
+| `environment` | `safe` | Query, stage, and apply configuration changes for Railway environments. Use f... |
+| `error-resolver` | `safe` | Systematic error diagnosis and resolution using first-principle analysis. Use... |
+| `esm` | `safe` | Comprehensive toolkit for protein language models including ESM3 (generative ... |
+| `etetoolkit` | `safe` | Phylogenetic tree toolkit (ETE). Tree manipulation (Newick/NHX), evolutionary... |
+| `evaluation-bigcode-evaluation-harness` | `safe` | Evaluates code generation models across HumanEval, MBPP, MultiPL-E, and 15+ b... |
+| `evaluation-lm-evaluation-harness` | `safe` | Evaluates LLMs across 60+ academic benchmarks (MMLU, HumanEval, GSM8K, Truthf... |
+| `evaluation-nemo-evaluator` | `safe` | Evaluates LLMs across 100+ benchmarks from 18+ harnesses (MMLU, HumanEval, GS... |
+| `excalidraw` | `safe` | Use when working with *.excalidraw or *.excalidraw.json files, user mentions ... |
+| `excel-analysis` | `safe` | Analyze Excel spreadsheets, create pivot tables, generate charts, and perform... |
+| `executing-marketing-campaigns` | `safe` | Plans, creates, and optimizes marketing campaigns including content strategy,... |
 | `executing-plans` | `critical` | Use when you have a written implementation plan to execute in a separate sess... |
+| `executive-resume-writer` | `safe` | Create C-suite and VP-level resumes emphasizing strategic leadership, P&L own... |
+| `exploratory-data-analysis` | `safe` | Perform comprehensive exploratory data analysis on scientific data files acro... |
+| `fastapi-endpoint` | `safe` | Plan and build production-ready FastAPI endpoints with async SQLAlchemy, Pyda... |
+| `fastmcp-server` | `safe` | Complete guide for building MCP servers with FastMCP 3.0 - tools, resources, ... |
+| `fda-consultant-specialist` | `safe` | Senior FDA consultant and specialist for medical device companies including H... |
+| `fda-database` | `safe` | Query openFDA API for drugs, devices, adverse events, recalls, regulatory sub... |
+| `feature-design-assistant` | `safe` | Turn ideas into fully formed designs and specs through natural collaborative ... |
+| `feedback-mastery` | `safe` | Navigate difficult conversations and deliver constructive feedback using stru... |
+| `figma-implement-design` | `safe` | Translate Figma nodes into production-ready code with 1:1 visual fidelity usi... |
+| `fine-tuning-axolotl` | `safe` | Expert guidance for fine-tuning LLMs with Axolotl - YAML configs, 100+ models... |
+| `fine-tuning-llama-factory` | `safe` | Expert guidance for fine-tuning LLMs with LLaMA-Factory - WebUI no-code, 100+... |
+| `fine-tuning-peft` | `safe` | Parameter-efficient fine-tuning for LLMs using LoRA, QLoRA, and 25+ methods. ... |
+| `fine-tuning-unsloth` | `safe` | Expert guidance for fast fine-tuning with Unsloth - 2-5x faster training, 50-... |
 | `finishing-a-development-branch` | `critical` | Use when implementation is complete, all tests pass, and you need to decide h... |
+| `flowio` | `safe` | Parse FCS (Flow Cytometry Standard) files v2.0-3.1. Extract events as NumPy a... |
+| `fluidsim` | `safe` | Framework for computational fluid dynamics simulations using Python. Use when... |
+| `footballbin-predictions` | `safe` | Get AI-powered match predictions for Premier League and Champions League incl... |
+| `frontend-to-backend-requirements` | `safe` | Document frontend data needs for backend developers. Use when frontend needs ... |
 | `full-stack-orchestration-full-stack-feature` | `critical` | Use when working with full stack orchestration full stack feature |
+| `game-changing-features` | `safe` | Find 10x product opportunities and high-leverage improvements. Use when user ... |
+| `gdpr-dsgvo-expert` | `safe` | Senior GDPR/DSGVO expert and internal/external auditor for data protection co... |
+| `gemini` | `safe` | Use when the user asks to run Gemini CLI for code review, plan review, or big... |
+| `gemini-api-agent-platform` | `safe` | Guides the usage of the Gemini API on Agent Platform with the Google Gen AI S... |
+| `gene-database` | `safe` | Query NCBI Gene via E-utilities/Datasets API. Search by symbol/ID, retrieve g... |
+| `generate-image` | `safe` | Generate or edit images using AI models (FLUX, Gemini). Use for general-purpo... |
+| `geniml` | `safe` | This skill should be used when working with genomic interval data (BED files)... |
+| `geo-database` | `safe` | Access NCBI GEO for gene expression/genomics data. Search/download microarray... |
+| `geopandas` | `safe` | Python library for working with geospatial vector data including shapefiles, ... |
+| `gepetto` | `safe` | Creates detailed, sectionized implementation plans through research, stakehol... |
+| `get-available-resources` | `safe` | This skill should be used at the start of any computationally intensive scien... |
+| `gget` | `safe` | CLI/Python toolkit for rapid bioinformatics queries. Preferred for quick BLAS... |
+| `gh-address-comments` | `safe` | Help address review/issue comments on the open GitHub PR for the current bran... |
+| `gh-fix-ci` | `safe` | Inspect GitHub PR checks with gh, pull failing GitHub Actions logs, summarize... |
 | `gh-review-requests` | `safe` | Fetch unread GitHub notifications for open PRs where review is requested from... |
 | `git-advanced-workflows` | `critical` | Master advanced Git techniques to maintain clean history, collaborate effecti... |
+| `git-commit-helper` | `safe` | Generate descriptive commit messages by analyzing git diffs. Use when the use... |
+| `git-context-controller` | `safe` | Git Context Controller (GCC) - Manages agent memory as a versioned file syste... |
 | `git-guardrails-claude-code` | `critical` | Set up Claude Code hooks to block dangerous git commands (push, reset --hard,... |
 | `git-hooks-automation` | `safe` | Master Git hooks setup with Husky, lint-staged, pre-commit framework, and com... |
 | `git-pr-review` | `safe` | Generate a concise and structured PR description from commit history with min... |
@@ -4822,36 +5967,325 @@ Tổng hợp **4,160** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `git-pr-workflows-pr-enhance` | `none` | Improve pull request descriptions, reviewability, change scope, and supportin... |
 | `git-pushing` | `critical` | Safely stage, commit, and push intended git changes with conventional commit ... |
 | `git-workflow-and-versioning` | `critical` | Structures git workflow practices. Use when making any code change. Use when ... |
+| `github-actions-creator` | `safe` | Use when the user wants to create, generate, or set up a GitHub Actions workf... |
 | `github-actions-templates` | `critical` | Production-ready GitHub Actions workflow patterns for testing, building, and ... |
 | `github-automation` | `critical` | Operate GitHub issues, pull requests, branches, checks, workflows, and permis... |
 | `github-presence` | `critical` | When the user wants to optimize their GitHub profile, README, or project disc... |
 | `github-workflow-automation` | `critical` | Patterns for automating GitHub workflows with AI assistance, inspired by [Gem... |
 | `gitlab-automation` | `critical` | Automate GitLab project management, issues, merge requests, pipelines, branch... |
 | `gitlab-ci-patterns` | `critical` | Comprehensive GitLab CI/CD pipeline patterns for automated testing, building,... |
+| `gmod-addon-maker` | `safe` | A tool for creating and managing Garry's Mod addons, including Lua scripting,... |
+| `google-analytics` | `safe` | Analyze Google Analytics data, review website performance metrics, identify t... |
+| `google-cloud-auth` | `safe` | Provides expert guidance on authenticating and authorizing to Google Cloud se... |
+| `google-cloud-onboarding` | `safe` | Guides developers through their first steps on Google Cloud, covering account... |
+| `graph-query` | `safe` | Query the code graph database to understand component relationships, dependen... |
+| `gtars` | `safe` | High-performance toolkit for genomic interval analysis in Rust with Python bi... |
+| `gwas-database` | `safe` | Query NHGRI-EBI GWAS Catalog for SNP-trait associations. Search variants by r... |
+| `heygen-best-practices` | `safe` | Best practices for HeyGen - AI avatar video creation API |
+| `histolab` | `safe` | Digital pathology image processing toolkit for whole slide images (WSI). Use ... |
+| `hmdb-database` | `safe` | Access Human Metabolome Database (220K+ metabolites). Search by name/ID/struc... |
+| `hook-development` | `safe` | This skill should be used when the user asks to "create a hook", "add a PreTo... |
+| `humanizer` | `safe` | Remove signs of AI-generated writing from text. Use when editing or reviewing... |
+| `hypogenic` | `safe` | Automated hypothesis generation and testing using large language models. Use ... |
+| `hypothesis-generation` | `safe` | Generate testable hypotheses. Formulate from observations, design experiments... |
 | `idea-darwin` | `safe` | Darwinian idea evolution engine — toss rough ideas onto an evolution island, ... |
+| `image-enhancer` | `safe` | Improves the quality of images, especially screenshots, by enhancing resoluti... |
+| `imagegen` | `safe` | Use when the user asks to generate or edit images via the OpenAI Image API (f... |
+| `inference-serving-llama-cpp` | `safe` | Runs LLM inference on CPU, Apple Silicon, and consumer GPUs without NVIDIA ha... |
+| `inference-serving-sglang` | `safe` | Fast structured generation and serving for LLMs with RadixAttention prefix ca... |
+| `inference-serving-tensorrt-llm` | `safe` | Optimizes LLM inference with NVIDIA TensorRT for maximum throughput and lowes... |
+| `inference-serving-vllm` | `safe` | Serves LLMs with high throughput using vLLM's PagedAttention and continuous b... |
+| `information-security-manager-iso27001` | `safe` | Senior Information Security Manager specializing in ISO 27001 and ISO 27002 i... |
+| `infrastructure-lambda-labs` | `safe` | Reserved and on-demand GPU cloud instances for ML training and inference. Use... |
+| `infrastructure-modal` | `safe` | Serverless GPU cloud platform for running ML workloads. Use when you need on-... |
+| `infrastructure-skypilot` | `safe` | Multi-cloud orchestration for ML workloads with automatic cost optimization. ... |
 | `inngest` | `critical` | Inngest expert for serverless-first background jobs, event-driven |
+| `interview-prep-generator` | `safe` | Generate STAR stories, practice questions, and talking points from a resume. ... |
+| `invoice-organizer` | `safe` | Automatically organizes invoices and receipts for tax preparation by reading ... |
+| `isms-audit-expert` | `safe` | Senior ISMS Audit Expert for internal and external information security manag... |
 | `issues` | `critical` | Interact with GitHub issues - create, list, and view issues. |
+| `it-operations` | `safe` | Manages IT infrastructure, monitoring, incident response, and service reliabi... |
 | `iterate-pr` | `critical` | Iterate on a PR until CI passes. Use when you need to fix CI failures, addres... |
+| `jira` | `safe` | Use when the user mentions Jira issues (e.g., "PROJ-123"), asks about tickets... |
+| `job-description-analyzer` | `safe` | Analyze job postings, calculate match scores, identify gaps, and create an ap... |
+| `jupyter-notebook` | `safe` | Use when the user asks to create, scaffold, or edit Jupyter notebooks (`.ipyn... |
+| `kegg-database` | `safe` | Direct REST API access to KEGG (academic use only). Pathway analysis, gene-pa... |
+| `labarchive-integration` | `safe` | Electronic lab notebook API integration. Access notebooks, manage entries/att... |
+| `lamindb` | `safe` | This skill should be used when working with LaminDB, an open-source data fram... |
+| `latchbio-integration` | `safe` | Latch platform for bioinformatics workflows. Build pipelines with Latch SDK, ... |
+| `latex-posters` | `safe` | Create professional research posters in LaTeX using beamerposter, tikzposter,... |
+| `lead-research-assistant` | `safe` | Identifies high-quality leads for your product or service by analyzing your b... |
 | `lint-and-validate` | `critical` | Run configured lint and type checks, distinguish failures from checks that di... |
+| `literature-review` | `safe` | Conduct comprehensive, systematic literature reviews using multiple academic ... |
+| `luma-imagegen` | `safe` | Use when the user asks to generate images via the Luma AI API (Dream Machine ... |
+| `manim` | `safe` | Comprehensive guide for Manim Community - Python framework for creating mathe... |
+| `market-research-reports` | `safe` | Generate comprehensive market research reports (50+ pages) in the style of to... |
+| `marketing-demand-acquisition` | `safe` | Multi-channel demand generation, paid media optimization, SEO strategy, and p... |
+| `marketing-strategy-pmm` | `safe` | Product marketing, positioning, GTM strategy, and competitive intelligence. I... |
+| `marketing-x-twitter-scraper` | `safe` | X API & Twitter scraper skill for AI coding agents. Builds integrations with ... |
+| `markitdown` | `safe` | Convert files and office documents to Markdown. Supports PDF, DOCX, PPTX, XLS... |
+| `marp-slide` | `safe` | Create professional Marp presentation slides with 7 beautiful themes (default... |
+| `matchms` | `safe` | Mass spectrometry analysis. Process mzML/MGF/MSP, spectral similarity (cosine... |
+| `mcp-integration` | `safe` | This skill should be used when the user asks to "add MCP server", "integrate ... |
+| `mdr-745-specialist` | `safe` | EU MDR 2017/745 regulation specialist and consultant for medical device requi... |
+| `mechanistic-interpretability-nnsight` | `safe` | Provides guidance for interpreting and manipulating neural network internals ... |
+| `mechanistic-interpretability-pyvene` | `safe` | Provides guidance for performing causal interventions on PyTorch models using... |
+| `mechanistic-interpretability-saelens` | `safe` | Provides guidance for training and analyzing Sparse Autoencoders (SAEs) using... |
+| `mechanistic-interpretability-transformer-lens` | `safe` | Provides guidance for mechanistic interpretability research using Transformer... |
+| `medchem` | `safe` | Medicinal chemistry filters. Apply drug-likeness rules (Lipinski, Veber), PAI... |
+| `meeting-insights-analyzer` | `safe` | Analyzes meeting transcripts and recordings to uncover behavioral patterns, c... |
+| `meme-factory` | `safe` | Generate memes using the memegen.link API. Use when users request memes, want... |
+| `memory-search` | `safe` | Search conversation history and semantic memory to recall previous discussion... |
+| `mermaid-diagrams` | `safe` | Comprehensive guide for creating software diagrams using Mermaid syntax. Use ... |
+| `metabolomics-workbench-database` | `safe` | Access NIH Metabolomics Workbench via REST API (4,200+ studies). Query metabo... |
+| `metrics` | `safe` | Query resource usage metrics for Railway services. Use when user asks about r... |
+| `ml-paper-writing` | `safe` | Write publication-ready ML/AI papers for NeurIPS, ICML, ICLR, ACL, AAAI, COLM... |
 | `ml-pipeline-workflow` | `critical` | Complete end-to-end MLOps pipeline orchestration from data preparation throug... |
+| `mlops-mlflow` | `safe` | Track ML experiments, manage model registry with versioning, deploy models to... |
+| `mlops-tensorboard` | `safe` | Visualize training metrics, debug models with histograms, compare experiments... |
+| `mlops-weights-and-biases` | `safe` | Track ML experiments with automatic logging, visualize training in real-time,... |
+| `modal` | `safe` | Run Python code in the cloud with serverless containers, GPUs, and autoscalin... |
+| `model-architecture-litgpt` | `safe` | Implements and trains LLMs using Lightning AI's LitGPT with 20+ pretrained ar... |
+| `model-architecture-mamba` | `safe` | State-space model with O(n) complexity vs Transformers' O(n²). 5× faster infe... |
+| `model-architecture-nanogpt` | `safe` | Educational GPT implementation in ~300 lines. Reproduces GPT-2 (124M) on Open... |
+| `model-architecture-rwkv` | `safe` | RNN+Transformer hybrid with O(n) inference. Linear time, infinite context, no... |
+| `model-architecture-torchtitan` | `safe` | Provides PyTorch-native distributed LLM pretraining using torchtitan with 4D ... |
+| `molfeat` | `safe` | Molecular featurization for ML (100+ featurizers). ECFP, MACCS, descriptors, ... |
+| `motion-canvas` | `safe` | Complete production-ready guide for Motion Canvas with ESM/CommonJS workaroun... |
+| `move-code-quality` | `safe` | Analyzes Move language packages against the official Move Book Code Quality C... |
+| `mui` | `safe` | Material-UI v7 component library patterns including sx prop styling, theme in... |
+| `multimodal-audiocraft` | `safe` | PyTorch library for audio generation including text-to-music (MusicGen) and t... |
+| `multimodal-blip-2` | `safe` | Vision-language pre-training framework bridging frozen image encoders and LLM... |
+| `multimodal-clip` | `safe` | OpenAI's model connecting vision and language. Enables zero-shot image classi... |
+| `multimodal-llava` | `safe` | Large Language and Vision Assistant. Enables visual instruction tuning and im... |
+| `multimodal-segment-anything` | `safe` | Foundation model for image segmentation with zero-shot transfer. Use when you... |
+| `multimodal-stable-diffusion` | `safe` | State-of-the-art text-to-image generation with Stable Diffusion models via Hu... |
+| `multimodal-whisper` | `safe` | OpenAI's general-purpose speech recognition model. Supports 99 languages, tra... |
+| `naming-analyzer` | `safe` | Suggest better variable, function, and class names based on context and conve... |
+| `neon-instagres` | `safe` | Instantly provision production-ready Postgres databases with Neon Instagres. ... |
+| `netlify-deploy` | `safe` | Deploy web projects to Netlify using the Netlify CLI (`npx netlify`). Use whe... |
+| `neurokit2` | `safe` | Comprehensive biosignal processing toolkit for analyzing physiological data i... |
+| `neuropixels-analysis` | `safe` | Neuropixels neural recording analysis. Load SpikeGLX/OpenEphys data, preproce... |
+| `new` | `safe` | Create Railway projects, services, and databases with proper configuration. U... |
 | `nika` | `critical` | Runs repeatable AI work as checked, budgeted workflow files. |
+| `notion-knowledge-capture` | `safe` | Capture conversations and decisions into structured Notion pages; use when tu... |
+| `notion-meeting-intelligence` | `safe` | Prepare meeting materials with Notion context and Codex research; use when ga... |
+| `notion-research-documentation` | `safe` | Research across Notion and synthesize into structured documentation; use when... |
+| `notion-spec-to-implementation` | `safe` | Turn Notion specs into implementation plans, tasks, and progress tracking; us... |
+| `nowait` | `safe` | Implements the NOWAIT technique for efficient reasoning in R1-style LLMs. Use... |
+| `observability-langsmith` | `safe` | LLM observability platform for tracing, evaluation, and monitoring. Use when ... |
+| `observability-phoenix` | `safe` | Open-source AI observability platform for LLM tracing, evaluation, and monito... |
+| `offer-comparison-analyzer` | `safe` | Compare multiple job offers side-by-side with total compensation analysis. Us... |
+| `omero-integration` | `safe` | Microscopy data management platform. Access images via Python, retrieve datas... |
+| `openai-docs` | `safe` | Use when the user asks how to build with OpenAI products or APIs and needs up... |
+| `openalex-database` | `safe` | Query and analyze scholarly literature using the OpenAlex database. This skil... |
+| `openapi-to-typescript` | `safe` | Converts OpenAPI 3.0 JSON/YAML to TypeScript interfaces and type guards. This... |
+| `opentrons-integration` | `safe` | Lab automation platform for Flex/OT-2 robots. Write Protocol API v2 protocols... |
+| `optimization-awq` | `safe` | Activation-aware weight quantization for 4-bit LLM compression with 3x speedu... |
+| `optimization-bitsandbytes` | `safe` | Quantizes LLMs to 8-bit or 4-bit for 50-75% memory reduction with minimal acc... |
+| `optimization-flash-attention` | `safe` | Optimizes transformer attention with Flash Attention for 2-4x speedup and 10-... |
+| `optimization-gguf` | `safe` | GGUF format and llama.cpp quantization for efficient CPU/GPU inference. Use w... |
+| `optimization-gptq` | `safe` | Post-training 4-bit quantization for LLMs with minimal accuracy loss. Use for... |
+| `optimization-hqq` | `safe` | Half-Quadratic Quantization for LLMs without calibration data. Use when quant... |
+| `owasp-security` | `safe` | Comprehensive OWASP-aligned security guidance across six standards - Top 10 (... |
+| `paper-2-web` | `safe` | This skill should be used when converting academic papers into promotional an... |
+| `pathml` | `safe` | Computational pathology toolkit for analyzing whole-slide images (WSI) and mu... |
+| `pb-api-rules` | `safe` | API rules and filter expressions for PocketBase access control. Use when sett... |
+| `pb-collections` | `safe` | Collection and schema design for PocketBase. Use when creating collections, d... |
+| `pb-deploy` | `safe` | Production deployment for PocketBase. Use when deploying PocketBase to a serv... |
+| `pb-hooks` | `safe` | Server-side JavaScript hooks for PocketBase (pb_hooks). Use when writing cust... |
+| `pb-migrations` | `safe` | Schema migrations and versioning for PocketBase. Use when creating migrations... |
+| `pb-sdk` | `safe` | JavaScript SDK usage for PocketBase client applications. Use when calling Poc... |
+| `pdf-anthropic` | `safe` | Use this skill whenever the user wants to do anything with PDF files. This in... |
+| `pdf-fill-studio` | `safe` | Fill any PDF locally and place each value precisely in a visual editor. Use w... |
+| `pdf-official` | `safe` | Use this skill whenever the user wants to do anything with PDF files. This in... |
+| `pdf-processing` | `safe` | Use this skill whenever the user wants to do anything with PDF files. This in... |
+| `pdf-processing-pro` | `safe` | Production-ready PDF processing with forms, tables, OCR, validation, and batc... |
+| `peer-review` | `safe` | Systematic peer review toolkit. Evaluate methodology, statistics, design, rep... |
+| `pennylane` | `safe` | Cross-platform Python library for quantum computing, quantum machine learning... |
+| `performance` | `safe` | Optimize web performance for faster loading and better user experience. Use w... |
+| `perplexity` | `safe` | Web search and research using Perplexity AI. Use when user says "search", "fi... |
+| `perplexity-search` | `safe` | Perform AI-powered web searches with real-time information using Perplexity m... |
+| `planning` | `safe` | Create and manage persistent markdown planning files for structured task exec... |
+| `playwright` | `safe` | Use when the task requires automating a real browser from the terminal (navig... |
+| `playwright-e2e-builder` | `safe` | Plan and build comprehensive Playwright E2E test suites with Page Object Mode... |
+| `plugin-forge` | `safe` | Create and manage Claude Code plugins with proper structure, manifests, and m... |
+| `plugin-settings` | `safe` | This skill should be used when the user asks about "plugin settings", "store ... |
+| `plugin-structure` | `safe` | This skill should be used when the user asks to "create a plugin", "scaffold ... |
+| `portfolio-case-study-writer` | `safe` | Transform resume bullets into detailed portfolio case studies with context, a... |
+| `post-training-grpo-rl-training` | `safe` | Expert guidance for GRPO/RL fine-tuning with TRL for reasoning and task-speci... |
+| `post-training-miles` | `safe` | Provides guidance for enterprise-grade RL training using miles, a production-... |
+| `post-training-openrlhf` | `safe` | High-performance RLHF framework with Ray+vLLM acceleration. Use for PPO, GRPO... |
+| `post-training-simpo` | `safe` | Simple Preference Optimization for LLM alignment. Reference-free alternative ... |
+| `post-training-slime` | `safe` | Provides guidance for LLM post-training with RL using slime, a Megatron+SGLan... |
+| `post-training-torchforge` | `safe` | Provides guidance for PyTorch-native agentic RL using torchforge, Meta's libr... |
+| `post-training-trl-fine-tuning` | `safe` | Fine-tune LLMs using reinforcement learning with TRL - SFT for instruction tu... |
+| `post-training-verl` | `safe` | Provides guidance for training LLMs with reinforcement learning using verl (V... |
+| `postgres-schema-design` | `safe` | Comprehensive PostgreSQL-specific table design reference covering data types,... |
+| `pptx-official` | `safe` | Use this skill any time a .pptx file is involved in any way — as input, outpu... |
+| `pptx-posters` | `safe` | Create professional research posters in LaTeX using beamerposter, tikzposter,... |
 | `pr-merge-champion` | `safe` | Optimize pull requests for quick approval and merging by ensuring clean diffs... |
 | `pr-writer` | `critical` | Create pull requests following Sentry's engineering practices. |
+| `premium-web-design` | `safe` | Create premium, Awwwards-quality website designs as React (.jsx) components t... |
+| `product-strategist` | `safe` | Strategic product leadership toolkit for Head of Product including OKR cascad... |
+| `productivity-skill-creator` | `safe` | Create new skills, modify and improve existing skills, and measure skill perf... |
+| `professional-communication` | `safe` | Guide technical communication for software developers. Covers email structure... |
+| `projects` | `safe` | List, switch, and configure Railway projects. Use when user wants to list all... |
+| `prompt-engineering-dspy` | `safe` | Build complex AI systems with declarative programming, optimize prompts autom... |
+| `prompt-engineering-guidance` | `safe` | Control LLM output with regex and grammars, guarantee valid JSON/XML/code gen... |
+| `prompt-engineering-instructor` | `safe` | Extract structured data from LLM responses with Pydantic validation, retry fa... |
+| `prompt-engineering-outlines` | `safe` | Guarantee valid JSON/XML/code structure during generation, use Pydantic model... |
+| `protocolsio-integration` | `safe` | Integration with protocols.io API for managing scientific protocols. This ski... |
+| `pufferlib` | `safe` | This skill should be used when working with reinforcement learning tasks incl... |
+| `pydeseq2` | `safe` | Differential gene expression analysis (Python DESeq2). Identify DE genes from... |
+| `pydicom` | `safe` | Python library for working with DICOM (Digital Imaging and Communications in ... |
+| `pyhealth` | `safe` | Comprehensive healthcare AI toolkit for developing, testing, and deploying ma... |
+| `pylabrobot` | `safe` | Laboratory automation toolkit for controlling liquid handlers, plate readers,... |
+| `pymatgen` | `safe` | Materials science toolkit. Crystal structures (CIF, POSCAR), phase diagrams, ... |
+| `pymc` | `safe` | Bayesian modeling with PyMC. Build hierarchical models, MCMC (NUTS), variatio... |
+| `pymoo` | `safe` | Multi-objective optimization framework. NSGA-II, NSGA-III, MOEA/D, Pareto fro... |
+| `pyopenms` | `safe` | Python interface to OpenMS for mass spectrometry data analysis. Use for LC-MS... |
+| `pysam` | `safe` | Genomic file toolkit. Read/write SAM/BAM/CRAM alignments, VCF/BCF variants, F... |
+| `pytdc` | `safe` | Therapeutics Data Commons. AI-ready drug discovery datasets (ADME, toxicity, ... |
+| `pytorch-lightning` | `safe` | Deep learning framework (PyTorch Lightning). Organize PyTorch code into Light... |
+| `qa-test-planner` | `safe` | Generate comprehensive test plans, manual test cases, regression test suites,... |
+| `qms-audit-expert` | `safe` | Senior QMS Audit Expert for internal and external quality management system a... |
+| `quality-documentation-manager` | `safe` | Senior Quality Documentation Manager for comprehensive documentation control ... |
+| `quality-manager-qmr` | `safe` | Senior Quality Manager Responsible Person (QMR) for HealthTech and MedTech co... |
+| `quality-manager-qms-iso13485` | `safe` | ISO 13485 Quality Management System specialist for medical device companies. ... |
+| `qutip` | `safe` | Quantum mechanics simulations and analysis using QuTiP (Quantum Toolbox in Py... |
+| `raffle-winner-picker` | `safe` | Picks random winners from lists, spreadsheets, or Google Sheets for giveaways... |
+| `rag-chroma` | `safe` | Open-source embedding database for AI applications. Store embeddings and meta... |
+| `rag-faiss` | `safe` | Facebook's library for efficient similarity search and clustering of dense ve... |
+| `rag-pinecone` | `safe` | Managed vector database for production AI applications. Fully managed, auto-s... |
+| `rag-qdrant` | `safe` | High-performance vector similarity search engine for RAG and semantic search.... |
+| `rag-sentence-transformers` | `safe` | Framework for state-of-the-art sentence, text, and image embeddings. Provides... |
+| `railway-docs` | `safe` | Fetch up-to-date Railway documentation to answer questions accurately. Use wh... |
+| `railway-templates` | `safe` | Search and deploy services from Railway's template marketplace. Use when user... |
+| `rdkit` | `safe` | Cheminformatics toolkit for fine-grained molecular control. SMILES/SDF parsin... |
+| `react-dev` | `safe` | This skill should be used when building React components with TypeScript, typ... |
+| `react-useeffect` | `safe` | React useEffect best practices from official docs. Use when writing/reviewing... |
 | `receiving-code-review` | `critical` | Code review requires technical evaluation, not emotional performance. |
+| `reducing-entropy` | `safe` | Manual-only skill for minimizing total codebase size. Only activate when expl... |
+| `reference-list-builder` | `safe` | Format professional references properly and prepare reference materials. Use ... |
+| `regulatory-affairs-head` | `safe` | Senior Regulatory Affairs Manager expertise for HealthTech and MedTech compan... |
+| `render-deploy` | `safe` | Deploy applications to Render by analyzing codebases, generating render.yaml ... |
 | `repo-maintainer` | `critical` | Audit and repair repository hygiene across artifacts, dependencies, CI, docs,... |
 | `requesting-code-review` | `critical` | Use when completing tasks, implementing major features, or before merging to ... |
+| `requirements-clarity` | `safe` | Clarify ambiguous requirements through focused dialogue before implementation... |
+| `research-engineer` | `safe` | An uncompromising Academic Research Engineer. Operates with absolute scientif... |
+| `research-grants` | `safe` | Write competitive research proposals for NSF, NIH, DOE, and DARPA. Agency-spe... |
+| `research-lookup` | `safe` | Look up current research information using Perplexity's Sonar Pro Search or S... |
+| `resume-ats-optimizer` | `safe` | Optimize resumes for Applicant Tracking Systems, check ATS compatibility, and... |
+| `resume-bullet-writer` | `safe` | Transform weak resume bullets into achievement-focused statements with metric... |
+| `resume-formatter` | `safe` | Ensure ATS-friendly formatting and create clean, scannable layouts. Use when ... |
+| `resume-quantifier` | `safe` | Find opportunities to add metrics and estimate numbers when exact data is una... |
+| `resume-section-builder` | `safe` | Create targeted resume sections optimized for different experience levels and... |
+| `resume-tailor` | `safe` | Customize resume for specific job postings while maintaining truthfulness. Us... |
+| `resume-version-manager` | `safe` | Track different resume versions, maintain a master resume, and manage tailore... |
+| `risk-management-specialist` | `safe` | Senior Risk Management specialist for medical device companies implementing I... |
+| `roier-seo` | `safe` | Technical SEO auditor and fixer. Runs Lighthouse/PageSpeed audits on websites... |
+| `rust-cli-builder` | `safe` | Plan and build production-ready Rust CLI tools using clap for argument parsin... |
+| `safety-alignment-constitutional-ai` | `safe` | Anthropic's method for training harmless AI through self-improvement. Two-pha... |
+| `safety-alignment-llamaguard` | `safe` | Meta's 7-8B specialized moderation model for LLM input/output filtering. 6 sa... |
+| `safety-alignment-nemo-guardrails` | `safe` | NVIDIA's runtime safety framework for LLM applications. Features jailbreak de... |
+| `salary-negotiation-prep` | `safe` | Research market rates, build negotiation strategy, and create counter-offer s... |
+| `scientific-brainstorming` | `safe` | Research ideation partner. Generate hypotheses, explore interdisciplinary con... |
+| `scientific-critical-thinking` | `safe` | Evaluate research rigor. Assess methodology, experimental design, statistical... |
+| `scientific-docx` | `safe` | Document toolkit (.docx). Create/edit documents, tracked changes, comments, f... |
+| `scientific-pdf` | `safe` | PDF manipulation toolkit. Extract text/tables, create PDFs, merge/split, fill... |
+| `scientific-pptx` | `safe` | Presentation toolkit (.pptx). Create/edit slides, layouts, content, speaker n... |
+| `scientific-schematics` | `safe` | Create publication-quality scientific diagrams using Nano Banana Pro AI with ... |
+| `scientific-slides` | `safe` | Build slide decks and presentations for research talks. Use this for making P... |
+| `scientific-visualization` | `safe` | Create publication figures with matplotlib/seaborn/plotly. Multi-panel layout... |
+| `scientific-xlsx` | `safe` | Spreadsheet toolkit (.xlsx/.csv). Create/edit with formulas/formatting, analy... |
+| `scikit-bio` | `safe` | Biological data toolkit. Sequence analysis, alignments, phylogenetic trees, d... |
+| `scikit-survival` | `safe` | Comprehensive toolkit for survival analysis and time-to-event modeling in Pyt... |
+| `scrape` | `safe` | Scrape any webpage as clean markdown via Bright Data Web Unlocker API. Bypass... |
+| `screenshot` | `safe` | Use when the user explicitly asks for a desktop or system screenshot (full sc... |
+| `screenshot-feature-extractor` | `safe` | Analyze product screenshots to extract feature lists and generate development... |
+| `scvi-tools` | `safe` | This skill should be used when working with single-cell omics data analysis u... |
+| `search` | `safe` | Search Google via Bright Data SERP API. Returns structured JSON results with ... |
+| `security-best-practices` | `safe` | Perform language and framework specific security best-practice reviews and su... |
+| `security-compliance` | `safe` | Guides security professionals in implementing defense-in-depth security archi... |
+| `security-ownership-map` | `safe` | Analyze git repositories to build a security ownership topology (people-to-fi... |
+| `security-threat-model` | `safe` | Repository-grounded threat modeling that enumerates trust boundaries, assets,... |
+| `security-webapp-testing` | `safe` | Toolkit for interacting with and testing local web applications using Playwri... |
+| `senior-backend` | `safe` | Comprehensive backend development skill for building scalable backend systems... |
+| `senior-computer-vision` | `safe` | World-class computer vision skill for image/video processing, object detectio... |
+| `senior-data-engineer` | `safe` | World-class data engineering skill for building scalable data pipelines, ETL/... |
+| `senior-data-scientist` | `safe` | World-class data science skill for statistical modeling, experimentation, cau... |
+| `senior-devops` | `safe` | Comprehensive DevOps skill for CI/CD, infrastructure automation, containeriza... |
+| `senior-ml-engineer` | `safe` | World-class ML engineering skill for productionizing ML models, MLOps, and bu... |
+| `senior-prompt-engineer` | `safe` | World-class prompt engineering skill for LLM optimization, prompt patterns, s... |
+| `senior-qa` | `safe` | Comprehensive QA and testing skill for quality assurance, test automation, an... |
+| `senior-secops` | `safe` | Comprehensive SecOps skill for application security, vulnerability management... |
+| `senior-security` | `safe` | Comprehensive security engineering skill for application security, penetratio... |
+| `seo-optimizer` | `safe` | Search Engine Optimization specialist for content strategy, technical SEO, ke... |
+| `seoagent` | `safe` | Persistent SEO workflow for Claude Code — run a technical SEO audit, build a ... |
+| `service` | `safe` | Check service status, rename services, change service icons, link services, o... |
+| `shap` | `safe` | Model interpretability and explainability using SHAP (SHapley Additive exPlan... |
+| `ship-learn-next` | `safe` | Transform learning content (like YouTube transcripts, articles, tutorials) in... |
+| `simpy` | `safe` | Process-based discrete-event simulation framework in Python. Use this skill w... |
 | `skeleton-first` | `safe` | Prove a data/AI/agent workflow end to end on a tiny sample, find cheap wins, ... |
+| `skill-creation-guide` | `safe` | Guide for creating effective skills. This skill should be used when users wan... |
+| `skill-development` | `safe` | Create new skills, modify and improve existing skills, and measure skill perf... |
+| `skill-judge` | `safe` | Evaluate Agent Skill design quality against official specifications and best ... |
+| `skill-share` | `safe` | A skill that creates new Claude skills and automatically shares them on Slack... |
+| `sora` | `safe` | Use when the user asks to generate, remix, poll, list, download, or delete So... |
+| `speech` | `safe` | Use when the user asks for text-to-speech narration or voiceover, accessibili... |
+| `spreadsheet` | `safe` | Use when tasks involve creating, editing, analyzing, or formatting spreadshee... |
+| `stable-baselines3` | `safe` | Use this skill for reinforcement learning tasks including training RL agents ... |
+| `statistical-analysis` | `safe` | Statistical analysis toolkit. Hypothesis tests (t-test, ANOVA, chi-square), r... |
+| `status` | `safe` | Check current Railway project status for this directory. Use when user asks "... |
 | `subagent-driven-development` | `critical` | Use when executing implementation plans with independent tasks in the current... |
+| `supply-chain-guard` | `safe` | Detect and remediate software supply chain attacks in npm, PyPI, crates.io, G... |
+| `swarmvault` | `safe` | Use SwarmVault when the user needs a local-first knowledge vault that writes ... |
+| `task-execution-engine` | `safe` | Execute implementation tasks from design documents using markdown checkboxes.... |
 | `task-intelligence` | `critical` | Protocolo de Inteligência Pré-Tarefa — planeja a tarefa e consulta apenas age... |
+| `tech-resume-optimizer` | `safe` | Optimize resumes for software engineering, product management, and technical ... |
+| `template-skill` | `safe` | Replace with description of the skill and when Claude should use it. |
 | `temporal-golang-pro` | `safe` | Use when building durable distributed systems with Temporal Go SDK. Covers de... |
 | `temporal-python-pro` | `critical` | Master Temporal workflow orchestration with Python SDK. Implements durable wo... |
+| `test-detect` | `safe` | Auto-detect testing framework and run relevant tests. Identifies Jest, Vitest... |
+| `think-tank` | `safe` | Run a Virtual Think Tank — a structured multi-persona debate — before plannin... |
+| `tokenization-huggingface-tokenizers` | `safe` | Fast tokenizers optimized for research and production. Rust-based implementat... |
+| `tokenization-sentencepiece` | `safe` | Language-independent tokenizer treating text as raw Unicode. Supports BPE and... |
+| `torch_geometric` | `safe` | Graph Neural Networks (PyG). Node/graph classification, link prediction, GCN,... |
+| `torchdrug` | `safe` | Graph-based drug discovery toolkit. Molecular property prediction (ADMET), pr... |
+| `transcribe` | `safe` | Transcribe audio files to text with optional diarization and known-speaker hi... |
+| `transformers` | `safe` | This skill should be used when working with pre-trained transformer models fo... |
+| `treatment-plans` | `safe` | Generate concise (3-4 page), focused medical treatment plans in LaTeX/PDF for... |
 | `trigger-dev` | `critical` | Trigger.dev expert for background jobs, AI workflows, and reliable |
+| `ui-design-system` | `safe` | UI design system toolkit for Senior UI Designer including design token genera... |
+| `umap-learn` | `safe` | UMAP dimensionality reduction. Fast nonlinear manifold learning for 2D/3D vis... |
 | `upstash-qstash` | `critical` | Upstash QStash expert for serverless message queues, scheduled |
+| `uspto-database` | `safe` | Access USPTO APIs for patent/trademark searches, examination history (PEDS), ... |
+| `utilities-web-artifacts-builder` | `safe` | Suite of tools for creating elaborate, multi-component claude.ai HTML artifac... |
+| `ux-researcher-designer` | `safe` | UX research and design toolkit for Senior UX Designer/Researcher including da... |
+| `vaex` | `safe` | Use this skill for processing and analyzing large tabular datasets (billions ... |
+| `venue-templates` | `safe` | Access comprehensive LaTeX templates, formatting requirements, and submission... |
+| `vercel-deploy` | `safe` | Deploy applications and websites to Vercel. Use when the user requests deploy... |
 | `verification-before-completion` | `critical` | Claiming work is complete without verification is dishonesty, not efficiency.... |
+| `video-downloader` | `safe` | Downloads videos from YouTube and other platforms for offline viewing, editin... |
 | `vie-agentic-skill` | `safe` | Search, discover, and install curated agentic skills from the Vie Agentic Ski... |
+| `web-development-react-best-practices` | `safe` | Comprehensive React and Next.js performance optimization guide with 40+ rules... |
+| `web-quality-audit` | `safe` | Comprehensive web quality audit covering performance, accessibility, SEO, and... |
+| `web-to-markdown` | `safe` | Use ONLY when the user explicitly says: 'use the skill web-to-markdown ...' (... |
 | `workflow-automation` | `critical` | Workflow automation is the infrastructure that makes AI agents |
+| `workflow-automation-github-workflow-automation` | `safe` | Automate GitHub workflows with AI assistance. Includes PR reviews, issue tria... |
+| `workflow-automation-n8n-workflow-patterns` | `unknown` | Proven architectural patterns for building n8n workflows. |
+| `workflow-automation-planning-with-files` | `safe` | Transforms workflow to use Manus-style persistent markdown files for planning... |
 | `workflow-orchestration-patterns` | `none` | Master workflow orchestration architecture with Temporal, covering fundamenta... |
 | `workflow-patterns` | `safe` | Use this skill when implementing tasks according to Conductor's TDD workflow,... |
+| `worktree-guide` | `safe` | Interactive guide for parallel development with Ghostty, git worktrees, and L... |
+| `writing-clearly-and-concisely` | `safe` | Use when writing prose humans will read—documentation, commit messages, error... |
+| `writing-rules` | `safe` | This skill should be used when the user asks to "create a hookify rule", "wri... |
+| `xlsx-official` | `safe` | Use this skill any time a spreadsheet file is the primary input or output. Th... |
+| `yeet` | `safe` | Use only when the user explicitly asks to stage, commit, push, and open a Git... |
+| `zapier-workflows` | `safe` | Manage and trigger pre-built Zapier workflows and MCP tool orchestration. Use... |
+| `zarr-python` | `safe` | Chunked N-D arrays for cloud storage. Compressed arrays, parallel I/O, S3/GCS... |
+| `zinc-database` | `safe` | Access ZINC (230M+ purchasable compounds). Search by ZINC ID/SMILES, similari... |
 
 ### WORKFLOW-AUTOMATION (1 skills)
 
