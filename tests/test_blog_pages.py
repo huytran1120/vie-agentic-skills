@@ -63,6 +63,7 @@ SLUGS = (
     "danh-gia-kien-truc-aws-well-architected-voi-ai-agent",
     "phat-trien-game-va-do-hoa-3d-threejs-webgl-voi-ai",
     "ve-so-do-kien-truc-mermaid-va-c4-model-voi-ai-agent",
+    "dong-bo-va-chia-se-skill-agent-voi-skillshare",
 )
 LINKED_SKILLS = {
     "webapp-testing",

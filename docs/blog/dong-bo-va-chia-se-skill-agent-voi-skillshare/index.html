@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Đồng bộ và chia sẻ tài nguyên AI Agent với Skillshare CLI: Quản lý MCP, Skills và Shared Memory — VAS</title>
+  <meta name="description" content="Hướng dẫn sử dụng Skillshare (runkids/skillshare): Công cụ Go CLI đồng bộ hóa kỹ năng, prompt agent, cấu hình máy chủ MCP và bộ nhớ chia sẻ (Shared Memory) xuyên suốt các công cụ AI.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/dong-bo-va-chia-se-skill-agent-voi-skillshare/">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Đồng bộ và chia sẻ tài nguyên AI Agent với Skillshare CLI: Quản lý MCP, Skills và Shared Memory">
+  <meta property="og:description" content="Hướng dẫn sử dụng Skillshare (runkids/skillshare): Công cụ Go CLI đồng bộ hóa kỹ năng, prompt agent, cấu hình máy chủ MCP và bộ nhớ chia sẻ (Shared Memory) xuyên suốt các công cụ AI.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/dong-bo-va-chia-se-skill-agent-voi-skillshare/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Đồng bộ và chia sẻ tài nguyên AI Agent với Skillshare CLI: Quản lý MCP, Skills và Shared Memory">
+  <meta name="twitter:description" content="Hướng dẫn sử dụng Skillshare (runkids/skillshare): Công cụ Go CLI đồng bộ hóa kỹ năng, prompt agent, cấu hình máy chủ MCP và bộ nhớ chia sẻ (Shared Memory) xuyên suốt các công cụ AI.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/social-preview.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Đồng bộ và chia sẻ tài nguyên AI Agent với Skillshare CLI: Quản lý MCP, Skills và Shared Memory","description":"Hướng dẫn sử dụng Skillshare (runkids/skillshare): Công cụ Go CLI đồng bộ hóa kỹ năng, prompt agent, cấu hình máy chủ MCP và bộ nhớ chia sẻ (Shared Memory) xuyên suốt các công cụ AI.","url":"https://vie-agentic-skills.vercel.app/blog/dong-bo-va-chia-se-skill-agent-voi-skillshare/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/dong-bo-va-chia-se-skill-agent-voi-skillshare/","inLanguage":["vi","en"],"datePublished":"2026-12-04","dateModified":"2026-12-04","author":{"@type":"Organization","name":"Vie Agentic Skill"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/social-preview.png"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.595</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,595</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1" data-page-titles='{"vi":"Đồng bộ và chia sẻ tài nguyên AI Agent với Skillshare CLI: Quản lý MCP, Skills và Shared Memory — VAS","en":"Sync and Share AI Agent Resources with Skillshare CLI: MCP, Skills, and Shared Memory Management — VAS"}' data-page-descriptions='{"vi":"Hướng dẫn sử dụng Skillshare (runkids/skillshare): Công cụ Go CLI đồng bộ hóa kỹ năng, prompt agent, cấu hình máy chủ MCP và bộ nhớ chia sẻ (Shared Memory) xuyên suốt các công cụ AI.","en":"Guide to Skillshare (runkids/skillshare): a Go CLI synchronizing skills, agent personas, MCP server connections, and shared memory across diverse AI tooling environments."}'>
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Điều phối Agent &amp; MCP</span><span data-language="en" hidden>Agent Orchestration &amp; MCP</span></p>
+    <h1><span data-language="vi">Đồng bộ và chia sẻ tài nguyên AI Agent với Skillshare CLI: Quản lý MCP, Skills và Shared Memory</span><span data-language="en" hidden>Sync and Share AI Agent Resources with Skillshare CLI: MCP, Skills, and Shared Memory Management</span></h1>
+    <p class="guide-byline"><span data-language="vi">Biên soạn bởi Vie Agentic Skill</span><span data-language="en" hidden>Prepared by Vie Agentic Skill</span></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <p class="guide-lead" data-language="vi">Khi một lập trình viên làm việc song song với nhiều công cụ AI khác nhau — ví dụ dùng Cursor để viết code, Claude Code để tái cấu trúc dự án trong terminal và Google Antigravity để kiểm thử — việc giữ cho các quy tắc ứng xử, cẩm nang kỹ năng (skills), cấu hình kết nối máy chủ MCP và ghi chú bộ nhớ (Memory Notes) được đồng bộ giữa các môi trường là một cơn ác mộng cấu hình. Dự án mã nguồn mở <strong>Skillshare</strong> của <strong>runkids</strong> (viết bằng ngôn ngữ Go hiệu năng cao) ra đời nhằm giải quyết triệt để sự phân mảnh này: cho phép phân phối và đồng bộ tài nguyên hai chiều giữa các AI coding agent chỉ bằng một lệnh duy nhất.</p>
+      <p class="guide-lead" data-language="en" hidden>When engineers navigate multi-agent development stacks — developing inside Cursor, orchestrating CLI refactors with Claude Code, and delegating E2E test verification to Google Antigravity — keeping skills, agent behavioral prompts, Model Context Protocol (MCP) servers, and persistent memory synchronized across platforms becomes an administrative burden. The open-source <strong>Skillshare</strong> project by <strong>runkids</strong> (implemented in high-performance Go) resolves this ecosystem fragmentation: delivering declarative, bidirectional synchronization across disparate AI coding environments in single CLI commands.</p>
+
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#skillshare-architecture"><span data-language="vi">Kiến trúc đồng bộ tài nguyên của Skillshare</span><span data-language="en" hidden>Skillshare resource synchronization architecture</span></a></li>
+          <li><a href="#shared-memory-concept"><span data-language="vi">1. Cơ chế bộ nhớ chia sẻ (Shared Memory &amp; Dreaming)</span><span data-language="en" hidden>1. Shared memory mechanics and Dreaming retrospectives</span></a></li>
+          <li><a href="#mcp-cross-agent-sync"><span data-language="vi">2. Quản lý máy chủ MCP xuyên suốt các Agent</span><span data-language="en" hidden>2. Cross-agent Model Context Protocol (MCP) orchestration</span></a></li>
+          <li><a href="#global-vs-project-scope"><span data-language="vi">3. Chế độ Global và Project Scope</span><span data-language="en" hidden>3. Global versus Project workspace scopes</span></a></li>
+          <li><a href="#install-skillshare-skill"><span data-language="vi">Cài đặt kỹ năng Skillshare từ VAS</span><span data-language="en" hidden>Install Skillshare skill from VAS</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="skillshare-architecture"><span data-language="vi">Kiến trúc đồng bộ tài nguyên của Skillshare</span><span data-language="en" hidden>Skillshare resource synchronization architecture</span></h2>
+      <div data-language="vi">
+        <p>Skillshare hoạt động như một "trung tâm điều phối tài nguyên" (Central Distribution Hub), kết nối một kho nguồn tập trung với tất cả các thư mục đích của từng agent:</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Skillshare acts as a central distribution and synchronization control plane, linking a single authoritative source repository to heterogeneous target directories:</p>
+      </div>
+
+      <div class="matrix-chart-container" style="margin: 1.5rem 0; overflow-x: auto;">
+        <svg viewBox="0 0 820 320" width="100%" height="auto" style="min-width: 680px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--surface-raised, #ffffff); border: 1px solid var(--border, #e5e0d8); border-radius: 8px;">
+          <defs>
+            <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+              <polygon points="0 0, 8 4, 0 8" fill="#64748b" />
+            </marker>
+          </defs>
+          <rect x="20" y="20" width="780" height="42" rx="6" fill="#1e1b4b" />
+          <text x="410" y="47" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle">KIẾN TRÚC ĐIỀU PHỐI TÀI NGUYÊN ĐA NỀN TẢNG (SKILLSHARE CLI)</text>
+
+          <!-- Column 1: Source Definition -->
+          <rect x="20" y="80" width="230" height="210" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+          <rect x="20" y="80" width="230" height="34" rx="6" fill="#0284c7" />
+          <text x="135" y="102" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">1. KHO NGUỒN TẬP TRUNG</text>
+          <text x="35" y="135" font-size="12" font-weight="bold" fill="#0f172a">• Skills Directory</text>
+          <text x="45" y="153" font-size="11" fill="#475569">Các thư mục `SKILL.md`</text>
+          <text x="35" y="180" font-size="12" font-weight="bold" fill="#0f172a">• Shared Memory Notes</text>
+          <text x="45" y="198" font-size="11" fill="#475569">Ghi chú ngữ cảnh dự án</text>
+          <text x="35" y="225" font-size="12" font-weight="bold" fill="#0f172a">• MCP Server Registry</text>
+          <text x="45" y="243" font-size="11" fill="#475569">Định nghĩa công cụ kết nối</text>
+
+          <!-- Arrow 1 -->
+          <path d="M 255 185 L 295 185" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrowhead)" />
+
+          <!-- Column 2: Skillshare Engine -->
+          <rect x="300" y="80" width="220" height="210" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+          <rect x="300" y="80" width="220" height="34" rx="6" fill="#7c3aed" />
+          <text x="410" y="102" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">2. SKILLSHARE ENGINE (GO)</text>
+          <text x="315" y="135" font-size="12" font-weight="bold" fill="#0f172a">• Declarative Sync</text>
+          <text x="325" y="153" font-size="11" fill="#475569">Đồng bộ Symlink hoặc Copy</text>
+          <text x="315" y="180" font-size="12" font-weight="bold" fill="#0f172a">• Audit &amp; Backup</text>
+          <text x="325" y="198" font-size="11" fill="#475569">Sao lưu tự động chống mất tệp</text>
+          <text x="315" y="225" font-size="12" font-weight="bold" fill="#0f172a">• Format Adaptor</text>
+          <text x="325" y="243" font-size="11" fill="#475569">Chuyển đổi schema sang JSON/YAML</text>
+
+          <!-- Arrow 2 -->
+          <path d="M 525 185 L 565 185" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrowhead)" />
+
+          <!-- Column 3: Destination Agents -->
+          <rect x="570" y="80" width="230" height="210" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+          <rect x="570" y="80" width="230" height="34" rx="6" fill="#059669" />
+          <text x="685" y="102" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">3. HỆ SINH THÁI ĐÍCH</text>
+          <text x="585" y="135" font-size="12" font-weight="bold" fill="#0f172a">• Cursor IDE</text>
+          <text x="595" y="153" font-size="11" fill="#475569">`.cursor/skills` &amp; `.cursorrules`</text>
+          <text x="585" y="180" font-size="12" font-weight="bold" fill="#0f172a">• Claude Code / Desktop</text>
+          <text x="595" y="198" font-size="11" fill="#475569">`.claude/skills` &amp; `claude.json`</text>
+          <text x="585" y="225" font-size="12" font-weight="bold" fill="#0f172a">• Google Antigravity &amp; Codex</text>
+          <text x="595" y="243" font-size="11" fill="#475569">`.agents/skills` &amp; `.codex`</text>
+        </svg>
+      </div>
+
+      <h2 id="shared-memory-concept"><span data-language="vi">1. Cơ chế bộ nhớ chia sẻ (Shared Memory &amp; Dreaming)</span><span data-language="en" hidden>1. Shared memory mechanics and Dreaming retrospectives</span></h2>
+      <div data-language="vi">
+        <p>Một trong những điểm độc đáo nhất của Skillshare là tính năng <strong>Shared Memory Notes</strong> (thông qua lệnh <code>skillshare extras memory</code>). Thay vì mỗi agent phải học lại bối cảnh dự án từ đầu trong mỗi phiên chat mới, Skillshare duy trì các tệp ghi chú Markdown lưu giữ:</p>
+        <ul>
+          <li><strong>Quyết định kiến trúc đã chốt:</strong> Không bao giờ tranh luận lại về việc chọn thư viện hay mô hình database.</li>
+          <li><strong>Quy ước coding riêng của team:</strong> Phong cách đặt tên biến, cấu trúc thư mục, quy tắc kiểm thử.</li>
+          <li><strong>Cơ chế "Dreaming" (Hồi tưởng kinh nghiệm):</strong> Sau khi kết thúc một tác vụ phức tạp, agent có thể rà soát lại nhật ký phiên làm việc (Session Retrospective) để tự rút ra bài học kinh nghiệm và cập nhật vào bộ nhớ dài hạn.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <p>A signature capability of Skillshare is its <strong>Shared Memory Notes</strong> architecture (accessible via <code>skillshare extras memory</code>). Rather than forcing each agent to rediscover context from scratch on every session, Skillshare persists cross-agent Markdown notes capturing:</p>
+        <ul>
+          <li><strong>Settled Architecture Decisions:</strong> Eliminates circular re-evaluations of framework choices or database schemas.</li>
+          <li><strong>Team Coding Conventions:</strong> Preserves identifier casing, directory structuring conventions, and testing policies.</li>
+          <li><strong>"Dreaming" Retrospectives:</strong> Following complex feature iterations, agents execute reflective reviews to crystallize operational lessons into permanent long-term memory.</li>
+        </ul>
+      </div>
+
+      <h2 id="mcp-cross-agent-sync"><span data-language="vi">2. Quản lý máy chủ MCP xuyên suốt các Agent</span><span data-language="en" hidden>2. Cross-agent Model Context Protocol (MCP) orchestration</span></h2>
+      <div data-language="vi">
+        <p>Mỗi công cụ AI có cách lưu trữ cấu hình MCP khác nhau: Claude Desktop dùng <code>claude_desktop_config.json</code>, Claude Code dùng <code>~/.claude.json</code>, Cursor dùng <code>~/.cursor/mcp.json</code>. Skillshare chuẩn hóa cấu hình MCP thành một tệp YAML duy nhất và tự động ánh xạ sang định dạng riêng của từng công cụ:</p>
+        <pre><code># Cấu hình MCP tập trung trong .skillshare/config.yaml
+mcp:
+  servers:
+    github:
+      command: "npx"
+      args: ["-y", "@modelcontextprotocol/server-github"]
+      env:
+        GITHUB_PERSONAL_ACCESS_TOKEN: "${GITHUB_TOKEN}"
+    postgres:
+      command: "npx"
+      args: ["-y", "@modelcontextprotocol/server-postgres", "postgresql://localhost/mydb"]
+
+# Chạy lệnh đồng bộ tự động sang tất cả các AI tool đã cài đặt
+skillshare sync --mcp</code></pre>
+      </div>
+      <div data-language="en" hidden>
+        <p>Different AI tools format MCP configurations idiosyncratically: Claude Desktop requires <code>claude_desktop_config.json</code>, Claude Code checks <code>~/.claude.json</code>, and Cursor relies on <code>~/.cursor/mcp.json</code>. Skillshare unifies MCP definitions into a canonical YAML manifest, projecting changes automatically into native formats:</p>
+        <pre><code># Centralized MCP manifest in .skillshare/config.yaml
+mcp:
+  servers:
+    github:
+      command: "npx"
+      args: ["-y", "@modelcontextprotocol/server-github"]
+      env:
+        GITHUB_PERSONAL_ACCESS_TOKEN: "${GITHUB_TOKEN}"
+    postgres:
+      command: "npx"
+      args: ["-y", "@modelcontextprotocol/server-postgres", "postgresql://localhost/mydb"]
+
+# Automatically synchronize across all installed AI agents
+skillshare sync --mcp</code></pre>
+      </div>
+
+      <h2 id="global-vs-project-scope"><span data-language="vi">3. Chế độ Global và Project Scope</span><span data-language="en" hidden>3. Global versus Project workspace scopes</span></h2>
+      <div data-language="vi">
+        <p>Skillshare hỗ trợ phân định rành mạch giữa cấu hình toàn cục trên máy tính (Global Mode tại <code>~/.config/skillshare/config.yaml</code>) và cấu hình riêng biệt của từng dự án (Project Mode tại <code>.skillshare/config.yaml</code>). Điều này giúp bạn dễ dàng bật các máy chủ MCP bảo mật cao cho dự án nội bộ mà không làm rò rỉ cấu hình sang các dự án mã nguồn mở khác.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Skillshare cleanly partitions system-wide resources (Global Mode at <code>~/.config/skillshare/config.yaml</code>) from isolated repository policies (Project Mode at <code>.skillshare/config.yaml</code>), ensuring sensitive enterprise MCP connections remain scoped strictly to designated workspaces.</p>
+      </div>
+
+      <h2 id="install-skillshare-skill"><span data-language="vi">Cài đặt kỹ năng Skillshare từ VAS</span><span data-language="en" hidden>Install Skillshare skill from VAS</span></h2>
+      <div data-language="vi">
+        <p>Trang bị cẩm nang vận hành Skillshare cho AI agent của bạn:</p>
+        <pre><code># Cài đặt cho OpenAI Codex hoặc Antigravity vào dự án đích
+./vas install skillshare \
+  --target workspace --mode copy \
+  --dest "/path/to/my-project/.agents/skills"
+
+# Cài đặt cho Claude Code
+./vas install skillshare \
+  --target claude --mode copy \
+  --dest "/path/to/my-project/.claude/skills"</code></pre>
+      </div>
+      <div data-language="en" hidden>
+        <p>Equip your coding agent with the authoritative Skillshare management playbook:</p>
+        <pre><code># Install for OpenAI Codex or Antigravity into your target project
+./vas install skillshare \
+  --target workspace --mode copy \
+  --dest "/path/to/my-project/.agents/skills"
+
+# Install for Claude Code
+./vas install skillshare \
+  --target claude --mode copy \
+  --dest "/path/to/my-project/.claude/skills"</code></pre>
+      </div>
+    </article>
+
+    <aside class="guide-companion" aria-label="Skill liên quan">
+      <p class="guide-eyebrow"><span data-language="vi">Đồng bộ Agent</span><span data-language="en" hidden>Agent synchronization</span></p>
+      <h2><a data-catalog-skill="skillshare" href="../../?lang=vi&amp;skill=skillshare&amp;agent=codex">skillshare</a></h2>
+      <p><span data-language="vi">Quản lý kỹ năng, agent personas, cấu hình MCP và ghi chú bộ nhớ chia sẻ xuyên suốt các công cụ AI coding bằng Skillshare CLI.</span><span data-language="en" hidden>Manage skills, agents, extras, hooks, plugins, and MCP connections with the Skillshare CLI across AI coding tools.</span></p>
+      <a class="button primary" data-catalog-skill="skillshare" href="../../?lang=vi&amp;skill=skillshare&amp;agent=codex"><span data-language="vi">Xem skill và cài đặt →</span><span data-language="en" hidden>Read skill and install →</span></a>
+      <a class="text-link" href="#skillshare-architecture"><span data-language="vi">Xem sơ đồ điều phối Skillshare ↑</span><span data-language="en" hidden>Jump to Skillshare architecture ↑</span></a>
+    </aside>
+  </div>
+
+  <section class="guide-related" aria-labelledby="related-title">
+    <h2 id="related-title"><span data-language="vi">Đọc tiếp</span><span data-language="en" hidden>Read next</span></h2>
+    <div class="guide-related-links">
+      <a href="../opendesign-khong-gian-thiet-ke-ai-agent/" data-guide-link><span data-language="vi">OpenDesign: Không gian làm việc thiết kế cộng tác cho AI Coding Agent</span><span data-language="en" hidden>OpenDesign: The Collaborative AI Design Agent Workspace</span></a>
+      <a href="../10-anthropic-agent-skills-quan-trong-nhat/" data-guide-link><span data-language="vi">6 skill Anthropic và 4 runbook VAS cho tài liệu, UI và MCP</span><span data-language="en" hidden>6 Anthropic Skills and 4 VAS Runbooks for Documents, UI, and MCP</span></a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body>
+</html>
