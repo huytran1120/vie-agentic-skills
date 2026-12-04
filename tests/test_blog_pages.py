@@ -65,6 +65,7 @@ SLUGS = (
     "ve-so-do-kien-truc-mermaid-va-c4-model-voi-ai-agent",
     "dong-bo-va-chia-se-skill-agent-voi-skillshare",
     "top-ai-agent-skills-cho-thiet-ke-ui-ux-chuyen-nghiep",
+    "kiem-thu-bao-mat-va-bo-nho-dai-han-cho-ai-agent",
 )
 LINKED_SKILLS = {
     "webapp-testing",
