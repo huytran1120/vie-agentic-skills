@@ -48,7 +48,7 @@ class TestMotionBlenderBatch(unittest.TestCase):
     def test_catalog_counts_and_all_five_manifests(self):
         categories = {s.get("category", "general") for s in self.index}
         self.assertEqual(len(categories), 119)
-        self.assertEqual(len(self.index), 5595)
+        self.assertEqual(len(self.index), 5614)
 
         total_new = 0
         for rel_manifest, repo, rev, lic, count, credit_key, sample_id in MANIFEST_SPECS:

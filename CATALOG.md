@@ -1,6 +1,6 @@
 # Vie Agentic Skill (VAS) - Catalog
 
-Tổng hợp **5,595** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
+Tổng hợp **5,614** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
 
 | Danh mục | Số lượng | Lệnh cài đặt nhanh |
 | :--- | :---: | :--- |
@@ -49,7 +49,7 @@ Tổng hợp **5,595** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **database-processing** | 6 skills | `./vas install --category database-processing --target codex` |
 | **databases** | 3 skills | `./vas install --category databases --target codex` |
 | **debugging** | 4 skills | `./vas install --category debugging --target codex` |
-| **design** | 247 skills | `./vas install --category design --target codex` |
+| **design** | 263 skills | `./vas install --category design --target codex` |
 | **design-it** | 48 skills | `./vas install --category design-it --target codex` |
 | **developer-tools** | 15 skills | `./vas install --category developer-tools --target codex` |
 | **development** | 318 skills | `./vas install --category development --target codex` |
@@ -83,7 +83,7 @@ Tổng hợp **5,595** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **memory** | 7 skills | `./vas install --category memory --target codex` |
 | **meta** | 38 skills | `./vas install --category meta --target codex` |
 | **ml-ops** | 1 skills | `./vas install --category ml-ops --target codex` |
-| **mobile** | 75 skills | `./vas install --category mobile --target codex` |
+| **mobile** | 78 skills | `./vas install --category mobile --target codex` |
 | **monopoly** | 4 skills | `./vas install --category monopoly --target codex` |
 | **office-productivity** | 1 skills | `./vas install --category office-productivity --target codex` |
 | **operations** | 14 skills | `./vas install --category operations --target codex` |
@@ -1926,7 +1926,7 @@ Tổng hợp **5,595** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `logic-locate` | `safe` | Locate the root cause of a CONFIRMED failure via backward-then-forward semi-f... |
 | `phase-gated-debugging` | `safe` | Use when debugging any bug. Enforces a 5-phase protocol where code edits are ... |
 
-### DESIGN (247 skills)
+### DESIGN (263 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -1951,11 +1951,16 @@ Tổng hợp **5,595** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `agency-visual-storyteller` | `safe` | Expert visual communication specialist focused on creating compelling visual ... |
 | `agency-whimsy-injector` | `safe` | Expert creative specialist focused on adding personality, delight, and playfu... |
 | `agent-reels` | `critical` | Find animation and video references on 1human, consult a human-agent shared l... |
+| `animate` | `safe` | Build an animation from scratch, making the decisions in the order that deter... |
+| `animation-performance` | `safe` | Keep web animations inside the frame budget — animate composite-only properti... |
+| `animation-vocabulary` | `safe` | Reverse-lookup glossary that turns a vague description of a web animation or ... |
 | `anti-slop` | `safe` | Shared rules that keep the agent's work from reading as generic AI output, ro... |
 | `anti-slop-copy` | `safe` | Writes and reviews website, marketing and product copy, including interface t... |
 | `anti-slop-ui` | `safe` | Keeps websites and app screens from looking template-built while making them ... |
 | `antigravity-design-expert` | `safe` | Core UI/UX engineering skill for building highly interactive, spatial, weight... |
 | `apple-design` | `safe` | Reviews and improves iOS, macOS, and cross-platform UI/UX designs using Apple... |
+| `ask-emil` | `safe` | Ask which skill or flow fits your situation. A router over the skills in this... |
+| `ask-sonner` | `safe` | Guide to Sonner, the React toast library — install and wire up the Toaster, p... |
 | `awesome-design-md` | `safe` | Use design-system examples from VoltAgent's awesome-design-md to write an ori... |
 | `awesome-frontend-design` | `safe` | Entry point for building distinctive, production-grade frontends (UI/UX, layo... |
 | `baseline-ui` | `critical` | Quickly deslop UI code by fixing spacing, hierarchy, typography, and small la... |
@@ -1963,7 +1968,9 @@ Tổng hợp **5,595** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `blender-mcp` | `safe` | Connect Blender 3D to any LLM via Model Context Protocol (MCP) for prompt-dri... |
 | `bold-designs` | `safe` | Make AI-generated frontends distinctive instead of generic: bold-over-safe ch... |
 | `bold-launch` | `safe` | Apply the Bold Launch design system. A saturated launch canvas with oversized... |
+| `break-ui` | `safe` | Try to break a piece of UI by feeding it worst-case data — long names, unbrea... |
 | `canva-automation` | `critical` | Automate Canva tasks via Rube MCP (Composio): designs, exports, folders, bran... |
+| `choreograph` | `safe` | Coordinate several elements that animate together — decide what moves, in wha... |
 | `color-system` | `safe` | Builds and audits a product's color system: notation and OKLCH, converting co... |
 | `design-artifact` | `safe` | Design principles and creative direction for building HTML artifacts — pages,... |
 | `design-md` | `safe` | Analyze Stitch projects and synthesize a semantic design system into DESIGN.m... |
@@ -1979,7 +1986,9 @@ Tổng hợp **5,595** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `favicon` | `critical` | Generate favicons from a source image |
 | `figma-automation` | `critical` | Automate Figma tasks via Rube MCP (Composio): files, components, design token... |
 | `figma-designer` | `safe` | Design inside Figma the way this designer does: real variables, text styles, ... |
+| `find-animation-opportunities` | `safe` | Search a codebase or UI for places that don't animate but should, and reject ... |
 | `finesse-ui` | `safe` | Build and refine high-craft web interfaces: brand sites, product dashboards a... |
+| `fix-layout-shift` | `safe` | Find and fix every layout shift in an app — content that jumps when fonts, im... |
 | `free-design-resources` | `safe` | Design resource register: resource and provider, licence type, commercial-use... |
 | `frontend-accessibility-standard` | `safe` | Use this skill to verify semantic markup, keyboard behavior, focus states, la... |
 | `frontend-atlas` | `safe` | Verified 2026 implementation cookbook for Awwwards-grade front ends (474 reci... |
@@ -2130,25 +2139,32 @@ Tổng hợp **5,595** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `gas-design-type-pairing` | `safe` | Use for /gas-design-type-pairing. Use when selecting typefaces for a product ... |
 | `gas-design-type-scale` | `safe` | Use for /gas-design-type-scale. Use when defining a typographic scale (sizes,... |
 | `gas-design-visual-hierarchy` | `safe` | Use for /gas-design-visual-hierarchy. Use when a screen feels flat or busy an... |
+| `gestures` | `safe` | Build drag, swipe, and sheet interactions that track the finger 1:1 and stay ... |
 | `html` | `safe` | Create or redesign self-contained single-file HTML artifacts with a visual di... |
 | `html-diagram` | `safe` | Direct-invocation specialist for self-contained HTML diagrams whose layout, n... |
 | `html-plan` | `safe` | Direct-invocation specialist for clear, self-contained HTML plans that preser... |
 | `html-prototype` | `safe` | Direct-invocation specialist for polished, responsive, self-contained HTML mo... |
 | `html-wireframe` | `safe` | Direct-invocation specialist for low-fidelity, self-contained HTML wireframes... |
+| `improve-animations` | `safe` | Survey a codebase's animation and motion code as a senior motion advisor, the... |
 | `landing-page-design` | `safe` | Complete system for building high converting landing pages: intake questions,... |
 | `landing-page-ui` | `safe` | Builds a product's marketing website so it reads as one designed piece: its o... |
+| `learn-taste` | `safe` | Turn a session's design corrections into rules, with their why, in DESIGN.md,... |
 | `logo-to-stickers` | `safe` | Turn a brand mark or existing IP into consistent, playful paper stickers with... |
 | `lookdev` | `safe` | Human-in-the-loop web studio to tune AI-generated output by eye. Stand up a l... |
 | `lookdev-auto` | `safe` | Automated visual tuning: a vision or video model rates rendered variants in a... |
 | `loss-aversion-designer` | `safe` | Compare gain and loss framing and describe credible costs of inaction when an... |
+| `make-interfaces-feel-better` | `safe` | No description available |
 | `modern-css` | `safe` | Writes and reviews modern CSS and HTML with sourced guidance and browser supp... |
 | `motion-prompt` | `safe` | Vocabulary of 192 named visual effects (#001-#192) across motion graphics, ca... |
 | `narrative-pitch` | `safe` | Apply the Narrative Pitch design system. A bold narrative deck with poster-sc... |
 | `one-pager` | `safe` | Make a one-pager: one HTML page that shares an idea with teammates early, or ... |
 | `penpot` | `safe` | Integrate Penpot (the open-source Figma alternative) with AI agents via the o... |
 | `penpot-mcp` | `safe` | Integrate Penpot (the open-source Figma alternative) with AI agents via the o... |
+| `pick-ui-library` | `safe` | Pick the library for a frontend task from a curated list — primitives, toasts... |
 | `qrx` | `critical` | Make branded, print-ready art QR codes to validate before use with QRX (qrx.c... |
 | `rayden-use` | `safe` | Build and maintain Rayden UI components and screens in Figma via Figma MCP wi... |
+| `react-view-transitions` | `safe` | Guide for implementing smooth, native-feeling animations using React's View T... |
+| `remove-animations` | `safe` | Find the animations an interface doesn't need and remove them — motion on key... |
 | `social-canvas` | `safe` | Apply the Social Canvas design system. An immersive, image-led mobile journal... |
 | `stitch-ui-design` | `safe` | Expert guidance for crafting effective prompts in Google Stitch, the AI-power... |
 | `store-screenshots` | `low` | Plans, writes and designs App Store and Google Play screenshots that explain ... |
@@ -4716,7 +4732,7 @@ Tổng hợp **5,595** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | :--- | :---: | :--- |
 | `remote-gpu-trainer` | `critical` | Deploy, monitor, and debug long GPU jobs on RENTED/remote instances (AutoDL, ... |
 
-### MOBILE (75 skills)
+### MOBILE (78 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -4729,6 +4745,7 @@ Tổng hợp **5,595** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `android-jetpack-compose-expert` | `safe` | Expert guidance for building modern Android UIs with Jetpack Compose, coverin... |
 | `android-permissions-security` | `unknown` | Audits, detects gaps, and remediates Android permissions and IPC component se... |
 | `android-profiler` | `unknown` | Records and analyzes Android performance data and diagnoses performance bottl... |
+| `animate-expo` | `safe` | Build animations in React Native and Expo, making the decisions in the order ... |
 | `anr-audit-and-fix` | `unknown` | Audits Android codebases for ANR risks and diagnoses ANR stack dumps. Use thi... |
 | `appfunctions` | `unknown` | Analyzes Android apps to find user workflows to expose as AppFunctions, such ... |
 | `appium-skill` | `critical` | Generates production-grade Appium mobile automation scripts for Android and i... |
@@ -4774,6 +4791,7 @@ Tổng hợp **5,595** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `mlkit-agent-api` | `unknown` | Builds autonomous on-device agentic workflows in Android apps using the ML Ki... |
 | `mobile-design` | `critical` | Design and review iOS, Android, React Native or Flutter interfaces for touch,... |
 | `mobile-developer` | `critical` | Develop React Native, Flutter, or native mobile apps with modern architecture... |
+| `mobile-native` | `safe` | Make a web app feel native on a phone — the small CSS and meta-tag fixes that... |
 | `mobile-reverse` | `offensive` | Authorized Android/iOS application reverse engineering and security testing: ... |
 | `mobile-security-coder` | `critical` | Expert in secure mobile coding practices specializing in input validation, We... |
 | `navigation-3` | `unknown` | Learn how to install and migrate to Jetpack Navigation 3, and how to implemen... |
@@ -4795,6 +4813,7 @@ Tổng hợp **5,595** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `verified-email` | `unknown` | Provides a complete workflow for implementing verified email retrieval on And... |
 | `wear-compose-m3` | `unknown` | Guidance for Wear OS Compose Material3 (Wear Compose Material 3 / Wear Compos... |
 | `wear-widgets` | `unknown` | Create, migrate, update, and verify Wear OS widgets using Glance Wear and Rem... |
+| `write-swift` | `safe` | How to write modern Swift well — modeling with value types, Swift 6 data-race... |
 
 ### MONOPOLY (4 skills)
 

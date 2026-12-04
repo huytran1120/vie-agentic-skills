@@ -11819,6 +11819,46 @@
     "source_path": "skills/anidoodle"
   },
   {
+    "id": "animate",
+    "canonical_id": "animate",
+    "name": "animate",
+    "path": "skills/animate",
+    "description": "Build an animation from scratch, making the decisions in the order that determines whether it feels right — should it animate at all, what purpose, which tool, which properties, which curve and duration, how it interrupts, how it exits. Writes the implementation. Use when asked to animate something, add motion, make a component feel alive, or build a transition. For critiquing existing motion use review-animations; for auditing a whole codebase use improve-animations.",
+    "category": "design",
+    "tags": [
+      "animation",
+      "design",
+      "ui",
+      "frontend",
+      "interaction"
+    ],
+    "risk": "safe",
+    "author": "Emil Kowalski",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/emilkowalski/skills"
+  },
+  {
+    "id": "animate-expo",
+    "canonical_id": "animate-expo",
+    "name": "animate-expo",
+    "path": "skills/animate-expo",
+    "description": "Build animations in React Native and Expo, making the decisions in the order that determines whether they feel right — should it animate, which thread it runs on, which properties, spring or timing, how the gesture hands off, how it degrades. Writes the implementation with Reanimated, Gesture Handler, Expo Router and expo-haptics. Use when animating anything in an Expo app, adding gestures, sheets, screen transitions, press feedback or haptics, or fixing motion that stutters on device. For web animation use `animate`.",
+    "category": "mobile",
+    "tags": [
+      "animation",
+      "design",
+      "ui",
+      "frontend",
+      "interaction"
+    ],
+    "risk": "safe",
+    "author": "Emil Kowalski",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/emilkowalski/skills"
+  },
+  {
     "id": "animate-procedural-birds",
     "canonical_id": "animate-procedural-birds",
     "name": "animate-procedural-birds",
@@ -11906,6 +11946,26 @@
     "source_repo": "https://github.com/SDF-01/GloriousAgentSkills"
   },
   {
+    "id": "animation-performance",
+    "canonical_id": "animation-performance",
+    "name": "animation-performance",
+    "path": "skills/animation-performance",
+    "description": "Keep web animations inside the frame budget — animate composite-only properties, keep motion off the main thread when the page is busy, and find the cause when an animation drops frames. Use when an animation is janky, choppy, stutters, or drops frames; when choosing which property to animate; when deciding between CSS and JS animation on performance grounds; or when reaching for `will-change` or GPU layers. For choosing easing, duration, or whether to animate at all use animate; for reviewing motion as a whole use review-animations.",
+    "category": "design",
+    "tags": [
+      "animation",
+      "design",
+      "ui",
+      "frontend",
+      "interaction"
+    ],
+    "risk": "safe",
+    "author": "Emil Kowalski",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/emilkowalski/skills"
+  },
+  {
     "id": "animation-systems",
     "canonical_id": "animation-systems",
     "name": "animation-systems",
@@ -11918,6 +11978,26 @@
     "license": "MIT",
     "source": "upstream",
     "source_repo": "https://github.com/SDF-01/GloriousAgentSkills"
+  },
+  {
+    "id": "animation-vocabulary",
+    "canonical_id": "animation-vocabulary",
+    "name": "animation-vocabulary",
+    "path": "skills/animation-vocabulary",
+    "description": "Reverse-lookup glossary that turns a vague description of a web animation or motion effect into its exact term (\"the bouncy thing when a popover opens\" → Pop in; \"the iOS rubber-band scroll\" → Rubber-banding). Use when the user asks \"what's it called when…\", or describes a motion effect without knowing its name and wants the right word to prompt an AI or designer with. For naming an effect, not designing or building one.",
+    "category": "design",
+    "tags": [
+      "animation",
+      "design",
+      "ui",
+      "frontend",
+      "interaction"
+    ],
+    "risk": "safe",
+    "author": "Emil Kowalski",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/emilkowalski/skills"
   },
   {
     "id": "animejs-animation",
@@ -13784,6 +13864,26 @@
     "author": "cshara1"
   },
   {
+    "id": "ask-emil",
+    "canonical_id": "ask-emil",
+    "name": "ask-emil",
+    "path": "skills/ask-emil",
+    "description": "Ask which skill or flow fits your situation. A router over the skills in this repo.",
+    "category": "design",
+    "tags": [
+      "animation",
+      "design",
+      "ui",
+      "frontend",
+      "interaction"
+    ],
+    "risk": "safe",
+    "author": "Emil Kowalski",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/emilkowalski/skills"
+  },
+  {
     "id": "ask-human-expert",
     "canonical_id": "ask-human-expert",
     "name": "ask-human-expert",
@@ -13855,6 +13955,26 @@
     ],
     "risk": "safe",
     "source": "community"
+  },
+  {
+    "id": "ask-sonner",
+    "canonical_id": "ask-sonner",
+    "name": "ask-sonner",
+    "path": "skills/ask-sonner",
+    "description": "Guide to Sonner, the React toast library — install and wire up the Toaster, pick the right toast() call, promise and loading toasts, updating, dismissing and persisting toasts, styling, theming and icons, positioning and multiple toasters. Use when working with Sonner or troubleshooting it — toasts that don't appear, appear twice, lose their styles, ignore Tailwind classes, sit behind a modal, or don't follow dark mode.",
+    "category": "design",
+    "tags": [
+      "animation",
+      "design",
+      "ui",
+      "frontend",
+      "interaction"
+    ],
+    "risk": "safe",
+    "author": "Emil Kowalski",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/emilkowalski/skills"
   },
   {
     "id": "assay",
@@ -21911,6 +22031,26 @@
     "author": "twoicewoo"
   },
   {
+    "id": "break-ui",
+    "canonical_id": "break-ui",
+    "name": "break-ui",
+    "path": "skills/break-ui",
+    "description": "Try to break a piece of UI by feeding it worst-case data — long names, unbreakable emails, one-letter names, missing fields, huge counts, zero items, long labels, non-Latin text, emoji, extreme numbers — then render it behind a \"Demo data / Worst case\" toggle and report everything that broke, with the fix for each. Use when the user asks to stress-test, break, or find edge cases in a component or screen, or to \"try the worst case\". For visual design critique use emil-design-eng; for motion use review-animations.",
+    "category": "design",
+    "tags": [
+      "animation",
+      "design",
+      "ui",
+      "frontend",
+      "interaction"
+    ],
+    "risk": "safe",
+    "author": "Emil Kowalski",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/emilkowalski/skills"
+  },
+  {
     "id": "brenda-database",
     "canonical_id": "brenda-database",
     "name": "brenda-database",
@@ -24567,6 +24707,26 @@
     "license": "MIT",
     "license_source": "https://github.com/getchordlabs/chord/blob/main/LICENSE",
     "author": "Chord"
+  },
+  {
+    "id": "choreograph",
+    "canonical_id": "choreograph",
+    "name": "choreograph",
+    "path": "skills/choreograph",
+    "description": "Coordinate several elements that animate together — decide what moves, in what order, how much they overlap, and what stays still — so a group reads as one intentional motion instead of a pile of separate animations. Use when building or fixing a staggered list, a hero entrance, a view swap inside a container, a multi-step flow, an element leaving while its siblings close the gap, a morph between rich states, or any interaction with several moving parts (icon + background + lines, panel + content, items flying into a target). Triggers on — stagger, sequence, choreography, \"one after another\", crossfade, AnimatePresence mode, hero entrance, multi-step, useAnimate, \"feels mechanical\", \"too much going on\", \"feels slow to open\".",
+    "category": "design",
+    "tags": [
+      "animation",
+      "design",
+      "ui",
+      "frontend",
+      "interaction"
+    ],
+    "risk": "safe",
+    "author": "Emil Kowalski",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/emilkowalski/skills"
   },
   {
     "id": "chrome-devtools",
@@ -38178,6 +38338,26 @@
     "author": "HEOJUNFO"
   },
   {
+    "id": "find-animation-opportunities",
+    "canonical_id": "find-animation-opportunities",
+    "name": "find-animation-opportunities",
+    "path": "skills/find-animation-opportunities",
+    "description": "Search a codebase or UI for places that don't animate but should, and reject everything that shouldn't. Read-only; it proposes motion with exact values, it does not implement it. Use when the user asks \"what could be animated here?\" or wants to \"make this feel more alive\". For fixing existing animations, use improve-animations or review-animations instead.",
+    "category": "design",
+    "tags": [
+      "animation",
+      "design",
+      "ui",
+      "frontend",
+      "interaction"
+    ],
+    "risk": "safe",
+    "author": "Emil Kowalski",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/emilkowalski/skills"
+  },
+  {
     "id": "find-bugs",
     "canonical_id": "find-bugs",
     "name": "find-bugs",
@@ -38701,6 +38881,26 @@
     "license": "MIT",
     "source": "upstream",
     "source_repo": "https://github.com/SDF-01/GloriousAgentSkills"
+  },
+  {
+    "id": "fix-layout-shift",
+    "canonical_id": "fix-layout-shift",
+    "name": "fix-layout-shift",
+    "path": "skills/fix-layout-shift",
+    "description": "Find and fix every layout shift in an app — content that jumps when fonts, images, or data arrive, buttons that move right before you click them, text that changes width when a number updates, and shifts that happen after interaction, not just on load. Loads every page on a slow connection with the cache disabled at mobile and desktop widths, records each shift with the elements that moved, fixes the cause instead of the symptom, and records a before/after video of every fix. Use when asked to find, audit, or fix layout shift, CLS, jumping or jumpy content, janky loading, \"the button moved when I clicked\", or flicker on load. For motion that feels wrong use review-animations; for dropped frames use animation-performance.",
+    "category": "design",
+    "tags": [
+      "animation",
+      "design",
+      "ui",
+      "frontend",
+      "interaction"
+    ],
+    "risk": "safe",
+    "author": "Emil Kowalski",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/emilkowalski/skills"
   },
   {
     "id": "fix-review",
@@ -47764,6 +47964,26 @@
     "source_repo": "https://github.com/SDF-01/GloriousAgentSkills"
   },
   {
+    "id": "gestures",
+    "canonical_id": "gestures",
+    "name": "gestures",
+    "path": "skills/gestures",
+    "description": "Build drag, swipe, and sheet interactions that track the finger 1:1 and stay interruptible. Use when building or fixing anything the user drags, swipes, flings, holds, or dismisses with a gesture — drawers, sheets, swipe-to-dismiss toasts and cards, drag-to-reorder, pull-to-refresh, hold-to-confirm — or when a gesture feels laggy, disconnected from the finger, jumps on release, or can't be caught mid-animation. Triggers on — gesture, drag, swipe, fling, sheet, snap points, Base UI Drawer, Vaul, Motion drag props, rubber-band, pull to refresh, hold to delete, touch-action, \"doesn't follow my finger\", \"jumps when I let go\", \"can't grab it mid-animation\".",
+    "category": "design",
+    "tags": [
+      "animation",
+      "design",
+      "ui",
+      "frontend",
+      "interaction"
+    ],
+    "risk": "safe",
+    "author": "Emil Kowalski",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/emilkowalski/skills"
+  },
+  {
     "id": "get-available-resources",
     "canonical_id": "get-available-resources",
     "name": "get-available-resources",
@@ -55687,6 +55907,26 @@
     "source_repo": "https://github.com/SDF-01/GloriousAgentSkills"
   },
   {
+    "id": "improve-animations",
+    "canonical_id": "improve-animations",
+    "name": "improve-animations",
+    "path": "skills/improve-animations",
+    "description": "Survey a codebase's animation and motion code as a senior motion advisor, then produce a prioritized audit and self-contained implementation plans for other agents (or cheaper models) to execute. Read-only on source code — it plans improvements, it does not apply them. Use when the user asks to \"improve the animations\", \"audit the motion\", \"make this app feel better\", or wants a roadmap of animation fixes rather than a review of a single diff.",
+    "category": "design",
+    "tags": [
+      "animation",
+      "design",
+      "ui",
+      "frontend",
+      "interaction"
+    ],
+    "risk": "safe",
+    "author": "Emil Kowalski",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/emilkowalski/skills"
+  },
+  {
     "id": "improve-codebase-architecture",
     "canonical_id": "improve-codebase-architecture",
     "name": "improve-codebase-architecture",
@@ -58448,6 +58688,26 @@
     "author": "DAIR.AI"
   },
   {
+    "id": "learn-taste",
+    "canonical_id": "learn-taste",
+    "name": "learn-taste",
+    "path": "skills/learn-taste",
+    "description": "Turn a session's design corrections into rules, with their why, in DESIGN.md, a project skill, or a lint check.",
+    "category": "design",
+    "tags": [
+      "animation",
+      "design",
+      "ui",
+      "frontend",
+      "interaction"
+    ],
+    "risk": "safe",
+    "author": "Emil Kowalski",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/emilkowalski/skills"
+  },
+  {
     "id": "learning-career-development",
     "canonical_id": "learning-career-development",
     "name": "learning-career-development",
@@ -60693,6 +60953,28 @@
     ],
     "risk": "critical",
     "source": "community"
+  },
+  {
+    "id": "make-interfaces-feel-better",
+    "canonical_id": "make-interfaces-feel-better",
+    "name": "make-interfaces-feel-better",
+    "path": "skills/make-interfaces-feel-better",
+    "description": "No description available",
+    "category": "design",
+    "tags": [
+      "ui",
+      "polish",
+      "design",
+      "micro-interactions",
+      "animations",
+      "typography",
+      "shadows"
+    ],
+    "risk": "safe",
+    "author": "Jakub Krehel",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/jakubkrehel/make-interfaces-feel-better"
   },
   {
     "id": "makepad-2-0-animation",
@@ -63509,6 +63791,26 @@
     "author": "SDF-01",
     "license": "MIT",
     "source_repo": "https://github.com/SDF-01/GloriousAgentSkills"
+  },
+  {
+    "id": "mobile-native",
+    "canonical_id": "mobile-native",
+    "name": "mobile-native",
+    "path": "skills/mobile-native",
+    "description": "Make a web app feel native on a phone — the small CSS and meta-tag fixes that separate \"a website in a browser\" from something that feels installed. Covers sticky hover states, tap highlight flashes, the 100vh bug, inputs that zoom the page, laggy taps, pull-to-refresh hijacking scroll, content under the notch, long-press selecting button text, carousels that scroll the wrong way, mismatched status bars, and the rule that you test on real hardware. Use when a web app is being built for or reviewed on mobile, when something \"works in Chrome but feels wrong on my phone\", when building a PWA, a bottom sheet, a carousel, a full-screen layout, or any touch interaction. For motion itself use animate; for React Native use animate-expo.",
+    "category": "mobile",
+    "tags": [
+      "animation",
+      "design",
+      "ui",
+      "frontend",
+      "interaction"
+    ],
+    "risk": "safe",
+    "author": "Emil Kowalski",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/emilkowalski/skills"
   },
   {
     "id": "mobile-reverse",
@@ -70252,6 +70554,26 @@
     "author": "davidondrej"
   },
   {
+    "id": "pick-ui-library",
+    "canonical_id": "pick-ui-library",
+    "name": "pick-ui-library",
+    "path": "skills/pick-ui-library",
+    "description": "Pick the library for a frontend task from a curated list — primitives, toasts, drawers, command menus, OTP, numbers, charts, virtualization, drag and drop, state, styling.",
+    "category": "design",
+    "tags": [
+      "animation",
+      "design",
+      "ui",
+      "frontend",
+      "interaction"
+    ],
+    "risk": "safe",
+    "author": "Emil Kowalski",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/emilkowalski/skills"
+  },
+  {
     "id": "pilot-protocol",
     "canonical_id": "pilot-protocol",
     "name": "pilot-protocol",
@@ -74792,6 +75114,27 @@
     "source_repo": "https://github.com/SDF-01/GloriousAgentSkills"
   },
   {
+    "id": "react-view-transitions",
+    "canonical_id": "react-view-transitions",
+    "name": "react-view-transitions",
+    "path": "skills/react-view-transitions",
+    "description": "Guide for implementing smooth, native-feeling animations using React's View Transition API (`<ViewTransition>` component, `addTransitionType`, and CSS view transition pseudo-elements). Use this skill whenever the user wants to add page transitions, animate route changes, create shared element animations, animate enter/exit of components, animate list reorder, implement directional (forward/back) navigation animations, or integrate view transitions in Next.js. Also use when the user mentions view transitions, `startViewTransition`, `ViewTransition`, transition types, or asks about animating between UI states in React without third-party animation libraries.",
+    "category": "design",
+    "tags": [
+      "react",
+      "nextjs",
+      "view-transitions",
+      "animations",
+      "css",
+      "ui"
+    ],
+    "risk": "safe",
+    "author": "Vercel",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/vercel-labs/agent-skills"
+  },
+  {
     "id": "react-vite-dashboard",
     "canonical_id": "react-vite-dashboard",
     "name": "react-vite-dashboard",
@@ -75592,6 +75935,26 @@
     "category": "general",
     "tags": [],
     "risk": "safe"
+  },
+  {
+    "id": "remove-animations",
+    "canonical_id": "remove-animations",
+    "name": "remove-animations",
+    "path": "skills/remove-animations",
+    "description": "Find the animations an interface doesn't need and remove them — motion on keyboard actions, high-frequency surfaces, functional data, and decoration with no purpose — then clean up what they leave behind. Edits code, but only to subtract; it never adds or retunes motion. Use when the user says the app \"feels slow\", \"has too much animation\", \"feels over-animated\", wants to \"tone down the motion\", or asks what animations to remove. For finding places that should animate, use find-animation-opportunities; for fixing animations that should stay, use improve-animations or review-animations.",
+    "category": "design",
+    "tags": [
+      "animation",
+      "design",
+      "ui",
+      "frontend",
+      "interaction"
+    ],
+    "risk": "safe",
+    "author": "Emil Kowalski",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/emilkowalski/skills"
   },
   {
     "id": "render-automation",
@@ -96624,6 +96987,26 @@
     "license": "MIT",
     "source": "upstream",
     "source_repo": "https://github.com/SDF-01/GloriousAgentSkills"
+  },
+  {
+    "id": "write-swift",
+    "canonical_id": "write-swift",
+    "name": "write-swift",
+    "path": "skills/write-swift",
+    "description": "How to write modern Swift well — modeling with value types, Swift 6 data-race safety and approachable concurrency (@concurrent, main-actor-by-default, actors, task groups), protocols and generics (some vs any), API design, performance and ARC, Swift Testing, macros, and the modern language features agents don't know about yet. Use when writing, reviewing, or migrating Swift, or when a concurrency error, a hang, a data race, a retain cycle, or a performance problem needs fixing.",
+    "category": "mobile",
+    "tags": [
+      "animation",
+      "design",
+      "ui",
+      "frontend",
+      "interaction"
+    ],
+    "risk": "safe",
+    "author": "Emil Kowalski",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/emilkowalski/skills"
   },
   {
     "id": "writing-clearly-and-concisely",
