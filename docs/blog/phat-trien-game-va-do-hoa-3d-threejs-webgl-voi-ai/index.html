@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Phát triển Web 3D và Game Three.js hiệu năng cao cùng AI Agent: Tối ưu WebGL và Shader — VAS</title>
+  <meta name="description" content="Hướng dẫn lập trình Web 3D và phát triển game tương tác bằng Three.js cùng AI agent: Tối ưu hóa draw calls, cấu hình bộ đệm InstancedMesh, tích hợp vật lý và shader GLSL mượt mà 60 FPS.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/phat-trien-game-va-do-hoa-3d-threejs-webgl-voi-ai/">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Phát triển Web 3D và Game Three.js hiệu năng cao cùng AI Agent: Tối ưu WebGL và Shader">
+  <meta property="og:description" content="Hướng dẫn lập trình Web 3D và phát triển game tương tác bằng Three.js cùng AI agent: Tối ưu hóa draw calls, cấu hình bộ đệm InstancedMesh, tích hợp vật lý và shader GLSL mượt mà 60 FPS.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/phat-trien-game-va-do-hoa-3d-threejs-webgl-voi-ai/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Phát triển Web 3D và Game Three.js hiệu năng cao cùng AI Agent: Tối ưu WebGL và Shader">
+  <meta name="twitter:description" content="Hướng dẫn lập trình Web 3D và phát triển game tương tác bằng Three.js cùng AI agent: Tối ưu hóa draw calls, cấu hình bộ đệm InstancedMesh, tích hợp vật lý và shader GLSL mượt mà 60 FPS.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/social-preview.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Phát triển Web 3D và Game Three.js hiệu năng cao cùng AI Agent: Tối ưu WebGL và Shader","description":"Hướng dẫn lập trình Web 3D và phát triển game tương tác bằng Three.js cùng AI agent: Tối ưu hóa draw calls, cấu hình bộ đệm InstancedMesh, tích hợp vật lý và shader GLSL mượt mà 60 FPS.","url":"https://vie-agentic-skills.vercel.app/blog/phat-trien-game-va-do-hoa-3d-threejs-webgl-voi-ai/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/phat-trien-game-va-do-hoa-3d-threejs-webgl-voi-ai/","inLanguage":["vi","en"],"datePublished":"2026-12-04","dateModified":"2026-12-04","author":{"@type":"Organization","name":"Vie Agentic Skill"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/social-preview.png"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.594</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,594</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1" data-page-titles='{"vi":"Phát triển Web 3D và Game Three.js hiệu năng cao cùng AI Agent: Tối ưu WebGL và Shader — VAS","en":"High-Performance 3D Web and Three.js Game Development with AI Agents: WebGL and Shader Optimization — VAS"}' data-page-descriptions='{"vi":"Hướng dẫn lập trình Web 3D và phát triển game tương tác bằng Three.js cùng AI agent: Tối ưu hóa draw calls, cấu hình bộ đệm InstancedMesh, tích hợp vật lý và shader GLSL mượt mà 60 FPS.","en":"Guide to high-performance 3D Web and interactive game engineering with Three.js and AI agents: draw call batching via InstancedMesh, physics integration, and 60 FPS GLSL shaders."}'>
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Đồ họa 3D &amp; Game Web</span><span data-language="en" hidden>3D Graphics &amp; Web Games</span></p>
+    <h1><span data-language="vi">Phát triển Web 3D và Game Three.js hiệu năng cao cùng AI Agent: Tối ưu WebGL và Shader</span><span data-language="en" hidden>High-Performance 3D Web and Three.js Game Development with AI Agents: WebGL and Shader Optimization</span></h1>
+    <p class="guide-byline"><span data-language="vi">Biên soạn bởi Vie Agentic Skill</span><span data-language="en" hidden>Prepared by Vie Agentic Skill</span></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <p class="guide-lead" data-language="vi">Đưa trải nghiệm 3D và game tương tác lên trình duyệt là xu hướng bùng nổ của các sản phẩm công nghệ hiện đại. Tuy nhiên, thách thức lớn nhất mà lập trình viên gặp phải khi làm việc với <strong>Three.js</strong> và <strong>WebGL</strong> là hiện tượng giật lag khung hình (frame drops), quá tải lệnh vẽ (Draw Calls) và rò rỉ bộ nhớ GPU (VRAM Memory Leaks). Bộ kỹ năng đồ họa và gamedev chuyên sâu trong VAS (với hạt nhân là <code>threejs-performance</code>, <code>threejs-scene</code> và <code>threejs-physics</code>) cung cấp cho AI coding agent cẩm nang tối ưu hóa toàn diện: từ gom cụm hình học với <code>InstancedMesh</code>, cấu hình bóng đổ mềm, đến viết shader GLSL mượt mà ổn định ở tốc độ 60 khung hình/giây trên cả thiết bị di động.</p>
+      <p class="guide-lead" data-language="en" hidden>Delivering interactive 3D experiences and browser-based games has become an industry standard for cutting-edge digital products. Yet engineers building with <strong>Three.js</strong> and <strong>WebGL</strong> inevitably confront severe performance pitfalls: jagged frame drops, draw call saturation, and runaway GPU memory leaks. The specialized 3D and gamedev skill pack in VAS (centered around <code>threejs-performance</code>, <code>threejs-scene</code>, and <code>threejs-physics</code>) provides coding agents with definitive optimization playbooks: geometry instancing via <code>InstancedMesh</code>, soft shadow maps, and custom GLSL shaders locked at steady 60 FPS on mobile browsers.</p>
+
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#threejs-pipeline"><span data-language="vi">Kiến trúc tối ưu hóa vòng lặp kết xuất Three.js</span><span data-language="en" hidden>Three.js rendering loop optimization architecture</span></a></li>
+          <li><a href="#draw-call-batching"><span data-language="vi">1. Giảm thiểu Draw Calls bằng InstancedMesh</span><span data-language="en" hidden>1. Slashing draw calls using InstancedMesh</span></a></li>
+          <li><a href="#physics-integration"><span data-language="vi">2. Tích hợp động cơ vật lý Rapier mượt mà</span><span data-language="en" hidden>2. Smooth Rapier physics engine integration</span></a></li>
+          <li><a href="#memory-leak-prevention"><span data-language="vi">3. Giải phóng tài nguyên và chống rò rỉ bộ nhớ GPU</span><span data-language="en" hidden>3. GPU resource disposal and memory leak prevention</span></a></li>
+          <li><a href="#install-threejs-skills"><span data-language="vi">Cài đặt bộ kỹ năng Three.js từ VAS</span><span data-language="en" hidden>Install Three.js skills from VAS</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="threejs-pipeline"><span data-language="vi">Kiến trúc tối ưu hóa vòng lặp kết xuất Three.js</span><span data-language="en" hidden>Three.js rendering loop optimization architecture</span></h2>
+      <div data-language="vi">
+        <p>Để đạt tốc độ 60 FPS liên tục, vòng lặp kết xuất phải cân bằng tải giữa CPU (Scene Graph, Physics) và GPU (Geometry Buffers, Shaders):</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Sustaining constant 60 FPS performance requires balanced workload partitioning between CPU (Scene Graph traversal, physics ticks) and GPU (Geometry buffers, shaders):</p>
+      </div>
+
+      <div class="matrix-chart-container" style="margin: 1.5rem 0; overflow-x: auto;">
+        <svg viewBox="0 0 820 320" width="100%" height="auto" style="min-width: 680px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--surface-raised, #ffffff); border: 1px solid var(--border, #e5e0d8); border-radius: 8px;">
+          <defs>
+            <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+              <polygon points="0 0, 8 4, 0 8" fill="#64748b" />
+            </marker>
+          </defs>
+          <rect x="20" y="20" width="780" height="42" rx="6" fill="#0f172a" />
+          <text x="410" y="47" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle">CHU KỲ TỐI ƯU HÓA HIỆU NĂNG THREE.JS (60 FPS PIPELINE)</text>
+
+          <!-- Stage 1: CPU Optimization -->
+          <rect x="20" y="80" width="230" height="210" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+          <rect x="20" y="80" width="230" height="34" rx="6" fill="#0891b2" />
+          <text x="135" y="102" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">1. TỐI ƯU HÓA CPU</text>
+          <text x="35" y="135" font-size="12" font-weight="bold" fill="#0f172a">• Frustum Culling</text>
+          <text x="45" y="153" font-size="11" fill="#475569">Bỏ qua vật thể ngoài tầm nhìn</text>
+          <text x="35" y="180" font-size="12" font-weight="bold" fill="#0f172a">• Tránh tạo rác bộ nhớ (GC)</text>
+          <text x="45" y="198" font-size="11" fill="#475569">Tái sử dụng Vector3 &amp; Matrix4</text>
+          <text x="35" y="225" font-size="12" font-weight="bold" fill="#0f172a">• Tách vòng lặp vật lý</text>
+          <text x="45" y="243" font-size="11" fill="#475569">Fixed timestep 60Hz tách biệt</text>
+
+          <!-- Arrow 1 -->
+          <path d="M 255 185 L 295 185" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrowhead)" />
+
+          <!-- Stage 2: Draw Call Batching -->
+          <rect x="300" y="80" width="220" height="210" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+          <rect x="300" y="80" width="220" height="34" rx="6" fill="#7c3aed" />
+          <text x="410" y="102" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">2. GOM CỤM DRAW CALLS</text>
+          <text x="315" y="135" font-size="12" font-weight="bold" fill="#0f172a">• InstancedMesh</text>
+          <text x="325" y="153" font-size="11" fill="#475569">Vẽ hàng nghìn vật thể 1 lệnh</text>
+          <text x="315" y="180" font-size="12" font-weight="bold" fill="#0f172a">• Gộp Texture Atlas</text>
+          <text x="325" y="198" font-size="11" fill="#475569">Giảm thiểu texture binding</text>
+          <text x="315" y="225" font-size="12" font-weight="bold" fill="#0f172a">• Level of Detail (LOD)</text>
+          <text x="325" y="243" font-size="11" fill="#475569">Giảm lưới đa giác ở xa</text>
+
+          <!-- Arrow 2 -->
+          <path d="M 525 185 L 565 185" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrowhead)" />
+
+          <!-- Stage 3: GPU Shaders -->
+          <rect x="570" y="80" width="230" height="210" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+          <rect x="570" y="80" width="230" height="34" rx="6" fill="#059669" />
+          <text x="685" y="102" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">3. TỐI ƯU HÓA GPU</text>
+          <text x="585" y="135" font-size="12" font-weight="bold" fill="#0f172a">• Tối ưu Shadow Map</text>
+          <text x="595" y="153" font-size="11" fill="#475569">PCFSoftShadowMap độ phân giải vừa</text>
+          <text x="585" y="180" font-size="12" font-weight="bold" fill="#0f172a">• Custom RawShaderMaterial</text>
+          <text x="595" y="198" font-size="11" fill="#475569">Loại bỏ biến thừa trong GLSL</text>
+          <text x="585" y="225" font-size="12" font-weight="bold" fill="#0f172a">• Giới hạn Pixel Ratio</text>
+          <text x="595" y="243" font-size="11" fill="#475569">`Math.min(window.devicePixelRatio, 2)`</text>
+        </svg>
+      </div>
+
+      <h2 id="draw-call-batching"><span data-language="vi">1. Giảm thiểu Draw Calls bằng InstancedMesh</span><span data-language="en" hidden>1. Slashing draw calls using InstancedMesh</span></h2>
+      <div data-language="vi">
+        <p>Vấn đề nghẽn cổ chai phổ biến nhất trong WebGL là số lượng Draw Calls quá lớn (> 200 lệnh/khung hình). Thay vì tạo 1.000 đối tượng <code>Mesh</code> riêng biệt, kỹ năng <code>threejs-performance</code> chuyển đổi sang <code>InstancedMesh</code>, giảm từ 1.000 lệnh vẽ xuống **đúng 1 lệnh duy nhất**:</p>
+        <pre><code>import * as THREE from 'three';
+
+const count = 1000;
+const geometry = new THREE.BoxGeometry(1, 1, 1);
+const material = new THREE.MeshStandardMaterial({ color: 0x3b82f6 });
+
+// Gom toàn bộ 1.000 khối hộp vào 1 lệnh vẽ duy nhất
+const instancedMesh = new THREE.InstancedMesh(geometry, material, count);
+const dummy = new THREE.Object3D();
+
+for (let i = 0; i &lt; count; i++) {
+  dummy.position.set(Math.random() * 40 - 20, Math.random() * 40 - 20, Math.random() * 40 - 20);
+  dummy.updateMatrix();
+  instancedMesh.setMatrixAt(i, dummy.matrix);
+}
+instancedMesh.instanceMatrix.needsUpdate = true;
+scene.add(instancedMesh);</code></pre>
+      </div>
+      <div data-language="en" hidden>
+        <p>The most pervasive bottleneck in WebGL engines is draw call overhead (>200 calls/frame). Rather than spawning 1,000 independent <code>Mesh</code> instances, the <code>threejs-performance</code> playbook leverages <code>InstancedMesh</code> to collapse thousands of entities into a **single draw call**:</p>
+        <pre><code>import * as THREE from 'three';
+
+const count = 1000;
+const geometry = new THREE.BoxGeometry(1, 1, 1);
+const material = new THREE.MeshStandardMaterial({ color: 0x3b82f6 });
+
+// Batch 1,000 entities into a single draw call
+const instancedMesh = new THREE.InstancedMesh(geometry, material, count);
+const dummy = new THREE.Object3D();
+
+for (let i = 0; i &lt; count; i++) {
+  dummy.position.set(Math.random() * 40 - 20, Math.random() * 40 - 20, Math.random() * 40 - 20);
+  dummy.updateMatrix();
+  instancedMesh.setMatrixAt(i, dummy.matrix);
+}
+instancedMesh.instanceMatrix.needsUpdate = true;
+scene.add(instancedMesh);</code></pre>
+      </div>
+
+      <h2 id="physics-integration"><span data-language="vi">2. Tích hợp động cơ vật lý Rapier mượt mà</span><span data-language="en" hidden>2. Smooth Rapier physics engine integration</span></h2>
+      <div data-language="vi">
+        <p>Sử dụng kỹ năng <a data-catalog-skill="threejs-physics" href="../../?lang=vi&amp;skill=threejs-physics&amp;agent=codex">threejs-physics</a>, AI agent hướng dẫn bạn tích hợp thư viện vật lý WebAssembly <strong>Rapier3D</strong> thay vì Cannon.js cũ kỹ. Rapier chạy trên module WASM hiệu năng cao, hỗ trợ va chạm đa giác phức tạp và khớp nối cơ học không gây giật CPU.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Guided by the <a data-catalog-skill="threejs-physics" href="../../?lang=en&amp;skill=threejs-physics&amp;agent=codex">threejs-physics</a> playbook, agents configure WebAssembly-powered <strong>Rapier3D</strong> over legacy JS physics engines. Rapier runs via high-speed WASM modules, executing rigid body dynamics and complex kinematic colliders with negligible CPU overhead.</p>
+      </div>
+
+      <h2 id="memory-leak-prevention"><span data-language="vi">3. Giải phóng tài nguyên và chống rò rỉ bộ nhớ GPU</span><span data-language="en" hidden>3. GPU resource disposal and memory leak prevention</span></h2>
+      <div data-language="vi">
+        <p>JavaScript Garbage Collector không thể tự động thu hồi bộ nhớ VRAM của WebGL. Khi chuyển màn hình hoặc xóa đối tượng, bắt buộc phải giải phóng thủ công:</p>
+        <pre><code>// Hàm thu hồi bộ nhớ sạch sẽ chuẩn Three.js
+function disposeHierarchy(node) {
+  if (node.geometry) node.geometry.dispose();
+  if (node.material) {
+    if (Array.isArray(node.material)) {
+      node.material.forEach(m => disposeMaterial(m));
+    } else {
+      disposeMaterial(node.material);
+    }
+  }
+}
+function disposeMaterial(material) {
+  material.dispose();
+  for (const key of Object.keys(material)) {
+    if (material[key] &amp;&amp; typeof material[key].dispose === 'function') {
+      material[key].dispose(); // Xóa các texture maps đi kèm
+    }
+  }
+}</code></pre>
+      </div>
+      <div data-language="en" hidden>
+        <p>The JavaScript Garbage Collector cannot autonomously reclaim native GPU WebGL allocations. Unmounting scenes requires explicit disposal protocols:</p>
+        <pre><code>// Systematic Three.js disposal pattern
+function disposeHierarchy(node) {
+  if (node.geometry) node.geometry.dispose();
+  if (node.material) {
+    if (Array.isArray(node.material)) {
+      node.material.forEach(m => disposeMaterial(m));
+    } else {
+      disposeMaterial(node.material);
+    }
+  }
+}
+function disposeMaterial(material) {
+  material.dispose();
+  for (const key of Object.keys(material)) {
+    if (material[key] &amp;&amp; typeof material[key].dispose === 'function') {
+      material[key].dispose(); // Dispose bound texture maps
+    }
+  }
+}</code></pre>
+      </div>
+
+      <h2 id="install-threejs-skills"><span data-language="vi">Cài đặt bộ kỹ năng Three.js từ VAS</span><span data-language="en" hidden>Install Three.js skills from VAS</span></h2>
+      <div data-language="vi">
+        <p>Cài đặt các kỹ năng Three.js và đồ họa 3D Web vào dự án của bạn:</p>
+        <pre><code># Cài đặt cho OpenAI Codex hoặc Antigravity vào dự án đích
+./vas install threejs-performance threejs-scene threejs-physics \
+  --target workspace --mode copy \
+  --dest "/path/to/my-project/.agents/skills"
+
+# Cài đặt cho Claude Code
+./vas install threejs-performance threejs-scene threejs-physics \
+  --target claude --mode copy \
+  --dest "/path/to/my-project/.claude/skills"</code></pre>
+      </div>
+      <div data-language="en" hidden>
+        <p>Equip your coding agent with authoritative Three.js performance playbooks:</p>
+        <pre><code># Install for OpenAI Codex or Antigravity into your target project
+./vas install threejs-performance threejs-scene threejs-physics \
+  --target workspace --mode copy \
+  --dest "/path/to/my-project/.agents/skills"
+
+# Install for Claude Code
+./vas install threejs-performance threejs-scene threejs-physics \
+  --target claude --mode copy \
+  --dest "/path/to/my-project/.claude/skills"</code></pre>
+      </div>
+    </article>
+
+    <aside class="guide-companion" aria-label="Skill liên quan">
+      <p class="guide-eyebrow"><span data-language="vi">Hiệu năng 3D</span><span data-language="en" hidden>3D performance</span></p>
+      <h2><a data-catalog-skill="threejs-performance" href="../../?lang=vi&amp;skill=threejs-performance&amp;agent=codex">threejs-performance</a></h2>
+      <p><span data-language="vi">Hướng dẫn tối ưu hóa vòng lặp kết xuất Three.js, giảm thiểu Draw Calls bằng InstancedMesh và giải phóng bộ nhớ GPU sạch sẽ.</span><span data-language="en" hidden>Optimization playbook for Three.js rendering loops, InstancedMesh draw call batching, and GPU disposal.</span></p>
+      <a class="button primary" data-catalog-skill="threejs-performance" href="../../?lang=vi&amp;skill=threejs-performance&amp;agent=codex"><span data-language="vi">Xem skill và cài đặt →</span><span data-language="en" hidden>Read skill and install →</span></a>
+      <a class="text-link" href="#threejs-pipeline"><span data-language="vi">Xem sơ đồ chu kỳ kết xuất 3D ↑</span><span data-language="en" hidden>Jump to 3D rendering pipeline ↑</span></a>
+    </aside>
+  </div>
+
+  <section class="guide-related" aria-labelledby="related-title">
+    <h2 id="related-title"><span data-language="vi">Đọc tiếp</span><span data-language="en" hidden>Read next</span></h2>
+    <div class="guide-related-links">
+      <a href="../opendesign-khong-gian-thiet-ke-ai-agent/" data-guide-link><span data-language="vi">OpenDesign: Không gian làm việc thiết kế cộng tác cho AI Coding Agent</span><span data-language="en" hidden>OpenDesign: The Collaborative AI Design Agent Workspace</span></a>
+      <a href="../thiet-ke-ui-ux-chuan-apple-hig-voi-ai-agent/" data-guide-link><span data-language="vi">Thiết kế UI/UX chuẩn Apple HIG với AI Agent</span><span data-language="en" hidden>Apple HIG UI/UX Design with AI Agents</span></a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body>
+</html>

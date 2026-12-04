@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vẽ sơ đồ kiến trúc hệ thống và C4 Model chuẩn Mermaid bằng AI Agent — VAS</title>
+  <meta name="description" content="Hướng dẫn sử dụng AI agent để tạo sơ đồ kiến trúc phần mềm chuẩn Mermaid và C4 Model: sơ đồ ngữ cảnh (Context), vùng chứa (Container), thành phần (Component) và lưu đồ tuần tự (Sequence).">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/ve-so-do-kien-truc-mermaid-va-c4-model-voi-ai-agent/">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Vẽ sơ đồ kiến trúc hệ thống và C4 Model chuẩn Mermaid bằng AI Agent">
+  <meta property="og:description" content="Hướng dẫn sử dụng AI agent để tạo sơ đồ kiến trúc phần mềm chuẩn Mermaid và C4 Model: sơ đồ ngữ cảnh (Context), vùng chứa (Container), thành phần (Component) và lưu đồ tuần tự (Sequence).">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/ve-so-do-kien-truc-mermaid-va-c4-model-voi-ai-agent/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vẽ sơ đồ kiến trúc hệ thống và C4 Model chuẩn Mermaid bằng AI Agent">
+  <meta name="twitter:description" content="Hướng dẫn sử dụng AI agent để tạo sơ đồ kiến trúc phần mềm chuẩn Mermaid và C4 Model: sơ đồ ngữ cảnh (Context), vùng chứa (Container), thành phần (Component) và lưu đồ tuần tự (Sequence).">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/social-preview.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Vẽ sơ đồ kiến trúc hệ thống và C4 Model chuẩn Mermaid bằng AI Agent","description":"Hướng dẫn sử dụng AI agent để tạo sơ đồ kiến trúc phần mềm chuẩn Mermaid và C4 Model: sơ đồ ngữ cảnh (Context), vùng chứa (Container), thành phần (Component) và lưu đồ tuần tự (Sequence).","url":"https://vie-agentic-skills.vercel.app/blog/ve-so-do-kien-truc-mermaid-va-c4-model-voi-ai-agent/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/ve-so-do-kien-truc-mermaid-va-c4-model-voi-ai-agent/","inLanguage":["vi","en"],"datePublished":"2026-12-04","dateModified":"2026-12-04","author":{"@type":"Organization","name":"Vie Agentic Skill"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/social-preview.png"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.594</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,594</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1" data-page-titles='{"vi":"Vẽ sơ đồ kiến trúc hệ thống và C4 Model chuẩn Mermaid bằng AI Agent — VAS","en":"System Architecture Diagrams and C4 Modeling with Mermaid and AI Agents — VAS"}' data-page-descriptions='{"vi":"Hướng dẫn sử dụng AI agent để tạo sơ đồ kiến trúc phần mềm chuẩn Mermaid và C4 Model: sơ đồ ngữ cảnh (Context), vùng chứa (Container), thành phần (Component) và lưu đồ tuần tự (Sequence).","en":"Guide to generating software architecture diagrams via Mermaid and C4 modeling with AI agents: System Context, Container views, Component graphs, and Sequence flows."}'>
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Kiến trúc phần mềm &amp; Sơ đồ</span><span data-language="en" hidden>Software Architecture &amp; Diagrams</span></p>
+    <h1><span data-language="vi">Vẽ sơ đồ kiến trúc hệ thống và C4 Model chuẩn Mermaid bằng AI Agent</span><span data-language="en" hidden>System Architecture Diagrams and C4 Modeling with Mermaid and AI Agents</span></h1>
+    <p class="guide-byline"><span data-language="vi">Biên soạn bởi Vie Agentic Skill</span><span data-language="en" hidden>Prepared by Vie Agentic Skill</span></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <p class="guide-lead" data-language="vi">Trong tài liệu kỹ thuật phần mềm, "một bức vẽ có giá trị bằng một nghìn dòng code". Thay vì vẽ sơ đồ bằng tay trên các công cụ đồ họa đóng gói khó lưu trữ phiên bản, các đội ngũ kỹ thuật hàng đầu hiện nay áp dụng nguyên lý <strong>Diagrams as Code</strong> thông qua cú pháp <strong>Mermaid.js</strong>. Được kết hợp cùng mô hình phân rã 4 cấp độ <strong>C4 Model</strong> (Context, Container, Component, Code), sơ đồ kiến trúc có thể lưu trực tiếp trong repository Markdown và render tự động trên GitHub, GitLab hay Notion. Sử dụng kỹ năng <code>mermaid-diagram-specialist</code> từ VAS, AI coding agent của bạn sẽ tự động phân tích mã nguồn và dựng nên những bản vẽ kiến trúc sắc nét, chính xác và đồng bộ.</p>
+      <p class="guide-lead" data-language="en" hidden>In software engineering documentation, "a diagram is worth a thousand lines of code." Rather than manually creating proprietary binary graphics that resist version control, modern engineering organizations embrace <strong>Diagrams as Code</strong> via <strong>Mermaid.js</strong> text specifications. Anchored by Simon Brown's <strong>C4 Model</strong> hierarchical zoom levels (Context, Container, Component, Code), architectural diagrams live as raw Markdown in Git repositories and render natively on GitHub, GitLab, and Notion. With the <code>mermaid-diagram-specialist</code> skill in VAS, AI agents parse application codebases to synthesize synchronized, auditable architecture schematics.</p>
+
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#c4-model-hierarchy"><span data-language="vi">Bốn cấp độ phân rã kiến trúc C4 Model</span><span data-language="en" hidden>Four zoom levels of the C4 architecture model</span></a></li>
+          <li><a href="#c4-container-diagram"><span data-language="vi">1. Dựng sơ đồ vùng chứa Container Diagram bằng Mermaid</span><span data-language="en" hidden>1. Authoring Container diagrams with Mermaid syntax</span></a></li>
+          <li><a href="#sequence-diagram-api"><span data-language="vi">2. Thiết kế lưu đồ tuần tự API Sequence Diagram</span><span data-language="en" hidden>2. Designing API sequence and handoff flows</span></a></li>
+          <li><a href="#database-erd"><span data-language="vi">3. Mô hình hóa thực thể quan hệ cơ sở dữ liệu (ERD)</span><span data-language="en" hidden>3. Database entity relationship modeling (ERD)</span></a></li>
+          <li><a href="#install-diagram-skills"><span data-language="vi">Cài đặt bộ kỹ năng lập sơ đồ kiến trúc từ VAS</span><span data-language="en" hidden>Install architecture diagram skills from VAS</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="c4-model-hierarchy"><span data-language="vi">Bốn cấp độ phân rã kiến trúc C4 Model</span><span data-language="en" hidden>Four zoom levels of the C4 architecture model</span></h2>
+      <div data-language="vi">
+        <p>C4 Model phân tầng kiến trúc từ bức tranh toàn cảnh đến chi tiết dòng lệnh:</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>The C4 Model organizes architectural abstractions into structured hierarchical zoom layers:</p>
+      </div>
+
+      <div class="matrix-chart-container" style="margin: 1.5rem 0; overflow-x: auto;">
+        <svg viewBox="0 0 820 320" width="100%" height="auto" style="min-width: 680px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--surface-raised, #ffffff); border: 1px solid var(--border, #e5e0d8); border-radius: 8px;">
+          <defs>
+            <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+              <polygon points="0 0, 8 4, 0 8" fill="#64748b" />
+            </marker>
+          </defs>
+          <rect x="20" y="20" width="780" height="42" rx="6" fill="#1e1b4b" />
+          <text x="410" y="47" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle">BỐN CẤP ĐỘ PHÂN RÃ KIẾN TRÚC C4 MODEL BẰNG MERMAID</text>
+
+          <!-- Level 1: Context -->
+          <rect x="20" y="80" width="180" height="210" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+          <rect x="20" y="80" width="180" height="34" rx="6" fill="#0284c7" />
+          <text x="110" y="102" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">L1: SYSTEM CONTEXT</text>
+          <text x="30" y="135" font-size="11.5" font-weight="bold" fill="#0f172a">• Người dùng (Users)</text>
+          <text x="40" y="153" font-size="10.5" fill="#475569">Khách hàng, Quản trị</text>
+          <text x="30" y="180" font-size="11.5" font-weight="bold" fill="#0f172a">• Hệ thống phần mềm</text>
+          <text x="40" y="198" font-size="10.5" fill="#475569">Ranh giới cốt lõi</text>
+          <text x="30" y="225" font-size="11.5" font-weight="bold" fill="#0f172a">• Hệ thống bên ngoài</text>
+          <text x="40" y="243" font-size="10.5" fill="#475569">Cổng thanh toán, Email</text>
+
+          <!-- Arrow 1 -->
+          <path d="M 205 185 L 220 185" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrowhead)" />
+
+          <!-- Level 2: Container -->
+          <rect x="225" y="80" width="180" height="210" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+          <rect x="225" y="80" width="180" height="34" rx="6" fill="#4338ca" />
+          <text x="315" y="102" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">L2: CONTAINERS</text>
+          <text x="235" y="135" font-size="11.5" font-weight="bold" fill="#0f172a">• Ứng dụng Web / SPA</text>
+          <text x="245" y="153" font-size="10.5" fill="#475569">Next.js, Vue, Mobile</text>
+          <text x="235" y="180" font-size="11.5" font-weight="bold" fill="#0f172a">• Máy chủ API Backend</text>
+          <text x="245" y="198" font-size="10.5" fill="#475569">Node.js, Go, FastAPI</text>
+          <text x="235" y="225" font-size="11.5" font-weight="bold" fill="#0f172a">• Kho dữ liệu (Database)</text>
+          <text x="245" y="243" font-size="10.5" fill="#475569">PostgreSQL, Redis</text>
+
+          <!-- Arrow 2 -->
+          <path d="M 410 185 L 425 185" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrowhead)" />
+
+          <!-- Level 3: Component -->
+          <rect x="430" y="80" width="180" height="210" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+          <rect x="430" y="80" width="180" height="34" rx="6" fill="#7c3aed" />
+          <text x="520" y="102" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">L3: COMPONENTS</text>
+          <text x="440" y="135" font-size="11.5" font-weight="bold" fill="#0f172a">• Bộ điều khiển Auth</text>
+          <text x="450" y="153" font-size="10.5" fill="#475569">Xác thực JWT / OAuth</text>
+          <text x="440" y="180" font-size="11.5" font-weight="bold" fill="#0f172a">• Dịch vụ thanh toán</text>
+          <text x="450" y="198" font-size="10.5" fill="#475569">Stripe Checkout logic</text>
+          <text x="440" y="225" font-size="11.5" font-weight="bold" fill="#0f172a">• Hàng đợi tác vụ</text>
+          <text x="450" y="243" font-size="10.5" fill="#475569">BullMQ / Celery worker</text>
+
+          <!-- Arrow 3 -->
+          <path d="M 615 185 L 630 185" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrowhead)" />
+
+          <!-- Level 4: Code / Sequence -->
+          <rect x="635" y="80" width="165" height="210" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+          <rect x="635" y="80" width="165" height="34" rx="6" fill="#059669" />
+          <text x="717" y="102" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">L4: CODE &amp; FLOWS</text>
+          <text x="645" y="135" font-size="11.5" font-weight="bold" fill="#0f172a">• Sequence Flows</text>
+          <text x="655" y="153" font-size="10.5" fill="#475569">Lưu đồ gọi hàm API</text>
+          <text x="645" y="180" font-size="11.5" font-weight="bold" fill="#0f172a">• Sơ đồ lớp Class</text>
+          <text x="655" y="198" font-size="10.5" fill="#475569">Interface, Entity</text>
+          <text x="645" y="225" font-size="11.5" font-weight="bold" fill="#0f172a">• ERD Schema</text>
+          <text x="655" y="243" font-size="10.5" fill="#475569">Khóa ngoại, quan hệ</text>
+        </svg>
+      </div>
+
+      <h2 id="c4-container-diagram"><span data-language="vi">1. Dựng sơ đồ vùng chứa Container Diagram bằng Mermaid</span><span data-language="en" hidden>1. Authoring Container diagrams with Mermaid syntax</span></h2>
+      <div data-language="vi">
+        <p>Sử dụng kỹ năng <code>mermaid-diagram-specialist</code>, AI agent có thể chuyển đổi kiến trúc hệ thống phân tán thành mã nguồn Mermaid chuẩn C4 Container:</p>
+        <pre><code>```mermaid
+C4Container
+  title Sơ đồ vùng chứa hệ thống thương mại điện tử (C4 Container)
+  Person(customer, "Khách hàng", "Người dùng mua sắm trực tuyến")
+  Container(spa, "Single-Page App", "React, TypeScript", "Cung cấp giao diện mua hàng")
+  Container(api, "API Gateway", "Go, Gin", "Điều phối các yêu cầu REST/gRPC")
+  ContainerDb(db, "Cơ sở dữ liệu", "PostgreSQL", "Lưu trữ đơn hàng và sản phẩm")
+  System_Ext(stripe, "Cổng Stripe", "Xử lý giao dịch thanh toán")
+
+  Rel(customer, spa, "Truy cập", "HTTPS")
+  Rel(spa, api, "Gọi API", "JSON/HTTPS")
+  Rel(api, db, "Đọc/Ghi dữ liệu", "TCP/5432")
+  Rel(api, stripe, "Thanh toán", "REST HTTPS")
+```</code></pre>
+      </div>
+      <div data-language="en" hidden>
+        <p>Using the <code>mermaid-diagram-specialist</code> skill, coding agents convert microservice architectures into compliant C4 Container declarations:</p>
+        <pre><code>```mermaid
+C4Container
+  title E-Commerce Distributed Container Architecture
+  Person(customer, "Customer", "Browses items and checks out")
+  Container(spa, "Single-Page App", "React, TypeScript", "Delivers storefront user interface")
+  Container(api, "API Gateway", "Go, Gin", "Routes REST/gRPC service contracts")
+  ContainerDb(db, "Database", "PostgreSQL", "Stores orders and product catalogs")
+  System_Ext(stripe, "Stripe Gateway", "Executes credit card authorizations")
+
+  Rel(customer, spa, "Accesses", "HTTPS")
+  Rel(spa, api, "Invokes APIs", "JSON/HTTPS")
+  Rel(api, db, "Reads/Writes", "TCP/5432")
+  Rel(api, stripe, "Authorizes charge", "REST HTTPS")
+```</code></pre>
+      </div>
+
+      <h2 id="sequence-diagram-api"><span data-language="vi">2. Thiết kế lưu đồ tuần tự API Sequence Diagram</span><span data-language="en" hidden>2. Designing API sequence and handoff flows</span></h2>
+      <div data-language="vi">
+        <p>Kết hợp cùng kỹ năng <a data-catalog-skill="api-integration-specialist" href="../../?lang=vi&amp;skill=api-integration-specialist&amp;agent=codex">api-integration-specialist</a>, agent phác thảo luồng bắt tay xác thực Token (Auth Flow) hoặc tích hợp Webhook bất đồng bộ, giúp các lập trình viên Frontend và Backend hiểu rõ ràng thứ tự xử lý dữ liệu.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Paired with the <a data-catalog-skill="api-integration-specialist" href="../../?lang=en&amp;skill=api-integration-specialist&amp;agent=codex">api-integration-specialist</a> skill, agents generate exact sequence diagrams illustrating asynchronous Webhook handoffs and OAuth2 Token grant flows.</p>
+      </div>
+
+      <h2 id="database-erd"><span data-language="vi">3. Mô hình hóa thực thể quan hệ cơ sở dữ liệu (ERD)</span><span data-language="en" hidden>3. Database entity relationship modeling (ERD)</span></h2>
+      <div data-language="vi">
+        <p>Mermaid hỗ trợ vẽ sơ đồ ERD trực tiếp từ cấu trúc schema PostgreSQL hoặc Prisma. Kỹ năng <a data-catalog-skill="c4-architecture" href="../../?lang=vi&amp;skill=c4-architecture&amp;agent=codex">c4-architecture</a> giúp AI rà soát tính toàn vẹn của khóa chính, khóa ngoại và chỉ mục (indexing) ngay trong tài liệu thiết kế hệ thống.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Mermaid natively renders rich ERD graphs derived from PostgreSQL DDL or Prisma schemas. The <a data-catalog-skill="c4-architecture" href="../../?lang=en&amp;skill=c4-architecture&amp;agent=codex">c4-architecture</a> skill ensures entity relationships, primary keys, and foreign key cascades stay aligned with architecture documentation.</p>
+      </div>
+
+      <h2 id="install-diagram-skills"><span data-language="vi">Cài đặt bộ kỹ năng lập sơ đồ kiến trúc từ VAS</span><span data-language="en" hidden>Install architecture diagram skills from VAS</span></h2>
+      <div data-language="vi">
+        <p>Trang bị kỹ năng vẽ sơ đồ Mermaid và kiến trúc C4 cho AI agent của bạn:</p>
+        <pre><code># Cài đặt cho OpenAI Codex hoặc Antigravity vào dự án đích
+./vas install mermaid-diagram-specialist c4-architecture api-integration-specialist \
+  --target workspace --mode copy \
+  --dest "/path/to/my-project/.agents/skills"
+
+# Cài đặt cho Claude Code
+./vas install mermaid-diagram-specialist c4-architecture api-integration-specialist \
+  --target claude --mode copy \
+  --dest "/path/to/my-project/.claude/skills"</code></pre>
+      </div>
+      <div data-language="en" hidden>
+        <p>Equip your coding agent with authoritative Mermaid and architecture diagramming playbooks:</p>
+        <pre><code># Install for OpenAI Codex or Antigravity into your target project
+./vas install mermaid-diagram-specialist c4-architecture api-integration-specialist \
+  --target workspace --mode copy \
+  --dest "/path/to/my-project/.agents/skills"
+
+# Install for Claude Code
+./vas install mermaid-diagram-specialist c4-architecture api-integration-specialist \
+  --target claude --mode copy \
+  --dest "/path/to/my-project/.claude/skills"</code></pre>
+      </div>
+    </article>
+
+    <aside class="guide-companion" aria-label="Skill liên quan">
+      <p class="guide-eyebrow"><span data-language="vi">Sơ đồ kiến trúc</span><span data-language="en" hidden>Architecture diagrams</span></p>
+      <h2><a data-catalog-skill="mermaid-diagram-specialist" href="../../?lang=vi&amp;skill=mermaid-diagram-specialist&amp;agent=codex">mermaid-diagram-specialist</a></h2>
+      <p><span data-language="vi">Chuyên gia dựng sơ đồ lưu đồ, tuần tự, ERD và C4 Model chuẩn Mermaid phục vụ tài liệu kỹ thuật phần mềm.</span><span data-language="en" hidden>Mermaid diagram specialist for creating flowcharts, sequence diagrams, ERDs, and C4 architecture visualizations.</span></p>
+      <a class="button primary" data-catalog-skill="mermaid-diagram-specialist" href="../../?lang=vi&amp;skill=mermaid-diagram-specialist&amp;agent=codex"><span data-language="vi">Xem skill và cài đặt →</span><span data-language="en" hidden>Read skill and install →</span></a>
+      <a class="text-link" href="#c4-model-hierarchy"><span data-language="vi">Xem sơ đồ 4 cấp độ C4 Model ↑</span><span data-language="en" hidden>Jump to C4 Model hierarchy ↑</span></a>
+    </aside>
+  </div>
+
+  <section class="guide-related" aria-labelledby="related-title">
+    <h2 id="related-title"><span data-language="vi">Đọc tiếp</span><span data-language="en" hidden>Read next</span></h2>
+    <div class="guide-related-links">
+      <a href="../danh-gia-kien-truc-aws-well-architected-voi-ai-agent/" data-guide-link><span data-language="vi">Đánh giá kiến trúc AWS chuẩn Well-Architected Framework cùng AI Agent</span><span data-language="en" hidden>AWS Well-Architected Framework Review with AI Agents</span></a>
+      <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link><span data-language="vi">Giới thiệu dự án Vie Agentic Skill và tác giả Huy Tran</span><span data-language="en" hidden>Introducing Vie Agentic Skill and Author Huy Tran</span></a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body>
+</html>

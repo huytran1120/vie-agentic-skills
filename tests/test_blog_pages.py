@@ -58,6 +58,11 @@ SLUGS = (
     "thiet-ke-ui-ux-chuan-apple-hig-voi-ai-agent",
     "opendesign-khong-gian-thiet-ke-ai-agent",
     "gioi-thieu-du-an-vas-va-tac-gia-huy-tran",
+    "fine-tuning-llm-unsloth-lora-voi-ai-agent",
+    "thi-giac-may-tinh-computer-vision-yolo-segment-anything-voi-ai",
+    "danh-gia-kien-truc-aws-well-architected-voi-ai-agent",
+    "phat-trien-game-va-do-hoa-3d-threejs-webgl-voi-ai",
+    "ve-so-do-kien-truc-mermaid-va-c4-model-voi-ai-agent",
 )
 LINKED_SKILLS = {
     "webapp-testing",
