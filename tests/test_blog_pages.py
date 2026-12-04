@@ -57,6 +57,7 @@ SLUGS = (
     "10-anthropic-agent-skills-quan-trong-nhat",
     "thiet-ke-ui-ux-chuan-apple-hig-voi-ai-agent",
     "opendesign-khong-gian-thiet-ke-ai-agent",
+    "gioi-thieu-du-an-vas-va-tac-gia-huy-tran",
 )
 LINKED_SKILLS = {
     "webapp-testing",
