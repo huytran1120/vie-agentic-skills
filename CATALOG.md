@@ -1,6 +1,6 @@
 # Vie Agentic Skill (VAS) - Catalog
 
-Tổng hợp **5,614** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
+Tổng hợp **5,615** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
 
 | Danh mục | Số lượng | Lệnh cài đặt nhanh |
 | :--- | :---: | :--- |
@@ -119,7 +119,7 @@ Tổng hợp **5,614** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **voice-agents** | 7 skills | `./vas install --category voice-agents --target codex` |
 | **web** | 1 skills | `./vas install --category web --target codex` |
 | **web-development** | 69 skills | `./vas install --category web-development --target codex` |
-| **workflow** | 523 skills | `./vas install --category workflow --target codex` |
+| **workflow** | 524 skills | `./vas install --category workflow --target codex` |
 | **workflow-automation** | 1 skills | `./vas install --category workflow-automation --target codex` |
 | **workflow-bundle** | 9 skills | `./vas install --category workflow-bundle --target codex` |
 | **writing** | 5 skills | `./vas install --category writing --target codex` |
@@ -5779,7 +5779,7 @@ Tổng hợp **5,614** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `web-artifacts-builder` | `critical` | Suite of tools for creating elaborate, multi-component claude.ai HTML artifac... |
 | `webdriverio-skill` | `critical` | Generates WebdriverIO (WDIO) automation tests in JavaScript or TypeScript. Su... |
 
-### WORKFLOW (523 skills)
+### WORKFLOW (524 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -6019,6 +6019,7 @@ Tổng hợp **5,614** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `infrastructure-modal` | `safe` | Serverless GPU cloud platform for running ML workloads. Use when you need on-... |
 | `infrastructure-skypilot` | `safe` | Multi-cloud orchestration for ML workloads with automatic cost optimization. ... |
 | `inngest` | `critical` | Inngest expert for serverless-first background jobs, event-driven |
+| `install-master-pack` | `safe` | Install a thin Agent Dev Ops rules/skills slice into another Software Project... |
 | `interview-prep-generator` | `safe` | Generate STAR stories, practice questions, and talking points from a resume. ... |
 | `invoice-organizer` | `safe` | Automatically organizes invoices and receipts for tax preparation by reading ... |
 | `isms-audit-expert` | `safe` | Senior ISMS Audit Expert for internal and external information security manag... |

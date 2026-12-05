@@ -56508,6 +56508,27 @@
     "source": "community"
   },
   {
+    "id": "install-master-pack",
+    "canonical_id": "install-master-pack",
+    "name": "install-master-pack",
+    "path": "skills/install-master-pack",
+    "description": "Install a thin Agent Dev Ops rules/skills slice into another Software Projects repo. Use for equip, /equip, bootstrap, or sync agent harness into a project. For tailored installs use /equip-inspect and the equip-inspect skill.",
+    "category": "workflow",
+    "tags": [
+      "equip",
+      "harness",
+      "devops",
+      "skills",
+      "agent-skills",
+      "gas"
+    ],
+    "risk": "safe",
+    "author": "SDF-01",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/SDF-01/GloriousAgentSkills"
+  },
+  {
     "id": "instructree",
     "canonical_id": "instructree",
     "name": "instructree",
