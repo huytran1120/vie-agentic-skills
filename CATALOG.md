@@ -1,6 +1,6 @@
 # Vie Agentic Skill (VAS) - Catalog
 
-Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
+Tổng hợp **5,778** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
 
 | Danh mục | Số lượng | Lệnh cài đặt nhanh |
 | :--- | :---: | :--- |
@@ -13,7 +13,7 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **ai** | 1 skills | `./vas install --category ai --target codex` |
 | **ai-agents** | 24 skills | `./vas install --category ai-agents --target codex` |
 | **ai-ml** | 365 skills | `./vas install --category ai-ml --target codex` |
-| **ai-research** | 1 skills | `./vas install --category ai-research --target codex` |
+| **ai-research** | 3 skills | `./vas install --category ai-research --target codex` |
 | **ai-testing** | 1 skills | `./vas install --category ai-testing --target codex` |
 | **analysis** | 3 skills | `./vas install --category analysis --target codex` |
 | **andruia** | 3 skills | `./vas install --category andruia --target codex` |
@@ -45,14 +45,14 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **data-ai** | 14 skills | `./vas install --category data-ai --target codex` |
 | **data-engineering** | 15 skills | `./vas install --category data-engineering --target codex` |
 | **data-science** | 7 skills | `./vas install --category data-science --target codex` |
-| **database** | 24 skills | `./vas install --category database --target codex` |
+| **database** | 25 skills | `./vas install --category database --target codex` |
 | **database-processing** | 6 skills | `./vas install --category database-processing --target codex` |
 | **databases** | 3 skills | `./vas install --category databases --target codex` |
 | **debugging** | 4 skills | `./vas install --category debugging --target codex` |
-| **design** | 263 skills | `./vas install --category design --target codex` |
+| **design** | 265 skills | `./vas install --category design --target codex` |
 | **design-it** | 48 skills | `./vas install --category design-it --target codex` |
 | **developer-tools** | 15 skills | `./vas install --category developer-tools --target codex` |
-| **development** | 318 skills | `./vas install --category development --target codex` |
+| **development** | 325 skills | `./vas install --category development --target codex` |
 | **development-and-testing** | 6 skills | `./vas install --category development-and-testing --target codex` |
 | **devops** | 216 skills | `./vas install --category devops --target codex` |
 | **devtools** | 6 skills | `./vas install --category devtools --target codex` |
@@ -76,7 +76,7 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **legal** | 9 skills | `./vas install --category legal --target codex` |
 | **leiloeiro** | 6 skills | `./vas install --category leiloeiro --target codex` |
 | **lifestyle** | 1 skills | `./vas install --category lifestyle --target codex` |
-| **marketing** | 427 skills | `./vas install --category marketing --target codex` |
+| **marketing** | 428 skills | `./vas install --category marketing --target codex` |
 | **mcp** | 8 skills | `./vas install --category mcp --target codex` |
 | **media** | 155 skills | `./vas install --category media --target codex` |
 | **media-processing** | 2 skills | `./vas install --category media-processing --target codex` |
@@ -86,7 +86,7 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **mobile** | 78 skills | `./vas install --category mobile --target codex` |
 | **monopoly** | 4 skills | `./vas install --category monopoly --target codex` |
 | **office-productivity** | 1 skills | `./vas install --category office-productivity --target codex` |
-| **operations** | 14 skills | `./vas install --category operations --target codex` |
+| **operations** | 20 skills | `./vas install --category operations --target codex` |
 | **orchestration** | 1 skills | `./vas install --category orchestration --target codex` |
 | **pentest-tools** | 1 skills | `./vas install --category pentest-tools --target codex` |
 | **personal-development** | 2 skills | `./vas install --category personal-development --target codex` |
@@ -94,7 +94,7 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **presentation-processing** | 4 skills | `./vas install --category presentation-processing --target codex` |
 | **product** | 11 skills | `./vas install --category product --target codex` |
 | **product-management** | 1 skills | `./vas install --category product-management --target codex` |
-| **productivity** | 65 skills | `./vas install --category productivity --target codex` |
+| **productivity** | 81 skills | `./vas install --category productivity --target codex` |
 | **project-management** | 42 skills | `./vas install --category project-management --target codex` |
 | **prompt-engineering** | 1 skills | `./vas install --category prompt-engineering --target codex` |
 | **quality** | 2 skills | `./vas install --category quality --target codex` |
@@ -103,7 +103,7 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **research** | 30 skills | `./vas install --category research --target codex` |
 | **reverse-engineering** | 1 skills | `./vas install --category reverse-engineering --target codex` |
 | **science** | 53 skills | `./vas install --category science --target codex` |
-| **security** | 302 skills | `./vas install --category security --target codex` |
+| **security** | 308 skills | `./vas install --category security --target codex` |
 | **seo** | 34 skills | `./vas install --category seo --target codex` |
 | **shopping** | 5 skills | `./vas install --category shopping --target codex` |
 | **skill-authoring** | 3 skills | `./vas install --category skill-authoring --target codex` |
@@ -117,10 +117,10 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **uncategorized** | 9 skills | `./vas install --category uncategorized --target codex` |
 | **video** | 2 skills | `./vas install --category video --target codex` |
 | **voice-agents** | 7 skills | `./vas install --category voice-agents --target codex` |
-| **web** | 1 skills | `./vas install --category web --target codex` |
-| **web-development** | 69 skills | `./vas install --category web-development --target codex` |
-| **workflow** | 524 skills | `./vas install --category workflow --target codex` |
-| **workflow-automation** | 1 skills | `./vas install --category workflow-automation --target codex` |
+| **web** | 3 skills | `./vas install --category web --target codex` |
+| **web-development** | 70 skills | `./vas install --category web-development --target codex` |
+| **workflow** | 541 skills | `./vas install --category workflow --target codex` |
+| **workflow-automation** | 2 skills | `./vas install --category workflow-automation --target codex` |
 | **workflow-bundle** | 9 skills | `./vas install --category workflow-bundle --target codex` |
 | **writing** | 5 skills | `./vas install --category writing --target codex` |
 
@@ -683,11 +683,13 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `yann-lecun-filosofia` | `safe` | Sub-skill filosófica e pedagógica de Yann LeCun. |
 | `yann-lecun-tecnico` | `safe` | Sub-skill técnica de Yann LeCun. Cobre CNNs, LeNet, backpropagation, JEPA (I-... |
 
-### AI-RESEARCH (1 skills)
+### AI-RESEARCH (3 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
+| `ai-release-hunter` | `safe` | Daily digest of AI releases from Anthropic, Meta, Vercel Labs, OpenAI and Goo... |
 | `bdistill-knowledge-extraction` | `safe` | Extract structured domain knowledge from AI models in-session or from local o... |
+| `rag-milvus` | `safe` | Builds and evaluates persistent document retrieval with Milvus and Milvus Lit... |
 
 ### AI-TESTING (1 skills)
 
@@ -1869,7 +1871,7 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `data-structure-protocol` | `safe` | Give agents persistent structural memory of a codebase — navigate dependencie... |
 | `plotly` | `critical` | Interactive visualization library. Use when you need hover info, zoom, pan, o... |
 
-### DATABASE (24 skills)
+### DATABASE (25 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -1891,6 +1893,7 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `postgresql` | `critical` | Design a PostgreSQL-specific schema. Covers best-practices, data types, index... |
 | `postgresql-cli` | `critical` | PostgreSQL interactive terminal (psql) reference and usage guide. |
 | `prisma-expert` | `critical` | You are an expert in Prisma ORM with deep knowledge of schema design, migrati... |
+| `readonly-sql-guard` | `safe` | Make an agent's database access provably read-only. Use when an agent runs ca... |
 | `redis-cli` | `critical` | Redis command-line interface (redis-cli) reference and usage guide. Use this ... |
 | `saas-multi-tenant` | `critical` | Design and implement multi-tenant SaaS architectures with row-level security,... |
 | `spanner-basics` | `safe` | Assists in provisioning instances and databases, designing performant schemas... |
@@ -1926,7 +1929,7 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `logic-locate` | `safe` | Locate the root cause of a CONFIRMED failure via backward-then-forward semi-f... |
 | `phase-gated-debugging` | `safe` | Use when debugging any bug. Enforces a 5-phase protocol where code edits are ... |
 
-### DESIGN (263 skills)
+### DESIGN (265 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -1986,6 +1989,7 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `favicon` | `critical` | Generate favicons from a source image |
 | `figma-automation` | `critical` | Automate Figma tasks via Rube MCP (Composio): files, components, design token... |
 | `figma-designer` | `safe` | Design inside Figma the way this designer does: real variables, text styles, ... |
+| `figmamcp` | `safe` | Use when reading or editing a Figma file through the figmamcp server — inspec... |
 | `find-animation-opportunities` | `safe` | Search a codebase or UI for places that don't animate but should, and reject ... |
 | `finesse-ui` | `safe` | Build and refine high-craft web interfaces: brand sites, product dashboards a... |
 | `fix-layout-shift` | `safe` | Find and fix every layout shift in an app — content that jumps when fonts, im... |
@@ -2158,6 +2162,7 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `motion-prompt` | `safe` | Vocabulary of 192 named visual effects (#001-#192) across motion graphics, ca... |
 | `narrative-pitch` | `safe` | Apply the Narrative Pitch design system. A bold narrative deck with poster-sc... |
 | `one-pager` | `safe` | Make a one-pager: one HTML page that shares an idea with teammates early, or ... |
+| `patentfig` | `safe` | Generate patent-office-compliant figures via the PatentFig AI API — patent li... |
 | `penpot` | `safe` | Integrate Penpot (the open-source Figma alternative) with AI agents via the o... |
 | `penpot-mcp` | `safe` | Integrate Penpot (the open-source Figma alternative) with AI agents via the o... |
 | `pick-ui-library` | `safe` | Pick the library for a frontend task from a curated list — primitives, toasts... |
@@ -2267,7 +2272,7 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `skill-porter` | `critical` | Preview conservative tool-name translations and copy complete local skill bun... |
 | `tokenwise` | `critical` | Measurement-driven model router for Claude Code. Routes Haiku/Sonnet/Opus per... |
 
-### DEVELOPMENT (318 skills)
+### DEVELOPMENT (325 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -2351,6 +2356,7 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `error-diagnostics-error-trace` | `safe` | You are an error tracking and observability expert specializing in implementi... |
 | `error-diagnostics-smart-debug` | `critical` | Diagnose failures from reproduction steps, traces, logs and code; test hypoth... |
 | `error-handling-patterns` | `safe` | Build resilient applications with robust error handling strategies that grace... |
+| `eval-genius` | `safe` | Decide whether an AI/LLM/agent/retrieval system needs an eval, where it fits ... |
 | `faber-language` | `critical` | Write, check and run Faber programs, an experimental statically typed languag... |
 | `five-axis-code-review` | `safe` | Five-axis code review checklist (correctness, security, readability, performa... |
 | `folder-specific-claude-and-agents-md` | `critical` | Create folder-scoped CLAUDE.md and AGENTS.md guidance for future agents worki... |
@@ -2469,6 +2475,7 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `improve-codebase-architecture` | `safe` | Scan a codebase for deepening opportunities, present them as a visual HTML re... |
 | `incremental-implementation` | `critical` | Delivers changes incrementally in thin, verifiable slices. Use when implement... |
 | `instructree` | `safe` | Map, explain, and lint repository-scoped coding-agent instructions before cha... |
+| `internet-court` | `safe` | The trust layer for agent-to-agent commerce — natural-language mandates, dele... |
 | `javascript-mastery` | `critical` | 33+ essential JavaScript concepts every developer should know, inspired by [3... |
 | `javascript-testing-patterns` | `safe` | Comprehensive guide for implementing robust testing strategies in JavaScript/... |
 | `jq` | `safe` | Expert jq usage for JSON querying, filtering, transformation, and pipeline in... |
@@ -2533,9 +2540,11 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `performance-testing-review-ai-review` | `critical` | Review performance-sensitive code changes with reproducible baselines, worklo... |
 | `performance-testing-review-multi-agent-review` | `critical` | Review a defined code diff from relevant correctness, authorization and perfo... |
 | `personal-tool-builder` | `critical` | Expert in building custom tools that solve your own problems first. |
+| `platform-oauth-linked-billing` | `safe` | Use when adding Claude Platform OAuth (linked billing) to an app, so that cus... |
 | `poka-yoke` | `safe` | Mistake-proof code, config and process: make the wrong action impossible or s... |
 | `posix-shell-pro` | `critical` | Expert in strict POSIX sh scripting for maximum portability across Unix-like ... |
 | `prototype` | `safe` | Build a throwaway prototype to flesh out a design — a runnable terminal app f... |
+| `pudu-task-telemetry` | `safe` | Measure local AI task latency, token usage, errors and verified outcomes usin... |
 | `push-skill-to-github` | `critical` | Commit and push skill changes to the configured skills repository after revie... |
 | `pydantic-models-py` | `critical` | Create Pydantic models following the multi-model pattern for clean API contra... |
 | `python-development` | `critical` | You are a Python project architecture expert specializing in scaffolding prod... |
@@ -2575,6 +2584,7 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `systems-programming-rust-project` | `critical` | You are a Rust project architecture expert specializing in scaffolding produc... |
 | `tdd` | `safe` | Test-driven development. Use when the user wants to build features or fix bug... |
 | `technical-change-tracker` | `safe` | Track code changes with structured JSON records, state machine enforcement, a... |
+| `technical-debt-auditor` | `safe` | Scans a codebase and produces a quantified technical debt report with a prior... |
 | `tmux` | `safe` | Expert tmux session, window, and pane management for terminal multiplexing, p... |
 | `tokenleak` | `safe` | Token-lean rules for coding agents: cut the context re-sent on every later ca... |
 | `tree-ring-memory` | `critical` | Use Tree Ring Memory for local-first AI-agent memory lifecycle work: recall, ... |
@@ -2588,6 +2598,8 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `vexor` | `safe` | Vector-powered CLI for semantic file search with a Claude/Codex skill |
 | `vexor-cli` | `critical` | Semantic file discovery via `vexor`. Use whenever locating where something is... |
 | `what-could-break` | `safe` | Find what a change breaks outside its own diff, then prove the one fact that ... |
+| `witness` | `safe` | Proves that a coding task is actually complete instead of only claimed. Use a... |
+| `workspace-orchestration` | `safe` | Use when working in a persistent-slot workspace that uses docko. Covers slot ... |
 | `wp-site-health-auditor` | `critical` | Turns a WordPress Site Health report into a risk-tiered, backup-first fix pla... |
 
 ### DEVELOPMENT-AND-TESTING (6 skills)
@@ -4160,7 +4172,7 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | :--- | :---: | :--- |
 | `party-planning` | `safe` | Estimate party food and drink quantities, select games, and draft hosting tim... |
 
-### MARKETING (427 skills)
+### MARKETING (428 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -4222,6 +4234,7 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `agency-zhihu-strategist` | `safe` | Expert Zhihu marketing specialist focused on thought leadership, community cr... |
 | `ai-avatar-production` | `safe` | Dùng khi mot CA NHAN muon len hinh bang AI thay vi tu quay — pipeline avatar ... |
 | `ai-avatar-production-global` | `safe` | Use when a PERSONAL brand needs AI avatar video at scale — three tool tiers, ... |
+| `ai-directory-submitter` | `safe` | Lists an AI product on free AI directories, launch sites and MCP or agent dir... |
 | `ai-image-editing` | `safe` | The AI image-editing router — inpainting/object removal, background removal, ... |
 | `ai-marketing-os` | `safe` | Dùng khi muon bien cach team dung AI thanh mot he thong van hanh — Brand Hub ... |
 | `ai-marketing-os-global` | `safe` | Use when a team wants to design, audit, or operate an AI Marketing OS — a Bra... |
@@ -4931,10 +4944,11 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | :--- | :---: | :--- |
 | `pptx-deck-creation` | `critical` | Create editable, production-ready PPTX decks with narrative planning, explici... |
 
-### OPERATIONS (14 skills)
+### OPERATIONS (20 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
+| `abc-xyz-segmentation` | `safe` | Segment a SKU portfolio on value (ABC) and demand variability (XYZ), produce ... |
 | `agency-analytics-reporter` | `safe` | Expert data analyst transforming raw data into actionable business insights. ... |
 | `agency-executive-summary-generator` | `safe` | Consultant-grade AI specialist trained to think and communicate like a senior... |
 | `agency-finance-tracker` | `safe` | Expert financial analyst and controller specializing in financial planning, b... |
@@ -4942,13 +4956,18 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `agency-legal-compliance-checker` | `safe` | Expert legal and compliance specialist ensuring business operations, data han... |
 | `agency-support-responder` | `safe` | Expert customer support specialist delivering exceptional customer service, i... |
 | `anti-sleep` | `critical` | Keep a Mac awake with caffeinate during long builds, downloads, or supervised... |
+| `forecast-accuracy-review` | `safe` | Evaluate demand-forecast quality honestly - WMAPE, bias and Forecast Value Ad... |
 | `it-manager-hospital` | `safe` | World-class Hospital IT Management Advisor specializing in clinical safety, d... |
 | `itil-expert` | `safe` | Expert advisor for ITIL 4 and ITIL 5 (2026 digital product paradigm), special... |
 | `mailtrap-setting-up-sending-domain` | `critical` | Add or verify a Mailtrap sending domain, troubleshoot DNS propagation, publis... |
+| `otif-analysis` | `safe` | Audit delivery performance from order-level data - compute the OTIF metric la... |
 | `pi-custom-model` | `critical` | Register custom Pi Agent model slugs so saved OpenRouter variants resolve cor... |
 | `powershell-windows` | `critical` | PowerShell Windows patterns. Critical pitfalls, operator syntax, error handling. |
 | `pre-release-review` | `safe` | Run a read-only pre-release review for deploy readiness, migrations, config, ... |
+| `root-cause-pareto` | `safe` | Build a decision-grade Pareto for downtime, defects, complaints or delays - w... |
+| `safety-stock-review` | `safe` | Size or audit safety stock with assumption checks - the z*sigma*sqrt(LT) form... |
 | `vps-server-management` | `critical` | Manage authorized VPS hosts and server-side agents through cautious SSH and o... |
+| `weekly-ops-report` | `safe` | Turn raw operational data into a weekly management report that answers exactl... |
 
 ### ORCHESTRATION (1 skills)
 
@@ -5017,7 +5036,7 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | :--- | :---: | :--- |
 | `idea-os` | `safe` | Five-phase pipeline (triage → clarify → research → PRD → plan) that turns a r... |
 
-### PRODUCTIVITY (65 skills)
+### PRODUCTIVITY (81 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -5031,15 +5050,20 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `cal-com-automation` | `critical` | Automate Cal.com tasks via Rube MCP (Composio): manage bookings, check availa... |
 | `calendly-automation` | `critical` | Automate Calendly scheduling, event management, invitee tracking, availabilit... |
 | `career-ops` | `safe` | Multi-CLI job-search command center: evaluate offers, scan portals, tailor CV... |
+| `chisle` | `safe` | Maximum-efficiency dev mode: terse zero-fluff prose + YAGNI/ladder-first code... |
 | `codex-profiles` | `critical` | Use codex-profiles to run Codex CLI or Codex Desktop with isolated CODEX_HOME... |
 | `compile-knowledge` | `safe` | Compile durable, non-obvious findings into an interlinked markdown knowledge ... |
 | `context-kit` | `critical` | Evaluate, adapt, and safely install Context Kit personal context artifacts fo... |
 | `court` | `critical` | Put an idea on trial: a prosecutor and a defense Claude argue, 12 juror sub-a... |
 | `daily-gift` | `critical` | Relationship-aware daily gift engine with five-stage creative pipeline — edit... |
+| `devil` | `safe` | Reviews a product document (PRD, spec, design brief) BEFORE implementation to... |
+| `doc-chaser-lite` | `safe` | Free lite skill — drafts one friendly (level-1) client document-request email... |
 | `docusign-automation` | `critical` | Automate DocuSign tasks via Rube MCP (Composio): templates, envelopes, signat... |
+| `dream-queue` | `safe` | End-of-day review that turns the project's real state into a short, prioritiz... |
 | `dropbox-automation` | `critical` | Automate Dropbox file management, sharing, search, uploads, downloads, and fo... |
 | `faf-wizard` | `safe` | Done-for-you .faf generator. One-click AI context for any project - new, lega... |
 | `file-organizer` | `critical` | Organize files and folders by inspecting their contents, proposing a structur... |
+| `five-whys` | `safe` | Use for the 5 Whys, or when the user wants the root cause of a failure: "why ... |
 | `gdocs` | `safe` | Read, create, edit, and manage Google Docs. Use when the user shares a docs.g... |
 | `gdrive` | `safe` | Browse, search, and manage Google Drive files and folders. Use when the user ... |
 | `gmail-automation` | `critical` | Lightweight Gmail integration with standalone OAuth authentication. No MCP se... |
@@ -5057,6 +5081,7 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `jobgpt` | `critical` | Job search automation, auto apply, resume generation, application tracking, s... |
 | `json-canvas` | `critical` | Create and edit JSON Canvas files (.canvas) with nodes, edges, groups, and co... |
 | `kernel-prompt` | `safe` | Use when composing or improving an LLM prompt or agent instruction. Asks one ... |
+| `mac-storage-cleaner` | `safe` | Safely reclaim disk space on a Mac — the trustworthy, transparent, reversible... |
 | `markdown-rendering` | `safe` | Open Markdown reliably in cmux panes and recover from blank rendered surfaces. |
 | `mcd-secret-menu-lab` | `safe` | Plan McDonald's China recipe combinations using an authorized MCP connection ... |
 | `mdpr-skill` | `safe` | Review MDPR Markdown presentation workflows with semantic hints, visual check... |
@@ -5069,18 +5094,28 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `office-productivity` | `safe` | Office productivity workflow covering document creation, spreadsheet automati... |
 | `one-drive-automation` | `critical` | Automate OneDrive file management, search, uploads, downloads, sharing, permi... |
 | `ppl-personal-crm` | `critical` | Uses the ppl personal CRM over MCP to prepare for conversations, recall facts... |
+| `pre-mortem` | `safe` | Use for a pre-mortem, or before committing to a plan, launch or migration: "w... |
 | `project-memory-log` | `critical` | Maintain one operation log and one deduplicated document catalog for long-run... |
 | `read-all-adrs` | `safe` | Read every ADR in a project before summarizing architectural context or decis... |
+| `recommerce-buy` | `safe` | Find and compare new and pre-owned listings against the buyer's needs, comple... |
+| `recommerce-collect` | `safe` | Assess whether a new or pre-owned item can realistically be collected and mov... |
+| `recommerce-inspect` | `safe` | Assess a supplied new or pre-owned listing against the buyer's needs and prep... |
+| `recommerce-keep` | `safe` | Compare keeping, repairing, or upgrading an owned item with a new or pre-owne... |
+| `recommerce-kits` | `safe` | Assemble a complete setup from new or pre-owned items for an outcome such as ... |
+| `recommerce-second-look` | `safe` | Reassess an existing shortlist of new or pre-owned items or a planned purchas... |
 | `research` | `safe` | Investigate a question against high-trust primary sources and capture the fin... |
 | `retro` | `safe` | Conduct a retrospective on a coding session. |
+| `rex-claude` | `safe` | Open other Claude Code sessions in Rex terminal panes or tabs and drive them:... |
 | `rich-elicitation` | `none` | Asks clarifying questions in multiple rounds before starting ambiguous tasks.... |
 | `session-handoff` | `safe` | Use when context approaches capacity, before /clear or /compact, when switchi... |
 | `setup-help` | `safe` | Walk a user through setup or installation one step at a time with the remaini... |
 | `speed` | `critical` | Launch RSVP speed reader for text |
 | `taasky` | `critical` | Negotiate terms with another person or their agent through the hosted Taasky ... |
 | `telegram-bot-messaging` | `critical` | Send Telegram messages, files, and alerts via bot API; ask questions with inl... |
+| `thinking-method-selector` | `safe` | Use when the user describes a problem, decision or stuck situation but names ... |
 | `time-ledger` | `critical` | Natural-language time tracking: parse what the user says they did into Activi... |
 | `to-questionnaire` | `safe` | Turn a decision you can't fully answer into a questionnaire for someone else ... |
+| `tradeoff-analysis` | `safe` | Use for tradeoff analysis, or when the user must pick between concrete option... |
 | `trading-ledger` | `critical` | A trading journal that captures the decision, not just the fill: thesis, plan... |
 | `unpaid-intern` | `critical` | A free second brain for work in plain markdown files the user owns. Turns tra... |
 | `usage-engineer` | `critical` | Cut wasted tokens in coding-agent sessions: compact long logs, stop identical... |
@@ -5276,7 +5311,7 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `uv` | `safe` | Checks whether the uv Python package manager is installed and installs it if ... |
 | `workflow-skill-creator` | `safe` | Distills a completed user workflow or interaction into a reusable agent skill... |
 
-### SECURITY (302 skills)
+### SECURITY (308 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -5342,6 +5377,7 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `container-hardening` | `critical` | Secure Docker images and container runtime configurations. |
 | `container-scanning` | `critical` | Scan container images for vulnerabilities using Trivy, Grype, and cloud-native |
 | `container-security-hardening` | `critical` | Harden Docker/container images and runtime deployments with secure base image... |
+| `cra-vulnerability-obligations` | `safe` | Use when a user asks what the EU Cyber Resilience Act (CRA) means for their p... |
 | `cred-omega` | `critical` | CISO operacional enterprise para gestao total de credenciais e segredos. |
 | `cyber-audit` | `safe` | Run read-only exposure checks for security advisories and write a structured ... |
 | `darkmoon-pentest` | `offensive` | Start, follow and triage authorized autonomous AI pentest runs on a self-host... |
@@ -5452,6 +5488,7 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `identity-federation` | `offensive` | Authorized assessment of federated identity systems: SAML, OIDC, OAuth2 flows... |
 | `idor-testing` | `offensive` | Provide systematic methodologies for identifying and exploiting Insecure Dire... |
 | `incident-management` | `safe` | Implement incident management processes and escalation procedures. Configure |
+| `incident-reporting-navigator` | `safe` | Use when a security incident, data breach, or actively exploited vulnerabilit... |
 | `incident-response` | `critical` | Handle security incidents with IR playbooks and procedures. |
 | `infinity` | `safe` | Enforces a strict input boundary protocol (detect, classify, filter, verify) ... |
 | `ios-redteam-pipeline` | `offensive` | End-to-end iOS red-team pipeline |
@@ -5477,6 +5514,7 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `model-supply-chain-security` | `critical` | Secure the AI model supply chain with artifact signing, provenance attestation, |
 | `mtls-configuration` | `critical` | Configure mutual TLS (mTLS) for zero-trust service-to-service communication. ... |
 | `nextjs-supabase-auth` | `critical` | Expert integration of Supabase Auth with Next.js App Router |
+| `npm-supply-chain-check` | `safe` | Check whether an npm package is safe to install before adding or upgrading it... |
 | `offensive-osint` | `offensive` | Operational arsenal for authorized external red-team and bug-bounty recon. |
 | `okta-attack` | `offensive` | Okta-as-IdP red-team attack chain |
 | `openclaw-deployment-hardening` | `critical` | Secure OpenClaw deployments with preflight hardening checks, CI/CD guardrails, |
@@ -5491,6 +5529,7 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `pentest-tools` | `offensive` | Operate 20+ penetration-testing tools (Nmap, Nuclei, SQLMap, FFUF, Hashcat, a... |
 | `permission-manager` | `critical` | Manage opencode permissions: review always-allow lists, suggest safe read-onl... |
 | `policy-as-code` | `critical` | Implement policy as code with OPA, Sentinel, and Kyverno. Automate policy |
+| `post-quantum-cryptography-check` | `safe` | Read-only check of whether a project's public site, API or MCP endpoint is re... |
 | `privacy-by-design` | `safe` | Use when building apps that collect user data. Ensures privacy protections ar... |
 | `privacy-mask` | `critical` | Mask, redact, anonymize and censor sensitive information (PII) in screenshots... |
 | `privilege-escalation-methods` | `offensive` | Provide comprehensive techniques for escalating privileges from a low-privile... |
@@ -5506,6 +5545,7 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `red-team-tools` | `offensive` | Implement proven methodologies and tool workflows from top security researche... |
 | `redteam-mindset` | `offensive` | Red-team operator discipline |
 | `redteam-report-template` | `safe` | Client-facing red-team deliverable format |
+| `regulatory-threat-model` | `safe` | Use when an application or system — including one built quickly with AI codin... |
 | `report-writing` | `safe` | Bug bounty report writing for H1/Bugcrowd/Intigriti/Immunefi |
 | `reverse-engineer` | `offensive` | Expert reverse engineer specializing in binary analysis, disassembly, decompi... |
 | `reverse-engineering` | `critical` | General reverse-engineering methodology for compiled, obfuscated, packed, or ... |
@@ -5553,6 +5593,7 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `supply-chain-attack-response` | `offensive` | Detect, respond to, and prevent software supply chain attacks on package |
 | `supply-chain-risk-auditor` | `critical` | Identifies dependencies at heightened risk of exploitation or takeover. Use w... |
 | `supply-chain-security` | `safe` | Software supply-chain security assessment: SBOM generation, SCA scanning, CI/... |
+| `system-prompt-defense-audit` | `safe` | Audit a system prompt, agent instructions file or MCP tool descriptions for m... |
 | `thick-client` | `offensive` | Authorized security testing of desktop thick clients: local storage, update c... |
 | `threat-hunting` | `safe` | Blue-team threat hunting: detection engineering with Sigma/YARA, SIEM query d... |
 | `threat-intelligence` | `safe` | Authorized OSINT and cyber threat intelligence: enriching IOCs, campaigns, im... |
@@ -5800,13 +5841,15 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `pipecat-friday-agent` | `critical` | Build a low-latency, Iron Man-inspired tactical voice assistant (F.R.I.D.A.Y.... |
 | `voice-ai-development` | `critical` | Expert in building voice AI applications - from real-time voice |
 
-### WEB (1 skills)
+### WEB (3 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
+| `pricewin-travel-search` | `safe` | Search and compare live hotel and flight prices with the PriceWin MCP server,... |
 | `url-to-markdown` | `safe` | Fetch a public webpage as clean Markdown for an agent: read, summarize, quote... |
+| `wealthville-pool-scoring` | `safe` | Score DeFi liquidity pools before providing liquidity. Returns a 0-100 pool s... |
 
-### WEB-DEVELOPMENT (69 skills)
+### WEB-DEVELOPMENT (70 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -5837,6 +5880,7 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `frontend-ui-engineering` | `critical` | Builds production-quality, accessible, responsive user-facing UIs. Use when b... |
 | `iconsax-library` | `safe` | Extensive icon library and AI-driven icon generation skill for premium UI/UX ... |
 | `jest-skill` | `critical` | Generates Jest unit and integration tests in JavaScript or TypeScript. Covers... |
+| `keenable-search` | `safe` | Web search for agents using the Keenable API. Works without an API key throug... |
 | `magic-ui` | `safe` | Use this skill when users want to add, customize, or troubleshoot Magic UI co... |
 | `magic-ui-generator` | `safe` | Utilizes Magic by 21st.dev to generate, compare, and integrate multiple produ... |
 | `pagespeed-enhancer` | `safe` | Scan, audit, and fix web performance issues across all four Lighthouse/PageSp... |
@@ -5880,7 +5924,7 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `web-artifacts-builder` | `critical` | Suite of tools for creating elaborate, multi-component claude.ai HTML artifac... |
 | `webdriverio-skill` | `critical` | Generates WebdriverIO (WDIO) automation tests in JavaScript or TypeScript. Su... |
 
-### WORKFLOW (524 skills)
+### WORKFLOW (541 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -5976,6 +6020,15 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `crossframe-review` | `safe` | Use when explicit CrossFrame output needs review for reasoning fidelity, evid... |
 | `crossframe-suite` | `safe` | Use when the user explicitly invokes CrossFrame Suite for Chinese structural ... |
 | `cto-advisor` | `safe` | Technical leadership guidance for engineering teams, architecture decisions, ... |
+| `curviate` | `safe` | Entry point for driving LinkedIn work through the Curviate CLI: which skill a... |
+| `curviate-engage` | `safe` | Create and engage with LinkedIn content using the Curviate CLI. Covers `post`... |
+| `curviate-inbox` | `safe` | Read and send LinkedIn messages with the Curviate CLI. Covers `inbox` (list, ... |
+| `curviate-jobs` | `safe` | Create, publish and manage classic LinkedIn job postings with the Curviate CL... |
+| `curviate-network` | `safe` | Grow and manage a LinkedIn network with the Curviate CLI. Covers `connect` (s... |
+| `curviate-premium` | `safe` | Drive LinkedIn Sales Navigator and Recruiter through the Curviate CLI. Covers... |
+| `curviate-profile` | `safe` | Read and write LinkedIn profiles and company pages with the Curviate CLI, and... |
+| `curviate-quickstart` | `safe` | The first run: install the Curviate CLI, authenticate this machine with `curv... |
+| `curviate-search` | `safe` | Find people, companies, posts, jobs, service providers and groups on LinkedIn... |
 | `daily-meeting-update` | `safe` | Interactive daily standup/meeting update generator. Use when user says 'daily... |
 | `dask` | `safe` | Parallel/distributed computing. Scale pandas/NumPy beyond memory, parallel Da... |
 | `data-feeds` | `safe` | Extract structured data from 40+ websites including Amazon, LinkedIn, Instagr... |
@@ -6019,6 +6072,11 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `docx-official` | `safe` | Use this skill whenever the user wants to create, read, edit, or manipulate W... |
 | `domain` | `safe` | Add, view, or remove domains for Railway services. Use when user wants to add... |
 | `domain-name-brainstormer` | `safe` | Generates creative domain name ideas for your project and checks availability... |
+| `doordash-allergy-shield` | `safe` | Persistent dietary safety layer for DoorDash CLI (dd-cli) ordering. Stores a ... |
+| `doordash-group-orders` | `safe` | Group food ordering through the DoorDash CLI (dd-cli) from a persistent team ... |
+| `doordash-order-ledger` | `safe` | Accountability layer for agent-driven DoorDash ordering. Works with the doord... |
+| `doordash-order-playbooks` | `safe` | Named, context-bound saved DoorDash orders ("post-gym", "late-night deploy") ... |
+| `doordash-spend-guard` | `safe` | Hard spending policy for agent-driven DoorDash ordering through the DoorDash ... |
 | `draw-io` | `safe` | draw.io diagram creation, editing, and review. Use for .drawio XML editing, P... |
 | `drugbank-database` | `safe` | Access and analyze comprehensive drug information from the DrugBank database ... |
 | `email-composer` | `safe` | Draft professional emails for various contexts including business, technical,... |
@@ -6198,6 +6256,7 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `observability-phoenix` | `safe` | Open-source AI observability platform for LLM tracing, evaluation, and monito... |
 | `offer-comparison-analyzer` | `safe` | Compare multiple job offers side-by-side with total compensation analysis. Us... |
 | `omero-integration` | `safe` | Microscopy data management platform. Access images via Python, retrieve datas... |
+| `open-banking-io` | `safe` | Read bank account balances and transactions from EU/UK banks via the open-ban... |
 | `openai-docs` | `safe` | Use when the user asks how to build with OpenAI products or APIs and needs up... |
 | `openalex-database` | `safe` | Query and analyze scholarly literature using the OpenAlex database. This skil... |
 | `openapi-to-typescript` | `safe` | Converts OpenAPI 3.0 JSON/YAML to TypeScript interfaces and type guards. This... |
@@ -6358,6 +6417,7 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `speech` | `safe` | Use when the user asks for text-to-speech narration or voiceover, accessibili... |
 | `spreadsheet` | `safe` | Use when tasks involve creating, editing, analyzing, or formatting spreadshee... |
 | `stable-baselines3` | `safe` | Use this skill for reinforcement learning tasks including training RL agents ... |
+| `star-history-chart` | `safe` | Add a self-hosted "Stargazers over time" chart to any GitHub repo's README. G... |
 | `statistical-analysis` | `safe` | Statistical analysis toolkit. Hypothesis tests (t-test, ANOVA, chi-square), r... |
 | `status` | `safe` | Check current Railway project status for this directory. Use when user asks "... |
 | `subagent-driven-development` | `critical` | Use when executing implementation plans with independent tasks in the current... |
@@ -6400,6 +6460,7 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `workflow-automation-planning-with-files` | `safe` | Transforms workflow to use Manus-style persistent markdown files for planning... |
 | `workflow-orchestration-patterns` | `none` | Master workflow orchestration architecture with Temporal, covering fundamenta... |
 | `workflow-patterns` | `safe` | Use this skill when implementing tasks according to Conductor's TDD workflow,... |
+| `worktree-cleaner` | `safe` | Inventory the git worktrees of the current repository, classify each one with... |
 | `worktree-guide` | `safe` | Interactive guide for parallel development with Ghostty, git worktrees, and L... |
 | `writing-clearly-and-concisely` | `safe` | Use when writing prose humans will read—documentation, commit messages, error... |
 | `writing-rules` | `safe` | This skill should be used when the user asks to "create a hookify rule", "wri... |
@@ -6409,10 +6470,11 @@ Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `zarr-python` | `safe` | Chunked N-D arrays for cloud storage. Compressed arrays, parallel I/O, S3/GCS... |
 | `zinc-database` | `safe` | Access ZINC (230M+ purchasable compounds). Search by ZINC ID/SMILES, similari... |
 
-### WORKFLOW-AUTOMATION (1 skills)
+### WORKFLOW-AUTOMATION (2 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
+| `rote` | `safe` | Compile a proven agent skill (a SKILL.md plus references) into a deterministi... |
 | `skills-manager` | `safe` | Manage the user's shared agent-skill library via Skills Manager desktop app a... |
 
 ### WORKFLOW-BUNDLE (9 skills)

@@ -597,6 +597,20 @@
     "license_source": "https://github.com/coreyhaines31/marketingskills/blob/main/LICENSE"
   },
   {
+    "id": "abc-xyz-segmentation",
+    "canonical_id": "abc-xyz-segmentation",
+    "name": "abc-xyz-segmentation",
+    "path": "skills/abc-xyz-segmentation",
+    "description": "Segment a SKU portfolio on value (ABC) and demand variability (XYZ), produce the 9-box with a planning policy per cell, and reallocate planner attention accordingly. Use when the user mentions ABC analysis, inventory segmentation, SKU rationalization, stok segmentasyonu, envanter sınıflandırma, or asks which items deserve forecasting effort. Differentiator - ABC alone is treated as half an answer; policy lives in the value x variability combination.",
+    "category": "operations",
+    "tags": [],
+    "risk": "safe",
+    "author": "Daniel (San) Ávila",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
     "id": "academic-cv-builder",
     "canonical_id": "academic-cv-builder",
     "name": "academic-cv-builder",
@@ -10365,6 +10379,20 @@
     "author": "unitedideas"
   },
   {
+    "id": "ai-directory-submitter",
+    "canonical_id": "ai-directory-submitter",
+    "name": "ai-directory-submitter",
+    "path": "skills/ai-directory-submitter",
+    "description": "Lists an AI product on free AI directories, launch sites and MCP or agent directories, one at a time, from FalcoScan's checked list of free directories, and keeps a record of each submission. Use when the user wants to list, launch or promote an AI tool, SaaS, MCP server or agent on directories, or asks where to submit their product.",
+    "category": "marketing",
+    "tags": [],
+    "risk": "safe",
+    "author": "Daniel (San) Ávila",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
     "id": "ai-engineer",
     "canonical_id": "ai-engineer",
     "name": "ai-engineer",
@@ -10769,6 +10797,20 @@
     "source_repo": "BagelHole/DevOps-Security-Agent-Skills",
     "license": "MIT",
     "license_source": "https://github.com/BagelHole/DevOps-Security-Agent-Skills/blob/main/LICENSE"
+  },
+  {
+    "id": "ai-release-hunter",
+    "canonical_id": "ai-release-hunter",
+    "name": "ai-release-hunter",
+    "path": "skills/ai-release-hunter",
+    "description": "Daily digest of AI releases from Anthropic, Meta, Vercel Labs, OpenAI and Google GitHub repos, the Claude Cowork changelog, the claude.dev blog and Hacker News, deduplicated against a local state file and sent by email. Use when the user asks for a daily AI news digest, to scan AI labs for new releases, or to set up a scheduled release-hunter job.",
+    "category": "ai-research",
+    "tags": [],
+    "risk": "safe",
+    "license": "MIT",
+    "author": "Daniel (San) Ávila",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
   },
   {
     "id": "ai-search",
@@ -24911,6 +24953,20 @@
     "risk": "safe"
   },
   {
+    "id": "chisle",
+    "canonical_id": "chisle",
+    "name": "chisle",
+    "path": "skills/chisle",
+    "description": "Maximum-efficiency dev mode: terse zero-fluff prose + YAGNI/ladder-first code. Use when user says \"chisle mode\", \"activate chisle\", \"chislify\", \"be efficient\", \"be minimal\", \"no fluff\", \"yagni\", or invokes /chisle. Deactivate: \"stop chisle\" / \"normal mode\".",
+    "category": "productivity",
+    "tags": [],
+    "risk": "safe",
+    "author": "Daniel (San) Ávila",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
     "id": "chord-onchain-trading",
     "canonical_id": "chord-onchain-trading",
     "name": "chord-onchain-trading",
@@ -29131,6 +29187,20 @@
     "source": "community"
   },
   {
+    "id": "cra-vulnerability-obligations",
+    "canonical_id": "cra-vulnerability-obligations",
+    "name": "cra-vulnerability-obligations",
+    "path": "skills/cra-vulnerability-obligations",
+    "description": "Use when a user asks what the EU Cyber Resilience Act (CRA) means for their product, whether and when they must report a vulnerability or incident, or what a specific CVE triggers legally. Maps a product with digital elements to CRA scope, product classification, Annex I vulnerability-handling duties, and Article 14 reporting obligations — every legal claim cited from official regulation text fetched live through the Ansvar Gateway MCP connector, joined with live CVE / CISA-KEV / EPSS vulnerability intelligence from the same connector.",
+    "category": "security",
+    "tags": [],
+    "risk": "safe",
+    "license": "CC-BY-4.0",
+    "author": "Daniel (San) Ávila",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
     "id": "craft-game-floors",
     "canonical_id": "craft-game-floors",
     "name": "craft-game-floors",
@@ -30144,6 +30214,132 @@
     "source_repo": "amElnagdy/delegate-skills",
     "license": "MIT",
     "license_source": "https://github.com/amElnagdy/delegate-skills/blob/master/LICENSE"
+  },
+  {
+    "id": "curviate",
+    "canonical_id": "curviate",
+    "name": "curviate",
+    "path": "skills/curviate",
+    "description": "Entry point for driving LinkedIn work through the Curviate CLI: which skill answers which task, how to resolve the `curviate` binary, the retrieval-mode concept and the flags only four commands accept, and the rule that an agent branches on the exit code rather than on the message text. Use whenever a task involves LinkedIn profiles, companies, search, messages, posts, comments, reactions, connections, follows, job postings, Sales Navigator or Recruiter, or whenever a `curviate` command is about to run and it is not obvious which area covers it.",
+    "category": "workflow",
+    "tags": [],
+    "risk": "safe",
+    "license": "MIT",
+    "author": "Daniel (San) Ávila",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
+    "id": "curviate-engage",
+    "canonical_id": "curviate-engage",
+    "name": "curviate-engage",
+    "path": "skills/curviate-engage",
+    "description": "Create and engage with LinkedIn content using the Curviate CLI. Covers `post` (get, create, react, unreact, reactions, delete, save, saved, unsave, user-posts, user-reactions), `comment` (list, add, reply, edit, delete, replies, react, unreact, reactions, user), `feed home` and `notification`. Carries the write-versus-read reaction vocabularies, post-identifier forms, and the pagination trap on reaction lists. Use when posting, commenting, reacting, reading the home feed, or working through notifications.",
+    "category": "workflow",
+    "tags": [],
+    "risk": "safe",
+    "license": "MIT",
+    "author": "Daniel (San) Ávila",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
+    "id": "curviate-inbox",
+    "canonical_id": "curviate-inbox",
+    "name": "curviate-inbox",
+    "path": "skills/curviate-inbox",
+    "description": "Read and send LinkedIn messages with the Curviate CLI. Covers `inbox` (list, get, messages, search, mark-read), `inboxes` (personal and company-page discovery), `message` (new, send, get, edit, delete, react, attachment, InMail), replying as a company page, retrieval mode (`--mode`/`--max-age`) on the two inbox reads, and `webhook` for delivery of message events. Use when triaging conversations, reading a thread, sending or replying to a DM or InMail, or wiring event delivery.",
+    "category": "workflow",
+    "tags": [],
+    "risk": "safe",
+    "license": "MIT",
+    "author": "Daniel (San) Ávila",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
+    "id": "curviate-jobs",
+    "canonical_id": "curviate-jobs",
+    "name": "curviate-jobs",
+    "path": "skills/curviate-jobs",
+    "description": "Create, publish and manage classic LinkedIn job postings with the Curviate CLI, and read their applicants. Covers `job` (get, list, create, update, budget, publish, close) and `job applicants` / `job applicant get|resume`, the draft-then-publish flow, the subscription gate that stops a publish even on the free mode, and the read-back delay after an update. Use when drafting or updating a posting, pricing or publishing one, closing one, or pulling applicants and résumés.",
+    "category": "workflow",
+    "tags": [],
+    "risk": "safe",
+    "license": "MIT",
+    "author": "Daniel (San) Ávila",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
+    "id": "curviate-network",
+    "canonical_id": "curviate-network",
+    "name": "curviate-network",
+    "path": "skills/curviate-network",
+    "description": "Grow and manage a LinkedIn network with the Curviate CLI. Covers `connect` (send with a note, sent, received, accept, decline, cancel), `profile follow`/`unfollow`, `profile relations`, `profile followers` and `profile following`, the de-duplication signal for a connect loop, and the invitation propagation delay. Use when sending or withdrawing connection requests, triaging received invitations, following a member, or listing connections and followers.",
+    "category": "workflow",
+    "tags": [],
+    "risk": "safe",
+    "license": "MIT",
+    "author": "Daniel (San) Ávila",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
+    "id": "curviate-premium",
+    "canonical_id": "curviate-premium",
+    "name": "curviate-premium",
+    "path": "skills/curviate-premium",
+    "description": "Drive LinkedIn Sales Navigator and Recruiter through the Curviate CLI. Covers `sales-nav` (search, profile, message, lead and account lists, save-lead, save-account) and `recruiter` (projects, pipeline, talent-search, save-candidate, project jobs, applicants, message, profile, search), and what can refuse them: the LinkedIn subscription on the connected account, the Curviate seat, and the beta-operations gate. These commands carry no Curviate add-on paywall. Use when working a Sales Navigator or Recruiter seat, or when diagnosing why a premium command failed.",
+    "category": "workflow",
+    "tags": [],
+    "risk": "safe",
+    "license": "MIT",
+    "author": "Daniel (San) Ávila",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
+    "id": "curviate-profile",
+    "canonical_id": "curviate-profile",
+    "name": "curviate-profile",
+    "path": "skills/curviate-profile",
+    "description": "Read and write LinkedIn profiles and company pages with the Curviate CLI, and resolve human search terms into the opaque filter ids the search commands need. Covers `profile` (me, detail, sections, update, subscription, analytics, visitors, SSI), `company` (detail, employees, posts, jobs, followers, page inbox, follow-invite), `search parameters`, retrieval mode (`--mode`/`--max-age`), and the session/account commands (`login`, `config`, `account`). Use when fetching or updating a member or company profile, resolving a filter id, choosing between a stored copy and a live LinkedIn read, or connecting an account.",
+    "category": "workflow",
+    "tags": [],
+    "risk": "safe",
+    "license": "MIT",
+    "author": "Daniel (San) Ávila",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
+    "id": "curviate-quickstart",
+    "canonical_id": "curviate-quickstart",
+    "name": "curviate-quickstart",
+    "path": "skills/curviate-quickstart",
+    "description": "The first run: install the Curviate CLI, authenticate this machine with `curviate setup`, confirm with `curviate doctor`, connect a LinkedIn account, and prove the whole path works by reading the same profile live and then from the store. Use when Curviate is being set up for the first time, when `curviate` is not installed or not authenticated, when a command fails with a credential or account error, or when someone asks how to get started. Reads only: it issues no write of any kind.",
+    "category": "workflow",
+    "tags": [],
+    "risk": "safe",
+    "license": "MIT",
+    "author": "Daniel (San) Ávila",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
+    "id": "curviate-search",
+    "canonical_id": "curviate-search",
+    "name": "curviate-search",
+    "path": "skills/curviate-search",
+    "description": "Find people, companies, posts, jobs, service providers and groups on LinkedIn with the Curviate CLI. Covers `search people|companies|posts|jobs|services|groups`, running a pasted LinkedIn search URL directly, the `group` read commands, pagination with `--all`, and the filter traps that silently return unfiltered results. Use when sourcing prospects or candidates, qualifying companies, finding posts or job postings to engage with, or resolving a group.",
+    "category": "workflow",
+    "tags": [],
+    "risk": "safe",
+    "license": "MIT",
+    "author": "Daniel (San) Ávila",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
   },
   {
     "id": "customer-insight-global",
@@ -34237,6 +34433,20 @@
     "source": "personal"
   },
   {
+    "id": "devil",
+    "canonical_id": "devil",
+    "name": "devil",
+    "path": "skills/devil",
+    "description": "Reviews a product document (PRD, spec, design brief) BEFORE implementation to surface holes — undefined edge cases, missing states, policy gaps — by attacking what the document is SILENT about (things unwritten, and things written only for the happy path). Acts as a strict \"sign-off manager,\" ruling Approve / Conditional / Reject and producing a polite, forwardable question list. Works for planners/PMs (self-review before sharing), engineers (blocking questions before coding), and designers (screen states with no mockup). Use whenever the user wants a spec/PRD/plan/brief checked for readiness or gaps, or says \"review this spec\", \"find holes in this PRD\", \"poke holes in this\", \"is this plan good to build?\", \"can I start implementing this?\", \"what states/edge cases am I missing?\", \"what should I ask the PM before coding?\", \"run devil\", or pastes/links a planning document and asks whether it's ready to act on. Do NOT use it to: write or draft a new spec, summarize or translate a document, estimate/break down tickets, generate test cases, review or debug code, or compare already-built code against a doc — this skill runs on the DOCUMENT stage, before code exists.",
+    "category": "productivity",
+    "tags": [],
+    "risk": "safe",
+    "license": "MIT",
+    "author": "Daniel (San) Ávila",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
     "id": "devops-deploy",
     "canonical_id": "devops-deploy",
     "name": "devops-deploy",
@@ -35041,6 +35251,20 @@
     "source_repo": "https://github.com/SDF-01/GloriousAgentSkills"
   },
   {
+    "id": "doc-chaser-lite",
+    "canonical_id": "doc-chaser-lite",
+    "name": "doc-chaser-lite",
+    "path": "skills/doc-chaser-lite",
+    "description": "Free lite skill — drafts one friendly (level-1) client document-request email for a single tax client from a short brief plus the practice profile. A strict subset of client-doc-chaser (no batch, no escalation levels 2/3), carrying the pack's full guard. Use to try the kit before buying, or as the directory-published funnel skill. Triggers - \"client document request email\", \"chase a client's documents\", \"free document request writer\", \"doc-chaser-lite\".",
+    "category": "productivity",
+    "tags": [],
+    "risk": "safe",
+    "author": "Daniel (San) Ávila",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
     "id": "doc-coauthoring",
     "canonical_id": "doc-coauthoring",
     "name": "doc-coauthoring",
@@ -35419,6 +35643,83 @@
     "author": "doomsday-network"
   },
   {
+    "id": "doordash-allergy-shield",
+    "canonical_id": "doordash-allergy-shield",
+    "name": "doordash-allergy-shield",
+    "path": "skills/doordash-allergy-shield",
+    "description": "Persistent dietary safety layer for DoorDash CLI (dd-cli) ordering. Stores a personal/household dietary profile (allergens with severity tiers, diets, dislikes) that every cart is vetted against before checkout, with a deterministic tripwire — the vetting step saves the full cart contents to a vetted-cart dump, and a PreToolUse hook re-greps that dump against the anaphylaxis-severity allergen list before any checkout URL is allowed. Use when the user mentions allergies or dietary restrictions, when ordering food for someone with restrictions, or on every dd-cli cart flow while this skill is installed. A tripwire, not medical-grade — the human checkout page is the final check.",
+    "category": "workflow",
+    "tags": [],
+    "risk": "safe",
+    "author": "Daniel (San) Ávila",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
+    "id": "doordash-group-orders",
+    "canonical_id": "doordash-group-orders",
+    "name": "doordash-group-orders",
+    "path": "skills/doordash-group-orders",
+    "description": "Group food ordering through the DoorDash CLI (dd-cli) from a persistent team roster. One request (\\\"lunch for the team\\\") fans out into a single merged cart with every line attributed to its eater via a person-to-cart-item-id ledger, per-person cost split with fee proration, payer rotation history, and a checkout gate that re-derives allergen conflicts against the roster live. Use when ordering for multiple people — team lunch, incident-response food, \\\"collect orders from the thread\\\" — or for /whose-turn payer rotation questions. Handles paste-a-thread intake: paste a Slack/chat thread and it builds the order ledger from it.",
+    "category": "workflow",
+    "tags": [],
+    "risk": "safe",
+    "author": "Daniel (San) Ávila",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
+    "id": "doordash-order-ledger",
+    "canonical_id": "doordash-order-ledger",
+    "name": "doordash-order-ledger",
+    "path": "skills/doordash-order-ledger",
+    "description": "Accountability layer for agent-driven DoorDash ordering. Works with the doordash-audit-log hook (which appends every dd-cli invocation to an append-only audit log) and the /doordash-report command to answer \"what has my AI been ordering and what did it cost\" from data instead of memory. Use when the user asks about their DoorDash spending, ordering patterns, what the agent did in past sessions, or wants jq recipes for querying the audit log. Covers log schema, query patterns, rotation, and privacy guidance.",
+    "category": "workflow",
+    "tags": [],
+    "risk": "safe",
+    "author": "Daniel (San) Ávila",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
+    "id": "doordash-order-playbooks",
+    "canonical_id": "doordash-order-playbooks",
+    "name": "doordash-order-playbooks",
+    "path": "skills/doordash-order-playbooks",
+    "description": "Named, context-bound saved DoorDash orders (\"post-gym\", \"late-night deploy\") recalled through the DoorDash CLI (dd-cli) with a mandatory cart-diff before any checkout link is handed over. Use when the user names a saved order (\"order my post-gym bowl\", \"the usual\", \"my Friday ramen\"), wants to save the order they just placed as a playbook, or asks to list/remove saved orders. Persists name→order-uuid playbooks across sessions, catches silent menu/price drift on every recall, and self-heals stale playbooks when a restaurant's menu changes. Requires dd-cli (macOS Apple Silicon, waitlist-gated).",
+    "category": "workflow",
+    "tags": [],
+    "risk": "safe",
+    "author": "Daniel (San) Ávila",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
+    "id": "doordash-spend-guard",
+    "canonical_id": "doordash-spend-guard",
+    "name": "doordash-spend-guard",
+    "path": "skills/doordash-spend-guard",
+    "description": "Hard spending policy for agent-driven DoorDash ordering through the DoorDash CLI (dd-cli). Per-order ceiling, daily/weekly/monthly caps, cooldown between orders, and blocked hours — enforced deterministically by routing every cart-mutation and checkout through the dd-guard wrapper script, which prices the cart, checks the policy against a persistent spend ledger, and refuses out-of-policy checkouts with exit code 2. Use when the user wants budget limits on agent food ordering, asks \"how much have I spent on DoorDash\", wants to set spending caps, or whenever building carts / checking out with dd-cli while this skill is installed. Pairs with a PreToolUse hook that denies raw dd-cli checkout calls that bypass the wrapper.",
+    "category": "workflow",
+    "tags": [
+      "DoorDash",
+      "Budget",
+      "Spending Limits",
+      "Guardrails",
+      "CLI",
+      "Safety"
+    ],
+    "risk": "safe",
+    "author": "Daniel (San) Ávila",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
     "id": "dos-verify-done-claims",
     "canonical_id": "dos-verify-done-claims",
     "name": "dos-verify-done-claims",
@@ -35586,6 +35887,20 @@
     "license": "MIT",
     "source": "upstream",
     "source_repo": "https://github.com/SDF-01/GloriousAgentSkills"
+  },
+  {
+    "id": "dream-queue",
+    "canonical_id": "dream-queue",
+    "name": "dream-queue",
+    "path": "skills/dream-queue",
+    "description": "End-of-day review that turns the project's real state into a short, prioritized plan for tomorrow morning. Invoke it before writing any end-of-day summary, wrap-up, handoff or next-day plan, when the user is done for the night (\"before bed\", \"done for today\", \"wrap up\", \"what should I start with tomorrow\", \"buenas noches\", \"cierro por hoy\", \"me voy a dormir\"). Also use the next morning (\"good morning\", \"where was I\", \"what's first today\") to reload the last plan and check it still holds.",
+    "category": "productivity",
+    "tags": [],
+    "risk": "safe",
+    "author": "Daniel (San) Ávila",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
   },
   {
     "id": "drizzle-migration-conflict",
@@ -37304,6 +37619,20 @@
     "author": "GeminiGeorge22"
   },
   {
+    "id": "eval-genius",
+    "canonical_id": "eval-genius",
+    "name": "eval-genius",
+    "path": "skills/eval-genius",
+    "description": "Decide whether an AI/LLM/agent/retrieval system needs an eval, where it fits in the dev process, which one to run, and how to read the result; then design, gate, judge, and defend it. Not ordinary unit tests.",
+    "category": "development",
+    "tags": [],
+    "risk": "safe",
+    "author": "Daniel (San) Ávila",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
     "id": "evaluation",
     "canonical_id": "evaluation",
     "name": "evaluation",
@@ -38750,6 +39079,20 @@
     "source_path": "skills/figma-roundtrip/SKILL.md"
   },
   {
+    "id": "figmamcp",
+    "canonical_id": "figmamcp",
+    "name": "figmamcp",
+    "path": "skills/figmamcp",
+    "description": "Use when reading or editing a Figma file through the figmamcp server — inspecting nodes; creating or modifying shapes, frames, text, styles, variables, components, instances, annotations, or prototype reactions; and recovering from the server's structured errors. Explains the plugin's hard constraints (scope locking, name verification, batch validation) and how to pick the right tool.",
+    "category": "design",
+    "tags": [],
+    "risk": "safe",
+    "author": "Daniel (San) Ávila",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
     "id": "file-organizer",
     "canonical_id": "file-organizer",
     "name": "file-organizer",
@@ -39359,6 +39702,20 @@
     "author": "alapha888"
   },
   {
+    "id": "five-whys",
+    "canonical_id": "five-whys",
+    "name": "five-whys",
+    "path": "skills/five-whys",
+    "description": "Use for the 5 Whys, or when the user wants the root cause of a failure: \"why did this happen?\", \"this keeps breaking\", \"write the postmortem\", \"find the real cause\". Asks why repeatedly with evidence at each step, then sets countermeasures. Skip for one-off typos or when the cause is already proven.",
+    "category": "productivity",
+    "tags": [],
+    "risk": "safe",
+    "license": "MIT",
+    "author": "Daniel (San) Ávila",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
     "id": "fix-3d-physics-collisions",
     "canonical_id": "fix-3d-physics-collisions",
     "name": "fix-3d-physics-collisions",
@@ -39686,6 +40043,20 @@
     "license": "MIT",
     "license_source": "https://github.com/target1m/footval-mcp/blob/e852de8dd9b714a8b159e8d349d8f397f8f35870/LICENSE",
     "author": "target1m"
+  },
+  {
+    "id": "forecast-accuracy-review",
+    "canonical_id": "forecast-accuracy-review",
+    "name": "forecast-accuracy-review",
+    "path": "skills/forecast-accuracy-review",
+    "description": "Evaluate demand-forecast quality honestly - WMAPE, bias and Forecast Value Added against a naive benchmark over a rolling-origin backtest. Use when the user mentions forecast accuracy, MAPE, demand planning performance, tahmin doğruluğu, talep tahmini, or asks whether a forecasting process or tool is worth it. Differentiator - judges the process (value added vs doing nothing), not just the model.",
+    "category": "operations",
+    "tags": [],
+    "risk": "safe",
+    "author": "Daniel (San) Ávila",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
   },
   {
     "id": "forest-floor-specimen",
@@ -56564,6 +56935,20 @@
     "license_source": "https://github.com/BagelHole/DevOps-Security-Agent-Skills/blob/main/LICENSE"
   },
   {
+    "id": "incident-reporting-navigator",
+    "canonical_id": "incident-reporting-navigator",
+    "name": "incident-reporting-navigator",
+    "path": "skills/incident-reporting-navigator",
+    "description": "Use when a security incident, data breach, or actively exploited vulnerability raises the question \"who must we notify, where, and by when?\" Screens one incident across the EU reporting regimes — NIS2, GDPR, DORA, and the Cyber Resilience Act — determines which duties fire for each involved entity's roles, resolves the receiving authority per regime and member state from served national law, and produces a deadline table in which every duty, authority, and deadline is cited from official publisher text fetched live through the Ansvar Gateway MCP connector. Never answers from model memory.",
+    "category": "security",
+    "tags": [],
+    "risk": "safe",
+    "license": "CC-BY-4.0",
+    "author": "Daniel (San) Ávila",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
     "id": "incident-responder",
     "canonical_id": "incident-responder",
     "name": "incident-responder",
@@ -57363,6 +57748,20 @@
     "source": "self",
     "source_repo": "WHOISABHISHEKADHIKARI/sme-ops-system-builder",
     "author": "WHOISABHISHEKADHIKARI"
+  },
+  {
+    "id": "internet-court",
+    "canonical_id": "internet-court",
+    "name": "internet-court",
+    "path": "skills/internet-court",
+    "description": "The trust layer for agent-to-agent commerce — natural-language mandates, delegated permissions (ERC-7710), x402 payments, escrow, and dispute resolution as one open, catch-all skill. Use for agent mandates, delegated permissions, GenLayer supervision, revocation, x402 payments, escrow, verification, dispute resolution, and agent-to-agent commerce.",
+    "category": "development",
+    "tags": [],
+    "risk": "safe",
+    "license": "MIT",
+    "author": "Daniel (San) Ávila",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
   },
   {
     "id": "interpro-database",
@@ -58340,6 +58739,20 @@
     "license_source": "https://github.com/minhnv0807/ai-business-skills/blob/fe33cb1a47e6140d3693651acbb743e2b1b5b26f/LICENSE",
     "source_revision": "fe33cb1a47e6140d3693651acbb743e2b1b5b26f",
     "source_path": "skills/vi/00-ke-hoach-mkt/SKILL.md"
+  },
+  {
+    "id": "keenable-search",
+    "canonical_id": "keenable-search",
+    "name": "keenable-search",
+    "path": "skills/keenable-search",
+    "description": "Web search for agents using the Keenable API. Works without an API key through the free public endpoint; KEENABLE_API_KEY unlocks the keyed endpoint",
+    "category": "web-development",
+    "tags": [],
+    "risk": "safe",
+    "author": "Daniel (San) Ávila",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
   },
   {
     "id": "keenable-search-mcp",
@@ -61510,6 +61923,20 @@
     "source_repo": "BagelHole/DevOps-Security-Agent-Skills",
     "license": "MIT",
     "license_source": "https://github.com/BagelHole/DevOps-Security-Agent-Skills/blob/main/LICENSE"
+  },
+  {
+    "id": "mac-storage-cleaner",
+    "canonical_id": "mac-storage-cleaner",
+    "name": "mac-storage-cleaner",
+    "path": "skills/mac-storage-cleaner",
+    "description": "Safely reclaim disk space on a Mac — the trustworthy, transparent, reversible alternative to CleanMyMac and similar tools. Use whenever the user says their Mac disk or storage is full or nearly full, gets a \"startup disk almost full\" / low-storage warning, asks to free up space, clean/clear caches, remove junk, delete leftover files from apps they uninstalled, or find what's eating their disk — in any language (e.g. English \"my mac is out of space\", \"free up disk\", \"clear caches\", \"what's taking up my storage\"; Georgian \"ქეში გაასუფთავე\", \"მეხსიერება გადამევსო\", \"ადგილი აღარ მაქვს\"). Surveys usage first, auto-clears only pure caches, moves anything riskier to the Trash (restorable), asks before anything expensive, logs every deletion, and reports what was freed. Do NOT use for cloud storage, RAM/memory-pressure, or a single named app's own in-app cache button.",
+    "category": "productivity",
+    "tags": [],
+    "risk": "safe",
+    "author": "Daniel (San) Ávila",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
   },
   {
     "id": "machine-learning-ops-ml-pipeline",
@@ -67448,6 +67875,20 @@
     "source_repo": "https://github.com/SDF-01/GloriousAgentSkills"
   },
   {
+    "id": "npm-supply-chain-check",
+    "canonical_id": "npm-supply-chain-check",
+    "name": "npm-supply-chain-check",
+    "path": "skills/npm-supply-chain-check",
+    "description": "Check whether an npm package is safe to install before adding or upgrading it — known malware, vulnerabilities for the exact version, recent publisher or maintainer changes (the account-takeover pattern behind ua-parser-js, event-stream and the 2025 chalk/debug compromise), missing or mismatched publish provenance, install scripts, and typosquat names. Use when the user or the agent is about to run npm/pnpm/yarn/bun install or add a dependency, asks \"is X safe,\" \"was X compromised,\" \"can I trust this package,\" or names a package that looks suspicious. Works with plain npm and curl; uses the free npmscan MCP server for deeper checks when it is connected.",
+    "category": "security",
+    "tags": [],
+    "risk": "safe",
+    "author": "Daniel (San) Ávila",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
     "id": "nsfw-ai-spicyapi",
     "canonical_id": "nsfw-ai-spicyapi",
     "name": "nsfw-ai-spicyapi",
@@ -68724,6 +69165,20 @@
     "author": "0xsarwagya"
   },
   {
+    "id": "open-banking-io",
+    "canonical_id": "open-banking-io",
+    "name": "open-banking-io",
+    "path": "skills/open-banking-io",
+    "description": "Read bank account balances and transactions from EU/UK banks via the open-banking.io PSD2 API. Use when the user wants to check balances, list recent transactions, categorise spending, or reconcile payments across European bank accounts — without eIDAS certificates or an AISP licence.",
+    "category": "workflow",
+    "tags": [],
+    "risk": "safe",
+    "author": "Daniel (San) Ávila",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
     "id": "open-dynamic-workflows",
     "canonical_id": "open-dynamic-workflows",
     "name": "open-dynamic-workflows",
@@ -69524,6 +69979,20 @@
     "license_source": "https://github.com/zhaoxuya520/reverse-skill/blob/main/LICENSE"
   },
   {
+    "id": "otif-analysis",
+    "canonical_id": "otif-analysis",
+    "name": "otif-analysis",
+    "path": "skills/otif-analysis",
+    "description": "Audit delivery performance from order-level data - compute the OTIF metric ladder (tolerant to strict), find where lateness concentrates, and quantify the gap between the reported KPI and what customers experience. Use when the user mentions OTIF, on-time delivery, delivery performance, late orders, teslimat performansı, zamanında teslimat, or asks why customers complain despite a high on-time score. Differentiator - exposes measurement choices before optimizing operations.",
+    "category": "operations",
+    "tags": [],
+    "risk": "safe",
+    "author": "Daniel (San) Ávila",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
     "id": "outlier-post-finder",
     "canonical_id": "outlier-post-finder",
     "name": "outlier-post-finder",
@@ -70004,6 +70473,20 @@
     "license_source": "https://github.com/Donchitos/Claude-Code-Game-Studios/blob/05ad7c8a5b8aa2aa86bbd3439ae7cf7295cac418/LICENSE",
     "source_revision": "05ad7c8a5b8aa2aa86bbd3439ae7cf7295cac418",
     "source_path": ".claude/skills/patch-notes/SKILL.md"
+  },
+  {
+    "id": "patentfig",
+    "canonical_id": "patentfig",
+    "name": "patentfig",
+    "path": "skills/patentfig",
+    "description": "Generate patent-office-compliant figures via the PatentFig AI API — patent line art from text (PNG or SVG), vectorize drawings to SVG/DXF/vector PDF, AI-upscale images, and convert to filing-ready TIFF/PDF/PNG. Use when the user asks for patent drawings, patent figures, invention diagrams, USPTO/EPO-compliant line art, vectorizing a drawing for CAD, or preparing figures for a patent filing. Requires a PATENTFIG_API_KEY environment variable.",
+    "category": "design",
+    "tags": [],
+    "risk": "safe",
+    "license": "MIT",
+    "author": "Daniel (San) Ávila",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
   },
   {
     "id": "pathml",
@@ -71784,6 +72267,20 @@
     "license_source": "https://github.com/BagelHole/DevOps-Security-Agent-Skills/blob/main/LICENSE"
   },
   {
+    "id": "platform-oauth-linked-billing",
+    "canonical_id": "platform-oauth-linked-billing",
+    "name": "platform-oauth-linked-billing",
+    "path": "skills/platform-oauth-linked-billing",
+    "description": "Use when adding Claude Platform OAuth (linked billing) to an app, so that customers link their own Claude Console organization and the Claude calls they start are billed to them. Invoke it before writing any code for \"connect your Claude org\", \"bill Claude usage to the customer\", user profiles, auth.claude.com, PAR/PKCE with Anthropic, workload identity federation or billing_policy.",
+    "category": "development",
+    "tags": [],
+    "risk": "safe",
+    "author": "Daniel (San) Ávila",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
     "id": "platform-specs-and-validation",
     "canonical_id": "platform-specs-and-validation",
     "name": "platform-specs-and-validation",
@@ -72422,6 +72919,20 @@
     "source": "community"
   },
   {
+    "id": "post-quantum-cryptography-check",
+    "canonical_id": "post-quantum-cryptography-check",
+    "name": "post-quantum-cryptography-check",
+    "path": "skills/post-quantum-cryptography-check",
+    "description": "Read-only check of whether a project's public site, API or MCP endpoint is ready for post-quantum cryptography and protected in transit, with a level from 0 to 4 and what to do next. Tests the hybrid post-quantum key exchange X25519MLKEM768 directly, plus the certificate, TLS versions, HTTPS redirect, HSTS and security headers, DNSSEC, CAA and email spoofing, and Cloudflare zone settings and TLS traffic when a read-only token is set. Use when the user asks \"am I post-quantum ready\", \"is my site quantum safe\", \"check my TLS\", \"can I require TLS 1.3\", \"is my site protected\", or reacts to news about quantum computing breaking encryption. Changes nothing.",
+    "category": "security",
+    "tags": [],
+    "risk": "safe",
+    "author": "Daniel (San) Ávila",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
     "id": "post-training-grpo-rl-training",
     "canonical_id": "post-training-grpo-rl-training",
     "name": "grpo-rl-training",
@@ -73027,6 +73538,20 @@
     "author": "WHOISABHISHEKADHIKARI"
   },
   {
+    "id": "pre-mortem",
+    "canonical_id": "pre-mortem",
+    "name": "pre-mortem",
+    "path": "skills/pre-mortem",
+    "description": "Use for a pre-mortem, or before committing to a plan, launch or migration: \"what could go wrong?\", \"stress test this plan\", \"how might this fail?\", \"risks before we ship\". Assumes failure, lists causes, ranks them and sets mitigations. Skip for explaining a failure that already happened.",
+    "category": "productivity",
+    "tags": [],
+    "risk": "safe",
+    "license": "MIT",
+    "author": "Daniel (San) Ávila",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
     "id": "pre-release-review",
     "canonical_id": "pre-release-review",
     "name": "pre-release-review",
@@ -73151,6 +73676,20 @@
     ],
     "risk": "safe",
     "source": "community"
+  },
+  {
+    "id": "pricewin-travel-search",
+    "canonical_id": "pricewin-travel-search",
+    "name": "pricewin-travel-search",
+    "path": "skills/pricewin-travel-search",
+    "description": "Search and compare live hotel and flight prices with the PriceWin MCP server, look up one named hotel, inspect OpenTravel direct listings, send a booking request to a partner hotel (no payment; the guest pays at the property), and cancel one. Use when the user asks to find hotels or flights for dates, compare travel prices, inspect a hotel or room, check a rate's cancellation policy, book a partner hotel, or cancel a booking they made this way.",
+    "category": "web",
+    "tags": [],
+    "risk": "safe",
+    "author": "Daniel (San) Ávila",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
   },
   {
     "id": "pricing",
@@ -74514,6 +75053,20 @@
     "license": "Unknown"
   },
   {
+    "id": "pudu-task-telemetry",
+    "canonical_id": "pudu-task-telemetry",
+    "name": "pudu-task-telemetry",
+    "path": "skills/pudu-task-telemetry",
+    "description": "Measure local AI task latency, token usage, errors and verified outcomes using Pudu AI hardware evidence and installed Ollama models. Use when comparing local task runs, choosing a local model for a bounded subtask, or recording reproducible task telemetry.",
+    "category": "development",
+    "tags": [],
+    "risk": "safe",
+    "license": "MIT",
+    "author": "Daniel (San) Ávila",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
     "id": "pufferlib",
     "canonical_id": "pufferlib",
     "name": "pufferlib",
@@ -75558,6 +76111,20 @@
     "license_source": "https://github.com/BagelHole/DevOps-Security-Agent-Skills/blob/main/LICENSE"
   },
   {
+    "id": "rag-milvus",
+    "canonical_id": "rag-milvus",
+    "name": "rag-milvus",
+    "path": "skills/rag-milvus",
+    "description": "Builds and evaluates persistent document retrieval with Milvus and Milvus Lite. Use when implementing semantic search, metadata-filtered RAG, repeatable ingestion, or moving a local retrieval experiment to a server.",
+    "category": "ai-research",
+    "tags": [],
+    "risk": "safe",
+    "license": "MIT",
+    "author": "Daniel (San) Ávila",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
     "id": "rag-observability-evals",
     "canonical_id": "rag-observability-evals",
     "name": "rag-observability-evals",
@@ -76118,6 +76685,20 @@
     "source": "https://github.com/Shpigford/skills/tree/main/readme"
   },
   {
+    "id": "readonly-sql-guard",
+    "canonical_id": "readonly-sql-guard",
+    "name": "readonly-sql-guard",
+    "path": "skills/readonly-sql-guard",
+    "description": "Make an agent's database access provably read-only. Use when an agent runs caller-supplied SQL against a production/ERP/analytics database (a \"query\" MCP tool, text-to-SQL, an admin console), or when reviewing DB-access code for write/DDL/side-effect/transaction-escape risks. Checks what a statement CALLS, not just its shape.",
+    "category": "database",
+    "tags": [],
+    "risk": "safe",
+    "author": "Daniel (San) Ávila",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
     "id": "reanimate",
     "canonical_id": "reanimate",
     "name": "reanimate",
@@ -76222,6 +76803,90 @@
     "source": "self",
     "source_repo": "WHOISABHISHEKADHIKARI/sme-ops-system-builder",
     "author": "WHOISABHISHEKADHIKARI"
+  },
+  {
+    "id": "recommerce-buy",
+    "canonical_id": "recommerce-buy",
+    "name": "recommerce-buy",
+    "path": "skills/recommerce-buy",
+    "description": "Find and compare new and pre-owned listings against the buyer's needs, complete cost, compatibility, and collection or delivery constraints. Use for item searches, supplied shortlists, and rechecking options before a decision. Produces an evidence-backed shortlist; does not contact sellers or transact.",
+    "category": "productivity",
+    "tags": [],
+    "risk": "safe",
+    "license": "MIT",
+    "author": "Daniel (San) Ávila",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
+    "id": "recommerce-collect",
+    "canonical_id": "recommerce-collect",
+    "name": "recommerce-collect",
+    "path": "skills/recommerce-collect",
+    "description": "Assess whether a new or pre-owned item can realistically be collected and moved from the seller's pickup location to the buyer's destination. Use for dimensions, access, transport, disassembly, handling needs, costs, and collection constraints. Produces a conditional collection plan and prioritized missing measurements; does not book transport or arrange collection.",
+    "category": "productivity",
+    "tags": [],
+    "risk": "safe",
+    "license": "MIT",
+    "author": "Daniel (San) Ávila",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
+    "id": "recommerce-inspect",
+    "canonical_id": "recommerce-inspect",
+    "name": "recommerce-inspect",
+    "path": "skills/recommerce-inspect",
+    "description": "Assess a supplied new or pre-owned listing against the buyer's needs and prepare a concise inspection card before purchase or collection. Use for listing-specific suitability, missing essentials, cost, and inspection questions; does not perform marketplace-wide discovery or transact.",
+    "category": "productivity",
+    "tags": [],
+    "risk": "safe",
+    "license": "MIT",
+    "author": "Daniel (San) Ávila",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
+    "id": "recommerce-keep",
+    "canonical_id": "recommerce-keep",
+    "name": "recommerce-keep",
+    "path": "skills/recommerce-keep",
+    "description": "Compare keeping, repairing, or upgrading an owned item with a new or pre-owned replacement. Use when deciding whether an existing item still meets the owner's needs or whether a repair is worthwhile. Produces a conditional recommendation grounded in costs, suitability, and uncertainty; does not diagnose faults or arrange repairs or purchases.",
+    "category": "productivity",
+    "tags": [],
+    "risk": "safe",
+    "license": "MIT",
+    "author": "Daniel (San) Ávila",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
+    "id": "recommerce-kits",
+    "canonical_id": "recommerce-kits",
+    "name": "recommerce-kits",
+    "path": "skills/recommerce-kits",
+    "description": "Assemble a complete setup from new or pre-owned items for an outcome such as recording a podcast, starting photography, or equipping a workshop. Use when several components must work together within one budget, including gear the buyer already owns. Produces a compatible bill of materials, alternatives, and acquisition dependencies; does not purchase or reserve items.",
+    "category": "productivity",
+    "tags": [],
+    "risk": "safe",
+    "license": "MIT",
+    "author": "Daniel (San) Ávila",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
+    "id": "recommerce-second-look",
+    "canonical_id": "recommerce-second-look",
+    "name": "recommerce-second-look",
+    "path": "skills/recommerce-second-look",
+    "description": "Reassess an existing shortlist of new or pre-owned items or a planned purchase against newer evidence before commitment. Use to check changed availability, complete costs, contents, compatibility, logistics, and buyer requirements. Produces a concise account of what changed and an updated recommendation; does not reserve, contact sellers, or transact.",
+    "category": "productivity",
+    "tags": [],
+    "risk": "safe",
+    "license": "MIT",
+    "author": "Daniel (San) Ávila",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
   },
   {
     "id": "recon-scope-triage",
@@ -76614,6 +77279,20 @@
     "license": "MIT",
     "source": "upstream",
     "source_repo": "https://github.com/SDF-01/GloriousAgentSkills"
+  },
+  {
+    "id": "regulatory-threat-model",
+    "canonical_id": "regulatory-threat-model",
+    "name": "regulatory-threat-model",
+    "path": "skills/regulatory-threat-model",
+    "description": "Use when an application or system — including one built quickly with AI coding agents — needs a security review with regulatory grounding: a STRIDE threat model, a LINDDUN privacy threat model, a dependency exposure screen against live CVE / CISA-KEV / EPSS data, or a selected, non-exhaustive screen of which EU security obligations (GDPR, NIS2, Cyber Resilience Act, AI Act) may apply and which need determination. Orchestrates the server-enforced threat-modeling workflows of the Ansvar Gateway MCP connector and grounds every regulatory statement in officially published text fetched at answer time — scope, role, and application-date limits stated, never a compliance verdict. Never simulates a workflow and never answers legal questions from model memory.",
+    "category": "security",
+    "tags": [],
+    "risk": "safe",
+    "license": "CC-BY-4.0",
+    "author": "Daniel (San) Ávila",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
   },
   {
     "id": "rehabilitation-analyzer",
@@ -77798,6 +78477,20 @@
     "source": "https://github.com/coreyhaines31/marketingskills"
   },
   {
+    "id": "rex-claude",
+    "canonical_id": "rex-claude",
+    "name": "rex-claude",
+    "path": "skills/rex-claude",
+    "description": "Open other Claude Code sessions in Rex terminal panes or tabs and drive them: launch claude in a directory, answer the workspace trust dialog, send prompts, wait for each turn by its reported status (working, done, blocked on a permission prompt), read the screen, press keys and close the pane. Use when running inside the Rex terminal (REX_SESSION is set, TERM_PROGRAM=rex) and the user wants to start, delegate to, test in, watch or control a second Claude Code session side by side, for example to test a setting or permission in a fresh session, run a task in parallel in another pane, or check what another Claude pane is doing.",
+    "category": "productivity",
+    "tags": [],
+    "risk": "safe",
+    "author": "Daniel (San) Ávila",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
     "id": "rich-elicitation",
     "canonical_id": "rich-elicitation",
     "name": "rich-elicitation",
@@ -78258,6 +78951,34 @@
     "license": "MIT",
     "source": "upstream",
     "source_repo": "https://github.com/SDF-01/GloriousAgentSkills"
+  },
+  {
+    "id": "root-cause-pareto",
+    "canonical_id": "root-cause-pareto",
+    "name": "root-cause-pareto",
+    "path": "skills/root-cause-pareto",
+    "description": "Build a decision-grade Pareto for downtime, defects, complaints or delays - with unit-of-measure discipline, category hygiene, exposure normalization and a follow-up metric. Use when the user mentions pareto analysis, kök neden, duruş analizi, downtime, arıza analizi, defect ranking, şikayet analizi, 80/20 analysis. Differentiator - treats the Pareto as the start of a causal investigation, not a bar chart deliverable.",
+    "category": "operations",
+    "tags": [],
+    "risk": "safe",
+    "author": "Daniel (San) Ávila",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
+    "id": "rote",
+    "canonical_id": "rote",
+    "name": "rote",
+    "path": "skills/rote",
+    "description": "Compile a proven agent skill (a SKILL.md plus references) into a deterministic pipeline that runs without an LLM in the loop, then serve it back to Claude as an MCP tool. Use when: rote, compile this skill, turn this skill into a workflow, make this skill deterministic, make this skill cheaper or faster, harden this skill for production, run this skill as a background job.",
+    "category": "workflow-automation",
+    "tags": [],
+    "risk": "safe",
+    "license": "Apache-2.0",
+    "author": "Daniel (San) Ávila",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
   },
   {
     "id": "rough-cut",
@@ -78737,6 +79458,20 @@
     "license": "MIT",
     "source": "upstream",
     "source_repo": "https://github.com/SDF-01/GloriousAgentSkills"
+  },
+  {
+    "id": "safety-stock-review",
+    "canonical_id": "safety-stock-review",
+    "name": "safety-stock-review",
+    "path": "skills/safety-stock-review",
+    "description": "Size or audit safety stock with assumption checks - the z*sigma*sqrt(LT) formula plus an empirical stress test of what it actually delivers (cycle service vs fill rate) per variability class. Use when the user mentions safety stock, emniyet stoku, emniyet stoğu, reorder point, service level, stok seviyesi belirleme. Differentiator - refuses to hand back a number without validating the demand-distribution assumptions behind it.",
+    "category": "operations",
+    "tags": [],
+    "risk": "safe",
+    "author": "Daniel (San) Ávila",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
   },
   {
     "id": "saga-orchestration",
@@ -88422,6 +89157,20 @@
     "author": "WHOISABHISHEKADHIKARI"
   },
   {
+    "id": "star-history-chart",
+    "canonical_id": "star-history-chart",
+    "name": "star-history-chart",
+    "path": "skills/star-history-chart",
+    "description": "Add a self-hosted \"Stargazers over time\" chart to any GitHub repo's README. GitHub now restricts the stargazers endpoint to a repo's own admins/collaborators, so third-party live services (star-history free tier, starchart.cc) return \"Requires authentication\" for everyone. This generates a static, theme-aware SVG in-repo and auto-refreshes it weekly with a GitHub Action using the repo's own GITHUB_TOKEN. Use when the star chart in a README is broken, shows \"Requires authentication\", or you want a star history that never breaks.",
+    "category": "workflow",
+    "tags": [],
+    "risk": "safe",
+    "author": "Daniel (San) Ávila",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
     "id": "start",
     "canonical_id": "start",
     "name": "start",
@@ -89824,6 +90573,20 @@
     "source_repo": "https://github.com/social-media-skills/skills"
   },
   {
+    "id": "system-prompt-defense-audit",
+    "canonical_id": "system-prompt-defense-audit",
+    "name": "system-prompt-defense-audit",
+    "path": "skills/system-prompt-defense-audit",
+    "description": "Audit a system prompt, agent instructions file or MCP tool descriptions for missing prompt-injection defenses before they ship, using the open-source UltraProbe CLI (MIT, zero dependencies, no API key; the scan itself makes no network calls). Checks 25 defenses mapped to the OWASP LLM Top 10 2026 and the OWASP Agentic Top 10 (ASI01 to ASI09), proposes the missing defensive wording, and rescans. Use when the user writes or edits a system prompt, a chatbot or agent persona, a CLAUDE.md-style instruction file meant for a deployed agent, or the descriptions of tools an agent can call, or asks \"is my prompt safe against prompt injection\", \"harden this system prompt\", or wants a pre-commit or CI gate on prompt files.",
+    "category": "security",
+    "tags": [],
+    "risk": "safe",
+    "author": "Daniel (San) Ávila",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
     "id": "system-prompt-lookup",
     "canonical_id": "system-prompt-lookup",
     "name": "system-prompt-lookup",
@@ -90871,6 +91634,20 @@
     "author": "Elkidogz"
   },
   {
+    "id": "technical-debt-auditor",
+    "canonical_id": "technical-debt-auditor",
+    "name": "technical-debt-auditor",
+    "path": "skills/technical-debt-auditor",
+    "description": "Scans a codebase and produces a quantified technical debt report with a prioritized remediation plan. Analyzes dead code, TODO/FIXME/HACK markers, dependency staleness, complexity hotspots, code duplication signals, test coverage gaps, unused exports, and outdated patterns. Use this skill when the user asks to audit their codebase for tech debt, wants a health check of their code quality, says things like \"where should I focus refactoring\", \"find code smells\", \"audit my codebase\", \"what technical debt do we have\", \"prioritize cleanup work\", or asks about code quality metrics. Also trigger when the user mentions \"code rot\", \"legacy cleanup\", \"refactoring priorities\", or wants to understand the overall health of a project before a major effort. Trigger even if the user doesn't say \"technical debt\" explicitly — any request to systematically assess code quality and identify improvement priorities belongs here.",
+    "category": "development",
+    "tags": [],
+    "risk": "safe",
+    "author": "Daniel (San) Ávila",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
     "id": "technical-design-bridge",
     "canonical_id": "technical-design-bridge",
     "name": "technical-design-bridge",
@@ -91625,6 +92402,20 @@
     "license": "MIT",
     "source": "upstream",
     "source_repo": "https://github.com/SDF-01/GloriousAgentSkills"
+  },
+  {
+    "id": "thinking-method-selector",
+    "canonical_id": "thinking-method-selector",
+    "name": "thinking-method-selector",
+    "path": "skills/thinking-method-selector",
+    "description": "Use when the user describes a problem, decision or stuck situation but names no method: \"how should I approach this?\", \"help me think this through\", \"we can't decide\", \"where do I start?\". Picks the best-fit thinking method and runs it. Skip for plain execution tasks or when a method is named.",
+    "category": "productivity",
+    "tags": [],
+    "risk": "safe",
+    "license": "MIT",
+    "author": "Daniel (San) Ávila",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
   },
   {
     "id": "thinking-orbs",
@@ -92918,6 +93709,20 @@
     "license_source": "https://github.com/minhnv0807/ai-business-skills/blob/fe33cb1a47e6140d3693651acbb743e2b1b5b26f/LICENSE",
     "source_revision": "fe33cb1a47e6140d3693651acbb743e2b1b5b26f",
     "source_path": "skills/en/53-tracking-setup-global/SKILL.md"
+  },
+  {
+    "id": "tradeoff-analysis",
+    "canonical_id": "tradeoff-analysis",
+    "name": "tradeoff-analysis",
+    "path": "skills/tradeoff-analysis",
+    "description": "Use for tradeoff analysis, or when the user must pick between concrete options: \"A or B?\", \"which library should we use?\", \"build vs buy\", \"compare these approaches\". Scores options on weighted criteria, tests sensitivity and reversibility. Skip for open ideation or single-option reviews.",
+    "category": "productivity",
+    "tags": [],
+    "risk": "safe",
+    "license": "MIT",
+    "author": "Daniel (San) Ávila",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
   },
   {
     "id": "traderspy-market-briefing",
@@ -96839,6 +97644,20 @@
     "source": "community"
   },
   {
+    "id": "wealthville-pool-scoring",
+    "canonical_id": "wealthville-pool-scoring",
+    "name": "wealthville-pool-scoring",
+    "path": "skills/wealthville-pool-scoring",
+    "description": "Score DeFi liquidity pools before providing liquidity. Returns a 0-100 pool score and an Enter/Hold/Exit/Reduce/Avoid verdict with calibrated confidence for ~68,800 Solana pools and 575 EVM pools, plus a public miss-inclusive track record. Use when asked whether a pool is worth LPing into, which pools look best right now, or how accurate the scores have actually been.",
+    "category": "web",
+    "tags": [],
+    "risk": "safe",
+    "author": "Daniel (San) Ávila",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
     "id": "weapon-design",
     "canonical_id": "weapon-design",
     "name": "weapon-design",
@@ -97486,6 +98305,20 @@
     "author": "yundu-ai"
   },
   {
+    "id": "weekly-ops-report",
+    "canonical_id": "weekly-ops-report",
+    "name": "weekly-ops-report",
+    "path": "skills/weekly-ops-report",
+    "description": "Turn raw operational data into a weekly management report that answers exactly three questions - what changed, where is it concentrated, what needs a decision. Use when the user mentions weekly report, haftalık rapor, yönetim raporu, ops review, KPI summary, or asks to summarize operational data for managers. Differentiator - contract-first reporting with plain-language findings and driver decomposition, never a chart dump.",
+    "category": "operations",
+    "tags": [],
+    "risk": "safe",
+    "author": "Daniel (San) Ávila",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
     "id": "weightloss-analyzer",
     "canonical_id": "weightloss-analyzer",
     "name": "weightloss-analyzer",
@@ -97848,6 +98681,20 @@
     "risk": "critical",
     "source": "community",
     "author": "zebbern"
+  },
+  {
+    "id": "witness",
+    "canonical_id": "witness",
+    "name": "witness",
+    "path": "skills/witness",
+    "description": "Proves that a coding task is actually complete instead of only claimed. Use at the start of a coding task to fix acceptance criteria with a human and capture a baseline, and before claiming the task is done to run deterministic checks. Also use when the user asks to verify an agent's work.",
+    "category": "development",
+    "tags": [],
+    "risk": "safe",
+    "author": "Daniel (San) Ávila",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
   },
   {
     "id": "wizard",
@@ -98222,6 +99069,34 @@
     "license": "MIT",
     "license_source": "https://github.com/work0r-ai/agent-kit/blob/main/skills/workorai/LICENSE.txt",
     "author": "work0r-ai"
+  },
+  {
+    "id": "workspace-orchestration",
+    "canonical_id": "workspace-orchestration",
+    "name": "workspace-orchestration",
+    "path": "skills/workspace-orchestration",
+    "description": "Use when working in a persistent-slot workspace that uses docko. Covers slot claims, delegated teammate inheritance, and the rule that code edits inside slots/ require an active claim.",
+    "category": "development",
+    "tags": [],
+    "risk": "safe",
+    "author": "Daniel (San) Ávila",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
+  },
+  {
+    "id": "worktree-cleaner",
+    "canonical_id": "worktree-cleaner",
+    "name": "worktree-cleaner",
+    "path": "skills/worktree-cleaner",
+    "description": "Inventory the git worktrees of the current repository, classify each one with evidence (merged, PR state, uncommitted or unpushed work, locked, stale, in use by a running session) and remove them one at a time or by group, always asking the user first and verifying every removal. Use when worktrees have piled up (for example one per Claude Code task or thread), when `git worktree list` is long, or when the user asks to clean up, prune or tidy worktrees.",
+    "category": "workflow",
+    "tags": [],
+    "risk": "safe",
+    "license": "MIT",
+    "author": "Daniel (San) Ávila",
+    "source": "upstream",
+    "source_repo": "https://github.com/davila7/claude-code-templates"
   },
   {
     "id": "worktree-guide",
