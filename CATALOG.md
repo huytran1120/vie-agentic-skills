@@ -49,7 +49,7 @@ Tổng hợp **5,778** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **database-processing** | 6 skills | `./vas install --category database-processing --target codex` |
 | **databases** | 3 skills | `./vas install --category databases --target codex` |
 | **debugging** | 4 skills | `./vas install --category debugging --target codex` |
-| **design** | 265 skills | `./vas install --category design --target codex` |
+| **design** | 266 skills | `./vas install --category design --target codex` |
 | **design-it** | 48 skills | `./vas install --category design-it --target codex` |
 | **developer-tools** | 15 skills | `./vas install --category developer-tools --target codex` |
 | **development** | 325 skills | `./vas install --category development --target codex` |
@@ -67,7 +67,7 @@ Tổng hợp **5,778** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **frontend** | 48 skills | `./vas install --category frontend --target codex` |
 | **fullstack** | 1 skills | `./vas install --category fullstack --target codex` |
 | **game-development** | 769 skills | `./vas install --category game-development --target codex` |
-| **general** | 111 skills | `./vas install --category general --target codex` |
+| **general** | 110 skills | `./vas install --category general --target codex` |
 | **granular-workflow-bundle** | 16 skills | `./vas install --category granular-workflow-bundle --target codex` |
 | **graphics-processing** | 38 skills | `./vas install --category graphics-processing --target codex` |
 | **growth** | 3 skills | `./vas install --category growth --target codex` |
@@ -1929,7 +1929,7 @@ Tổng hợp **5,778** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `logic-locate` | `safe` | Locate the root cause of a CONFIRMED failure via backward-then-forward semi-f... |
 | `phase-gated-debugging` | `safe` | Use when debugging any bug. Enforces a 5-phase protocol where code edits are ... |
 
-### DESIGN (265 skills)
+### DESIGN (266 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -1985,6 +1985,7 @@ Tổng hợp **5,778** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `design-thinking` | `critical` | Direction and intent for frontend design. Use with design when defining purpo... |
 | `design-to-motion` | `safe` | Turns a static design (a Figma frame, dashboard, card set, app screen, or a U... |
 | `deterministic-design` | `safe` | Measure rendered UI layout with reproducible spatial metrics and a separately... |
+| `diagram-design` | `safe` | Create branded architecture, architecture delta, IT current-state, flowchart,... |
 | `diagram-generator` | `safe` | Generate, refine, validate, and render diagrams from natural language, notes,... |
 | `favicon` | `critical` | Generate favicons from a source image |
 | `figma-automation` | `critical` | Automate Figma tasks via Rube MCP (Composio): files, components, design token... |
@@ -3920,7 +3921,7 @@ Tổng hợp **5,778** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `write-like-meng-on-x` | `safe` | Write, rewrite, review, or continuously refine X/Twitter posts in Meng To's c... |
 | `x-bookmark-quote-posts` | `safe` | Check a user's latest X/Twitter bookmarks and turn recent saved posts into so... |
 
-### GENERAL (111 skills)
+### GENERAL (110 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -3941,7 +3942,6 @@ Tổng hợp **5,778** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `creative` | `safe` | AI creative production engine for product photos, product video, social graph... |
 | `cut-the-curve` | `safe` | The technique catalog: five velocity-matched SEAMS (zoom-through, INVERSE zoo... |
 | `design` | `safe` | Comprehensive design skill: brand identity, design tokens, UI styling, logo g... |
-| `diagram-design` | `safe` | Create branded architecture, architecture delta, IT current-state, flowchart,... |
 | `direct-response-copy` | `safe` | Write copy that converts (landing pages, sales pages, emails, ads, headlines,... |
 | `discernment-nudge` | `safe` | After you give a substantive answer or draft that the user may act on — advic... |
 | `docx` | `safe` | Create or inspect a local DOCX document using python-docx. Use for paragraphs... |
