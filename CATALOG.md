@@ -1,6 +1,6 @@
 # Vie Agentic Skill (VAS) - Catalog
 
-Tổng hợp **5,615** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
+Tổng hợp **5,716** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
 
 | Danh mục | Số lượng | Lệnh cài đặt nhanh |
 | :--- | :---: | :--- |
@@ -76,7 +76,7 @@ Tổng hợp **5,615** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **legal** | 9 skills | `./vas install --category legal --target codex` |
 | **leiloeiro** | 6 skills | `./vas install --category leiloeiro --target codex` |
 | **lifestyle** | 1 skills | `./vas install --category lifestyle --target codex` |
-| **marketing** | 326 skills | `./vas install --category marketing --target codex` |
+| **marketing** | 427 skills | `./vas install --category marketing --target codex` |
 | **mcp** | 8 skills | `./vas install --category mcp --target codex` |
 | **media** | 155 skills | `./vas install --category media --target codex` |
 | **media-processing** | 2 skills | `./vas install --category media-processing --target codex` |
@@ -4160,7 +4160,7 @@ Tổng hợp **5,615** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | :--- | :---: | :--- |
 | `party-planning` | `safe` | Estimate party food and drink quantities, select games, and draft hosting tim... |
 
-### MARKETING (326 skills)
+### MARKETING (427 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -4222,8 +4222,13 @@ Tổng hợp **5,615** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `agency-zhihu-strategist` | `safe` | Expert Zhihu marketing specialist focused on thought leadership, community cr... |
 | `ai-avatar-production` | `safe` | Dùng khi mot CA NHAN muon len hinh bang AI thay vi tu quay — pipeline avatar ... |
 | `ai-avatar-production-global` | `safe` | Use when a PERSONAL brand needs AI avatar video at scale — three tool tiers, ... |
+| `ai-image-editing` | `safe` | The AI image-editing router — inpainting/object removal, background removal, ... |
 | `ai-marketing-os` | `safe` | Dùng khi muon bien cach team dung AI thanh mot he thong van hanh — Brand Hub ... |
 | `ai-marketing-os-global` | `safe` | Use when a team wants to design, audit, or operate an AI Marketing OS — a Bra... |
+| `ai-music-and-sound` | `safe` | The AI music + sound-design skill for social -- original/licensed audio beds ... |
+| `ai-search-optimization` | `safe` | Use to get a brand and its content CITED and RECOMMENDED by AI answer engines... |
+| `ai-video` | `safe` | The model-agnostic AI-video router and brief — the counterpart to image-promp... |
+| `ai-voiceover` | `safe` | The AI narration / voiceover mini-skill (ElevenLabs-led). Use when someone wa... |
 | `aibiz-ab-test-setup` | `safe` | Dùng khi cần test co ky luat de biet phuong an nao thang that — chon dung mot... |
 | `aibiz-community-building` | `safe` | Dùng khi mot CA NHAN muon xay CONG DONG quanh minh — Zalo Group, Telegram, Fa... |
 | `aibiz-content-audit` | `safe` | Dùng khi cuoi thang can biet bai nao work bai nao khong va TAI SAO — phan loa... |
@@ -4234,6 +4239,7 @@ Tổng hợp **5,615** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `aibiz-referral-program` | `safe` | Dùng khi muon khach cu hoac CTV keo khach moi — thiet ke chuong trinh gioi th... |
 | `aibiz-sales-enablement` | `safe` | Bo tai lieu ban hang cong voi ky luat giu pipeline cho SME VN, gop mot skill ... |
 | `alternatives-pages` | `critical` | Create \"[Competitor] alternative\" and comparison pages for developer tools.... |
+| `analytics-and-reporting` | `safe` | Social media analytics and reporting — read native platform data honestly and... |
 | `app-store-optimization` | `critical` | Complete App Store Optimization (ASO) toolkit for researching, optimizing, an... |
 | `asset-resize` | `safe` | Dùng khi da co MOT master design va can ra du kich thuoc cho tat ca kenh — ba... |
 | `asset-resize-global` | `safe` | Use when one master design has to become every size a campaign needs — feed, ... |
@@ -4244,12 +4250,16 @@ Tổng hợp **5,615** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `b2b-lead-gen` | `safe` | Dùng khi cần tim va tiep can khach hang doanh nghiep — xac dinh ICP, dung dan... |
 | `b2b-lead-gen-global` | `safe` | Use when the user needs B2B pipeline work — ICP and account lists, prospectin... |
 | `bao-cao-marketing` | `safe` | Dùng khi cần viet bao cao marketing cho nguoi khac doc — weekly 1 trang cho C... |
+| `batch-content-plan` | `safe` | Use to plan and produce a full batch of social media content for a period — a... |
+| `before-after-and-transformation` | `safe` | The transformation / before-after content format — structure a credible, hone... |
+| `behind-the-scenes-and-founder` | `safe` | The transparency content type — turn what's actually happening inside the bus... |
 | `brand-guideline` | `safe` | Dùng khi cần chot QUY CHUAN NHIN cua thuong hieu de moi nguoi lam ra deu gion... |
 | `brand-guideline-global` | `safe` | Use when brand VISUAL rules have to be created or updated — brand personality... |
 | `brand-guidelines` | `none` | Applies Anthropic's official brand colors and typography to any sort of artif... |
 | `brand-guidelines-anthropic` | `none` | To access Anthropic's official brand identity and style resources, use this s... |
 | `brand-guidelines-community` | `none` | To access Anthropic's official brand identity and style resources, use this s... |
 | `brand-perception-psychologist` | `safe` | Audit visual, verbal, and behavioral brand signals and propose alignment chan... |
+| `brand-profile` | `safe` | Use FIRST, before any other social media skill, to load or create the brand p... |
 | `brand-voice` | `safe` | Dùng khi cần chot giong noi thuong hieu mot lan de moi output content ve sau ... |
 | `brand-voice-global` | `safe` | Use when the user needs to define, document, or enforce how the brand SOUNDS ... |
 | `brevo-automation` | `critical` | Automate Brevo (formerly Sendinblue) email marketing operations through Compo... |
@@ -4263,20 +4273,28 @@ Tổng hợp **5,615** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `brief-video-editor` | `safe` | Dùng khi da co y tuong va can huong dan NGUOI QUAY hoac NGUOI DUNG PHIM — sto... |
 | `budget-planning` | `safe` | Dùng khi cần chia TIEN marketing di dau bao nhieu — phan bo theo kenh, theo t... |
 | `budget-planning-global` | `safe` | Use when a marketing BUDGET has to be planned or managed in USD — allocation ... |
+| `campaign-and-launch-planning` | `safe` | Plan and orchestrate a product launch or social media campaign end to end — t... |
 | `campaign-asset-list` | `safe` | Dùng khi campaign da chot huong va can biet phai thiet ke NHUNG GI — danh sac... |
 | `campaign-asset-list-global` | `safe` | Use when a campaign needs its full design asset list before anyone opens a to... |
 | `campaign-brief-global` | `safe` | Use when a specific campaign needs a brief the whole team can execute from — ... |
 | `campaign-retrospective` | `safe` | Dùng khi campaign DA KET THUC va can rut ra bai hoc dung cho lan sau — scorec... |
 | `campaign-retrospective-global` | `safe` | Use when a campaign has ENDED and the team needs a structured retrospective —... |
+| `canva` | `safe` | The Canva craft skill — produce on-brand social graphics, carousels, quote ca... |
+| `capcut` | `safe` | The CapCut craft skill — edit short-form social video (TikTok, Reels, Shorts)... |
 | `caption-social` | `safe` | Dùng khi cần viet caption dang ORGANIC cho Facebook, Instagram, TikTok, Threa... |
+| `caption-writer` | `safe` | Use to write platform-native social media captions (post copy) in the brand's... |
+| `captions-and-clipping` | `safe` | The long-form-to-Shorts + sound-off captions mini-skill (Opus Clip / CapCut /... |
 | `carousel-brief-global` | `safe` | Use when a multi-slide carousel is needed for Instagram, Facebook, or LinkedI... |
+| `carousel-writer` | `safe` | Use to write a carousel — a swipeable multi-slide post (Instagram carousel, L... |
 | `channel-setup-global` | `safe` | Use when the user needs to choose and stand up marketing channels and the tec... |
 | `churn-prevention` | `critical` | Reduce voluntary and involuntary churn with cancel flows, save offers, dunnin... |
 | `client-intake-brief-global` | `safe` | Use when an agency or freelancer takes on a NEW client and needs everything u... |
 | `co-marketing` | `safe` | When the user wants to find co-marketing partners, plan joint campaigns, or b... |
 | `cold-email` | `safe` | Write B2B cold emails and follow-up sequences that earn replies. Use when cre... |
+| `collabs-and-cross-promotion` | `safe` | Creator collabs and cross-promotion — organic creator-to-creator partnerships... |
 | `community-building` | `critical` | When the user wants to build, grow, or improve a developer community on Disco... |
 | `community-building-global` | `safe` | Use when a PERSONAL brand needs its OWN community — Skool, Mighty Networks, D... |
+| `community-management` | `safe` | Use to build a genuine community — turning an audience into people who intera... |
 | `community-seeding-global` | `safe` | Use when the user wants to show up in OTHER communities without astroturfing ... |
 | `competitor-ad-intelligence` | `critical` | Research public competitor ads, analyze creative patterns and landing pages, ... |
 | `competitor-analysis` | `critical` | Research competitors with Browserbase discovery, enrichment lanes, screenshot... |
@@ -4286,28 +4304,39 @@ Tổng hợp **5,615** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `content-audit-global` | `safe` | Use when published content has to be audited — pull channel data, classify wi... |
 | `content-brief` | `safe` | Dùng khi da co lich content va can brief tung bai truoc khi viet — goc tiep c... |
 | `content-brief-global` | `safe` | Use when ONE specific piece of content needs a brief before anyone writes — p... |
+| `content-calendar` | `safe` | Use to build a content calendar — a sustainable, repeatable posting rhythm an... |
 | `content-calendar-global` | `safe` | Use when the user needs a monthly or weekly content calendar — posting schedu... |
 | `content-creator` | `critical` | Draft and review audience-specific content using supplied brand examples, loc... |
+| `content-pillars` | `safe` | Use to define a brand's content pillars — the 3–5 recurring themes it posts a... |
+| `content-recycling` | `safe` | Content recycling — resurface, update, and repost proven evergreen content ov... |
+| `content-research-and-sourcing` | `safe` | The research-and-sourcing craft — verify the substance of a piece before it p... |
 | `content-strategy` | `critical` | Plan a content strategy, topic clusters, editorial roadmap, and content mix f... |
+| `contrarian-and-opinion` | `safe` | The point-of-view content type — articulate, sharpen, and argue a genuinely-h... |
 | `convertkit-automation` | `critical` | Automate ConvertKit (Kit) tasks via Rube MCP (Composio): manage subscribers, ... |
 | `copy-editing` | `none` | You are an expert copy editor specializing in marketing and conversion copy. ... |
 | `copy-hai-lop` | `safe` | Dùng khi cần viet slogan, headline poster hoac cau ngan co HAI LOP NGHIA — ma... |
 | `copy-quang-cao` | `safe` | Dùng khi cần viết copy quảng cáo TRA TIEN cho Meta, TikTok hoac Google — 6 bi... |
 | `copywriting` | `none` | Write rigorous, conversion-focused marketing copy for landing pages and email... |
+| `creator-monetization` | `safe` | Creator monetization — build a diversified revenue portfolio from an audience... |
 | `creator-profile-teardown` | `safe` | Use when the user wants to analyze a creator, influencer, founder, or brand s... |
+| `crisis-and-moderation` | `safe` | Use when something goes wrong on social — the crisis-and-moderation playbook ... |
 | `crisis-playbook` | `safe` | Dùng khi thuong hieu DANG bi tan cong hoac campaign gay phan ung xau — phan l... |
 | `crisis-playbook-global` | `safe` | Use when a brand faces a communications CRISIS or a campaign is failing in pu... |
 | `cro` | `safe` | When the user wants to optimize, improve, or increase conversions on any mark... |
 | `cro-audit-trang` | `safe` | Chan doan be mat chuyen doi DANG CHAY nhung khong ra don — phan loai 3 truc (... |
+| `cross-platform-repurposing` | `safe` | Use to turn one piece of content into multiple platform-native posts — adapt,... |
 | `customer-insight-global` | `safe` | Use when the user needs to understand customers deeply enough to write copy a... |
 | `customer-psychographic-profiler` | `safe` | Build an evidence-grounded customer profile of motivations, fears, identity, ... |
 | `customer-research` | `critical` | When the user wants to conduct, analyze, or synthesize customer research. |
 | `danh-gia-hieu-suat` | `safe` | Dùng khi số liệu marketing đang xấu và cần biết TẠI SAO — chan doan theo 5 lo... |
 | `data-analysis-global` | `safe` | Use when raw data exists — Meta, Google, TikTok, GA4, Shopify, a CRM export, ... |
+| `data-and-original-research` | `safe` | The original-research / data-study content type — turn proprietary data, a su... |
 | `data-manager-api-audience-ingestion` | `safe` | Guides developers through managing (adding, removing, and clearing) audience ... |
 | `data-manager-api-event-ingestion` | `safe` | Guides developers through implementing event and conversion ingestion to Goog... |
 | `data-manager-api-setup` | `safe` | Guides developers through client library installation and authentication setu... |
 | `define-my-content-pillars` | `safe` | Find the three to five subjects someone can post about repeatedly, from what ... |
+| `descript` | `safe` | The Descript craft skill — edit talk content (podcasts, interviews, talking-h... |
+| `design-and-templates` | `safe` | The reusable on-brand template-SYSTEM skill -- build a brand kit + a small se... |
 | `design-master-global` | `safe` | Use when the user wants a marketing image GENERATED or an image prompt writte... |
 | `design-review-global` | `safe` | Use when a finished DESIGN needs scoring and feedback — brand consistency, hi... |
 | `design-tool-brief-global` | `safe` | Use when a designer needs hands-on production direction inside a tool — Canva... |
@@ -4321,11 +4350,18 @@ Tổng hợp **5,615** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `docs-as-marketing` | `critical` | Transform documentation into a powerful marketing channel that attracts, conv... |
 | `draft-my-comments` | `safe` | Write a LinkedIn comment that adds something the post did not have, not agree... |
 | `dropshipping-mastery-global` | `safe` | Use when the user is launching or running a DROPSHIPPING business end to end ... |
+| `educational-content-and-how-to` | `safe` | The teach-to-grow content type -- pick a genuinely useful topic, teach ONE th... |
+| `email-and-newsletter` | `safe` | Email and newsletter strategy for creators and brands — the owned-audience la... |
 | `email-marketing` | `safe` | Dùng khi cần xay chuoi email hoac Zalo OA gui theo kich ban — welcome series,... |
 | `email-marketing-bible` | `critical` | Data-backed email marketing for AI agents: automation flows, deliverability t... |
 | `email-marketing-global` | `safe` | Use when the user needs email or lifecycle automation — welcome series, nurtu... |
 | `email-sequence` | `none` | You are an expert in email marketing and automation. Your goal is to create e... |
 | `email-systems` | `critical` | Design transactional and marketing email delivery, queues, templates, authent... |
+| `engagement-routine` | `safe` | Use to design a sustainable engagement routine — the operating system that tu... |
+| `experimentation-and-ab-testing` | `safe` | A/B testing and experimentation for social media content — evidence over opin... |
+| `facebook-groups` | `safe` | The Facebook Groups strategy skill -- Groups as Facebook's real organic surfa... |
+| `facebook-strategy` | `safe` | The Facebook strategy playbook for 2026. Use when someone wants to "grow on F... |
+| `flux` | `safe` | The FLUX craft skill (Black Forest Labs) — generate and edit on-brand images ... |
 | `form-cro` | `critical` | Optimize any form that is NOT signup or account registration — including lead... |
 | `free-tier-strategy` | `none` | Design free tiers that convert to paid without creating resentment or abuse. ... |
 | `free-tool-strategy` | `none` | You are an expert in engineering-as-marketing strategy. Your goal is to help ... |
@@ -4334,6 +4370,7 @@ Tổng hợp **5,615** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `giu-chan-khach-hang` | `safe` | Xay he thong giu chan khach hang cho SME VN — phan nhanh theo mo hinh kinh do... |
 | `go-to-market` | `safe` | Dùng khi sap ra mat san pham, dich vu hoac khoa hoc MOI va can duong di ra th... |
 | `go-to-market-global` | `safe` | Use when a NEW product, offer, or course is going to market — beachhead segme... |
+| `goals-and-kpis` | `safe` | Set social media goals and KPIs — measurable targets and north-star metrics t... |
 | `google-ads-api-account-diagnostics` | `safe` | Diagnoses Google Ads account performance issues such as conversion loss (valu... |
 | `google-ads-api-mcp-setup` | `safe` | Guides developers through downloading, configuring, and installing the offici... |
 | `google-ads-api-quickstart` | `safe` | Guides developers through Google Ads API quickstart: credential setup, choosi... |
@@ -4344,36 +4381,55 @@ Tổng hợp **5,615** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `google-mobile-ads-rewarded` | `safe` | Provides instructions for implementing, integrating, or configuring Google Mo... |
 | `google-mobile-ads-validate` | `safe` | Validates a project's Google Mobile Ads (GMA) SDK integration for iOS, Androi... |
 | `growth-engine` | `none` | Motor de crescimento para produtos digitais -- growth hacking, SEO, ASO, vira... |
+| `hashtag-strategy` | `safe` | Use to build a hashtag and discoverability strategy for social posts — the mo... |
 | `headline-psychologist` | `safe` | Draft and compare audience-aware headlines when copy needs clearer relevance ... |
+| `heygen` | `safe` | The AI avatar / talking-head mini-skill (HeyGen). Use when someone wants an "... |
 | `hoi-dong-marketing` | `safe` | Mo phong hoi dong co van marketing bang nam archetype an danh de chong kieu t... |
+| `hook-writer` | `safe` | Use to write the hook — the opening that earns attention — for any social con... |
 | `hop-tac-koc-affiliate` | `safe` | Dùng khi thiet ke CHUONG TRINH hop tac voi KOC / creator o cap chuong trinh —... |
 | `html-email-template` | `safe` | Dùng khi cần FILE HTML email chay duoc tren moi email client — cau truc table... |
 | `html-email-template-global` | `safe` | Use when responsive HTML email has to render correctly in every client — tabl... |
+| `idea-generation-and-ideation` | `safe` | The idea-system craft — never run out of content ideas by running a system in... |
 | `identity-mirror` | `safe` | Map an audience's current and aspirational identity into credible messaging w... |
+| `ideogram` | `safe` | Use to write great prompts for Ideogram (Ideogram 4.0) to generate design-gra... |
 | `ima-dai-sdk` | `safe` | Integrates the Google Interactive Media Ads (IMA) Dynamic Ad Insertion (DAI) ... |
 | `ima-sdk-client-side` | `safe` | Supports Interactive Media Ads (IMA) SDK. Use this skill for client-side ad i... |
 | `image-brief-global` | `safe` | Use when ONE static image needs a full brief for a designer or photographer —... |
+| `image-prompt` | `safe` | Use as the foundation and router for any image a post needs — turn a social n... |
 | `influencer-prospecting` | `safe` | Use when the user wants to find creators, influencers, affiliates, or social ... |
+| `infographic-and-data-viz` | `safe` | The craft of turning real data into honest, scannable, shareable infographics... |
 | `insight-khach-hang` | `safe` | Dùng khi cần hieu khach hang du sau de viet duoc content va chon duoc tep — p... |
 | `instagram` | `critical` | Integracao completa com Instagram via Graph API. Publicacao, analytics, comen... |
 | `instagram-automation` | `critical` | Automate Instagram tasks via Rube MCP (Composio): create posts, carousels, ma... |
+| `instagram-growth` | `safe` | Use to grow an Instagram account — the Instagram-specific growth strategy tha... |
+| `instagram-reels-publishing` | `safe` | The Instagram Reels publish-mechanics skill -- distinct from reels-script (th... |
+| `instagram-seo` | `safe` | The Instagram SEO / keyword-search skill -- IG-specific search depth, distinc... |
+| `interactive-content` | `safe` | The participation content format — polls, quizzes, Q&A / scoped AMAs, this-or... |
 | `jobs-to-be-done-analyst` | `safe` | Uncover the functional, emotional and social jobs a customer hires a product ... |
 | `ke-hoach-mkt` | `safe` | Dùng khi cần kế hoạch marketing tổng thể cho một kỳ — muc tieu, phan khuc, ke... |
 | `keyword-extractor` | `safe` | Extracts up to 50 highly relevant SEO keywords from text. Use when user wants... |
 | `kich-ban-sale-chatbot` | `safe` | Dùng khi cần bien thong tin shop, danh muc san pham, chinh sach va hoi thoai ... |
 | `klaviyo-automation` | `safe` | Automate Klaviyo tasks via Rube MCP (Composio): manage email/SMS campaigns, i... |
+| `kling` | `safe` | The generative-video producer for native 4K, multi-shot storyboarding, and mo... |
 | `landing-page-brief-global` | `safe` | Use when a NEW landing page, sales page, or single-product page has to be bui... |
 | `launch-playbook` | `safe` | Dùng khi da co huong launch va can QUY TRINH chay cho khong vo tran — timelin... |
 | `launch-playbook-global` | `safe` | Use when a launch needs a repeatable EXECUTION playbook — a T-30 to D+7 timel... |
 | `launch-strategy` | `critical` | You are an expert in SaaS product launches and feature announcements. Your go... |
 | `lead-magnet` | `safe` | Thiet ke thu mien phi de doi lay thong tin lien he — ma tran loai lead magnet... |
 | `lead-magnets` | `safe` | Plan and optimize lead magnets for email capture and lead generation. Use whe... |
+| `lead-magnets-and-funnels` | `safe` | Lead magnets and funnels — design offers that turn social traffic into subscr... |
 | `lich-noi-dung` | `safe` | Dùng khi cần lịch đăng bài cho cả tháng — chot content pillar va ti le, xep b... |
+| `link-in-bio-and-traffic` | `safe` | Link-in-bio and traffic strategy — convert social reach into clicks, subscrib... |
 | `linkedin-automation` | `critical` | Automate LinkedIn tasks via Rube MCP (Composio): create posts, manage profile... |
 | `linkedin-cli` | `safe` | Use when automating LinkedIn via CLI: fetch profiles, search people/companies... |
+| `linkedin-company-pages` | `safe` | The LinkedIn company-page (LINKEDIN_PAGES) growth strategy skill -- a separat... |
 | `linkedin-content-generator` | `critical` | AI-powered LinkedIn content suite: generate posts, carousels, newsletters, an... |
+| `linkedin-growth` | `safe` | The LinkedIn personal-profile growth playbook for 2026. Use when someone want... |
 | `linkedin-post-writer` | `none` | Draft LinkedIn posts from 16 illustrative hook formulas mapped to engagement ... |
+| `listicle-and-roundup` | `safe` | The list/roundup content type — design honestly-curated, scannable, AI-citabl... |
+| `livestream-and-realtime` | `safe` | The live + realtime-format skill -- plan, promote, run, and repurpose livestr... |
 | `local-legal-seo-audit` | `safe` | Audit and improve local SEO for law firms, attorneys, forensic experts and le... |
+| `luma` | `safe` | The Luma Dream Machine craft skill — generate cinematic AI video shots (Ray3:... |
 | `mailchimp-automation` | `critical` | Automate Mailchimp email marketing including campaigns, audiences, subscriber... |
 | `mailtrap-managing-contacts` | `critical` | Manage Mailtrap contacts, lists, segments, custom fields, imports, CRM syncs,... |
 | `marketing-ideas` | `safe` | Provide proven marketing strategies and growth ideas for SaaS and software pr... |
@@ -4387,6 +4443,7 @@ Tổng hợp **5,615** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `marketing-review-global` | `safe` | Use when a leader must review or approve TEXT-based team output before it shi... |
 | `media-plan` | `safe` | Dùng khi cần lap ke hoach chi tieu quang cao cho mot ky — tinh nguoc tu doanh... |
 | `media-plan-global` | `safe` | Use when a PAID MEDIA plan is needed — work backward from revenue to max CPA ... |
+| `meme-and-culture` | `safe` | The cultural-fluency + meme-craft skill -- participate in internet culture an... |
 | `next-ads-plan` | `safe` | Dùng khi ket thuc mot ky va can lap plan quang cao ky sau tu data that — giu ... |
 | `next-ads-plan-global` | `safe` | Use when the next period ADS plan must be built from last period results — re... |
 | `next-content-plan` | `safe` | Dùng khi da co ket qua audit va can lap plan content ky sau TU DATA chu khong... |
@@ -4401,6 +4458,7 @@ Tổng hợp **5,615** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `onboarding-cro` | `critical` | You are an expert in user onboarding and activation. Your goal is to help use... |
 | `onboarding-psychologist` | `safe` | Design first-use and onboarding experiences that bring an early win, cut setu... |
 | `open-source-marketing` | `critical` | When the user wants to market an open source project authentically. Trigger p... |
+| `opus-clip` | `safe` | The OpusClip craft skill — turn long video (podcasts, webinars, interviews, s... |
 | `outlier-post-finder` | `safe` | Use when the user wants to find posts, videos, reels, shorts, tweets, or soci... |
 | `outreachagent` | `critical` | Operate reply-aware cold outbound email workflows for AI agents with inboxes,... |
 | `page-cro` | `none` | Analyze and optimize individual pages for conversion performance. |
@@ -4414,7 +4472,12 @@ Tổng hợp **5,615** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `personal-brand-strategy` | `safe` | Dùng khi mot CA NHAN — founder, coach, creator — can chien luoc thuong hieu c... |
 | `personal-brand-strategy-global` | `safe` | Use when a PERSONAL brand — founder, coach, or creator — needs a 12-month str... |
 | `phan-tich-du-lieu` | `safe` | Dùng khi co data tho tu Meta, TikTok, GA4, CRM hay Google Sheet va can bien t... |
+| `pinterest-growth` | `safe` | The Pinterest growth playbook for 2026. Use when someone wants to "grow on Pi... |
+| `pinterest-pin-design` | `safe` | The Pinterest pin design skill -- the visual half that pairs with pinterest-s... |
+| `pinterest-seo` | `safe` | The Pinterest SEO / search-ranking skill -- the keyword layer that pairs with... |
 | `pitch-psychologist` | `safe` | Structure pitches, decks, and talk tracks around audience beliefs, proof, and... |
+| `platform-specs-and-validation` | `safe` | Platform specs and publish validation — per-platform requirements and the val... |
+| `podcast-and-audiograms` | `safe` | The audio-to-social pipeline skill -- turn a podcast episode into short, bran... |
 | `popup-cro` | `none` | Create and optimize popups, modals, overlays, slide-ins, and banners to incre... |
 | `positioning` | `safe` | Dùng khi cần tra loi duoc tai sao khach chon MINH chu khong chon nguoi khac —... |
 | `positioning-global` | `safe` | Use when positioning needs defining or sharpening — a statement built on Prom... |
@@ -4423,31 +4486,41 @@ Tổng hợp **5,615** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `pricing` | `safe` | When the user wants help with pricing decisions, packaging, or monetization s... |
 | `pricing-strategy-global` | `safe` | Use when a price has to be set or changed — value-based pricing, anchoring, c... |
 | `product-marketing-context-global` | `safe` | Use when starting work on a new product, client, or market — this skill creat... |
+| `profile-optimization` | `safe` | Use to optimize a social media profile so it converts visitors into followers... |
 | `programmatic-seo` | `none` | Design and evaluate programmatic SEO strategies for creating SEO-driven pages... |
 | `public-relations` | `critical` | When the user wants help with public relations, earned media, press coverage,... |
 | `quick-visual-brief` | `safe` | Dùng khi campaign DANG CHAY va can asset moi ngay trong hom nay — creative ch... |
 | `quick-visual-brief-global` | `safe` | Use when a LIVE campaign needs a new asset the same day — creative fatigue, C... |
+| `quote-cards-and-text-graphics` | `safe` | The craft of turning a single quote, line, or stat into a designed typographi... |
 | `reddit-automation` | `critical` | Automate Reddit tasks via Rube MCP (Composio): search subreddits, create post... |
+| `reddit-marketing` | `safe` | Advisory-only guidance for showing up credibly on Reddit so your brand is acc... |
+| `reels-script` | `safe` | Use to write an Instagram Reels script — a native, sound-off-first short-vide... |
 | `referral-program` | `critical` | You are an expert in viral growth and referral marketing using only referral ... |
 | `referral-program-global` | `safe` | Use when customers should bring other customers — one-way versus two-way ince... |
+| `reply-and-comment-writer` | `safe` | Use to write replies, comments, and DM responses that build engagement and co... |
 | `repurpose-into-a-post` | `critical` | Turn an article, newsletter, transcript or video into a Twitter/X or LinkedIn... |
 | `retargeting-plan` | `safe` | Dùng khi cần chay lai vao nguoi da tuong tac — phan tang warm theo hanh vi va... |
 | `retargeting-plan-global` | `safe` | Use when warm audiences need a plan — retargeting tiers by intent and recency... |
 | `reverse-kpi-global` | `safe` | Use when the user needs to work backward from a revenue goal to the numbers t... |
+| `runway` | `safe` | Prompt and direct Runway (Gen-4.5, Aleph) — the control-grade generative vide... |
 | `same-idea-both-platforms` | `critical` | Write one idea as a Twitter/X post and a LinkedIn post that read as written s... |
 | `scaling-ads` | `safe` | Dùng khi da co winner va muon tang quy mo ma khong lam hong — 7 dieu kien du ... |
 | `scaling-ads-global` | `safe` | Use when a WINNING ad has to be scaled without breaking it — readiness checks... |
 | `scarcity-urgency-psychologist` | `safe` | Design honest scarcity and urgency messaging when verified inventory, capacit... |
+| `scheduling-and-queue` | `safe` | Use to schedule, queue, or publish FINISHED social media posts to the user's ... |
 | `schema-markup` | `critical` | Design, validate, and optimize schema.org structured data for eligibility, co... |
 | `scrapecreators-audience-research` | `safe` | Use when the user wants to evaluate a creator, influencer, or brand audience ... |
 | `screenshots` | `critical` | Generate marketing screenshots of your app using Playwright. Use when the use... |
 | `script-video` | `safe` | Dùng khi cần viết kịch bản video ngắn — TikTok, Reels, Shorts — voi hook 3 th... |
 | `script-video-global` | `safe` | Use when the user needs a spoken script for short-form video — TikTok, Reels,... |
+| `scripting-and-storyboarding` | `safe` | The pre-production system — turn a video idea into a shootable, editable plan... |
+| `seasonal-and-moment-marketing` | `safe` | The annual moment-planning skill -- map the few seasonal/cultural/commercial ... |
 | `seeding-plan` | `safe` | Dùng khi cần hien dien trong group va cong dong cua nguoi khac mot cach minh ... |
 | `seo-drift` | `safe` | Snapshot a site's SEO state and detect ranking, indexation, metadata, canonic... |
 | `seo-growth` | `safe` | Khi nguoi dung muon tang traffic tu SEO, AI SEO, GEO/AEO, Google, ChatGPT, Pe... |
 | `seo-growth-global` | `safe` | Use when the user wants SEO growth, AI SEO, GEO/AEO, Google visibility, ChatG... |
 | `sequence-psychologist` | `safe` | Plan email nurture and multi-touch communication sequences when each message ... |
+| `short-form-video-script` | `safe` | The master craft of scripting short-form vertical video (Reels, TikTok, Short... |
 | `signup-flow-cro` | `safe` | You are an expert in optimizing signup and registration flows. Your goal is t... |
 | `social-caption-global` | `safe` | Use when the user needs ORGANIC social captions for Instagram, LinkedIn, TikT... |
 | `social-content` | `critical` | Help plan and draft social content; publishing capabilities depend on the act... |
@@ -4455,40 +4528,68 @@ Tổng hợp **5,615** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `social-listening-brief` | `safe` | Use when the user wants a social listening report about what people are sayin... |
 | `social-listening-global` | `safe` | Use when the user wants to monitor what is being said about the brand, compet... |
 | `social-orchestrator` | `critical` | Orquestrador unificado de canais sociais — coordena Instagram, Telegram e Wha... |
+| `social-proof-and-testimonials` | `safe` | The proof content type — turn real customer reviews, testimonials, UGC, case ... |
 | `social-proof-architect` | `safe` | Select and place genuine testimonials, case studies, and other proof when an ... |
+| `social-selling-and-dm` | `safe` | Social selling and DM funnels — consent-first selling in the DMs, never spam.... |
+| `social-seo` | `safe` | Use to make social content discoverable through SEARCH across social platform... |
+| `social-strategy` | `safe` | Use to set a brand's overall social media strategy — which channels to focus ... |
 | `socialclaw` | `critical` | Agent-first social media publishing skill — schedule and publish posts across... |
+| `story-writer` | `safe` | Writes Instagram/Facebook Stories as a content type. Use when someone wants "... |
+| `storytelling-and-narrative` | `safe` | The narrative-craft layer -- apply story structure (tension, transformation, ... |
 | `subject-line-psychologist` | `safe` | Draft email subject lines and notification copy matched to audience and seque... |
+| `suno` | `safe` | The Suno craft skill — generate full songs, brand music, and audio (vocals, l... |
+| `synthesia` | `safe` | The Synthesia craft skill — produce avatar video (training, onboarding, expla... |
 | `taisly-social-media-posting` | `critical` | Use Taisly Agent Kit to prepare and publish approved short-form video posts a... |
 | `talivia-agent-kit` | `critical` | Set up and verify Talivia revenue analytics through MCP, with explicit confir... |
+| `talking-head-and-piece-to-camera` | `safe` | The on-camera delivery craft — helping a real human film themselves talking t... |
 | `team-brief` | `safe` | Dùng khi cần GIAO VIEC cho tung nguoi trong team marketing hoac chuan bi hop ... |
 | `team-brief-global` | `safe` | Use when a leader assigns work to a marketing team member or runs a cross-fun... |
 | `team-performance-review` | `safe` | Dùng khi cần danh gia CON NGUOI trong team marketing dua tren du lieu — KPI s... |
 | `team-performance-review-global` | `safe` | Use when a leader evaluates a marketing TEAM MEMBER using data — a KPI scorec... |
 | `telegram-channel-ads` | `safe` | Vet and price ad posts in Telegram channels: reach benchmarks by size, topic ... |
+| `text-post-and-microblog` | `safe` | The master craft of the standalone text post / microblog (LinkedIn, X/Twitter... |
 | `thiet-ke-master` | `safe` | Dùng khi cần TAO RA anh hoac prompt anh bang AI — anh thuong hieu ca nhan, lo... |
 | `thiet-lap-kenh` | `safe` | Dùng khi cần MO va thiet lap kenh marketing tu con so khong — TikTok Brand, Z... |
 | `thought-leadership-content` | `safe` | Dùng khi mot CA NHAN can viet BAI DAI de xay uy tin, khong phai copy ban hang... |
 | `thought-leadership-content-global` | `safe` | Use when a PERSONAL brand needs long-form WRITTEN content that builds authori... |
+| `thread-writer` | `safe` | Use to write a thread — a connected sequence of posts on X/Twitter or Threads... |
+| `threads-growth` | `safe` | The Threads account-growth strategy skill -- the channel layer above threads-... |
+| `threads-post` | `safe` | Write and publish single posts on Meta's Threads — the Threads format-executi... |
+| `thumbnail-design` | `safe` | Design YouTube video thumbnails that earn the click — mobile-legible, one foc... |
 | `tiktok-automation` | `critical` | Automate TikTok tasks via Rube MCP (Composio): upload/publish videos, post ph... |
+| `tiktok-growth` | `safe` | Use to grow a TikTok account — the TikTok-specific growth strategy that diagn... |
+| `tiktok-photo-mode` | `safe` | The TikTok Photo Mode format-execution skill. Use when someone wants a "TikTo... |
+| `tiktok-script` | `safe` | Use to write a TikTok script — a native, sound-aware short-video script optim... |
+| `tiktok-video-publishing` | `safe` | The TikTok VIDEO publish-config skill. Use when someone wants to "publish/sch... |
 | `tinh-kpi-nguoc` | `safe` | Dùng khi cần tinh nguoc tu muc tieu doanh thu ra so lead can, CPL toi da va n... |
 | `tracking-setup` | `safe` | Dùng khi phai setup do luong TRUOC khi tieu bat ky dong nao — pixel va CAPI, ... |
 | `tracking-setup-global` | `safe` | Use when conversion TRACKING must be set up or fixed before spending — Meta P... |
+| `trend-jacking` | `safe` | Use to ride a trend — a trending sound, format, meme, hashtag, news moment, o... |
 | `trust-calibrator` | `safe` | Diagnose audience trust barriers and calibrate proof, certainty, and credibil... |
 | `turn-this-into-a-thread` | `critical` | Turn a long idea, transcript, article or draft into a Twitter/X thread where ... |
 | `twitter-automation` | `critical` | Automate Twitter/X tasks via Rube MCP (Composio): posts, search, users, bookm... |
+| `ugc-and-influencer` | `safe` | UGC and influencer marketing — paid or gifted creator partnerships, briefs, u... |
 | `ugc-egc-brief-global` | `safe` | Use when someone outside the marketing team has to film — a customer for UGC,... |
 | `van-hanh-san-tmdt` | `safe` | Van hanh gian hang DANG CHAY tren san TMDT (Shopee, TikTok Shop, Lazada) theo... |
+| `veo-3` | `safe` | Use to write great prompts for Google Veo (Veo 3.1) to generate or animate vi... |
 | `video-editor-brief-global` | `safe` | Use when an editor or videographer needs production direction — beat-by-beat ... |
 | `viral-generator-builder` | `critical` | Expert in building shareable generator tools that go viral - name |
+| `viral-reverse-engineering` | `safe` | Use to reverse-engineer why a piece of content went viral (or overperformed) ... |
+| `voice-builder` | `safe` | Use to build a reusable voice guide (voice.md) by analyzing a person's or bra... |
 | `voice-clone-podcast` | `safe` | Dùng khi mot CA NHAN can AM THANH bang AI — clone giong noi, lam podcast, aud... |
 | `voice-clone-podcast-global` | `safe` | Use when a PERSONAL brand needs AUDIO — voice cloning with ElevenLabs, Murf, ... |
 | `wechat-official-account-strategist` | `safe` | Grow WeChat Official Accounts (微信公众号) with high-conversion content strategy, ... |
 | `why-did-this-post-flop` | `safe` | Diagnose why one Twitter/X or LinkedIn post underperformed: not seen, seen an... |
 | `write-in-my-voice` | `critical` | Draft a Twitter/X or LinkedIn post that sounds like the person asking, from p... |
+| `writing-style-and-tone` | `safe` | The writing-craft skill — style and tone as applied technique: rhythm, specif... |
 | `x-article-publisher-skill` | `critical` | Publish articles to X/Twitter |
+| `x-growth` | `safe` | The X/Twitter growth playbook for 2026. Use when someone wants to "grow on X ... |
 | `xiaohongshu-content-strategist` | `safe` | Create viral Xiaohongshu (小红书) content with platform-native strategy, save-ra... |
 | `xuat-khau-b2b` | `safe` | Dùng khi doanh nghiep Viet Nam muon ban ra NUOC NGOAI theo duong B2B — ho so ... |
 | `youtube-automation` | `critical` | Automate YouTube tasks via Rube MCP (Composio): upload videos, manage playlis... |
+| `youtube-long-form` | `safe` | The growth engine for YouTube long-form video in 2026. Use when someone asks ... |
+| `youtube-publishing-and-metadata` | `safe` | The YouTube publish-metadata skill. Use when someone wants to "write a YouTub... |
+| `youtube-shorts` | `safe` | The growth engine for YouTube Shorts in 2026. Use when someone asks to "grow ... |
 | `zhongcao-note-copywriter` | `critical` | Install and use the official Xiaohongshu Copywriter package, pinned by digest... |
 
 ### MCP (8 skills)

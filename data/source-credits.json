@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "sections": {
     "official": [
+      "- **[social-media-skills/skills](https://github.com/social-media-skills/skills)**: MIT official source for 101 social media skills (`threads-growth`, `hook-writer`, `linkedin-growth`, `tiktok-photo-mode`, `ai-search-optimization`, etc.) by Frank Heijdenrijk.",
       "- **[jakubkrehel/make-interfaces-feel-better](https://github.com/jakubkrehel/make-interfaces-feel-better)**: MIT official source for the [`make-interfaces-feel-better`](skills/make-interfaces-feel-better/SKILL.md) skill — design engineering principles for making interfaces feel polished (concentric border radius, optical alignment, layered box shadows, interruptible transitions, tabular numbers) by Jakub Krehel.",
       "- **[emilkowalski/skills](https://github.com/emilkowalski/skills)**: MIT official source for 19 animation and design engineering skills (`animate`, `choreograph`, `gestures`, `improve-animations`, etc.) by Emil Kowalski.",
       "- **[runkids/skillshare](https://github.com/runkids/skillshare)**: MIT official source for the [`skillshare`](skills/skillshare/SKILL.md) skill — Go CLI for synchronizing skills, agents, extras, hooks, plugins, and MCP connection settings across AI tools by runkids.",
