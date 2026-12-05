@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Giải mã kiến trúc Agent Harness: So sánh Pi, OpenCode, Hermes và OpenClaw — VAS</title>
+  <meta name="description" content="Phân tích chuyên sâu kiến trúc Agent Harness từ nghiên cứu trực quan của Maarten Grootendorst: đối chiếu 4 trường phái Pi, OpenCode, Hermes, OpenClaw và giải pháp cắm Skill động từ VAS.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/kien-truc-agent-harness-pi-opencode-hermes-openclaw/">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Giải mã kiến trúc Agent Harness: So sánh Pi, OpenCode, Hermes và OpenClaw">
+  <meta property="og:description" content="Phân tích chuyên sâu kiến trúc Agent Harness từ nghiên cứu trực quan của Maarten Grootendorst: đối chiếu 4 trường phái Pi, OpenCode, Hermes, OpenClaw và giải pháp cắm Skill động từ VAS.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/kien-truc-agent-harness-pi-opencode-hermes-openclaw/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Giải mã kiến trúc Agent Harness: So sánh Pi, OpenCode, Hermes và OpenClaw">
+  <meta name="twitter:description" content="Phân tích chuyên sâu kiến trúc Agent Harness từ nghiên cứu trực quan của Maarten Grootendorst: đối chiếu 4 trường phái Pi, OpenCode, Hermes, OpenClaw và giải pháp cắm Skill động từ VAS.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/social-preview.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Giải mã kiến trúc Agent Harness: So sánh Pi, OpenCode, Hermes và OpenClaw","description":"Phân tích chuyên sâu kiến trúc Agent Harness từ nghiên cứu trực quan của Maarten Grootendorst: đối chiếu 4 trường phái Pi, OpenCode, Hermes, OpenClaw và giải pháp cắm Skill động từ VAS.","url":"https://vie-agentic-skills.vercel.app/blog/kien-truc-agent-harness-pi-opencode-hermes-openclaw/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/kien-truc-agent-harness-pi-opencode-hermes-openclaw/","inLanguage":["vi","en"],"datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Organization","name":"Vie Agentic Skill"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/social-preview.png"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.778</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,778</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1" data-page-titles='{"vi":"Giải mã kiến trúc Agent Harness: So sánh Pi, OpenCode, Hermes và OpenClaw — VAS","en":"Demystifying Agent Harness Architectures: Comparing Pi, OpenCode, Hermes, and OpenClaw — VAS"}' data-page-descriptions='{"vi":"Phân tích chuyên sâu kiến trúc Agent Harness từ nghiên cứu trực quan của Maarten Grootendorst: đối chiếu 4 trường phái Pi, OpenCode, Hermes, OpenClaw và giải pháp cắm Skill động từ VAS.","en":"In-depth architectural analysis of Agent Harnesses inspired by Maarten Grootendorst&#39;s visual guide: comparing Pi, OpenCode, Hermes, OpenClaw, and the dynamic skill layer of VAS."}'>
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Kiến trúc hệ thống AI Agent</span><span data-language="en" hidden>AI Agent System Architecture</span></p>
+    <h1><span data-language="vi">Giải mã kiến trúc Agent Harness: So sánh Pi, OpenCode, Hermes và OpenClaw</span><span data-language="en" hidden>Demystifying Agent Harness Architectures: Comparing Pi, OpenCode, Hermes, and OpenClaw</span></h1>
+    <p class="guide-byline"><span data-language="vi">Biên soạn bởi Vie Agentic Skill • Nguồn cảm hứng từ nghiên cứu của Maarten Grootendorst</span><span data-language="en" hidden>Prepared by Vie Agentic Skill • Inspired by research from Maarten Grootendorst</span></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <p class="guide-lead" data-language="vi">Khi đặt cùng một mô hình ngôn ngữ lớn (LLM) vào các hệ thống khung điều phối khác nhau, chúng ta thu được những AI Agent hoàn toàn khác biệt về năng lực, mức tiêu thụ tài nguyên và hành vi tương tác. Bài viết này bóc tách kiến trúc <strong>Agent Harness</strong> — lớp phần mềm bao bọc biến các token thô thành hành động thực tế — dựa trên nghiên cứu trực quan xuất sắc từ chuyên gia Maarten Grootendorst (tác giả <em>Hands-On LLMs</em> &amp; <em>An Illustrated Guide to AI Agents</em>), đồng thời đối chiếu 4 trường phái đại diện: <strong>Pi</strong>, <strong>OpenCode</strong>, <strong>Hermes</strong> và <strong>OpenClaw</strong>.</p>
+      <p class="guide-lead" data-language="en" hidden>When deploying the exact same reasoning Large Language Model (LLM) into different agent systems, we observe fundamentally different agents emerge in capability, resource consumption, and behavior. This article dissects the <strong>Agent Harness</strong> architecture — the critical software layer surrounding model weights that transforms raw text tokens into deterministic real-world actions — based on the visual research by Maarten Grootendorst (author of <em>Hands-On LLMs</em> &amp; <em>An Illustrated Guide to AI Agents</em>), comparing four representative paradigms: <strong>Pi</strong>, <strong>OpenCode</strong>, <strong>Hermes</strong>, and <strong>OpenClaw</strong>.</p>
+
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#khai-niem-agent-harness"><span data-language="vi">1. Khái niệm Agent Harness: Phân định ranh giới cốt lõi</span><span data-language="en" hidden>1. What is an Agent Harness? Defining the Core Boundary</span></a></li>
+          <li><a href="#tinyagent-react-loop"><span data-language="vi">2. TinyAgent và vòng lặp ReAct dưới 20 dòng Python</span><span data-language="en" hidden>2. TinyAgent and the ReAct Loop in under 20 Python lines</span></a></li>
+          <li><a href="#bon-truong-phai-harness"><span data-language="vi">3. So sánh 4 trường phái kiến trúc: Pi, OpenCode, Hermes &amp; OpenClaw</span><span data-language="en" hidden>3. Four Harness Paradigms: Pi, OpenCode, Hermes, and OpenClaw</span></a></li>
+          <li><a href="#so-sanh-thong-so-ky-thuat"><span data-language="vi">4. Bảng so sánh thông số kỹ thuật và điểm đánh đổi</span><span data-language="en" hidden>4. Technical Specifications and Trade-Off Matrix</span></a></li>
+          <li><a href="#ung-dung-vas-trong-kien-truc-harness"><span data-language="vi">5. Vai trò của kho Vie Agentic Skill (VAS) trong kiến trúc Harness</span><span data-language="en" hidden>5. The Role of Vie Agentic Skill (VAS) in Harness Architectures</span></a></li>
+          <li><a href="#cai-dat-skill-kien-truc-agent"><span data-language="vi">6. Cài đặt kỹ năng kiến trúc agent chuyên sâu</span><span data-language="en" hidden>6. Install Agent Architecture Skills from VAS</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="khai-niem-agent-harness"><span data-language="vi">1. Khái niệm Agent Harness: Phân định ranh giới cốt lõi</span><span data-language="en" hidden>1. What is an Agent Harness? Defining the Core Boundary</span></h2>
+      <div data-language="vi">
+        <p>Bản chất của một mô hình ngôn ngữ lớn (LLM) là một cỗ máy phi trạng thái (stateless text-in/text-out): mô hình tiếp nhận một chuỗi token đầu vào và dự đoán token tiếp theo. Bản thân các trọng số mô hình không có khả năng tự chạy lệnh terminal, không lưu nhớ phiên làm việc của ngày hôm qua và không thể tự kết nối mạng.</p>
+        <p>Để biến LLM thành một <strong>AI Agent</strong> tự chủ, chúng ta cần một lớp vỏ phần mềm bao quanh nó gọi là <strong>Agent Harness</strong>. Harness chịu trách nhiệm xây dựng system prompt, thực thi công cụ (tools), nén ngữ cảnh (compaction), quản lý bộ nhớ dài hạn, bảo vệ ranh giới bảo mật (guardrails) và kết nối với các cổng giao tiếp bên ngoài.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>By default, an LLM is a stateless token-prediction function: it accepts input tokens and computes output tokens. The weights alone cannot run bash scripts, recall prior debugging sessions, or communicate across network endpoints.</p>
+        <p>To convert an LLM into an autonomous <strong>AI Agent</strong>, we envelop it in a specialized software runtime known as an <strong>Agent Harness</strong>. The harness constructs system prompts, dispatches tool executions, manages context window compaction, handles persistent memory, enforces security guardrails, and routes multi-channel gateways.</p>
+      </div>
+
+      <div class="matrix-chart-container" style="margin: 1.5rem 0; overflow-x: auto;">
+        <svg viewBox="0 0 860 300" width="100%" height="auto" style="min-width: 720px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--surface-raised, #ffffff); border: 1px solid var(--border, #e5e0d8); border-radius: 8px;">
+          <!-- User Block -->
+          <rect x="20" y="110" width="110" height="80" rx="8" fill="#0f172a" />
+          <text x="75" y="145" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">USER</text>
+          <text x="75" y="165" fill="#94a3b8" font-size="10" text-anchor="middle">Prompt / Goal</text>
+
+          <!-- Outer Harness Box -->
+          <rect x="180" y="25" width="460" height="250" rx="12" fill="#f8fafc" stroke="#2563eb" stroke-width="2" stroke-dasharray="6,4" />
+          <text x="410" y="52" fill="#1e40af" font-size="14" font-weight="900" text-anchor="middle">AGENT HARNESS (Lớp phần mềm điều phối runtime)</text>
+
+          <!-- Inside Harness: Memory, LLM, Tools -->
+          <rect x="205" y="75" width="120" height="70" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5" />
+          <text x="265" y="105" fill="#1e1b4b" font-size="12" font-weight="bold" text-anchor="middle">Memory &amp; Context</text>
+          <text x="265" y="125" fill="#4338ca" font-size="9" text-anchor="middle">Compaction / History</text>
+
+          <rect x="350" y="75" width="120" height="70" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
+          <text x="410" y="105" fill="#713f12" font-size="12" font-weight="bold" text-anchor="middle">REASONING LLM</text>
+          <text x="410" y="125" fill="#a16207" font-size="9" text-anchor="middle">Model Weights</text>
+
+          <rect x="495" y="75" width="120" height="70" rx="6" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5" />
+          <text x="555" y="105" fill="#14532d" font-size="12" font-weight="bold" text-anchor="middle">Tool Registry</text>
+          <text x="555" y="125" fill="#15803d" font-size="9" text-anchor="middle">read, write, bash...</text>
+
+          <!-- Lower Harness Systems -->
+          <rect x="205" y="170" width="410" height="85" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1" />
+          <text x="410" y="195" fill="#334155" font-size="11" font-weight="bold" text-anchor="middle">Harness Core Services</text>
+          <text x="225" y="225" fill="#475569" font-size="10">• Mid-run Steering Injection</text>
+          <text x="225" y="242" fill="#475569" font-size="10">• Truncation &amp; Log Capture</text>
+          <text x="430" y="225" fill="#475569" font-size="10">• Session Branching (JSONL/DB)</text>
+          <text x="430" y="242" fill="#475569" font-size="10">• Subagent Compression Workers</text>
+
+          <!-- Environment Block -->
+          <rect x="690" y="110" width="140" height="80" rx="8" fill="#0f172a" />
+          <text x="760" y="145" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">ENVIRONMENT</text>
+          <text x="760" y="165" fill="#94a3b8" font-size="10" text-anchor="middle">Filesystem / API / OS</text>
+
+          <!-- Connecting Arrows -->
+          <line x1="130" y1="150" x2="180" y2="150" stroke="#64748b" stroke-width="2" />
+          <line x1="640" y1="150" x2="690" y2="150" stroke="#64748b" stroke-width="2" />
+        </svg>
+      </div>
+
+      <h2 id="tinyagent-react-loop"><span data-language="vi">2. TinyAgent và vòng lặp ReAct dưới 20 dòng Python</span><span data-language="en" hidden>2. TinyAgent and the ReAct Loop in under 20 Python lines</span></h2>
+      <div data-language="vi">
+        <p>Để hiểu cội nguồn của mọi agent harness hiện đại, Maarten Grootendorst và cộng sự đã phát triển <code>TinyAgent</code> trong cuốn sách <em>An Illustrated Guide to AI Agents</em>. Chỉ với khoảng 600 dòng code Python, TinyAgent hiện thực hóa trọn vẹn mô hình <strong>ReAct (Reason + Act)</strong> được đề xuất từ năm 2022:</p>
+        <p>Vòng lặp cốt lõi của ReAct bao gồm ba bước lặp đi lặp lại:</p>
+        <ol>
+          <li><strong>Reason (Suy luận):</strong> Mô hình đọc ngữ cảnh hiện tại và lập luận về bước đi tiếp theo.</li>
+          <li><strong>Act (Hành động):</strong> Mô hình xuất ra một lời gọi công cụ (tool call) có cấu trúc. Harness nhận diện và thực thi hành động này trên môi trường.</li>
+          <li><strong>Observe (Quan sát):</strong> Harness thu thập kết quả trả về từ công cụ, chèn vào lịch sử bộ nhớ để LLM tiếp tục chu kỳ tiếp theo cho đến khi hoàn thành mục tiêu.</li>
+        </ol>
+      </div>
+      <div data-language="en" hidden>
+        <p>To establish an educational baseline, Maarten Grootendorst and Jay Alammar architected <code>TinyAgent</code> in approximately 600 lines of Python. TinyAgent captures the quintessential <strong>ReAct (Reason + Act)</strong> paradigm introduced in 2022:</p>
+        <p>The ReAct execution loop cycles continuously through three stages:</p>
+        <ol>
+          <li><strong>Reason:</strong> The LLM processes conversational state and reasons through immediate requirements.</li>
+          <li><strong>Act:</strong> The LLM yields a structured tool call invocation. The harness executes the tool against external runtime environments.</li>
+          <li><strong>Observe:</strong> The harness feeds execution outputs back into the memory window for subsequent reasoning iterations until termination.</li>
+        </ol>
+      </div>
+
+      <pre><code class="language-python"># Vòng lặp ReAct cốt lõi trong TinyAgent (chưa đầy 20 dòng code)
+def _step(self) -> str | None:
+    response = self.llm.generate(
+        self.memory.get_messages(), tools=self.tools.schemas
+    )
+    self.memory.add(
+        "assistant", response.content, tool_call=response.tool_call
+    )
+    if self.tools.is_done(response):
+        return response.content
+
+    result = self.tools.execute(response)
+    role, observation = self.tools.observation(result)
+    self.memory.add(role, observation)
+    return None</code></pre>
+
+      <h2 id="bon-truong-phai-harness"><span data-language="vi">3. So sánh 4 trường phái kiến trúc: Pi, OpenCode, Hermes &amp; OpenClaw</span><span data-language="en" hidden>3. Four Harness Paradigms: Pi, OpenCode, Hermes, and OpenClaw</span></h2>
+      <div data-language="vi">
+        <p>Từ nền tảng tối giản của TinyAgent, các dự án mã nguồn mở sản xuất đã phân hóa thành 4 trường phái kiến trúc độc đáo nhằm giải quyết các bài toán kỹ thuật khác nhau:</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>From the educational TinyAgent baseline, production open-source harnesses diverged into four primary architectural philosophies, each answering distinct operational demands:</p>
+      </div>
+
+      <div class="matrix-chart-container" style="margin: 1.5rem 0; overflow-x: auto;">
+        <svg viewBox="0 0 860 380" width="100%" height="auto" style="min-width: 720px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--surface-raised, #ffffff); border: 1px solid var(--border, #e5e0d8); border-radius: 8px;">
+          <!-- Quadrant 1: Pi -->
+          <rect x="20" y="20" width="395" height="165" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+          <text x="40" y="48" fill="#0f172a" font-size="14" font-weight="900">1. Pi (Minimalist CLI)</text>
+          <text x="40" y="68" fill="#2563eb" font-size="11" font-weight="bold">Terminal-first • 4 Default Tools • JSONL Session Tree</text>
+          <text x="40" y="95" fill="#475569" font-size="11">• Phẫu thuật dòng code với `edit` (không ghi đè cả tệp).</text>
+          <text x="40" y="115" fill="#475569" font-size="11">• Nén Context tại 184k token, giữ nguyên 20k token gần nhất.</text>
+          <text x="40" y="135" fill="#475569" font-size="11">• Cắt gọt nhật ký: lưu 15k dòng ra đĩa, chỉ nạp 2k dòng vào prompt.</text>
+          <text x="40" y="155" fill="#475569" font-size="11">• Điều hướng giữa chừng (Mid-run Steering) qua luồng song song.</text>
+
+          <!-- Quadrant 2: OpenCode -->
+          <rect x="445" y="20" width="395" height="165" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+          <text x="465" y="48" fill="#0f172a" font-size="14" font-weight="900">2. OpenCode (Client-Server)</text>
+          <text x="465" y="68" fill="#10b981" font-size="11" font-weight="bold">HTTP Server • SQLite Persistence • Code Mode (CodeAct)</text>
+          <text x="465" y="95" fill="#475569" font-size="11">• Tách biệt Server và Client (Terminal, Desktop, Web chung 1 DB).</text>
+          <text x="465" y="115" fill="#475569" font-size="11">• Code Mode: LLM viết script Python gom nhiều tool call trong 1 turn.</text>
+          <text x="465" y="135" fill="#475569" font-size="11">• Chế độ Plan vs Build: khóa quyền `edit` chỉ cho phép sửa plan.md.</text>
+          <text x="465" y="155" fill="#475569" font-size="11">• Subagent cô lập: đọc 40k token, trả về bản tóm tắt 200 token.</text>
+
+          <!-- Quadrant 3: Hermes -->
+          <rect x="20" y="200" width="395" height="165" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+          <text x="40" y="228" fill="#0f172a" font-size="14" font-weight="900">3. Hermes (Self-Improving Assistant)</text>
+          <text x="40" y="248" fill="#a855f7" font-size="11" font-weight="bold">Multi-Chat Gateway • Dynamic Skills • Review Agent Tự Học</text>
+          <text x="40" y="275" fill="#475569" font-size="11">• Tách bộ nhớ cá nhân: `MEMORY.md` (kỹ thuật) vs `USER.md` (thói quen).</text>
+          <text x="40" y="295" fill="#475569" font-size="11">• Nạp Skill động: khởi động chỉ 30 token YAML, tải sâu khi gọi.</text>
+          <text x="40" y="315" fill="#475569" font-size="11">• Review Agent: đúc kết session &gt; 10 tool calls thành SKILL.md mới.</text>
+          <text x="40" y="335" fill="#475569" font-size="11">• Parallel depth-1 workers kiểm tra đồng thời nhiều thư mục.</text>
+
+          <!-- Quadrant 4: OpenClaw -->
+          <rect x="445" y="200" width="395" height="165" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+          <text x="465" y="228" fill="#0f172a" font-size="14" font-weight="900">4. OpenClaw (Always-On Omni-Channel)</text>
+          <text x="465" y="248" fill="#f43f5e" font-size="11" font-weight="bold">30+ Chat Channels • 30m Heartbeat • Scheduled Dreaming</text>
+          <text x="465" y="275" fill="#475569" font-size="11">• Gateway phân lập quyền riêng tư: Main Session (DM) vs Group Chats.</text>
+          <text x="465" y="295" fill="#475569" font-size="11">• Heartbeat định kỳ 30 phút: thức dậy đọc HEARTBEAT.md, im lặng nếu rảnh.</text>
+          <text x="465" y="315" fill="#475569" font-size="11">• Memory Flush: xả ghi chép ra đĩa trước khi kích hoạt compaction.</text>
+          <text x="465" y="335" fill="#475569" font-size="11">• Giấc ngủ ban đêm (Dreaming): 3 pha Light, Deep, REM đúc kết trí nhớ.</text>
+        </svg>
+      </div>
+
+      <div data-language="vi">
+        <h3>Chi tiết các đột phá kỹ thuật nổi bật:</h3>
+        <ul>
+          <li><strong>Mid-Run Steering Injection (Pi):</strong> Cho phép người dùng can thiệp và chèn chỉ thị mới vào agent ngay khi các tool đang chạy ngầm song song, tránh việc phải đợi agent chạy hết một chu kỳ sai lầm.</li>
+          <li><strong>Code Mode / CodeAct (OpenCode):</strong> Thay vì giao tiếp ping-pong tốn kém giữa LLM và từng tool qua định dạng JSON, agent viết một đoạn script nhỏ để điều phối chuỗi hành động trong 1 turn duy nhất.</li>
+          <li><strong>Self-Improving Skill Learning (Hermes):</strong> Tích hợp một Review Agent chạy ngầm sau phiên làm việc phức tạp (&gt; 10 tool calls). Agent phân tích toàn bộ trace và tự động xuất bản một tệp <code>SKILL.md</code> mới vào thư viện để tái sử dụng cho các lần sau.</li>
+          <li><strong>Scheduled Dreaming &amp; Hybrid RAG (OpenClaw):</strong> Giải quyết bài toán suy giảm trí nhớ sau nhiều tuần chạy thường trực bằng cách hợp nhất tìm kiếm BM25 (trọng số 0.3) với Dense Vector Embeddings (trọng số 0.7), kết hợp thuật toán phân rã thời gian 30 ngày (30-day recency decay) và MMR reranking.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <h3>Detailed Architectural Breakthroughs:</h3>
+        <ul>
+          <li><strong>Mid-Run Steering Injection (Pi):</strong> Enables developers to inject steering queries dynamically while background tools execute in parallel, redirecting model trajectories without waiting for turn completion.</li>
+          <li><strong>Code Mode / CodeAct (OpenCode):</strong> Instead of costly multi-turn JSON tool call exchanges, the agent writes concise executable scripts that coordinate multiple tool dispatches within a single turn.</li>
+          <li><strong>Self-Improving Skill Learning (Hermes):</strong> Deploys a background Review Agent after complex sessions (&gt; 10 tool calls) to synthesize execution traces into modular, reusable <code>SKILL.md</code> playbooks.</li>
+          <li><strong>Scheduled Dreaming &amp; Hybrid RAG (OpenClaw):</strong> Overcomes memory degradation in long-running 24/7 daemons by merging BM25 sparse search (0.3) with dense embeddings (0.7), applying a 30-day recency decay, and consolidating daily logs through overnight sleep cycles (Light, Deep, REM).</li>
+        </ul>
+      </div>
+
+      <h2 id="so-sanh-thong-so-ky-thuat"><span data-language="vi">4. Bảng so sánh thông số kỹ thuật và điểm đánh đổi</span><span data-language="en" hidden>4. Technical Specifications and Trade-Off Matrix</span></h2>
+      <div data-language="vi">
+        <p>Bảng đối chiếu thông số kỹ thuật chi tiết giữa 4 hệ thống agent harness dựa trên số liệu đo đạc thực tế của Maarten Grootendorst:</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Comprehensive comparative matrix across all four production harness architectures based on Maarten Grootendorst's empirical benchmarks:</p>
+      </div>
+
+      <div style="overflow-x: auto; margin: 1.5rem 0;">
+        <table class="data-table" style="width: 100%; border-collapse: collapse; font-size: 13px;">
+          <thead>
+            <tr style="background: var(--surface-raised, #f1f5f9); border-bottom: 2px solid var(--border, #cbd5e1);">
+              <th style="padding: 10px; text-align: left;">Tiêu chí / Harness</th>
+              <th style="padding: 10px; text-align: left;">Pi (Minimal)</th>
+              <th style="padding: 10px; text-align: left;">OpenCode (Client-Server)</th>
+              <th style="padding: 10px; text-align: left;">Hermes (Personal)</th>
+              <th style="padding: 10px; text-align: left;">OpenClaw (Always-On)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--border, #e2e8f0);">
+              <td style="padding: 10px; font-weight: bold;">Ngôn ngữ cốt lõi</td>
+              <td style="padding: 10px;">TypeScript</td>
+              <td style="padding: 10px;">TypeScript / Go</td>
+              <td style="padding: 10px;">Python</td>
+              <td style="padding: 10px;">TypeScript / Node</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border, #e2e8f0);">
+              <td style="padding: 10px; font-weight: bold;">Số Tool mặc định</td>
+              <td style="padding: 10px;">4 tools (read, write, edit, bash)</td>
+              <td style="padding: 10px;">12 tools</td>
+              <td style="padding: 10px;">51 tools (21 core + 30 dynamic)</td>
+              <td style="padding: 10px;">67 tools (7 core + 60 extensions)</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border, #e2e8f0);">
+              <td style="padding: 10px; font-weight: bold;">Token tiêu tốn Turn 1</td>
+              <td style="padding: 10px;">~850 tokens (rất nhẹ)</td>
+              <td style="padding: 10px;">~1.600 tokens</td>
+              <td style="padding: 10px;">~3.200 tokens (tập trung tool schemas)</td>
+              <td style="padding: 10px;">~3.400 tokens (tập trung workspace files)</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border, #e2e8f0);">
+              <td style="padding: 10px; font-weight: bold;">Cơ chế lưu trữ phiên</td>
+              <td style="padding: 10px;">JSONL phân nhánh (id + parent)</td>
+              <td style="padding: 10px;">Cơ sở dữ liệu SQLite (opencode.db)</td>
+              <td style="padding: 10px;">Tệp phẳng Markdown + JSON</td>
+              <td style="padding: 10px;">Daily Markdown + SQLite RAG DB</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border, #e2e8f0);">
+              <td style="padding: 10px; font-weight: bold;">Cơ chế nén ngữ cảnh</td>
+              <td style="padding: 10px;">Compaction tại 184k (giữ 20k gần nhất)</td>
+              <td style="padding: 10px;">Compaction + Subagent Compression</td>
+              <td style="padding: 10px;">Early Compaction + Skill Synthesis</td>
+              <td style="padding: 10px;">Pre-compaction Flush + Nightly Dreaming</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border, #e2e8f0);">
+              <td style="padding: 10px; font-weight: bold;">Cổng tương tác ngoài</td>
+              <td style="padding: 10px;">Chỉ Terminal CLI</td>
+              <td style="padding: 10px;">Terminal, Web UI, Desktop App</td>
+              <td style="padding: 10px;">Terminal + Slack, WhatsApp, Discord</td>
+              <td style="padding: 10px;">30+ Chat Channels qua Event Gateway</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="ung-dung-vas-trong-kien-truc-harness"><span data-language="vi">5. Vai trò của kho Vie Agentic Skill (VAS) trong kiến trúc Harness</span><span data-language="en" hidden>5. The Role of Vie Agentic Skill (VAS) in Harness Architectures</span></h2>
+      <div data-language="vi">
+        <p>Khi phân tích sâu bảng so sánh trên, một vấn đề nan giải xuất hiện: <strong>Làm thế nào để agent sở hữu năng lực đa dạng như Hermes hay OpenClaw mà vẫn giữ được Turn 1 token siêu nhẹ như Pi?</strong></p>
+        <p>Nếu nhồi nhét toàn bộ 50+ tool schemas hay hướng dẫn quy trình vào system prompt, agent sẽ rơi vào thảm họa <em>Context Window Bloat</em>: chi phí token tăng phi mã, và mô hình gặp hiện tượng "loãng lý luận" (reasoning drift) khi các chỉ dẫn kỹ thuật triệt tiêu lẫn nhau.</p>
+        <p>Đây chính là lý do kiến trúc <strong>Vie Agentic Skill (VAS)</strong> với hơn 5.700 kỹ năng được thiết kế theo triết lý <strong>Progressive Disclosure &amp; Zero-NPX</strong>:</p>
+        <ul>
+          <li><strong>Siêu nhẹ lúc khởi động:</strong> Mỗi skill trong VAS lưu trữ độc lập dưới dạng thư mục chuẩn hóa (gồm <code>SKILL.md</code>, scripts, examples). Agent chỉ cần quét qua phần tiêu đề YAML ngắn gọn (~30 token) ở Turn 1.</li>
+          <li><strong>Nạp sâu theo nhu cầu (On-demand Resolution):</strong> Chỉ khi người dùng yêu cầu tác vụ chuyên biệt (như rà soát bảo mật Cloudflare, bo góc UI chuẩn Apple HIG, hay nén Docker image), agent mới đọc toàn bộ runbook chi tiết.</li>
+          <li><strong>Khả năng tương thích phổ quát:</strong> Bất kể bạn sử dụng harness dạng CLI tối giản (Cursor, Claude Code, Pi) hay hệ thống Client-Server (OpenCode, Hermes), bạn chỉ cần gõ một lệnh symlink duy nhất thông qua CLI nội bộ của VAS.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <p>Architectural analysis exposes a core dilemma: <strong>How can an agent attain the multi-domain power of Hermes or OpenClaw while retaining the lightweight startup footprint of Pi?</strong></p>
+        <p>Forcing dozens of static tool definitions into Turn 1 system prompts triggers <em>Context Window Bloat</em>: exploding inference costs and inducing reasoning drift as contradictory directives compete for attention.</p>
+        <p>This is where <strong>Vie Agentic Skill (VAS)</strong> with 5,700+ curated playbooks delivers the definitive solution via <strong>Progressive Disclosure &amp; Zero-NPX</strong>:</p>
+        <ul>
+          <li><strong>Minimal Turn 1 Overhead:</strong> Skills exist as modular local directories containing <code>SKILL.md</code>, helper scripts, and test examples. The agent only reads brief YAML frontmatter summaries (~30 tokens) on boot.</li>
+          <li><strong>On-Demand Deep Loading:</strong> Full procedural runbooks load dynamically only when matching domain tasks are detected.</li>
+          <li><strong>Universal Agent Compatibility:</strong> Whether you deploy minimal terminal harnesses (Cursor, Claude Code, Pi) or complex client-server platforms (OpenCode, Hermes), VAS connects effortlessly through native filesystem symlinks without external dependencies.</li>
+        </ul>
+      </div>
+
+      <h2 id="cai-dat-skill-kien-truc-agent"><span data-language="vi">6. Cài đặt kỹ năng kiến trúc agent chuyên sâu</span><span data-language="en" hidden>6. Install Agent Architecture Skills from VAS</span></h2>
+      <div data-language="vi">
+        <p>Để trang bị cho AI Coding Agent của bạn khả năng tư vấn, thiết kế và thẩm định các hệ thống Agent Harness chuyên nghiệp, bạn có thể cài đặt trực tiếp kỹ năng chuyên sâu từ kho VAS:</p>
+        <p>Sử dụng công cụ <a data-catalog-skill="ai-agents-architect" href="../../?lang=vi&amp;skill=ai-agents-architect&amp;agent=codex">ai-agents-architect</a> để giúp agent nắm vững thiết kế vòng lặp ReAct, phân lập bộ nhớ ngữ cảnh và xây dựng các ranh giới an toàn cho hệ thống AI tự chủ.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>To equip your autonomous coding assistants with professional systems architecture expertise, install dedicated agent engineering skills directly from the VAS repository:</p>
+        <p>Install <a data-catalog-skill="ai-agents-architect" href="../../?lang=en&amp;skill=ai-agents-architect&amp;agent=codex">ai-agents-architect</a> to empower your agent in architecting resilient ReAct loops, context partition strategies, and deterministic execution boundaries.</p>
+      </div>
+
+      <pre><code class="language-bash"># Cài đặt kỹ năng Kiến trúc sư Hệ thống Agent vào dự án
+./vas install ai-agents-architect --target workspace --mode link
+
+# Kiểm tra trạng thái kích hoạt của skill
+./vas status --target workspace</code></pre>
+
+      <div data-language="vi">
+        <p>Sau khi cài đặt, bạn có thể yêu cầu AI Agent trong Cursor hoặc Claude Code thẩm định kiến trúc harness của dự án với prompt:</p>
+        <blockquote><em>"Dùng skill <a data-catalog-skill="ai-agents-architect" href="../../?lang=vi&amp;skill=ai-agents-architect&amp;agent=codex">ai-agents-architect</a> phân tích luồng điều phối của agent trong dự án này: đánh giá chiến lược nén ngữ cảnh (compaction), cơ chế phẫu thuật tệp code và đề xuất kiến trúc bộ nhớ dài hạn tối ưu."</em></blockquote>
+      </div>
+      <div data-language="en" hidden>
+        <p>Once installed, command your agent in Cursor or Claude Code to audit your architecture with a focused prompt:</p>
+        <blockquote><em>"Use skill <a data-catalog-skill="ai-agents-architect" href="../../?lang=en&amp;skill=ai-agents-architect&amp;agent=codex">ai-agents-architect</a> to evaluate our project's agent harness: assess compaction thresholds, surgical edit precision, and recommend an optimal cross-session memory architecture."</em></blockquote>
+      </div>
+    </article>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body>
+</html>
