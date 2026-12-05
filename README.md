@@ -100,12 +100,12 @@ Xem tất cả tham số với `python3 vas.py --help` hoặc `python3 vas.py in
 
 | Chuyên môn | Mã danh mục | Số skill |
 | --- | --- | ---: |
-| Phát triển phần mềm | `development` | 230 |
+| Phát triển phần mềm | `development` | 318 |
 | Bảo mật | `security` | 302 |
 | Vận hành và triển khai | `devops` | 216 |
-| Điện toán đám mây | `cloud` | 211 |
+| Điện toán đám mây | `cloud` | 235 |
 | Kiểm thử | `testing` | 60 |
-| AI và học máy | `ai-ml` | 164 |
+| AI và học máy | `ai-ml` | 365 |
 
 </details>
 
@@ -147,15 +147,6 @@ Chạy từ thư mục gốc của repo. Sau khi sửa skill hoặc metadata, ch
 ```bash
 python3 -m http.server 8765 --bind 127.0.0.1
 ```
-
-Để chạy bộ kiểm thử và dựng website, dùng các lệnh dưới đây. Phần kiểm tra giao diện cần Node.js và Chrome/Chromium. Khi sửa website, làm theo [quy trình kiểm tra trước khi phát hành Vercel](docs/vercel-ui-verification.md).
-
-```bash
-npm test
-python3 scripts/build_pages.py
-```
-
-Bản dựng nằm ở `_site/` và được kiểm tra theo [ngân sách dung lượng của dự án](vercel-budget.json). Website chính chạy trên [Vercel](https://vie-agentic-skills.vercel.app/). [GitHub Pages](https://huytran1120.github.io/vie-agentic-skills/) giữ bản phát hành cũ.
 
 <a id="nguon-va-giay-phep"></a>
 ## Nguồn và giấy phép
