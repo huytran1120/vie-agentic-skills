@@ -1,6 +1,6 @@
 # Vie Agentic Skill (VAS) - Catalog
 
-Tổng hợp **5,778** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
+Tổng hợp **5,740** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
 
 | Danh mục | Số lượng | Lệnh cài đặt nhanh |
 | :--- | :---: | :--- |
@@ -66,7 +66,7 @@ Tổng hợp **5,778** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **front-end** | 16 skills | `./vas install --category front-end --target codex` |
 | **frontend** | 48 skills | `./vas install --category frontend --target codex` |
 | **fullstack** | 1 skills | `./vas install --category fullstack --target codex` |
-| **game-development** | 769 skills | `./vas install --category game-development --target codex` |
+| **game-development** | 748 skills | `./vas install --category game-development --target codex` |
 | **general** | 110 skills | `./vas install --category general --target codex` |
 | **granular-workflow-bundle** | 16 skills | `./vas install --category granular-workflow-bundle --target codex` |
 | **graphics-processing** | 38 skills | `./vas install --category graphics-processing --target codex` |
@@ -119,7 +119,7 @@ Tổng hợp **5,778** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **voice-agents** | 7 skills | `./vas install --category voice-agents --target codex` |
 | **web** | 3 skills | `./vas install --category web --target codex` |
 | **web-development** | 70 skills | `./vas install --category web-development --target codex` |
-| **workflow** | 541 skills | `./vas install --category workflow --target codex` |
+| **workflow** | 524 skills | `./vas install --category workflow --target codex` |
 | **workflow-automation** | 2 skills | `./vas install --category workflow-automation --target codex` |
 | **workflow-bundle** | 9 skills | `./vas install --category workflow-bundle --target codex` |
 | **writing** | 5 skills | `./vas install --category writing --target codex` |
@@ -3147,7 +3147,7 @@ Tổng hợp **5,778** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | :--- | :---: | :--- |
 | `vibe-code-cleanup` | `safe` | Safe production cleanup and hardening for vibe-coded fullstack apps (Next.js,... |
 
-### GAME-DEVELOPMENT (769 skills)
+### GAME-DEVELOPMENT (748 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -3177,13 +3177,6 @@ Tổng hợp **5,778** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `action-3d` | `safe` | Make a 3D action game hold up: enemies and bots that reach, recover and read,... |
 | `add-mouse-driven-orbit` | `safe` | Add restrained mouse-driven orbit and parallax depth to a Three.js hero by da... |
 | `add-shader-cursor-trail` | `safe` | Add the Shaders WebGPU mouse effect used for the Tidal Commons hero: a white ... |
-| `ado-android-game-ship` | `safe` | Ship games on Android: Capacitor/Cordova wrappers, native Kotlin/Java activit... |
-| `ado-game-hud-panels` | `safe` | Design and implement game HUD panels, inventories, skill trees, dialog boxes,... |
-| `ado-game-logic-architecture` | `safe` | Structure game logic: loops, state machines, ECS/components, events, saves, a... |
-| `ado-game-sequencing` | `safe` | Design beat maps, tutorials, mission sequences, cutscene timing, and onboardi... |
-| `ado-game-themes` | `safe` | Choose and lock a game theme (setting, tone, fantasy rules, visual/audio pill... |
-| `ado-ios-game-ship` | `safe` | Ship games on Apple platforms: iOS/iPadOS Capacitor or native, Unity/Godot iO... |
-| `ado-web-game-architecture` | `safe` | Architecture for browser games: game loop, input, asset loading, audio, netwo... |
 | `adopt` | `safe` | Brownfield audit — do existing artifacts actually work? Numbered migration pl... |
 | `aesthetic-direction-framework` | `safe` | Define the sensory identity of a game — how it looks, sounds, and feels in se... |
 | `agency-blender-add-on-engineer` | `safe` | Blender tooling specialist - Builds Python add-ons, asset validators, exporte... |
@@ -3321,25 +3314,11 @@ Tổng hợp **5,778** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `css-border-gradient` | `safe` | Apply subtle gradient-border treatments for premium web surfaces. Use when ca... |
 | `daily-ui-inspiration-capture` | `safe` | Create a recurring daily UI inspiration capture. Use when the user asks to ru... |
 | `danicat-brainstorm` | `safe` | Divergent ideation and option-generation engine that breaks LLM mode collapse... |
-| `danicat-design-docs` | `safe` | Author and manage Request for Comments (RFC) proposals and Architecture Decis... |
-| `danicat-deslopify` | `safe` | Editorial guide and rewriting workflow for removing AI cliches, tropes, and f... |
-| `danicat-discovery` | `safe` | Scientific and procedural problem-space exploration workflow that widens the ... |
-| `danicat-double-diamond` | `safe` | Universal multi-agent orchestration workflow based on the Double Diamond fram... |
 | `danicat-ebitengineer` | `safe` | Engineering architecture and best practices for building 2D games in Go using... |
 | `danicat-game-design` | `safe` | Interactive 2D game design workflow and Game Design Document (GDD) authoring ... |
 | `danicat-godoctor` | `safe` | Developer tooling and architectural safety rules for Go. Orchestrates high-le... |
-| `danicat-less-is-more` | `safe` | Craft philosophy focused on removing clutter, cutting visual pollution, and d... |
 | `danicat-lyria` | `safe` | Generate 44.1 kHz stereo music, full songs with lyrics, and instrumental trac... |
 | `danicat-nano-banana` | `safe` | Conversational image generation and multimodal editing with Google Nano Banan... |
-| `danicat-paint-studio` | `safe` | Open the interactive Paint Studio canvas both inline in the chat stream and a... |
-| `danicat-playtest-studio` | `safe` | Launch the Ebitengine 2D WASM Playtest & Visual Bug Annotation Studio UI exte... |
-| `danicat-procedural-art` | `safe` | Pure-code procedural graphics, sprite generation, and visual effects (VFX) gu... |
-| `danicat-procedural-composer` | `safe` | Pure-code procedural audio synthesis guide for sound effects (SFX) and polyph... |
-| `danicat-procedural-music` | `safe` | Pure-code procedural music composition guide and .music DSL for polyphonic BG... |
-| `danicat-procedural-sfx` | `safe` | Pure-code procedural game sound effect (SFX) synthesis engine and .sfx DSL fo... |
-| `danicat-spike` | `safe` | Pragmatic Agile spike workflow for retiring technical, design, or functional ... |
-| `danicat-sprite-animation` | `safe` | 2D sprite sheet management, frame animation sequencing, and Aseprite integrat... |
-| `danicat-sprite-design` | `safe` | Guide and .sprite engine for 2D game sprites, tilesets, and frame animations ... |
 | `danicat-swarm-coding` | `safe` | Hierarchical multi-agent engineering workflow that divides multi-system codeb... |
 | `danicat-vibe-game-developer` | `safe` | Workflow router and orchestrator for building 2D games in Go with Ebitengine.... |
 | `dark-blue-contrasting-clean` | `safe` | Create a dark-blue clean design system with strong contrast, cobalt gradient ... |
@@ -5924,7 +5903,7 @@ Tổng hợp **5,778** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `web-artifacts-builder` | `critical` | Suite of tools for creating elaborate, multi-component claude.ai HTML artifac... |
 | `webdriverio-skill` | `critical` | Generates WebdriverIO (WDIO) automation tests in JavaScript or TypeScript. Su... |
 
-### WORKFLOW (541 skills)
+### WORKFLOW (524 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -6069,7 +6048,6 @@ Tổng hợp **5,778** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `dnanexus-integration` | `safe` | DNAnexus cloud genomics platform. Build apps/applets, manage data (upload/dow... |
 | `doc` | `safe` | Use when the task involves reading, creating, or editing `.docx` documents, e... |
 | `docs-search` | `safe` | Search auto-generated codebase documentation for function signatures, API doc... |
-| `docx-official` | `safe` | Use this skill whenever the user wants to create, read, edit, or manipulate W... |
 | `domain` | `safe` | Add, view, or remove domains for Railway services. Use when user wants to add... |
 | `domain-name-brainstormer` | `safe` | Generates creative domain name ideas for your project and checks availability... |
 | `doordash-allergy-shield` | `safe` | Persistent dietary safety layer for DoorDash CLI (dd-cli) ordering. Stores a ... |
@@ -6087,7 +6065,6 @@ Tổng hợp **5,778** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `emerging-techniques-moe-training` | `safe` | Train Mixture of Experts (MoE) models using DeepSpeed or HuggingFace. Use whe... |
 | `emerging-techniques-speculative-decoding` | `safe` | Accelerate LLM inference using speculative decoding, Medusa multiple heads, a... |
 | `ena-database` | `safe` | Access European Nucleotide Archive via API/FTP. Retrieve DNA/RNA sequences, r... |
-| `enterprise-communication-slack-gif-creator` | `safe` | Knowledge and utilities for creating animated GIFs optimized for Slack. Provi... |
 | `enterprise-communication-telegram-bot-builder` | `safe` | Expert in building Telegram bots that solve real problems - from simple autom... |
 | `environment` | `safe` | Query, stage, and apply configuration changes for Railway environments. Use f... |
 | `error-resolver` | `safe` | Systematic error diagnosis and resolution using first-principle analysis. Use... |
@@ -6276,10 +6253,7 @@ Tổng hợp **5,778** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `pb-hooks` | `safe` | Server-side JavaScript hooks for PocketBase (pb_hooks). Use when writing cust... |
 | `pb-migrations` | `safe` | Schema migrations and versioning for PocketBase. Use when creating migrations... |
 | `pb-sdk` | `safe` | JavaScript SDK usage for PocketBase client applications. Use when calling Poc... |
-| `pdf-anthropic` | `safe` | Use this skill whenever the user wants to do anything with PDF files. This in... |
 | `pdf-fill-studio` | `safe` | Fill any PDF locally and place each value precisely in a visual editor. Use w... |
-| `pdf-official` | `safe` | Use this skill whenever the user wants to do anything with PDF files. This in... |
-| `pdf-processing` | `safe` | Use this skill whenever the user wants to do anything with PDF files. This in... |
 | `pdf-processing-pro` | `safe` | Production-ready PDF processing with forms, tables, OCR, validation, and batc... |
 | `peer-review` | `safe` | Systematic peer review toolkit. Evaluate methodology, statistics, design, rep... |
 | `pennylane` | `safe` | Cross-platform Python library for quantum computing, quantum machine learning... |
@@ -6302,13 +6276,10 @@ Tổng hợp **5,778** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `post-training-trl-fine-tuning` | `safe` | Fine-tune LLMs using reinforcement learning with TRL - SFT for instruction tu... |
 | `post-training-verl` | `safe` | Provides guidance for training LLMs with reinforcement learning using verl (V... |
 | `postgres-schema-design` | `safe` | Comprehensive PostgreSQL-specific table design reference covering data types,... |
-| `pptx-official` | `safe` | Use this skill any time a .pptx file is involved in any way — as input, outpu... |
-| `pptx-posters` | `safe` | Create professional research posters in LaTeX using beamerposter, tikzposter,... |
 | `pr-merge-champion` | `safe` | Optimize pull requests for quick approval and merging by ensuring clean diffs... |
 | `pr-writer` | `critical` | Create pull requests following Sentry's engineering practices. |
 | `premium-web-design` | `safe` | Create premium, Awwwards-quality website designs as React (.jsx) components t... |
 | `product-strategist` | `safe` | Strategic product leadership toolkit for Head of Product including OKR cascad... |
-| `productivity-skill-creator` | `safe` | Create new skills, modify and improve existing skills, and measure skill perf... |
 | `professional-communication` | `safe` | Guide technical communication for software developers. Covers email structure... |
 | `projects` | `safe` | List, switch, and configure Railway projects. Use when user wants to list all... |
 | `prompt-engineering-dspy` | `safe` | Build complex AI systems with declarative programming, optimize prompts autom... |
@@ -6372,13 +6343,9 @@ Tổng hợp **5,778** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `salary-negotiation-prep` | `safe` | Research market rates, build negotiation strategy, and create counter-offer s... |
 | `scientific-brainstorming` | `safe` | Research ideation partner. Generate hypotheses, explore interdisciplinary con... |
 | `scientific-critical-thinking` | `safe` | Evaluate research rigor. Assess methodology, experimental design, statistical... |
-| `scientific-docx` | `safe` | Document toolkit (.docx). Create/edit documents, tracked changes, comments, f... |
-| `scientific-pdf` | `safe` | PDF manipulation toolkit. Extract text/tables, create PDFs, merge/split, fill... |
-| `scientific-pptx` | `safe` | Presentation toolkit (.pptx). Create/edit slides, layouts, content, speaker n... |
 | `scientific-schematics` | `safe` | Create publication-quality scientific diagrams using Nano Banana Pro AI with ... |
 | `scientific-slides` | `safe` | Build slide decks and presentations for research talks. Use this for making P... |
 | `scientific-visualization` | `safe` | Create publication figures with matplotlib/seaborn/plotly. Multi-panel layout... |
-| `scientific-xlsx` | `safe` | Spreadsheet toolkit (.xlsx/.csv). Create/edit with formulas/formatting, analy... |
 | `scikit-bio` | `safe` | Biological data toolkit. Sequence analysis, alignments, phylogenetic trees, d... |
 | `scikit-survival` | `safe` | Comprehensive toolkit for survival analysis and time-to-event modeling in Pyt... |
 | `scrape` | `safe` | Scrape any webpage as clean markdown via Bright Data Web Unlocker API. Bypass... |
@@ -6390,7 +6357,6 @@ Tổng hợp **5,778** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `security-compliance` | `safe` | Guides security professionals in implementing defense-in-depth security archi... |
 | `security-ownership-map` | `safe` | Analyze git repositories to build a security ownership topology (people-to-fi... |
 | `security-threat-model` | `safe` | Repository-grounded threat modeling that enumerates trust boundaries, assets,... |
-| `security-webapp-testing` | `safe` | Toolkit for interacting with and testing local web applications using Playwri... |
 | `senior-backend` | `safe` | Comprehensive backend development skill for building scalable backend systems... |
 | `senior-computer-vision` | `safe` | World-class computer vision skill for image/video processing, object detectio... |
 | `senior-data-engineer` | `safe` | World-class data engineering skill for building scalable data pipelines, ETL/... |
@@ -6409,7 +6375,6 @@ Tổng hợp **5,778** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `simpy` | `safe` | Process-based discrete-event simulation framework in Python. Use this skill w... |
 | `skeleton-first` | `safe` | Prove a data/AI/agent workflow end to end on a tiny sample, find cheap wins, ... |
 | `skill-creation-guide` | `safe` | Guide for creating effective skills. This skill should be used when users wan... |
-| `skill-development` | `safe` | Create new skills, modify and improve existing skills, and measure skill perf... |
 | `skill-judge` | `safe` | Evaluate Agent Skill design quality against official specifications and best ... |
 | `skill-share` | `safe` | A skill that creates new Claude skills and automatically shares them on Slack... |
 | `skillshare` | `safe` | Manage skills, agents, extras, hooks, plugins, and MCP connection settings wi... |
@@ -6439,11 +6404,9 @@ Tổng hợp **5,778** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `transformers` | `safe` | This skill should be used when working with pre-trained transformer models fo... |
 | `treatment-plans` | `safe` | Generate concise (3-4 page), focused medical treatment plans in LaTeX/PDF for... |
 | `trigger-dev` | `critical` | Trigger.dev expert for background jobs, AI workflows, and reliable |
-| `ui-design-system` | `safe` | UI design system toolkit for Senior UI Designer including design token genera... |
 | `umap-learn` | `safe` | UMAP dimensionality reduction. Fast nonlinear manifold learning for 2D/3D vis... |
 | `upstash-qstash` | `critical` | Upstash QStash expert for serverless message queues, scheduled |
 | `uspto-database` | `safe` | Access USPTO APIs for patent/trademark searches, examination history (PEDS), ... |
-| `utilities-web-artifacts-builder` | `safe` | Suite of tools for creating elaborate, multi-component claude.ai HTML artifac... |
 | `ux-researcher-designer` | `safe` | UX research and design toolkit for Senior UX Designer/Researcher including da... |
 | `vaex` | `safe` | Use this skill for processing and analyzing large tabular datasets (billions ... |
 | `venue-templates` | `safe` | Access comprehensive LaTeX templates, formatting requirements, and submission... |
@@ -6464,7 +6427,6 @@ Tổng hợp **5,778** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `worktree-guide` | `safe` | Interactive guide for parallel development with Ghostty, git worktrees, and L... |
 | `writing-clearly-and-concisely` | `safe` | Use when writing prose humans will read—documentation, commit messages, error... |
 | `writing-rules` | `safe` | This skill should be used when the user asks to "create a hookify rule", "wri... |
-| `xlsx-official` | `safe` | Use this skill any time a spreadsheet file is the primary input or output. Th... |
 | `yeet` | `safe` | Use only when the user explicitly asks to stage, commit, push, and open a Git... |
 | `zapier-workflows` | `safe` | Manage and trigger pre-built Zapier workflows and MCP tool orchestration. Use... |
 | `zarr-python` | `safe` | Chunked N-D arrays for cloud storage. Compressed arrays, parallel I/O, S3/GCS... |
