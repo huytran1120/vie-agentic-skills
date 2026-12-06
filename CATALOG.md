@@ -1,6 +1,6 @@
 # Vie Agentic Skill (VAS) - Catalog
 
-Tổng hợp **5,740** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
+Tổng hợp **5,741** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
 
 | Danh mục | Số lượng | Lệnh cài đặt nhanh |
 | :--- | :---: | :--- |
@@ -119,7 +119,7 @@ Tổng hợp **5,740** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **voice-agents** | 7 skills | `./vas install --category voice-agents --target codex` |
 | **web** | 3 skills | `./vas install --category web --target codex` |
 | **web-development** | 70 skills | `./vas install --category web-development --target codex` |
-| **workflow** | 524 skills | `./vas install --category workflow --target codex` |
+| **workflow** | 525 skills | `./vas install --category workflow --target codex` |
 | **workflow-automation** | 2 skills | `./vas install --category workflow-automation --target codex` |
 | **workflow-bundle** | 9 skills | `./vas install --category workflow-bundle --target codex` |
 | **writing** | 5 skills | `./vas install --category writing --target codex` |
@@ -5903,7 +5903,7 @@ Tổng hợp **5,740** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `web-artifacts-builder` | `critical` | Suite of tools for creating elaborate, multi-component claude.ai HTML artifac... |
 | `webdriverio-skill` | `critical` | Generates WebdriverIO (WDIO) automation tests in JavaScript or TypeScript. Su... |
 
-### WORKFLOW (524 skills)
+### WORKFLOW (525 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -6386,6 +6386,7 @@ Tổng hợp **5,740** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `statistical-analysis` | `safe` | Statistical analysis toolkit. Hypothesis tests (t-test, ANOVA, chi-square), r... |
 | `status` | `safe` | Check current Railway project status for this directory. Use when user asks "... |
 | `subagent-driven-development` | `critical` | Use when executing implementation plans with independent tasks in the current... |
+| `superpowers` | `safe` | The master orchestrator for Jesse Vincent's Superpowers software development ... |
 | `supply-chain-guard` | `safe` | Detect and remediate software supply chain attacks in npm, PyPI, crates.io, G... |
 | `swarmvault` | `safe` | Use SwarmVault when the user needs a local-first knowledge vault that writes ... |
 | `task-execution-engine` | `safe` | Execute implementation tasks from design documents using markdown checkboxes.... |

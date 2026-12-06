@@ -89776,6 +89776,27 @@
     "license_source": "https://github.com/superdesigndev/superdesign-skill/blob/f9f05cd988c247dce6c072eaf9ac6b162f2ffc4b/LICENSE"
   },
   {
+    "id": "superpowers",
+    "canonical_id": "superpowers",
+    "name": "superpowers",
+    "path": "skills/superpowers",
+    "description": "The master orchestrator for Jesse Vincent's Superpowers software development methodology. Coordinates the complete engineering lifecycle across composable skills: brainstorming intent, test-driven development (TDD), systematic debugging, subagent-driven development, and plan execution.",
+    "category": "workflow",
+    "tags": [
+      "superpowers",
+      "workflow",
+      "tdd",
+      "debugging",
+      "agent-harness",
+      "subagents"
+    ],
+    "risk": "safe",
+    "author": "Jesse Vincent (obra)",
+    "license": "MIT",
+    "source": "upstream",
+    "source_repo": "https://github.com/obra/superpowers"
+  },
+  {
     "id": "superpowers-lab",
     "canonical_id": "superpowers-lab",
     "name": "superpowers-lab",
