@@ -8,6 +8,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import struct
 import subprocess
@@ -627,7 +628,8 @@ class PagesBuildTests(unittest.TestCase):
         # 4. AEO llms.txt & enriched sitemap.xml
         llms = (output / "llms.txt").read_text(encoding="utf-8")
         self.assertIn("# Vie Agentic Skill (VAS)", llms)
-        self.assertIn("https://vie-agentic-skills.vercel.app/hub/thiet-ke-ui-ux/", llms)
+        self.assertIn("https://vie-agentic-skills.vercel.app/en/hub/thiet-ke-ui-ux/", llms)
+        self.assertIn("https://vie-agentic-skills.vercel.app/en/blog/tao-video-khoa-hoc-manim-3b1b/", llms)
         self.assertIn("https://vie-agentic-skills.vercel.app/skill/refactoring-ui/", llms)
         sitemap = ET.parse(output / "sitemap.xml")
         ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
@@ -636,11 +638,43 @@ class PagesBuildTests(unittest.TestCase):
         self.assertEqual(len(locs), len(set(locs)), "Duplicate URLs in built sitemap.xml")
         self.assertEqual(len(locs), len(lastmods), "Every URL in built sitemap.xml needs <lastmod>")
         self.assertIn("https://vie-agentic-skills.vercel.app/hub/", locs)
+        self.assertIn("https://vie-agentic-skills.vercel.app/en/hub/", locs)
         self.assertIn("https://vie-agentic-skills.vercel.app/hub/claude-code/", locs)
+        self.assertIn("https://vie-agentic-skills.vercel.app/en/hub/claude-code/", locs)
+        self.assertIn("https://vie-agentic-skills.vercel.app/en/blog/", locs)
+        self.assertIn("https://vie-agentic-skills.vercel.app/en/blog/tao-video-khoa-hoc-manim-3b1b/", locs)
         self.assertIn("https://vie-agentic-skills.vercel.app/skill/refactoring-ui/", locs)
-        # 5. Blog BreadcrumbList injection on built artifact
-        sample_blog = (output / "blog/agent-skills-la-gi/index.html").read_text(encoding="utf-8")
+        # 5. Blog BreadcrumbList & bidirectional hreflang + static /en/blog/ and /en/hub/
+        sample_blog = (output / "blog/tao-video-khoa-hoc-manim-3b1b/index.html").read_text(encoding="utf-8")
         self.assertIn('"BreadcrumbList"', sample_blog)
+        self.assertIn('hreflang="en" href="https://vie-agentic-skills.vercel.app/en/blog/tao-video-khoa-hoc-manim-3b1b/"', sample_blog)
+        en_manim = (output / "en/blog/tao-video-khoa-hoc-manim-3b1b/index.html").read_text(encoding="utf-8")
+        self.assertIn('<html lang="en"', en_manim)
+        self.assertIn('data-default-lang="en"', en_manim)
+        self.assertIn("<title>3Blue1Brown (3b1b) Style Video Explainer with Manim — VAS</title>", en_manim)
+        self.assertIn('rel="canonical" href="https://vie-agentic-skills.vercel.app/en/blog/tao-video-khoa-hoc-manim-3b1b/"', en_manim)
+        self.assertIn('hreflang="vi" href="https://vie-agentic-skills.vercel.app/blog/tao-video-khoa-hoc-manim-3b1b/"', en_manim)
+        self.assertIn('"inLanguage": "en"', en_manim)
+        self.assertNotIn('data-language="en" hidden', en_manim)
+        self.assertIn('id="vas-web-analytics"', en_manim)
+        # Verify every generated /en/ page resolves all relative href/src assets cleanly inside _site/
+        en_pages = sorted((output / "en").rglob("index.html"))
+        self.assertGreaterEqual(len(en_pages), 68)
+        for en_page in en_pages:
+            raw = en_page.read_text(encoding="utf-8")
+            self.assertIn('<html lang="en"', raw, str(en_page))
+            self.assertNotIn('data-language="en" hidden', raw, str(en_page))
+            for attr, val in re.findall(r'\b(href|src)="([^"]+)"', raw):
+                if val.startswith(("http://", "https://", "//", "/", "#", "mailto:", "data:")):
+                    continue
+                path_part = urlparse(val).path
+                if not path_part:
+                    continue
+                resolved = (en_page.parent / path_part).resolve()
+                self.assertTrue(
+                    resolved.is_relative_to(output.resolve()) and resolved.exists(),
+                    f"Broken {attr}='{val}' in {en_page.relative_to(output)} -> {resolved}",
+                )
 
 
 if __name__ == "__main__":

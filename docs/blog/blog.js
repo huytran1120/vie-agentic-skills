@@ -21,7 +21,8 @@
   const context = cleanGuide ? savedContext() : null;
   let saved;
   try { saved = localStorage.getItem('vas-language'); } catch (_) { /* Private storage can be unavailable. */ }
-  let language = params.get('lang') || context?.language || saved;
+  const defaultLang = main.dataset.defaultLang === 'en' ? 'en' : null;
+  let language = params.get('lang') || defaultLang || context?.language || saved;
   language = language === 'en' ? 'en' : 'vi';
   const agent = [params.get('agent'), context?.agent].find(value => agents.includes(value));
   function rememberGuideContext() {

@@ -3,7 +3,7 @@
 
 from datetime import datetime, timezone
 from hashlib import sha256
-from html import escape
+from html import escape, unescape
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -535,9 +535,18 @@ def _blog_index_metadata(output):
         txt = page.read_text(encoding="utf-8", errors="ignore")
         tm = re.search(r"<title>(.*?)</title>", txt, re.S)
         title = re.sub(r"\s+—\s+VAS$", "", tm.group(1).strip()) if tm else slug
+        title_en = title
+        ptm = re.search(r"data-page-titles='([^']+)'", txt) or re.search(r'data-page-titles="([^"]+)"', txt)
+        if ptm:
+            try:
+                parsed_t = json.loads(unescape(ptm.group(1)))
+                if parsed_t.get("en"):
+                    title_en = re.sub(r"\s+—\s+VAS$", "", parsed_t["en"].strip())
+            except json.JSONDecodeError:
+                pass
         dm = re.search(r'"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})"', txt) or re.search(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})"', txt)
         lastmod = dm.group(1) if dm else None
-        entries[slug] = {"slug": slug, "title": title, "lastmod": lastmod}
+        entries[slug] = {"slug": slug, "title": title, "title_en": title_en, "lastmod": lastmod}
     return entries
 
 
@@ -578,38 +587,181 @@ def _hub_skills(hub, index_list, by_id):
     return selected
 
 
+def _inject_hreflang(source, vi_url, en_url):
+    if 'hreflang="en"' in source:
+        return source
+    links = (
+        f'\n<link rel="alternate" hreflang="vi" href="{vi_url}">'
+        f'\n<link rel="alternate" hreflang="en" href="{en_url}">'
+        f'\n<link rel="alternate" hreflang="x-default" href="{vi_url}">'
+    )
+    return re.sub(
+        r'(<link\s+rel="canonical"\s+href="[^"]+">)',
+        lambda m: m.group(1) + links,
+        source,
+        count=1,
+        flags=re.I,
+    )
+
+
+def _flip_html_language_to_en(html_text):
+    html_text = re.sub(r'data-language="vi"(?!\s+hidden\b)', 'data-language="vi" hidden', html_text)
+    html_text = re.sub(r'data-language="en"\s+hidden\b', 'data-language="en"', html_text)
+    html_text = html_text.replace(
+        'aria-label="Switch to English" lang="en">EN</button>',
+        'aria-label="Chuyển sang tiếng Việt" lang="vi">VI</button>',
+    )
+    return html_text
+
+
+def _build_english_blog_html(source, slug):
+    tm = re.search(r"data-page-titles='([^']+)'", source) or re.search(r'data-page-titles="([^"]+)"', source)
+    dm = re.search(r"data-page-descriptions='([^']+)'", source) or re.search(r'data-page-descriptions="([^"]+)"', source)
+    if not tm or not dm:
+        return None
+    titles = json.loads(unescape(tm.group(1)))
+    descs = json.loads(unescape(dm.group(1)))
+    en_title = (titles.get("en") or "").strip()
+    en_desc = (descs.get("en") or "").strip()
+    if not en_title or not en_desc:
+        return None
+    en_title_short = re.sub(r"\s+—\s+VAS$", "", en_title)
+    vi_url = PRIMARY_ORIGIN + ("blog/" if slug is None else f"blog/{slug}/")
+    en_url = PRIMARY_ORIGIN + ("en/blog/" if slug is None else f"en/blog/{slug}/")
+
+    out = re.sub(r'<html\s+lang="vi"', '<html lang="en"', source, count=1, flags=re.I)
+    out = re.sub(r'<main\s+id="guide-main"', '<main id="guide-main" data-default-lang="en"', out, count=1)
+    out = re.sub(r"<title>.*?</title>", lambda _: f"<title>{escape(en_title)}</title>", out, count=1, flags=re.S)
+    out = re.sub(
+        r'<meta\s+name="description"\s+content="[^"]*">',
+        lambda _: f'<meta name="description" content="{escape(en_desc, quote=True)}">',
+        out,
+        count=1,
+    )
+    out = re.sub(
+        r'<link\s+rel="canonical"\s+href="[^"]*">',
+        lambda _: f'<link rel="canonical" href="{en_url}">',
+        out,
+        count=1,
+    )
+    out = _inject_hreflang(out, vi_url, en_url)
+    for attr_name, attr_val, new_val in (
+        ("property", "og:title", en_title_short),
+        ("property", "og:description", en_desc),
+        ("property", "og:url", en_url),
+        ("name", "twitter:title", en_title_short),
+        ("name", "twitter:description", en_desc),
+    ):
+        out = re.sub(
+            rf'<meta\s+{attr_name}="{attr_val}"\s+content="[^"]*">',
+            lambda _, an=attr_name, av=attr_val, nv=new_val: f'<meta {an}="{av}" content="{escape(nv, quote=True)}">',
+            out,
+            count=1,
+        )
+
+    def _rewrite_ld(match):
+        try:
+            obj = json.loads(match.group(1))
+        except json.JSONDecodeError:
+            return match.group(0)
+        kind = obj.get("@type")
+        if kind in ("BlogPosting", "CollectionPage"):
+            obj["inLanguage"] = "en"
+            obj["name"] = en_title_short
+            if "headline" in obj:
+                obj["headline"] = en_title_short
+            obj["description"] = en_desc
+            obj["url"] = en_url
+            if "mainEntityOfPage" in obj:
+                obj["mainEntityOfPage"] = en_url
+        elif kind == "BreadcrumbList":
+            items = obj.get("itemListElement") or []
+            if len(items) >= 2:
+                items[1]["name"] = "Blog / Guides"
+                items[1]["item"] = f"{PRIMARY_ORIGIN}en/blog/"
+            if len(items) >= 3:
+                items[2]["name"] = en_title_short
+                items[2]["item"] = en_url
+        return f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>'
+
+    out = re.sub(r'<script\s+type="application/ld\+json">(.*?)</script>', _rewrite_ld, out, flags=re.S)
+
+    def _rewrite_rel(match):
+        attr, val = match.group(1), match.group(2)
+        if val.startswith(("http://", "https://", "//", "/", "#", "mailto:", "data:")):
+            return match.group(0)
+        new_val = val
+        if slug is None:
+            if val.startswith("../"):
+                new_val = "../" + val
+            elif val.startswith("./blog.css") or val.startswith("./blog.js"):
+                new_val = "../../blog/" + val[2:]
+        else:
+            if val.startswith("../../"):
+                new_val = "../" + val
+            elif val.startswith("../blog.css") or val.startswith("../blog.js"):
+                new_val = "../../../blog/" + val[3:]
+            elif val.startswith("./") and len(val) > 2:
+                new_val = f"../../../blog/{slug}/" + val[2:]
+        if "lang=vi" in new_val:
+            new_val = new_val.replace("lang=vi", "lang=en")
+        return f'{attr}="{new_val}"'
+
+    out = re.sub(r'\b(href|src)="([^"]+)"', _rewrite_rel, out)
+    out = _flip_html_language_to_en(out)
+    return out
+
+
 def _seo_page_shell(*, depth, route, title_vi, title_en, desc_vi, desc_en, og_path,
-                    json_ld_list, body_html, total, versions, analytics):
+                    json_ld_list, body_html, total, versions, analytics,
+                    lang="vi", hreflang_pair=None):
     prefix = "../" * depth
     canonical = PRIMARY_ORIGIN + route
     og_url = PRIMARY_ORIGIN + og_path
+    is_en = lang == "en"
+    active_title = title_en if is_en else title_vi
+    active_desc = desc_en if is_en else desc_vi
     titles_attr = escape(json.dumps({"vi": title_vi, "en": title_en}, ensure_ascii=False), quote=True)
     descs_attr = escape(json.dumps({"vi": desc_vi, "en": desc_en}, ensure_ascii=False), quote=True)
     vi_count = f"{total:,}".replace(",", ".")
     en_count = f"{total:,}"
+    hub_href = f"{prefix}en/hub/" if is_en else f"{prefix}hub/"
+    blog_href = f"{prefix}en/blog/" if is_en else f"{prefix}blog/"
+    home_catalog_href = f"{prefix}?lang=en#catalog" if is_en else f"{prefix}#catalog"
+    home_href = f"{prefix}?lang=en" if is_en else prefix
+    nav_label = "Navigation" if is_en else "Điều hướng"
+    main_extra = ' data-default-lang="en"' if is_en else ""
+    hreflang_tags = ""
+    if hreflang_pair:
+        vi_alt, en_alt = hreflang_pair
+        hreflang_tags = (
+            f'\n<link rel="alternate" hreflang="vi" href="{vi_alt}">'
+            f'\n<link rel="alternate" hreflang="en" href="{en_alt}">'
+            f'\n<link rel="alternate" hreflang="x-default" href="{vi_alt}">'
+        )
     schemas = "\n".join(
         f'<script type="application/ld+json">{json.dumps(item, ensure_ascii=False)}</script>'
         for item in json_ld_list
     )
     html = f'''<!doctype html>
-<html lang="vi" data-theme="light">
+<html lang="{lang}" data-theme="light">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{escape(title_vi)}</title>
-<meta name="description" content="{escape(desc_vi, quote=True)}">
+<title>{escape(active_title)}</title>
+<meta name="description" content="{escape(active_desc, quote=True)}">
 <meta name="robots" content="index, follow"><meta name="theme-color" content="#f3efea">
-<link rel="canonical" href="{canonical}">
+<link rel="canonical" href="{canonical}">{hreflang_tags}
 <link rel="icon" href="{prefix}assets/brand/vas-icon.png">
 <link rel="stylesheet" href="{prefix}catalog.css?v={versions["catalog.css"]}">
 <link rel="stylesheet" href="{prefix}blog/blog.css?v={versions["blog/blog.css"]}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Vie Agentic Skill">
-<meta property="og:title" content="{escape(title_vi.replace(" — VAS", ""), quote=True)}">
-<meta property="og:description" content="{escape(desc_vi, quote=True)}">
+<meta property="og:title" content="{escape(active_title.replace(" — VAS", ""), quote=True)}">
+<meta property="og:description" content="{escape(active_desc, quote=True)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{og_url}"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{escape(title_vi.replace(" — VAS", ""), quote=True)}">
-<meta name="twitter:description" content="{escape(desc_vi, quote=True)}">
+<meta name="twitter:title" content="{escape(active_title.replace(" — VAS", ""), quote=True)}">
+<meta name="twitter:description" content="{escape(active_desc, quote=True)}">
 <meta name="twitter:image" content="{og_url}">
 {schemas}
 <script src="{prefix}blog/blog.js?v={versions["blog/blog.js"]}" defer></script>
@@ -617,20 +769,22 @@ def _seo_page_shell(*, depth, route, title_vi, title_en, desc_vi, desc_en, og_pa
 <body>
 <a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
 <header class="site-header guide-header"><div class="shell header-inner">
-<a class="brand" href="{prefix}" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
-<nav class="guide-nav" aria-label="Điều hướng">
-<a class="guide-library-return" href="{prefix}#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">{vi_count}</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">{en_count}</span> skills</span></a>
-<a href="{prefix}hub/" data-guide-link><span data-language="vi">Chuyên đề</span><span data-language="en" hidden>Topic Hubs</span></a>
-<a href="{prefix}blog/" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+<a class="brand" href="{home_href}" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+<nav class="guide-nav" aria-label="{nav_label}">
+<a class="guide-library-return" href="{home_catalog_href}" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">{vi_count}</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">{en_count}</span> skills</span></a>
+<a href="{hub_href}" data-guide-link><span data-language="vi">Chuyên đề</span><span data-language="en" hidden>Topic Hubs</span></a>
+<a href="{blog_href}" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
 </nav>
 <div class="header-actions"><button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button><button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button></div>
 </div></header>
-<main id="guide-main" class="shell guide-main" tabindex="-1" data-page-titles='{titles_attr}' data-page-descriptions='{descs_attr}'>
+<main id="guide-main" class="shell guide-main" tabindex="-1"{main_extra} data-page-titles='{titles_attr}' data-page-descriptions='{descs_attr}'>
 {body_html}
 </main>
-<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Thư viện skill AI mã nguồn mở. Quy trình rõ ràng, không cần NPX.</span><span data-language="en" hidden>Open-source AI agent skills. Clear playbooks, zero NPX.</span></p><div><a href="{prefix}" data-home><span data-language="vi">Thư viện skill</span><span data-language="en" hidden>Skill library</span></a><a href="{prefix}hub/" data-guide-link><span data-language="vi">Chuyên đề</span><span data-language="en" hidden>Topic hubs</span></a><a href="{prefix}blog/" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Thư viện skill AI mã nguồn mở. Quy trình rõ ràng, không cần NPX.</span><span data-language="en" hidden>Open-source AI agent skills. Clear playbooks, zero NPX.</span></p><div><a href="{home_href}" data-home><span data-language="vi">Thư viện skill</span><span data-language="en" hidden>Skill library</span></a><a href="{hub_href}" data-guide-link><span data-language="vi">Chuyên đề</span><span data-language="en" hidden>Topic hubs</span></a><a href="{blog_href}" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
 </body></html>
 '''
+    if is_en:
+        html = _flip_html_language_to_en(html)
     return inject_web_analytics(html, analytics)
 
 
@@ -664,54 +818,27 @@ def generate_seo_pages(root, output, manifests, analytics):
     # Map skill_id -> matching domain hubs & blogs for internal cross-linking
     skill_to_hubs = {sid: [] for sid in flagship_ids}
     hub_routes = []
+    en_hub_routes = []
     hub_cards = []
+    en_hub_cards = []
 
-    # 2. Generate individual Hub pages
+    # 2. Generate individual Hub pages (both VI /hub/<slug>/ and EN /en/hub/<slug>/)
     for idx_num, hub in enumerate(SEO_HUBS, start=1):
         skills = _hub_skills(hub, index_list, by_id)
         if not skills:
             continue
         slug = hub["slug"]
         route = f"hub/{slug}/"
+        en_route = f"en/hub/{slug}/"
         hub_routes.append(route)
+        en_hub_routes.append(en_route)
+        hub_hreflang = (PRIMARY_ORIGIN + route, PRIMARY_ORIGIN + en_route)
         for s in skills:
             if s["id"] in skill_to_hubs and hub["kind"] == "domain":
                 skill_to_hubs[s["id"]].append(hub)
         og_path = hub["og"] if (output / hub["og"]).is_file() else default_og
         agent_param = hub.get("agent_key", "codex")
-        items_html = []
-        item_list_elements = []
-        for pos, s in enumerate(skills, start=1):
-            sid = s["id"]
-            desc = _clip(s.get("description", ""), 180)
-            cat = s.get("category", "general")
-            lic = s.get("license", "")
-            detail_href = f"../../skill/{quote(sid, safe='')}/" if sid in flagship_set else f"../../?lang=vi&amp;skill={quote(sid, safe='')}&amp;agent={agent_param}"
-            open_href = f"../../?lang=vi&amp;skill={quote(sid, safe='')}&amp;agent={agent_param}"
-            item_url = f"{PRIMARY_ORIGIN}skill/{quote(sid, safe='')}/" if sid in flagship_set else f"{PRIMARY_ORIGIN}?skill={quote(sid, safe='')}"
-            item_list_elements.append({"@type": "ListItem", "position": pos, "name": sid, "url": item_url})
-            badge = f"{cat} · {lic}" if lic else cat
-            items_html.append(
-                f'<article class="guide-list-item"><span class="guide-list-number">{pos:02d}</span><div>'
-                f'<p class="guide-eyebrow">{escape(badge)}</p>'
-                f'<h2><a href="{detail_href}">{escape(sid)}</a></h2>'
-                f'<p>{escape(desc)}</p>'
-                f'<a class="text-link" data-catalog-skill="{escape(sid, quote=True)}" href="{open_href}"><span data-language="vi">Mở runbook &amp; Copy Prompt →</span><span data-language="en" hidden>Open runbook &amp; Copy Prompt →</span></a>'
-                f'</div><code>./vas install {escape(sid)} --target {agent_param} --mode link</code></article>'
-            )
-
-        related_blogs_html = ""
         valid_blogs = [blog_meta[b] for b in hub.get("blogs", ()) if b in blog_meta]
-        if valid_blogs:
-            links = "".join(
-                f'<a href="../../blog/{b["slug"]}/" data-guide-link>{escape(b["title"])} →</a>'
-                for b in valid_blogs
-            )
-            related_blogs_html = (
-                '<section class="guide-related"><h2><span data-language="vi">Bài hướng dẫn thực chiến liên quan</span>'
-                '<span data-language="en" hidden>Related practical guides</span></h2>'
-                f'<div class="guide-related-links">{links}</div></section>'
-            )
 
         agent_cli_note = ""
         if hub["kind"] == "agent":
@@ -725,46 +852,102 @@ def generate_seo_pages(root, output, manifests, analytics):
 
         eyebrow_vi = "Chuyên đề theo AI Agent" if hub["kind"] == "agent" else "Chuyên đề kỹ năng"
         eyebrow_en = "Skills by AI Agent" if hub["kind"] == "agent" else "Domain Topic Hub"
-        body_html = (
-            f'<nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span>/</span>'
-            f'<a href="../" data-guide-link><span data-language="vi">Chuyên đề</span><span data-language="en" hidden>Topic Hubs</span></a><span>/</span>'
-            f'<span><span data-language="vi">{escape(hub["h1_vi"])}</span><span data-language="en" hidden>{escape(hub["h1_en"])}</span></span></nav>'
-            f'<section class="guide-heading"><p class="guide-eyebrow"><span data-language="vi">{eyebrow_vi} · {len(skills)} skill nổi bật</span><span data-language="en" hidden>{eyebrow_en} · {len(skills)} featured skills</span></p>'
-            f'<h1><span data-language="vi">{escape(hub["h1_vi"])}</span><span data-language="en" hidden>{escape(hub["h1_en"])}</span></h1>'
-            f'<p class="guide-index-intro"><span data-language="vi">{escape(hub["desc_vi"])}</span><span data-language="en" hidden>{escape(hub["desc_en"])}</span></p></section>'
-            f'{agent_cli_note}'
-            f'<div class="guide-list">{"".join(items_html)}</div>'
-            f'{related_blogs_html}'
-            f'<section class="guide-index-outro"><h2><span data-language="vi">Tìm kiếm toàn bộ {vi_total} skill trên VAS</span><span data-language="en" hidden>Search all {en_total} skills on VAS</span></h2>'
-            f'<a class="button primary" href="../../#catalog" data-home><span data-language="vi">Mở thư viện đầy đủ →</span><span data-language="en" hidden>Open full library →</span></a></section>'
-        )
-        json_ld = [
-            {
-                "@context": "https://schema.org",
-                "@type": "CollectionPage",
-                "name": hub["h1_vi"],
-                "description": hub["desc_vi"],
-                "url": PRIMARY_ORIGIN + route,
-                "inLanguage": ["vi-VN", "en"],
-                "mainEntity": {"@type": "ItemList", "numberOfItems": len(item_list_elements), "itemListElement": item_list_elements},
-            },
-            {
-                "@context": "https://schema.org",
-                "@type": "BreadcrumbList",
-                "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "Vie Agentic Skill", "item": PRIMARY_ORIGIN},
-                    {"@type": "ListItem", "position": 2, "name": "Chuyên đề", "item": f"{PRIMARY_ORIGIN}hub/"},
-                    {"@type": "ListItem", "position": 3, "name": hub["h1_vi"], "item": PRIMARY_ORIGIN + route},
-                ],
-            },
-        ]
-        page_path = output / "hub" / slug / "index.html"
-        page_path.parent.mkdir(parents=True, exist_ok=True)
-        page_path.write_text(_seo_page_shell(
-            depth=2, route=route, title_vi=hub["title_vi"], title_en=hub["title_en"],
-            desc_vi=hub["desc_vi"], desc_en=hub["desc_en"], og_path=og_path,
-            json_ld_list=json_ld, body_html=body_html, total=total, versions=versions, analytics=analytics,
-        ), encoding="utf-8")
+
+        for lang_code, cur_depth, cur_route, cur_out in (
+            ("vi", 2, route, output / "hub" / slug / "index.html"),
+            ("en", 3, en_route, output / "en" / "hub" / slug / "index.html"),
+        ):
+            root_rel = "../" * cur_depth
+            items_html = []
+            item_list_elements = []
+            for pos, s in enumerate(skills, start=1):
+                sid = s["id"]
+                desc = _clip(s.get("description", ""), 180)
+                cat = s.get("category", "general")
+                lic = s.get("license", "")
+                detail_href = (
+                    f"{root_rel}skill/{quote(sid, safe='')}/"
+                    if sid in flagship_set
+                    else f"{root_rel}?lang={lang_code}&amp;skill={quote(sid, safe='')}&amp;agent={agent_param}"
+                )
+                open_href = f"{root_rel}?lang={lang_code}&amp;skill={quote(sid, safe='')}&amp;agent={agent_param}"
+                item_url = f"{PRIMARY_ORIGIN}skill/{quote(sid, safe='')}/" if sid in flagship_set else f"{PRIMARY_ORIGIN}?skill={quote(sid, safe='')}"
+                item_list_elements.append({"@type": "ListItem", "position": pos, "name": sid, "url": item_url})
+                badge = f"{cat} · {lic}" if lic else cat
+                items_html.append(
+                    f'<article class="guide-list-item"><span class="guide-list-number">{pos:02d}</span><div>'
+                    f'<p class="guide-eyebrow">{escape(badge)}</p>'
+                    f'<h2><a href="{detail_href}">{escape(sid)}</a></h2>'
+                    f'<p>{escape(desc)}</p>'
+                    f'<a class="text-link" data-catalog-skill="{escape(sid, quote=True)}" href="{open_href}"><span data-language="vi">Mở runbook &amp; Copy Prompt →</span><span data-language="en" hidden>Open runbook &amp; Copy Prompt →</span></a>'
+                    f'</div><code>./vas install {escape(sid)} --target {agent_param} --mode link</code></article>'
+                )
+
+            related_blogs_html = ""
+            if valid_blogs:
+                blog_base = f"{root_rel}en/blog/" if lang_code == "en" else f"{root_rel}blog/"
+                links = "".join(
+                    f'<a href="{blog_base}{b["slug"]}/" data-guide-link>{escape(b["title_en"] if lang_code == "en" else b["title"])} →</a>'
+                    for b in valid_blogs
+                )
+                related_blogs_html = (
+                    '<section class="guide-related"><h2><span data-language="vi">Bài hướng dẫn thực chiến liên quan</span>'
+                    '<span data-language="en" hidden>Related practical guides</span></h2>'
+                    f'<div class="guide-related-links">{links}</div></section>'
+                )
+
+            home_link = f"{root_rel}?lang=en" if lang_code == "en" else root_rel
+            catalog_link = f"{root_rel}?lang=en#catalog" if lang_code == "en" else f"{root_rel}#catalog"
+            body_html = (
+                f'<nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="{home_link}" data-home>VAS</a><span>/</span>'
+                f'<a href="../" data-guide-link><span data-language="vi">Chuyên đề</span><span data-language="en" hidden>Topic Hubs</span></a><span>/</span>'
+                f'<span><span data-language="vi">{escape(hub["h1_vi"])}</span><span data-language="en" hidden>{escape(hub["h1_en"])}</span></span></nav>'
+                f'<section class="guide-heading"><p class="guide-eyebrow"><span data-language="vi">{eyebrow_vi} · {len(skills)} skill nổi bật</span><span data-language="en" hidden>{eyebrow_en} · {len(skills)} featured skills</span></p>'
+                f'<h1><span data-language="vi">{escape(hub["h1_vi"])}</span><span data-language="en" hidden>{escape(hub["h1_en"])}</span></h1>'
+                f'<p class="guide-index-intro"><span data-language="vi">{escape(hub["desc_vi"])}</span><span data-language="en" hidden>{escape(hub["desc_en"])}</span></p></section>'
+                f'{agent_cli_note}'
+                f'<div class="guide-list">{"".join(items_html)}</div>'
+                f'{related_blogs_html}'
+                f'<section class="guide-index-outro"><h2><span data-language="vi">Tìm kiếm toàn bộ {vi_total} skill trên VAS</span><span data-language="en" hidden>Search all {en_total} skills on VAS</span></h2>'
+                f'<a class="button primary" href="{catalog_link}" data-home><span data-language="vi">Mở thư viện đầy đủ →</span><span data-language="en" hidden>Open full library →</span></a></section>'
+            )
+            json_ld = [
+                {
+                    "@context": "https://schema.org",
+                    "@type": "CollectionPage",
+                    "name": hub["h1_en"] if lang_code == "en" else hub["h1_vi"],
+                    "description": hub["desc_en"] if lang_code == "en" else hub["desc_vi"],
+                    "url": PRIMARY_ORIGIN + cur_route,
+                    "inLanguage": "en" if lang_code == "en" else "vi-VN",
+                    "mainEntity": {"@type": "ItemList", "numberOfItems": len(item_list_elements), "itemListElement": item_list_elements},
+                },
+                {
+                    "@context": "https://schema.org",
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": 1, "name": "Vie Agentic Skill", "item": PRIMARY_ORIGIN},
+                        {
+                            "@type": "ListItem",
+                            "position": 2,
+                            "name": "Topic Hubs" if lang_code == "en" else "Chuyên đề",
+                            "item": f"{PRIMARY_ORIGIN}{'en/hub/' if lang_code == 'en' else 'hub/'}",
+                        },
+                        {
+                            "@type": "ListItem",
+                            "position": 3,
+                            "name": hub["h1_en"] if lang_code == "en" else hub["h1_vi"],
+                            "item": PRIMARY_ORIGIN + cur_route,
+                        },
+                    ],
+                },
+            ]
+            cur_out.parent.mkdir(parents=True, exist_ok=True)
+            cur_out.write_text(_seo_page_shell(
+                depth=cur_depth, route=cur_route, title_vi=hub["title_vi"], title_en=hub["title_en"],
+                desc_vi=hub["desc_vi"], desc_en=hub["desc_en"], og_path=og_path,
+                json_ld_list=json_ld, body_html=body_html, total=total, versions=versions,
+                analytics=analytics, lang=lang_code, hreflang_pair=hub_hreflang,
+            ), encoding="utf-8")
 
         hub_cards.append(
             f'<article class="guide-list-item"><span class="guide-list-number">{idx_num:02d}</span><div>'
@@ -774,46 +957,98 @@ def generate_seo_pages(root, output, manifests, analytics):
             f'<a class="text-link" href="./{slug}/" data-guide-link><span data-language="vi">Xem {len(skills)} skill chọn lọc →</span><span data-language="en" hidden>Explore {len(skills)} curated skills →</span></a>'
             f'</div><code>/hub/{slug}/</code></article>'
         )
+        en_hub_cards.append(
+            f'<article class="guide-list-item"><span class="guide-list-number">{idx_num:02d}</span><div>'
+            f'<p class="guide-eyebrow"><span data-language="vi">{eyebrow_vi}</span><span data-language="en" hidden>{eyebrow_en}</span></p>'
+            f'<h2><a href="./{slug}/" data-guide-link><span data-language="vi">{escape(hub["h1_vi"])}</span><span data-language="en" hidden>{escape(hub["h1_en"])}</span></a></h2>'
+            f'<p><span data-language="vi">{escape(hub["desc_vi"])}</span><span data-language="en" hidden>{escape(hub["desc_en"])}</span></p>'
+            f'<a class="text-link" href="./{slug}/" data-guide-link><span data-language="vi">Xem {len(skills)} skill chọn lọc →</span><span data-language="en" hidden>Explore {len(skills)} curated skills →</span></a>'
+            f'</div><code>/en/hub/{slug}/</code></article>'
+        )
 
-    # 3. Generate /hub/index.html
-    hub_index_body = (
-        '<section class="guide-index"><p class="guide-eyebrow"><span data-language="vi">Danh mục chuyên đề &amp; AI Agent</span><span data-language="en" hidden>Topic &amp; Agent Hubs</span></p>'
-        '<h1><span data-language="vi">Khám phá AI Agent Skills theo Chuyên môn &amp; Công cụ</span><span data-language="en" hidden>Explore AI Agent Skills by Domain &amp; Agent</span></h1>'
-        f'<p class="guide-index-intro"><span data-language="vi">16 trang chuyên đề tổng hợp các nhóm kỹ năng quan trọng nhất từ kho {vi_total} skill của Vie Agentic Skill, kèm hướng dẫn cài đặt chuẩn cho Claude Code, Cursor, Codex, Antigravity, Windsurf và Cline.</span>'
-        f'<span data-language="en" hidden>16 curated topic and agent hubs indexing the most practical workflows from Vie Agentic Skill’s {en_total}-skill catalog for Claude Code, Cursor, Codex, Antigravity, Windsurf and Cline.</span></p></section>'
-        f'<div class="guide-list">{"".join(hub_cards)}</div>'
-        '<section class="guide-index-outro"><h2><span data-language="vi">Cần tìm kiếm nhanh toàn bộ kho skill?</span><span data-language="en" hidden>Need full-catalog instant search?</span></h2>'
-        '<a class="button primary" href="../#catalog" data-home><span data-language="vi">Về thư viện skill →</span><span data-language="en" hidden>Browse the skill library →</span></a></section>'
-    )
-    hub_index_json = [
-        {
-            "@context": "https://schema.org",
-            "@type": "CollectionPage",
-            "name": "Danh mục chuyên đề AI Agent Skills — Vie Agentic Skill",
-            "description": "Khám phá 16 trang chuyên đề AI Agent Skills theo lĩnh vực (UI/UX, Video, QA, AI/ML, DevOps, Security, SEO, Blender 3D) và theo từng AI Agent.",
-            "url": f"{PRIMARY_ORIGIN}hub/",
-            "inLanguage": ["vi-VN", "en"],
-        },
-        {
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-                {"@type": "ListItem", "position": 1, "name": "Vie Agentic Skill", "item": PRIMARY_ORIGIN},
-                {"@type": "ListItem", "position": 2, "name": "Chuyên đề", "item": f"{PRIMARY_ORIGIN}hub/"},
-            ],
-        },
-    ]
-    hub_index_path = output / "hub/index.html"
-    hub_index_path.parent.mkdir(parents=True, exist_ok=True)
-    hub_index_path.write_text(_seo_page_shell(
-        depth=1, route="hub/",
-        title_vi="Chuyên đề AI Agent Skills theo Lĩnh vực & Agent — VAS",
-        title_en="AI Agent Skills Topic & Agent Hubs — VAS",
-        desc_vi="Khám phá 16 chuyên đề AI Agent Skills chuẩn hóa: UI/UX, Video AI, Playwright QA, LLM, DevOps, Bảo mật, SEO/AEO, Blender 3D và hướng dẫn cho từng Agent.",
-        desc_en="Browse 16 curated AI Agent Skill hubs across UI/UX, Video AI, Playwright QA, LLM, DevOps, Security, SEO/AEO, Blender 3D and top AI coding agents.",
-        og_path=default_og, json_ld_list=hub_index_json, body_html=hub_index_body,
-        total=total, versions=versions, analytics=analytics,
-    ), encoding="utf-8")
+    # 3. Generate /hub/index.html and /en/hub/index.html
+    hub_index_hreflang = (f"{PRIMARY_ORIGIN}hub/", f"{PRIMARY_ORIGIN}en/hub/")
+    for lang_code, cur_depth, cur_route, cur_out, cards, cat_href in (
+        ("vi", 1, "hub/", output / "hub/index.html", hub_cards, "../#catalog"),
+        ("en", 2, "en/hub/", output / "en/hub/index.html", en_hub_cards, "../../?lang=en#catalog"),
+    ):
+        hub_index_body = (
+            '<section class="guide-index"><p class="guide-eyebrow"><span data-language="vi">Danh mục chuyên đề &amp; AI Agent</span><span data-language="en" hidden>Topic &amp; Agent Hubs</span></p>'
+            '<h1><span data-language="vi">Khám phá AI Agent Skills theo Chuyên môn &amp; Công cụ</span><span data-language="en" hidden>Explore AI Agent Skills by Domain &amp; Agent</span></h1>'
+            f'<p class="guide-index-intro"><span data-language="vi">16 trang chuyên đề tổng hợp các nhóm kỹ năng quan trọng nhất từ kho {vi_total} skill của Vie Agentic Skill, kèm hướng dẫn cài đặt chuẩn cho Claude Code, Cursor, Codex, Antigravity, Windsurf và Cline.</span>'
+            f'<span data-language="en" hidden>16 curated topic and agent hubs indexing the most practical workflows from Vie Agentic Skill’s {en_total}-skill catalog for Claude Code, Cursor, Codex, Antigravity, Windsurf and Cline.</span></p></section>'
+            f'<div class="guide-list">{"".join(cards)}</div>'
+            '<section class="guide-index-outro"><h2><span data-language="vi">Cần tìm kiếm nhanh toàn bộ kho skill?</span><span data-language="en" hidden>Need full-catalog instant search?</span></h2>'
+            f'<a class="button primary" href="{cat_href}" data-home><span data-language="vi">Về thư viện skill →</span><span data-language="en" hidden>Browse the skill library →</span></a></section>'
+        )
+        hub_index_json = [
+            {
+                "@context": "https://schema.org",
+                "@type": "CollectionPage",
+                "name": "AI Agent Skills Topic & Agent Hubs — Vie Agentic Skill" if lang_code == "en" else "Danh mục chuyên đề AI Agent Skills — Vie Agentic Skill",
+                "description": (
+                    "Browse 16 curated AI Agent Skill hubs across UI/UX, Video AI, Playwright QA, LLM, DevOps, Security, SEO/AEO, Blender 3D and top AI coding agents."
+                    if lang_code == "en"
+                    else "Khám phá 16 trang chuyên đề AI Agent Skills theo lĩnh vực (UI/UX, Video, QA, AI/ML, DevOps, Security, SEO, Blender 3D) và theo từng AI Agent."
+                ),
+                "url": PRIMARY_ORIGIN + cur_route,
+                "inLanguage": "en" if lang_code == "en" else "vi-VN",
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Vie Agentic Skill", "item": PRIMARY_ORIGIN},
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Topic Hubs" if lang_code == "en" else "Chuyên đề",
+                        "item": PRIMARY_ORIGIN + cur_route,
+                    },
+                ],
+            },
+        ]
+        cur_out.parent.mkdir(parents=True, exist_ok=True)
+        cur_out.write_text(_seo_page_shell(
+            depth=cur_depth, route=cur_route,
+            title_vi="Chuyên đề AI Agent Skills theo Lĩnh vực & Agent — VAS",
+            title_en="AI Agent Skills Topic & Agent Hubs — VAS",
+            desc_vi="Khám phá 16 chuyên đề AI Agent Skills chuẩn hóa: UI/UX, Video AI, Playwright QA, LLM, DevOps, Bảo mật, SEO/AEO, Blender 3D và hướng dẫn cho từng Agent.",
+            desc_en="Browse 16 curated AI Agent Skill hubs across UI/UX, Video AI, Playwright QA, LLM, DevOps, Security, SEO/AEO, Blender 3D and top AI coding agents.",
+            og_path=default_og, json_ld_list=hub_index_json, body_html=hub_index_body,
+            total=total, versions=versions, analytics=analytics, lang=lang_code, hreflang_pair=hub_index_hreflang,
+        ), encoding="utf-8")
+
+    # 3b. Generate static English Blog pages (/en/blog/ + /en/blog/<slug>/) and inject bidirectional hreflang on VI blog pages
+    en_blog_routes = []
+    blog_index_file = output / "blog/index.html"
+    if blog_index_file.is_file():
+        vi_src = blog_index_file.read_text(encoding="utf-8")
+        en_html = _build_english_blog_html(vi_src, slug=None)
+        if en_html:
+            blog_index_file.write_text(
+                _inject_hreflang(vi_src, f"{PRIMARY_ORIGIN}blog/", f"{PRIMARY_ORIGIN}en/blog/"),
+                encoding="utf-8",
+            )
+            en_idx = output / "en/blog/index.html"
+            en_idx.parent.mkdir(parents=True, exist_ok=True)
+            en_idx.write_text(en_html, encoding="utf-8")
+            en_blog_routes.append(("en/blog/", today))
+    for slug, info in sorted(blog_meta.items()):
+        vi_article = output / "blog" / slug / "index.html"
+        if not vi_article.is_file():
+            continue
+        vi_src = vi_article.read_text(encoding="utf-8")
+        en_html = _build_english_blog_html(vi_src, slug=slug)
+        if en_html:
+            vi_article.write_text(
+                _inject_hreflang(vi_src, f"{PRIMARY_ORIGIN}blog/{slug}/", f"{PRIMARY_ORIGIN}en/blog/{slug}/"),
+                encoding="utf-8",
+            )
+            en_article = output / "en/blog" / slug / "index.html"
+            en_article.parent.mkdir(parents=True, exist_ok=True)
+            en_article.write_text(en_html, encoding="utf-8")
+            en_blog_routes.append((f"en/blog/{slug}/", info["lastmod"] or today))
 
     # 4. Generate Top Flagship Static Skill Pages (/skill/<id>/index.html)
     skill_routes = []
@@ -921,32 +1156,39 @@ def generate_seo_pages(root, output, manifests, analytics):
         f"- Primary Website: {PRIMARY_ORIGIN}",
         f"- GitHub Repository: https://github.com/{REPOSITORY}",
         f"- Sitemap: {PRIMARY_ORIGIN}sitemap.xml",
-        f"- Topic & Agent Hubs: {PRIMARY_ORIGIN}hub/",
-        f"- Blog & Practical Guides: {PRIMARY_ORIGIN}blog/",
+        f"- Topic & Agent Hubs (EN): {PRIMARY_ORIGIN}en/hub/",
+        f"- Topic & Agent Hubs (VI): {PRIMARY_ORIGIN}hub/",
+        f"- Practical Guides (EN): {PRIMARY_ORIGIN}en/blog/",
+        f"- Practical Guides (VI): {PRIMARY_ORIGIN}blog/",
         "",
-        "## Topic & Agent Hubs",
+        "## Topic & Agent Hubs (English)",
         "",
     ]
     for hub in SEO_HUBS:
-        if f"hub/{hub['slug']}/" in hub_routes:
-            llms_lines.append(f"- [{hub['h1_en']}]({PRIMARY_ORIGIN}hub/{hub['slug']}/): {hub['desc_en']}")
+        if f"en/hub/{hub['slug']}/" in en_hub_routes:
+            llms_lines.append(f"- [{hub['h1_en']}]({PRIMARY_ORIGIN}en/hub/{hub['slug']}/): {hub['desc_en']}")
     llms_lines.extend(["", "## Flagship Skills", ""])
     for sid in flagship_ids[:50]:
         llms_lines.append(f"- [{sid}]({PRIMARY_ORIGIN}skill/{sid}/): {_clip(by_id[sid].get('description', ''), 140)}")
-    llms_lines.extend(["", "## Practical Guides (Vietnamese & English)", ""])
+    llms_lines.extend(["", "## Practical Guides (English)", ""])
     for slug, info in sorted(blog_meta.items()):
-        llms_lines.append(f"- [{info['title']}]({PRIMARY_ORIGIN}blog/{slug}/)")
+        llms_lines.append(f"- [{info['title_en']}]({PRIMARY_ORIGIN}en/blog/{slug}/)")
     (output / "llms.txt").write_text("\n".join(llms_lines) + "\n", encoding="utf-8")
 
-    # 6. Build enriched _site/sitemap.xml with <lastmod> + hubs + flagship skills
+    # 6. Build enriched _site/sitemap.xml with <lastmod> + VI/EN blogs + VI/EN hubs + flagship skills
     sitemap_entries = [
         (PRIMARY_ORIGIN, today),
         (f"{PRIMARY_ORIGIN}blog/", today),
         (f"{PRIMARY_ORIGIN}hub/", today),
+        (f"{PRIMARY_ORIGIN}en/hub/", today),
     ]
     for slug, info in sorted(blog_meta.items()):
         sitemap_entries.append((f"{PRIMARY_ORIGIN}blog/{slug}/", info["lastmod"] or today))
+    for route, lastmod in en_blog_routes:
+        sitemap_entries.append((PRIMARY_ORIGIN + route, lastmod))
     for route in hub_routes:
+        sitemap_entries.append((PRIMARY_ORIGIN + route, today))
+    for route in en_hub_routes:
         sitemap_entries.append((PRIMARY_ORIGIN + route, today))
     for route in skill_routes:
         sitemap_entries.append((PRIMARY_ORIGIN + route, today))
