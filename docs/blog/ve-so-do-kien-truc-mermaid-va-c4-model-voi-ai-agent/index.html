@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Vẽ sơ đồ kiến trúc hệ thống và C4 Model chuẩn Mermaid bằng AI Agent — VAS</title>
-  <meta name="description" content="Hướng dẫn sử dụng AI agent để tạo sơ đồ kiến trúc phần mềm chuẩn Mermaid và C4 Model: sơ đồ ngữ cảnh (Context), vùng chứa (Container), thành phần (Component) và lưu đồ tuần tự (Sequence).">
+  <title>Vẽ sơ đồ kiến trúc Mermaid &amp; C4 Model bằng AI Agent — VAS</title>
+  <meta name="description" content="Hướng dẫn sử dụng AI agent để tạo sơ đồ kiến trúc phần mềm chuẩn Mermaid và C4 Model: sơ đồ ngữ cảnh (Context), vùng chứa (Container), thành phần.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#f3efea">
   <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/ve-so-do-kien-truc-mermaid-va-c4-model-voi-ai-agent/">
@@ -13,15 +13,15 @@
   <link rel="stylesheet" href="../blog.css">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Vie Agentic Skill">
-  <meta property="og:title" content="Vẽ sơ đồ kiến trúc hệ thống và C4 Model chuẩn Mermaid bằng AI Agent">
-  <meta property="og:description" content="Hướng dẫn sử dụng AI agent để tạo sơ đồ kiến trúc phần mềm chuẩn Mermaid và C4 Model: sơ đồ ngữ cảnh (Context), vùng chứa (Container), thành phần (Component) và lưu đồ tuần tự (Sequence).">
+  <meta property="og:title" content="Vẽ sơ đồ kiến trúc Mermaid &amp; C4 Model bằng AI Agent">
+  <meta property="og:description" content="Hướng dẫn sử dụng AI agent để tạo sơ đồ kiến trúc phần mềm chuẩn Mermaid và C4 Model: sơ đồ ngữ cảnh (Context), vùng chứa (Container), thành phần.">
   <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/ve-so-do-kien-truc-mermaid-va-c4-model-voi-ai-agent/">
-  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/social-preview.png">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/og/og-devops-cloud.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Vẽ sơ đồ kiến trúc hệ thống và C4 Model chuẩn Mermaid bằng AI Agent">
-  <meta name="twitter:description" content="Hướng dẫn sử dụng AI agent để tạo sơ đồ kiến trúc phần mềm chuẩn Mermaid và C4 Model: sơ đồ ngữ cảnh (Context), vùng chứa (Container), thành phần (Component) và lưu đồ tuần tự (Sequence).">
-  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/social-preview.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Vẽ sơ đồ kiến trúc hệ thống và C4 Model chuẩn Mermaid bằng AI Agent","description":"Hướng dẫn sử dụng AI agent để tạo sơ đồ kiến trúc phần mềm chuẩn Mermaid và C4 Model: sơ đồ ngữ cảnh (Context), vùng chứa (Container), thành phần (Component) và lưu đồ tuần tự (Sequence).","url":"https://vie-agentic-skills.vercel.app/blog/ve-so-do-kien-truc-mermaid-va-c4-model-voi-ai-agent/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/ve-so-do-kien-truc-mermaid-va-c4-model-voi-ai-agent/","inLanguage":["vi","en"],"datePublished":"2026-12-04","dateModified":"2026-12-04","author":{"@type":"Organization","name":"Vie Agentic Skill"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/social-preview.png"}</script>
+  <meta name="twitter:title" content="Vẽ sơ đồ kiến trúc Mermaid &amp; C4 Model bằng AI Agent">
+  <meta name="twitter:description" content="Hướng dẫn sử dụng AI agent để tạo sơ đồ kiến trúc phần mềm chuẩn Mermaid và C4 Model: sơ đồ ngữ cảnh (Context), vùng chứa (Container), thành phần.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/og/og-devops-cloud.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Vẽ sơ đồ kiến trúc hệ thống và C4 Model chuẩn Mermaid bằng AI Agent","description":"Hướng dẫn sử dụng AI agent để tạo sơ đồ kiến trúc phần mềm chuẩn Mermaid và C4 Model: sơ đồ ngữ cảnh (Context), vùng chứa (Container), thành phần (Component) và lưu đồ tuần tự (Sequence).","url":"https://vie-agentic-skills.vercel.app/blog/ve-so-do-kien-truc-mermaid-va-c4-model-voi-ai-agent/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/ve-so-do-kien-truc-mermaid-va-c4-model-voi-ai-agent/","inLanguage":["vi","en"],"datePublished":"2026-12-04","dateModified":"2026-12-04","author":{"@type":"Organization","name":"Vie Agentic Skill"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/og/og-devops-cloud.png"}</script>
   <script src="../blog.js" defer></script>
 </head>
 <body>
@@ -37,7 +37,7 @@
     <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
   </div>
 </div></header>
-<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1" data-page-titles='{"vi":"Vẽ sơ đồ kiến trúc hệ thống và C4 Model chuẩn Mermaid bằng AI Agent — VAS","en":"System Architecture Diagrams and C4 Modeling with Mermaid and AI Agents — VAS"}' data-page-descriptions='{"vi":"Hướng dẫn sử dụng AI agent để tạo sơ đồ kiến trúc phần mềm chuẩn Mermaid và C4 Model: sơ đồ ngữ cảnh (Context), vùng chứa (Container), thành phần (Component) và lưu đồ tuần tự (Sequence).","en":"Guide to generating software architecture diagrams via Mermaid and C4 modeling with AI agents: System Context, Container views, Component graphs, and Sequence flows."}'>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1" data-page-titles='{&quot;vi&quot;: &quot;Vẽ sơ đồ kiến trúc Mermaid &amp; C4 Model bằng AI Agent — VAS&quot;, &quot;en&quot;: &quot;System Architecture Diagrams and C4 Modeling with Mermaid and AI Agents — VAS&quot;}' data-page-descriptions='{&quot;vi&quot;: &quot;Hướng dẫn sử dụng AI agent để tạo sơ đồ kiến trúc phần mềm chuẩn Mermaid và C4 Model: sơ đồ ngữ cảnh (Context), vùng chứa (Container), thành phần.&quot;, &quot;en&quot;: &quot;Guide to generating software architecture diagrams via Mermaid and C4 modeling with AI agents: System Context, Container views, Component graphs, and Sequence flows.&quot;}'>
   <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
   <header class="guide-heading">
     <p class="guide-eyebrow"><span data-language="vi">Kiến trúc phần mềm &amp; Sơ đồ</span><span data-language="en" hidden>Software Architecture &amp; Diagrams</span></p>

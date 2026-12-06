@@ -595,6 +595,53 @@ class PagesBuildTests(unittest.TestCase):
                 server.server_close()
                 worker.join(timeout=5)
 
+    def test_seo_hubs_flagship_skills_llms_and_sitemap_are_generated_for_full_catalog(self):
+        with patch.dict(os.environ, {"VERCEL": "1", "VERCEL_OBSERVABILITY_CLIENT_CONFIG": "{}"}):
+            output = PAGES.build(ROOT, revision=REVISION)
+        # 1. Homepage SEO schema upgrades
+        home = (output / "index.html").read_text(encoding="utf-8")
+        self.assertIn('hreflang="x-default"', home)
+        self.assertIn('"SearchAction"', home)
+        self.assertIn('"FAQPage"', home)
+        # 2. Topic & Agent Hub pages
+        hub_index = output / "hub/index.html"
+        self.assertTrue(hub_index.is_file())
+        hub_html = hub_index.read_text(encoding="utf-8")
+        self.assertIn('id="vas-web-analytics"', hub_html)
+        self.assertIn('"BreadcrumbList"', hub_html)
+        for slug in ("thiet-ke-ui-ux", "video-motion-ai", "claude-code", "cursor", "codex", "antigravity"):
+            page = output / "hub" / slug / "index.html"
+            self.assertTrue(page.is_file(), f"Missing hub page: {slug}")
+            content = page.read_text(encoding="utf-8")
+            self.assertIn(f'rel="canonical" href="https://vie-agentic-skills.vercel.app/hub/{slug}/"', content)
+            self.assertIn('"ItemList"', content)
+            self.assertIn('id="vas-web-analytics"', content)
+        # 3. Flagship static skill pages
+        for sid in ("refactoring-ui", "logo-design", "ai-search", "code-review", "webapp-testing"):
+            page = output / "skill" / sid / "index.html"
+            self.assertTrue(page.is_file(), f"Missing skill page: {sid}")
+            content = page.read_text(encoding="utf-8")
+            self.assertIn(f'rel="canonical" href="https://vie-agentic-skills.vercel.app/skill/{sid}/"', content)
+            self.assertIn('"SoftwareSourceCode"', content)
+            self.assertIn(f"./vas install {sid}", content)
+        # 4. AEO llms.txt & enriched sitemap.xml
+        llms = (output / "llms.txt").read_text(encoding="utf-8")
+        self.assertIn("# Vie Agentic Skill (VAS)", llms)
+        self.assertIn("https://vie-agentic-skills.vercel.app/hub/thiet-ke-ui-ux/", llms)
+        self.assertIn("https://vie-agentic-skills.vercel.app/skill/refactoring-ui/", llms)
+        sitemap = ET.parse(output / "sitemap.xml")
+        ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        locs = [n.text for n in sitemap.findall(".//sm:loc", ns)]
+        lastmods = [n.text for n in sitemap.findall(".//sm:lastmod", ns)]
+        self.assertEqual(len(locs), len(set(locs)), "Duplicate URLs in built sitemap.xml")
+        self.assertEqual(len(locs), len(lastmods), "Every URL in built sitemap.xml needs <lastmod>")
+        self.assertIn("https://vie-agentic-skills.vercel.app/hub/", locs)
+        self.assertIn("https://vie-agentic-skills.vercel.app/hub/claude-code/", locs)
+        self.assertIn("https://vie-agentic-skills.vercel.app/skill/refactoring-ui/", locs)
+        # 5. Blog BreadcrumbList injection on built artifact
+        sample_blog = (output / "blog/agent-skills-la-gi/index.html").read_text(encoding="utf-8")
+        self.assertIn('"BreadcrumbList"', sample_blog)
+
 
 if __name__ == "__main__":
     unittest.main()

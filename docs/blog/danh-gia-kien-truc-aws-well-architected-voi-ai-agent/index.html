@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Đánh giá kiến trúc AWS chuẩn Well-Architected Framework cùng AI Agent: Tối ưu chi phí và bảo mật — VAS</title>
-  <meta name="description" content="Hướng dẫn kiểm toán và rà soát kiến trúc hạ tầng AWS theo chuẩn 6 trụ cột Well-Architected Framework bằng AI agent: Phát hiện High Risk Issues (HRI), tối ưu hóa hóa đơn và bảo mật IAM.">
+  <title>Đánh giá kiến trúc AWS Well-Architected cùng AI Agent — VAS</title>
+  <meta name="description" content="Hướng dẫn kiểm toán và rà soát kiến trúc hạ tầng AWS theo chuẩn 6 trụ cột Well-Architected Framework bằng AI agent.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#f3efea">
   <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/danh-gia-kien-truc-aws-well-architected-voi-ai-agent/">
@@ -13,15 +13,15 @@
   <link rel="stylesheet" href="../blog.css">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Vie Agentic Skill">
-  <meta property="og:title" content="Đánh giá kiến trúc AWS chuẩn Well-Architected Framework cùng AI Agent: Tối ưu chi phí và bảo mật">
-  <meta property="og:description" content="Hướng dẫn kiểm toán và rà soát kiến trúc hạ tầng AWS theo chuẩn 6 trụ cột Well-Architected Framework bằng AI agent: Phát hiện High Risk Issues (HRI), tối ưu hóa hóa đơn và bảo mật IAM.">
+  <meta property="og:title" content="Đánh giá kiến trúc AWS Well-Architected cùng AI Agent">
+  <meta property="og:description" content="Hướng dẫn kiểm toán và rà soát kiến trúc hạ tầng AWS theo chuẩn 6 trụ cột Well-Architected Framework bằng AI agent.">
   <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/danh-gia-kien-truc-aws-well-architected-voi-ai-agent/">
-  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/social-preview.png">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/og/og-devops-cloud.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Đánh giá kiến trúc AWS chuẩn Well-Architected Framework cùng AI Agent: Tối ưu chi phí và bảo mật">
-  <meta name="twitter:description" content="Hướng dẫn kiểm toán và rà soát kiến trúc hạ tầng AWS theo chuẩn 6 trụ cột Well-Architected Framework bằng AI agent: Phát hiện High Risk Issues (HRI), tối ưu hóa hóa đơn và bảo mật IAM.">
-  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/social-preview.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Đánh giá kiến trúc AWS chuẩn Well-Architected Framework cùng AI Agent: Tối ưu chi phí và bảo mật","description":"Hướng dẫn kiểm toán và rà soát kiến trúc hạ tầng AWS theo chuẩn 6 trụ cột Well-Architected Framework bằng AI agent: Phát hiện High Risk Issues (HRI), tối ưu hóa hóa đơn và bảo mật IAM.","url":"https://vie-agentic-skills.vercel.app/blog/danh-gia-kien-truc-aws-well-architected-voi-ai-agent/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/danh-gia-kien-truc-aws-well-architected-voi-ai-agent/","inLanguage":["vi","en"],"datePublished":"2026-12-04","dateModified":"2026-12-04","author":{"@type":"Organization","name":"Vie Agentic Skill"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/social-preview.png"}</script>
+  <meta name="twitter:title" content="Đánh giá kiến trúc AWS Well-Architected cùng AI Agent">
+  <meta name="twitter:description" content="Hướng dẫn kiểm toán và rà soát kiến trúc hạ tầng AWS theo chuẩn 6 trụ cột Well-Architected Framework bằng AI agent.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/og/og-devops-cloud.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Đánh giá kiến trúc AWS chuẩn Well-Architected Framework cùng AI Agent: Tối ưu chi phí và bảo mật","description":"Hướng dẫn kiểm toán và rà soát kiến trúc hạ tầng AWS theo chuẩn 6 trụ cột Well-Architected Framework bằng AI agent: Phát hiện High Risk Issues (HRI), tối ưu hóa hóa đơn và bảo mật IAM.","url":"https://vie-agentic-skills.vercel.app/blog/danh-gia-kien-truc-aws-well-architected-voi-ai-agent/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/danh-gia-kien-truc-aws-well-architected-voi-ai-agent/","inLanguage":["vi","en"],"datePublished":"2026-12-04","dateModified":"2026-12-04","author":{"@type":"Organization","name":"Vie Agentic Skill"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/og/og-devops-cloud.png"}</script>
   <script src="../blog.js" defer></script>
 </head>
 <body>
@@ -37,7 +37,7 @@
     <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
   </div>
 </div></header>
-<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1" data-page-titles='{"vi":"Đánh giá kiến trúc AWS chuẩn Well-Architected Framework cùng AI Agent: Tối ưu chi phí và bảo mật — VAS","en":"AWS Well-Architected Framework Review with AI Agents: Cost and Security Optimization — VAS"}' data-page-descriptions='{"vi":"Hướng dẫn kiểm toán và rà soát kiến trúc hạ tầng AWS theo chuẩn 6 trụ cột Well-Architected Framework bằng AI agent: Phát hiện High Risk Issues (HRI), tối ưu hóa hóa đơn và bảo mật IAM.","en":"Guide to auditing AWS infrastructure against 6 Well-Architected Framework pillars using AI agents: uncover High Risk Issues (HRIs), optimize bills, and harden IAM security."}'>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1" data-page-titles='{&quot;vi&quot;: &quot;Đánh giá kiến trúc AWS Well-Architected cùng AI Agent — VAS&quot;, &quot;en&quot;: &quot;AWS Well-Architected Framework Review with AI Agents: Cost and Security Optimization — VAS&quot;}' data-page-descriptions='{&quot;vi&quot;: &quot;Hướng dẫn kiểm toán và rà soát kiến trúc hạ tầng AWS theo chuẩn 6 trụ cột Well-Architected Framework bằng AI agent.&quot;, &quot;en&quot;: &quot;Guide to auditing AWS infrastructure against 6 Well-Architected Framework pillars using AI agents: uncover High Risk Issues (HRIs), optimize bills, and harden IAM security.&quot;}'>
   <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
   <header class="guide-heading">
     <p class="guide-eyebrow"><span data-language="vi">Điện toán đám mây &amp; AWS</span><span data-language="en" hidden>Cloud Computing &amp; AWS</span></p>

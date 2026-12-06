@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Stage the Vercel website with content-versioned CSS and script URLs."""
 
+from datetime import datetime, timezone
 from hashlib import sha256
 from html import escape
 import json
@@ -14,8 +15,269 @@ from urllib.parse import quote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = "huytran1120/vie-agentic-skills"
+PRIMARY_ORIGIN = "https://vie-agentic-skills.vercel.app/"
 EXCLUDED = {"__pycache__", ".DS_Store"}
 PAGES_LIMIT_BYTES = 1_000_000_000
+
+SEO_HUBS = (
+    {
+        "slug": "thiet-ke-ui-ux",
+        "kind": "domain",
+        "og": "assets/og/og-ui-design.png",
+        "title_vi": "AI Agent Skills Thiết kế UI/UX & Frontend — VAS",
+        "title_en": "UI/UX & Frontend Design AI Agent Skills — VAS",
+        "h1_vi": "AI Agent Skills cho Thiết kế UI/UX & Frontend",
+        "h1_en": "AI Agent Skills for UI/UX & Frontend Design",
+        "desc_vi": "Tổng hợp skill thiết kế giao diện chuẩn chuyên nghiệp cho Claude Code, Cursor, Codex: Refactoring UI, Apple HIG, Logo SVG, Stitch và Micro-Interactions.",
+        "desc_en": "Curated UI/UX and design-system agent skills for Claude Code, Cursor and Codex: Refactoring UI, Apple HIG, SVG logo craft, Stitch and micro-interactions.",
+        "categories": {"design", "frontend", "web-development", "ui-ux", "mobile"},
+        "featured_ids": ("refactoring-ui", "apple-design", "logo-design", "make-interfaces-feel-better", "diagram-design", "frontend-design", "senior-frontend", "ui-ux-pro-max", "impeccable", "generate-design", "shadcn-ui", "extract-design-md", "taste-design", "animate", "choreograph", "gestures", "hairline-create", "anatomy", "anatomy-reveal", "motion-design"),
+        "blogs": ("top-ai-agent-skills-cho-thiet-ke-ui-ux-chuyen-nghiep", "thiet-ke-ui-ux-chuan-apple-hig-voi-ai-agent", "thiet-ke-ui-tu-prompt-den-code-voi-google-stitch", "thiet-ke-ui-voi-ai-10-repo-github"),
+    },
+    {
+        "slug": "video-motion-ai",
+        "kind": "domain",
+        "og": "assets/og/og-video-motion.png",
+        "title_vi": "AI Agent Skills Làm Video, Motion & Animation — VAS",
+        "title_en": "Video, Motion Graphics & Animation AI Skills — VAS",
+        "h1_vi": "AI Agent Skills cho Video, Motion Graphics & Animation",
+        "h1_en": "AI Agent Skills for Video, Motion Graphics & Animation",
+        "desc_vi": "Kho skill sản xuất video bằng code cho AI coding agents: Remotion, Manim 3b1b, Motion Prompt 192 hiệu ứng Canvas 2D, Video Shotcraft, FFmpeg và Anidoodle.",
+        "desc_en": "Code-first video and motion graphics skills for AI agents: Remotion, Manim, Motion Prompt Canvas 2D effects, Video Shotcraft, FFmpeg and Anidoodle.",
+        "categories": {"media", "video", "animation"},
+        "featured_ids": ("motion-prompt", "claude-awesome-video-creation", "video-shotcraft", "watch", "ffmpeg-skill", "manim-composer", "manimce-best-practices", "research-explainer", "anidoodle", "cinetic", "reanimate", "huashu-art-motion", "editonny", "stageshow", "animated-motion-diagram", "remotion-create", "remotion-render", "remotion-captions"),
+        "blogs": ("thu-vien-motion-prompt-192-hieu-ung-canvas-2d", "tao-video-voi-claude-code-remotion", "tao-video-khoa-hoc-manim-3b1b", "lam-video-quang-cao-san-pham-remotion-video-shotcraft", "de-ai-agent-xem-video", "xu-ly-video-va-am-thanh-tu-dong-voi-ffmpeg-va-ai"),
+    },
+    {
+        "slug": "kiem-thu-va-qa",
+        "kind": "domain",
+        "og": "assets/og/og-testing-security.png",
+        "title_vi": "AI Agent Skills Kiểm thử Web, Playwright & QA — VAS",
+        "title_en": "Web Testing, Playwright & QA AI Agent Skills — VAS",
+        "h1_vi": "AI Agent Skills cho Kiểm thử Web, Playwright & QA",
+        "h1_en": "AI Agent Skills for Web Testing, Playwright & QA",
+        "desc_vi": "Bộ quy trình kiểm thử tự động, Playwright E2E, debugging có hệ thống và đánh giá chất lượng AI Agent với SkillEvaluator.",
+        "desc_en": "Automated web testing, Playwright E2E workflows, systematic debugging and agent skill evaluation playbooks including NVIDIA SkillEvaluator.",
+        "categories": {"testing", "qa", "code-quality"},
+        "featured_ids": ("webapp-testing", "systematic-debugging", "skillevaluator", "code-review", "tdd-workflows-tdd-refactor", "playwright-skill"),
+        "blogs": ("kiem-thu-web-voi-playwright", "kiem-thu-dang-nhap-playwright", "debug-voi-ai-agent", "danh-gia-kiem-thu-agent-skill-skillevaluator", "kiem-thu-bao-mat-va-bo-nho-dai-han-cho-ai-agent"),
+    },
+    {
+        "slug": "ai-ml-va-llm",
+        "kind": "domain",
+        "og": "assets/og/og-agent-architecture.png",
+        "title_vi": "AI Agent Skills về AI, ML, LLM & Computer Vision — VAS",
+        "title_en": "AI, Machine Learning, LLM & Vision Skills — VAS",
+        "h1_vi": "AI Agent Skills cho AI, ML, LLM & Computer Vision",
+        "h1_en": "AI Agent Skills for AI, ML, LLM & Computer Vision",
+        "desc_vi": "Hơn 360 kỹ năng chuyên sâu về kiến trúc AI Agent, fine-tuning LLM (Unsloth, LoRA), Prompt Engineering, Computer Vision (YOLO, SAM) và đánh giá mô hình.",
+        "desc_en": "Over 360 specialized skills covering AI agent architecture, LLM fine-tuning (Unsloth, LoRA), prompt engineering and computer vision (YOLO, SAM).",
+        "categories": {"ai-ml", "agent-persona"},
+        "featured_ids": ("ai-agents-architect", "prompt-engineering", "socratic-tutor", "skillevaluator", "install-master-pack", "skillshare"),
+        "blogs": ("kien-truc-agent-harness-pi-opencode-hermes-openclaw", "kien-truc-agentic-ai-agent-skills", "fine-tuning-llm-unsloth-lora-voi-ai-agent", "thi-giac-may-tinh-computer-vision-yolo-segment-anything-voi-ai", "lam-chu-claude-api-prompt-engineering-tool-use"),
+    },
+    {
+        "slug": "phat-trien-phan-mem",
+        "kind": "domain",
+        "og": "assets/og/og-agent-architecture.png",
+        "title_vi": "AI Agent Skills Lập trình Phần mềm & Kiến trúc — VAS",
+        "title_en": "Software Development & Architecture AI Skills — VAS",
+        "h1_vi": "AI Agent Skills cho Lập trình Phần mềm & Kiến trúc",
+        "h1_en": "AI Agent Skills for Software Development & Architecture",
+        "desc_vi": "Hơn 320 runbook kỹ thuật cho lập trình viên: review PR, thiết kế kiến trúc C4/Mermaid, TypeScript, Python, Swift, Rust và đồng bộ skill đa công cụ.",
+        "desc_en": "Over 320 engineering runbooks for developers: PR reviews, C4/Mermaid architecture diagrams, TypeScript, Python, Swift, Rust and multi-tool skill sync.",
+        "categories": {"development", "engineering", "architecture", "backend"},
+        "featured_ids": ("code-review", "systematic-debugging", "diagram-design", "stack-diagram", "skillshare", "react-components", "react-native"),
+        "blogs": ("review-pull-request-bang-ai", "ve-so-do-kien-truc-mermaid-va-c4-model-voi-ai-agent", "dong-bo-va-chia-se-skill-agent-voi-skillshare", "tu-vibe-coder-den-agentic-engineer", "ghi-json-an-toan-nhieu-tien-trinh-python"),
+    },
+    {
+        "slug": "devops-va-cloud",
+        "kind": "domain",
+        "og": "assets/og/og-devops-cloud.png",
+        "title_vi": "AI Agent Skills DevOps, Docker, AWS & GCP — VAS",
+        "title_en": "DevOps, Docker, AWS & Google Cloud AI Skills — VAS",
+        "h1_vi": "AI Agent Skills cho DevOps, Docker, AWS & Cloud",
+        "h1_en": "AI Agent Skills for DevOps, Docker, AWS & Cloud",
+        "desc_vi": "Hơn 450 skill hạ tầng và vận hành chuẩn production: Docker, AWS Well-Architected, Google Cloud CLI, SSH máy headless, Homelab và tự host n8n.",
+        "desc_en": "Over 450 infrastructure and operations skills: production Docker, AWS Well-Architected reviews, Google Cloud CLI, headless SSH, homelab diagrams and n8n.",
+        "categories": {"devops", "cloud", "infrastructure", "automation"},
+        "featured_ids": ("docker-expert", "gcloud", "headless", "n8n-self-hosting", "stack-diagram", "bigquery-sql"),
+        "blogs": ("dong-goi-docker-chuan-production-voi-ai-agent", "danh-gia-kien-truc-aws-well-architected-voi-ai-agent", "van-hanh-google-cloud-an-toan-gcloud-cli", "thiet-lap-may-headless-qua-ssh-khong-lo-mat-khau", "trien-khai-n8n-docker-compose", "ve-so-do-mang-homelab-bang-ai-agent-tu-yaml-den-svg"),
+    },
+    {
+        "slug": "bao-mat-he-thong",
+        "kind": "domain",
+        "og": "assets/og/og-testing-security.png",
+        "title_vi": "AI Agent Skills Bảo mật Ứng dụng & Cloud Audit — VAS",
+        "title_en": "Application & Cloud Security Audit AI Skills — VAS",
+        "h1_vi": "AI Agent Skills cho Bảo mật Ứng dụng & Cloud Audit",
+        "h1_en": "AI Agent Skills for Application & Cloud Security Audits",
+        "desc_vi": "Hơn 300 skill rà soát lỗ hổng bảo mật, kiểm toán Cloudflare, quyền truy cập, xác thực và bảo vệ ứng dụng trước khi triển khai production.",
+        "desc_en": "Over 300 security audit skills covering Cloudflare hardening, access control, authentication review and pre-deployment vulnerability checks.",
+        "categories": {"security"},
+        "featured_ids": ("cloudflare-security-audit", "system-prompt-defense-audit", "webapp-testing", "code-review"),
+        "blogs": ("ra-soat-bao-mat-cloudflare-voi-ai-agent", "kiem-thu-bao-mat-va-bo-nho-dai-han-cho-ai-agent", "thiet-lap-may-headless-qua-ssh-khong-lo-mat-khau"),
+    },
+    {
+        "slug": "marketing-seo-aeo",
+        "kind": "domain",
+        "og": "assets/og/og-marketing-seo.png",
+        "title_vi": "AI Agent Skills Marketing, SEO & AI Search (AEO) — VAS",
+        "title_en": "Marketing, SEO & AI Search (AEO/GEO) AI Skills — VAS",
+        "h1_vi": "AI Agent Skills cho Marketing, SEO & AI Search (AEO/GEO)",
+        "h1_en": "AI Agent Skills for Marketing, SEO & AI Search (AEO/GEO)",
+        "desc_vi": "Hơn 500 skill tăng trưởng thực chiến: kiểm toán AI Search (AEO/GEO), đo lường Ads Incrementality, SEO Local, Direct Response Copy, Threads & App Store.",
+        "desc_en": "Over 500 performance marketing and growth skills: AI Search (AEO/GEO) audits, ads incrementality checks, local SEO, direct-response copy and App Store assets.",
+        "categories": {"marketing", "content", "seo", "business"},
+        "featured_ids": ("ai-search", "ads-incrementality-check", "seo-geo", "seo", "copywriting", "content-strategy", "direct-response-copy", "site-audit", "keyword-research", "landing-page", "local-seo-plan", "meta-ads", "competitive-intel", "positioning-angles", "store-screenshots", "brand-voice", "creative"),
+        "blogs": ("toi-uu-seo-va-ai-search", "quy-trinh-marketing-voi-ai", "trang-so-sanh-va-landing-page-seo", "thiet-ke-anh-app-store"),
+    },
+    {
+        "slug": "blender-va-do-hoa-3d",
+        "kind": "domain",
+        "og": "assets/og/og-video-motion.png",
+        "title_vi": "AI Agent Skills Blender 5.x, Three.js & GameDev 3D — VAS",
+        "title_en": "Blender 5.x, Three.js & 3D GameDev AI Skills — VAS",
+        "h1_vi": "AI Agent Skills cho Blender 5.x, Three.js & GameDev 3D",
+        "h1_en": "AI Agent Skills for Blender 5.x, Three.js & 3D GameDev",
+        "desc_vi": "Hơn 840 skill đồ họa 3D và làm game: 94 skill Blender Studio, 28 quy trình Blender 5.x bpy, Three.js/WebGL, shader, vật lý và sản xuất game.",
+        "desc_en": "Over 840 3D and game-development skills: 94 Blender Studio workflows, 28 Blender 5.x bpy scripts, Three.js/WebGL, shaders and game architecture.",
+        "categories": {"blender", "game-development"},
+        "featured_ids": ("teardown", "anatomy", "anatomy-reveal", "blender-video-editing", "3d-games", "web-game-architecture"),
+        "blogs": ("quy-trinh-motion-graphics-va-blender-5-bang-ai-agent", "phat-trien-game-va-do-hoa-3d-threejs-webgl-voi-ai", "minh-hoa-isometric-animation-phan-cung-anatomy", "kham-pha-glorious-agent-skills-3600-ky-nang-ai"),
+    },
+    {
+        "slug": "tai-lieu-va-du-lieu",
+        "kind": "domain",
+        "og": "assets/og/og-devops-cloud.png",
+        "title_vi": "AI Agent Skills Xử lý Tài liệu (PDF/DOCX) & Dữ liệu — VAS",
+        "title_en": "Document Processing (PDF/DOCX) & Data AI Skills — VAS",
+        "h1_vi": "AI Agent Skills cho Tài liệu (PDF/DOCX/XLSX) & Dữ liệu",
+        "h1_en": "AI Agent Skills for Documents (PDF/DOCX/XLSX) & Data",
+        "desc_vi": "Các runbook mã nguồn mở MIT xử lý PDF, Word, PowerPoint, Excel cùng tối ưu truy vấn BigQuery SQL và đường ống dữ liệu an toàn.",
+        "desc_en": "Open-source MIT runbooks for PDF, Word, PowerPoint and Excel automation plus BigQuery SQL optimization and reliable data pipelines.",
+        "categories": {"documents", "data", "database", "analytics"},
+        "featured_ids": ("pdf", "docx", "pptx", "xlsx", "bigquery-sql", "postgres-schema-design"),
+        "blogs": ("toi-uu-truy-van-bigquery-sql-voi-ai-agent", "10-anthropic-agent-skills-quan-trong-nhat", "ghi-json-an-toan-nhieu-tien-trinh-python"),
+    },
+    {
+        "slug": "claude-code",
+        "kind": "agent",
+        "agent_key": "claude",
+        "agent_dir": ".claude/skills",
+        "og": "assets/og/og-agent-architecture.png",
+        "title_vi": "AI Agent Skills cho Claude Code (.claude/skills) — VAS",
+        "title_en": "AI Agent Skills for Claude Code (.claude/skills) — VAS",
+        "h1_vi": "Thư viện Agent Skills cho Claude Code",
+        "h1_en": "Agent Skills Library for Claude Code",
+        "desc_vi": "Cài đặt hơn 5.700 skill chuẩn SKILL.md vào thư mục .claude/skills của Claude Code không cần NPX: sao chép prompt cài nhanh hoặc dùng ./vas CLI.",
+        "desc_en": "Install 5,700+ standard SKILL.md runbooks into Claude Code (.claude/skills) without NPX using Copy Agent Prompt or the Python 3 ./vas CLI.",
+        "featured_ids": ("code-review", "webapp-testing", "refactoring-ui", "apple-design", "logo-design", "claude-awesome-video-creation", "watch", "systematic-debugging", "ai-search", "skillshare", "diagram-design", "docker-expert", "pdf", "docx", "bigquery-sql", "cloudflare-security-audit"),
+        "blogs": ("cai-skill-cho-claude-code", "agent-skills-la-gi", "agent-khong-nhan-skill", "10-anthropic-agent-skills-quan-trong-nhat", "tao-video-voi-claude-code-remotion"),
+    },
+    {
+        "slug": "cursor",
+        "kind": "agent",
+        "agent_key": "cursor",
+        "agent_dir": ".cursor/skills",
+        "og": "assets/og/og-ui-design.png",
+        "title_vi": "AI Agent Skills cho Cursor IDE (.cursor/skills) — VAS",
+        "title_en": "AI Agent Skills for Cursor IDE (.cursor/skills) — VAS",
+        "h1_vi": "Thư viện Agent Skills cho Cursor IDE",
+        "h1_en": "Agent Skills Library for Cursor IDE",
+        "desc_vi": "Tăng sức mạnh Cursor với hơn 5.700 skill chuẩn hóa cho UI/UX, kiểm thử Playwright, review code, Docker và tối ưu SEO — cài trực tiếp vào .cursor/skills.",
+        "desc_en": "Extend Cursor IDE with 5,700+ structured skills for UI/UX, Playwright testing, code review, Docker and SEO installed cleanly into .cursor/skills.",
+        "featured_ids": ("refactoring-ui", "make-interfaces-feel-better", "frontend-design", "apple-design", "logo-design", "code-review", "webapp-testing", "systematic-debugging", "motion-prompt", "diagram-design", "install-master-pack", "skillshare", "shadcn-ui", "docker-expert", "ai-search", "cloudflare-security-audit"),
+        "blogs": ("agent-skills-la-gi", "top-ai-agent-skills-cho-thiet-ke-ui-ux-chuyen-nghiep", "thiet-ke-ui-voi-ai-10-repo-github", "review-pull-request-bang-ai", "kham-pha-glorious-agent-skills-3600-ky-nang-ai"),
+    },
+    {
+        "slug": "codex",
+        "kind": "agent",
+        "agent_key": "codex",
+        "agent_dir": ".codex/skills",
+        "og": "assets/og/og-agent-architecture.png",
+        "title_vi": "AI Agent Skills cho OpenAI Codex — VAS",
+        "title_en": "AI Agent Skills for OpenAI Codex — VAS",
+        "h1_vi": "Thư viện Agent Skills cho OpenAI Codex",
+        "h1_en": "Agent Skills Library for OpenAI Codex",
+        "desc_vi": "Cài và vận hành hàng nghìn skill SKILL.md cho OpenAI Codex: hỗ trợ cả .codex/skills lẫn thư mục dùng chung .agents/skills, không cần NPX.",
+        "desc_en": "Install and verify thousands of SKILL.md runbooks for OpenAI Codex across .codex/skills and shared .agents/skills directories with zero NPX.",
+        "featured_ids": ("code-review", "systematic-debugging", "webapp-testing", "refactoring-ui", "ai-agents-architect", "skillshare", "skillevaluator", "docker-expert", "bigquery-sql", "diagram-design", "pdf", "xlsx", "ai-search", "ads-incrementality-check", "cloudflare-security-audit", "motion-prompt"),
+        "blogs": ("cai-agent-skills-cho-codex", "agent-skills-la-gi", "agent-khong-nhan-skill", "agent-skills-mcp-agents-md", "kien-truc-agent-harness-pi-opencode-hermes-openclaw"),
+    },
+    {
+        "slug": "antigravity",
+        "kind": "agent",
+        "agent_key": "antigravity",
+        "agent_dir": ".agents/skills",
+        "og": "assets/og/og-agent-architecture.png",
+        "title_vi": "AI Agent Skills cho Google Antigravity (.agents/skills) — VAS",
+        "title_en": "AI Agent Skills for Google Antigravity (.agents/skills) — VAS",
+        "h1_vi": "Thư viện Agent Skills cho Google Antigravity",
+        "h1_en": "Agent Skills Library for Google Antigravity",
+        "desc_vi": "Nạp trực tiếp hơn 5.700 skill vào Google Antigravity thông qua thư mục chuẩn .agents/skills bằng Copy Agent Prompt hoặc ./vas install --target antigravity.",
+        "desc_en": "Load 5,700+ modular skills into Google Antigravity via the standard .agents/skills directory using Copy Agent Prompt or ./vas install --target antigravity.",
+        "featured_ids": ("refactoring-ui", "logo-design", "apple-design", "generate-design", "code-review", "webapp-testing", "motion-prompt", "claude-awesome-video-creation", "ai-search", "ads-incrementality-check", "diagram-design", "skillshare", "gcloud", "bigquery-sql", "docker-expert", "skillevaluator"),
+        "blogs": ("agent-skills-la-gi", "thiet-ke-ui-tu-prompt-den-code-voi-google-stitch", "kien-truc-agentic-ai-agent-skills", "tu-vibe-coder-den-agentic-engineer", "dong-bo-va-chia-se-skill-agent-voi-skillshare"),
+    },
+    {
+        "slug": "windsurf",
+        "kind": "agent",
+        "agent_key": "windsurf",
+        "agent_dir": ".windsurf/skills",
+        "og": "assets/og/og-agent-architecture.png",
+        "title_vi": "AI Agent Skills cho Windsurf (.windsurf/skills) — VAS",
+        "title_en": "AI Agent Skills for Windsurf (.windsurf/skills) — VAS",
+        "h1_vi": "Thư viện Agent Skills cho Windsurf",
+        "h1_en": "Agent Skills Library for Windsurf",
+        "desc_vi": "Cài bộ kỹ năng mở SKILL.md vào Windsurf (.windsurf/skills): lập trình frontend/backend, kiểm thử, DevOps, bảo mật và thiết kế hệ thống.",
+        "desc_en": "Install open SKILL.md playbooks into Windsurf (.windsurf/skills) for frontend, backend, testing, DevOps, security and architecture workflows.",
+        "featured_ids": ("code-review", "refactoring-ui", "frontend-design", "webapp-testing", "systematic-debugging", "docker-expert", "diagram-design", "skillshare", "apple-design", "logo-design", "ai-search", "pdf"),
+        "blogs": ("agent-skills-la-gi", "agent-khong-nhan-skill", "dong-bo-va-chia-se-skill-agent-voi-skillshare", "review-pull-request-bang-ai"),
+    },
+    {
+        "slug": "cline",
+        "kind": "agent",
+        "agent_key": "cline",
+        "agent_dir": ".cline/skills",
+        "og": "assets/og/og-agent-architecture.png",
+        "title_vi": "AI Agent Skills cho Cline (.cline/skills) — VAS",
+        "title_en": "AI Agent Skills for Cline (.cline/skills) — VAS",
+        "h1_vi": "Thư viện Agent Skills cho Cline",
+        "h1_en": "Agent Skills Library for Cline",
+        "desc_vi": "Tích hợp hơn 5.700 skill kỹ thuật vào Cline (.cline/skills) với chế độ nạp tiến triển, giữ ngữ cảnh gọn và không cần NPX.",
+        "desc_en": "Integrate 5,700+ technical skills into Cline (.cline/skills) with progressive disclosure, lean context and zero NPX dependencies.",
+        "featured_ids": ("code-review", "systematic-debugging", "webapp-testing", "refactoring-ui", "docker-expert", "cloudflare-security-audit", "diagram-design", "skillshare", "pdf", "xlsx", "ai-search", "bigquery-sql"),
+        "blogs": ("agent-skills-la-gi", "agent-skills-mcp-agents-md", "debug-voi-ai-agent", "dong-bo-va-chia-se-skill-agent-voi-skillshare"),
+    },
+)
+
+FLAGSHIP_SKILL_IDS = (
+    "refactoring-ui", "logo-design", "apple-design", "make-interfaces-feel-better",
+    "diagram-design", "skillshare", "ai-search", "ads-incrementality-check",
+    "frontend-design", "senior-frontend", "webapp-testing", "code-review",
+    "systematic-debugging", "pdf", "docx", "pptx", "xlsx",
+    "motion-prompt", "claude-awesome-video-creation", "video-shotcraft", "watch",
+    "skillevaluator", "generate-design", "shadcn-ui", "extract-design-md",
+    "manage-design-system", "taste-design", "code-to-design", "react-components",
+    "react-native", "anatomy", "anatomy-reveal", "motion-design",
+    "hairline-create", "hairline-adopt", "ffmpeg-skill", "docker-expert",
+    "bigquery-sql", "cloudflare-security-audit", "n8n-self-hosting", "socratic-tutor",
+    "stack-diagram", "animated-motion-diagram", "install-master-pack", "ai-agents-architect",
+    "prompt-engineering", "ui-ux-pro-max", "impeccable", "animate", "choreograph",
+    "gestures", "manim-composer", "manimce-best-practices", "research-explainer",
+    "anidoodle", "cinetic", "reanimate", "huashu-art-motion", "editonny",
+    "teardown", "stageshow", "store-screenshots", "headless", "gcloud",
+    "seo", "seo-geo", "seo-competitor-pages", "seo-aeo-landing-page-writer",
+    "copywriting", "content-strategy", "brand-voice", "creative",
+    "direct-response-copy", "site-audit", "keyword-research", "landing-page",
+    "local-seo-plan", "meta-ads", "competitive-intel", "positioning-angles",
+    "email-sequences", "long-form-article", "service-area-pages", "speed-to-lead",
+    "performance-review", "first-screen-check", "google-ads-tracking", "google-business-profile",
+    "remotion-create", "remotion-render", "remotion-captions", "blender-video-editing",
+    "postgres-schema-design", "system-prompt-defense-audit", "3d-games", "web-game-architecture",
+    "tdd-workflows-tdd-refactor", "playwright-skill", "threads-growth", "hook-writer",
+)
 
 
 def web_analytics_snippet(root):
@@ -224,6 +486,484 @@ def render_catalog_counts(source, total):
                   lambda match: match[1] + counts[match[2]] + match[3], source)
 
 
+def _clip(text, limit=155):
+    cleaned = re.sub(r"\s+", " ", (text or "").strip())
+    if len(cleaned) <= limit:
+        return cleaned
+    return cleaned[: limit - 1].rsplit(" ", 1)[0].rstrip(".,;:- ") + "…"
+
+
+def _skill_headings_and_intro(skill_md_path):
+    if not skill_md_path.is_file():
+        return [], ""
+    raw = skill_md_path.read_text(encoding="utf-8", errors="ignore")
+    body = re.sub(r"^---\s*\n.*?\n---\s*\n?", "", raw, count=1, flags=re.S)
+    headings = []
+    intro_lines = []
+    in_code = False
+    for line in body.splitlines():
+        s = line.strip()
+        if s.startswith("```"):
+            in_code = not in_code
+            continue
+        if in_code:
+            continue
+        m = re.match(r"^#{2,3}\s+(.+)$", s)
+        if m:
+            clean_h = re.sub(r"[`*_]", "", m.group(1)).strip()
+            if clean_h and len(headings) < 10:
+                headings.append(clean_h)
+            continue
+        if not intro_lines and s and not s.startswith(("#", "|", "-", "*", ">", "<")):
+            clean_p = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", s)
+            clean_p = re.sub(r"(\*\*|__)(.*?)\1", r"\2", clean_p)
+            clean_p = re.sub(r"`([^`]+)`", r"\1", clean_p)
+            clean_p = re.sub(r"(?<!\w)\*([^*]+)\*(?!\w)", r"\1", clean_p)
+            if clean_p:
+                intro_lines.append(clean_p)
+    return headings, _clip(" ".join(intro_lines), 260)
+
+
+def _blog_index_metadata(output):
+    """Collect blog slugs, titles, and lastmod dates from built blog pages."""
+    entries = {}
+    blog_root = output / "blog"
+    if not blog_root.is_dir():
+        return entries
+    for page in sorted(blog_root.glob("*/index.html")):
+        slug = page.parent.name
+        txt = page.read_text(encoding="utf-8", errors="ignore")
+        tm = re.search(r"<title>(.*?)</title>", txt, re.S)
+        title = re.sub(r"\s+—\s+VAS$", "", tm.group(1).strip()) if tm else slug
+        dm = re.search(r'"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})"', txt) or re.search(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})"', txt)
+        lastmod = dm.group(1) if dm else None
+        entries[slug] = {"slug": slug, "title": title, "lastmod": lastmod}
+    return entries
+
+
+def _inject_blog_breadcrumb(source, slug, title):
+    if '"BreadcrumbList"' in source or len(re.findall(r"</head\s*>", source, flags=re.I)) != 1:
+        return source
+    schema = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Vie Agentic Skill", "item": PRIMARY_ORIGIN},
+            {"@type": "ListItem", "position": 2, "name": "Blog / Hướng dẫn", "item": f"{PRIMARY_ORIGIN}blog/"},
+            {"@type": "ListItem", "position": 3, "name": title, "item": f"{PRIMARY_ORIGIN}blog/{slug}/"},
+        ],
+    }
+    tag = f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>'
+    return re.sub(r"</head\s*>", lambda m: tag + "\n" + m.group(0), source, count=1, flags=re.I)
+
+
+def _hub_skills(hub, index_list, by_id):
+    selected = []
+    seen = set()
+    for sid in hub.get("featured_ids", ()):
+        if sid in by_id and sid not in seen:
+            selected.append(by_id[sid])
+            seen.add(sid)
+    if hub["kind"] == "domain":
+        cats = hub.get("categories", set())
+        for skill in index_list:
+            sid = skill["id"]
+            if sid in seen:
+                continue
+            if skill.get("category") in cats:
+                selected.append(skill)
+                seen.add(sid)
+                if len(selected) >= 36:
+                    break
+    return selected
+
+
+def _seo_page_shell(*, depth, route, title_vi, title_en, desc_vi, desc_en, og_path,
+                    json_ld_list, body_html, total, versions, analytics):
+    prefix = "../" * depth
+    canonical = PRIMARY_ORIGIN + route
+    og_url = PRIMARY_ORIGIN + og_path
+    titles_attr = escape(json.dumps({"vi": title_vi, "en": title_en}, ensure_ascii=False), quote=True)
+    descs_attr = escape(json.dumps({"vi": desc_vi, "en": desc_en}, ensure_ascii=False), quote=True)
+    vi_count = f"{total:,}".replace(",", ".")
+    en_count = f"{total:,}"
+    schemas = "\n".join(
+        f'<script type="application/ld+json">{json.dumps(item, ensure_ascii=False)}</script>'
+        for item in json_ld_list
+    )
+    html = f'''<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{escape(title_vi)}</title>
+<meta name="description" content="{escape(desc_vi, quote=True)}">
+<meta name="robots" content="index, follow"><meta name="theme-color" content="#f3efea">
+<link rel="canonical" href="{canonical}">
+<link rel="icon" href="{prefix}assets/brand/vas-icon.png">
+<link rel="stylesheet" href="{prefix}catalog.css?v={versions["catalog.css"]}">
+<link rel="stylesheet" href="{prefix}blog/blog.css?v={versions["blog/blog.css"]}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Vie Agentic Skill">
+<meta property="og:title" content="{escape(title_vi.replace(" — VAS", ""), quote=True)}">
+<meta property="og:description" content="{escape(desc_vi, quote=True)}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{og_url}"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{escape(title_vi.replace(" — VAS", ""), quote=True)}">
+<meta name="twitter:description" content="{escape(desc_vi, quote=True)}">
+<meta name="twitter:image" content="{og_url}">
+{schemas}
+<script src="{prefix}blog/blog.js?v={versions["blog/blog.js"]}" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+<a class="brand" href="{prefix}" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+<nav class="guide-nav" aria-label="Điều hướng">
+<a class="guide-library-return" href="{prefix}#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">{vi_count}</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">{en_count}</span> skills</span></a>
+<a href="{prefix}hub/" data-guide-link><span data-language="vi">Chuyên đề</span><span data-language="en" hidden>Topic Hubs</span></a>
+<a href="{prefix}blog/" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+</nav>
+<div class="header-actions"><button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button><button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button></div>
+</div></header>
+<main id="guide-main" class="shell guide-main" tabindex="-1" data-page-titles='{titles_attr}' data-page-descriptions='{descs_attr}'>
+{body_html}
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Thư viện skill AI mã nguồn mở. Quy trình rõ ràng, không cần NPX.</span><span data-language="en" hidden>Open-source AI agent skills. Clear playbooks, zero NPX.</span></p><div><a href="{prefix}" data-home><span data-language="vi">Thư viện skill</span><span data-language="en" hidden>Skill library</span></a><a href="{prefix}hub/" data-guide-link><span data-language="vi">Chuyên đề</span><span data-language="en" hidden>Topic hubs</span></a><a href="{prefix}blog/" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body></html>
+'''
+    return inject_web_analytics(html, analytics)
+
+
+def generate_seo_pages(root, output, manifests, analytics):
+    """Generate static Hub pages (/hub/), flagship Skill pages (/skill/), llms.txt, and sitemap.xml."""
+    index_list = json.loads((root / "skills_index.json").read_text(encoding="utf-8"))
+    by_id = {skill["id"]: skill for skill in index_list}
+    total = len(manifests)
+    vi_total = f"{total:,}".replace(",", ".")
+    en_total = f"{total:,}"
+    versions = {
+        rel: sha256((output / rel).read_bytes()).hexdigest()[:12]
+        for rel in ("catalog.css", "blog/blog.css", "blog/blog.js")
+        if (output / rel).is_file()
+    }
+    if len(versions) < 3:
+        return [], []
+    blog_meta = _blog_index_metadata(output)
+    default_og = "assets/social-preview.png"
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+    # 1. Pick flagship single-segment skill pages (strictly real IDs, safe paths)
+    flagship_ids = []
+    seen_flag = set()
+    for sid in FLAGSHIP_SKILL_IDS:
+        if sid in by_id and "/" not in sid and sid not in seen_flag:
+            flagship_ids.append(sid)
+            seen_flag.add(sid)
+    flagship_set = set(flagship_ids)
+
+    # Map skill_id -> matching domain hubs & blogs for internal cross-linking
+    skill_to_hubs = {sid: [] for sid in flagship_ids}
+    hub_routes = []
+    hub_cards = []
+
+    # 2. Generate individual Hub pages
+    for idx_num, hub in enumerate(SEO_HUBS, start=1):
+        skills = _hub_skills(hub, index_list, by_id)
+        if not skills:
+            continue
+        slug = hub["slug"]
+        route = f"hub/{slug}/"
+        hub_routes.append(route)
+        for s in skills:
+            if s["id"] in skill_to_hubs and hub["kind"] == "domain":
+                skill_to_hubs[s["id"]].append(hub)
+        og_path = hub["og"] if (output / hub["og"]).is_file() else default_og
+        agent_param = hub.get("agent_key", "codex")
+        items_html = []
+        item_list_elements = []
+        for pos, s in enumerate(skills, start=1):
+            sid = s["id"]
+            desc = _clip(s.get("description", ""), 180)
+            cat = s.get("category", "general")
+            lic = s.get("license", "")
+            detail_href = f"../../skill/{quote(sid, safe='')}/" if sid in flagship_set else f"../../?lang=vi&amp;skill={quote(sid, safe='')}&amp;agent={agent_param}"
+            open_href = f"../../?lang=vi&amp;skill={quote(sid, safe='')}&amp;agent={agent_param}"
+            item_url = f"{PRIMARY_ORIGIN}skill/{quote(sid, safe='')}/" if sid in flagship_set else f"{PRIMARY_ORIGIN}?skill={quote(sid, safe='')}"
+            item_list_elements.append({"@type": "ListItem", "position": pos, "name": sid, "url": item_url})
+            badge = f"{cat} · {lic}" if lic else cat
+            items_html.append(
+                f'<article class="guide-list-item"><span class="guide-list-number">{pos:02d}</span><div>'
+                f'<p class="guide-eyebrow">{escape(badge)}</p>'
+                f'<h2><a href="{detail_href}">{escape(sid)}</a></h2>'
+                f'<p>{escape(desc)}</p>'
+                f'<a class="text-link" data-catalog-skill="{escape(sid, quote=True)}" href="{open_href}"><span data-language="vi">Mở runbook &amp; Copy Prompt →</span><span data-language="en" hidden>Open runbook &amp; Copy Prompt →</span></a>'
+                f'</div><code>./vas install {escape(sid)} --target {agent_param} --mode link</code></article>'
+            )
+
+        related_blogs_html = ""
+        valid_blogs = [blog_meta[b] for b in hub.get("blogs", ()) if b in blog_meta]
+        if valid_blogs:
+            links = "".join(
+                f'<a href="../../blog/{b["slug"]}/" data-guide-link>{escape(b["title"])} →</a>'
+                for b in valid_blogs
+            )
+            related_blogs_html = (
+                '<section class="guide-related"><h2><span data-language="vi">Bài hướng dẫn thực chiến liên quan</span>'
+                '<span data-language="en" hidden>Related practical guides</span></h2>'
+                f'<div class="guide-related-links">{links}</div></section>'
+            )
+
+        agent_cli_note = ""
+        if hub["kind"] == "agent":
+            target = hub["agent_key"]
+            folder = hub["agent_dir"]
+            agent_cli_note = (
+                f'<div class="guide-prose"><p><span data-language="vi">Cài đặt chuẩn cho thư mục <code>{escape(folder)}</code> không cần NPX: chọn bất kỳ skill nào bên dưới để bấm <strong>Copy Agent Prompt</strong> hoặc chạy CLI:</span>'
+                f'<span data-language="en" hidden>Zero-NPX install into <code>{escape(folder)}</code>: open any skill below to use <strong>Copy Agent Prompt</strong> or run the Python 3 CLI:</span></p>'
+                f'<pre><code>./vas install &lt;skill-id&gt; --target {escape(target)} --mode link</code></pre></div>'
+            )
+
+        eyebrow_vi = "Chuyên đề theo AI Agent" if hub["kind"] == "agent" else "Chuyên đề kỹ năng"
+        eyebrow_en = "Skills by AI Agent" if hub["kind"] == "agent" else "Domain Topic Hub"
+        body_html = (
+            f'<nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span>/</span>'
+            f'<a href="../" data-guide-link><span data-language="vi">Chuyên đề</span><span data-language="en" hidden>Topic Hubs</span></a><span>/</span>'
+            f'<span><span data-language="vi">{escape(hub["h1_vi"])}</span><span data-language="en" hidden>{escape(hub["h1_en"])}</span></span></nav>'
+            f'<section class="guide-heading"><p class="guide-eyebrow"><span data-language="vi">{eyebrow_vi} · {len(skills)} skill nổi bật</span><span data-language="en" hidden>{eyebrow_en} · {len(skills)} featured skills</span></p>'
+            f'<h1><span data-language="vi">{escape(hub["h1_vi"])}</span><span data-language="en" hidden>{escape(hub["h1_en"])}</span></h1>'
+            f'<p class="guide-index-intro"><span data-language="vi">{escape(hub["desc_vi"])}</span><span data-language="en" hidden>{escape(hub["desc_en"])}</span></p></section>'
+            f'{agent_cli_note}'
+            f'<div class="guide-list">{"".join(items_html)}</div>'
+            f'{related_blogs_html}'
+            f'<section class="guide-index-outro"><h2><span data-language="vi">Tìm kiếm toàn bộ {vi_total} skill trên VAS</span><span data-language="en" hidden>Search all {en_total} skills on VAS</span></h2>'
+            f'<a class="button primary" href="../../#catalog" data-home><span data-language="vi">Mở thư viện đầy đủ →</span><span data-language="en" hidden>Open full library →</span></a></section>'
+        )
+        json_ld = [
+            {
+                "@context": "https://schema.org",
+                "@type": "CollectionPage",
+                "name": hub["h1_vi"],
+                "description": hub["desc_vi"],
+                "url": PRIMARY_ORIGIN + route,
+                "inLanguage": ["vi-VN", "en"],
+                "mainEntity": {"@type": "ItemList", "numberOfItems": len(item_list_elements), "itemListElement": item_list_elements},
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Vie Agentic Skill", "item": PRIMARY_ORIGIN},
+                    {"@type": "ListItem", "position": 2, "name": "Chuyên đề", "item": f"{PRIMARY_ORIGIN}hub/"},
+                    {"@type": "ListItem", "position": 3, "name": hub["h1_vi"], "item": PRIMARY_ORIGIN + route},
+                ],
+            },
+        ]
+        page_path = output / "hub" / slug / "index.html"
+        page_path.parent.mkdir(parents=True, exist_ok=True)
+        page_path.write_text(_seo_page_shell(
+            depth=2, route=route, title_vi=hub["title_vi"], title_en=hub["title_en"],
+            desc_vi=hub["desc_vi"], desc_en=hub["desc_en"], og_path=og_path,
+            json_ld_list=json_ld, body_html=body_html, total=total, versions=versions, analytics=analytics,
+        ), encoding="utf-8")
+
+        hub_cards.append(
+            f'<article class="guide-list-item"><span class="guide-list-number">{idx_num:02d}</span><div>'
+            f'<p class="guide-eyebrow"><span data-language="vi">{eyebrow_vi}</span><span data-language="en" hidden>{eyebrow_en}</span></p>'
+            f'<h2><a href="./{slug}/" data-guide-link><span data-language="vi">{escape(hub["h1_vi"])}</span><span data-language="en" hidden>{escape(hub["h1_en"])}</span></a></h2>'
+            f'<p><span data-language="vi">{escape(hub["desc_vi"])}</span><span data-language="en" hidden>{escape(hub["desc_en"])}</span></p>'
+            f'<a class="text-link" href="./{slug}/" data-guide-link><span data-language="vi">Xem {len(skills)} skill chọn lọc →</span><span data-language="en" hidden>Explore {len(skills)} curated skills →</span></a>'
+            f'</div><code>/hub/{slug}/</code></article>'
+        )
+
+    # 3. Generate /hub/index.html
+    hub_index_body = (
+        '<section class="guide-index"><p class="guide-eyebrow"><span data-language="vi">Danh mục chuyên đề &amp; AI Agent</span><span data-language="en" hidden>Topic &amp; Agent Hubs</span></p>'
+        '<h1><span data-language="vi">Khám phá AI Agent Skills theo Chuyên môn &amp; Công cụ</span><span data-language="en" hidden>Explore AI Agent Skills by Domain &amp; Agent</span></h1>'
+        f'<p class="guide-index-intro"><span data-language="vi">16 trang chuyên đề tổng hợp các nhóm kỹ năng quan trọng nhất từ kho {vi_total} skill của Vie Agentic Skill, kèm hướng dẫn cài đặt chuẩn cho Claude Code, Cursor, Codex, Antigravity, Windsurf và Cline.</span>'
+        f'<span data-language="en" hidden>16 curated topic and agent hubs indexing the most practical workflows from Vie Agentic Skill’s {en_total}-skill catalog for Claude Code, Cursor, Codex, Antigravity, Windsurf and Cline.</span></p></section>'
+        f'<div class="guide-list">{"".join(hub_cards)}</div>'
+        '<section class="guide-index-outro"><h2><span data-language="vi">Cần tìm kiếm nhanh toàn bộ kho skill?</span><span data-language="en" hidden>Need full-catalog instant search?</span></h2>'
+        '<a class="button primary" href="../#catalog" data-home><span data-language="vi">Về thư viện skill →</span><span data-language="en" hidden>Browse the skill library →</span></a></section>'
+    )
+    hub_index_json = [
+        {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": "Danh mục chuyên đề AI Agent Skills — Vie Agentic Skill",
+            "description": "Khám phá 16 trang chuyên đề AI Agent Skills theo lĩnh vực (UI/UX, Video, QA, AI/ML, DevOps, Security, SEO, Blender 3D) và theo từng AI Agent.",
+            "url": f"{PRIMARY_ORIGIN}hub/",
+            "inLanguage": ["vi-VN", "en"],
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Vie Agentic Skill", "item": PRIMARY_ORIGIN},
+                {"@type": "ListItem", "position": 2, "name": "Chuyên đề", "item": f"{PRIMARY_ORIGIN}hub/"},
+            ],
+        },
+    ]
+    hub_index_path = output / "hub/index.html"
+    hub_index_path.parent.mkdir(parents=True, exist_ok=True)
+    hub_index_path.write_text(_seo_page_shell(
+        depth=1, route="hub/",
+        title_vi="Chuyên đề AI Agent Skills theo Lĩnh vực & Agent — VAS",
+        title_en="AI Agent Skills Topic & Agent Hubs — VAS",
+        desc_vi="Khám phá 16 chuyên đề AI Agent Skills chuẩn hóa: UI/UX, Video AI, Playwright QA, LLM, DevOps, Bảo mật, SEO/AEO, Blender 3D và hướng dẫn cho từng Agent.",
+        desc_en="Browse 16 curated AI Agent Skill hubs across UI/UX, Video AI, Playwright QA, LLM, DevOps, Security, SEO/AEO, Blender 3D and top AI coding agents.",
+        og_path=default_og, json_ld_list=hub_index_json, body_html=hub_index_body,
+        total=total, versions=versions, analytics=analytics,
+    ), encoding="utf-8")
+
+    # 4. Generate Top Flagship Static Skill Pages (/skill/<id>/index.html)
+    skill_routes = []
+    for sid in flagship_ids:
+        skill = by_id[sid]
+        manifest = manifests[sid]
+        route = f"skill/{sid}/"
+        skill_routes.append(route)
+        cat = skill.get("category", "general")
+        author = skill.get("author") or "VAS Community"
+        lic = skill.get("license") or "See bundled LICENSE"
+        desc_raw = skill.get("description") or f"Agent skill {sid} runbook and workflow for AI coding agents."
+        desc_seo = _clip(desc_raw, 152)
+        headings, intro = _skill_headings_and_intro(root / skill["path"] / "SKILL.md")
+        file_count = len(manifest.get("files", []))
+        matched_hubs = skill_to_hubs.get(sid) or []
+        og_path = matched_hubs[0]["og"] if matched_hubs and (output / matched_hubs[0]["og"]).is_file() else default_og
+        title_vi = _clip(f"{sid} — AI Agent Skill ({cat}) — VAS", 64)
+        title_en = _clip(f"{sid} — AI Agent Skill ({cat}) — VAS", 64)
+
+        headings_html = ""
+        if headings:
+            lis = "".join(f"<li>{escape(h)}</li>" for h in headings)
+            headings_html = (
+                '<h2><span data-language="vi">Nội dung chính trong SKILL.md</span>'
+                '<span data-language="en" hidden>Inside SKILL.md</span></h2>'
+                f"<ul>{lis}</ul>"
+            )
+
+        related_hubs_html = ""
+        if matched_hubs:
+            hlinks = "".join(
+                f'<a href="../../hub/{h["slug"]}/" data-guide-link><span data-language="vi">{escape(h["h1_vi"])} →</span><span data-language="en" hidden>{escape(h["h1_en"])} →</span></a>'
+                for h in matched_hubs[:4]
+            )
+            related_hubs_html = (
+                '<section class="guide-related"><h2><span data-language="vi">Chuyên đề liên quan</span>'
+                '<span data-language="en" hidden>Related topic hubs</span></h2>'
+                f'<div class="guide-related-links">{hlinks}</div></section>'
+            )
+
+        open_url = f"../../?lang=vi&amp;skill={quote(sid, safe='')}&amp;agent=codex"
+        manifest_url = f"../../install-manifests/{quote(sid, safe='')}.json"
+        body_html = (
+            f'<nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span>/</span>'
+            f'<a href="../../hub/" data-guide-link><span data-language="vi">Chuyên đề</span><span data-language="en" hidden>Topic Hubs</span></a><span>/</span>'
+            f'<span>{escape(sid)}</span></nav>'
+            f'<header class="guide-heading"><p class="guide-eyebrow">{escape(cat)} · {escape(lic)} · {file_count} files</p>'
+            f'<h1>{escape(sid)}</h1>'
+            f'<p class="guide-byline"><span data-language="vi">Tác giả / Nguồn: {escape(author)} · Chuẩn SKILL.md cho Claude Code, Cursor, Codex, Antigravity</span>'
+            f'<span data-language="en" hidden>Author / Source: {escape(author)} · Standard SKILL.md for Claude Code, Cursor, Codex &amp; Antigravity</span></p></header>'
+            f'<div class="guide-layout"><article class="guide-prose">'
+            f'<p class="guide-lead">{escape(desc_raw)}</p>'
+            + (f'<p>{escape(intro)}</p>' if intro and intro not in desc_raw else "")
+            + f'{headings_html}'
+            f'<h2><span data-language="vi">Cài đặt nhanh bằng VAS CLI (Zero NPX)</span><span data-language="en" hidden>Quick install via VAS CLI (Zero NPX)</span></h2>'
+            f'<pre><code># Claude Code\n./vas install {escape(sid)} --target claude --mode link\n\n# Cursor\n./vas install {escape(sid)} --target cursor --mode link\n\n# OpenAI Codex / Google Antigravity\n./vas install {escape(sid)} --target antigravity --mode link</code></pre>'
+            f'<p><span data-language="vi">Muốn cài không cần clone repo? Mở runbook trực tiếp trên thư viện VAS để bấm <strong>Copy Agent Prompt</strong> (tự động kiểm tra SHA-256 theo <a href="{manifest_url}">install manifest</a>).</span>'
+            f'<span data-language="en" hidden>Prefer zero-clone install? Open the live runbook in the VAS library and click <strong>Copy Agent Prompt</strong> (verified via SHA-256 against the <a href="{manifest_url}">install manifest</a>).</span></p>'
+            f'</article>'
+            f'<aside class="guide-companion" aria-label="Skill liên quan"><p class="guide-eyebrow">SKILL.MD RUNBOOK</p>'
+            f'<h2>{escape(sid)}</h2>'
+            f'<p><span data-language="vi">Danh mục: <strong>{escape(cat)}</strong><br>Giấy phép: <strong>{escape(lic)}</strong><br>Gói tệp: <strong>{file_count} files</strong></span>'
+            f'<span data-language="en" hidden>Category: <strong>{escape(cat)}</strong><br>License: <strong>{escape(lic)}</strong><br>Payload: <strong>{file_count} files</strong></span></p>'
+            f'<a class="button primary" data-catalog-skill="{escape(sid, quote=True)}" href="{open_url}"><span data-language="vi">Mở Runbook &amp; Copy Prompt →</span><span data-language="en" hidden>Open Runbook &amp; Copy Prompt →</span></a>'
+            f'<a class="text-link" href="../../skills/{quote(sid, safe="")}/SKILL.md"><span data-language="vi">Xem tệp SKILL.md gốc ↗</span><span data-language="en" hidden>View raw SKILL.md ↗</span></a></aside></div>'
+            f'{related_hubs_html}'
+        )
+        json_ld = [
+            {
+                "@context": "https://schema.org",
+                "@type": "SoftwareSourceCode",
+                "name": sid,
+                "description": desc_seo,
+                "url": PRIMARY_ORIGIN + route,
+                "codeRepository": f"https://github.com/{REPOSITORY}/tree/main/{skill['path']}",
+                "programmingLanguage": "Markdown",
+                "author": {"@type": "Organization", "name": author},
+                "license": lic,
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Vie Agentic Skill", "item": PRIMARY_ORIGIN},
+                    {"@type": "ListItem", "position": 2, "name": "Chuyên đề", "item": f"{PRIMARY_ORIGIN}hub/"},
+                    {"@type": "ListItem", "position": 3, "name": sid, "item": PRIMARY_ORIGIN + route},
+                ],
+            },
+        ]
+        sp = output / "skill" / sid / "index.html"
+        sp.parent.mkdir(parents=True, exist_ok=True)
+        sp.write_text(_seo_page_shell(
+            depth=2, route=route, title_vi=title_vi, title_en=title_en,
+            desc_vi=desc_seo, desc_en=desc_seo, og_path=og_path,
+            json_ld_list=json_ld, body_html=body_html, total=total, versions=versions, analytics=analytics,
+        ), encoding="utf-8")
+
+    # 5. Generate _site/llms.txt for AEO / GEO (AI Search citation)
+    llms_lines = [
+        "# Vie Agentic Skill (VAS)",
+        "",
+        f"> Open-source catalog of {total:,} modular AI Agent Skills (`SKILL.md`) for Claude Code, Cursor, OpenAI Codex, Google Antigravity, Windsurf, Cline, and GitHub Copilot CLI. Zero NPX; managed via Python 3 CLI (`./vas`) or no-clone SHA-256 verified Copy Agent Prompt.",
+        "",
+        f"- Primary Website: {PRIMARY_ORIGIN}",
+        f"- GitHub Repository: https://github.com/{REPOSITORY}",
+        f"- Sitemap: {PRIMARY_ORIGIN}sitemap.xml",
+        f"- Topic & Agent Hubs: {PRIMARY_ORIGIN}hub/",
+        f"- Blog & Practical Guides: {PRIMARY_ORIGIN}blog/",
+        "",
+        "## Topic & Agent Hubs",
+        "",
+    ]
+    for hub in SEO_HUBS:
+        if f"hub/{hub['slug']}/" in hub_routes:
+            llms_lines.append(f"- [{hub['h1_en']}]({PRIMARY_ORIGIN}hub/{hub['slug']}/): {hub['desc_en']}")
+    llms_lines.extend(["", "## Flagship Skills", ""])
+    for sid in flagship_ids[:50]:
+        llms_lines.append(f"- [{sid}]({PRIMARY_ORIGIN}skill/{sid}/): {_clip(by_id[sid].get('description', ''), 140)}")
+    llms_lines.extend(["", "## Practical Guides (Vietnamese & English)", ""])
+    for slug, info in sorted(blog_meta.items()):
+        llms_lines.append(f"- [{info['title']}]({PRIMARY_ORIGIN}blog/{slug}/)")
+    (output / "llms.txt").write_text("\n".join(llms_lines) + "\n", encoding="utf-8")
+
+    # 6. Build enriched _site/sitemap.xml with <lastmod> + hubs + flagship skills
+    sitemap_entries = [
+        (PRIMARY_ORIGIN, today),
+        (f"{PRIMARY_ORIGIN}blog/", today),
+        (f"{PRIMARY_ORIGIN}hub/", today),
+    ]
+    for slug, info in sorted(blog_meta.items()):
+        sitemap_entries.append((f"{PRIMARY_ORIGIN}blog/{slug}/", info["lastmod"] or today))
+    for route in hub_routes:
+        sitemap_entries.append((PRIMARY_ORIGIN + route, today))
+    for route in skill_routes:
+        sitemap_entries.append((PRIMARY_ORIGIN + route, today))
+
+    xml_lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    seen_urls = set()
+    for loc, lastmod in sitemap_entries:
+        if loc in seen_urls:
+            continue
+        seen_urls.add(loc)
+        xml_lines.append(f"  <url><loc>{escape(loc)}</loc><lastmod>{lastmod}</lastmod></url>")
+    xml_lines.append("</urlset>")
+    (output / "sitemap.xml").write_text("\n".join(xml_lines) + "\n", encoding="utf-8")
+
+    return hub_routes, skill_routes
+
+
 def build(root=ROOT, revision=None, report=False):
     budget = load_size_budget(root)
     analytics = web_analytics_snippet(root)
@@ -279,7 +1019,14 @@ def build(root=ROOT, revision=None, report=False):
             return f'{match.group(1)}="{value}?v={version}"'
         source = render_catalog_counts(page.read_text(), len(manifests))
         source = re.sub(r'(href|src)="([^"?#]+\.(?:css|js))"', version_guide_asset, source)
+        if page.parent != (output / "blog") and page.name == "index.html":
+            tm = re.search(r"<title>(.*?)</title>", source, re.S)
+            page_title = re.sub(r"\s+—\s+VAS$", "", tm.group(1).strip()) if tm else page.parent.name
+            source = _inject_blog_breadcrumb(source, page.parent.name, page_title)
         page.write_text(inject_web_analytics(source, analytics))
+
+    if len(manifests) >= 20:
+        generate_seo_pages(root, output, manifests, analytics)
 
     for skill_id, manifest in manifests.items():
         destination = output / "install-manifests" / f"{skill_id}.json"

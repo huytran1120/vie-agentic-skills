@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tối ưu truy vấn BigQuery SQL với AI Agent: Giảm chi phí quét dữ liệu — VAS</title>
-  <meta name="description" content="Chiến lược tối ưu truy vấn BigQuery SQL cùng AI agent: phân vùng partitioning, phân cụm clustering, tránh SELECT * và phân tích Execution Plan để tiết kiệm chi phí.">
+  <title>Tối ưu truy vấn BigQuery SQL cùng AI Agent — VAS</title>
+  <meta name="description" content="Chiến lược tối ưu truy vấn BigQuery SQL cùng AI agent: phân vùng partitioning, phân cụm clustering, tránh SELECT * và phân tích Execution Plan để tiết.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#f3efea">
   <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/toi-uu-truy-van-bigquery-sql-voi-ai-agent/">
@@ -13,15 +13,15 @@
   <link rel="stylesheet" href="../blog.css">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Vie Agentic Skill">
-  <meta property="og:title" content="Tối ưu truy vấn BigQuery SQL với AI Agent: Giảm chi phí quét dữ liệu">
-  <meta property="og:description" content="Chiến lược tối ưu truy vấn BigQuery SQL cùng AI agent: phân vùng partitioning, phân cụm clustering, tránh SELECT * và phân tích Execution Plan để tiết kiệm chi phí.">
+  <meta property="og:title" content="Tối ưu truy vấn BigQuery SQL cùng AI Agent">
+  <meta property="og:description" content="Chiến lược tối ưu truy vấn BigQuery SQL cùng AI agent: phân vùng partitioning, phân cụm clustering, tránh SELECT * và phân tích Execution Plan để tiết.">
   <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/toi-uu-truy-van-bigquery-sql-voi-ai-agent/">
-  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/social-preview.png">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/og/og-devops-cloud.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Tối ưu truy vấn BigQuery SQL với AI Agent: Giảm chi phí quét dữ liệu">
-  <meta name="twitter:description" content="Chiến lược tối ưu truy vấn BigQuery SQL cùng AI agent: phân vùng partitioning, phân cụm clustering, tránh SELECT * và phân tích Execution Plan để tiết kiệm chi phí.">
-  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/social-preview.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Tối ưu truy vấn BigQuery SQL với AI Agent: Giảm chi phí quét dữ liệu","description":"Chiến lược tối ưu truy vấn BigQuery SQL cùng AI agent: phân vùng partitioning, phân cụm clustering, tránh SELECT * và phân tích Execution Plan để tiết kiệm chi phí.","url":"https://vie-agentic-skills.vercel.app/blog/toi-uu-truy-van-bigquery-sql-voi-ai-agent/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/toi-uu-truy-van-bigquery-sql-voi-ai-agent/","inLanguage":["vi","en"],"datePublished":"2026-12-03","dateModified":"2026-12-03","author":{"@type":"Organization","name":"Vie Agentic Skill"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/social-preview.png"}</script>
+  <meta name="twitter:title" content="Tối ưu truy vấn BigQuery SQL cùng AI Agent">
+  <meta name="twitter:description" content="Chiến lược tối ưu truy vấn BigQuery SQL cùng AI agent: phân vùng partitioning, phân cụm clustering, tránh SELECT * và phân tích Execution Plan để tiết.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/og/og-devops-cloud.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Tối ưu truy vấn BigQuery SQL với AI Agent: Giảm chi phí quét dữ liệu","description":"Chiến lược tối ưu truy vấn BigQuery SQL cùng AI agent: phân vùng partitioning, phân cụm clustering, tránh SELECT * và phân tích Execution Plan để tiết kiệm chi phí.","url":"https://vie-agentic-skills.vercel.app/blog/toi-uu-truy-van-bigquery-sql-voi-ai-agent/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/toi-uu-truy-van-bigquery-sql-voi-ai-agent/","inLanguage":["vi","en"],"datePublished":"2026-12-03","dateModified":"2026-12-03","author":{"@type":"Organization","name":"Vie Agentic Skill"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/og/og-devops-cloud.png"}</script>
   <script src="../blog.js" defer></script>
 </head>
 <body>
@@ -37,7 +37,7 @@
     <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
   </div>
 </div></header>
-<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1" data-page-titles='{"vi":"Tối ưu truy vấn BigQuery SQL với AI Agent: Giảm chi phí quét dữ liệu — VAS","en":"BigQuery SQL Optimization with AI Agents: Reducing Data Scan Costs — VAS"}' data-page-descriptions='{"vi":"Chiến lược tối ưu truy vấn BigQuery SQL cùng AI agent: phân vùng partitioning, phân cụm clustering, tránh SELECT * và phân tích Execution Plan để tiết kiệm chi phí.","en":"Strategic BigQuery SQL query optimization with AI agents: table partitioning, clustering, avoiding SELECT *, and execution plan analysis to reduce data scan costs."}'>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1" data-page-titles='{&quot;vi&quot;: &quot;Tối ưu truy vấn BigQuery SQL cùng AI Agent — VAS&quot;, &quot;en&quot;: &quot;BigQuery SQL Optimization with AI Agents: Reducing Data Scan Costs — VAS&quot;}' data-page-descriptions='{&quot;vi&quot;: &quot;Chiến lược tối ưu truy vấn BigQuery SQL cùng AI agent: phân vùng partitioning, phân cụm clustering, tránh SELECT * và phân tích Execution Plan để tiết.&quot;, &quot;en&quot;: &quot;Strategic BigQuery SQL query optimization with AI agents: table partitioning, clustering, avoiding SELECT *, and execution plan analysis to reduce data scan costs.&quot;}'>
   <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
   <header class="guide-heading">
     <p class="guide-eyebrow"><span data-language="vi">Dữ liệu &amp; BigQuery</span><span data-language="en" hidden>Data &amp; BigQuery</span></p>

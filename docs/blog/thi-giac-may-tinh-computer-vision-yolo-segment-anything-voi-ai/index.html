@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Xây dựng quy trình thị giác máy tính với AI Agent: Từ YOLO, Segment Anything đến CLIP — VAS</title>
-  <meta name="description" content="Hướng dẫn xây dựng pipeline thị giác máy tính (Computer Vision) tự động bằng AI Agent: Phân đoạn đối tượng zero-shot với Segment Anything (SAM), truy xuất hình ảnh với CLIP và nhận diện đối tượng.">
+  <title>Thị giác máy tính AI Agent: YOLO, SAM &amp; CLIP — VAS</title>
+  <meta name="description" content="Hướng dẫn xây dựng pipeline thị giác máy tính (Computer Vision) tự động bằng AI Agent: Phân đoạn đối tượng zero-shot với Segment Anything (SAM), truy xuất.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#f3efea">
   <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/thi-giac-may-tinh-computer-vision-yolo-segment-anything-voi-ai/">
@@ -13,15 +13,15 @@
   <link rel="stylesheet" href="../blog.css">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Vie Agentic Skill">
-  <meta property="og:title" content="Xây dựng quy trình thị giác máy tính với AI Agent: Từ YOLO, Segment Anything đến CLIP">
-  <meta property="og:description" content="Hướng dẫn xây dựng pipeline thị giác máy tính (Computer Vision) tự động bằng AI Agent: Phân đoạn đối tượng zero-shot với Segment Anything (SAM), truy xuất hình ảnh với CLIP và nhận diện đối tượng.">
+  <meta property="og:title" content="Thị giác máy tính AI Agent: YOLO, SAM &amp; CLIP">
+  <meta property="og:description" content="Hướng dẫn xây dựng pipeline thị giác máy tính (Computer Vision) tự động bằng AI Agent: Phân đoạn đối tượng zero-shot với Segment Anything (SAM), truy xuất.">
   <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/thi-giac-may-tinh-computer-vision-yolo-segment-anything-voi-ai/">
-  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/social-preview.png">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/og/og-agent-architecture.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Xây dựng quy trình thị giác máy tính với AI Agent: Từ YOLO, Segment Anything đến CLIP">
-  <meta name="twitter:description" content="Hướng dẫn xây dựng pipeline thị giác máy tính (Computer Vision) tự động bằng AI Agent: Phân đoạn đối tượng zero-shot với Segment Anything (SAM), truy xuất hình ảnh với CLIP và nhận diện đối tượng.">
-  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/social-preview.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Xây dựng quy trình thị giác máy tính với AI Agent: Từ YOLO, Segment Anything đến CLIP","description":"Hướng dẫn xây dựng pipeline thị giác máy tính (Computer Vision) tự động bằng AI Agent: Phân đoạn đối tượng zero-shot với Segment Anything (SAM), truy xuất hình ảnh với CLIP và nhận diện đối tượng.","url":"https://vie-agentic-skills.vercel.app/blog/thi-giac-may-tinh-computer-vision-yolo-segment-anything-voi-ai/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/thi-giac-may-tinh-computer-vision-yolo-segment-anything-voi-ai/","inLanguage":["vi","en"],"datePublished":"2026-12-04","dateModified":"2026-12-04","author":{"@type":"Organization","name":"Vie Agentic Skill"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/social-preview.png"}</script>
+  <meta name="twitter:title" content="Thị giác máy tính AI Agent: YOLO, SAM &amp; CLIP">
+  <meta name="twitter:description" content="Hướng dẫn xây dựng pipeline thị giác máy tính (Computer Vision) tự động bằng AI Agent: Phân đoạn đối tượng zero-shot với Segment Anything (SAM), truy xuất.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/og/og-agent-architecture.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Xây dựng quy trình thị giác máy tính với AI Agent: Từ YOLO, Segment Anything đến CLIP","description":"Hướng dẫn xây dựng pipeline thị giác máy tính (Computer Vision) tự động bằng AI Agent: Phân đoạn đối tượng zero-shot với Segment Anything (SAM), truy xuất hình ảnh với CLIP và nhận diện đối tượng.","url":"https://vie-agentic-skills.vercel.app/blog/thi-giac-may-tinh-computer-vision-yolo-segment-anything-voi-ai/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/thi-giac-may-tinh-computer-vision-yolo-segment-anything-voi-ai/","inLanguage":["vi","en"],"datePublished":"2026-12-04","dateModified":"2026-12-04","author":{"@type":"Organization","name":"Vie Agentic Skill"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/og/og-agent-architecture.png"}</script>
   <script src="../blog.js" defer></script>
 </head>
 <body>
@@ -37,7 +37,7 @@
     <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
   </div>
 </div></header>
-<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1" data-page-titles='{"vi":"Xây dựng quy trình thị giác máy tính với AI Agent: Từ YOLO, Segment Anything đến CLIP — VAS","en":"Building Computer Vision Pipelines with AI Agents: From YOLO and Segment Anything to CLIP — VAS"}' data-page-descriptions='{"vi":"Hướng dẫn xây dựng pipeline thị giác máy tính (Computer Vision) tự động bằng AI Agent: Phân đoạn đối tượng zero-shot với Segment Anything (SAM), truy xuất hình ảnh với CLIP và nhận diện đối tượng.","en":"Guide to building automated Computer Vision pipelines with AI agents: zero-shot object segmentation via Segment Anything (SAM), visual search with CLIP, and detection workflows."}'>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1" data-page-titles='{&quot;vi&quot;: &quot;Thị giác máy tính AI Agent: YOLO, SAM &amp; CLIP — VAS&quot;, &quot;en&quot;: &quot;Building Computer Vision Pipelines with AI Agents: From YOLO and Segment Anything to CLIP — VAS&quot;}' data-page-descriptions='{&quot;vi&quot;: &quot;Hướng dẫn xây dựng pipeline thị giác máy tính (Computer Vision) tự động bằng AI Agent: Phân đoạn đối tượng zero-shot với Segment Anything (SAM), truy xuất.&quot;, &quot;en&quot;: &quot;Guide to building automated Computer Vision pipelines with AI agents: zero-shot object segmentation via Segment Anything (SAM), visual search with CLIP, and detection workflows.&quot;}'>
   <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
   <header class="guide-heading">
     <p class="guide-eyebrow"><span data-language="vi">Thị giác máy tính &amp; Multimodal</span><span data-language="en" hidden>Computer Vision &amp; Multimodal</span></p>
