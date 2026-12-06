@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Kiến trúc Agent Harness: Pi, OpenCode, Hermes, OpenClaw — VAS</title>
   <meta name="description" content="Phân tích chuyên sâu kiến trúc Agent Harness từ nghiên cứu trực quan của Maarten Grootendorst: đối chiếu 4 trường phái Pi, OpenCode, Hermes, OpenClaw và.">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f3efea">
   <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/kien-truc-agent-harness-pi-opencode-hermes-openclaw/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
   <link rel="icon" href="../../assets/brand/vas-icon.png">
   <link rel="stylesheet" href="../../catalog.css">
   <link rel="stylesheet" href="../blog.css">
@@ -16,12 +18,14 @@
   <meta property="og:title" content="Kiến trúc Agent Harness: Pi, OpenCode, Hermes, OpenClaw">
   <meta property="og:description" content="Phân tích chuyên sâu kiến trúc Agent Harness từ nghiên cứu trực quan của Maarten Grootendorst: đối chiếu 4 trường phái Pi, OpenCode, Hermes, OpenClaw và.">
   <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/kien-truc-agent-harness-pi-opencode-hermes-openclaw/">
-  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/og/og-agent-architecture.png">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/agent-harness-architecture.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Kiến trúc Agent Harness: Pi, OpenCode, Hermes, OpenClaw">
   <meta name="twitter:description" content="Phân tích chuyên sâu kiến trúc Agent Harness từ nghiên cứu trực quan của Maarten Grootendorst: đối chiếu 4 trường phái Pi, OpenCode, Hermes, OpenClaw và.">
-  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/og/og-agent-architecture.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Giải mã kiến trúc Agent Harness: So sánh Pi, OpenCode, Hermes và OpenClaw","description":"Phân tích chuyên sâu kiến trúc Agent Harness từ nghiên cứu trực quan của Maarten Grootendorst: đối chiếu 4 trường phái Pi, OpenCode, Hermes, OpenClaw và giải pháp cắm Skill động từ VAS.","url":"https://vie-agentic-skills.vercel.app/blog/kien-truc-agent-harness-pi-opencode-hermes-openclaw/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/kien-truc-agent-harness-pi-opencode-hermes-openclaw/","inLanguage":["vi","en"],"datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Organization","name":"Vie Agentic Skill"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/og/og-agent-architecture.png"}</script>
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/agent-harness-architecture.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Giải mã kiến trúc Agent Harness: So sánh Pi, OpenCode, Hermes và OpenClaw", "description": "Phân tích chuyên sâu kiến trúc Agent Harness từ nghiên cứu trực quan của Maarten Grootendorst: đối chiếu 4 trường phái Pi, OpenCode, Hermes, OpenClaw và giải pháp cắm Skill động từ VAS.", "url": "https://vie-agentic-skills.vercel.app/blog/kien-truc-agent-harness-pi-opencode-hermes-openclaw/", "mainEntityOfPage": "https://vie-agentic-skills.vercel.app/blog/kien-truc-agent-harness-pi-opencode-hermes-openclaw/", "inLanguage": ["vi", "en"], "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Person", "name": "Huy Tran", "url": "https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"}, "publisher": {"@type": "Organization", "name": "Vie Agentic Skill", "url": "https://vie-agentic-skills.vercel.app/"}, "image": "https://vie-agentic-skills.vercel.app/assets/blog/agent-harness-architecture.png"}</script>
   <script src="../blog.js" defer></script>
 </head>
 <body>
@@ -42,10 +46,11 @@
   <header class="guide-heading">
     <p class="guide-eyebrow"><span data-language="vi">Kiến trúc hệ thống AI Agent</span><span data-language="en" hidden>AI Agent System Architecture</span></p>
     <h1><span data-language="vi">Giải mã kiến trúc Agent Harness: So sánh Pi, OpenCode, Hermes và OpenClaw</span><span data-language="en" hidden>Demystifying Agent Harness Architectures: Comparing Pi, OpenCode, Hermes, and OpenClaw</span></h1>
-    <p class="guide-byline"><span data-language="vi">Biên soạn bởi Vie Agentic Skill • Nguồn cảm hứng từ nghiên cứu của Maarten Grootendorst</span><span data-language="en" hidden>Prepared by Vie Agentic Skill • Inspired by research from Maarten Grootendorst</span></p>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> • Nguồn cảm hứng từ nghiên cứu của Maarten Grootendorst · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> • Inspired by research from Maarten Grootendorst · Updated </span><time datetime="2026-12-06">2026-12-06</time></p>
   </header>
   <div class="guide-layout">
     <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/agent-harness-architecture.png" alt="Sơ đồ kiến trúc các lớp đồng tâm của Agent Harness gồm bộ nhớ, công cụ, rào chắn bảo vệ và gateway đa kênh" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
       <p class="guide-lead" data-language="vi">Khi đặt cùng một mô hình ngôn ngữ lớn (LLM) vào các hệ thống khung điều phối khác nhau, chúng ta thu được những AI Agent hoàn toàn khác biệt về năng lực, mức tiêu thụ tài nguyên và hành vi tương tác. Bài viết này bóc tách kiến trúc <strong>Agent Harness</strong> — lớp phần mềm bao bọc biến các token thô thành hành động thực tế — dựa trên nghiên cứu trực quan xuất sắc từ chuyên gia Maarten Grootendorst (tác giả <em>Hands-On LLMs</em> &amp; <em>An Illustrated Guide to AI Agents</em>), đồng thời đối chiếu 4 trường phái đại diện: <strong>Pi</strong>, <strong>OpenCode</strong>, <strong>Hermes</strong> và <strong>OpenClaw</strong>.</p>
       <p class="guide-lead" data-language="en" hidden>When deploying the exact same reasoning Large Language Model (LLM) into different agent systems, we observe fundamentally different agents emerge in capability, resource consumption, and behavior. This article dissects the <strong>Agent Harness</strong> architecture — the critical software layer surrounding model weights that transforms raw text tokens into deterministic real-world actions — based on the visual research by Maarten Grootendorst (author of <em>Hands-On LLMs</em> &amp; <em>An Illustrated Guide to AI Agents</em>), comparing four representative paradigms: <strong>Pi</strong>, <strong>OpenCode</strong>, <strong>Hermes</strong>, and <strong>OpenClaw</strong>.</p>
 

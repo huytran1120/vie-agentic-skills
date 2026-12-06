@@ -8,6 +8,7 @@ from html.parser import HTMLParser
 import json
 import re
 import shlex
+import struct
 from pathlib import Path
 import unittest
 from urllib.parse import parse_qs, unquote, urlsplit
@@ -75,6 +76,8 @@ SLUGS = (
     "ve-so-do-kien-truc-flat-editorial-svg-diagram-design",
     "toi-uu-hoa-ai-search-perplexity-chatgpt-geo-aeo",
     "cat-giam-chi-phi-cloud-va-toi-uu-vercel",
+    "bo-stack-skill-chuan-cho-du-an-fullstack-2026",
+    "xu-huong-ai-coding-agent-va-bo-quy-tac-skill-md-2026",
 )
 LINKED_SKILLS = {
     "ai-agents-architect",
@@ -109,6 +112,37 @@ LINKED_SKILLS = {
     "generate-design",
 }
 VOID_ELEMENTS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+JPEG_SOF_MARKERS = {0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF}
+
+
+def _image_dimensions(path: Path) -> tuple[int, int]:
+    data = path.read_bytes()
+    if len(data) >= 24 and data[:8] == b"\x89PNG\r\n\x1a\n":
+        return struct.unpack(">II", data[16:24])
+    if len(data) >= 4 and data[:2] == b"\xff\xd8":
+        pos = 2
+        while pos + 4 <= len(data):
+            if data[pos] != 0xFF:
+                pos += 1
+                continue
+            while pos < len(data) and data[pos] == 0xFF:
+                pos += 1
+            if pos >= len(data):
+                break
+            marker = data[pos]
+            pos += 1
+            if marker in (0xD8, 0xD9) or (0xD0 <= marker <= 0xD7):
+                continue
+            if pos + 2 > len(data):
+                break
+            seg_len = struct.unpack(">H", data[pos : pos + 2])[0]
+            if seg_len < 2 or pos + seg_len > len(data):
+                break
+            if marker in JPEG_SOF_MARKERS and seg_len >= 7:
+                height, width = struct.unpack(">HH", data[pos + 3 : pos + 7])
+                return width, height
+            pos += seg_len
+    raise AssertionError(f"Unsupported or unreadable image dimensions: {path}")
 
 
 class GuideHTML(HTMLParser):
@@ -116,8 +150,10 @@ class GuideHTML(HTMLParser):
         super().__init__()
         self.nodes = []
         self.metadata = {}
+        self.rss_links = []
         self.ids = []
         self.stack = []
+        self.class_stack = []
         self.text = {"vi": [], "en": []}
         self.title = []
         self.h1_count = 0
@@ -128,17 +164,57 @@ class GuideHTML(HTMLParser):
         self.examples = {}
         self.example_languages = {}
         self.example_id = None
+        self.byline_texts = []
+        self.byline_times = []
+        self._current_time = None
+        self.prose_covers = []
+        self._current_cover = None
+        self._seen_h2_in_prose = False
         self.feed(source)
+
+    def _in_byline(self):
+        return any(t == "p" and "guide-byline" in c for (t, _), c in zip(self.stack, self.class_stack))
+
+    def _in_prose(self):
+        return any(t == "article" and "guide-prose" in c for (t, _), c in zip(self.stack, self.class_stack))
+
+    def _in_cover(self):
+        return any(t == "figure" and "guide-cover" in c for (t, _), c in zip(self.stack, self.class_stack))
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        classes = set(attrs.get("class", "").split())
         self.nodes.append((tag, attrs))
         if "id" in attrs:
             self.ids.append(attrs["id"])
         if tag == "meta":
             self.metadata[attrs.get("name", attrs.get("property"))] = attrs.get("content", "")
+        if tag == "link" and attrs.get("rel") == "alternate" and attrs.get("type") == "application/rss+xml":
+            self.rss_links.append(attrs)
         if tag == "h1":
             self.h1_count += 1
+        if tag == "h2" and self._in_prose():
+            self._seen_h2_in_prose = True
+        if tag == "figure" and "guide-cover" in classes and self._in_prose():
+            lang = attrs.get("data-language", self.stack[-1][1] if self.stack else None)
+            self._current_cover = {
+                "figure_attrs": attrs,
+                "before_h2": not self._seen_h2_in_prose,
+                "language": lang,
+                "images": [],
+            }
+            self.prose_covers.append(self._current_cover)
+        if tag == "img" and self._in_prose() and self._in_cover() and self._current_cover is not None:
+            lang = attrs.get("data-language", self.stack[-1][1] if self.stack else None)
+            self._current_cover["images"].append((attrs, lang))
+        if tag == "time" and self._in_byline():
+            lang = attrs.get("data-language", self.stack[-1][1] if self.stack else None)
+            self._current_time = {
+                "datetime": attrs.get("datetime", ""),
+                "text": [],
+                "language": lang,
+            }
+            self.byline_times.append(self._current_time)
         if tag == "script" and attrs.get("type") == "application/ld+json":
             self.json_parts = []
         if tag == "code" and attrs.get("id") in (
@@ -152,10 +228,15 @@ class GuideHTML(HTMLParser):
         if tag not in VOID_ELEMENTS:
             language = attrs.get("data-language", self.stack[-1][1] if self.stack else None)
             self.stack.append((tag, language))
+            self.class_stack.append(classes)
 
     def handle_data(self, value):
         if self.example_id is not None:
             self.examples[self.example_id].append(value)
+        if self._in_byline():
+            self.byline_texts.append(value)
+        if self._current_time is not None:
+            self._current_time["text"].append(value)
         tags = [tag for tag, _ in self.stack]
         if not {"a", "script", "style", "pre", "title"}.intersection(tags):
             self.unlinked_mentions.extend(skill for skill in LINKED_SKILLS
@@ -174,13 +255,18 @@ class GuideHTML(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "code":
             self.example_id = None
+        if tag == "time":
+            self._current_time = None
         if tag == "script" and self.json_parts is not None:
             self.structured.append(json.loads("".join(self.json_parts)))
             self.json_parts = None
         for index in range(len(self.stack) - 1, -1, -1):
             if self.stack[index][0] == tag:
                 del self.stack[index:]
+                del self.class_stack[index:]
                 break
+        if tag == "figure" and self._current_cover is not None and not self._in_cover():
+            self._current_cover = None
 
 
 class BlogPagesTests(unittest.TestCase):
@@ -287,7 +373,83 @@ class BlogPagesTests(unittest.TestCase):
                     self.assertTrue(schema["headline"].strip())
                     self.assertTrue(schema["author"]["name"].strip())
                     self.assertTrue(schema["publisher"]["name"].strip())
+                    self.assertRegex(str(schema.get("datePublished", "")), r"^\d{4}-\d{2}-\d{2}$")
+                    self.assertRegex(str(schema.get("dateModified", "")), r"^\d{4}-\d{2}-\d{2}$")
+                    self.assertEqual(schema["author"].get("@type"), "Person")
+                    self.assertEqual(schema["author"].get("name"), "Huy Tran")
+                    self.assertEqual(
+                        schema["author"].get("url"),
+                        PRIMARY + "blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/",
+                    )
+                    self.assertEqual(schema.get("image"), document.metadata.get("og:image"))
         self.assertEqual(count, len(SLUGS))
+
+    def test_pages_declare_discover_robots_and_rss_autodiscovery(self):
+        for page, route, _ in self.pages:
+            document = GuideHTML(page.read_text())
+            with self.subTest(page=route):
+                self.assertEqual(
+                    document.metadata.get("robots"),
+                    "index, follow, max-image-preview:large",
+                )
+                rss_hrefs = [link.get("href") for link in document.rss_links]
+                self.assertEqual(
+                    rss_hrefs,
+                    [PRIMARY + "feed.xml", PRIMARY + "en/feed.xml"],
+                )
+
+    def test_articles_have_eeat_byline_with_time_and_huy_tran(self):
+        for page, route, article in self.pages:
+            if not article:
+                continue
+            document = GuideHTML(page.read_text())
+            schema = document.structured[0]
+            expected_date = schema["dateModified"]
+            with self.subTest(page=route):
+                self.assertIn("Huy Tran", "".join(document.byline_texts))
+                visible_times = [
+                    t for t in document.byline_times
+                    if t["language"] is None and t["datetime"] == expected_date
+                ]
+                self.assertTrue(visible_times, "Missing visible <time> matching dateModified in .guide-byline")
+                self.assertEqual("".join(visible_times[0]["text"]).strip(), expected_date)
+
+    def test_articles_embed_16_9_cover_images_matching_metadata(self):
+        for page, route, article in self.pages:
+            if not article:
+                continue
+            document = GuideHTML(page.read_text())
+            schema = document.structured[0]
+            with self.subTest(page=route):
+                self.assertTrue(document.prose_covers, "Missing <figure class='guide-cover'> inside <article class='guide-prose'>")
+                cover = document.prose_covers[0]
+                self.assertTrue(cover["before_h2"], "Cover image must appear near the top of <article class='guide-prose'>")
+                self.assertIsNone(cover["language"], "Cover figure must be visible in both VI and EN")
+                self.assertEqual(len(cover["images"]), 1)
+                img_attrs, img_lang = cover["images"][0]
+                self.assertIsNone(img_lang)
+                self.assertTrue(img_attrs.get("alt", "").strip(), "Cover <img> must have non-empty alt text")
+                w_attr = int(img_attrs["width"])
+                h_attr = int(img_attrs["height"])
+                self.assertGreaterEqual(w_attr, 1200)
+                self.assertGreaterEqual(h_attr, 675)
+                self.assertLess(abs((w_attr / h_attr) - (16 / 9)), 0.02)
+                src = img_attrs["src"]
+                url = urlsplit(src)
+                self.assertFalse(url.scheme)
+                target = (page.parent / unquote(url.path)).resolve()
+                self.assertTrue(target.is_relative_to((DOCS / "assets").resolve()), src)
+                self.assertTrue(target.is_file(), f"Missing cover image file: {target}")
+                nat_w, nat_h = _image_dimensions(target)
+                self.assertGreaterEqual(nat_w, 1200)
+                self.assertGreaterEqual(nat_h, 675)
+                self.assertLess(abs((nat_w / nat_h) - (16 / 9)), 0.02)
+                canonical_img = PRIMARY + target.relative_to(DOCS).as_posix()
+                self.assertEqual(document.metadata.get("og:image"), canonical_img)
+                self.assertEqual(document.metadata.get("twitter:image"), canonical_img)
+                self.assertEqual(schema.get("image"), canonical_img)
+                self.assertEqual(document.metadata.get("og:image:width"), "1200")
+                self.assertEqual(document.metadata.get("og:image:height"), "675")
 
     def test_every_blog_page_has_a_native_return_and_linked_skill_mentions(self):
         for page, route, _ in self.pages:

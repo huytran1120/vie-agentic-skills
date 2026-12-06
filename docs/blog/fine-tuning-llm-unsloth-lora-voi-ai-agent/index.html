@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Fine-tuning LLM với Unsloth &amp; LoRA cùng AI Agent — VAS</title>
   <meta name="description" content="Hướng dẫn fine-tuning mô hình ngôn ngữ lớn (Llama 3, Mistral, Qwen) bằng Unsloth và LoRA/QLoRA: tăng tốc huấn luyện 2-5 lần, tiết kiệm 80% VRAM GPU cùng.">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f3efea">
   <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/fine-tuning-llm-unsloth-lora-voi-ai-agent/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
   <link rel="icon" href="../../assets/brand/vas-icon.png">
   <link rel="stylesheet" href="../../catalog.css">
   <link rel="stylesheet" href="../blog.css">
@@ -16,12 +18,14 @@
   <meta property="og:title" content="Fine-tuning LLM với Unsloth &amp; LoRA cùng AI Agent">
   <meta property="og:description" content="Hướng dẫn fine-tuning mô hình ngôn ngữ lớn (Llama 3, Mistral, Qwen) bằng Unsloth và LoRA/QLoRA: tăng tốc huấn luyện 2-5 lần, tiết kiệm 80% VRAM GPU cùng.">
   <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/fine-tuning-llm-unsloth-lora-voi-ai-agent/">
-  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/og/og-agent-architecture.png">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/llm-finetuning-vision.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Fine-tuning LLM với Unsloth &amp; LoRA cùng AI Agent">
   <meta name="twitter:description" content="Hướng dẫn fine-tuning mô hình ngôn ngữ lớn (Llama 3, Mistral, Qwen) bằng Unsloth và LoRA/QLoRA: tăng tốc huấn luyện 2-5 lần, tiết kiệm 80% VRAM GPU cùng.">
-  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/og/og-agent-architecture.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Fine-tuning LLM siêu tốc với Unsloth và LoRA: Tối ưu bộ nhớ 80% cùng AI Agent","description":"Hướng dẫn fine-tuning mô hình ngôn ngữ lớn (Llama 3, Mistral, Qwen) bằng Unsloth và LoRA/QLoRA: tăng tốc huấn luyện 2-5 lần, tiết kiệm 80% VRAM GPU cùng AI agent.","url":"https://vie-agentic-skills.vercel.app/blog/fine-tuning-llm-unsloth-lora-voi-ai-agent/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/fine-tuning-llm-unsloth-lora-voi-ai-agent/","inLanguage":["vi","en"],"datePublished":"2026-12-04","dateModified":"2026-12-04","author":{"@type":"Organization","name":"Vie Agentic Skill"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/og/og-agent-architecture.png"}</script>
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/llm-finetuning-vision.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Fine-tuning LLM siêu tốc với Unsloth và LoRA: Tối ưu bộ nhớ 80% cùng AI Agent", "description": "Hướng dẫn fine-tuning mô hình ngôn ngữ lớn (Llama 3, Mistral, Qwen) bằng Unsloth và LoRA/QLoRA: tăng tốc huấn luyện 2-5 lần, tiết kiệm 80% VRAM GPU cùng AI agent.", "url": "https://vie-agentic-skills.vercel.app/blog/fine-tuning-llm-unsloth-lora-voi-ai-agent/", "mainEntityOfPage": "https://vie-agentic-skills.vercel.app/blog/fine-tuning-llm-unsloth-lora-voi-ai-agent/", "inLanguage": ["vi", "en"], "datePublished": "2026-12-04", "dateModified": "2026-12-04", "author": {"@type": "Person", "name": "Huy Tran", "url": "https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"}, "publisher": {"@type": "Organization", "name": "Vie Agentic Skill", "url": "https://vie-agentic-skills.vercel.app/"}, "image": "https://vie-agentic-skills.vercel.app/assets/blog/llm-finetuning-vision.png"}</script>
   <script src="../blog.js" defer></script>
 </head>
 <body>
@@ -42,10 +46,11 @@
   <header class="guide-heading">
     <p class="guide-eyebrow"><span data-language="vi">Trí tuệ nhân tạo &amp; LLM</span><span data-language="en" hidden>Artificial Intelligence &amp; LLM</span></p>
     <h1><span data-language="vi">Fine-tuning LLM siêu tốc với Unsloth và LoRA: Tối ưu bộ nhớ 80% cùng AI Agent</span><span data-language="en" hidden>High-Speed LLM Fine-Tuning with Unsloth and LoRA: 80% Memory Reduction with AI Agents</span></h1>
-    <p class="guide-byline"><span data-language="vi">Biên soạn bởi Vie Agentic Skill</span><span data-language="en" hidden>Prepared by Vie Agentic Skill</span></p>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-04">2026-12-04</time></p>
   </header>
   <div class="guide-layout">
     <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/llm-finetuning-vision.png" alt="Minh họa phân rã ma trận LoRA bậc thấp và tối ưu VRAM GPU khi fine-tuning mô hình ngôn ngữ lớn" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
       <p class="guide-lead" data-language="vi">Trước đây, việc tinh chỉnh (fine-tuning) một mô hình ngôn ngữ lớn như Llama 3, Mistral hay Qwen đòi hỏi cụm máy chủ nhiều card đồ họa A100/H100 với chi phí đắt đỏ. Nhờ vào kỹ thuật viết lại kernel CUDA thủ công của thư viện <strong>Unsloth</strong> kết hợp cùng kỹ thuật thích ứng ma trận hạng thấp (LoRA/QLoRA), lập trình viên hiện có thể huấn luyện mô hình ngay trên một GPU phổ thông (như RTX 3090/4090 hay T4 miễn phí trên Google Colab) với tốc độ nhanh hơn từ 2 đến 5 lần và tiết kiệm tới 80% VRAM. Kết hợp cùng kỹ năng <code>fine-tuning-unsloth</code> từ VAS, AI coding agent sẽ hỗ trợ bạn thiết lập toàn bộ quy trình từ chuẩn hóa dữ liệu đến xuất định dạng GGUF phục vụ triển khai local.</p>
       <p class="guide-lead" data-language="en" hidden>Historically, fine-tuning large language models such as Llama 3, Mistral, or Qwen necessitated expensive multi-GPU clusters equipped with A100 or H100 accelerators. Through custom hand-written CUDA kernel rewrites, <strong>Unsloth</strong> paired with Low-Rank Adaptation (LoRA/QLoRA) empowers developers to train frontier open models on standard consumer GPUs (like RTX 3090/4090 or free Colab T4s) with 2-5x acceleration and an 80% reduction in VRAM consumption. Paired with the <code>fine-tuning-unsloth</code> skill from VAS, AI coding agents automate the entire pipeline from dataset structuring to GGUF export for local inference.</p>
 

@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Đón đầu AI Search: Tối ưu hóa Perplexity và ChatGPT với GEO và AEO — VAS</title>
   <meta name="description" content="Hướng dẫn làm chủ Generative Engine Optimization (GEO) và AEO: kỹ thuật cấu trúc nội dung Answer-First, Schema trích dẫn và tối ưu nguồn cho ChatGPT, Perplexity.">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f3efea">
   <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/toi-uu-hoa-ai-search-perplexity-chatgpt-geo-aeo/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
   <link rel="icon" href="../../assets/brand/vas-icon.png">
   <link rel="stylesheet" href="../../catalog.css">
   <link rel="stylesheet" href="../blog.css">
@@ -16,12 +18,14 @@
   <meta property="og:title" content="Đón đầu AI Search: Tối ưu hóa Perplexity và ChatGPT với GEO và AEO">
   <meta property="og:description" content="Hướng dẫn làm chủ Generative Engine Optimization (GEO) và AEO: kỹ thuật cấu trúc nội dung Answer-First, Schema trích dẫn và tối ưu nguồn cho ChatGPT, Perplexity.">
   <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/toi-uu-hoa-ai-search-perplexity-chatgpt-geo-aeo/">
-  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/social-preview.png">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/seo-ai-search-growth.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Đón đầu AI Search: Tối ưu hóa Perplexity và ChatGPT với GEO và AEO">
   <meta name="twitter:description" content="Hướng dẫn làm chủ Generative Engine Optimization (GEO) và AEO: kỹ thuật cấu trúc nội dung Answer-First, Schema trích dẫn và tối ưu nguồn cho ChatGPT, Perplexity.">
-  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/social-preview.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Đón đầu AI Search: Tối ưu hóa Perplexity và ChatGPT với GEO và AEO","description":"Hướng dẫn làm chủ Generative Engine Optimization (GEO) và AEO: kỹ thuật cấu trúc nội dung Answer-First, Schema trích dẫn và tối ưu nguồn cho ChatGPT, Perplexity.","url":"https://vie-agentic-skills.vercel.app/blog/toi-uu-hoa-ai-search-perplexity-chatgpt-geo-aeo/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/toi-uu-hoa-ai-search-perplexity-chatgpt-geo-aeo/","inLanguage":["vi","en"],"datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Organization","name":"Vie Agentic Skill"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/social-preview.png"}</script>
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/seo-ai-search-growth.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Đón đầu AI Search: Tối ưu hóa Perplexity và ChatGPT với GEO và AEO", "description": "Hướng dẫn làm chủ Generative Engine Optimization (GEO) và AEO: kỹ thuật cấu trúc nội dung Answer-First, Schema trích dẫn và tối ưu nguồn cho ChatGPT, Perplexity.", "url": "https://vie-agentic-skills.vercel.app/blog/toi-uu-hoa-ai-search-perplexity-chatgpt-geo-aeo/", "mainEntityOfPage": "https://vie-agentic-skills.vercel.app/blog/toi-uu-hoa-ai-search-perplexity-chatgpt-geo-aeo/", "inLanguage": ["vi", "en"], "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Person", "name": "Huy Tran", "url": "https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"}, "publisher": {"@type": "Organization", "name": "Vie Agentic Skill", "url": "https://vie-agentic-skills.vercel.app/"}, "image": "https://vie-agentic-skills.vercel.app/assets/blog/seo-ai-search-growth.png"}</script>
   <script src="../blog.js" defer></script>
 </head>
 <body>
@@ -42,10 +46,11 @@
   <header class="guide-heading">
     <p class="guide-eyebrow"><span data-language="vi">Tăng trưởng &amp; Tối ưu hóa tìm kiếm</span><span data-language="en" hidden>Growth &amp; Search Optimization</span></p>
     <h1><span data-language="vi">Đón đầu AI Search: Tối ưu hóa Perplexity và ChatGPT với GEO và AEO</span><span data-language="en" hidden>Winning AI Search: Optimizing for Perplexity and ChatGPT with GEO and AEO</span></h1>
-    <p class="guide-byline"><span data-language="vi">Biên soạn bởi Vie Agentic Skill • Dựa trên cẩm nang Frank Heijdenrijk</span><span data-language="en" hidden>Prepared by Vie Agentic Skill • Based on playbooks by Frank Heijdenrijk</span></p>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> • Dựa trên cẩm nang Frank Heijdenrijk · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> • Based on playbooks by Frank Heijdenrijk · Updated </span><time datetime="2026-12-06">2026-12-06</time></p>
   </header>
   <div class="guide-layout">
     <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/seo-ai-search-growth.png" alt="Radar trích dẫn AI Search minh họa tối ưu hóa câu trả lời cho Perplexity, ChatGPT và Google Discover" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
       <p class="guide-lead" data-language="vi">Hành vi tìm kiếm thông tin của người dùng toàn cầu đang trải qua bước ngoặt lịch sử: thay vì gõ từ khóa vào Google rồi nhấp vào 10 đường link xanh truyền thống, ngày càng nhiều người hỏi trực tiếp <strong>ChatGPT Search, Perplexity, Gemini và Copilot</strong> để nhận câu trả lời tổng hợp tức thì. Nếu thương hiệu và bài viết kỹ thuật của bạn chỉ làm SEO theo kiểu nhồi từ khóa cũ, bạn sẽ vô hình trước các công cụ AI. Kỹ năng <a data-catalog-skill="ai-search-optimization" href="../../?lang=vi&amp;skill=ai-search-optimization&amp;agent=codex">ai-search-optimization</a> định hình chiến lược <strong>GEO (Generative Engine Optimization)</strong> và <strong>AEO (Answer Engine Optimization)</strong> — phương pháp tối ưu hóa bài viết để các công cụ AI trích dẫn đường link của bạn làm câu trả lời đáng tin cậy.</p>
       <p class="guide-lead" data-language="en" hidden>Global search behavior is experiencing an epochal transition: instead of querying Google for 10 blue links, developers and decision-makers increasingly prompt <strong>ChatGPT Search, Perplexity, Gemini, and Microsoft Copilot</strong> for direct answers. Traditional keyword-stuffed SEO leaves products completely invisible in the generative era. The <a data-catalog-skill="ai-search-optimization" href="../../?lang=en&amp;skill=ai-search-optimization&amp;agent=codex">ai-search-optimization</a> skill implements <strong>GEO (Generative Engine Optimization)</strong> and <strong>AEO (Answer Engine Optimization)</strong> — structuring digital assets so AI answer engines cite and recommend your brand as primary reference material.</p>
 

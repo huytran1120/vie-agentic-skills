@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rà soát bảo mật Cloudflare với AI Agent: Từ WAF đến DNS — VAS</title>
   <meta name="description" content="Quy trình rà soát bảo mật cấu hình Cloudflare với AI agent. Kiểm tra WAF rules, rà soát bản ghi DNS lộ IP gốc, cấu hình SSL/TLS và tạo báo cáo phát hiện.">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f3efea">
   <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/ra-soat-bao-mat-cloudflare-voi-ai-agent/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
   <link rel="icon" href="../../assets/brand/vas-icon.png">
   <link rel="stylesheet" href="../../catalog.css">
   <link rel="stylesheet" href="../blog.css">
@@ -16,12 +18,14 @@
   <meta property="og:title" content="Rà soát bảo mật Cloudflare với AI Agent: Từ WAF đến DNS">
   <meta property="og:description" content="Quy trình rà soát bảo mật cấu hình Cloudflare với AI agent. Kiểm tra WAF rules, rà soát bản ghi DNS lộ IP gốc, cấu hình SSL/TLS và tạo báo cáo phát hiện.">
   <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/ra-soat-bao-mat-cloudflare-voi-ai-agent/">
-  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/og/og-testing-security.png">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/cloud-devops-security.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Rà soát bảo mật Cloudflare với AI Agent: Từ WAF đến DNS">
   <meta name="twitter:description" content="Quy trình rà soát bảo mật cấu hình Cloudflare với AI agent. Kiểm tra WAF rules, rà soát bản ghi DNS lộ IP gốc, cấu hình SSL/TLS và tạo báo cáo phát hiện.">
-  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/og/og-testing-security.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Rà soát bảo mật Cloudflare với AI Agent: Từ WAF đến DNS","description":"Quy trình rà soát bảo mật cấu hình Cloudflare với AI agent. Kiểm tra WAF rules, rà soát bản ghi DNS lộ IP gốc, cấu hình SSL/TLS và tạo báo cáo phát hiện an toàn.","url":"https://vie-agentic-skills.vercel.app/blog/ra-soat-bao-mat-cloudflare-voi-ai-agent/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/ra-soat-bao-mat-cloudflare-voi-ai-agent/","inLanguage":["vi","en"],"datePublished":"2026-12-03","dateModified":"2026-12-03","author":{"@type":"Organization","name":"Vie Agentic Skill"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/og/og-testing-security.png"}</script>
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/cloud-devops-security.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Rà soát bảo mật Cloudflare với AI Agent: Từ WAF đến DNS", "description": "Quy trình rà soát bảo mật cấu hình Cloudflare với AI agent. Kiểm tra WAF rules, rà soát bản ghi DNS lộ IP gốc, cấu hình SSL/TLS và tạo báo cáo phát hiện an toàn.", "url": "https://vie-agentic-skills.vercel.app/blog/ra-soat-bao-mat-cloudflare-voi-ai-agent/", "mainEntityOfPage": "https://vie-agentic-skills.vercel.app/blog/ra-soat-bao-mat-cloudflare-voi-ai-agent/", "inLanguage": ["vi", "en"], "datePublished": "2026-12-03", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "Huy Tran", "url": "https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"}, "publisher": {"@type": "Organization", "name": "Vie Agentic Skill", "url": "https://vie-agentic-skills.vercel.app/"}, "image": "https://vie-agentic-skills.vercel.app/assets/blog/cloud-devops-security.png"}</script>
   <script src="../blog.js" defer></script>
 </head>
 <body>
@@ -42,10 +46,11 @@
   <header class="guide-heading">
     <p class="guide-eyebrow"><span data-language="vi">Bảo mật hệ thống</span><span data-language="en" hidden>Systems security</span></p>
     <h1><span data-language="vi">Rà soát bảo mật Cloudflare với AI Agent: Từ WAF đến DNS</span><span data-language="en" hidden>Cloudflare Security Audit with AI Agents: From WAF to DNS</span></h1>
-    <p class="guide-byline"><span data-language="vi">Biên soạn bởi Vie Agentic Skill</span><span data-language="en" hidden>Prepared by Vie Agentic Skill</span></p>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-03">2026-12-03</time></p>
   </header>
   <div class="guide-layout">
     <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/cloud-devops-security.png" alt="Mô hình kiểm toán bảo mật hạ tầng Cloudflare gồm WAF, DNS, Zero Trust và phòng vệ biên" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
       <p class="guide-lead" data-language="vi">Thiết lập Cloudflare cho website hay API thường gặp những sơ hở khó nhận biết: bản ghi DNS bị bỏ màu cam làm lộ IP máy chủ gốc, chế độ SSL đặt Flexible thay vì Full (Strict), hoặc quy tắc tường lửa WAF thiếu các điều kiện lọc tấn công tự động. Bằng cách cài đặt và kết hợp skill <a data-catalog-skill="cloudflare-security-audit" href="../../?lang=vi&amp;skill=cloudflare-security-audit&amp;agent=codex">cloudflare-security-audit</a> vào AI coding agent, bạn có thể tự động hóa toàn bộ việc rà soát bảng cấu hình, phát hiện các điểm yếu và xuất báo cáo chuẩn hóa.</p>
       <p class="guide-lead" data-language="en" hidden>Configuring Cloudflare for a website or API frequently leaves subtle attack surfaces: DNS records left grey-clouded expose origin server IPs, SSL modes set to Flexible rather than Full (Strict) permit unencrypted upstream traffic, and WAF rules omit bot heuristics. By installing and running <a data-catalog-skill="cloudflare-security-audit" href="../../?lang=en&amp;skill=cloudflare-security-audit&amp;agent=codex">cloudflare-security-audit</a> with your AI coding agent, you can automate full configuration inspections, identify weaknesses, and generate standardized security reports.</p>
 

@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Chuẩn hóa giao diện ứng dụng di động theo 123 trang Apple HIG — VAS</title>
   <meta name="description" content="Hướng dẫn áp dụng 123 trang tiêu chuẩn Apple Human Interface Guidelines (HIG) cho AI Coding Agent: đảm bảo vùng chạm 44pt, bo góc đồng tâm và xử lý Safe Area.">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f3efea">
   <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/chuan-hoa-giao-dien-mobile-apple-hig/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
   <link rel="icon" href="../../assets/brand/vas-icon.png">
   <link rel="stylesheet" href="../../catalog.css">
   <link rel="stylesheet" href="../blog.css">
@@ -16,12 +18,14 @@
   <meta property="og:title" content="Chuẩn hóa giao diện ứng dụng di động theo 123 trang Apple HIG">
   <meta property="og:description" content="Hướng dẫn áp dụng 123 trang tiêu chuẩn Apple Human Interface Guidelines (HIG) cho AI Coding Agent: đảm bảo vùng chạm 44pt, bo góc đồng tâm và xử lý Safe Area.">
   <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/chuan-hoa-giao-dien-mobile-apple-hig/">
-  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/social-preview.png">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/demos/impeccable.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Chuẩn hóa giao diện ứng dụng di động theo 123 trang Apple HIG">
   <meta name="twitter:description" content="Hướng dẫn áp dụng 123 trang tiêu chuẩn Apple Human Interface Guidelines (HIG) cho AI Coding Agent: đảm bảo vùng chạm 44pt, bo góc đồng tâm và xử lý Safe Area.">
-  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/social-preview.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Chuẩn hóa giao diện ứng dụng di động theo 123 trang Apple HIG","description":"Hướng dẫn áp dụng 123 trang tiêu chuẩn Apple Human Interface Guidelines (HIG) cho AI Coding Agent: đảm bảo vùng chạm 44pt, bo góc đồng tâm và xử lý Safe Area.","url":"https://vie-agentic-skills.vercel.app/blog/chuan-hoa-giao-dien-mobile-apple-hig/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/chuan-hoa-giao-dien-mobile-apple-hig/","inLanguage":["vi","en"],"datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Organization","name":"Vie Agentic Skill"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/social-preview.png"}</script>
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/demos/impeccable.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Chuẩn hóa giao diện ứng dụng di động theo 123 trang Apple HIG", "description": "Hướng dẫn áp dụng 123 trang tiêu chuẩn Apple Human Interface Guidelines (HIG) cho AI Coding Agent: đảm bảo vùng chạm 44pt, bo góc đồng tâm và xử lý Safe Area.", "url": "https://vie-agentic-skills.vercel.app/blog/chuan-hoa-giao-dien-mobile-apple-hig/", "mainEntityOfPage": "https://vie-agentic-skills.vercel.app/blog/chuan-hoa-giao-dien-mobile-apple-hig/", "inLanguage": ["vi", "en"], "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Person", "name": "Huy Tran", "url": "https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"}, "publisher": {"@type": "Organization", "name": "Vie Agentic Skill", "url": "https://vie-agentic-skills.vercel.app/"}, "image": "https://vie-agentic-skills.vercel.app/assets/demos/impeccable.png"}</script>
   <script src="../blog.js" defer></script>
 </head>
 <body>
@@ -42,10 +46,11 @@
   <header class="guide-heading">
     <p class="guide-eyebrow"><span data-language="vi">Thiết kế Mobile &amp; Apple HIG</span><span data-language="en" hidden>Mobile Design &amp; Apple HIG</span></p>
     <h1><span data-language="vi">Chuẩn hóa giao diện ứng dụng di động theo 123 trang Apple HIG</span><span data-language="en" hidden>Standardizing Mobile UI with Apple's 123-Page Human Interface Guidelines</span></h1>
-    <p class="guide-byline"><span data-language="vi">Biên soạn bởi Vie Agentic Skill</span><span data-language="en" hidden>Prepared by Vie Agentic Skill</span></p>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-06">2026-12-06</time></p>
   </header>
   <div class="guide-layout">
     <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/demos/impeccable.png" alt="Minh họa chuẩn hóa giao diện di động theo Apple Human Interface Guidelines với hệ thống spacing và typography sắc nét" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
       <p class="guide-lead" data-language="vi">Khi phát triển ứng dụng di động (iOS native, React Native, Flutter hoặc PWA), các lập trình viên thường giao việc viết layout cho AI Coding Agent. Tuy nhiên, AI mặc định không có cảm nhận về công thái học ngón tay cái và phần cứng vật lý của điện thoại, dẫn đến hàng loạt lỗi nghiêm trọng: nút bấm quá bé khiến người dùng bấm hụt liên tục, chữ bị cụm đảo Dynamic Island hoặc thanh gạt Home Bar che lấp, và bo góc hộp méo mó. Kỹ năng <a data-catalog-skill="apple-design" href="../../?lang=vi&amp;skill=apple-design&amp;agent=codex">apple-design</a> đúc kết trọn vẹn 123 trang tài liệu Apple Human Interface Guidelines để buộc AI tuân thủ nghiêm ngặt các tiêu chuẩn khắt khe nhất của hệ sinh thái Apple.</p>
       <p class="guide-lead" data-language="en" hidden>When engineering mobile applications (iOS native, React Native, Flutter, or PWAs), developers frequently delegate UI component authoring to AI assistants. However, standard LLMs lack physical awareness of thumb ergonomics and mobile hardware sensors, triggering painful flaws: undersized touch targets causing mis-clicks, titles obscured by the Dynamic Island or Home Indicator bar, and jarring non-concentric box radii. The <a data-catalog-skill="apple-design" href="../../?lang=en&amp;skill=apple-design&amp;agent=codex">apple-design</a> skill encodes all 123 pages of official Apple Human Interface Guidelines (HIG) to enforce hardware-grade ergonomics.</p>
 

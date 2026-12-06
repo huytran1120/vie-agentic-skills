@@ -2,6 +2,7 @@
 """Stage the Vercel website with content-versioned CSS and script URLs."""
 
 from datetime import datetime, timezone
+from email.utils import format_datetime
 from hashlib import sha256
 from html import escape, unescape
 import json
@@ -9,6 +10,7 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 import shutil
+import struct
 import subprocess
 from urllib.parse import quote, urlsplit
 
@@ -524,30 +526,261 @@ def _skill_headings_and_intro(skill_md_path):
     return headings, _clip(" ".join(intro_lines), 260)
 
 
+def _rss_links_html(lang="vi"):
+    vi_link = (
+        '<link rel="alternate" type="application/rss+xml" '
+        'title="Vie Agentic Skill Blog (Tiếng Việt)" '
+        f'href="{PRIMARY_ORIGIN}feed.xml">'
+    )
+    en_link = (
+        '<link rel="alternate" type="application/rss+xml" '
+        'title="Vie Agentic Skill Blog (English)" '
+        f'href="{PRIMARY_ORIGIN}en/feed.xml">'
+    )
+    return f"{en_link}\n{vi_link}" if lang == "en" else f"{vi_link}\n{en_link}"
+
+
+def _image_dimensions_and_mime(path):
+    suffix = path.suffix.lower()
+    if suffix == ".png":
+        mime = "image/png"
+    elif suffix in (".jpg", ".jpeg"):
+        mime = "image/jpeg"
+    else:
+        return None, 1200, 675
+    try:
+        data = path.read_bytes()
+    except OSError:
+        return mime, 1200, 675
+    if mime == "image/png" and len(data) >= 24 and data[:8] == b"\x89PNG\r\n\x1a\n":
+        w, h = struct.unpack(">II", data[16:24])
+        if w > 0 and h > 0:
+            return mime, w, h
+    elif mime == "image/jpeg" and len(data) >= 4 and data[:2] == b"\xff\xd8":
+        i = 2
+        while i + 4 <= len(data):
+            if data[i] != 0xFF:
+                i += 1
+                continue
+            while i < len(data) and data[i] == 0xFF:
+                i += 1
+            if i >= len(data):
+                break
+            marker = data[i]
+            i += 1
+            if marker in (0xD8, 0xD9) or (0xD0 <= marker <= 0xD7):
+                continue
+            if i + 2 > len(data):
+                break
+            seg_len = struct.unpack(">H", data[i : i + 2])[0]
+            if seg_len < 2 or i + seg_len > len(data):
+                break
+            if marker in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                if seg_len >= 7:
+                    h, w = struct.unpack(">HH", data[i + 3 : i + 7])
+                    if w > 0 and h > 0:
+                        return mime, w, h
+                break
+            i += seg_len
+    return mime, 1200, 675
+
+
 def _blog_index_metadata(output):
-    """Collect blog slugs, titles, and lastmod dates from built blog pages."""
+    """Collect blog metadata (titles, descriptions, dates, author, image) from built blog pages."""
     entries = {}
     blog_root = output / "blog"
     if not blog_root.is_dir():
         return entries
+    today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     for page in sorted(blog_root.glob("*/index.html")):
         slug = page.parent.name
         txt = page.read_text(encoding="utf-8", errors="ignore")
-        tm = re.search(r"<title>(.*?)</title>", txt, re.S)
-        title = re.sub(r"\s+—\s+VAS$", "", tm.group(1).strip()) if tm else slug
+
+        tm = re.search(r"<title>(.*?)</title>", txt, re.S | re.I)
+        raw_title = unescape(tm.group(1)).strip() if tm else slug
+        title = re.sub(r"\s+—\s+VAS$", "", raw_title)
+
         title_en = title
         ptm = re.search(r"data-page-titles='([^']+)'", txt) or re.search(r'data-page-titles="([^"]+)"', txt)
         if ptm:
             try:
                 parsed_t = json.loads(unescape(ptm.group(1)))
-                if parsed_t.get("en"):
-                    title_en = re.sub(r"\s+—\s+VAS$", "", parsed_t["en"].strip())
+                if isinstance(parsed_t, dict) and parsed_t.get("en"):
+                    title_en = re.sub(r"\s+—\s+VAS$", "", unescape(str(parsed_t["en"])).strip())
             except json.JSONDecodeError:
                 pass
-        dm = re.search(r'"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})"', txt) or re.search(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})"', txt)
-        lastmod = dm.group(1) if dm else None
-        entries[slug] = {"slug": slug, "title": title, "title_en": title_en, "lastmod": lastmod}
+
+        blog_posting = {}
+        for ld_match in re.finditer(r'<script\s+type="application/ld\+json"[^>]*>(.*?)</script>', txt, re.S | re.I):
+            try:
+                obj = json.loads(ld_match.group(1))
+            except json.JSONDecodeError:
+                continue
+            if isinstance(obj, dict) and obj.get("@type") == "BlogPosting":
+                blog_posting = obj
+                break
+
+        dm_meta = (
+            re.search(r'<meta\b[^>]*\bname=["\']description["\'][^>]*\bcontent=["\']([^"\']*)["\']', txt, re.I)
+            or re.search(r'<meta\b[^>]*\bcontent=["\']([^"\']*)["\'][^>]*\bname=["\']description["\']', txt, re.I)
+        )
+        desc_vi = unescape(dm_meta.group(1)).strip() if dm_meta else ""
+        if not desc_vi and blog_posting.get("description"):
+            desc_vi = unescape(str(blog_posting["description"])).strip()
+
+        desc_en = desc_vi
+        pdm = re.search(r"data-page-descriptions='([^']+)'", txt) or re.search(r'data-page-descriptions="([^"]+)"', txt)
+        if pdm:
+            try:
+                parsed_d = json.loads(unescape(pdm.group(1)))
+                if isinstance(parsed_d, dict) and parsed_d.get("en"):
+                    desc_en = unescape(str(parsed_d["en"])).strip()
+            except json.JSONDecodeError:
+                pass
+
+        ogm = (
+            re.search(r'<meta\b[^>]*\bproperty=["\']og:image["\'][^>]*\bcontent=["\']([^"\']*)["\']', txt, re.I)
+            or re.search(r'<meta\b[^>]*\bcontent=["\']([^"\']*)["\'][^>]*\bproperty=["\']og:image["\']', txt, re.I)
+        )
+        og_image = unescape(ogm.group(1)).strip() if ogm else ""
+        if not og_image and isinstance(blog_posting.get("image"), str):
+            og_image = unescape(blog_posting["image"]).strip()
+
+        raw_pub = str(blog_posting.get("datePublished") or "").strip()
+        raw_mod = str(blog_posting.get("dateModified") or "").strip()
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw_pub):
+            raw_pub = ""
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw_mod):
+            raw_mod = ""
+        date_published = raw_pub or raw_mod or today_str
+        date_modified = raw_mod or raw_pub or today_str
+        lastmod = raw_mod or raw_pub or None
+
+        author_obj = blog_posting.get("author")
+        author_name = ""
+        if isinstance(author_obj, dict):
+            author_name = unescape(str(author_obj.get("name") or "")).strip()
+        elif isinstance(author_obj, str):
+            author_name = unescape(author_obj).strip()
+        if not author_name:
+            author_name = "Huy Tran"
+
+        entries[slug] = {
+            "slug": slug,
+            "title": title,
+            "title_en": title_en,
+            "desc_vi": desc_vi,
+            "desc_en": desc_en,
+            "date_published": date_published,
+            "date_modified": date_modified,
+            "lastmod": lastmod,
+            "og_image": og_image,
+            "author_name": author_name,
+        }
     return entries
+
+
+def _xml_clean(value):
+    return re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", value or "")
+
+
+def _rfc822_utc(date_str, fallback_date):
+    candidate = (date_str or "").strip()
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", candidate):
+        candidate = fallback_date
+    y, m, d = (int(part) for part in candidate.split("-"))
+    return format_datetime(datetime(y, m, d, 0, 0, 0, tzinfo=timezone.utc), usegmt=False)
+
+
+def generate_rss_feeds(output, blog_meta, today=None):
+    """Generate UTF-8 RSS 2.0 feeds at /feed.xml (VI) and /en/feed.xml (EN)."""
+    output = Path(output)
+    today_str = today or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    sorted_items = sorted(
+        blog_meta.items(),
+        key=lambda item: (
+            item[1].get("date_published") or today_str,
+            item[1].get("date_modified") or item[1].get("date_published") or today_str,
+            item[0],
+        ),
+        reverse=True,
+    )
+
+    feeds = (
+        {
+            "lang": "vi",
+            "dest": output / "feed.xml",
+            "self_url": f"{PRIMARY_ORIGIN}feed.xml",
+            "channel_link": f"{PRIMARY_ORIGIN}blog/",
+            "channel_title": "Vie Agentic Skill — Blog & Hướng dẫn AI Agent",
+            "channel_desc": "Hướng dẫn thực hành, kiến trúc và đánh giá AI Agent Skills từ Vie Agentic Skill (VAS).",
+            "items": sorted_items,
+        },
+        {
+            "lang": "en",
+            "dest": output / "en" / "feed.xml",
+            "self_url": f"{PRIMARY_ORIGIN}en/feed.xml",
+            "channel_link": f"{PRIMARY_ORIGIN}en/blog/",
+            "channel_title": "Vie Agentic Skill — AI Agent Guides & Blog",
+            "channel_desc": "Practical guides, architectures, and benchmarks for AI Agent Skills from Vie Agentic Skill (VAS).",
+            "items": [
+                (slug, info)
+                for slug, info in sorted_items
+                if (output / "en" / "blog" / slug / "index.html").is_file()
+            ],
+        },
+    )
+
+    resolved_output = output.resolve()
+    for spec in feeds:
+        items = spec["items"]
+        last_build = _rfc822_utc(items[0][1].get("date_published") if items else today_str, today_str)
+        lines = [
+            '<?xml version="1.0" encoding="UTF-8"?>',
+            '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/">',
+            "  <channel>",
+            f"    <title>{escape(_xml_clean(spec['channel_title']), quote=False)}</title>",
+            f"    <link>{escape(spec['channel_link'], quote=False)}</link>",
+            f"    <description>{escape(_xml_clean(spec['channel_desc']), quote=False)}</description>",
+            f"    <language>{spec['lang']}</language>",
+            f'    <atom:link href="{escape(spec["self_url"], quote=True)}" rel="self" type="application/rss+xml"/>',
+            f"    <lastBuildDate>{last_build}</lastBuildDate>",
+        ]
+        for slug, info in items:
+            is_en = spec["lang"] == "en"
+            item_link = f"{PRIMARY_ORIGIN}{'en/' if is_en else ''}blog/{slug}/"
+            item_title = (info.get("title_en") if is_en else info.get("title")) or info.get("title") or slug
+            item_desc = (info.get("desc_en") if is_en else info.get("desc_vi")) or info.get("desc_vi") or item_title
+            pub_date = _rfc822_utc(info.get("date_published"), today_str)
+            creator = info.get("author_name") or "Huy Tran"
+            lines.extend([
+                "    <item>",
+                f"      <title>{escape(_xml_clean(item_title), quote=False)}</title>",
+                f"      <link>{escape(item_link, quote=False)}</link>",
+                f'      <guid isPermaLink="true">{escape(item_link, quote=False)}</guid>',
+                f"      <pubDate>{pub_date}</pubDate>",
+                f"      <description>{escape(_xml_clean(item_desc), quote=False)}</description>",
+                f"      <dc:creator>{escape(_xml_clean(creator), quote=False)}</dc:creator>",
+            ])
+            og_image = (info.get("og_image") or "").strip()
+            if og_image.startswith(PRIMARY_ORIGIN):
+                rel = og_image[len(PRIMARY_ORIGIN):].lstrip("/")
+                if rel:
+                    asset_path = (output / rel).resolve()
+                    if asset_path.is_relative_to(resolved_output) and asset_path.is_file():
+                        mime, width, height = _image_dimensions_and_mime(asset_path)
+                        if mime:
+                            img_url = escape(og_image, quote=True)
+                            lines.append(
+                                f'      <media:content url="{img_url}" medium="image" width="{width}" height="{height}"/>'
+                            )
+                            lines.append(
+                                f'      <enclosure url="{img_url}" length="{asset_path.stat().st_size}" type="{mime}"/>'
+                            )
+            lines.append("    </item>")
+        lines.extend(["  </channel>", "</rss>", ""])
+        spec["dest"].parent.mkdir(parents=True, exist_ok=True)
+        spec["dest"].write_text("\n".join(lines), encoding="utf-8")
 
 
 def _inject_blog_breadcrumb(source, slug, title):
@@ -645,6 +878,39 @@ def _build_english_blog_html(source, slug):
         count=1,
     )
     out = _inject_hreflang(out, vi_url, en_url)
+    out, robots_count = re.subn(
+        r'<meta\s+name="robots"\s+content="[^"]*">',
+        '<meta name="robots" content="index, follow, max-image-preview:large">',
+        out,
+        count=1,
+        flags=re.I,
+    )
+    if robots_count == 0:
+        out = re.sub(
+            r'(<link\s+rel="canonical"\s+href="[^"]*">)',
+            lambda m: '<meta name="robots" content="index, follow, max-image-preview:large">\n' + m.group(1),
+            out,
+            count=1,
+            flags=re.I,
+        )
+    out = re.sub(r'<link\b[^>]*\btype="application/rss\+xml"[^>]*>\s*', "", out, flags=re.I)
+    en_rss = _rss_links_html("en")
+    if re.search(r'<link\s+rel="alternate"\s+hreflang="x-default"[^>]*>', out, flags=re.I):
+        out = re.sub(
+            r'(<link\s+rel="alternate"\s+hreflang="x-default"[^>]*>)',
+            lambda m: m.group(1) + "\n" + en_rss,
+            out,
+            count=1,
+            flags=re.I,
+        )
+    else:
+        out = re.sub(
+            r'(<link\s+rel="canonical"\s+href="[^"]*">)',
+            lambda m: m.group(1) + "\n" + en_rss,
+            out,
+            count=1,
+            flags=re.I,
+        )
     for attr_name, attr_val, new_val in (
         ("property", "og:title", en_title_short),
         ("property", "og:description", en_desc),
@@ -749,8 +1015,9 @@ def _seo_page_shell(*, depth, route, title_vi, title_en, desc_vi, desc_en, og_pa
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{escape(active_title)}</title>
 <meta name="description" content="{escape(active_desc, quote=True)}">
-<meta name="robots" content="index, follow"><meta name="theme-color" content="#f3efea">
+<meta name="robots" content="index, follow, max-image-preview:large"><meta name="theme-color" content="#f3efea">
 <link rel="canonical" href="{canonical}">{hreflang_tags}
+{_rss_links_html(lang)}
 <link rel="icon" href="{prefix}assets/brand/vas-icon.png">
 <link rel="stylesheet" href="{prefix}catalog.css?v={versions["catalog.css"]}">
 <link rel="stylesheet" href="{prefix}blog/blog.css?v={versions["blog/blog.css"]}">
@@ -1049,6 +1316,9 @@ def generate_seo_pages(root, output, manifests, analytics):
             en_article.parent.mkdir(parents=True, exist_ok=True)
             en_article.write_text(en_html, encoding="utf-8")
             en_blog_routes.append((f"en/blog/{slug}/", info["lastmod"] or today))
+
+    # 3c. Generate VI (/feed.xml) and EN (/en/feed.xml) RSS 2.0 feeds
+    generate_rss_feeds(output, blog_meta, today=today)
 
     # 4. Generate Top Flagship Static Skill Pages (/skill/<id>/index.html)
     skill_routes = []

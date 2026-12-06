@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Kiểm thử hồi quy, bảo mật &amp; bộ nhớ dài hạn AI Agent — VAS</title>
   <meta name="description" content="Khám phá 3 khoảng trống kỹ thuật lớn nhất về AI Agent: Thiết lập bộ khung đánh giá hồi quy (Eval Harness), phòng thủ tấn công Prompt Injection và cơ chế.">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f3efea">
   <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/kiem-thu-bao-mat-va-bo-nho-dai-han-cho-ai-agent/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
   <link rel="icon" href="../../assets/brand/vas-icon.png">
   <link rel="stylesheet" href="../../catalog.css">
   <link rel="stylesheet" href="../blog.css">
@@ -16,12 +18,14 @@
   <meta property="og:title" content="Kiểm thử hồi quy, bảo mật &amp; bộ nhớ dài hạn AI Agent">
   <meta property="og:description" content="Khám phá 3 khoảng trống kỹ thuật lớn nhất về AI Agent: Thiết lập bộ khung đánh giá hồi quy (Eval Harness), phòng thủ tấn công Prompt Injection và cơ chế.">
   <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/kiem-thu-bao-mat-va-bo-nho-dai-han-cho-ai-agent/">
-  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/og/og-testing-security.png">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/skillevaluator-benchmark.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Kiểm thử hồi quy, bảo mật &amp; bộ nhớ dài hạn AI Agent">
   <meta name="twitter:description" content="Khám phá 3 khoảng trống kỹ thuật lớn nhất về AI Agent: Thiết lập bộ khung đánh giá hồi quy (Eval Harness), phòng thủ tấn công Prompt Injection và cơ chế.">
-  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/og/og-testing-security.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Kiểm thử hồi quy, bảo mật và bộ nhớ dài hạn cho AI Agent: 3 kỹ thuật nâng cao giải quyết Content Gap","description":"Khám phá 3 khoảng trống kỹ thuật lớn nhất về AI Agent: Thiết lập bộ khung đánh giá hồi quy (Eval Harness), phòng thủ tấn công Prompt Injection và cơ chế bộ nhớ chia sẻ dài hạn (Stateful Shared Memory).","url":"https://vie-agentic-skills.vercel.app/blog/kiem-thu-bao-mat-va-bo-nho-dai-han-cho-ai-agent/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/kiem-thu-bao-mat-va-bo-nho-dai-han-cho-ai-agent/","inLanguage":["vi","en"],"datePublished":"2026-12-04","dateModified":"2026-12-04","author":{"@type":"Organization","name":"Vie Agentic Skill"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/og/og-testing-security.png"}</script>
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/skillevaluator-benchmark.jpg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Kiểm thử hồi quy, bảo mật và bộ nhớ dài hạn cho AI Agent: 3 kỹ thuật nâng cao giải quyết Content Gap", "description": "Khám phá 3 khoảng trống kỹ thuật lớn nhất về AI Agent: Thiết lập bộ khung đánh giá hồi quy (Eval Harness), phòng thủ tấn công Prompt Injection và cơ chế bộ nhớ chia sẻ dài hạn (Stateful Shared Memory).", "url": "https://vie-agentic-skills.vercel.app/blog/kiem-thu-bao-mat-va-bo-nho-dai-han-cho-ai-agent/", "mainEntityOfPage": "https://vie-agentic-skills.vercel.app/blog/kiem-thu-bao-mat-va-bo-nho-dai-han-cho-ai-agent/", "inLanguage": ["vi", "en"], "datePublished": "2026-12-04", "dateModified": "2026-12-04", "author": {"@type": "Person", "name": "Huy Tran", "url": "https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"}, "publisher": {"@type": "Organization", "name": "Vie Agentic Skill", "url": "https://vie-agentic-skills.vercel.app/"}, "image": "https://vie-agentic-skills.vercel.app/assets/blog/skillevaluator-benchmark.jpg"}</script>
   <script src="../blog.js" defer></script>
 </head>
 <body>
@@ -42,10 +46,11 @@
   <header class="guide-heading">
     <p class="guide-eyebrow"><span data-language="vi">Kỹ thuật Agent nâng cao</span><span data-language="en" hidden>Advanced Agent Engineering</span></p>
     <h1><span data-language="vi">Kiểm thử hồi quy, bảo mật và bộ nhớ dài hạn cho AI Agent: 3 kỹ thuật nâng cao giải quyết Content Gap</span><span data-language="en" hidden>Regression Testing, Security, and Long-Term Memory for AI Agents: 3 Advanced Techniques Closing the Content Gap</span></h1>
-    <p class="guide-byline"><span data-language="vi">Biên soạn bởi Vie Agentic Skill</span><span data-language="en" hidden>Prepared by Vie Agentic Skill</span></p>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-04">2026-12-04</time></p>
   </header>
   <div class="guide-layout">
     <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/skillevaluator-benchmark.jpg" alt="Ma trận kiểm thử hồi quy, phòng chống prompt injection và đánh giá bộ nhớ dài hạn cho AI Agent" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
       <p class="guide-lead" data-language="vi">Khi nghiên cứu các nội dung kỹ thuật phổ biến trên Google về AI Coding Agent, hầu hết các bài viết hiện tại chỉ dừng lại ở các khái niệm sơ khởi: giải thích prompt là gì, cú pháp cấu hình <code>AGENTS.md</code> hay cách tạo một thư mục skill đơn giản. Tuy nhiên, khi đưa AI agent vào môi trường phát triển thực tế của doanh nghiệp, các đội ngũ kỹ sư ngay lập tức đối mặt với <strong>3 khoảng trống kiến trúc lớn (Content Gap)</strong> mà hầu như chưa có tài liệu nào phân tích thấu đáo: (1) Làm sao để kiểm thử hồi quy xem agent có bị suy giảm năng lực (Evals), (2) Làm sao để ngăn chặn tấn công Prompt Injection qua tài liệu và Web fetch, và (3) Làm sao để agent ghi nhớ bài học giữa các phiên làm việc (Stateful Shared Memory). Bài viết này sẽ phân tích chi tiết giải pháp cho cả 3 bài toán trên.</p>
       <p class="guide-lead" data-language="en" hidden>A survey of search engine coverage across developer platforms reveals that most discussions on AI coding agents remain superficial: basic prompt tips, high-level <code>AGENTS.md</code> syntax, or trivial directory walkthroughs. However, when enterprise engineering teams deploy autonomous agents into mission-critical codebases, they confront <strong>three critical architectural content gaps</strong> that standard tutorials fail to address: (1) Continuous regression testing for agent reasoning drift (Evaluation Harnesses), (2) Deterministic defense against indirect prompt injections via untrusted inputs, and (3) Cross-session stateful shared memory. This guide establishes concrete production solutions for all three challenges.</p>
 

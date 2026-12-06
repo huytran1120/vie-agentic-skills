@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Xử lý video và âm thanh tự động với FFmpeg và AI Agent — VAS</title>
   <meta name="description" content="Quy trình tự động hóa cắt ghép video, trích xuất âm thanh, chuẩn hóa âm lượng EBU R128 và nén H.264/H.265 cho web bằng FFmpeg cùng AI coding agent.">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f3efea">
   <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/xu-ly-video-va-am-thanh-tu-dong-voi-ffmpeg-va-ai/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
   <link rel="icon" href="../../assets/brand/vas-icon.png">
   <link rel="stylesheet" href="../../catalog.css">
   <link rel="stylesheet" href="../blog.css">
@@ -16,12 +18,14 @@
   <meta property="og:title" content="Xử lý video và âm thanh tự động với FFmpeg và AI Agent">
   <meta property="og:description" content="Quy trình tự động hóa cắt ghép video, trích xuất âm thanh, chuẩn hóa âm lượng EBU R128 và nén H.264/H.265 cho web bằng FFmpeg cùng AI coding agent.">
   <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/xu-ly-video-va-am-thanh-tu-dong-voi-ffmpeg-va-ai/">
-  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/og/og-video-motion.png">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/demos/video-and-motion.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Xử lý video và âm thanh tự động với FFmpeg và AI Agent">
   <meta name="twitter:description" content="Quy trình tự động hóa cắt ghép video, trích xuất âm thanh, chuẩn hóa âm lượng EBU R128 và nén H.264/H.265 cho web bằng FFmpeg cùng AI coding agent.">
-  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/og/og-video-motion.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Xử lý video và âm thanh tự động với FFmpeg và AI Agent","description":"Quy trình tự động hóa cắt ghép video, trích xuất âm thanh, chuẩn hóa âm lượng EBU R128 và nén H.264/H.265 cho web bằng FFmpeg cùng AI coding agent.","url":"https://vie-agentic-skills.vercel.app/blog/xu-ly-video-va-am-thanh-tu-dong-voi-ffmpeg-va-ai/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/xu-ly-video-va-am-thanh-tu-dong-voi-ffmpeg-va-ai/","inLanguage":["vi","en"],"datePublished":"2026-12-03","dateModified":"2026-12-03","author":{"@type":"Organization","name":"Vie Agentic Skill"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/og/og-video-motion.png"}</script>
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/demos/video-and-motion.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Xử lý video và âm thanh tự động với FFmpeg và AI Agent", "description": "Quy trình tự động hóa cắt ghép video, trích xuất âm thanh, chuẩn hóa âm lượng EBU R128 và nén H.264/H.265 cho web bằng FFmpeg cùng AI coding agent.", "url": "https://vie-agentic-skills.vercel.app/blog/xu-ly-video-va-am-thanh-tu-dong-voi-ffmpeg-va-ai/", "mainEntityOfPage": "https://vie-agentic-skills.vercel.app/blog/xu-ly-video-va-am-thanh-tu-dong-voi-ffmpeg-va-ai/", "inLanguage": ["vi", "en"], "datePublished": "2026-12-03", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "Huy Tran", "url": "https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"}, "publisher": {"@type": "Organization", "name": "Vie Agentic Skill", "url": "https://vie-agentic-skills.vercel.app/"}, "image": "https://vie-agentic-skills.vercel.app/assets/demos/video-and-motion.png"}</script>
   <script src="../blog.js" defer></script>
 </head>
 <body>
@@ -42,10 +46,11 @@
   <header class="guide-heading">
     <p class="guide-eyebrow"><span data-language="vi">Đa phương tiện &amp; FFmpeg</span><span data-language="en" hidden>Multimedia &amp; FFmpeg</span></p>
     <h1><span data-language="vi">Xử lý video và âm thanh tự động với FFmpeg và AI Agent</span><span data-language="en" hidden>Automated Video and Audio Processing with FFmpeg and AI Agents</span></h1>
-    <p class="guide-byline"><span data-language="vi">Biên soạn bởi Vie Agentic Skill</span><span data-language="en" hidden>Prepared by Vie Agentic Skill</span></p>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-03">2026-12-03</time></p>
   </header>
   <div class="guide-layout">
     <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/demos/video-and-motion.png" alt="Chuỗi xử lý cắt ghép video, chuyển mã và chuẩn hóa âm thanh tự động bằng FFmpeg và AI Agent" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
       <p class="guide-lead" data-language="vi">FFmpeg là công cụ dòng lệnh xử lý đa phương tiện mạnh mẽ nhất thế giới nhưng cú pháp tham số của nó thường rất phức tạp và khó nhớ. Khi tự viết lệnh FFmpeg, lập trình viên dễ gặp lỗi re-encoding không cần thiết gây giảm chất lượng hình ảnh, hoặc chọn sai pixel format khiến video không phát được trên trình duyệt Safari/iOS. Bằng cách trang bị skill <a data-catalog-skill="ffmpeg-skill" href="../../?lang=vi&amp;skill=ffmpeg-skill&amp;agent=codex">ffmpeg-skill</a> cho AI agent, bạn có thể tự động hóa toàn bộ việc cắt đoạn nhanh bằng keyframes, chuẩn hóa âm thanh theo tiêu chuẩn podcast EBU R128 và nén video tối ưu cho web.</p>
       <p class="guide-lead" data-language="en" hidden>FFmpeg is an industry-standard multimedia processing powerhouse, yet its command-line parameter surface is notoriously steep. Developers manually crafting commands frequently trigger accidental re-encoding, degrading fidelity, or select incompatible pixel formats that fail playback on Safari and iOS devices. Using <a data-catalog-skill="ffmpeg-skill" href="../../?lang=en&amp;skill=ffmpeg-skill&amp;agent=codex">ffmpeg-skill</a>, AI coding agents generate precise, lossless clipping recipes, EBU R128 audio normalization pipelines, and high-efficiency web compression flags.</p>
 

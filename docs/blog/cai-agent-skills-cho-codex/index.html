@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cài Agent Skills cho Codex: đúng thư mục &amp; kiểm tra — VAS</title>
   <meta name="description" content="Cài Agent Skills cho Codex vào .agents/skills bằng VAS; phân biệt phạm vi dự án và cá nhân, kiểm tra discovery, tệp phụ thuộc và cách gỡ.">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f3efea">
   <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/cai-agent-skills-cho-codex/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
   <link rel="icon" href="../../assets/brand/vas-icon.png">
   <link rel="stylesheet" href="../../catalog.css">
   <link rel="stylesheet" href="../blog.css">
@@ -16,14 +18,14 @@
   <meta property="og:title" content="Cài Agent Skills cho Codex: đúng thư mục &amp; kiểm tra">
   <meta property="og:description" content="Cài skill vào .agents/skills, xác minh Codex nhận diện và giữ đủ scripts, references cùng thông tin quản lý bản cài.">
   <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/cai-agent-skills-cho-codex/">
-  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/og/og-agent-architecture.png">
-  <meta property="og:image:width" content="1280">
-  <meta property="og:image:height" content="640">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/cli-agent-setup.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Cài Agent Skills cho Codex: đúng thư mục &amp; kiểm tra">
   <meta name="twitter:description" content="Chọn phạm vi, cài đủ tệp và kiểm tra một skill trong Codex bằng CLI VAS.">
-  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/og/og-agent-architecture.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cài Agent Skills cho Codex: đúng thư mục, kiểm tra hoạt động","description":"Cài Agent Skills cho Codex vào .agents/skills bằng VAS; phân biệt phạm vi dự án và cá nhân, kiểm tra discovery, tệp phụ thuộc và cách gỡ.","url":"https://vie-agentic-skills.vercel.app/blog/cai-agent-skills-cho-codex/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/cai-agent-skills-cho-codex/","inLanguage":"vi-VN","datePublished":"2026-11-06","dateModified":"2026-11-06","author":{"@type":"Organization","name":"Vie Agentic Skill"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/og/og-agent-architecture.png"}</script>
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/cli-agent-setup.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Cài Agent Skills cho Codex: đúng thư mục, kiểm tra hoạt động", "description": "Cài Agent Skills cho Codex vào .agents/skills bằng VAS; phân biệt phạm vi dự án và cá nhân, kiểm tra discovery, tệp phụ thuộc và cách gỡ.", "url": "https://vie-agentic-skills.vercel.app/blog/cai-agent-skills-cho-codex/", "mainEntityOfPage": "https://vie-agentic-skills.vercel.app/blog/cai-agent-skills-cho-codex/", "inLanguage": "vi-VN", "datePublished": "2026-11-06", "dateModified": "2026-11-06", "author": {"@type": "Person", "name": "Huy Tran", "url": "https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"}, "publisher": {"@type": "Organization", "name": "Vie Agentic Skill", "url": "https://vie-agentic-skills.vercel.app/"}, "image": "https://vie-agentic-skills.vercel.app/assets/blog/cli-agent-setup.png"}</script>
   <script src="../blog.js" defer></script>
 </head>
 <body>
@@ -43,9 +45,9 @@
   <header class="guide-heading">
     <p class="guide-eyebrow"><span data-language="vi">Cài đặt / Codex</span><span data-language="en" hidden>Installation / Codex</span></p>
     <h1><span data-language="vi">Cài Agent Skills cho Codex: đúng thư mục, kiểm tra hoạt động</span><span data-language="en" hidden>Install Agent Skills in Codex: paths, discovery and verification</span></h1>
-    <p class="guide-byline"><span data-language="vi">Biên soạn bởi Vie Agentic Skill · Cập nhật </span><span data-language="en" hidden>By Vie Agentic Skill · Updated </span><time datetime="2026-11-06">2026-11-06</time></p>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-11-06">2026-11-06</time></p>
   </header>
-  <div class="guide-layout"><article class="guide-prose">
+  <div class="guide-layout"><article class="guide-prose"><figure class="guide-cover"><img src="../../assets/blog/cli-agent-setup.png" alt="Cấu trúc thư mục cài đặt Agent Skills cho OpenAI Codex qua .agents/skills và xác thực SHA-256" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
     <p class="guide-lead" data-language="vi">Để Codex nhận một skill, cần đặt cả thư mục skill vào nơi Codex đọc, rồi kiểm tra việc nhận diện trong phiên làm việc. Bài này dùng CLI VAS để cài vào <code>.agents/skills</code> và giữ thông tin quản lý bản cài.</p>
     <p class="guide-lead" data-language="en" hidden>Codex needs the complete skill folder in a location it scans. This guide uses the VAS CLI to install into <code>.agents/skills</code>, retain installation records and verify discovery in a working session.</p>
     <details><summary><span data-language="vi">Trong bài này</span><span data-language="en" hidden>On this page</span></summary><ul>

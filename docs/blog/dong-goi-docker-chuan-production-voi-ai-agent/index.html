@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Đóng gói Docker chuẩn Production với AI Agent — VAS</title>
   <meta name="description" content="Hướng dẫn cùng AI agent tối ưu Dockerfile chuẩn production: áp dụng multi-stage build, giảm dung lượng image, thiết lập non-root user và bảo mật biến môi.">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f3efea">
   <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/dong-goi-docker-chuan-production-voi-ai-agent/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
   <link rel="icon" href="../../assets/brand/vas-icon.png">
   <link rel="stylesheet" href="../../catalog.css">
   <link rel="stylesheet" href="../blog.css">
@@ -16,12 +18,14 @@
   <meta property="og:title" content="Đóng gói Docker chuẩn Production với AI Agent">
   <meta property="og:description" content="Hướng dẫn cùng AI agent tối ưu Dockerfile chuẩn production: áp dụng multi-stage build, giảm dung lượng image, thiết lập non-root user và bảo mật biến môi.">
   <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/dong-goi-docker-chuan-production-voi-ai-agent/">
-  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/og/og-devops-cloud.png">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/cloud-devops-security.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Đóng gói Docker chuẩn Production với AI Agent">
   <meta name="twitter:description" content="Hướng dẫn cùng AI agent tối ưu Dockerfile chuẩn production: áp dụng multi-stage build, giảm dung lượng image, thiết lập non-root user và bảo mật biến môi.">
-  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/og/og-devops-cloud.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Đóng gói Docker chuẩn Production với AI: Tối ưu layer và bảo mật","description":"Hướng dẫn cùng AI agent tối ưu Dockerfile chuẩn production: áp dụng multi-stage build, giảm dung lượng image, thiết lập non-root user và bảo mật biến môi trường.","url":"https://vie-agentic-skills.vercel.app/blog/dong-goi-docker-chuan-production-voi-ai-agent/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/dong-goi-docker-chuan-production-voi-ai-agent/","inLanguage":["vi","en"],"datePublished":"2026-12-03","dateModified":"2026-12-03","author":{"@type":"Organization","name":"Vie Agentic Skill"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/og/og-devops-cloud.png"}</script>
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/cloud-devops-security.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Đóng gói Docker chuẩn Production với AI: Tối ưu layer và bảo mật", "description": "Hướng dẫn cùng AI agent tối ưu Dockerfile chuẩn production: áp dụng multi-stage build, giảm dung lượng image, thiết lập non-root user và bảo mật biến môi trường.", "url": "https://vie-agentic-skills.vercel.app/blog/dong-goi-docker-chuan-production-voi-ai-agent/", "mainEntityOfPage": "https://vie-agentic-skills.vercel.app/blog/dong-goi-docker-chuan-production-voi-ai-agent/", "inLanguage": ["vi", "en"], "datePublished": "2026-12-03", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "Huy Tran", "url": "https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"}, "publisher": {"@type": "Organization", "name": "Vie Agentic Skill", "url": "https://vie-agentic-skills.vercel.app/"}, "image": "https://vie-agentic-skills.vercel.app/assets/blog/cloud-devops-security.png"}</script>
   <script src="../blog.js" defer></script>
 </head>
 <body>
@@ -42,10 +46,11 @@
   <header class="guide-heading">
     <p class="guide-eyebrow"><span data-language="vi">DevOps &amp; Containerization</span><span data-language="en" hidden>DevOps &amp; Containerization</span></p>
     <h1><span data-language="vi">Đóng gói Docker chuẩn Production với AI: Tối ưu layer và bảo mật</span><span data-language="en" hidden>Production-Ready Docker Packaging with AI: Layer Optimization and Security</span></h1>
-    <p class="guide-byline"><span data-language="vi">Biên soạn bởi Vie Agentic Skill</span><span data-language="en" hidden>Prepared by Vie Agentic Skill</span></p>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-03">2026-12-03</time></p>
   </header>
   <div class="guide-layout">
     <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/cloud-devops-security.png" alt="Kiến trúc đóng gói container Docker multi-stage an toàn chuẩn production và kiểm soát bảo mật hạ tầng" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
       <p class="guide-lead" data-language="vi">Nhiều Dockerfile do AI sinh tự động thường mắc phải những lỗi cơ bản: kích thước image lên đến hàng gigabyte vì chứa cả trình biên dịch và devDependencies, chạy ngầm với quyền <code>root</code> tối cao, hoặc sơ suất đưa token bí mật vào lệnh <code>ENV</code>. Bằng cách trang bị skill <a data-catalog-skill="docker-expert" href="../../?lang=vi&amp;skill=docker-expert&amp;agent=codex">docker-expert</a>, bạn có thể hướng dẫn AI coding agent áp dụng mô hình multi-stage build hiện đại, giảm hơn 80% dung lượng image và bảo vệ môi trường vận hành an toàn.</p>
       <p class="guide-lead" data-language="en" hidden>Default Dockerfiles emitted by AI assistants often harbor critical operational flaws: bloated image sizes spanning gigabytes from bundled compilers and devDependencies, containers executing as privileged <code>root</code>, and secret tokens hardcoded into build-time <code>ENV</code> layers. Equipped with <a data-catalog-skill="docker-expert" href="../../?lang=en&amp;skill=docker-expert&amp;agent=codex">docker-expert</a>, your AI agent follows modern multi-stage patterns, cutting image size by over 80% and enforcing strict runtime safety.</p>
 

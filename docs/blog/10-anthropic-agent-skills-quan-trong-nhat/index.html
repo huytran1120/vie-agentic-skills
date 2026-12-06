@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>6 skill Anthropic và 4 runbook VAS cho tài liệu, UI và MCP — VAS</title>
   <meta name="description" content="Khám phá 6 skill Anthropic và 4 runbook VAS độc lập: xử lý PDF, Excel, Word, PowerPoint, thiết kế UI độc đáo, áp dụng brand guidelines, tự tạo skill và.">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f3efea">
   <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/10-anthropic-agent-skills-quan-trong-nhat/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
   <link rel="icon" href="../../assets/brand/vas-icon.png">
   <link rel="stylesheet" href="../../catalog.css">
   <link rel="stylesheet" href="../blog.css">
@@ -16,12 +18,14 @@
   <meta property="og:title" content="6 skill Anthropic và 4 runbook VAS cho tài liệu, UI và MCP">
   <meta property="og:description" content="Khám phá 6 skill Anthropic và 4 runbook VAS độc lập: xử lý PDF, Excel, Word, PowerPoint, thiết kế UI độc đáo, áp dụng brand guidelines, tự tạo skill và.">
   <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/10-anthropic-agent-skills-quan-trong-nhat/">
-  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/og/og-agent-architecture.png">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/agent-architecture-mcp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="6 skill Anthropic và 4 runbook VAS cho tài liệu, UI và MCP">
   <meta name="twitter:description" content="Khám phá 6 skill Anthropic và 4 runbook VAS độc lập: xử lý PDF, Excel, Word, PowerPoint, thiết kế UI độc đáo, áp dụng brand guidelines, tự tạo skill và.">
-  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/og/og-agent-architecture.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"6 skill Anthropic và 4 runbook VAS cho tài liệu, UI và MCP","description":"Khám phá 6 skill Anthropic và 4 runbook VAS độc lập: xử lý PDF, Excel, Word, PowerPoint, thiết kế UI độc đáo, áp dụng brand guidelines, tự tạo skill và xây dựng MCP server.","url":"https://vie-agentic-skills.vercel.app/blog/10-anthropic-agent-skills-quan-trong-nhat/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/10-anthropic-agent-skills-quan-trong-nhat/","inLanguage":["vi","en"],"datePublished":"2026-12-03","dateModified":"2026-12-03","author":{"@type":"Organization","name":"Vie Agentic Skill"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/og/og-agent-architecture.png"}</script>
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/agent-architecture-mcp.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "6 skill Anthropic và 4 runbook VAS cho tài liệu, UI và MCP", "description": "Khám phá 6 skill Anthropic và 4 runbook VAS độc lập: xử lý PDF, Excel, Word, PowerPoint, thiết kế UI độc đáo, áp dụng brand guidelines, tự tạo skill và xây dựng MCP server.", "url": "https://vie-agentic-skills.vercel.app/blog/10-anthropic-agent-skills-quan-trong-nhat/", "mainEntityOfPage": "https://vie-agentic-skills.vercel.app/blog/10-anthropic-agent-skills-quan-trong-nhat/", "inLanguage": ["vi", "en"], "datePublished": "2026-12-03", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "Huy Tran", "url": "https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"}, "publisher": {"@type": "Organization", "name": "Vie Agentic Skill", "url": "https://vie-agentic-skills.vercel.app/"}, "image": "https://vie-agentic-skills.vercel.app/assets/blog/agent-architecture-mcp.png"}</script>
   <script src="../blog.js" defer></script>
 </head>
 <body>
@@ -42,10 +46,11 @@
   <header class="guide-heading">
     <p class="guide-eyebrow"><span data-language="vi">Hệ sinh thái Anthropic &amp; VAS</span><span data-language="en" hidden>Anthropic &amp; VAS Ecosystem</span></p>
     <h1><span data-language="vi">6 skill Anthropic và 4 runbook VAS cho tài liệu, UI và MCP</span><span data-language="en" hidden>6 Anthropic Skills and 4 VAS Runbooks for Documents, UI, and MCP</span></h1>
-    <p class="guide-byline"><span data-language="vi">Biên soạn bởi Vie Agentic Skill</span><span data-language="en" hidden>Prepared by Vie Agentic Skill</span></p>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-03">2026-12-03</time></p>
   </header>
   <div class="guide-layout">
     <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/agent-architecture-mcp.png" alt="Sơ đồ kiến trúc phân tầng giữa AGENTS.md, SKILL.md và MCP cho 10 Anthropic Agent Skills và VAS runbooks" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
       <p class="guide-lead" data-language="vi">Khi Anthropic công bố kho lưu trữ mã nguồn mở các Agent Skills chính thức, cộng đồng AI coding toàn cầu đã có trong tay những cẩm nang tiêu chuẩn để mở rộng năng lực của trợ lý AI. Trong hệ sinh thái <strong>Vie Agentic Skill (VAS)</strong>, mười kỹ năng được tuyển chọn dưới đây kết hợp giữa <strong>6 kỹ năng chính thức từ Anthropic</strong> (giao diện, thương hiệu, MCP, meta-skill và media) cùng <strong>4 runbook xử lý tài liệu do VAS phát triển độc lập theo giấy phép MIT</strong> (PDF, Excel, Word, PowerPoint), mang lại một bộ công cụ toàn diện cho Claude Code, Codex, Cursor hay Antigravity.</p>
       <p class="guide-lead" data-language="en" hidden>When Anthropic open-sourced their official agent skills repository, developers gained a standard pattern for expanding AI assistant capabilities. Within the <strong>Vie Agentic Skill (VAS)</strong> ecosystem, this curated collection pairs <strong>six official Anthropic skills</strong> (interface design, branding, MCP, meta-authoring, and media) with <strong>four independently authored MIT document runbooks</strong> (PDF, Excel, Word, PowerPoint), delivering a cohesive toolkit for Claude Code, Codex, Cursor, and Antigravity.</p>
 

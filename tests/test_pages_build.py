@@ -1,5 +1,6 @@
-import functools
 import contextlib
+from email.utils import parsedate_to_datetime
+import functools
 import io
 from hashlib import sha256
 from html.parser import HTMLParser
@@ -675,6 +676,183 @@ class PagesBuildTests(unittest.TestCase):
                     resolved.is_relative_to(output.resolve()) and resolved.exists(),
                     f"Broken {attr}='{val}' in {en_page.relative_to(output)} -> {resolved}",
                 )
+
+        # 6. Discover robots meta & RSS autodiscovery across built VI and EN entrypoints
+        robots_tag = '<meta name="robots" content="index, follow, max-image-preview:large">'
+        vi_rss_href = 'href="https://vie-agentic-skills.vercel.app/feed.xml"'
+        en_rss_href = 'href="https://vie-agentic-skills.vercel.app/en/feed.xml"'
+        pages_to_check = [
+            (output / "index.html", False),
+            (output / "hub/index.html", False),
+            (output / "en/hub/index.html", True),
+            (output / "blog/index.html", False),
+            (output / "en/blog/index.html", True),
+            (output / "hub/thiet-ke-ui-ux/index.html", False),
+            (output / "en/hub/thiet-ke-ui-ux/index.html", True),
+            (output / "skill/refactoring-ui/index.html", False),
+            (output / "skill/webapp-testing/index.html", False),
+            (output / "en/blog/tao-video-khoa-hoc-manim-3b1b/index.html", True),
+            (output / "en/blog/bo-stack-skill-chuan-cho-du-an-fullstack-2026/index.html", True),
+            (output / "en/blog/xu-huong-ai-coding-agent-va-bo-quy-tac-skill-md-2026/index.html", True),
+        ]
+        for built_page, is_en in pages_to_check:
+            self.assertTrue(built_page.is_file(), f"Missing built page: {built_page}")
+            content = built_page.read_text(encoding="utf-8")
+            rel_name = built_page.relative_to(output).as_posix()
+            self.assertIn(robots_tag, content, rel_name)
+            self.assertIn('type="application/rss+xml"', content, rel_name)
+            self.assertIn(vi_rss_href, content, rel_name)
+            self.assertIn(en_rss_href, content, rel_name)
+            if is_en:
+                self.assertLess(content.index(en_rss_href), content.index(vi_rss_href), rel_name)
+            else:
+                self.assertLess(content.index(vi_rss_href), content.index(en_rss_href), rel_name)
+
+        # 7. Generated VI (/feed.xml) and EN (/en/feed.xml) RSS 2.0 feeds
+        rss_ns = {
+            "atom": "http://www.w3.org/2005/Atom",
+            "dc": "http://purl.org/dc/elements/1.1/",
+            "media": "http://search.yahoo.com/mrss/",
+        }
+        expected_articles = len(list((output / "blog").glob("*/index.html")))
+        self.assertEqual(expected_articles, 60)
+        for feed_rel, expected_self, link_prefix in (
+            ("feed.xml", "https://vie-agentic-skills.vercel.app/feed.xml", "https://vie-agentic-skills.vercel.app/blog/"),
+            ("en/feed.xml", "https://vie-agentic-skills.vercel.app/en/feed.xml", "https://vie-agentic-skills.vercel.app/en/blog/"),
+        ):
+            feed_path = output / feed_rel
+            self.assertTrue(feed_path.is_file(), f"Missing RSS feed: {feed_rel}")
+            raw_xml = feed_path.read_text(encoding="utf-8")
+            self.assertNotIn("&amp;amp;", raw_xml, feed_rel)
+            rss_root = ET.fromstring(raw_xml)
+            self.assertEqual(rss_root.tag, "rss")
+            self.assertEqual(rss_root.attrib.get("version"), "2.0")
+            channel = rss_root.find("channel")
+            self.assertIsNotNone(channel)
+            atom_self = channel.find("atom:link", rss_ns)
+            self.assertIsNotNone(atom_self)
+            self.assertEqual(atom_self.attrib.get("href"), expected_self)
+            self.assertEqual(atom_self.attrib.get("rel"), "self")
+            items = channel.findall("item")
+            self.assertEqual(len(items), expected_articles, feed_rel)
+            pub_dates = []
+            for item in items:
+                title_el = item.find("title")
+                link_el = item.find("link")
+                guid_el = item.find("guid")
+                pub_el = item.find("pubDate")
+                desc_el = item.find("description")
+                creator_el = item.find("dc:creator", rss_ns)
+                self.assertTrue(title_el is not None and title_el.text and title_el.text.strip())
+                self.assertTrue(link_el is not None and link_el.text and link_el.text.startswith(link_prefix))
+                self.assertTrue(guid_el is not None and guid_el.text == link_el.text)
+                self.assertTrue(desc_el is not None and desc_el.text and desc_el.text.strip())
+                self.assertTrue(creator_el is not None and creator_el.text == "Huy Tran")
+                self.assertIsNotNone(pub_el)
+                parsed_dt = parsedate_to_datetime(pub_el.text.strip())
+                self.assertIsNotNone(parsed_dt.tzinfo)
+                pub_dates.append(parsed_dt)
+                media_el = item.find("media:content", rss_ns)
+                enclosure_el = item.find("enclosure")
+                self.assertIsNotNone(media_el, f"Missing <media:content> for {link_el.text}")
+                self.assertIsNotNone(enclosure_el, f"Missing <enclosure> for {link_el.text}")
+                self.assertGreaterEqual(int(media_el.attrib["width"]), 1200)
+                self.assertGreaterEqual(int(media_el.attrib["height"]), 675)
+                img_url = enclosure_el.attrib["url"]
+                self.assertEqual(media_el.attrib["url"], img_url)
+                self.assertTrue(img_url.startswith("https://vie-agentic-skills.vercel.app/"))
+                asset_rel = urlparse(img_url).path.lstrip("/")
+                asset_file = output / asset_rel
+                self.assertTrue(asset_file.is_file(), f"RSS enclosure points to missing file: {asset_rel}")
+                self.assertEqual(int(enclosure_el.attrib["length"]), asset_file.stat().st_size)
+                self.assertIn(enclosure_el.attrib["type"], ("image/png", "image/jpeg"))
+            self.assertEqual(pub_dates, sorted(pub_dates, reverse=True), f"Items not sorted newest-first in {feed_rel}")
+
+    def test_rss_feed_generation_unescapes_entities_and_selects_blogposting_over_breadcrumb(self):
+        with tempfile.TemporaryDirectory(prefix="vas-rss-unit-") as temp:
+            output = Path(temp)
+            (output / "assets").mkdir(parents=True)
+            png_header = b"\x89PNG\r\n\x1a\n" + struct.pack(">I4sII5B", 13, b"IHDR", 1200, 675, 8, 2, 0, 0, 0) + b"\x00\x00\x00\x00"
+            (output / "assets/cover.png").write_bytes(png_header)
+
+            alpha_dir = output / "blog/alpha-guide"
+            alpha_dir.mkdir(parents=True)
+            breadcrumb_ld = json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": []})
+            blogposting_ld = json.dumps({
+                "@context": "https://schema.org",
+                "@type": "BlogPosting",
+                "headline": "Guide & Tips",
+                "datePublished": "2026-11-10",
+                "dateModified": "2026-11-12",
+                "author": {"@type": "Person", "name": "Huy Tran"},
+            })
+            (alpha_dir / "index.html").write_text(
+                '<!doctype html><html lang="vi"><head>'
+                '<title>Guide &amp; Tips — VAS</title>'
+                '<meta name="description" content="Testing &amp; QA">'
+                '<meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/cover.png">'
+                f'<script type="application/ld+json">{breadcrumb_ld}</script>'
+                f'<script type="application/ld+json">{blogposting_ld}</script>'
+                '</head><body><main id="guide-main" '
+                'data-page-titles=\'{"vi":"Guide &amp; Tips — VAS","en":"EN Guide &amp; Tips — VAS"}\' '
+                'data-page-descriptions=\'{"vi":"Testing &amp; QA","en":"EN Testing &amp; QA"}\'>'
+                '</main></body></html>',
+                encoding="utf-8",
+            )
+            (output / "en/blog/alpha-guide").mkdir(parents=True)
+            (output / "en/blog/alpha-guide/index.html").write_text("<html></html>", encoding="utf-8")
+
+            beta_dir = output / "blog/beta-guide"
+            beta_dir.mkdir(parents=True)
+            beta_ld = json.dumps({
+                "@context": "https://schema.org",
+                "@type": "BlogPosting",
+                "headline": "Beta Guide",
+                "datePublished": "2026-12-01",
+                "dateModified": "2026-12-01",
+                "author": {"@type": "Person", "name": "Huy Tran"},
+            })
+            (beta_dir / "index.html").write_text(
+                '<!doctype html><html lang="vi"><head>'
+                '<title>Beta Guide — VAS</title>'
+                '<meta name="description" content="Newer post">'
+                f'<script type="application/ld+json">{beta_ld}</script>'
+                '</head><body></body></html>',
+                encoding="utf-8",
+            )
+
+            meta = PAGES._blog_index_metadata(output)
+            self.assertEqual(meta["alpha-guide"]["title"], "Guide & Tips")
+            self.assertEqual(meta["alpha-guide"]["title_en"], "EN Guide & Tips")
+            self.assertEqual(meta["alpha-guide"]["desc_vi"], "Testing & QA")
+            self.assertEqual(meta["alpha-guide"]["desc_en"], "EN Testing & QA")
+            self.assertEqual(meta["alpha-guide"]["date_published"], "2026-11-10")
+            self.assertEqual(meta["alpha-guide"]["date_modified"], "2026-11-12")
+            self.assertEqual(meta["alpha-guide"]["author_name"], "Huy Tran")
+
+            PAGES.generate_rss_feeds(output, meta, today="2026-12-06")
+            vi_raw = (output / "feed.xml").read_text(encoding="utf-8")
+            en_raw = (output / "en/feed.xml").read_text(encoding="utf-8")
+            self.assertNotIn("&amp;amp;", vi_raw)
+            self.assertNotIn("&amp;amp;", en_raw)
+
+            ns = {"media": "http://search.yahoo.com/mrss/"}
+            vi_items = ET.fromstring(vi_raw).findall("./channel/item")
+            self.assertEqual([i.find("link").text for i in vi_items], [
+                "https://vie-agentic-skills.vercel.app/blog/beta-guide/",
+                "https://vie-agentic-skills.vercel.app/blog/alpha-guide/",
+            ])
+            self.assertEqual(vi_items[1].find("title").text, "Guide & Tips")
+            self.assertEqual(vi_items[1].find("description").text, "Testing & QA")
+            self.assertEqual(vi_items[1].find("media:content", ns).attrib["width"], "1200")
+            self.assertEqual(vi_items[1].find("enclosure").attrib["length"], str(len(png_header)))
+
+            en_items = ET.fromstring(en_raw).findall("./channel/item")
+            self.assertEqual([i.find("link").text for i in en_items], [
+                "https://vie-agentic-skills.vercel.app/en/blog/alpha-guide/",
+            ])
+            self.assertEqual(en_items[0].find("title").text, "EN Guide & Tips")
+            self.assertEqual(en_items[0].find("description").text, "EN Testing & QA")
 
 
 if __name__ == "__main__":

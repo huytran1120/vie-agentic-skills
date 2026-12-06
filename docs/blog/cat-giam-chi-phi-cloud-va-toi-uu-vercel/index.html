@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Cắt giảm 40% chi phí Cloud: Kỹ thuật tối ưu hóa Vercel cùng AI Agent — VAS</title>
   <meta name="description" content="Hướng dẫn sử dụng skill vercel-optimize cùng AI Agent để rà soát chi phí Vercel: giảm Function Invocations, tối ưu Fast Data Transfer và cắt giảm 40% hóa đơn.">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f3efea">
   <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/cat-giam-chi-phi-cloud-va-toi-uu-vercel/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
   <link rel="icon" href="../../assets/brand/vas-icon.png">
   <link rel="stylesheet" href="../../catalog.css">
   <link rel="stylesheet" href="../blog.css">
@@ -16,12 +18,14 @@
   <meta property="og:title" content="Cắt giảm 40% chi phí Cloud: Kỹ thuật tối ưu hóa Vercel cùng AI Agent">
   <meta property="og:description" content="Hướng dẫn sử dụng skill vercel-optimize cùng AI Agent để rà soát chi phí Vercel: giảm Function Invocations, tối ưu Fast Data Transfer và cắt giảm 40% hóa đơn.">
   <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/cat-giam-chi-phi-cloud-va-toi-uu-vercel/">
-  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/social-preview.png">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/cloud-devops-security.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Cắt giảm 40% chi phí Cloud: Kỹ thuật tối ưu hóa Vercel cùng AI Agent">
   <meta name="twitter:description" content="Hướng dẫn sử dụng skill vercel-optimize cùng AI Agent để rà soát chi phí Vercel: giảm Function Invocations, tối ưu Fast Data Transfer và cắt giảm 40% hóa đơn.">
-  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/social-preview.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cắt giảm 40% chi phí Cloud: Kỹ thuật tối ưu hóa Vercel cùng AI Agent","description":"Hướng dẫn sử dụng skill vercel-optimize cùng AI Agent để rà soát chi phí Vercel: giảm Function Invocations, tối ưu Fast Data Transfer và cắt giảm 40% hóa đơn.","url":"https://vie-agentic-skills.vercel.app/blog/cat-giam-chi-phi-cloud-va-toi-uu-vercel/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/cat-giam-chi-phi-cloud-va-toi-uu-vercel/","inLanguage":["vi","en"],"datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Organization","name":"Vie Agentic Skill"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/social-preview.png"}</script>
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/cloud-devops-security.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Cắt giảm 40% chi phí Cloud: Kỹ thuật tối ưu hóa Vercel cùng AI Agent", "description": "Hướng dẫn sử dụng skill vercel-optimize cùng AI Agent để rà soát chi phí Vercel: giảm Function Invocations, tối ưu Fast Data Transfer và cắt giảm 40% hóa đơn.", "url": "https://vie-agentic-skills.vercel.app/blog/cat-giam-chi-phi-cloud-va-toi-uu-vercel/", "mainEntityOfPage": "https://vie-agentic-skills.vercel.app/blog/cat-giam-chi-phi-cloud-va-toi-uu-vercel/", "inLanguage": ["vi", "en"], "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Person", "name": "Huy Tran", "url": "https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"}, "publisher": {"@type": "Organization", "name": "Vie Agentic Skill", "url": "https://vie-agentic-skills.vercel.app/"}, "image": "https://vie-agentic-skills.vercel.app/assets/blog/cloud-devops-security.png"}</script>
   <script src="../blog.js" defer></script>
 </head>
 <body>
@@ -42,10 +46,11 @@
   <header class="guide-heading">
     <p class="guide-eyebrow"><span data-language="vi">DevOps &amp; Tối ưu hóa chi phí Cloud</span><span data-language="en" hidden>DevOps &amp; Cloud FinOps</span></p>
     <h1><span data-language="vi">Cắt giảm 40% chi phí Cloud: Kỹ thuật tối ưu hóa Vercel cùng AI Agent</span><span data-language="en" hidden>Cutting Cloud Costs by 40%: Vercel Optimization with AI Agents</span></h1>
-    <p class="guide-byline"><span data-language="vi">Biên soạn bởi Vie Agentic Skill • Dựa trên cẩm nang Vercel Labs</span><span data-language="en" hidden>Prepared by Vie Agentic Skill • Based on Vercel Labs standards</span></p>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> • Dựa trên cẩm nang Vercel Labs · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> • Based on Vercel Labs standards · Updated </span><time datetime="2026-12-06">2026-12-06</time></p>
   </header>
   <div class="guide-layout">
     <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/cloud-devops-security.png" alt="Biểu đồ tối ưu chi phí hạ tầng Cloud và Vercel Serverless với bộ nhớ đệm Edge và bảo mật WAF" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
       <p class="guide-lead" data-language="vi">Hiện tượng "Vercel Bill Shock" — một dự án Next.js hoặc SvelteKit quy mô vừa bất ngờ nhận hóa đơn hàng nghìn USD vào cuối tháng — là nỗi ám ảnh của nhiều nhóm phát triển và công ty khởi nghiệp. Nguyên nhân hiếm khi đến từ giá cả của nền tảng, mà chủ yếu do cấu hình sai lầm: Serverless Functions bị gọi liên tục không kiểm soát, Fast Data Transfer phình to vì tài nguyên chưa được nén, và bot cào dữ liệu kích hoạt hàng triệu lần tính toán vô ích. Sử dụng kỹ năng <a data-catalog-skill="vercel-optimize" href="../../?lang=vi&amp;skill=vercel-optimize&amp;agent=codex">vercel-optimize</a> từ Vercel Labs, các kỹ sư và AI Coding Agent có thể kiểm toán toàn diện mã nguồn dựa trên số liệu thực tế (Observability-First), giúp cắt giảm từ 30% đến 40% chi phí hạ tầng mỗi tháng.</p>
       <p class="guide-lead" data-language="en" hidden>The dread of "Vercel Bill Shock" — where an unoptimized Next.js, SvelteKit, or Nuxt application suddenly incurs thousands of dollars in surprise end-of-month invoices — plagues engineering teams worldwide. The root cause is rarely platform pricing, but misconfigured application architecture: uncontrolled serverless function invocations, ballooning Fast Data Transfer from uncompressed assets, and bot traffic repeatedly triggering dynamic compute. Leveraging the <a data-catalog-skill="vercel-optimize" href="../../?lang=en&amp;skill=vercel-optimize&amp;agent=codex">vercel-optimize</a> playbook from Vercel Labs enables developers and AI coding agents to run metrics-driven FinOps audits, slashing production cloud bills by 30% to 40%.</p>
 
