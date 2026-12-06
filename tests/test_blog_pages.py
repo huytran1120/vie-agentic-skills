@@ -71,6 +71,10 @@ SLUGS = (
     "nang-tam-gu-tham-my-ui-ux-design-taste-frontend",
     "chuan-hoa-giao-dien-mobile-apple-hig",
     "hoat-hoa-vi-tuong-tac-react-view-transitions",
+    "phuong-phap-luan-superpowers-cho-ai-coding-agent",
+    "ve-so-do-kien-truc-flat-editorial-svg-diagram-design",
+    "toi-uu-hoa-ai-search-perplexity-chatgpt-geo-aeo",
+    "cat-giam-chi-phi-cloud-va-toi-uu-vercel",
 )
 LINKED_SKILLS = {
     "ai-agents-architect",

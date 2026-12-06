@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Phương pháp luận Superpowers cho AI Coding Agent: Từ Vibe Coder đến Senior Engineer — VAS</title>
+  <meta name="description" content="Khám phá phương pháp luận Superpowers v7.0.2 của Jesse Vincent: biến AI coding agent thành kỹ sư phần mềm kỷ luật với TDD, Brainstorming, Subagents và Debug có hệ thống.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/phuong-phap-luan-superpowers-cho-ai-coding-agent/">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Phương pháp luận Superpowers cho AI Coding Agent: Từ Vibe Coder đến Senior Engineer">
+  <meta property="og:description" content="Khám phá phương pháp luận Superpowers v7.0.2 của Jesse Vincent: biến AI coding agent thành kỹ sư phần mềm kỷ luật với TDD, Brainstorming, Subagents và Debug có hệ thống.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/phuong-phap-luan-superpowers-cho-ai-coding-agent/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Phương pháp luận Superpowers cho AI Coding Agent: Từ Vibe Coder đến Senior Engineer">
+  <meta name="twitter:description" content="Khám phá phương pháp luận Superpowers v7.0.2 của Jesse Vincent: biến AI coding agent thành kỹ sư phần mềm kỷ luật với TDD, Brainstorming, Subagents và Debug có hệ thống.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/social-preview.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Phương pháp luận Superpowers cho AI Coding Agent: Từ Vibe Coder đến Senior Engineer","description":"Khám phá phương pháp luận Superpowers v7.0.2 của Jesse Vincent: biến AI coding agent thành kỹ sư phần mềm kỷ luật với TDD, Brainstorming, Subagents và Debug có hệ thống.","url":"https://vie-agentic-skills.vercel.app/blog/phuong-phap-luan-superpowers-cho-ai-coding-agent/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/phuong-phap-luan-superpowers-cho-ai-coding-agent/","inLanguage":["vi","en"],"datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Organization","name":"Vie Agentic Skill"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/social-preview.png"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.778</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,778</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1" data-page-titles='{"vi":"Phương pháp luận Superpowers cho AI Coding Agent: Từ Vibe Coder đến Senior Engineer — VAS","en":"The Superpowers Methodology for AI Coding Agents: From Vibe Coder to Senior Engineer — VAS"}' data-page-descriptions='{"vi":"Khám phá phương pháp luận Superpowers v7.0.2 của Jesse Vincent: biến AI coding agent thành kỹ sư phần mềm kỷ luật với TDD, Brainstorming, Subagents và Debug có hệ thống.","en":"Explore Jesse Vincent&#39;s Superpowers v7.0.2 methodology: transforming AI coding agents into disciplined senior software engineers through TDD, Brainstorming, Subagents, and Root Cause Debugging."}'>
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Phương pháp luận &amp; Kỹ thuật phần mềm</span><span data-language="en" hidden>Methodology &amp; Software Engineering</span></p>
+    <h1><span data-language="vi">Phương pháp luận Superpowers cho AI Coding Agent: Từ Vibe Coder đến Senior Engineer</span><span data-language="en" hidden>The Superpowers Methodology for AI Coding Agents: From Vibe Coder to Senior Engineer</span></h1>
+    <p class="guide-byline"><span data-language="vi">Biên soạn bởi Vie Agentic Skill • Dựa trên nghiên cứu của Jesse Vincent (obra)</span><span data-language="en" hidden>Prepared by Vie Agentic Skill • Based on research by Jesse Vincent (obra)</span></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <p class="guide-lead" data-language="vi">Phong trào "Vibe Coding" — viết prompt chung chung rồi để AI tự do sinh mã nguồn — đang bộc lộ những giới hạn nghiêm trọng: mã nguồn rác tích tụ, lỗi tiềm ẩn không được kiểm thử, và agent dễ bị "ảo giác" làm sai lệch kiến trúc. Để giải quyết triệt để vấn đề này, chuyên gia Jesse Vincent đã phát triển <strong>Superpowers</strong> (phiên bản v7.0.2), một phương pháp luận kỹ thuật phần mềm tự chủ hoàn chỉnh. Bằng cách xâu chuỗi 14 kỹ năng có thể kết hợp (composable skills), bộ kỹ năng <a data-catalog-skill="superpowers" href="../../?lang=vi&amp;skill=superpowers&amp;agent=codex">superpowers</a> buộc AI Agent phải vận hành với kỷ luật cao nhất: làm rõ ý định trước khi code, phát triển hướng kiểm thử (TDD), điều phối subagent cô lập và debug dứt điểm theo 4 pha khoa học.</p>
+      <p class="guide-lead" data-language="en" hidden>The "Vibe Coding" phenomenon — prompting loosely and letting LLMs blindly generate code — quickly runs into severe production walls: technical debt explodes, unverified regressions slip into releases, and hallucinations derail architecture. To definitively solve this, open-source veteran Jesse Vincent engineered <strong>Superpowers</strong> (release v7.0.2), an autonomous software engineering methodology. By chaining 14 composable skills, <a data-catalog-skill="superpowers" href="../../?lang=en&amp;skill=superpowers&amp;agent=codex">superpowers</a> forces AI agents into rigorous software discipline: intent clarification before typing, test-driven development (TDD), isolated subagent workers, and 4-phase root cause debugging.</p>
+
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#vong-doi-superpowers"><span data-language="vi">1. Vòng đời 7 bước của phương pháp luận Superpowers</span><span data-language="en" hidden>1. The 7-Step Lifecycle of the Superpowers Methodology</span></a></li>
+          <li><a href="#brainstorming-truoc-khi-code"><span data-language="vi">2. Brainstorming: Không bao giờ code vội vàng khi chưa chốt spec</span><span data-language="en" hidden>2. Brainstorming: Never Code Without a Signed-off Spec</span></a></li>
+          <li><a href="#ky-luat-tdd-red-green"><span data-language="vi">3. Kỷ luật TDD thực sự: Chu trình Red-Green-Refactor</span><span data-language="en" hidden>3. True Test-Driven Development: The Red-Green-Refactor Loop</span></a></li>
+          <li><a href="#dieu-phoi-subagent-co-lap"><span data-language="vi">4. Subagent-Driven Development và 2 tầng Code Review</span><span data-language="en" hidden>4. Subagent-Driven Development and Two-Stage Code Review</span></a></li>
+          <li><a href="#so-do-kien-truc-superpowers"><span data-language="vi">5. Sơ đồ quy trình kỹ sư tự chủ Superpowers</span><span data-language="en" hidden>5. Superpowers Autonomous Engineering Architecture</span></a></li>
+          <li><a href="#cai-dat-superpowers-vas"><span data-language="vi">6. Hướng dẫn cài đặt và áp dụng trong Cursor, Claude &amp; Devin</span><span data-language="en" hidden>6. Installation Guide for Cursor, Claude Code, and Devin</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="vong-doi-superpowers"><span data-language="vi">1. Vòng đời 7 bước của phương pháp luận Superpowers</span><span data-language="en" hidden>1. The 7-Step Lifecycle of the Superpowers Methodology</span></h2>
+      <div data-language="vi">
+        <p>Khác với thói quen lao vào viết mã nguồn ngay lập tức của hầu hết AI agent, <a data-catalog-skill="superpowers" href="../../?lang=vi&amp;skill=superpowers&amp;agent=codex">superpowers</a> ép agent đi qua một chu trình 7 bước chặt chẽ:</p>
+        <ol>
+          <li><strong>Bootstrap:</strong> Bắt buộc kiểm tra và nạp skill liên quan trước mọi phản hồi.</li>
+          <li><strong>Brainstorming:</strong> Hỏi rõ mục tiêu, bóc tách ràng buộc, chốt spec theo nguyên lý YAGNI (You Aren't Gonna Need It) và DRY.</li>
+          <li><strong>Writing Plans:</strong> Chia nhỏ spec thành các tác vụ thực thi 2–5 phút có thể kiểm chứng.</li>
+          <li><strong>Test-Driven Development (TDD):</strong> Viết test hỏng chứng minh thiếu sót trước khi viết code sản phẩm.</li>
+          <li><strong>Subagent-Driven Development:</strong> Phân chia tác vụ cho các subagent độc lập trên Git worktree riêng biệt.</li>
+          <li><strong>Two-Stage Code Review:</strong> Hai tầng thẩm định độc lập: Tầng 1 kiểm tra đúng spec, Tầng 2 kiểm tra chất lượng mã nguồn.</li>
+          <li><strong>Verification Before Completion:</strong> Đưa ra bằng chứng log test thực tế trước khi tuyên bố hoàn thành.</li>
+        </ol>
+      </div>
+      <div data-language="en" hidden>
+        <p>In contrast to standard agent impatience, <a data-catalog-skill="superpowers" href="../../?lang=en&amp;skill=superpowers&amp;agent=codex">superpowers</a> mandates a disciplined 7-step engineering loop:</p>
+        <ol>
+          <li><strong>Bootstrap:</strong> Mandatory skill checking before answering or modifying code.</li>
+          <li><strong>Brainstorming:</strong> Eliciting intent, extracting requirements, enforcing YAGNI and DRY.</li>
+          <li><strong>Writing Plans:</strong> Decomposing designs into 2–5 minute testable tasks.</li>
+          <li><strong>Test-Driven Development (TDD):</strong> Writing failing tests prior to implementation.</li>
+          <li><strong>Subagent-Driven Development:</strong> Dispatching independent depth-1 workers on clean Git worktrees.</li>
+          <li><strong>Two-Stage Code Review:</strong> Spec compliance gate followed by code quality review.</li>
+          <li><strong>Verification Before Completion:</strong> Demanding fresh execution evidence before task completion.</li>
+        </ol>
+      </div>
+
+      <h2 id="brainstorming-truoc-khi-code"><span data-language="vi">2. Brainstorming: Không bao giờ code vội vàng khi chưa chốt spec</span><span data-language="en" hidden>2. Brainstorming: Never Code Without a Signed-off Spec</span></h2>
+      <div data-language="vi">
+        <p>Sai lầm lớn nhất của lập trình viên khi làm việc với AI là đưa ra một prompt mơ hồ rồi để AI tự suy đoán. Kỹ năng <code>brainstorming</code> trong bộ Superpowers đóng vai trò một "Senior Reviewer":</p>
+        <ul>
+          <li><strong>Hỏi từng câu một (One question at a time):</strong> Ưu tiên câu hỏi trắc nghiệm để người dùng phản hồi nhanh, tránh gửi một bức tường văn bản tra hỏi.</li>
+          <li><strong>Khóa hiểu ý định (Understanding Lock):</strong> Tóm tắt 5 gạch đầu dòng về mục đích, đối tượng người dùng, các giả định và các mục tiêu loại trừ (Non-goals). Chỉ khi người dùng bấm xác nhận "Đồng ý", agent mới được phép chuyển sang bước lập kế hoạch.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <p>The single greatest cause of agent project failure is ambiguous prompting. The <code>brainstorming</code> component in Superpowers acts as a strict senior design gate:</p>
+        <ul>
+          <li><strong>One Question per Message:</strong> Prioritizing multiple-choice inquiries to reduce cognitive load.</li>
+          <li><strong>Understanding Lock:</strong> Summarizing 5 bullet points of requirements, constraints, assumptions, and non-goals. The agent cannot write a single line of code until the human partner explicitly confirms intent.</li>
+        </ul>
+      </div>
+
+      <h2 id="ky-luat-tdd-red-green"><span data-language="vi">3. Kỷ luật TDD thực sự: Chu trình Red-Green-Refactor</span><span data-language="en" hidden>3. True Test-Driven Development: The Red-Green-Refactor Loop</span></h2>
+      <div data-language="vi">
+        <p>Kỹ năng <code>test-driven-development</code> trong Superpowers loại bỏ hoàn toàn thói quen "code xong rồi viết test đối phó". Nó ép AI thực hiện đúng chu trình Red-Green-Refactor:</p>
+        <p>Bước 1 (RED): Viết một bài test thể hiện tính năng mới hoặc chứng minh lỗi bug. Chạy test và chứng kiến test <strong>bắt buộc phải FAILED</strong>.<br>
+        Bước 2 (GREEN): Viết lượng mã nguồn tối thiểu để test chuyển sang màu xanh (PASSED).<br>
+        Bước 3 (REFACTOR): Tối ưu hóa mã nguồn, loại bỏ trùng lặp mà không làm hỏng bài test vừa vượt qua.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>The <code>test-driven-development</code> skill eradicates after-the-fact test generation. It enforces pure Red-Green-Refactor cycles:</p>
+        <p>Step 1 (RED): Write a failing test proving missing behavior. Run it and verify it <strong>FAILS</strong>.<br>
+        Step 2 (GREEN): Author minimal production code until test turns green (PASSES).<br>
+        Step 3 (REFACTOR): Clean up abstractions and remove duplication with 100% test coverage safety.</p>
+      </div>
+
+      <h2 id="dieu-phoi-subagent-co-lap"><span data-language="vi">4. Subagent-Driven Development và 2 tầng Code Review</span><span data-language="en" hidden>4. Subagent-Driven Development and Two-Stage Code Review</span></h2>
+      <div data-language="vi">
+        <p>Khi đối mặt với các dự án lớn, việc nhồi nhét toàn bộ tác vụ vào một context duy nhất sẽ làm tràn bộ nhớ và suy giảm logic. Superpowers giải quyết bằng mô hình <strong>Subagent-Driven Development</strong>:</p>
+        <ul>
+          <li>Agent chính phân chia từng task độc lập cho một subagent phụ trách trên một Git worktree riêng biệt.</li>
+          <li>Mỗi khi subagent hoàn thành một task, mã nguồn phải trải qua <strong>2 tầng review độc lập</strong>:
+            <ol>
+              <li><em>Spec Review:</em> Mã nguồn có đáp ứng đầy đủ yêu cầu trong bản kế hoạch không?</li>
+              <li><em>Quality Review:</em> Mã nguồn có sạch sẽ, đúng quy ước dự án và không tạo ra nợ kỹ thuật không?</li>
+            </ol>
+          </li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <p>Complex tasks easily exhaust context windows. Superpowers orchestrates <strong>Subagent-Driven Development</strong>:</p>
+        <ul>
+          <li>The parent coordinator dispatches isolated subagents on dedicated Git worktrees.</li>
+          <li>Each task passes through <strong>two independent review gates</strong> before merging:
+            <ol>
+              <li><em>Spec Review:</em> Does the diff fulfill acceptance criteria?</li>
+              <li><em>Quality Review:</em> Does the diff respect project conventions without introducing technical debt?</li>
+            </ol>
+          </li>
+        </ul>
+      </div>
+
+      <h2 id="so-do-kien-truc-superpowers"><span data-language="vi">5. Sơ đồ quy trình kỹ sư tự chủ Superpowers</span><span data-language="en" hidden>5. Superpowers Autonomous Engineering Architecture</span></h2>
+      <div class="matrix-chart-container" style="margin: 1.5rem 0; overflow-x: auto;">
+        <svg viewBox="0 0 860 320" width="100%" height="auto" style="min-width: 720px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--surface-raised, #ffffff); border: 1px solid var(--border, #e5e0d8); border-radius: 8px;">
+          <!-- Stage 1 -->
+          <rect x="25" y="30" width="180" height="260" rx="8" fill="#f8fafc" stroke="#2563eb" stroke-width="1.5" />
+          <rect x="25" y="30" width="180" height="35" rx="8" fill="#2563eb" />
+          <text x="115" y="53" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">1. INTENT &amp; DESIGN</text>
+          <text x="40" y="85" font-size="11" font-weight="bold" fill="#0f172a">• using-superpowers</text>
+          <text x="45" y="105" font-size="10" fill="#64748b">Bắt buộc nạp skill</text>
+          <text x="40" y="135" font-size="11" font-weight="bold" fill="#0f172a">• brainstorming</text>
+          <text x="45" y="155" font-size="10" fill="#64748b">Hỏi từng câu một</text>
+          <text x="40" y="185" font-size="11" font-weight="bold" fill="#0f172a">• Understanding Lock</text>
+          <text x="45" y="205" font-size="10" fill="#64748b">Chốt 5 gạch đầu dòng</text>
+          <text x="40" y="235" font-size="11" font-weight="bold" fill="#0f172a">• writing-plans</text>
+          <text x="45" y="255" font-size="10" fill="#64748b">Bóc tách task 2-5p</text>
+
+          <!-- Arrow 1 -->
+          <line x1="205" y1="160" x2="235" y2="160" stroke="#94a3b8" stroke-width="2" />
+
+          <!-- Stage 2 -->
+          <rect x="235" y="30" width="180" height="260" rx="8" fill="#f8fafc" stroke="#10b981" stroke-width="1.5" />
+          <rect x="235" y="30" width="180" height="35" rx="8" fill="#10b981" />
+          <text x="325" y="53" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">2. TDD &amp; EXECUTION</text>
+          <text x="250" y="85" font-size="11" font-weight="bold" fill="#0f172a">• executing-plans</text>
+          <text x="255" y="105" font-size="10" fill="#64748b">Chạy kế hoạch in-line</text>
+          <text x="250" y="135" font-size="11" font-weight="bold" fill="#0f172a">• TDD Loop (RED)</text>
+          <text x="255" y="155" font-size="10" fill="#dc2626">Viết failing test</text>
+          <text x="250" y="185" font-size="11" font-weight="bold" fill="#0f172a">• TDD Loop (GREEN)</text>
+          <text x="255" y="205" font-size="10" fill="#16a34a">Viết minimal code</text>
+          <text x="250" y="235" font-size="11" font-weight="bold" fill="#0f172a">• using-git-worktrees</text>
+          <text x="255" y="255" font-size="10" fill="#64748b">Cô lập nhánh dev</text>
+
+          <!-- Arrow 2 -->
+          <line x1="415" y1="160" x2="445" y2="160" stroke="#94a3b8" stroke-width="2" />
+
+          <!-- Stage 3 -->
+          <rect x="445" y="30" width="180" height="260" rx="8" fill="#f8fafc" stroke="#a855f7" stroke-width="1.5" />
+          <rect x="445" y="30" width="180" height="35" rx="8" fill="#a855f7" />
+          <text x="535" y="53" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">3. SUBAGENTS &amp; QA</text>
+          <text x="460" y="85" font-size="11" font-weight="bold" fill="#0f172a">• subagent-dev</text>
+          <text x="465" y="105" font-size="10" fill="#64748b">Điều phối depth-1</text>
+          <text x="460" y="135" font-size="11" font-weight="bold" fill="#0f172a">• Spec Review</text>
+          <text x="465" y="155" font-size="10" fill="#64748b">Kiểm tra đúng đề</text>
+          <text x="460" y="185" font-size="11" font-weight="bold" fill="#0f172a">• Quality Review</text>
+          <text x="465" y="205" font-size="10" fill="#64748b">Soi sạch code smell</text>
+          <text x="460" y="235" font-size="11" font-weight="bold" fill="#0f172a">• dispatch-parallel</text>
+          <text x="465" y="255" font-size="10" fill="#64748b">Chạy song song</text>
+
+          <!-- Arrow 3 -->
+          <line x1="625" y1="160" x2="655" y2="160" stroke="#94a3b8" stroke-width="2" />
+
+          <!-- Stage 4 -->
+          <rect x="655" y="30" width="180" height="260" rx="8" fill="#f8fafc" stroke="#f43f5e" stroke-width="1.5" />
+          <rect x="655" y="30" width="180" height="35" rx="8" fill="#f43f5e" />
+          <text x="745" y="53" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">4. VERIFICATION</text>
+          <text x="670" y="85" font-size="11" font-weight="bold" fill="#0f172a">• systematic-debug</text>
+          <text x="675" y="105" font-size="10" fill="#64748b">Dò lỗi theo 4 pha</text>
+          <text x="670" y="135" font-size="11" font-weight="bold" fill="#0f172a">• verification</text>
+          <text x="675" y="155" font-size="10" fill="#dc2626">Có test log mới DONE</text>
+          <text x="670" y="185" font-size="11" font-weight="bold" fill="#0f172a">• finishing-branch</text>
+          <text x="675" y="205" font-size="10" fill="#64748b">Squash &amp; Merge PR</text>
+          <text x="670" y="235" font-size="11" font-weight="bold" fill="#0f172a">• writing-skills</text>
+          <text x="675" y="255" font-size="10" fill="#64748b">Tự học đúc kết skill</text>
+        </svg>
+      </div>
+
+      <h2 id="cai-dat-superpowers-vas"><span data-language="vi">6. Hướng dẫn cài đặt và áp dụng trong Cursor, Claude &amp; Devin</span><span data-language="en" hidden>6. Installation Guide for Cursor, Claude Code, and Devin</span></h2>
+      <div data-language="vi">
+        <p>Bạn có thể cài đặt toàn bộ phương pháp luận <a data-catalog-skill="superpowers" href="../../?lang=vi&amp;skill=superpowers&amp;agent=codex">superpowers</a> vào workspace chỉ với một dòng lệnh duy nhất qua VAS:</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Install the complete <a data-catalog-skill="superpowers" href="../../?lang=en&amp;skill=superpowers&amp;agent=codex">superpowers</a> methodology suite via the VAS CLI with a single command:</p>
+      </div>
+
+      <pre><code class="language-bash"># Cài đặt bộ kỹ năng Superpowers vào workspace
+./vas install superpowers using-superpowers brainstorming test-driven-development systematic-debugging verification-before-completion --target workspace --mode link
+
+# Kiểm tra trạng thái kích hoạt
+./vas status --target workspace</code></pre>
+
+      <div data-language="vi">
+        <p>Câu lệnh prompt mẫu để kích hoạt quy trình kỹ sư chuyên nghiệp:</p>
+        <blockquote><em>"Áp dụng phương pháp luận <a data-catalog-skill="superpowers" href="../../?lang=vi&amp;skill=superpowers&amp;agent=codex">superpowers</a> để xây dựng tính năng này: bắt đầu bằng `brainstorming` để chốt spec, lập kế hoạch chi tiết với `writing-plans` và áp dụng `test-driven-development` để viết test trước khi viết code sản phẩm!"</em></blockquote>
+      </div>
+      <div data-language="en" hidden>
+        <p>Command your agent in Cursor, Claude Code, or Devin:</p>
+        <blockquote><em>"Apply the <a data-catalog-skill="superpowers" href="../../?lang=en&amp;skill=superpowers&amp;agent=codex">superpowers</a> methodology to architect this feature: begin with `brainstorming` to lock the spec, decompose tasks with `writing-plans`, and enforce `test-driven-development` prior to writing production code!"</em></blockquote>
+      </div>
+    </article>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body>
+</html>

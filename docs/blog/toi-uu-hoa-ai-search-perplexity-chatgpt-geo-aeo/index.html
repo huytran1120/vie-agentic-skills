@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Đón đầu AI Search: Tối ưu hóa Perplexity và ChatGPT với GEO và AEO — VAS</title>
+  <meta name="description" content="Hướng dẫn làm chủ Generative Engine Optimization (GEO) và AEO: kỹ thuật cấu trúc nội dung Answer-First, Schema trích dẫn và tối ưu nguồn cho ChatGPT, Perplexity.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/toi-uu-hoa-ai-search-perplexity-chatgpt-geo-aeo/">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Đón đầu AI Search: Tối ưu hóa Perplexity và ChatGPT với GEO và AEO">
+  <meta property="og:description" content="Hướng dẫn làm chủ Generative Engine Optimization (GEO) và AEO: kỹ thuật cấu trúc nội dung Answer-First, Schema trích dẫn và tối ưu nguồn cho ChatGPT, Perplexity.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/toi-uu-hoa-ai-search-perplexity-chatgpt-geo-aeo/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Đón đầu AI Search: Tối ưu hóa Perplexity và ChatGPT với GEO và AEO">
+  <meta name="twitter:description" content="Hướng dẫn làm chủ Generative Engine Optimization (GEO) và AEO: kỹ thuật cấu trúc nội dung Answer-First, Schema trích dẫn và tối ưu nguồn cho ChatGPT, Perplexity.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/social-preview.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Đón đầu AI Search: Tối ưu hóa Perplexity và ChatGPT với GEO và AEO","description":"Hướng dẫn làm chủ Generative Engine Optimization (GEO) và AEO: kỹ thuật cấu trúc nội dung Answer-First, Schema trích dẫn và tối ưu nguồn cho ChatGPT, Perplexity.","url":"https://vie-agentic-skills.vercel.app/blog/toi-uu-hoa-ai-search-perplexity-chatgpt-geo-aeo/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/toi-uu-hoa-ai-search-perplexity-chatgpt-geo-aeo/","inLanguage":["vi","en"],"datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Organization","name":"Vie Agentic Skill"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/social-preview.png"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.778</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,778</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1" data-page-titles='{"vi":"Đón đầu AI Search: Tối ưu hóa Perplexity và ChatGPT với GEO và AEO — VAS","en":"Winning AI Search: Optimizing for Perplexity and ChatGPT with GEO and AEO — VAS"}' data-page-descriptions='{"vi":"Hướng dẫn làm chủ Generative Engine Optimization (GEO) và AEO: kỹ thuật cấu trúc nội dung Answer-First, Schema trích dẫn và tối ưu nguồn cho ChatGPT, Perplexity.","en":"A comprehensive guide to Generative Engine Optimization (GEO) and Answer Engine Optimization (AEO): Answer-First structures, citation schema, and multi-engine visibility."}'>
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Tăng trưởng &amp; Tối ưu hóa tìm kiếm</span><span data-language="en" hidden>Growth &amp; Search Optimization</span></p>
+    <h1><span data-language="vi">Đón đầu AI Search: Tối ưu hóa Perplexity và ChatGPT với GEO và AEO</span><span data-language="en" hidden>Winning AI Search: Optimizing for Perplexity and ChatGPT with GEO and AEO</span></h1>
+    <p class="guide-byline"><span data-language="vi">Biên soạn bởi Vie Agentic Skill • Dựa trên cẩm nang Frank Heijdenrijk</span><span data-language="en" hidden>Prepared by Vie Agentic Skill • Based on playbooks by Frank Heijdenrijk</span></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <p class="guide-lead" data-language="vi">Hành vi tìm kiếm thông tin của người dùng toàn cầu đang trải qua bước ngoặt lịch sử: thay vì gõ từ khóa vào Google rồi nhấp vào 10 đường link xanh truyền thống, ngày càng nhiều người hỏi trực tiếp <strong>ChatGPT Search, Perplexity, Gemini và Copilot</strong> để nhận câu trả lời tổng hợp tức thì. Nếu thương hiệu và bài viết kỹ thuật của bạn chỉ làm SEO theo kiểu nhồi từ khóa cũ, bạn sẽ vô hình trước các công cụ AI. Kỹ năng <a data-catalog-skill="ai-search-optimization" href="../../?lang=vi&amp;skill=ai-search-optimization&amp;agent=codex">ai-search-optimization</a> định hình chiến lược <strong>GEO (Generative Engine Optimization)</strong> và <strong>AEO (Answer Engine Optimization)</strong> — phương pháp tối ưu hóa bài viết để các công cụ AI trích dẫn đường link của bạn làm câu trả lời đáng tin cậy.</p>
+      <p class="guide-lead" data-language="en" hidden>Global search behavior is experiencing an epochal transition: instead of querying Google for 10 blue links, developers and decision-makers increasingly prompt <strong>ChatGPT Search, Perplexity, Gemini, and Microsoft Copilot</strong> for direct answers. Traditional keyword-stuffed SEO leaves products completely invisible in the generative era. The <a data-catalog-skill="ai-search-optimization" href="../../?lang=en&amp;skill=ai-search-optimization&amp;agent=codex">ai-search-optimization</a> skill implements <strong>GEO (Generative Engine Optimization)</strong> and <strong>AEO (Answer Engine Optimization)</strong> — structuring digital assets so AI answer engines cite and recommend your brand as primary reference material.</p>
+
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#co-che-hoat-dong-ai-search"><span data-language="vi">1. Cơ chế hoạt động của AI Search: Retrieval + Fan-out</span><span data-language="en" hidden>1. How AI Search Operates: Retrieval + Sub-Query Fan-Out</span></a></li>
+          <li><a href="#bon-don-bay-geo"><span data-language="vi">2. Bốn đòn bẩy cốt lõi trong Generative Engine Optimization</span><span data-language="en" hidden>2. The Four Core Levers of Generative Engine Optimization</span></a></li>
+          <li><a href="#dinh-dang-answer-first"><span data-language="vi">3. Định dạng Answer-First và cấu trúc trích xuất dữ liệu</span><span data-language="en" hidden>3. Answer-First Architecture and High-Extractability Formatting</span></a></li>
+          <li><a href="#so-sanh-seo-vs-geo"><span data-language="vi">4. Đối chiếu trực quan: Google SEO vs AI Engine GEO</span><span data-language="en" hidden>4. Visual Comparison: Traditional Google SEO vs Modern GEO</span></a></li>
+          <li><a href="#cai-dat-skill-ai-search"><span data-language="vi">5. Hướng dẫn cài đặt và câu lệnh Prompt thực chiến</span><span data-language="en" hidden>5. Installation Guide and Battle-Tested Prompts</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="co-che-hoat-dong-ai-search"><span data-language="vi">1. Cơ chế hoạt động của AI Search: Retrieval + Fan-out</span><span data-language="en" hidden>1. How AI Search Operates: Retrieval + Sub-Query Fan-Out</span></h2>
+      <div data-language="vi">
+        <p>Khi người dùng đặt một câu hỏi phức tạp trên Perplexity hoặc ChatGPT (ví dụ: <em>"So sánh chi phí triển khai AI Agent trên Kubernetes vs Cloudflare Workers"</em>), các engine này không chỉ tìm một từ khóa đơn lẻ:</p>
+        <ul>
+          <li><strong>Sub-query Fan-out:</strong> Mô hình tự động phân tách câu hỏi của người dùng thành 3–5 câu truy vấn tìm kiếm ngầm (sub-queries) chạy song song trên web.</li>
+          <li><strong>Truy xuất nguồn đa dạng:</strong> Perplexity thiên về các cuộc thảo luận chuyên sâu trên Reddit và GitHub; ChatGPT thiên về tài liệu chuẩn Wikipedia và ấn phẩm kỹ thuật chính thống; Google AI Overviews thiên về các trang có thẩm quyền chuyên gia (E-E-A-T).</li>
+          <li><strong>Tổng hợp và Gán nhãn trích dẫn:</strong> AI đọc quét 10–20 trang web thu thập được, trích xuất các sự thật (facts) và gắn các số chú thích <code>[1]</code>, <code>[2]</code> trỏ về link nguồn.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <p>When a user poses a multi-variable prompt on Perplexity or ChatGPT (e.g., <em>"Compare operational costs of running autonomous agents on Kubernetes vs Cloudflare Workers"</em>), answer engines execute an orchestrated pipeline:</p>
+        <ul>
+          <li><strong>Sub-Query Fan-Out:</strong> The agent splits the user's intent into 3–5 parallel targeted search queries.</li>
+          <li><strong>Multi-Source Retrieval:</strong> Perplexity leans toward authentic Reddit and GitHub threads; ChatGPT prioritizes Wikipedia and established technical papers; Google AI Overviews weights E-E-A-T authority.</li>
+          <li><strong>Synthesis &amp; Citation Footnotes:</strong> Scraped content is parsed for extractable facts, embedding interactive citation links <code>[1]</code>, <code>[2]</code> directly into the generated answer.</li>
+        </ul>
+      </div>
+
+      <h2 id="bon-don-bay-geo"><span data-language="vi">2. Bốn đòn bẩy cốt lõi trong Generative Engine Optimization</span><span data-language="en" hidden>2. The Four Core Levers of Generative Engine Optimization</span></h2>
+      <div data-language="vi">
+        <p>Kỹ năng <a data-catalog-skill="ai-search-optimization" href="../../?lang=vi&amp;skill=ai-search-optimization&amp;agent=codex">ai-search-optimization</a> xây dựng chiến lược tăng trưởng quanh 4 đòn bẩy kỹ thuật:</p>
+        <ol>
+          <li><strong>Khả năng cào dữ liệu (Retrievability):</strong> Mở khóa robots.txt cho các bot tìm kiếm mới (<code>OAI-SearchBot</code>, <code>PerplexityBot</code>, <code>ClaudeBot</code>).</li>
+          <li><strong>Độ rõ ràng của thực thể (Entity Clarity):</strong> Cấu trúc Schema.org rõ ràng để AI phân biệt thương hiệu của bạn là một công ty phần mềm, một công cụ hay một thư viện mã nguồn mở.</li>
+          <li><strong>Định dạng dễ trích xuất (Extractable Content):</strong> Bố cục số liệu dạng bảng đối chiếu, danh sách gạch đầu dòng rõ ràng thay vì những đoạn văn dài lê thê.</li>
+          <li><strong>Nhắc đến tự nhiên từ bên thứ ba (Earned Mentions):</strong> AI tin tưởng các bài thảo luận tự nhiên trên Reddit, Hacker News, X và GitHub hơn là các trang landing page tự quảng cáo.</li>
+        </ol>
+      </div>
+      <div data-language="en" hidden>
+        <p>The <a data-catalog-skill="ai-search-optimization" href="../../?lang=en&amp;skill=ai-search-optimization&amp;agent=codex">ai-search-optimization</a> methodology centers on four technical levers:</p>
+        <ol>
+          <li><strong>Crawler Retrievability:</strong> Ensuring permissive robots.txt directives for AI agents (<code>OAI-SearchBot</code>, <code>PerplexityBot</code>, <code>ClaudeBot</code>).</li>
+          <li><strong>Entity Disambiguation:</strong> Comprehensive Schema.org metadata establishing corporate and technical entities unambiguously.</li>
+          <li><strong>Extractable Formatting:</strong> High-density Markdown tables and bulleted takeaways that parser models can easily synthesize.</li>
+          <li><strong>Third-Party Earned Media:</strong> External validation across GitHub discussions, Reddit, and developer publications outweighing self-promotional marketing copy.</li>
+        </ol>
+      </div>
+
+      <h2 id="dinh-dang-answer-first"><span data-language="vi">3. Định dạng Answer-First và cấu trúc trích xuất dữ liệu</span><span data-language="en" hidden>3. Answer-First Architecture and High-Extractability Formatting</span></h2>
+      <div data-language="vi">
+        <p>Các thuật toán trích dẫn của LLM có thói quen đọc lướt câu trả lời trong 100 từ đầu tiên của từng phần. Do đó, bài viết chuẩn GEO phải áp dụng nguyên tắc <strong>Answer-First</strong>:</p>
+        <p>Đưa câu trả lời kết luận thẳng thắn ngay dòng đầu tiên sau thẻ Heading, sau đó mới đi vào giải thích chi tiết và đưa bảng số liệu minh chứng. Nếu mở đầu bằng những câu sáo rỗng dài dòng ("Trong thời đại phát triển bùng nổ hiện nay..."), bot AI sẽ bỏ qua trang web của bạn để tìm nguồn khác cô đọng hơn.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>LLM retrieval scrapers evaluate the initial 100 tokens beneath every heading. GEO mandates <strong>Answer-First</strong> formatting:</p>
+        <p>Provide the definitive solution immediately following the section header, followed by technical mechanics and quantitative tables. Introductory fluff ("In today's fast-paced digital era...") guarantees scrapers abandon your page.</p>
+      </div>
+
+      <h2 id="so-sanh-seo-vs-geo"><span data-language="vi">4. Đối chiếu trực quan: Google SEO vs AI Engine GEO</span><span data-language="en" hidden>4. Visual Comparison: Traditional Google SEO vs Modern GEO</span></h2>
+      <div class="matrix-chart-container" style="margin: 1.5rem 0; overflow-x: auto;">
+        <svg viewBox="0 0 860 310" width="100%" height="auto" style="min-width: 720px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--surface-raised, #ffffff); border: 1px solid var(--border, #e5e0d8); border-radius: 8px;">
+          <!-- Before Column -->
+          <rect x="25" y="25" width="390" height="260" rx="10" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.5" />
+          <rect x="25" y="25" width="390" height="38" rx="10" fill="#f43f5e" />
+          <text x="220" y="50" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">✕ GOOGLE SEO TRUYỀN THỐNG (Đang tụt dốc)</text>
+          
+          <rect x="50" y="80" width="340" height="95" rx="8" fill="#ffffff" stroke="#fecdd3" />
+          <text x="220" y="110" font-size="13" font-weight="bold" fill="#881337" text-anchor="middle">Mô hình: Nhồi từ khóa &amp; Backlink PBN</text>
+          <text x="220" y="132" font-size="11" fill="#9f1239" text-anchor="middle">Viết bài dài lê thê 3.000 từ để tăng dwell time</text>
+          <text x="220" y="152" font-size="10" fill="#ef4444" text-anchor="middle">Người dùng phải bấm vào link xanh mới đọc được</text>
+
+          <text x="50" y="205" font-size="12" fill="#9f1239" font-weight="bold">• Bị AI Overviews chiếm mất diện tích trên màn hình.</text>
+          <text x="50" y="230" font-size="12" fill="#9f1239" font-weight="bold">• Tỷ lệ nhấp chuột (CTR) giảm 40-60% trên Google.</text>
+          <text x="50" y="255" font-size="12" fill="#9f1239" font-weight="bold">• Hoàn toàn vô hình khi người dùng hỏi Perplexity/ChatGPT.</text>
+
+          <!-- After Column -->
+          <rect x="445" y="25" width="390" height="260" rx="10" fill="#f0fdf4" stroke="#10b981" stroke-width="1.5" />
+          <rect x="445" y="25" width="390" height="38" rx="10" fill="#10b981" />
+          <text x="640" y="50" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">✓ KỶ NGUYÊN AI SEARCH GEO &amp; AEO (VAS)</text>
+
+          <rect x="470" y="80" width="340" height="95" rx="8" fill="#ffffff" stroke="#a7f3d0" />
+          <text x="640" y="110" font-size="13" font-weight="bold" fill="#065f46" text-anchor="middle">Mô hình: Answer-First &amp; Source Citations</text>
+          <text x="640" y="132" font-size="11" fill="#047857" text-anchor="middle">Bảng số liệu có nguồn • Schema FAQ cấu trúc</text>
+          <text x="640" y="152" font-size="10" fill="#059669" text-anchor="middle">Được bot AI trích dẫn [1] làm câu trả lời chuyên gia</text>
+
+          <text x="470" y="205" font-size="12" fill="#065f46" font-weight="bold">• Xuất hiện ngay trong câu trả lời tổng hợp của AI.</text>
+          <text x="470" y="230" font-size="12" fill="#065f46" font-weight="bold">• Kéo traffic chất lượng cao từ người dùng hỏi mua hàng.</text>
+          <text x="470" y="255" font-size="12" fill="#065f46" font-weight="bold">• Vừa ăn top Google vừa thống trị Perplexity &amp; Copilot.</text>
+        </svg>
+      </div>
+
+      <h2 id="cai-dat-skill-ai-search"><span data-language="vi">5. Hướng dẫn cài đặt và câu lệnh Prompt thực chiến</span><span data-language="en" hidden>5. Installation Guide and Battle-Tested Prompts</span></h2>
+      <div data-language="vi">
+        <p>Cài đặt kỹ năng <a data-catalog-skill="ai-search-optimization" href="../../?lang=vi&amp;skill=ai-search-optimization&amp;agent=codex">ai-search-optimization</a> vào dự án:</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Install <a data-catalog-skill="ai-search-optimization" href="../../?lang=en&amp;skill=ai-search-optimization&amp;agent=codex">ai-search-optimization</a> into your active project workspace:</p>
+      </div>
+
+      <pre><code class="language-bash"># Cài đặt skill ai-search-optimization vào workspace
+./vas install ai-search-optimization social-seo --target workspace --mode link
+
+# Kiểm tra trạng thái
+./vas status --target workspace</code></pre>
+
+      <div data-language="vi">
+        <p>Câu lệnh prompt cho AI Coding Agent:</p>
+        <blockquote><em>"Dùng skill <a data-catalog-skill="ai-search-optimization" href="../../?lang=vi&amp;skill=ai-search-optimization&amp;agent=codex">ai-search-optimization</a> biên tập bài viết kỹ thuật này chuẩn GEO/AEO: cấu trúc theo Answer-First, chèn bảng số liệu có trích dẫn nguồn uy tín, thiết lập Schema.org FAQ và tối ưu từ khóa thực thể để Perplexity và ChatGPT ưu tiên trích dẫn link nguồn về website!"</em></blockquote>
+      </div>
+      <div data-language="en" hidden>
+        <p>Prompt your AI coding assistant:</p>
+        <blockquote><em>"Apply skill <a data-catalog-skill="ai-search-optimization" href="../../?lang=en&amp;skill=ai-search-optimization&amp;agent=codex">ai-search-optimization</a> to audit this article for GEO and AEO: structure under Answer-First discipline, insert verifiable benchmark tables, configure Schema.org FAQ markup, and optimize entity clarity for Perplexity and ChatGPT citations!"</em></blockquote>
+      </div>
+    </article>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body>
+</html>
