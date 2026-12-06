@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chuẩn hóa giao diện ứng dụng di động theo 123 trang Apple HIG — VAS</title>
+  <meta name="description" content="Hướng dẫn áp dụng 123 trang tiêu chuẩn Apple Human Interface Guidelines (HIG) cho AI Coding Agent: đảm bảo vùng chạm 44pt, bo góc đồng tâm và xử lý Safe Area.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/chuan-hoa-giao-dien-mobile-apple-hig/">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Chuẩn hóa giao diện ứng dụng di động theo 123 trang Apple HIG">
+  <meta property="og:description" content="Hướng dẫn áp dụng 123 trang tiêu chuẩn Apple Human Interface Guidelines (HIG) cho AI Coding Agent: đảm bảo vùng chạm 44pt, bo góc đồng tâm và xử lý Safe Area.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/chuan-hoa-giao-dien-mobile-apple-hig/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chuẩn hóa giao diện ứng dụng di động theo 123 trang Apple HIG">
+  <meta name="twitter:description" content="Hướng dẫn áp dụng 123 trang tiêu chuẩn Apple Human Interface Guidelines (HIG) cho AI Coding Agent: đảm bảo vùng chạm 44pt, bo góc đồng tâm và xử lý Safe Area.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/social-preview.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Chuẩn hóa giao diện ứng dụng di động theo 123 trang Apple HIG","description":"Hướng dẫn áp dụng 123 trang tiêu chuẩn Apple Human Interface Guidelines (HIG) cho AI Coding Agent: đảm bảo vùng chạm 44pt, bo góc đồng tâm và xử lý Safe Area.","url":"https://vie-agentic-skills.vercel.app/blog/chuan-hoa-giao-dien-mobile-apple-hig/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/chuan-hoa-giao-dien-mobile-apple-hig/","inLanguage":["vi","en"],"datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Organization","name":"Vie Agentic Skill"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/social-preview.png"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.778</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,778</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1" data-page-titles='{"vi":"Chuẩn hóa giao diện ứng dụng di động theo 123 trang Apple HIG — VAS","en":"Standardizing Mobile UI with Apple 123-Page HIG — VAS"}' data-page-descriptions='{"vi":"Hướng dẫn áp dụng 123 trang tiêu chuẩn Apple Human Interface Guidelines (HIG) cho AI Coding Agent: đảm bảo vùng chạm 44pt, bo góc đồng tâm và xử lý Safe Area.","en":"A comprehensive guide to standardizing mobile and web UI with Apple 123-page Human Interface Guidelines (HIG): 44pt touch targets, concentric squircle radii, and safe areas."}'>
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Thiết kế Mobile &amp; Apple HIG</span><span data-language="en" hidden>Mobile Design &amp; Apple HIG</span></p>
+    <h1><span data-language="vi">Chuẩn hóa giao diện ứng dụng di động theo 123 trang Apple HIG</span><span data-language="en" hidden>Standardizing Mobile UI with Apple's 123-Page Human Interface Guidelines</span></h1>
+    <p class="guide-byline"><span data-language="vi">Biên soạn bởi Vie Agentic Skill</span><span data-language="en" hidden>Prepared by Vie Agentic Skill</span></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <p class="guide-lead" data-language="vi">Khi phát triển ứng dụng di động (iOS native, React Native, Flutter hoặc PWA), các lập trình viên thường giao việc viết layout cho AI Coding Agent. Tuy nhiên, AI mặc định không có cảm nhận về công thái học ngón tay cái và phần cứng vật lý của điện thoại, dẫn đến hàng loạt lỗi nghiêm trọng: nút bấm quá bé khiến người dùng bấm hụt liên tục, chữ bị cụm đảo Dynamic Island hoặc thanh gạt Home Bar che lấp, và bo góc hộp méo mó. Kỹ năng <a data-catalog-skill="apple-design" href="../../?lang=vi&amp;skill=apple-design&amp;agent=codex">apple-design</a> đúc kết trọn vẹn 123 trang tài liệu Apple Human Interface Guidelines để buộc AI tuân thủ nghiêm ngặt các tiêu chuẩn khắt khe nhất của hệ sinh thái Apple.</p>
+      <p class="guide-lead" data-language="en" hidden>When engineering mobile applications (iOS native, React Native, Flutter, or PWAs), developers frequently delegate UI component authoring to AI assistants. However, standard LLMs lack physical awareness of thumb ergonomics and mobile hardware sensors, triggering painful flaws: undersized touch targets causing mis-clicks, titles obscured by the Dynamic Island or Home Indicator bar, and jarring non-concentric box radii. The <a data-catalog-skill="apple-design" href="../../?lang=en&amp;skill=apple-design&amp;agent=codex">apple-design</a> skill encodes all 123 pages of official Apple Human Interface Guidelines (HIG) to enforce hardware-grade ergonomics.</p>
+
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#vung-cham-cong-thai-hoc"><span data-language="vi">1. Vùng chạm tối thiểu 44 x 44 pt: Công thái học ngón tay cái</span><span data-language="en" hidden>1. Ergonomic 44x44pt Minimum Touch Target</span></a></li>
+          <li><a href="#safe-area-dynamic-island"><span data-language="vi">2. Safe Area Insets: Xử lý Dynamic Island và Home Indicator</span><span data-language="en" hidden>2. Safe Area Insets: Dynamic Island and Home Bar Clearance</span></a></li>
+          <li><a href="#bo-goc-dong-tam-squircle"><span data-language="vi">3. Đường cong liên tục (Squircle) và công thức bo góc đồng tâm</span><span data-language="en" hidden>3. Continuous Curvature (Squircle) and Concentric Radii</span></a></li>
+          <li><a href="#so-sanh-truc-quan-hig"><span data-language="vi">4. Đối chiếu trực quan: Vi phạm HIG vs Chuẩn Apple HIG</span><span data-language="en" hidden>4. Visual Comparison: Non-Compliant vs Apple HIG Standard</span></a></li>
+          <li><a href="#cai-dat-skill-apple-design"><span data-language="vi">5. Hướng dẫn cài đặt và câu lệnh Prompt thực chiến</span><span data-language="en" hidden>5. Installation Guide and Practical Prompts</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="vung-cham-cong-thai-hoc"><span data-language="vi">1. Vùng chạm tối thiểu 44 x 44 pt: Công thái học ngón tay cái</span><span data-language="en" hidden>1. Ergonomic 44x44pt Minimum Touch Target</span></h2>
+      <div data-language="vi">
+        <p>Quy tắc đầu tiên và quan trọng nhất trong công thái học di động là diện tích tiếp xúc của ngón tay cái con người lớn hơn con trỏ chuột máy tính gấp nhiều lần:</p>
+        <ul>
+          <li><strong>Lỗi AI phổ biến:</strong> AI thường sinh ra các nút phụ hoặc icon đóng/mở có padding quá nhỏ (ví dụ <code>padding: 4px 8px;</code>, kích thước thật chỉ <code>26 × 18px</code>). Người dùng cầm điện thoại bằng 1 tay phải bấm đi bấm lại 3-4 lần mới trúng.</li>
+          <li><strong>Chuẩn Apple HIG:</strong> Mọi phần tử tương tác (button, icon, tab bar item) phải có <strong>vùng chạm tối thiểu đạt 44 × 44 pt</strong>. Nếu nút bấm có thiết kế thị giác nhỏ gọn (visual size 24px), lập trình viên bắt buộc phải mở rộng vùng chạm vô hình bằng <code>hitSlop</code> trong React Native hoặc padding trong suốt.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <p>The primary rule of mobile ergonomics is that the human thumb contact patch is exponentially larger than a desktop mouse cursor:</p>
+        <ul>
+          <li><strong>Common AI Flaw:</strong> Generating auxiliary icons and dismiss buttons with minimal padding (e.g., <code>26 × 18px</code> visual area), forcing users to repeatedly miss taps on touchscreens.</li>
+          <li><strong>Apple HIG Standard:</strong> Every interactive element mandates a <strong>minimum touch area of 44 × 44 pt</strong>. If visual designs require smaller icons (e.g., 24px), developers must extend the touch zone via invisible padding or <code>hitSlop</code>.</li>
+        </ul>
+      </div>
+
+      <h2 id="safe-area-dynamic-island"><span data-language="vi">2. Safe Area Insets: Xử lý Dynamic Island và Home Indicator</span><span data-language="en" hidden>2. Safe Area Insets: Dynamic Island and Home Bar Clearance</span></h2>
+      <div data-language="vi">
+        <p>Từ iPhone X đến iPhone 16 Pro, phần cứng Apple sở hữu phần khuyết cụm đảo Dynamic Island ở đỉnh và thanh điều hướng Home Indicator ở đáy:</p>
+        <p>Khi dùng CSS hay mobile framework, AI thường quên khai báo vùng an toàn, khiến thanh tiêu đề dính sát đỉnh và bị Dynamic Island đè che mất chữ. Kỹ năng <a data-catalog-skill="apple-design" href="../../?lang=vi&amp;skill=apple-design&amp;agent=codex">apple-design</a> hướng dẫn AI luôn tự động bọc <code>SafeAreaView</code> hoặc khai báo CSS chuẩn:</p>
+        <pre><code class="language-css">/* Tự động bù trừ khoảng đệm an toàn theo phần cứng iPhone */
+.mobile-container {
+  padding-top: max(16px, env(safe-area-inset-top));
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+}</code></pre>
+      </div>
+      <div data-language="en" hidden>
+        <p>From modern iPhone generations through iPhone 16 Pro, hardware features include Dynamic Island top cutouts and Home Indicator bottom gesture bars:</p>
+        <p>AI default code frequently omits hardware safe boundaries, pushing header titles directly behind camera cutouts. The <a data-catalog-skill="apple-design" href="../../?lang=en&amp;skill=apple-design&amp;agent=codex">apple-design</a> skill forces automatic <code>SafeAreaView</code> wrappers or responsive CSS environment variables.</p>
+      </div>
+
+      <h2 id="bo-goc-dong-tam-squircle"><span data-language="vi">3. Đường cong liên tục (Squircle) và công thức bo góc đồng tâm</span><span data-language="en" hidden>3. Continuous Curvature (Squircle) and Concentric Radii</span></h2>
+      <div data-language="vi">
+        <p>Apple nổi tiếng thế giới với đường cong liên tục (Continuous Corner Curvature / Squircle) trên phần cứng iPhone và macOS. Khi thiết kế thẻ (Card) lồng trong khung viền (Container), hai đường bo góc phải đồng tâm tuyệt đối theo công thức vàng:</p>
+        <p style="text-align: center; font-weight: bold; font-size: 15px; margin: 1rem 0;">
+          $$R_{\text{ngoài}} = R_{\text{trong}} + \text{Padding}$$
+        </p>
+        <p>Nếu container ngoài có padding 12px và card trong bo 8px, thì khung ngoài bắt buộc phải bo đúng <strong>20px</strong>. Nếu cả hai cùng để <code>border-radius: 12px</code>, 4 góc bên trong sẽ bị méo mó, tạo cảm giác rẻ tiền và thiếu chỉn chu.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Apple hardware is distinguished by continuous curvature (Squircles). When nesting inner card elements inside an outer container, corner radii must remain strictly concentric:</p>
+        <p style="text-align: center; font-weight: bold; font-size: 15px; margin: 1rem 0;">
+          $$R_{\text{outer}} = R_{\text{inner}} + \text{Padding}$$
+        </p>
+        <p>Identical inner and outer border-radius values distort nested curves, breaking optical harmony.</p>
+      </div>
+
+      <h2 id="so-sanh-truc-quan-hig"><span data-language="vi">4. Đối chiếu trực quan: Vi phạm HIG vs Chuẩn Apple HIG</span><span data-language="en" hidden>4. Visual Comparison: Non-Compliant vs Apple HIG Standard</span></h2>
+      <div class="matrix-chart-container" style="margin: 1.5rem 0; overflow-x: auto;">
+        <svg viewBox="0 0 860 330" width="100%" height="auto" style="min-width: 720px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--surface-raised, #ffffff); border: 1px solid var(--border, #e5e0d8); border-radius: 8px;">
+          <!-- Before Column -->
+          <rect x="25" y="25" width="390" height="280" rx="10" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.5" />
+          <rect x="25" y="25" width="390" height="38" rx="10" fill="#f43f5e" />
+          <text x="220" y="50" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">✕ VI PHẠM CHUẨN APPLE HIG</text>
+          
+          <rect x="110" y="80" width="220" height="130" rx="12" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+          <rect x="175" y="86" width="90" height="18" rx="9" fill="#000000" />
+          <text x="220" y="99" font-size="8" fill="#f43f5e" font-weight="bold" text-anchor="middle">[ Bị Dynamic Island che chữ ]</text>
+          <rect x="160" y="145" width="80" height="24" rx="4" fill="#3b82f6" />
+          <text x="200" y="161" font-size="9" fill="#ffffff" text-anchor="middle">Nút 26x18px</text>
+          <text x="200" y="178" font-size="7" fill="#ef4444" text-anchor="middle">Bấm trượt liên tục</text>
+
+          <text x="45" y="235" font-size="12" fill="#9f1239" font-weight="bold">• Dynamic Island che lấp tiêu đề do quên Safe Area.</text>
+          <text x="45" y="260" font-size="12" fill="#9f1239" font-weight="bold">• Nút bấm quá nhỏ (&lt; 44pt), người dùng bấm hụt.</text>
+          <text x="45" y="285" font-size="12" fill="#9f1239" font-weight="bold">• Bo góc vuông chằn chặn, không đồng tâm.</text>
+
+          <!-- After Column -->
+          <rect x="445" y="25" width="390" height="280" rx="10" fill="#f0fdf4" stroke="#10b981" stroke-width="1.5" />
+          <rect x="445" y="25" width="390" height="38" rx="10" fill="#10b981" />
+          <text x="640" y="50" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">✓ CHUẨN 123 TRANG APPLE HIG</text>
+
+          <rect x="530" y="80" width="220" height="130" rx="20" fill="#0b1120" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
+          <rect x="595" y="86" width="90" height="18" rx="9" fill="#000000" />
+          <text x="560" y="125" font-size="12" fill="#ffffff" font-weight="bold">Thanh Toán</text>
+          <rect x="670" y="115" width="55" height="16" rx="8" fill="rgba(56,189,248,0.2)" />
+          <text x="697" y="126" font-size="8" fill="#38bdf8" text-anchor="middle">Apple Pay</text>
+          <rect x="550" y="145" width="180" height="40" rx="20" fill="#0071e3" />
+          <text x="640" y="170" font-size="11" fill="#ffffff" font-weight="bold" text-anchor="middle">Xác Nhận (Chuẩn 44pt Touch)</text>
+
+          <text x="465" y="235" font-size="12" fill="#065f46" font-weight="bold">• Safe Area Insets: Tự động thụt lề 4 cạnh an toàn.</text>
+          <text x="465" y="260" font-size="12" fill="#065f46" font-weight="bold">• Vùng chạm tối thiểu ≥ 44x44pt cho ngón tay cái.</text>
+          <text x="465" y="285" font-size="12" fill="#065f46" font-weight="bold">• Bo góc đồng tâm mượt mà tự nhiên như phần cứng.</text>
+        </svg>
+      </div>
+
+      <h2 id="cai-dat-skill-apple-design"><span data-language="vi">5. Hướng dẫn cài đặt và câu lệnh Prompt thực chiến</span><span data-language="en" hidden>5. Installation Guide and Practical Prompts</span></h2>
+      <div data-language="vi">
+        <p>Cài đặt kỹ năng <a data-catalog-skill="apple-design" href="../../?lang=vi&amp;skill=apple-design&amp;agent=codex">apple-design</a> vào dự án của bạn:</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Install <a data-catalog-skill="apple-design" href="../../?lang=en&amp;skill=apple-design&amp;agent=codex">apple-design</a> into your project:</p>
+      </div>
+
+      <pre><code class="language-bash"># Cài đặt skill apple-design vào workspace
+./vas install apple-design --target workspace --mode link
+
+# Kiểm tra trạng thái
+./vas status --target workspace</code></pre>
+
+      <div data-language="vi">
+        <p>Prompt ra lệnh cho Cursor / Claude Code:</p>
+        <blockquote><em>"Dùng skill <a data-catalog-skill="apple-design" href="../../?lang=vi&amp;skill=apple-design&amp;agent=codex">apple-design</a> rà soát toàn bộ màn hình này: kiểm tra vùng chạm tối thiểu 44pt, bọc padding an toàn cho Dynamic Island và tính lại bo góc đồng tâm theo đúng chuẩn Apple HIG!"</em></blockquote>
+      </div>
+      <div data-language="en" hidden>
+        <p>Command your agent in Cursor or Claude Code:</p>
+        <blockquote><em>"Use skill <a data-catalog-skill="apple-design" href="../../?lang=en&amp;skill=apple-design&amp;agent=codex">apple-design</a> to audit this view: enforce 44pt minimum touch areas, wrap Safe Area insets for Dynamic Island, and calculate concentric radii according to Apple HIG standards!"</em></blockquote>
+      </div>
+    </article>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body>
+</html>

@@ -68,6 +68,9 @@ SLUGS = (
     "kiem-thu-bao-mat-va-bo-nho-dai-han-cho-ai-agent",
     "kham-pha-glorious-agent-skills-3600-ky-nang-ai",
     "kien-truc-agent-harness-pi-opencode-hermes-openclaw",
+    "nang-tam-gu-tham-my-ui-ux-design-taste-frontend",
+    "chuan-hoa-giao-dien-mobile-apple-hig",
+    "hoat-hoa-vi-tuong-tac-react-view-transitions",
 )
 LINKED_SKILLS = {
     "ai-agents-architect",
