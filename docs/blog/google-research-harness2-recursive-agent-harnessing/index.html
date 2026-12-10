@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Google Research Harness²: Đệ quy tối ưu Agent Harness — VAS</title>
-  <meta name="description" content="Phân tích Google Research Harness² (27.8k sao): 2 tầng đệ quy Propose–Probe–Compose, 8 thành phần harness, benchmark +11.5 điểm và cách kết hợp VAS SKILL.md.">
+  <meta name="description" content="Phân tích chuyên sâu Google Research Harness² (27.8k sao): 2 tầng đệ quy Propose–Probe–Compose, 8 thành phần C1–C8, song song vs tuần tự, benchmark và cách chạy.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f3efea">
   <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/google-research-harness2-recursive-agent-harnessing/">
@@ -16,16 +16,16 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Vie Agentic Skill">
   <meta property="og:title" content="Google Research Harness²: Đệ quy tối ưu Agent Harness">
-  <meta property="og:description" content="Phân tích Google Research Harness² (27.8k sao): 2 tầng đệ quy Propose–Probe–Compose, 8 thành phần harness, benchmark +11.5 điểm và cách kết hợp VAS SKILL.md.">
+  <meta property="og:description" content="Phân tích chuyên sâu Google Research Harness² (27.8k sao): 2 tầng đệ quy Propose–Probe–Compose, 8 thành phần C1–C8, song song vs tuần tự, benchmark và cách chạy.">
   <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/google-research-harness2-recursive-agent-harnessing/">
   <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/harness2-recursive-agent-harness.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Google Research Harness²: Đệ quy tối ưu Agent Harness">
-  <meta name="twitter:description" content="Phân tích Google Research Harness² (27.8k sao): 2 tầng đệ quy Propose–Probe–Compose, 8 thành phần harness, benchmark +11.5 điểm và cách kết hợp VAS SKILL.md.">
+  <meta name="twitter:description" content="Phân tích chuyên sâu Google Research Harness² (27.8k sao): 2 tầng đệ quy Propose–Probe–Compose, 8 thành phần C1–C8, song song vs tuần tự, benchmark và cách chạy.">
   <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/harness2-recursive-agent-harness.jpg">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Google Research Harness²: Đệ quy tối ưu Agent Harness","description":"Phân tích Google Research Harness² (27.8k sao): 2 tầng đệ quy Propose–Probe–Compose, 8 thành phần harness, benchmark +11.5 điểm và cách kết hợp VAS SKILL.md.","url":"https://vie-agentic-skills.vercel.app/blog/google-research-harness2-recursive-agent-harnessing/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/google-research-harness2-recursive-agent-harnessing/","inLanguage":["vi","en"],"datePublished":"2026-12-10","dateModified":"2026-12-10","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/harness2-recursive-agent-harness.jpg"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Google Research Harness²: Đệ quy tối ưu Agent Harness","description":"Phân tích chuyên sâu Google Research Harness² (27.8k sao): 2 tầng đệ quy Propose–Probe–Compose, 8 thành phần C1–C8, song song vs tuần tự, benchmark và cách chạy.","url":"https://vie-agentic-skills.vercel.app/blog/google-research-harness2-recursive-agent-harnessing/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/google-research-harness2-recursive-agent-harnessing/","inLanguage":["vi","en"],"datePublished":"2026-12-10","dateModified":"2026-12-10","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/harness2-recursive-agent-harness.jpg"}</script>
   <script src="../blog.js" defer></script>
 </head>
 <body>
@@ -43,116 +43,244 @@
 </div></header>
 <main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
   data-page-titles='{"vi":"Google Research Harness²: Đệ quy tối ưu Agent Harness — VAS","en":"Google Research Harness²: Recursive Agent Harnessing — VAS"}'
-  data-page-descriptions='{"vi":"Phân tích Google Research Harness² (27.8k sao): 2 tầng đệ quy Propose–Probe–Compose, 8 thành phần harness, benchmark +11.5 điểm và cách kết hợp VAS SKILL.md.","en":"Deep dive into Google Research Harness² (27.8k stars): two-level recursive Propose–Probe–Compose, 8 editable components, +11.5 benchmark gains &amp; VAS skills."}'>
+  data-page-descriptions='{"vi":"Phân tích chuyên sâu Google Research Harness² (27.8k sao): 2 tầng đệ quy Propose–Probe–Compose, 8 thành phần C1–C8, song song vs tuần tự, benchmark và cách chạy.","en":"In-depth guide to Google Research Harness² (27.8k stars): two-level recursive Propose–Probe–Compose, 8 editable C1–C8 components, parallel vs. sequential scaling, benchmarks, and setup."}'>
   <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
   <header class="guide-heading">
     <p class="guide-eyebrow"><span data-language="vi">Nghiên cứu AI Agent &amp; Kiến trúc Harness</span><span data-language="en" hidden>AI Agent Research &amp; Harness Architecture</span></p>
-    <h1><span data-language="vi">Google Research Harness²: Kiến trúc đệ quy tối ưu AI Agent Harness không cần huấn luyện lại mô hình</span><span data-language="en" hidden>Google Research Harness²: Recursive Agent Harnessing for an Open World</span></h1>
+    <h1><span data-language="vi">Google Research Harness²: Phân tích chuyên sâu kiến trúc đệ quy tối ưu AI Agent Harness</span><span data-language="en" hidden>Google Research Harness²: Deep Dive into Recursive Agent Harnessing for an Open World</span></h1>
     <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-10">2026-12-10</time></p>
   </header>
   <div class="guide-layout">
     <article class="guide-prose">
       <figure class="guide-cover"><img src="../../assets/blog/harness2-recursive-agent-harness.jpg" alt="Minh họa kiến trúc 2 vòng lặp đệ quy và 8 thành phần harness bao quanh lõi mô hình trong Google Research Harness²" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
 
-      <p class="guide-lead" data-language="vi"><a href="https://github.com/google-research/harness2">Google Research Harness²</a> (hơn <strong>27.800 sao GitHub</strong>, giấy phép Apache 2.0, công bố qua bài báo <a href="https://arxiv.org/pdf/2610.14224">arXiv:2610.14224</a>) đặt ra một luận điểm thực tế cho kỷ nguyên AI Agent: thay vì tốn chi phí fine-tune trọng số mô hình, chúng ta có thể <strong>tự động tối ưu hệ thống bao quanh mô hình (agent harness)</strong> bằng 2 tầng đệ quy — cải thiện tới <strong>+11,5 điểm</strong> trên WorkBuddy-Bench và <strong>+11,8 điểm phần trăm</strong> trên LAB mà vẫn giữ nguyên trọng số LLM.</p>
-      <p class="guide-lead" data-language="en" hidden><a href="https://github.com/google-research/harness2">Google Research Harness²</a> (over <strong>27,800 GitHub stars</strong>, Apache 2.0 license, paper <a href="https://arxiv.org/pdf/2610.14224">arXiv:2610.14224</a>) advances a practical thesis for open-world AI agents: instead of retraining model weights, you can <strong>recursively optimize the surrounding agent harness</strong>—lifting scores by up to <strong>+11.5 points</strong> on WorkBuddy-Bench and <strong>+11.8 percentage points</strong> on LAB while keeping the underlying LLM weights fixed.</p>
+      <p class="guide-lead" data-language="vi"><a href="https://github.com/google-research/harness2">Google Research Harness²</a> (hơn <strong>27.800 sao GitHub</strong>, giấy phép Apache 2.0, công bố qua bài báo <a href="https://arxiv.org/pdf/2610.14224">arXiv:2610.14224</a> và trang dự án <a href="https://harness2.github.io">harness2.github.io</a>) giải quyết một câu hỏi trung tâm của kỹ thuật AI Agent hiện đại: <strong>làm thế nào để một AI Agent tự nâng cấp năng lực trên các tác vụ chưa từng gặp trong thế giới mở mà không cần huấn luyện lại trọng số mô hình?</strong> Chỉ với một bước tối ưu đệ quy, Harness² giúp GLM-5 và Gemini 3.5 Flash tăng tới <strong>+11,5 điểm</strong> trên WorkBuddy-Bench, <strong>+4,5 điểm</strong> trên JobBench và <strong>+11,8 điểm phần trăm</strong> tỷ lệ đạt từng phần trên LAB.</p>
+      <p class="guide-lead" data-language="en" hidden><a href="https://github.com/google-research/harness2">Google Research Harness²</a> (over <strong>27,800 GitHub stars</strong>, Apache 2.0 license, paper <a href="https://arxiv.org/pdf/2610.14224">arXiv:2610.14224</a>, project page <a href="https://harness2.github.io">harness2.github.io</a>) tackles a central engineering question for autonomous AI systems: <strong>how can an agent systematically improve on unseen open-world tasks while keeping foundation model weights completely frozen?</strong> Even a single recursive step lifts GLM-5 and Gemini 3.5 Flash over their base harnesses by up to <strong>+11.5 points</strong> on WorkBuddy-Bench, <strong>+4.5 points</strong> on JobBench, and <strong>+11.8 percentage points</strong> on LAB’s partial pass rate.</p>
 
       <nav class="guide-toc" aria-label="Mục lục / Table of contents">
         <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
         <ol>
-          <li><a href="#harness2-la-gi"><span data-language="vi">1. Harness² là gì? Vì sao “Harnessing” quan trọng trong thế giới mở</span><span data-language="en" hidden>1. What Is Harness²? Why Harnessing Matters in an Open World</span></a></li>
+          <li><a href="#harness2-la-gi"><span data-language="vi">1. Harness &amp; Harnessing là gì? Bài toán AI Agent trong thế giới mở</span><span data-language="en" hidden>1. What Are Harness &amp; Harnessing? The Open-World Agent Problem</span></a></li>
           <li><a href="#hai-tang-de-quy"><span data-language="vi">2. Kiến trúc 2 tầng đệ quy: Propose–Probe–Compose &amp; Experience Reflector</span><span data-language="en" hidden>2. Two-Level Recursion: Propose–Probe–Compose &amp; Experience Reflector</span></a></li>
-          <li><a href="#tam-thanh-phan-harness"><span data-language="vi">3. 8 thành phần Harness có thể tinh chỉnh tự động</span><span data-language="en" hidden>3. The 8 Editable Harness Components</span></a></li>
-          <li><a href="#che-do-chay-va-benchmark"><span data-language="vi">4. Mở rộng song song vs tuần tự &amp; Kết quả Benchmark thực tế</span><span data-language="en" hidden>4. Parallel vs. Sequential Scaling &amp; Real Benchmark Gains</span></a></li>
-          <li><a href="#cai-dat-va-bao-mat"><span data-language="vi">5. Cài đặt demo local không cần API key &amp; Lưu ý bảo mật</span><span data-language="en" hidden>5. Local Demo Setup (No API Key) &amp; Security Caveats</span></a></li>
-          <li><a href="#ket-hop-harness2-voi-vas"><span data-language="vi">6. Ứng dụng tư duy Harness² cùng hệ sinh thái SKILL.md trên VAS</span><span data-language="en" hidden>6. Applying Harness² Principles with VAS SKILL.md Playbooks</span></a></li>
+          <li><a href="#tam-thanh-phan-harness"><span data-language="vi">3. Giải phẫu 8 thành phần Harness (C1–C8) quanh mô hình đóng băng</span><span data-language="en" hidden>3. Anatomy of the 8 Editable Harness Components (C1–C8)</span></a></li>
+          <li><a href="#song-song-va-tuan-tu"><span data-language="vi">4. Mở rộng Song song vs. Tuần tự &amp; các tham số thí nghiệm</span><span data-language="en" hidden>4. Parallel vs. Sequential Recursion Scaling &amp; Experiment Controls</span></a></li>
+          <li><a href="#benchmark-va-ket-qua"><span data-language="vi">5. Phân tích 3 bộ Benchmark: WorkBuddy-Bench, LAB và JobBench</span><span data-language="en" hidden>5. Deep Dive into the 3 Benchmarks: WorkBuddy-Bench, LAB &amp; JobBench</span></a></li>
+          <li><a href="#cai-dat-va-chay-thuc-te"><span data-language="vi">6. Hướng dẫn cài đặt từ Demo Local (không cần API key) đến Vertex AI &amp; Codex</span><span data-language="en" hidden>6. Setup Guide: From Zero-Credential Local Demo to Vertex AI &amp; Codex</span></a></li>
+          <li><a href="#bao-mat-tai-lap-va-giay-phep"><span data-language="vi">7. Bảo mật mạng, chống rò rỉ Rubric, tái lập thí nghiệm &amp; giấy phép</span><span data-language="en" hidden>7. Network Security, Rubric Leakage Prevention, Reproducibility &amp; Licensing</span></a></li>
+          <li><a href="#ket-hop-harness2-voi-vas"><span data-language="vi">8. Kết hợp tư duy Harness² với chuẩn SKILL.md trên Vie Agentic Skill</span><span data-language="en" hidden>8. Combining Harness² with VAS SKILL.md Playbooks</span></a></li>
         </ol>
       </nav>
 
-      <h2 id="harness2-la-gi"><span data-language="vi">1. Harness² là gì? Vì sao “Harnessing” quan trọng trong thế giới mở</span><span data-language="en" hidden>1. What Is Harness²? Why Harnessing Matters in an Open World</span></h2>
+      <h2 id="harness2-la-gi"><span data-language="vi">1. Harness &amp; Harnessing là gì? Bài toán AI Agent trong thế giới mở</span><span data-language="en" hidden>1. What Are Harness &amp; Harnessing? The Open-World Agent Problem</span></h2>
       <div data-language="vi">
-        <p>Trong định nghĩa của nhóm tác giả Google Research (Ruiyao Xu, Yanfei Chen, Tomas Pfister và cộng sự), <strong>harness</strong> là toàn bộ lớp hệ thống bao quanh mô hình nền tảng giúp nó vận hành như một AI Agent thực thụ: từ system prompt, bộ nhớ, công cụ, tập kỹ năng (skills) đến cơ chế điều phối subagent và middleware. Quá trình tinh chỉnh hệ thống bao quanh đó được gọi là <strong>harnessing</strong>.</p>
-        <p>Vấn đề của hầu hết các bộ khung agent hiện nay là harness được thiết kế <em>tĩnh</em> theo các tình huống quen thuộc. Khi agent bước ra <strong>thế giới mở (open world)</strong> và gặp tác vụ chưa từng thấy lúc thiết kế — chẳng hạn phân tích luật chống độc quyền, dựng quy trình web phức tạp hay thao tác tài liệu đa định dạng — harness tĩnh nhanh chóng bộc lộ điểm yếu. <strong>Harness²</strong> ra đời như một framework plug-and-play cho phép hệ thống tự cải tiến chính harness của mình ngay trong quá trình làm việc, đồng thời giữ nguyên hoàn toàn trọng số mô hình (fixed weights).</p>
+        <p>Trong bài báo và mã nguồn của nhóm tác giả Google Research (Ruiyao Xu, Yanfei Chen, Zhongying CuiZhu, Bhavana Dalvi Mishra, Yifei Ming, Han Yu, Rujun Han, Chen-Yu Lee và Tomas Pfister), hai khái niệm nền tảng được định nghĩa rất mạch lạc:</p>
+        <ul>
+          <li><strong>Harness (Bộ khung vận hành):</strong> Toàn bộ hệ thống bao quanh một mô hình ngôn ngữ để giúp nó hành động như một Agent thực thụ — bao gồm system prompt, rào chắn an toàn (guardrails), bộ nhớ dài hạn (memory), tập kỹ năng (skills), hướng dẫn gọi công cụ, script phụ trợ, subagent và plugin middleware.</li>
+          <li><strong>Harnessing (Quá trình tối ưu bộ khung):</strong> Việc thiết kế, kiểm thử và tinh chỉnh lớp hệ thống bao quanh đó để nâng cao chất lượng thực thi mà <strong>không cần chạm vào trọng số của mô hình nền tảng (frozen model weights)</strong>.</li>
+        </ul>
+        <p>Phần lớn các khung làm việc AI Agent hiện nay dựa trên <strong>harness tĩnh</strong>: kỹ sư viết sẵn một bộ prompt, vài công cụ và quy tắc cố định dựa trên các tình huống đã biết trước. Khi Agent bước vào <strong>thế giới mở (open world)</strong> — đối mặt với những tác vụ hoàn toàn mới như phân tích hồ sơ luật cạnh tranh, tự động hóa thao tác văn phòng đa định dạng hay dựng quy trình web phức tạp — harness tĩnh rất dễ bộc lộ điểm mù. <strong>Harness²</strong> được thiết kế như một framework plug-and-play cho phép Agent tự tiến hóa chính harness của mình một cách có hệ thống, có bằng chứng và tái lập được.</p>
       </div>
       <div data-language="en" hidden>
-        <p>As defined by the Google Research authors (Ruiyao Xu, Yanfei Chen, Tomas Pfister, and colleagues), an agent <strong>harness</strong> is the entire surrounding system that turns a base model into an autonomous agent: system prompts, memory, tool guidance, skills, subagent orchestration, and plugins. Optimizing that outer layer is <strong>harnessing</strong>.</p>
-        <p>Most production agents rely on static harnesses hand-crafted for anticipated workflows. In an <strong>open world</strong>, however, agents routinely encounter tasks unseen during harness design—from legal competition analysis to cross-domain office and code automation. <strong>Harness²</strong> introduces a plug-and-play recursive harnessing framework that continuously refines the execution harness at runtime while keeping foundation model weights completely fixed.</p>
+        <p>In the paper and open-source release by Google Research (Ruiyao Xu, Yanfei Chen, Zhongying CuiZhu, Bhavana Dalvi Mishra, Yifei Ming, Han Yu, Rujun Han, Chen-Yu Lee, and Tomas Pfister), two foundational terms anchor the entire framework:</p>
+        <ul>
+          <li><strong>Harness:</strong> The complete system surrounding a foundation model that enables it to act as an agent—system prompts, guardrails, memory, skills, tool guidance, scripts, subagents, and middleware plugins.</li>
+          <li><strong>Harnessing:</strong> The engineering process of optimizing that surrounding system to lift real-world reliability while keeping the underlying LLM weights completely frozen.</li>
+        </ul>
+        <p>Most production agents rely on <strong>static harnesses</strong> authored manually for anticipated tasks. Once deployed into an <strong>open world</strong>—encountering unfamiliar legal competition analyses, multi-format office deliverables, or complex web automation—those hand-tuned assumptions break down. <strong>Harness²</strong> provides a plug-and-play architecture for recursive agent harnessing so agents systematically refine their own operating scaffolding at test time and across tasks.</p>
       </div>
 
       <h2 id="hai-tang-de-quy"><span data-language="vi">2. Kiến trúc 2 tầng đệ quy: Propose–Probe–Compose &amp; Experience Reflector</span><span data-language="en" hidden>2. Two-Level Recursion: Propose–Probe–Compose &amp; Experience Reflector</span></h2>
       <div data-language="vi">
-        <p>Điểm tạo nên ký hiệu bình phương trong cái tên <strong>Harness²</strong> nằm ở việc kết nối chặt chẽ <strong>hai vòng lặp đệ quy lồng nhau</strong>:</p>
-        <ul>
-          <li><strong>Tầng 1 — Đệ quy cấp tác vụ (Task-level recursion):</strong> Tinh chỉnh harness thực thi cho chính tác vụ hiện tại thông qua chu trình đối chiếu <strong>Propose–Probe–Compose</strong>. Cụ thể: <em>Harness Editor</em> đề xuất các chỉnh sửa tổng quát (invariant) và chỉnh sửa đặc thù miền (domain edits) → <em>Candidate Probes</em> thực thi thử các bản đề xuất trên cùng tác vụ → <em>Harness Composer</em> so sánh sự khác biệt hành vi giữa các lần chạy để tổng hợp ra harness tối ưu cuối cùng <strong>mà không cần đáp án chuẩn (no ground-truth feedback)</strong>.</li>
-          <li><strong>Tầng 2 — Đệ quy cấp cải tiến (Harnessing-level recursion):</strong> Sau mỗi tác vụ, bộ phận <em>Experience Reflector</em> đúc kết các harness đã được chấp nhận cùng bài học có bằng chứng thực nghiệm để cập nhật vào một <strong>improvement harness bền vững</strong>. Nhờ đó, những lần tinh chỉnh ở các tác vụ kế tiếp ngày càng sắc bén thay vì bắt đầu lại từ con số không.</li>
-        </ul>
+        <p>Lý do dự án mang ký hiệu bình phương <strong>Harness²</strong> nằm ở việc kết nối hai vòng lặp đệ quy hoạt động song hành ở hai cấp độ thời gian khác nhau:</p>
       </div>
       <div data-language="en" hidden>
-        <p>The squared notation in <strong>Harness²</strong> reflects two coupled layers of recursion:</p>
-        <ul>
-          <li><strong>Level 1 — Task-level recursion:</strong> Refines the execution harness for the active task via a contrastive <strong>Propose–Probe–Compose</strong> cycle. A <em>harness editor</em> proposes invariant (general) and domain-specific edits, <em>candidate probes</em> execute those variants on the same task, and a <em>harness composer</em> synthesizes a stronger final harness from behavioral contrasts across executions—<strong>without ground-truth feedback</strong>.</li>
-          <li><strong>Level 2 — Harnessing-level recursion:</strong> After each task, an <em>experience reflector</em> distills adopted harnesses and evidence-supported lessons into a persistent <strong>improvement harness</strong>, guiding how future tasks propose, probe, and compose refinements.</li>
-        </ul>
+        <p>The squared symbol in <strong>Harness²</strong> denotes two coupled recursion loops operating at different timescales:</p>
       </div>
 
-      <h2 id="tam-thanh-phan-harness"><span data-language="vi">3. 8 thành phần Harness có thể tinh chỉnh tự động</span><span data-language="en" hidden>3. The 8 Editable Harness Components</span></h2>
+      <figure class="guide-figure">
+        <img src="../../assets/blog/harness2/harness2_pipeline.png" alt="Sơ đồ pipeline 2 tầng đệ quy của Google Research Harness²: Task-Level Recursion (Agent Executor, Harness Editor, Candidate Probes, Harness Composer) và Harnessing-Level Recursion (Experience Reflector cập nhật Improvement Harness)" width="2432" height="785" loading="lazy" decoding="async">
+        <figcaption><span data-language="vi"><strong>Hình 1:</strong> Pipeline 2 tầng đệ quy của Harness². Bên trái là vòng lặp cấp tác vụ (Task-Level) tinh chỉnh qua Propose–Probe–Compose; bên phải là vòng lặp cấp cải tiến (Harnessing-Level) đúc kết kinh nghiệm vào Improvement Harness cho các tác vụ sau. <em>Nguồn: google-research/harness2 (Apache 2.0).</em></span><span data-language="en" hidden><strong>Figure 1:</strong> Harness² two-level recursion pipeline. Left: Task-level recursion refines the harness for Task t via Propose–Probe–Compose. Right: Harnessing-level recursion reflects on outcomes to update the persistent Improvement Harness for subsequent tasks. <em>Source: google-research/harness2 (Apache 2.0).</em></span></figcaption>
+      </figure>
+
       <div data-language="vi">
-        <p>Thay vì chỉ chỉnh sửa mỗi câu prompt hệ thống, Harness² phơi bày <strong>8 thành phần có thể chỉnh sửa</strong> chia theo 4 vai trò runtime rõ ràng — rất tương đồng với cách phân tách lớp của các hệ thống agent hiện đại:</p>
+        <h3>Tầng 1: Đệ quy cấp tác vụ (Task-Level Recursion — Propose–Probe–Compose)</h3>
+        <p>Khi tiếp nhận một tác vụ <code>Task t</code>, Harness² không chỉ chạy một lần duy nhất rồi chấp nhận kết quả. Thay vào đó, nó thực thi chu trình đối chiếu <strong>Propose–Probe–Compose</strong> hoàn toàn <strong>không cần đáp án chuẩn (no ground-truth feedback)</strong>:</p>
+        <ol>
+          <li><strong>Chạy nền (Agent Executor — Initial Harness):</strong> Thực thi tác vụ với harness hiện tại để thu về quỹ đạo suy luận (trajectory) và sản phẩm đầu ra ban đầu (<code>Traj/Output</code>).</li>
+          <li><strong>Đề xuất chỉnh sửa (Harness Editor — Propose):</strong> Phân tích vết chạy nền để đề xuất đồng thời hai hướng chỉnh sửa: <strong>Invariant edits</strong> (cải tiến mang tính tổng quát, dùng lại được cho nhiều loại việc) và <strong>Domain edits</strong> (chỉnh sửa chuyên sâu sát với đặc thù miền của tác vụ hiện tại).</li>
+          <li><strong>Chạy thử đối chiếu (Candidate Probes — Probe):</strong> Thực thi các phiên bản ứng viên (<em>Invariant Harness</em> và <em>Domain Harness</em>) trên chính cùng tác vụ đó để tạo ra các vết thực thi và đầu ra độc lập.</li>
+          <li><strong>Tổng hợp chọn lọc (Harness Composer — Compose):</strong> Đối chiếu hành vi khác biệt giữa các lần chạy (<em>behavioral contrasts</em>) — xem chỉnh sửa nào thực sự gỡ được nút thắt, chỉnh sửa nào gây nhiễu — rồi ghép lại thành <strong>Final Harness</strong> tối ưu cho tác vụ.</li>
+        </ol>
+
+        <h3>Tầng 2: Đệ quy cấp cải tiến (Harnessing-Level Recursion — Experience Reflector)</h3>
+        <p>Nếu dừng ở Tầng 1, mỗi tác vụ mới lại phải mò mẫm từ đầu. Ở Tầng 2, ngay sau khi một harness được chấp nhận (adopted), mô-đun <strong>Experience Reflector</strong> sẽ phản tư trên toàn bộ bằng chứng thực thi và cập nhật vào một <strong>Improvement Harness bền vững</strong> (lưu theo từng thư viện miền). Các tác vụ trong cùng một miền chạy tuần tự và đọc lại bài học từ các tác vụ trước, trong khi các miền khác nhau có thể chạy song song qua cờ <code>--workers N</code>.</p>
       </div>
       <div data-language="en" hidden>
-        <p>Rather than tuning only a top-level prompt, Harness² exposes <strong>eight editable components</strong> grouped into four runtime roles:</p>
+        <h3>Level 1: Task-Level Recursion (Propose–Probe–Compose)</h3>
+        <p>When given <code>Task t</code>, Harness² does not settle for a single rollout. Instead, it runs a contrastive <strong>Propose–Probe–Compose</strong> step <strong>without requiring ground-truth answers or grading rubrics</strong>:</p>
+        <ol>
+          <li><strong>Reference rollout (Agent Executor — Initial Harness):</strong> Runs the base harness on the task to collect the initial trajectory and deliverable (<code>Traj/Output</code>).</li>
+          <li><strong>Edit proposal (Harness Editor — Propose):</strong> Inspects the reference execution and proposes two distinct candidate families: <strong>Invariant edits</strong> (general behavioral improvements) and <strong>Domain edits</strong> (adjustments tailored to the active domain).</li>
+          <li><strong>Controlled probing (Candidate Probes — Probe):</strong> Executes the <em>Invariant Harness</em> and <em>Domain Harness</em> candidates on the exact same task to gather comparable execution traces.</li>
+          <li><strong>Contrastive synthesis (Harness Composer — Compose):</strong> Compares behavioral contrasts across executions to identify which changes genuinely improved execution and merges them into the <strong>Final Harness</strong>.</li>
+        </ol>
+
+        <h3>Level 2: Harnessing-Level Recursion (Experience Reflector)</h3>
+        <p>After adoption, an <strong>Experience Reflector</strong> distills the adopted harness and evidence-supported lessons into a persistent <strong>Improvement Harness</strong> stored in a per-domain library. Tasks within a domain execute in order and consult only earlier entries (preserving causal evaluation integrity), while separate domains can execute concurrently via <code>--workers N</code>.</p>
+      </div>
+
+      <h2 id="tam-thanh-phan-harness"><span data-language="vi">3. Giải phẫu 8 thành phần Harness (C1–C8) quanh mô hình đóng băng</span><span data-language="en" hidden>3. Anatomy of the 8 Editable Harness Components (C1–C8)</span></h2>
+      <div data-language="vi">
+        <p>Một điểm rất thực chiến của Harness² là nó không coi harness như một chuỗi văn bản mơ hồ. Mọi thành phần đều được chuẩn hóa thành <strong>tệp cấu trúc rõ ràng trên ổ đĩa</strong>, phân vào 4 vai trò runtime quanh lõi mô hình đóng băng (<em>Frozen model M</em>):</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>A standout architectural choice in Harness² is that every editable lever is mapped to an explicit, inspectable file artifact organized into four runtime roles around the <em>Frozen model M</em>:</p>
+      </div>
+
+      <figure class="guide-figure">
+        <img src="../../assets/blog/harness2/components.png" alt="Sơ đồ 8 thành phần chỉnh sửa được C1 đến C8 của Google Research Harness²: Context construction (C1 systemprompt.md, C2 guardrails.md, C3 LongTermMEMORY.md, C6 skills/SKILL.md), Middleware (C8 plugin), Tool interface (C4 tool_guidance.md, C7 scripts) và Orchestration (C5 sub_agents/AGENT.md)" width="2400" height="859" loading="lazy" decoding="async">
+        <figcaption><span data-language="vi"><strong>Hình 2:</strong> 8 thành phần Harness (C1–C8) quanh lõi mô hình đóng băng M, cho thấy rõ tệp nào nạp ở mọi lượt gọi (<code>every call</code>), tệp nào nạp theo nhu cầu (<code>on invoke</code>) và thành phần nào can thiệp ngoài ý muốn của LLM (Middleware Plugin). <em>Nguồn: google-research/harness2 (Apache 2.0).</em></span><span data-language="en" hidden><strong>Figure 2:</strong> The eight editable harness components (C1–C8) around the frozen model M, distinguishing always-loaded context files (<code>every call</code>), on-demand skills (<code>on invoke</code>), delegated subagents, and deterministic middleware plugins. <em>Source: google-research/harness2 (Apache 2.0).</em></span></figcaption>
+      </figure>
+
+      <div style="overflow-x: auto; margin-block: 24px;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px; text-align: left;">
+          <thead>
+            <tr style="border-bottom: 2px solid var(--line);">
+              <th style="padding: 10px 12px; color: var(--ink);"><span data-language="vi">Mã &amp; Thành phần</span><span data-language="en" hidden>ID &amp; Component</span></th>
+              <th style="padding: 10px 12px; color: var(--ink);"><span data-language="vi">Đường dẫn tệp</span><span data-language="en" hidden>File Artifact</span></th>
+              <th style="padding: 10px 12px; color: var(--ink);"><span data-language="vi">Thời điểm kích hoạt</span><span data-language="en" hidden>Runtime Trigger</span></th>
+              <th style="padding: 10px 12px; color: var(--ink);"><span data-language="vi">Vai trò thực tế</span><span data-language="en" hidden>Operational Role</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--line);">
+              <td style="padding: 10px 12px; font-weight: 600; color: var(--ink);">C1 · System prompt</td>
+              <td style="padding: 10px 12px; color: var(--muted);"><code>systemprompt.md</code></td>
+              <td style="padding: 10px 12px; color: var(--muted);"><code>every call</code></td>
+              <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Định hình vai trò, tiêu chuẩn đầu ra và chiến lược suy luận nền</span><span data-language="en" hidden>Sets core persona, output standards, and baseline reasoning policy</span></td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line);">
+              <td style="padding: 10px 12px; font-weight: 600; color: var(--ink);">C2 · Guardrails</td>
+              <td style="padding: 10px 12px; color: var(--muted);"><code>guardrails.md</code></td>
+              <td style="padding: 10px 12px; color: var(--muted);"><code>every call</code></td>
+              <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Rào chắn an toàn, giới hạn phạm vi và quy tắc kiểm tra bắt buộc</span><span data-language="en" hidden>Enforces safety boundaries, constraints, and mandatory verification rules</span></td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line);">
+              <td style="padding: 10px 12px; font-weight: 600; color: var(--ink);">C3 · Memory</td>
+              <td style="padding: 10px 12px; color: var(--muted);"><code>LongTermMEMORY.md</code></td>
+              <td style="padding: 10px 12px; color: var(--muted);"><code>every call</code></td>
+              <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Lưu tri thức và bài học bền vững xuyên suốt nhiều tác vụ</span><span data-language="en" hidden>Persists verified domain lessons and heuristics across tasks</span></td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line);">
+              <td style="padding: 10px 12px; font-weight: 600; color: var(--ink);">C4 · Tool guidance</td>
+              <td style="padding: 10px 12px; color: var(--muted);"><code>tool_guidance.md</code></td>
+              <td style="padding: 10px 12px; color: var(--muted);"><code>every call</code></td>
+              <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Hướng dẫn mô hình chọn và gọi đúng công cụ, tránh lỗi cú pháp</span><span data-language="en" hidden>Guides accurate tool selection, arguments, and error recovery</span></td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line);">
+              <td style="padding: 10px 12px; font-weight: 600; color: var(--ink);">C5 · Subagents</td>
+              <td style="padding: 10px 12px; color: var(--muted);"><code>sub_agents/&lt;n&gt;/AGENT.md</code></td>
+              <td style="padding: 10px 12px; color: var(--muted);"><code>task tool</code></td>
+              <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Ủy quyền tác vụ con cho agent chuyên biệt có ngữ cảnh tách rời</span><span data-language="en" hidden>Delegates isolated subtasks to specialized child agents</span></td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line);">
+              <td style="padding: 10px 12px; font-weight: 600; color: var(--ink);">C6 · Skills</td>
+              <td style="padding: 10px 12px; color: var(--muted);"><code>skills/&lt;n&gt;/SKILL.md</code></td>
+              <td style="padding: 10px 12px; color: var(--muted);"><code>on invoke</code></td>
+              <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Quy trình chuyên môn dạng mô-đun, chỉ nạp khi được gọi — giữ ngữ cảnh gọn</span><span data-language="en" hidden>Modular domain playbooks loaded only on demand—preventing context bloat</span></td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line);">
+              <td style="padding: 10px 12px; font-weight: 600; color: var(--ink);">C7 · Scripts</td>
+              <td style="padding: 10px 12px; color: var(--muted);"><code>scripts/&lt;name&gt;.py</code></td>
+              <td style="padding: 10px 12px; color: var(--muted);"><code>via bash</code></td>
+              <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Tiện ích Python tất định chạy qua shell thay cho suy luận thủ công</span><span data-language="en" hidden>Deterministic Python helpers invoked via shell instead of fragile prompting</span></td>
+            </tr>
+            <tr>
+              <td style="padding: 10px 12px; font-weight: 600; color: var(--ink);">C8 · Plugin</td>
+              <td style="padding: 10px 12px; color: var(--muted);"><code>plugin/&lt;name&gt;.ts</code></td>
+              <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Mọi lệnh gọi công cụ</span><span data-language="en" hidden>Every tool call</span></td>
+              <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Middleware bắt chặn call/result ngoài quyền quyết định của LLM</span><span data-language="en" hidden>Deterministic middleware intercepting calls and results outside model discretion</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div data-language="vi">
+        <p>Đáng chú ý nhất là sự phân tách rạch ròi giữa <strong>C6 Skills (<code>skills/&lt;n&gt;/SKILL.md</code> — nạp <code>on invoke</code>)</strong> và <strong>C8 Plugin (<code>plugin/&lt;name&gt;.ts</code> — middleware bắt buộc)</strong>: những quy trình chuyên sâu chỉ nạp khi cần để tránh phình token, còn những kiểm soát cứng (như kiểm tra định dạng, chặn hành động rủi ro) được đặt vào lớp plugin chạy ngoài ý muốn của mô hình.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Notice the clean architectural boundary between <strong>C6 Skills (<code>skills/&lt;n&gt;/SKILL.md</code> — loaded <code>on invoke</code>)</strong> and <strong>C8 Plugin (<code>plugin/&lt;name&gt;.ts</code> — mandatory middleware)</strong>: specialized procedures load progressively to keep context lean, while hard runtime invariants live in TypeScript middleware outside the model’s discretion.</p>
+      </div>
+
+      <h2 id="song-song-va-tuan-tu"><span data-language="vi">4. Mở rộng Song song vs. Tuần tự &amp; các tham số thí nghiệm</span><span data-language="en" hidden>4. Parallel vs. Sequential Recursion Scaling &amp; Experiment Controls</span></h2>
+      <div data-language="vi">
+        <p>Cả hai chế độ mở rộng đều bắt đầu bằng <code>k</code> lần thực thi tham chiếu (<em>Base Executions</em>) của cùng một harness nền, nhưng khác nhau hoàn toàn ở cách phân bổ ngân sách đệ quy <code>--k</code>:</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Both task-level scaling modes begin with <code>k</code> reference executions (<em>Base Executions</em>) of the same base harness, then invest the recursion budget <code>--k</code> along two different axes:</p>
+      </div>
+
+      <figure class="guide-figure">
+        <img src="../../assets/blog/harness2/harness2_recursion_modes.png" alt="So sánh 2 chế độ mở rộng đệ quy của Harness²: (a) Parallel khám phá K ứng viên DOM và INV song song rồi tổng hợp, (b) Sequential nối tiếp K bước Propose-Probe-Compose để đào sâu tinh chỉnh" width="2417" height="600" loading="lazy" decoding="async">
+        <figcaption><span data-language="vi"><strong>Hình 3:</strong> Hai cách mở rộng đệ quy cấp tác vụ — <strong>(a) Parallel</strong> mở rộng bề rộng bằng cách thăm dò K cặp ứng viên miền (DOM) &amp; tổng quát (INV) song song; <strong>(b) Sequential</strong> đào sâu dần qua K vòng lặp nối tiếp. <em>Nguồn: google-research/harness2 (Apache 2.0).</em></span><span data-language="en" hidden><strong>Figure 3:</strong> Parallel recursion explores wider across K domain (DOM) and invariant (INV) candidate pairs; sequential recursion refines deeper by chaining K Propose–Probe–Compose steps. <em>Source: google-research/harness2 (Apache 2.0).</em></span></figcaption>
+      </figure>
+
+      <div data-language="vi">
+        <ul>
+          <li><strong>Đệ quy song song (<code>--mode parallel</code> — khám phá rộng hơn):</strong> Từ các lần chạy nền, hệ thống đề xuất và thăm dò đồng thời <code>K</code> ứng viên miền (<code>DOM 1..K</code>) và <code>K</code> ứng viên tổng quát (<code>INV 1..K</code>), sau đó tạo ra <code>K</code> bản phối ghép độc lập từ toàn bộ kho bằng chứng chung để chọn ra <em>Final Harness</em>.</li>
+          <li><strong>Đệ quy tuần tự (<code>--mode sequential</code> — tinh chỉnh sâu hơn):</strong> Mang harness đã cải tiến cùng bằng chứng tích lũy ở bước 1 sang làm đầu vào cho bước 2, lặp lại qua <code>K</code> vòng liên tiếp.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <ul>
+          <li><strong>Parallel recursion (<code>--mode parallel</code> — explores wider):</strong> Proposes and probes <code>K</code> domain-specific (<code>DOM 1..K</code>) and <code>K</code> invariant (<code>INV 1..K</code>) candidates simultaneously, then produces <code>K</code> independent compositions from the shared evidence pool.</li>
+          <li><strong>Sequential recursion (<code>--mode sequential</code> — refines deeper):</strong> Feeds each step’s refined harness and accumulated evidence directly into the next Propose–Probe–Compose iteration across <code>K</code> consecutive steps.</li>
+        </ul>
       </div>
 
       <div style="overflow-x: auto; margin-block: 24px;">
         <table style="width: 100%; border-collapse: collapse; font-size: 14px; text-align: left;">
           <thead>
             <tr style="border-bottom: 2px solid var(--line);">
-              <th style="padding: 10px 12px; color: var(--ink);"><span data-language="vi">Vai trò Runtime</span><span data-language="en" hidden>Runtime Role</span></th>
-              <th style="padding: 10px 12px; color: var(--ink);"><span data-language="vi">Thành phần chỉnh sửa</span><span data-language="en" hidden>Editable Components</span></th>
-              <th style="padding: 10px 12px; color: var(--ink);"><span data-language="vi">Tác động lên hành vi Agent</span><span data-language="en" hidden>Impact on Agent Behavior</span></th>
+              <th style="padding: 10px 12px; color: var(--ink);"><span data-language="vi">Cờ CLI</span><span data-language="en" hidden>CLI Flag</span></th>
+              <th style="padding: 10px 12px; color: var(--ink);"><span data-language="vi">Hành vi thực thi</span><span data-language="en" hidden>Behavior</span></th>
             </tr>
           </thead>
           <tbody>
             <tr style="border-bottom: 1px solid var(--line);">
-              <td style="padding: 10px 12px; font-weight: 600; color: var(--ink);"><span data-language="vi">Xây dựng ngữ cảnh</span><span data-language="en" hidden>Context Construction</span></td>
-              <td style="padding: 10px 12px; color: var(--muted);"><code>system prompt</code>, <code>guardrails</code>, <code>memory</code>, <code>skills</code></td>
-              <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Kiểm soát vai trò, rào chắn an toàn, trí nhớ dài hạn và quy trình chuyên môn</span><span data-language="en" hidden>Controls persona, safety boundaries, persistent memory, and domain playbooks</span></td>
+              <td style="padding: 10px 12px; font-weight: 600; color: var(--ink);"><code>--k 1</code></td>
+              <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Chạy đúng 1 bước Propose–Probe–Compose rồi phản tư lưu kinh nghiệm</span><span data-language="en" hidden>One Propose–Probe–Compose step followed by reflection after adoption</span></td>
             </tr>
             <tr style="border-bottom: 1px solid var(--line);">
-              <td style="padding: 10px 12px; font-weight: 600; color: var(--ink);"><span data-language="vi">Giao diện công cụ</span><span data-language="en" hidden>Tool Interface</span></td>
-              <td style="padding: 10px 12px; color: var(--muted);"><code>tool guidance</code>, <code>scripts</code></td>
-              <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Hướng dẫn gọi công cụ đúng cú pháp và đóng gói tiện ích tự động</span><span data-language="en" hidden>Guides accurate tool invocation and bundles deterministic helper scripts</span></td>
+              <td style="padding: 10px 12px; font-weight: 600; color: var(--ink);"><code>--k K --mode parallel</code></td>
+              <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Thăm dò K ứng viên mỗi phạm vi (tổng quát &amp; miền) và sinh K bản tổng hợp</span><span data-language="en" hidden>Probe K general + K domain candidates and produce K compositions</span></td>
             </tr>
             <tr style="border-bottom: 1px solid var(--line);">
-              <td style="padding: 10px 12px; font-weight: 600; color: var(--ink);"><span data-language="vi">Ủy quyền &amp; Điều phối</span><span data-language="en" hidden>Delegation</span></td>
-              <td style="padding: 10px 12px; color: var(--muted);"><code>subagents</code></td>
-              <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Chia nhỏ tác vụ phức tạp cho các agent con chuyên biệt</span><span data-language="en" hidden>Orchestrates specialized child agents for isolated subtasks</span></td>
+              <td style="padding: 10px 12px; font-weight: 600; color: var(--ink);"><code>--k K --mode sequential</code></td>
+              <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Tinh chỉnh nối tiếp harness qua K bước liên hoàn</span><span data-language="en" hidden>Refine the harness iteratively through K successive steps</span></td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line);">
+              <td style="padding: 10px 12px; font-weight: 600; color: var(--ink);"><code>--workers N</code></td>
+              <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Chạy đồng thời N miền khác nhau; các tác vụ trong cùng một miền vẫn giữ đúng thứ tự</span><span data-language="en" hidden>Run N domains concurrently while keeping tasks within each domain ordered</span></td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line);">
+              <td style="padding: 10px 12px; font-weight: 600; color: var(--ink);"><code>--substrate cx</code></td>
+              <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Chuyển bộ thực thi từ OpenCode mặc định sang Codex</span><span data-language="en" hidden>Switch the executor from default OpenCode to Codex</span></td>
             </tr>
             <tr>
-              <td style="padding: 10px 12px; font-weight: 600; color: var(--ink);">Middleware</td>
-              <td style="padding: 10px 12px; color: var(--muted);"><code>plugins</code></td>
-              <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Can thiệp trực tiếp vào vòng lặp tool loop, kiểm soát vòng đời thực thi</span><span data-language="en" hidden>Hooks directly into the tool loop and runtime lifecycle middleware</span></td>
+              <td style="padding: 10px 12px; font-weight: 600; color: var(--ink);"><code>--seed N</code> / <code>--dry-run</code></td>
+              <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Trộn luồng tác vụ tái lập được; xem trước tác vụ được chọn mà chưa gọi LLM</span><span data-language="en" hidden>Reproducibly shuffle the task stream; preview selected tasks without model calls</span></td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2 id="che-do-chay-va-benchmark"><span data-language="vi">4. Mở rộng song song vs tuần tự &amp; Kết quả Benchmark thực tế</span><span data-language="en" hidden>4. Parallel vs. Sequential Scaling &amp; Real Benchmark Gains</span></h2>
+      <h2 id="benchmark-va-ket-qua"><span data-language="vi">5. Phân tích 3 bộ Benchmark: WorkBuddy-Bench, LAB và JobBench</span><span data-language="en" hidden>5. Deep Dive into the 3 Benchmarks: WorkBuddy-Bench, LAB &amp; JobBench</span></h2>
       <div data-language="vi">
-        <p>Harness² hỗ trợ hai bộ thực thi (executors) phổ biến là <strong>OpenCode</strong> (mặc định) và <strong>Codex</strong> (qua cờ <code>--substrate cx</code>), cùng hai cách mở rộng ngân sách đệ quy <code>--k</code>:</p>
-        <ul>
-          <li><strong>Đệ quy song song (<code>--mode parallel</code> — mở rộng bề rộng):</strong> Chạy thử đồng thời <code>K</code> ứng viên tổng quát và <code>K</code> ứng viên chuyên biệt theo miền, sau đó tổng hợp ra <code>K</code> bản phối ghép từ bằng chứng chung.</li>
-          <li><strong>Đệ quy tuần tự (<code>--mode sequential</code> — đào sâu chất lượng):</strong> Truyền harness đã tinh chỉnh cùng bằng chứng tích lũy qua <code>K</code> bước <em>Propose–Probe–Compose</em> nối tiếp nhau.</li>
-        </ul>
-        <p>Theo kết quả công bố của Google Research trên 3 bộ benchmark chuyên nghiệp và 4 cấu hình mô hình–harness (gồm <strong>GLM-5</strong> và <strong>Gemini 3.5 Flash</strong>), chỉ riêng <strong>một bước Harness² (<code>--k 1</code>)</strong> đã mang lại mức tăng đáng kể so với harness nền:</p>
+        <p>Harness² không thử nghiệm trên các bài toán đồ chơi mà kiểm chứng trực tiếp trên <strong>3 bộ benchmark công việc chuyên môn</strong> với 4 cấu hình mô hình–harness (gồm <strong>GLM-5</strong> và <strong>Gemini 3.5 Flash</strong>). Ngay ở <code>--k 1</code>, hệ thống đã cải thiện rõ rệt so với harness nền, và tăng ngân sách <code>--k</code> tiếp tục đem lại mức tăng cao hơn:</p>
       </div>
       <div data-language="en" hidden>
-        <p>Harness² ships with two runtime executors—<strong>OpenCode</strong> (default) and <strong>Codex</strong> (via <code>--substrate cx</code>)—and scales task-level recursion budget <code>--k</code> in two complementary ways:</p>
-        <ul>
-          <li><strong>Parallel recursion (<code>--mode parallel</code> — explores wider):</strong> Probes <code>K</code> general and <code>K</code> domain-specific candidates simultaneously, then composes <code>K</code> refined harnesses from shared execution evidence.</li>
-          <li><strong>Sequential recursion (<code>--mode sequential</code> — refines deeper):</strong> Carries the refined harness and accumulated evidence through <code>K</code> successive <em>Propose–Probe–Compose</em> iterations.</li>
-        </ul>
-        <p>Across three professional benchmarks and four model–harness setups (including <strong>GLM-5</strong> and <strong>Gemini 3.5 Flash</strong>), even a <strong>single Harness² step (<code>--k 1</code>)</strong> outperforms base harnesses without touching model weights, and larger <code>--k</code> budgets yield further gains:</p>
+        <p>Rather than toy coding puzzles, Harness² evaluates across <strong>three real-world professional benchmarks</strong> and four model–harness configurations (including <strong>GLM-5</strong> and <strong>Gemini 3.5 Flash</strong>). Even a single step (<code>--k 1</code>) delivers substantial gains over base harnesses, with further lifts as <code>--k</code> scales:</p>
       </div>
 
       <div style="overflow-x: auto; margin-block: 24px;">
@@ -160,40 +288,49 @@
           <thead>
             <tr style="border-bottom: 2px solid var(--line);">
               <th style="padding: 10px 12px; color: var(--ink);">Benchmark</th>
-              <th style="padding: 10px 12px; color: var(--ink);"><span data-language="vi">Nhóm tác vụ</span><span data-language="en" hidden>Task Domain</span></th>
-              <th style="padding: 10px 12px; color: var(--ink);"><span data-language="vi">Mức cải thiện (1 bước Harness²)</span><span data-language="en" hidden>Reported Gain (1 Step)</span></th>
-              <th style="padding: 10px 12px; color: var(--ink);"><span data-language="vi">Lệnh cài đặt</span><span data-language="en" hidden>Setup Command</span></th>
+              <th style="padding: 10px 12px; color: var(--ink);"><span data-language="vi">Nguồn &amp; Phạm vi tác vụ</span><span data-language="en" hidden>Upstream &amp; Scope</span></th>
+              <th style="padding: 10px 12px; color: var(--ink);"><span data-language="vi">Yêu cầu môi trường</span><span data-language="en" hidden>Runtime Requirements</span></th>
+              <th style="padding: 10px 12px; color: var(--ink);"><span data-language="vi">Mức cải thiện (1 bước)</span><span data-language="en" hidden>Reported 1-Step Gain</span></th>
             </tr>
           </thead>
           <tbody>
             <tr style="border-bottom: 1px solid var(--line);">
-              <td style="padding: 10px 12px; font-weight: 600; color: var(--ink);">WorkBuddy-Bench</td>
-              <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Văn phòng, web &amp; lập trình</span><span data-language="en" hidden>Office, web, and code</span></td>
-              <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Tăng tới <strong>+11,5 điểm</strong></span><span data-language="en" hidden>Up to <strong>+11.5 points</strong></span></td>
-              <td style="padding: 10px 12px; color: var(--muted);"><code>harness2-setup wb</code></td>
+              <td style="padding: 10px 12px; font-weight: 600; color: var(--ink);">WorkBuddy-Bench (<code>wb</code>)</td>
+              <td style="padding: 10px 12px; color: var(--muted);"><a href="https://github.com/Tencent/workbuddy-bench">Tencent/workbuddy-bench</a> · 3 tập con: <code>--subset office</code>, <code>web</code>, <code>code</code></td>
+              <td style="padding: 10px 12px; color: var(--muted);">Docker Engine (Harbor runtime)</td>
+              <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Lên tới <strong>+11,5 điểm</strong></span><span data-language="en" hidden>Up to <strong>+11.5 points</strong></span></td>
             </tr>
             <tr style="border-bottom: 1px solid var(--line);">
-              <td style="padding: 10px 12px; font-weight: 600; color: var(--ink);">LAB</td>
-              <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Tác vụ pháp lý chuyên sâu</span><span data-language="en" hidden>Legal work</span></td>
-              <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Tăng tới <strong>+11,8 điểm %</strong> (partial pass rate)</span><span data-language="en" hidden>Up to <strong>+11.8 percentage points</strong> (partial pass rate)</span></td>
-              <td style="padding: 10px 12px; color: var(--muted);"><code>harness2-setup lab</code></td>
+              <td style="padding: 10px 12px; font-weight: 600; color: var(--ink);">LAB (<code>lab</code>)</td>
+              <td style="padding: 10px 12px; color: var(--muted);"><a href="https://github.com/harveyai/harvey-labs">harveyai/harvey-labs</a> · 1.143 tác vụ pháp lý theo lĩnh vực hành nghề, chấm <em>Partial</em> &amp; <em>All-pass</em></td>
+              <td style="padding: 10px 12px; color: var(--muted);">Pandoc + Poppler</td>
+              <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Lên tới <strong>+11,8 điểm %</strong> (partial pass rate)</span><span data-language="en" hidden>Up to <strong>+11.8 percentage points</strong> (partial pass rate)</span></td>
             </tr>
             <tr>
-              <td style="padding: 10px 12px; font-weight: 600; color: var(--ink);">JobBench</td>
-              <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Công việc chuyên môn tổng hợp</span><span data-language="en" hidden>Professional work</span></td>
-              <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Tăng tới <strong>+4,5 điểm</strong></span><span data-language="en" hidden>Up to <strong>+4.5 points</strong></span></td>
-              <td style="padding: 10px 12px; color: var(--muted);"><code>harness2-setup jb</code></td>
+              <td style="padding: 10px 12px; font-weight: 600; color: var(--ink);">JobBench (<code>jb</code>)</td>
+              <td style="padding: 10px 12px; color: var(--muted);"><a href="https://github.com/Job-Bench/job-bench-eval">Job-Bench/job-bench-eval</a> · Tác vụ nghề nghiệp nhóm theo danh mục nghề, chấm theo trọng số rubric</td>
+              <td style="padding: 10px 12px; color: var(--muted);">Hugging Face public dataset (không cần token)</td>
+              <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Lên tới <strong>+4,5 điểm</strong></span><span data-language="en" hidden>Up to <strong>+4.5 points</strong></span></td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2 id="cai-dat-va-bao-mat"><span data-language="vi">5. Cài đặt demo local không cần API key &amp; Lưu ý bảo mật</span><span data-language="en" hidden>5. Local Demo Setup (No API Key) &amp; Security Caveats</span></h2>
       <div data-language="vi">
-        <p>Harness² yêu cầu <strong>Linux, Python 3.12 và trình quản lý gói <code>uv</code></strong>. Rất hay là bạn có thể chạy chế độ demo cục bộ với bộ chỉnh sửa tất định (deterministic editors) để quan sát cả 2 chế độ đệ quy <strong>mà không cần khóa API hay tài khoản đám mây</strong>:</p>
+        <p>Để đảm bảo tính khách quan, các adapter của Harness² luôn <strong>tách hoàn toàn tiêu chí chấm điểm (rubrics) ra khỏi dữ liệu đưa cho mô-đun improver</strong>. Khi muốn so sánh công bằng với harness nền gốc, bạn có thể chạy <code>harness2-judge --bases</code> để chấm riêng tập chạy tham chiếu (lưu vào <code>base_judged.json</code> bên cạnh <code>judged.json</code>). Lưu ý rằng trên WorkBuddy-Bench, giấy phép gốc của Tencent có điều khoản giới hạn địa lý — hãy đọc kỹ <code>LICENSE</code> trước khi tải về sử dụng.</p>
       </div>
       <div data-language="en" hidden>
-        <p>Harness² targets <strong>Linux, Python 3.12, and <code>uv</code></strong>. You can run its local deterministic demo immediately to inspect both recursion modes and generated artifacts <strong>without any model credentials or API keys</strong>:</p>
+        <p>To keep evaluation rigorous, every benchmark adapter strips grading rubrics before passing material to the improver. You can score the reference base executions directly via <code>harness2-judge --bases</code> (writing <code>base_judged.json</code> alongside <code>judged.json</code>). Note that WorkBuddy-Bench carries Tencent’s upstream custom license with a territorial limitation—review its <code>LICENSE</code> before downloading.</p>
+      </div>
+
+      <h2 id="cai-dat-va-chay-thuc-te"><span data-language="vi">6. Hướng dẫn cài đặt từ Demo Local (không cần API key) đến Vertex AI &amp; Codex</span><span data-language="en" hidden>6. Setup Guide: From Zero-Credential Local Demo to Vertex AI &amp; Codex</span></h2>
+      <div data-language="vi">
+        <h3>Bước A — Chạy Demo cục bộ không cần API key (2 phút)</h3>
+        <p>Môi trường khuyến nghị là <strong>Linux, Python 3.12 (hỗ trợ cả 3.13) và <code>uv</code></strong>. Chế độ <code>harness2-demo</code> chạy cả 2 chế độ đệ quy với bộ chỉnh sửa tất định và thực thi Python thật mà không tốn phí API:</p>
+      </div>
+      <div data-language="en" hidden>
+        <h3>Step A — Zero-Credential Local Demo (2 Minutes)</h3>
+        <p>The recommended environment is <strong>Linux, Python 3.12 (3.13 also supported), and <code>uv</code></strong>. <code>harness2-demo</code> exercises both recursion modes with deterministic editors and real Python executions—no API keys needed:</p>
       </div>
 
       <pre><code class="language-bash">git clone https://github.com/google-research/harness2.git
@@ -201,49 +338,95 @@ cd harness2
 uv venv --python 3.12 .venv
 source .venv/bin/activate
 uv pip install -e '.[render]'
-
-# Run local deterministic demo (no model API credentials required)
 harness2-demo --output runs/demo --k 2</code></pre>
 
       <div data-language="vi">
-        <p>Khi chạy benchmark có gọi LLM thật (cần thêm Node.js 20+, Google Cloud CLI và Docker/Pandoc/Poppler tùy benchmark), hãy bắt đầu từ tập con nhỏ và dùng <code>--dry-run</code> để kiểm tra trước chi phí API:</p>
+        <h3>Bước B — Cấu hình Vertex AI &amp; Chạy Benchmark có LLM thật</h3>
+        <p>Cài bổ sung <strong>Node.js 20+</strong>, <strong>Google Cloud CLI</strong>, Pandoc/Poppler (cho LAB) hoặc Docker (cho WorkBuddy-Bench). Sao chép <code>.env.example</code> sang <code>.env</code> để điền <code>GOOGLE_CLOUD_PROJECT</code> cùng các biến <code>HARNESS2_SOLVER_MODEL</code>, <code>HARNESS2_IMPROVER_MODEL</code>, <code>HARNESS2_JUDGE_MODEL</code> và <code>HARNESS2_RUNS_DIR</code>. Mỗi benchmark tạo sẵn virtualenv riêng trong <code>dependencies/</code> — bạn không cần tự kích hoạt chúng:</p>
       </div>
       <div data-language="en" hidden>
-        <p>For model-backed benchmarks (requiring Node.js 20+, Google Cloud CLI, plus Pandoc/Poppler for LAB or Docker for WorkBuddy-Bench), preview task selection with <code>--dry-run</code> before spending API quota:</p>
+        <h3>Step B — Vertex AI Credentials &amp; Model-Backed Benchmark Run</h3>
+        <p>Install <strong>Node.js 20+</strong>, the <strong>Google Cloud CLI</strong>, plus Pandoc/Poppler (LAB) or Docker (WorkBuddy-Bench). Copy <code>.env.example</code> to <code>.env</code> and configure <code>GOOGLE_CLOUD_PROJECT</code>, <code>HARNESS2_SOLVER_MODEL</code>, <code>HARNESS2_IMPROVER_MODEL</code>, <code>HARNESS2_JUDGE_MODEL</code>, and optionally <code>HARNESS2_RUNS_DIR</code>. Remember that <code>--max-tasks</code> caps tasks <em>per domain</em>, and LAB contains 1,143 tasks in total—always start small with <code>--dry-run</code>:</p>
       </div>
 
-      <pre><code class="language-bash">harness2-setup lab
+      <pre><code class="language-bash">cp .env.example .env
+gcloud auth application-default login
+
+harness2-setup lab
 harness2-check --bench lab
+
+# Preview selected tasks without spending API quota
+harness2 --bench lab --k 1 --mode parallel --only-domains antitrust-competition --max-tasks 1 --dry-run
+
+# Run refinement, judging, and reporting with matching flags
 harness2 --bench lab --k 1 --mode parallel --only-domains antitrust-competition --max-tasks 1
 harness2-judge --bench lab --k 1 --mode parallel
 harness2-report --bench lab --k 1 --mode parallel</code></pre>
 
       <div data-language="vi">
-        <p><strong>Lưu ý bảo mật &amp; đánh giá công bằng:</strong> Tài liệu chính thức của Harness² cảnh báo rõ rằng quyền truy cập mạng của executor mặc định không bị giới hạn và Codex chạy ở chế độ tắt sandbox. Trước khi chạy benchmark hoặc thử nghiệm trên môi trường nhạy cảm, bạn cần thiết lập giới hạn mạng (network restrictions) để tránh lộ đáp án benchmark và đảm bảo an toàn hệ thống. Ngoài ra, repo có ghi rõ đây là dự án nghiên cứu mở của Google Research (Apache 2.0), không phải sản phẩm thương mại được hỗ trợ chính thức của Google.</p>
+        <h3>Bước C — Chuyển sang bộ thực thi Codex (<code>--substrate cx</code>) qua <code>harness2-bridge</code></h3>
+        <p>Bộ thực thi Codex giao tiếp qua giao thức Responses API. Nếu dùng Gemini trên Vertex AI, Harness² đi kèm cầu nối LiteLLM cục bộ <code>harness2-bridge</code> (hoặc bạn có thể trỏ thẳng <code>HARNESS2_CODEX_BASE_URL</code>, <code>HARNESS2_CODEX_API_KEY</code> và <code>HARNESS2_CODEX_MODEL</code> tới bất kỳ Responses API nào):</p>
       </div>
       <div data-language="en" hidden>
-        <p><strong>Security &amp; benchmark hygiene note:</strong> The Harness² repository explicitly warns that executor network access is unrestricted by default and the Codex executor runs with its sandbox disabled. Configure network restrictions before formal evaluations to avoid answer leakage or unintended external access, and note the repository disclaimer that Harness² is an Apache 2.0 research release rather than an officially supported Google product.</p>
+        <h3>Step C — Running the Codex Executor (<code>--substrate cx</code>) via <code>harness2-bridge</code></h3>
+        <p>The Codex executor speaks the Responses API. For Vertex AI Gemini models, Harness² bundles a local LiteLLM proxy (<code>harness2-bridge</code>); alternatively, set <code>HARNESS2_CODEX_BASE_URL</code>, <code>HARNESS2_CODEX_API_KEY</code>, and <code>HARNESS2_CODEX_MODEL</code> directly:</p>
       </div>
 
-      <h2 id="ket-hop-harness2-voi-vas"><span data-language="vi">6. Ứng dụng tư duy Harness² cùng hệ sinh thái SKILL.md trên VAS</span><span data-language="en" hidden>6. Applying Harness² Principles with VAS SKILL.md Playbooks</span></h2>
+      <pre><code class="language-bash">uv pip install -e '.[render,bridge]'
+harness2-bridge  # For Docker-based WorkBuddy: harness2-bridge --host 0.0.0.0
+
+# Add the printed HARNESS2_CODEX_* variables to .env, then run:
+harness2-setup lab --substrate cx
+harness2-check --bench lab --substrate cx
+harness2 --bench lab --substrate cx --k 1 --mode parallel --only-domains antitrust-competition --max-tasks 1</code></pre>
+
+      <h2 id="bao-mat-tai-lap-va-giay-phep"><span data-language="vi">7. Bảo mật mạng, chống rò rỉ Rubric, tái lập thí nghiệm &amp; giấy phép</span><span data-language="en" hidden>7. Network Security, Rubric Leakage Prevention, Reproducibility &amp; Licensing</span></h2>
       <div data-language="vi">
-        <p>Điều thú vị nhất đối với cộng đồng dùng <strong>Vie Agentic Skill (VAS)</strong> là <strong><code>skills</code> nằm trong đúng 8 thành phần cốt lõi</strong> mà Harness² tối ưu hóa. Thay vì để LLM tự viết lại mọi quy trình từ đầu trong mỗi lần chạy, bạn có thể kết hợp hai hướng:</p>
+        <p>Trước khi đưa Harness² vào đánh giá nghiêm túc, có 4 cơ chế vận hành rất quan trọng trong tài liệu <code>SETUP.md</code> và <code>EXPERIMENTS.md</code> bạn cần nắm rõ:</p>
         <ul>
-          <li><strong>Nạp nền tảng kỹ năng chuẩn hóa từ VAS:</strong> Dùng <a data-catalog-skill="ai-agents-architect" href="../../?lang=vi&amp;skill=ai-agents-architect&amp;agent=codex">ai-agents-architect</a> để phân tách rõ system prompt, bộ nhớ, công cụ và ranh giới subagent ngay từ đầu.</li>
-          <li><strong>Đo lường &amp; lọc nhiễu bằng Eval Harness:</strong> Kết hợp <a data-catalog-skill="skillevaluator" href="../../?lang=vi&amp;skill=skillevaluator&amp;agent=antigravity">skillevaluator</a> để chấm điểm cấu trúc và đo <em>Skill Lift</em> trước khi đưa một kỹ năng vào cải tiến đệ quy, tránh tích lũy hướng dẫn mâu thuẫn.</li>
-          <li><strong>Chuẩn hóa sửa lỗi &amp; kiểm duyệt:</strong> Gắn <a data-catalog-skill="systematic-debugging" href="../../?lang=vi&amp;skill=systematic-debugging&amp;agent=codex">systematic-debugging</a> và <a data-catalog-skill="code-review" href="../../?lang=vi&amp;skill=code-review&amp;agent=codex">code-review</a> làm guardrail cố định cho các agent thực thi trên OpenCode, Codex hoặc Claude Code.</li>
+          <li><strong>Cơ chế lọc biến môi trường (<code>SCRUB_ENV</code>):</strong> Các agent và judge do Harness² khởi chạy không kế thừa các token nhạy cảm của máy chủ, đám mây hay provider trong danh sách <code>SCRUB_ENV</code> (ví dụ <code>GITHUB_TOKEN</code>); mỗi tiến trình chỉ nhận đúng khóa cần cho lượt gọi mô hình của riêng nó.</li>
+          <li><strong>Cảnh báo truy cập mạng &amp; chống rò rỉ Rubric:</strong> Quyền mạng của executor mặc định không bị chặn và Codex chạy ở chế độ tắt sandbox. Google Research thậm chí ghi nhận một lần chạy thử nghiệm thực tế khi Codex trên JobBench đã tự tải tệp <code>RUBRICS.json</code> công khai từ Hugging Face dù không được yêu cầu! Vì vậy, cần cấu hình tường lửa chặn các miền dữ liệu benchmark (như <code>huggingface.co</code>) trước khi chấm điểm chính thức.</li>
+          <li><strong>Lưu kết quả, tiếp tục chạy &amp; phân tách tập Train/Test:</strong> Mọi bản tóm tắt tác vụ, đầu ra, harness đã chọn và ghi chú phản tư được lưu trong <code>runs/</code>. Chỉ cần lặp lại đúng lệnh cũ để tiếp tục (resume); đặt <code>HARNESS2_RUNS_DIR</code> mới khi đổi mô hình/ngân sách, hoặc dùng <code>python scripts/split_tasks.py --bench lab --seed 42 --output splits/lab.json</code> để chia tập train/test phân tầng theo miền.</li>
+          <li><strong>Giấy phép &amp; Tuyên bố miễn trừ:</strong> Harness² phát hành theo giấy phép <strong>Apache 2.0</strong> (các gói bên thứ ba trong <code>third_party/</code> và dataset giữ nguyên giấy phép gốc). Repo lưu ý rõ đây là dự án nghiên cứu mở, không phải sản phẩm được hỗ trợ chính thức của Google.</li>
         </ul>
       </div>
       <div data-language="en" hidden>
-        <p>For teams using <strong>Vie Agentic Skill (VAS)</strong>, the key takeaway is that <strong><code>skills</code> are explicitly one of Harness²’s eight editable harness components</strong>. Instead of asking a model to rediscover domain procedures from scratch on every run, combine both worlds:</p>
+        <p>Before running formal evaluations, pay close attention to four operational safeguards documented in <code>SETUP.md</code> and <code>EXPERIMENTS.md</code>:</p>
         <ul>
-          <li><strong>Start from modular VAS playbooks:</strong> Use <a data-catalog-skill="ai-agents-architect" href="../../?lang=en&amp;skill=ai-agents-architect&amp;agent=codex">ai-agents-architect</a> to establish clean boundaries across prompts, memory, tool guidance, and subagent delegation.</li>
-          <li><strong>Verify Skill Lift before persisting lessons:</strong> Run <a data-catalog-skill="skillevaluator" href="../../?lang=en&amp;skill=skillevaluator&amp;agent=antigravity">skillevaluator</a> to catch overlapping instructions and measure real task lift before promoting refined skills into your shared harness.</li>
-          <li><strong>Anchor reliability guardrails:</strong> Pair <a data-catalog-skill="systematic-debugging" href="../../?lang=en&amp;skill=systematic-debugging&amp;agent=codex">systematic-debugging</a> and <a data-catalog-skill="code-review" href="../../?lang=en&amp;skill=code-review&amp;agent=codex">code-review</a> as invariant execution guardrails across Codex, OpenCode, and Claude Code.</li>
+          <li><strong>Credential isolation (<code>SCRUB_ENV</code>):</strong> Agents and judges spawned by Harness² do not inherit host, cloud, or provider tokens listed in <code>SCRUB_ENV</code> (such as <code>GITHUB_TOKEN</code>); each process receives only the key required for its own model call.</li>
+          <li><strong>Unrestricted web access &amp; rubric leakage:</strong> Executor network access is unrestricted by default and Codex runs with its sandbox disabled. During release validation, a Codex rollout on JobBench fetched its public <code>RUBRICS.json</code> from Hugging Face unprompted—always block benchmark dataset hosts (such as <code>huggingface.co</code>) at the network layer before formal scoring.</li>
+          <li><strong>Resumability &amp; stratified splits:</strong> All trajectories, deliverables, adopted harnesses, and reflection notes persist under <code>runs/</code>. Repeating the same command resumes cleanly; set a new <code>HARNESS2_RUNS_DIR</code> when changing models or budgets, or generate domain-stratified splits via <code>python scripts/split_tasks.py --bench lab --seed 42 --output splits/lab.json</code>.</li>
+          <li><strong>License &amp; disclaimer:</strong> Released under <strong>Apache 2.0</strong> (upstream benchmarks and code under <code>third_party/</code> keep their original licenses). It is an open research release, not an officially supported Google product.</li>
         </ul>
       </div>
 
-      <pre><code class="language-bash">./vas install ai-agents-architect skillevaluator systematic-debugging code-review --target workspace --mode link</code></pre>
+      <pre><code class="language-bibtex">@article{xu2026harness2,
+  title   = {Harness$^2$: Recursive Agent Harnessing for an Open World},
+  author  = {Xu, Ruiyao and Chen, Yanfei and CuiZhu, Zhongying and Dalvi Mishra, Bhavana and Ming, Yifei and Yu, Han and Han, Rujun and Lee, Chen-Yu and Pfister, Tomas},
+  journal = {arXiv preprint arXiv:2610.14224},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2610.14224}
+}</code></pre>
+
+      <h2 id="ket-hop-harness2-voi-vas"><span data-language="vi">8. Kết hợp tư duy Harness² với chuẩn SKILL.md trên Vie Agentic Skill</span><span data-language="en" hidden>8. Combining Harness² with VAS SKILL.md Playbooks</span></h2>
+      <div data-language="vi">
+        <p>Nhìn vào Hình 2 (<code>components.png</code>), điểm giao thoa trực tiếp nhất giữa <strong>Google Research Harness²</strong> và <strong>Vie Agentic Skill (VAS)</strong> chính là thành phần <strong>C6 — <code>skills/&lt;n&gt;/SKILL.md</code> (nạp <code>on invoke</code>)</strong>. Hai hệ thống bổ trợ tự nhiên cho nhau:</p>
+        <ul>
+          <li><strong>VAS cung cấp kho tri thức chuẩn hóa ban đầu (5.741 skill):</strong> Thay vì bắt mô hình tự dò dẫm viết lại quy trình từ số 0, bạn nạp sẵn các runbook đã kiểm chứng như <a data-catalog-skill="ai-agents-architect" href="../../?lang=vi&amp;skill=ai-agents-architect&amp;agent=codex">ai-agents-architect</a> để thiết lập khung 8 thành phần rõ ràng.</li>
+          <li><strong>Đo Skill Lift trước khi lưu vào bộ nhớ dài hạn:</strong> Dùng <a data-catalog-skill="skillevaluator" href="../../?lang=vi&amp;skill=skillevaluator&amp;agent=antigravity">skillevaluator</a> để chấm điểm cấu trúc, phát hiện hướng dẫn chồng chéo và đo mức cải thiện thực tế trước khi đưa bài học vào <code>LongTermMEMORY.md</code> hoặc thư viện skill dùng chung.</li>
+          <li><strong>Cố định lớp Guardrails &amp; đồng bộ đa Agent:</strong> Neo <a data-catalog-skill="systematic-debugging" href="../../?lang=vi&amp;skill=systematic-debugging&amp;agent=codex">systematic-debugging</a> và <a data-catalog-skill="code-review" href="../../?lang=vi&amp;skill=code-review&amp;agent=codex">code-review</a> vào vai trò kiểm chứng bất biến (invariant guardrails), đồng thời chia sẻ nhanh qua <a data-catalog-skill="skillshare" href="../../?lang=vi&amp;skill=skillshare&amp;agent=codex">skillshare</a> cho cả OpenCode, Codex lẫn Claude Code.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <p>Looking at Figure 2 (<code>components.png</code>), the clearest bridge between <strong>Google Research Harness²</strong> and <strong>Vie Agentic Skill (VAS)</strong> is component <strong>C6 — <code>skills/&lt;n&gt;/SKILL.md</code> (loaded <code>on invoke</code>)</strong>. The two systems complement each other cleanly:</p>
+        <ul>
+          <li><strong>Start with curated VAS playbooks (5,741 skills):</strong> Instead of forcing the model to invent domain procedures from scratch, seed your harness with proven runbooks like <a data-catalog-skill="ai-agents-architect" href="../../?lang=en&amp;skill=ai-agents-architect&amp;agent=codex">ai-agents-architect</a> to keep all eight layers cleanly separated.</li>
+          <li><strong>Measure Skill Lift before persisting lessons:</strong> Run <a data-catalog-skill="skillevaluator" href="../../?lang=en&amp;skill=skillevaluator&amp;agent=antigravity">skillevaluator</a> to detect overlapping guidance and verify real task lift before promoting refined rules into <code>LongTermMEMORY.md</code> or shared skill packs.</li>
+          <li><strong>Anchor invariant guardrails across executors:</strong> Pair <a data-catalog-skill="systematic-debugging" href="../../?lang=en&amp;skill=systematic-debugging&amp;agent=codex">systematic-debugging</a> and <a data-catalog-skill="code-review" href="../../?lang=en&amp;skill=code-review&amp;agent=codex">code-review</a> as stable guardrails, and synchronize across OpenCode, Codex, and Claude Code using <a data-catalog-skill="skillshare" href="../../?lang=en&amp;skill=skillshare&amp;agent=codex">skillshare</a>.</li>
+        </ul>
+      </div>
+
+      <pre><code class="language-bash">./vas install ai-agents-architect skillevaluator systematic-debugging code-review skillshare --target workspace --mode link</code></pre>
     </article>
 
     <aside class="guide-companion" aria-label="Skill liên quan">

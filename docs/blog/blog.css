@@ -91,6 +91,9 @@
 
 .guide-library-return { color: var(--accent) !important; font-weight: 600; }
 .guide-list-item > code a { color: var(--accent); }
+.guide-figure { margin: 28px 0; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: #ffffff; }
+.guide-figure img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.guide-figure figcaption { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(0, 0, 0, .08); color: #524b47; font-size: 13px; line-height: 1.55; }
 @media (max-width: 650px) {
   .guide-header .header-inner { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding-block: 8px; }
   .guide-header .brand { grid-column: 1; grid-row: 1; }
