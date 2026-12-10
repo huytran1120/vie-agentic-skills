@@ -76,7 +76,7 @@ SEO_HUBS = (
         "desc_en": "Over 360 specialized skills covering AI agent architecture, LLM fine-tuning (Unsloth, LoRA), prompt engineering and computer vision (YOLO, SAM).",
         "categories": {"ai-ml", "agent-persona"},
         "featured_ids": ("ai-agents-architect", "prompt-engineering", "socratic-tutor", "skillevaluator", "install-master-pack", "skillshare"),
-        "blogs": ("kien-truc-agent-harness-pi-opencode-hermes-openclaw", "kien-truc-agentic-ai-agent-skills", "fine-tuning-llm-unsloth-lora-voi-ai-agent", "thi-giac-may-tinh-computer-vision-yolo-segment-anything-voi-ai", "lam-chu-claude-api-prompt-engineering-tool-use"),
+        "blogs": ("google-research-harness2-recursive-agent-harnessing", "kien-truc-agent-harness-pi-opencode-hermes-openclaw", "kien-truc-agentic-ai-agent-skills", "fine-tuning-llm-unsloth-lora-voi-ai-agent", "thi-giac-may-tinh-computer-vision-yolo-segment-anything-voi-ai", "lam-chu-claude-api-prompt-engineering-tool-use"),
     },
     {
         "slug": "phat-trien-phan-mem",
@@ -90,7 +90,7 @@ SEO_HUBS = (
         "desc_en": "Over 320 engineering runbooks for developers: PR reviews, C4/Mermaid architecture diagrams, TypeScript, Python, Swift, Rust and multi-tool skill sync.",
         "categories": {"development", "engineering", "architecture", "backend"},
         "featured_ids": ("code-review", "systematic-debugging", "diagram-design", "stack-diagram", "skillshare", "react-components", "react-native"),
-        "blogs": ("review-pull-request-bang-ai", "ve-so-do-kien-truc-mermaid-va-c4-model-voi-ai-agent", "dong-bo-va-chia-se-skill-agent-voi-skillshare", "tu-vibe-coder-den-agentic-engineer", "ghi-json-an-toan-nhieu-tien-trinh-python"),
+        "blogs": ("top-5-repo-ai-github-trending-tuan-nay", "review-pull-request-bang-ai", "ve-so-do-kien-truc-mermaid-va-c4-model-voi-ai-agent", "dong-bo-va-chia-se-skill-agent-voi-skillshare", "tu-vibe-coder-den-agentic-engineer", "ghi-json-an-toan-nhieu-tien-trinh-python"),
     },
     {
         "slug": "devops-va-cloud",

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Google Research Harness²: Đệ quy tối ưu Agent Harness — VAS</title>
-  <meta name="description" content="Phân tích chuyên sâu Google Research Harness² (27.8k sao): 2 tầng đệ quy Propose–Probe–Compose, 8 thành phần C1–C8, song song vs tuần tự, benchmark và cách chạy.">
+  <meta name="description" content="Phân tích Google Research Harness² (27.8k sao): 2 tầng đệ quy Propose–Probe–Compose, 8 thành phần C1–C8, song song vs tuần tự, benchmark và cách chạy.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f3efea">
   <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/google-research-harness2-recursive-agent-harnessing/">
@@ -16,16 +16,16 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Vie Agentic Skill">
   <meta property="og:title" content="Google Research Harness²: Đệ quy tối ưu Agent Harness">
-  <meta property="og:description" content="Phân tích chuyên sâu Google Research Harness² (27.8k sao): 2 tầng đệ quy Propose–Probe–Compose, 8 thành phần C1–C8, song song vs tuần tự, benchmark và cách chạy.">
+  <meta property="og:description" content="Phân tích Google Research Harness² (27.8k sao): 2 tầng đệ quy Propose–Probe–Compose, 8 thành phần C1–C8, song song vs tuần tự, benchmark và cách chạy.">
   <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/google-research-harness2-recursive-agent-harnessing/">
   <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/harness2-recursive-agent-harness.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Google Research Harness²: Đệ quy tối ưu Agent Harness">
-  <meta name="twitter:description" content="Phân tích chuyên sâu Google Research Harness² (27.8k sao): 2 tầng đệ quy Propose–Probe–Compose, 8 thành phần C1–C8, song song vs tuần tự, benchmark và cách chạy.">
+  <meta name="twitter:description" content="Phân tích Google Research Harness² (27.8k sao): 2 tầng đệ quy Propose–Probe–Compose, 8 thành phần C1–C8, song song vs tuần tự, benchmark và cách chạy.">
   <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/harness2-recursive-agent-harness.jpg">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Google Research Harness²: Đệ quy tối ưu Agent Harness","description":"Phân tích chuyên sâu Google Research Harness² (27.8k sao): 2 tầng đệ quy Propose–Probe–Compose, 8 thành phần C1–C8, song song vs tuần tự, benchmark và cách chạy.","url":"https://vie-agentic-skills.vercel.app/blog/google-research-harness2-recursive-agent-harnessing/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/google-research-harness2-recursive-agent-harnessing/","inLanguage":["vi","en"],"datePublished":"2026-12-10","dateModified":"2026-12-10","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/harness2-recursive-agent-harness.jpg"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Google Research Harness²: Đệ quy tối ưu Agent Harness","description":"Phân tích Google Research Harness² (27.8k sao): 2 tầng đệ quy Propose–Probe–Compose, 8 thành phần C1–C8, song song vs tuần tự, benchmark và cách chạy.","url":"https://vie-agentic-skills.vercel.app/blog/google-research-harness2-recursive-agent-harnessing/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/google-research-harness2-recursive-agent-harnessing/","inLanguage":["vi","en"],"datePublished":"2026-12-10","dateModified":"2026-12-10","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/harness2-recursive-agent-harness.jpg"}</script>
   <script src="../blog.js" defer></script>
 </head>
 <body>
@@ -43,7 +43,7 @@
 </div></header>
 <main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
   data-page-titles='{"vi":"Google Research Harness²: Đệ quy tối ưu Agent Harness — VAS","en":"Google Research Harness²: Recursive Agent Harnessing — VAS"}'
-  data-page-descriptions='{"vi":"Phân tích chuyên sâu Google Research Harness² (27.8k sao): 2 tầng đệ quy Propose–Probe–Compose, 8 thành phần C1–C8, song song vs tuần tự, benchmark và cách chạy.","en":"In-depth guide to Google Research Harness² (27.8k stars): two-level recursive Propose–Probe–Compose, 8 editable C1–C8 components, parallel vs. sequential scaling, benchmarks, and setup."}'>
+  data-page-descriptions='{"vi":"Phân tích Google Research Harness² (27.8k sao): 2 tầng đệ quy Propose–Probe–Compose, 8 thành phần C1–C8, song song vs tuần tự, benchmark và cách chạy.","en":"Deep dive into Google Research Harness² (27.8k stars): recursive Propose–Probe–Compose, 8 C1–C8 harness components, parallel vs. sequential &amp; setup."}'>
   <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
   <header class="guide-heading">
     <p class="guide-eyebrow"><span data-language="vi">Nghiên cứu AI Agent &amp; Kiến trúc Harness</span><span data-language="en" hidden>AI Agent Research &amp; Harness Architecture</span></p>
