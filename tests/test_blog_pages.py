@@ -78,6 +78,7 @@ SLUGS = (
     "cat-giam-chi-phi-cloud-va-toi-uu-vercel",
     "bo-stack-skill-chuan-cho-du-an-fullstack-2026",
     "xu-huong-ai-coding-agent-va-bo-quy-tac-skill-md-2026",
+    "google-research-harness2-recursive-agent-harnessing",
 )
 LINKED_SKILLS = {
     "ai-agents-architect",
