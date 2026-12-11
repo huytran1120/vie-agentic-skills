@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>6 skill Anthropic và 4 runbook VAS cho tài liệu, UI và MCP — VAS</title>
-  <meta name="description" content="Khám phá 6 skill Anthropic và 4 runbook VAS độc lập: xử lý PDF, Excel, Word, PowerPoint, thiết kế UI độc đáo, áp dụng brand guidelines, tự tạo skill và.">
+  <meta name="description" content="Khám phá 6 skill Anthropic và 4 runbook VAS: xử lý PDF, Excel, Word, PowerPoint, thiết kế UI, brand guidelines, tự tạo skill và xây dựng MCP server.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f3efea">
   <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/10-anthropic-agent-skills-quan-trong-nhat/">
@@ -16,16 +16,16 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Vie Agentic Skill">
   <meta property="og:title" content="6 skill Anthropic và 4 runbook VAS cho tài liệu, UI và MCP">
-  <meta property="og:description" content="Khám phá 6 skill Anthropic và 4 runbook VAS độc lập: xử lý PDF, Excel, Word, PowerPoint, thiết kế UI độc đáo, áp dụng brand guidelines, tự tạo skill và.">
+  <meta property="og:description" content="Khám phá 6 skill Anthropic và 4 runbook VAS: xử lý PDF, Excel, Word, PowerPoint, thiết kế UI, brand guidelines, tự tạo skill và xây dựng MCP server.">
   <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/10-anthropic-agent-skills-quan-trong-nhat/">
   <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/agent-architecture-mcp.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="6 skill Anthropic và 4 runbook VAS cho tài liệu, UI và MCP">
-  <meta name="twitter:description" content="Khám phá 6 skill Anthropic và 4 runbook VAS độc lập: xử lý PDF, Excel, Word, PowerPoint, thiết kế UI độc đáo, áp dụng brand guidelines, tự tạo skill và.">
+  <meta name="twitter:description" content="Khám phá 6 skill Anthropic và 4 runbook VAS: xử lý PDF, Excel, Word, PowerPoint, thiết kế UI, brand guidelines, tự tạo skill và xây dựng MCP server.">
   <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/agent-architecture-mcp.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "6 skill Anthropic và 4 runbook VAS cho tài liệu, UI và MCP", "description": "Khám phá 6 skill Anthropic và 4 runbook VAS độc lập: xử lý PDF, Excel, Word, PowerPoint, thiết kế UI độc đáo, áp dụng brand guidelines, tự tạo skill và xây dựng MCP server.", "url": "https://vie-agentic-skills.vercel.app/blog/10-anthropic-agent-skills-quan-trong-nhat/", "mainEntityOfPage": "https://vie-agentic-skills.vercel.app/blog/10-anthropic-agent-skills-quan-trong-nhat/", "inLanguage": ["vi", "en"], "datePublished": "2026-12-03", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "Huy Tran", "url": "https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"}, "publisher": {"@type": "Organization", "name": "Vie Agentic Skill", "url": "https://vie-agentic-skills.vercel.app/"}, "image": "https://vie-agentic-skills.vercel.app/assets/blog/agent-architecture-mcp.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "6 skill Anthropic và 4 runbook VAS cho tài liệu, UI và MCP", "description": "Khám phá 6 skill Anthropic và 4 runbook VAS độc lập: xử lý PDF, Excel, Word, PowerPoint, thiết kế UI độc đáo, áp dụng brand guidelines, tự tạo skill và xây dựng MCP server.", "url": "https://vie-agentic-skills.vercel.app/blog/10-anthropic-agent-skills-quan-trong-nhat/", "mainEntityOfPage": "https://vie-agentic-skills.vercel.app/blog/10-anthropic-agent-skills-quan-trong-nhat/", "inLanguage": ["vi", "en"], "datePublished": "2026-12-03", "dateModified": "2026-12-11", "author": {"@type": "Person", "name": "Huy Tran", "url": "https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"}, "publisher": {"@type": "Organization", "name": "Vie Agentic Skill", "url": "https://vie-agentic-skills.vercel.app/"}, "image": "https://vie-agentic-skills.vercel.app/assets/blog/agent-architecture-mcp.png"}</script>
   <script src="../blog.js" defer></script>
 </head>
 <body>
@@ -41,12 +41,12 @@
     <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
   </div>
 </div></header>
-<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1" data-page-titles='{"vi":"6 skill Anthropic và 4 runbook VAS cho tài liệu, UI và MCP — VAS","en":"6 Anthropic Skills and 4 VAS Runbooks for Documents, UI, and MCP — VAS"}' data-page-descriptions='{&quot;vi&quot;: &quot;Khám phá 6 skill Anthropic và 4 runbook VAS độc lập: xử lý PDF, Excel, Word, PowerPoint, thiết kế UI độc đáo, áp dụng brand guidelines, tự tạo skill và.&quot;, &quot;en&quot;: &quot;Explore 6 Anthropic skills and 4 independent VAS runbooks: automated PDF, Excel, Word, PowerPoint manipulation, standout UI design, brand guidelines, skill creation, and custom MCP servers.&quot;}'>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1" data-page-titles='{"vi":"6 skill Anthropic và 4 runbook VAS cho tài liệu, UI và MCP — VAS","en":"6 Anthropic Skills and 4 VAS Runbooks for Docs, UI & MCP — VAS"}' data-page-descriptions='{&quot;vi&quot;: &quot;Khám phá 6 skill Anthropic và 4 runbook VAS: xử lý PDF, Excel, Word, PowerPoint, thiết kế UI, brand guidelines, tự tạo skill và xây dựng MCP server.&quot;, &quot;en&quot;: &quot;Explore 6 Anthropic skills and 4 MIT VAS runbooks: PDF, Excel, Word, PowerPoint automation, frontend UI design, brand guidelines, and MCP builders.&quot;}'>
   <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
   <header class="guide-heading">
     <p class="guide-eyebrow"><span data-language="vi">Hệ sinh thái Anthropic &amp; VAS</span><span data-language="en" hidden>Anthropic &amp; VAS Ecosystem</span></p>
     <h1><span data-language="vi">6 skill Anthropic và 4 runbook VAS cho tài liệu, UI và MCP</span><span data-language="en" hidden>6 Anthropic Skills and 4 VAS Runbooks for Documents, UI, and MCP</span></h1>
-    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-03">2026-12-03</time></p>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-11">2026-12-11</time></p>
   </header>
   <div class="guide-layout">
     <article class="guide-prose">
@@ -213,7 +213,7 @@ Use the pptx skill to produce a clean 5-slide executive deck summarizing finding
         <p>These two meta-engineering skills enable teams to autonomously expand and integrate custom agent ecosystems:</p>
         <ul>
           <li><strong><a data-catalog-skill="skill-creator" href="../../?lang=en&amp;skill=skill-creator&amp;agent=codex">skill-creator</a>:</strong> Delivers an end-to-end authoring loop for new skills: scoping use cases, drafting <code>SKILL.md</code>, running test evals, performing benchmark variance analysis, and tuning trigger descriptions for reliable auto-activation.</li>
-          <li><strong><a data-catalog-skill="mcp-builder" href="../../?lang=en&amp;skill=mcp-builder&amp;agent=codex">mcp-builder</a>:</a></strong> Guides developers through bootstrapping robust Model Context Protocol (MCP) servers using TypeScript (<code>@modelcontextprotocol/sdk</code>) or Python (<code>FastMCP</code>), defining rigorous tool schemas and resilient error boundaries.</li>
+          <li><strong><a data-catalog-skill="mcp-builder" href="../../?lang=en&amp;skill=mcp-builder&amp;agent=codex">mcp-builder</a>:</strong> Guides developers through bootstrapping robust Model Context Protocol (MCP) servers using TypeScript (<code>@modelcontextprotocol/sdk</code>) or Python (<code>FastMCP</code>), defining rigorous tool schemas and resilient error boundaries.</li>
         </ul>
       </div>
 
@@ -228,8 +228,8 @@ Use the pptx skill to produce a clean 5-slide executive deck summarizing finding
       <div data-language="en" hidden>
         <p>Beyond systems engineering, these creative skills enhance internal communication and generative design:</p>
         <ul>
-          <li><strong><a data-catalog-skill="slack-gif-creator" href="../../?lang=en&amp;skill=slack-gif-creator&amp;agent=codex">slack-gif-creator</a>:</a></strong> Generates lightweight animated GIFs customized for team messengers: keeping payload under 2MB, optimizing frame rates, and styling animations for light and dark messenger themes.</li>
-          <li><strong><a data-catalog-skill="algorithmic-art" href="../../?lang=en&amp;skill=algorithmic-art&amp;agent=codex">algorithmic-art</a>:</a></strong> Crafts generative digital artwork using p5.js canvas scripting. Leverages mathematical abstractions such as Perlin noise, fractals, vector flow fields, and particle dynamics for browser visualizations.</li>
+          <li><strong><a data-catalog-skill="slack-gif-creator" href="../../?lang=en&amp;skill=slack-gif-creator&amp;agent=codex">slack-gif-creator</a>:</strong> Generates lightweight animated GIFs customized for team messengers: keeping payload under 2MB, optimizing frame rates, and styling animations for light and dark messenger themes.</li>
+          <li><strong><a data-catalog-skill="algorithmic-art" href="../../?lang=en&amp;skill=algorithmic-art&amp;agent=codex">algorithmic-art</a>:</strong> Crafts generative digital artwork using p5.js canvas scripting. Leverages mathematical abstractions such as Perlin noise, fractals, vector flow fields, and particle dynamics for browser visualizations.</li>
         </ul>
       </div>
 
