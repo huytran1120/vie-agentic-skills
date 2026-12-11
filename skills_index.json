@@ -8687,6 +8687,21 @@
     "source_path": "specialized/zk-steward.md"
   },
   {
+    "id": "agent-browser",
+    "canonical_id": "agent-browser",
+    "name": "agent-browser",
+    "path": "skills/agent-browser",
+    "description": "Browser automation CLI for AI agents. Use when the user needs to interact with websites, including navigating pages, filling forms, clicking buttons, taking screenshots, extracting data, testing web apps, or automating any browser task. Triggers include requests to \"open a website\", \"fill out a form\", \"click a button\", \"take a screenshot\", \"scrape data from a page\", \"test this web app\", \"login to a site\", \"automate browser actions\", or any task requiring programmatic web interaction.",
+    "category": "automation",
+    "tags": [],
+    "risk": "safe",
+    "author": "julianromli",
+    "license": "see-upstream",
+    "source": "julianromli",
+    "source_repo": "https://github.com/julianromli/ai-skills",
+    "source_revision": "98e0b9e705419b684748b8931ea55d66c3d0374d"
+  },
+  {
     "id": "agent-creator",
     "canonical_id": "agent-creator",
     "name": "agent-creator",
@@ -9430,6 +9445,21 @@
     "license": "FSL-1.1-ALv2",
     "license_source": "https://github.com/vostride/agent-qa/blob/main/LICENSE.md",
     "author": "Vostride"
+  },
+  {
+    "id": "agent-qa-testing",
+    "canonical_id": "agent-qa-testing",
+    "name": "agent-qa-testing",
+    "path": "skills/agent-qa-testing",
+    "description": "Run selected agent-qa web tests and interpret their recorded results. Use when a project already uses agent-qa or the user chooses it to verify a browser flow, investigate a failed or healed run, or inspect the memory used by a test.",
+    "category": "testing",
+    "tags": [],
+    "risk": "safe",
+    "author": "julianromli",
+    "license": "see-upstream",
+    "source": "julianromli",
+    "source_repo": "https://github.com/julianromli/ai-skills",
+    "source_revision": "98e0b9e705419b684748b8931ea55d66c3d0374d"
   },
   {
     "id": "agent-reels",
@@ -25686,6 +25716,21 @@
     "risk": "safe"
   },
   {
+    "id": "clone-website",
+    "canonical_id": "clone-website",
+    "name": "clone-website",
+    "path": "skills/clone-website",
+    "description": "Reverse-engineer and clone one or more websites in one shot — extracts assets, CSS, and content section-by-section and proactively dispatches parallel builder agents in worktrees as it goes. Use this whenever the user wants to clone, replicate, rebuild, reverse-engineer, or copy any website. Also triggers on phrases like \"make a copy of this site\", \"rebuild this page\", \"pixel-perfect clone\". Provide one or more target URLs as arguments.",
+    "category": "frontend",
+    "tags": [],
+    "risk": "safe",
+    "author": "julianromli",
+    "license": "see-upstream",
+    "source": "julianromli",
+    "source_repo": "https://github.com/julianromli/ai-skills",
+    "source_revision": "98e0b9e705419b684748b8931ea55d66c3d0374d"
+  },
+  {
     "id": "close-automation",
     "canonical_id": "close-automation",
     "name": "close-automation",
@@ -27224,6 +27269,21 @@
     "source_repo": "https://github.com/social-media-skills/skills"
   },
   {
+    "id": "collapsible-sidebar",
+    "canonical_id": "collapsible-sidebar",
+    "name": "collapsible-sidebar",
+    "path": "skills/collapsible-sidebar",
+    "description": "Use this when building a sidebar that collapses to an icon rail, or any element that toggles between shown and hidden. Labels fade out before display:none and fade in on show, using CSS transition-behavior allow-discrete plus @starting-style, with no JS animation library.",
+    "category": "design",
+    "tags": [],
+    "risk": "safe",
+    "author": "julianromli",
+    "license": "see-upstream",
+    "source": "julianromli",
+    "source_repo": "https://github.com/julianromli/ai-skills",
+    "source_revision": "98e0b9e705419b684748b8931ea55d66c3d0374d"
+  },
+  {
     "id": "color-system",
     "canonical_id": "color-system",
     "name": "color-system",
@@ -28738,6 +28798,21 @@
     "source_repo": "BagelHole/DevOps-Security-Agent-Skills",
     "license": "MIT",
     "license_source": "https://github.com/BagelHole/DevOps-Security-Agent-Skills/blob/main/LICENSE"
+  },
+  {
+    "id": "convex-best-practices",
+    "canonical_id": "convex-best-practices",
+    "name": "convex-best-practices",
+    "path": "skills/convex-best-practices",
+    "description": "Guidelines for building production-ready Convex apps covering function organization, query patterns, validation, TypeScript usage, error handling, and the Zen of Convex design philosophy",
+    "category": "database",
+    "tags": [],
+    "risk": "safe",
+    "author": "julianromli",
+    "license": "see-upstream",
+    "source": "julianromli",
+    "source_repo": "https://github.com/julianromli/ai-skills",
+    "source_revision": "98e0b9e705419b684748b8931ea55d66c3d0374d"
   },
   {
     "id": "cookie-debugging",
@@ -32568,6 +32643,21 @@
     "source_repo": "https://github.com/SDF-01/GloriousAgentSkills"
   },
   {
+    "id": "design-engineer-router",
+    "canonical_id": "design-engineer-router",
+    "name": "design-engineer-router",
+    "path": "skills/design-engineer-router",
+    "description": "Use at the start of EVERY design, UI/UX, frontend, motion, copy-on-screen, component, review, or product-idea task, even when the user names no skill. Picks the relevant emil-* skills (Emil Kowalski design engineering pack) and runs their checks without being asked. Jakub Krehel skills are a second opinion.",
+    "category": "design",
+    "tags": [],
+    "risk": "safe",
+    "author": "julianromli",
+    "license": "see-upstream",
+    "source": "julianromli",
+    "source_repo": "https://github.com/julianromli/ai-skills",
+    "source_revision": "98e0b9e705419b684748b8931ea55d66c3d0374d"
+  },
+  {
     "id": "design-first-ui-prompting",
     "canonical_id": "design-first-ui-prompting",
     "name": "design-first-ui-prompting",
@@ -33386,6 +33476,21 @@
     "source_repo": "https://github.com/SDF-01/GloriousAgentSkills"
   },
   {
+    "id": "design-process",
+    "canonical_id": "design-process",
+    "name": "design-process",
+    "path": "skills/design-process",
+    "description": "Run a 5-step first-principles design process before jumping into UI or code: (1) ask why and interview to lock the problem and JTBD [STOP GATE], (2) audit the real screens and codebase on a design canvas, (3) benchmark conventions (Mobbin MCP or web) and place the reference screenshots on the canvas, (4) explore 3 structural directions with trade-offs on the canvas [STOP GATE], (5) apply the design system, log gaps, and execute. Works with any AI canvas tool the user brings (Paper, Wonder, pen.dev, Figma MCP, Figma Console MCP, or others), detected at Step 0. Use at the start of any feature design, UX redesign, or canvas-based design session.",
+    "category": "design",
+    "tags": [],
+    "risk": "safe",
+    "author": "julianromli",
+    "license": "see-upstream",
+    "source": "julianromli",
+    "source_repo": "https://github.com/julianromli/ai-skills",
+    "source_revision": "98e0b9e705419b684748b8931ea55d66c3d0374d"
+  },
+  {
     "id": "design-review",
     "canonical_id": "design-review",
     "name": "design-review",
@@ -33473,6 +33578,21 @@
     "source_repo": "connerkward/ckw-design-skill",
     "license": "MIT",
     "license_source": "https://github.com/connerkward/ckw-design-skill/blob/main/LICENSE"
+  },
+  {
+    "id": "design-system-from-codebase",
+    "canonical_id": "design-system-from-codebase",
+    "name": "design-system-from-codebase",
+    "path": "skills/design-system-from-codebase",
+    "description": "Use when the user wants a public design system site built from an existing app codebase (build mode), or wants an existing design system updated after the app changed (maintain mode). Audits the code, extracts tokens and components, and ships every change through one reviewed PR.",
+    "category": "design",
+    "tags": [],
+    "risk": "safe",
+    "author": "julianromli",
+    "license": "see-upstream",
+    "source": "julianromli",
+    "source_repo": "https://github.com/julianromli/ai-skills",
+    "source_revision": "98e0b9e705419b684748b8931ea55d66c3d0374d"
   },
   {
     "id": "design-system-starter",
@@ -38159,6 +38279,21 @@
     "author": "wolfejam"
   },
   {
+    "id": "faiz-editorial-film-edit",
+    "canonical_id": "faiz-editorial-film-edit",
+    "name": "faiz-editorial-film-edit",
+    "path": "skills/faiz-editorial-film-edit",
+    "description": "Edit a talking-head or presenter video into a soft archival editorial film (bright B&W archival B-roll, torn-paper collages, presenter splits, kinetic type with text behind the presenter, light grain and bloom, word-timed captions, transition sound effects), rendered on the GPU with raea. Use for new edits, revisions and variants of such a video, and when the user wants this look on their footage, even if they don't name the skill. Guides first-time users through setup first.",
+    "category": "video",
+    "tags": [],
+    "risk": "safe",
+    "author": "julianromli",
+    "license": "see-upstream",
+    "source": "julianromli",
+    "source_repo": "https://github.com/julianromli/ai-skills",
+    "source_revision": "98e0b9e705419b684748b8931ea55d66c3d0374d"
+  },
+  {
     "id": "fal-audio",
     "canonical_id": "fal-audio",
     "name": "fal-audio",
@@ -39505,6 +39640,21 @@
     "license_source": "https://github.com/ibelick/ui-skills/blob/main/LICENSE"
   },
   {
+    "id": "flat-isometric-motion",
+    "canonical_id": "flat-isometric-motion",
+    "name": "flat-isometric-motion",
+    "path": "skills/flat-isometric-motion",
+    "description": "Draw playful looping flat-isometric SVG illustrations (hopping blocks, wallets, keyboards, mice, terminals, coins) for websites and apps. 3D poses are re-projected to 2D paths every frame and animate live in the page as an embeddable inline SVG + JS/CSS loop, with velocity-scaled Echo motion blur, reduced-motion support, and a 60 rAF budget. Use for isometric / iso / dimetric UI illustrations, bold-outline flat-fill object loops, SVG motion blur, 3D-to-2D projection in SVG, GSAP loops in a web page, or reviewing such a scene for stroke, paint-order and loop-seam bugs. Optional: export the same scene as a deterministic 60fps H.264 MP4.",
+    "category": "design",
+    "tags": [],
+    "risk": "safe",
+    "author": "julianromli",
+    "license": "MIT",
+    "source": "julianromli",
+    "source_repo": "https://github.com/julianromli/ai-skills",
+    "source_revision": "98e0b9e705419b684748b8931ea55d66c3d0374d"
+  },
+  {
     "id": "flowhunt-skill",
     "canonical_id": "flowhunt-skill",
     "name": "flowhunt-skill",
@@ -40563,6 +40713,21 @@
     "source_repo": "stareezy-1/frontend-architecture-skill",
     "license": "MIT",
     "license_source": "https://github.com/stareezy-1/frontend-architecture-skill/blob/main/LICENSE"
+  },
+  {
+    "id": "frontend-skill",
+    "canonical_id": "frontend-skill",
+    "name": "frontend-skill",
+    "path": "skills/frontend-skill",
+    "description": "Use when the task asks for a visually strong landing page, website, app, prototype, demo, or game UI. This skill enforces restrained composition, image-led hierarchy, cohesive content structure, and tasteful motion while avoiding generic cards, weak branding, and UI clutter.",
+    "category": "frontend",
+    "tags": [],
+    "risk": "safe",
+    "author": "julianromli",
+    "license": "Apache-2.0",
+    "source": "julianromli",
+    "source_repo": "https://github.com/julianromli/ai-skills",
+    "source_revision": "98e0b9e705419b684748b8931ea55d66c3d0374d"
   },
   {
     "id": "frontend-slides",
@@ -52429,6 +52594,21 @@
     "author": "Leonxlnx"
   },
   {
+    "id": "gpt-tasteskill",
+    "canonical_id": "gpt-tasteskill",
+    "name": "gpt-taste",
+    "path": "skills/gpt-tasteskill",
+    "description": "Elite UX/UI & Advanced GSAP Motion Engineer. Enforces Python-driven true randomization for layout variance, strict AIDA page structure, wide editorial typography (bans 6-line wraps), gapless bento grids, strict GSAP ScrollTriggers (pinning, stacking, scrubbing), inline micro-images, and massive section spacing.",
+    "category": "design",
+    "tags": [],
+    "risk": "safe",
+    "author": "julianromli",
+    "license": "see-upstream",
+    "source": "julianromli",
+    "source_repo": "https://github.com/julianromli/ai-skills",
+    "source_revision": "98e0b9e705419b684748b8931ea55d66c3d0374d"
+  },
+  {
     "id": "gpu-kubernetes-operations",
     "canonical_id": "gpu-kubernetes-operations",
     "name": "gpu-kubernetes-operations",
@@ -52500,6 +52680,21 @@
     ],
     "risk": "critical",
     "source": "community"
+  },
+  {
+    "id": "grainy-gradient",
+    "canonical_id": "grainy-gradient",
+    "name": "grainy-gradient",
+    "path": "skills/grainy-gradient",
+    "description": "Use this when making soft, premium gradient backgrounds or covers (ElevenLabs / macOS wallpaper style) - blurred color blobs plus a fine grain noise layer, optional thin white line patterns, in HTML/CSS/Canvas with no images.",
+    "category": "design",
+    "tags": [],
+    "risk": "safe",
+    "author": "julianromli",
+    "license": "see-upstream",
+    "source": "julianromli",
+    "source_repo": "https://github.com/julianromli/ai-skills",
+    "source_revision": "98e0b9e705419b684748b8931ea55d66c3d0374d"
   },
   {
     "id": "graph-pathfinding",
@@ -53151,6 +53346,21 @@
     ],
     "risk": "critical",
     "source": "community"
+  },
+  {
+    "id": "hermes-wag-summarizer",
+    "canonical_id": "hermes-wag-summarizer",
+    "name": "hermes-wag-summarizer",
+    "path": "skills/hermes-wag-summarizer",
+    "description": "Plug & play skill untuk membuat cronjob summary grup WhatsApp secara otomatis menggunakan Hermes WhatsApp Bridge.",
+    "category": "automation",
+    "tags": [],
+    "risk": "safe",
+    "author": "julianromli",
+    "license": "see-upstream",
+    "source": "julianromli",
+    "source_repo": "https://github.com/julianromli/ai-skills",
+    "source_revision": "98e0b9e705419b684748b8931ea55d66c3d0374d"
   },
   {
     "id": "heydamir-unslop",
@@ -58909,6 +59119,21 @@
     "license_source": "https://github.com/minhnv0807/ai-business-skills/blob/fe33cb1a47e6140d3693651acbb743e2b1b5b26f/LICENSE",
     "source_revision": "fe33cb1a47e6140d3693651acbb743e2b1b5b26f",
     "source_path": "skills/en/12-landing-page-brief-global/SKILL.md"
+  },
+  {
+    "id": "landing-page-copywriter",
+    "canonical_id": "landing-page-copywriter",
+    "name": "landing-page-copywriter",
+    "path": "skills/landing-page-copywriter",
+    "description": "Write high-converting landing page copy using proven frameworks like PAS (Problem-Agitate-Solution), AIDA, and StoryBrand. Creates headlines, value propositions, CTAs, and full page sections optimized for conversion. Use when users need landing page copy, sales page content, or marketing website text.",
+    "category": "marketing",
+    "tags": [],
+    "risk": "safe",
+    "author": "julianromli",
+    "license": "see-upstream",
+    "source": "julianromli",
+    "source_repo": "https://github.com/julianromli/ai-skills",
+    "source_revision": "98e0b9e705419b684748b8931ea55d66c3d0374d"
   },
   {
     "id": "landing-page-design",
@@ -65528,6 +65753,21 @@
     ],
     "risk": "critical",
     "source": "community"
+  },
+  {
+    "id": "morphing-avatar-menu",
+    "canonical_id": "morphing-avatar-menu",
+    "name": "morphing-avatar-menu",
+    "path": "skills/morphing-avatar-menu",
+    "description": "Build a morphing avatar-to-menu component in React + Motion where a circular avatar expands into an account menu card using dual layoutId (\"card\" and \"avatar\"), one shared spring, 180ms delayed content fade-in, and 120ms content-first exit. Use when implementing or reviewing a morphing profile/avatar dropdown or shared-layout button-to-menu transition.",
+    "category": "design",
+    "tags": [],
+    "risk": "safe",
+    "author": "julianromli",
+    "license": "see-upstream",
+    "source": "julianromli",
+    "source_repo": "https://github.com/julianromli/ai-skills",
+    "source_revision": "98e0b9e705419b684748b8931ea55d66c3d0374d"
   },
   {
     "id": "moss-glass-controls",
@@ -73136,6 +73376,21 @@
     "source": "community"
   },
   {
+    "id": "prd",
+    "canonical_id": "prd",
+    "name": "prd",
+    "path": "skills/prd",
+    "description": "Generate high-quality Product Requirements Documents (PRDs) for software systems and AI-powered features. Includes executive summaries, user stories, technical specifications, and risk analysis.",
+    "category": "product",
+    "tags": [],
+    "risk": "safe",
+    "license": "MIT",
+    "author": "julianromli",
+    "source": "julianromli",
+    "source_repo": "https://github.com/julianromli/ai-skills",
+    "source_revision": "98e0b9e705419b684748b8931ea55d66c3d0374d"
+  },
+  {
     "id": "pre-boarding",
     "canonical_id": "pre-boarding",
     "name": "pre-boarding",
@@ -76745,6 +77000,21 @@
     "author": "Frank Heijdenrijk",
     "source": "upstream",
     "source_repo": "https://github.com/social-media-skills/skills"
+  },
+  {
+    "id": "refactor-clean",
+    "canonical_id": "refactor-clean",
+    "name": "refactor-clean",
+    "path": "skills/refactor-clean",
+    "description": "Safely identify and remove dead code with test verification at every step. Use when Codex needs to clean unused exports, files, dependencies, helpers, wrappers, re-exports, or duplicate code without risking regressions. Trigger for dead-code cleanup, unused dependency audits, stale utility removal, cleanup refactors, or requests to reduce code safely before or alongside maintenance work.",
+    "category": "development",
+    "tags": [],
+    "risk": "safe",
+    "author": "julianromli",
+    "license": "see-upstream",
+    "source": "julianromli",
+    "source_repo": "https://github.com/julianromli/ai-skills",
+    "source_revision": "98e0b9e705419b684748b8931ea55d66c3d0374d"
   },
   {
     "id": "refactoring-ui",
@@ -84085,6 +84355,21 @@
     "source_repo": "https://github.com/SDF-01/GloriousAgentSkills"
   },
   {
+    "id": "scrollbar-gutter",
+    "canonical_id": "scrollbar-gutter",
+    "name": "scrollbar-gutter",
+    "path": "skills/scrollbar-gutter",
+    "description": "Prevent 12-15px horizontal layout shift when classic scrollbars appear or disappear (overflowing lists/tables with right-aligned values, and modal/drawer scroll-lock on html) using scrollbar-gutter: stable with cross-OS and scroll-lock library guardrails.",
+    "category": "frontend",
+    "tags": [],
+    "risk": "safe",
+    "author": "julianromli",
+    "license": "see-upstream",
+    "source": "julianromli",
+    "source_repo": "https://github.com/julianromli/ai-skills",
+    "source_revision": "98e0b9e705419b684748b8931ea55d66c3d0374d"
+  },
+  {
     "id": "scvi-tools",
     "canonical_id": "scvi-tools",
     "name": "scvi-tools",
@@ -86381,6 +86666,21 @@
     "source_repo": "https://github.com/social-media-skills/skills"
   },
   {
+    "id": "sidebar-polish",
+    "canonical_id": "sidebar-polish",
+    "name": "sidebar-polish",
+    "path": "skills/sidebar-polish",
+    "description": "Polish and align app sidebars using a parametric token system (5 base knobs, derived spine alignment math, shared header/top-bar rhythm, touching rows, and crisp section-fold motion). Use when building, auditing, or fixing misaligned sidebars, dashboards, or navigation panels.",
+    "category": "design",
+    "tags": [],
+    "risk": "safe",
+    "author": "julianromli",
+    "license": "see-upstream",
+    "source": "julianromli",
+    "source_repo": "https://github.com/julianromli/ai-skills",
+    "source_revision": "98e0b9e705419b684748b8931ea55d66c3d0374d"
+  },
+  {
     "id": "sign-in-with-google-web",
     "canonical_id": "sign-in-with-google-web",
     "name": "sign-in-with-google-web",
@@ -86545,6 +86845,21 @@
     "category": "general",
     "tags": [],
     "risk": "safe"
+  },
+  {
+    "id": "skeleton-dither",
+    "canonical_id": "skeleton-dither",
+    "name": "skeleton-dither",
+    "path": "skills/skeleton-dither",
+    "description": "Use when building a loading skeleton or a content/image reveal that should feel ASCII or dithered - a shimmering glyph skeleton (░▒▓█) that decodes into the real text and images, for cards, profiles, dashboards and heroes. Based on ascii-reveal by Quan Hoang (MIT).",
+    "category": "design",
+    "tags": [],
+    "risk": "safe",
+    "author": "julianromli",
+    "license": "see-upstream",
+    "source": "julianromli",
+    "source_repo": "https://github.com/julianromli/ai-skills",
+    "source_revision": "98e0b9e705419b684748b8931ea55d66c3d0374d"
   },
   {
     "id": "skeleton-first",
@@ -99621,6 +99936,21 @@
     "license": "MIT",
     "license_source": "https://github.com/tubeagentkit/youtube-transcript-skills/blob/main/LICENSE",
     "author": "tubeagentkit"
+  },
+  {
+    "id": "yt-tutor-video-edit",
+    "canonical_id": "yt-tutor-video-edit",
+    "name": "yt-tutor-video-edit",
+    "path": "skills/yt-tutor-video-edit",
+    "description": "Faiz's YouTube tutorial workflow, from a raw screen recording to an upload-ready video - edit the project in Shotbase, Cap or CleanShot X (cut \"cut\" markers, retakes, mutters, tighten pauses, zooms on prompts), then subtitles (SRT, max 5 words), YouTube chapters, -14 LUFS audio, merging parts and HEVC compression. Use whenever Faiz gives a .shotbase, .cap or .cleanshotvideo project (one or more parts) for a new video, asks to re-check a cut, to make or redo SRT/chapters, to merge exported parts, to make audio louder, or to compress a video, even if he only names the topic (\"next konten: ...\").",
+    "category": "video",
+    "tags": [],
+    "risk": "safe",
+    "author": "julianromli",
+    "license": "see-upstream",
+    "source": "julianromli",
+    "source_repo": "https://github.com/julianromli/ai-skills",
+    "source_revision": "98e0b9e705419b684748b8931ea55d66c3d0374d"
   },
   {
     "id": "zapier-make-patterns",

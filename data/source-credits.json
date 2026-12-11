@@ -636,6 +636,13 @@
       "- Independent collection targeting Blender 5.x slotted/layered Action APIs, locale-safe node lookups, procedural rigging, baking, weather FX, and pipeline automation; preserves existing `arjun988/blender-skills` (`blender-skills/*`) untouched.",
       "- Each standalone skill folder bundles its `scripts/_bpyx.py` helper, `references/`, `LICENSE`, and `NOTICE.md`.",
       "- Installation via `./vas install` only links or copies static files and writes `.vas-manifest.json`."
+    ],
+    "julianromli": [
+      "- **[julianromli/ai-skills](https://github.com/julianromli/ai-skills/tree/98e0b9e705419b684748b8931ea55d66c3d0374d)**: 22 new curated AI agent skills (`agent-browser`, `agent-qa-testing`, `clone-website`, `collapsible-sidebar`, `convex-best-practices`, `design-engineer-router`, `design-process`, `design-system-from-codebase`, `faiz-editorial-film-edit`, `flat-isometric-motion`, `frontend-skill`, `gpt-tasteskill`, `grainy-gradient`, `hermes-wag-summarizer`, `landing-page-copywriter`, `morphing-avatar-menu`, `prd`, `refactor-clean`, `scrollbar-gutter`, `sidebar-polish`, `skeleton-dither`, `yt-tutor-video-edit`) imported at revision `98e0b9e705419b684748b8931ea55d66c3d0374d`.",
+      "- Existing catalog skills (`pdf`, `frontend-design`, `ui-ux-pro-max`, `seo-audit`, `brainstorming`, `react-best-practices`, etc.) were preserved untouched.",
+      "- Licensing preserves bundled upstream licenses (`MIT` for `flat-isometric-motion` and `prd`, `Apache-2.0` for `frontend-skill`, and upstream reference attribution for the remaining skills).",
+      "- Heavy reference MP4 showcase videos (`faiz-editorial-film-edit/references/videos/*.mp4`, ~29 MB) were omitted to keep the Vercel publication bundle lean; all runtime engine scripts, templates, SFX, and docs are preserved.",
+      "- Installation via `./vas install` only links or copies static files and writes `.vas-manifest.json`."
     ]
   }
 }

@@ -1,0 +1,167 @@
+{
+  "upstream_repo": "julianromli/ai-skills",
+  "revision": "98e0b9e705419b684748b8931ea55d66c3d0374d",
+  "author": "julianromli",
+  "imported_count": 22,
+  "skipped_existing_count": 18,
+  "skipped_existing": [
+    "brainstorming",
+    "composition-patterns",
+    "deploy-to-vercel",
+    "frontend-design",
+    "make-interfaces-feel-better",
+    "pdf",
+    "react-best-practices",
+    "react-native-skills",
+    "react-view-transitions",
+    "receiving-code-review",
+    "requesting-code-review",
+    "seo-audit",
+    "shadcn",
+    "social-content",
+    "supabase-postgres-best-practices",
+    "systematic-debugging",
+    "ui-ux-pro-max",
+    "web-design-guidelines"
+  ],
+  "omitted_media": [
+    "skills/faiz-editorial-film-edit/references/videos/Ddi7KJjsMjR.mp4",
+    "skills/faiz-editorial-film-edit/references/videos/DduIcDJI3vP.mp4",
+    "skills/faiz-editorial-film-edit/references/videos/DeKZK_ZNbUN.mp4",
+    "skills/faiz-editorial-film-edit/references/videos/DeL0qoEvYmD.mp4"
+  ],
+  "imported_skills": [
+    {
+      "id": "agent-browser",
+      "category": "automation",
+      "license": "see-upstream",
+      "files": 11
+    },
+    {
+      "id": "agent-qa-testing",
+      "category": "testing",
+      "license": "see-upstream",
+      "files": 1
+    },
+    {
+      "id": "clone-website",
+      "category": "frontend",
+      "license": "see-upstream",
+      "files": 1
+    },
+    {
+      "id": "collapsible-sidebar",
+      "category": "design",
+      "license": "see-upstream",
+      "files": 2
+    },
+    {
+      "id": "convex-best-practices",
+      "category": "database",
+      "license": "see-upstream",
+      "files": 1
+    },
+    {
+      "id": "design-engineer-router",
+      "category": "design",
+      "license": "see-upstream",
+      "files": 1
+    },
+    {
+      "id": "design-process",
+      "category": "design",
+      "license": "see-upstream",
+      "files": 1
+    },
+    {
+      "id": "design-system-from-codebase",
+      "category": "design",
+      "license": "see-upstream",
+      "files": 1
+    },
+    {
+      "id": "faiz-editorial-film-edit",
+      "category": "video",
+      "license": "see-upstream",
+      "files": 67
+    },
+    {
+      "id": "flat-isometric-motion",
+      "category": "design",
+      "license": "MIT",
+      "files": 8
+    },
+    {
+      "id": "frontend-skill",
+      "category": "frontend",
+      "license": "Apache-2.0",
+      "files": 3
+    },
+    {
+      "id": "gpt-tasteskill",
+      "category": "design",
+      "license": "see-upstream",
+      "files": 1
+    },
+    {
+      "id": "grainy-gradient",
+      "category": "design",
+      "license": "see-upstream",
+      "files": 2
+    },
+    {
+      "id": "hermes-wag-summarizer",
+      "category": "automation",
+      "license": "see-upstream",
+      "files": 5
+    },
+    {
+      "id": "landing-page-copywriter",
+      "category": "marketing",
+      "license": "see-upstream",
+      "files": 1
+    },
+    {
+      "id": "morphing-avatar-menu",
+      "category": "design",
+      "license": "see-upstream",
+      "files": 1
+    },
+    {
+      "id": "prd",
+      "category": "product",
+      "license": "MIT",
+      "files": 1
+    },
+    {
+      "id": "refactor-clean",
+      "category": "development",
+      "license": "see-upstream",
+      "files": 2
+    },
+    {
+      "id": "scrollbar-gutter",
+      "category": "frontend",
+      "license": "see-upstream",
+      "files": 1
+    },
+    {
+      "id": "sidebar-polish",
+      "category": "design",
+      "license": "see-upstream",
+      "files": 1
+    },
+    {
+      "id": "skeleton-dither",
+      "category": "design",
+      "license": "see-upstream",
+      "files": 15
+    },
+    {
+      "id": "yt-tutor-video-edit",
+      "category": "video",
+      "license": "see-upstream",
+      "files": 12
+    }
+  ]
+}
