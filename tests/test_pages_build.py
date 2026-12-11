@@ -624,14 +624,18 @@ class PagesBuildTests(unittest.TestCase):
                 self.assertIn('"FAQPage"', content)
                 en_hub_content = (output / "en/hub" / slug / "index.html").read_text(encoding="utf-8")
                 self.assertIn('"FAQPage"', en_hub_content)
-        # 3. Flagship static skill pages
+        # 3. Flagship static skill pages (pure English matching SKILL.md runbooks + nofollow on parameterized SPA CTA)
         for sid in ("refactoring-ui", "logo-design", "ai-search", "code-review", "webapp-testing"):
             page = output / "skill" / sid / "index.html"
             self.assertTrue(page.is_file(), f"Missing skill page: {sid}")
             content = page.read_text(encoding="utf-8")
             self.assertIn(f'rel="canonical" href="https://vie-agentic-skills.vercel.app/skill/{sid}/"', content)
+            self.assertIn('<html lang="en"', content)
+            self.assertIn('data-single-lang="en"', content)
+            self.assertNotIn('data-language="vi"', content)
             self.assertIn('"SoftwareSourceCode"', content)
             self.assertIn(f"./vas install {sid}", content)
+            self.assertRegex(content, r'<a[^>]*data-catalog-skill="[^"]*"[^>]*rel="[^"]*nofollow')
         # 4. AEO llms.txt & enriched sitemap.xml
         llms = (output / "llms.txt").read_text(encoding="utf-8")
         self.assertIn("# Vie Agentic Skill (VAS)", llms)
@@ -676,6 +680,9 @@ class PagesBuildTests(unittest.TestCase):
             self.assertIn('data-single-lang="vi"', raw, f"Missing single-lang VI marker in {vi_page}")
             self.assertNotIn('data-language="en"', raw, f"Inactive EN markup leaked into VI page {vi_page}")
             self.assertRegex(raw, r'<a id="blog-language"[^>]*hreflang="en"', f"Missing native EN switch link in {vi_page}")
+            for m in re.finditer(r'<a\b[^>]*\bdata-catalog-skill="[^"]*"[^>]*>', raw):
+                if "?" in m.group(0):
+                    self.assertIn("nofollow", m.group(0), f"Parameterized skill link missing nofollow in {vi_page}: {m.group(0)}")
         for en_page in en_pages:
             raw = en_page.read_text(encoding="utf-8")
             self.assertIn('data-single-lang="en"', raw, f"Missing single-lang EN marker in {en_page}")
@@ -708,8 +715,8 @@ class PagesBuildTests(unittest.TestCase):
             (output / "en/blog/index.html", True),
             (output / "hub/thiet-ke-ui-ux/index.html", False),
             (output / "en/hub/thiet-ke-ui-ux/index.html", True),
-            (output / "skill/refactoring-ui/index.html", False),
-            (output / "skill/webapp-testing/index.html", False),
+            (output / "skill/refactoring-ui/index.html", True),
+            (output / "skill/webapp-testing/index.html", True),
             (output / "en/blog/tao-video-khoa-hoc-manim-3b1b/index.html", True),
             (output / "en/blog/bo-stack-skill-chuan-cho-du-an-fullstack-2026/index.html", True),
             (output / "en/blog/xu-huong-ai-coding-agent-va-bo-quy-tac-skill-md-2026/index.html", True),

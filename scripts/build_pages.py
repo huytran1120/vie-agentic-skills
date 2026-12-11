@@ -1128,7 +1128,21 @@ class _SingleLanguagePruner(HTMLParser):
             self.parts.append(f"<?{data}>")
 
 
-def _localize_single_language_html(html_text, keep_lang, alt_href):
+def _add_nofollow_to_param_skill_links(html_text):
+    """Mark parameterized ?skill=... interactive app links as rel=nofollow so Googlebot focuses crawl budget on clean /skill/ pages."""
+    def _patch(match):
+        tag = match.group(0)
+        if "?" not in tag:
+            return tag
+        if re.search(r'\brel="[^"]*"', tag):
+            if "nofollow" in re.search(r'\brel="([^"]*)"', tag).group(1).split():
+                return tag
+            return re.sub(r'\brel="([^"]*)"', r'rel="\1 nofollow"', tag, count=1)
+        return tag[:-1] + ' rel="nofollow">'
+    return re.sub(r'<a\b[^>]*\bdata-catalog-skill="[^"]*"[^>]*>', _patch, html_text)
+
+
+def _localize_single_language_html(html_text, keep_lang, alt_href, alt_nofollow=False):
     """Produce pure single-language HTML and convert #blog-language into a real VI <-> EN link."""
     pruner = _SingleLanguagePruner(keep_lang)
     pruner.feed(html_text)
@@ -1143,15 +1157,16 @@ def _localize_single_language_html(html_text, keep_lang, alt_href):
         count=1,
     )
     if alt_href:
+        rel_attr = ' rel="nofollow"' if alt_nofollow else f' hreflang="{"vi" if keep_lang == "en" else "en"}"'
         if keep_lang == "en":
             anchor = (
-                f'<a id="blog-language" class="icon-button" href="{escape(alt_href, quote=True)}" '
-                'hreflang="vi" lang="vi" aria-label="Chuyển sang tiếng Việt">VI</a>'
+                f'<a id="blog-language" class="icon-button" href="{escape(alt_href, quote=True)}"'
+                f'{rel_attr} lang="vi" aria-label="Chuyển sang tiếng Việt">VI</a>'
             )
         else:
             anchor = (
-                f'<a id="blog-language" class="icon-button" href="{escape(alt_href, quote=True)}" '
-                'hreflang="en" lang="en" aria-label="Switch to English">EN</a>'
+                f'<a id="blog-language" class="icon-button" href="{escape(alt_href, quote=True)}"'
+                f'{rel_attr} lang="en" aria-label="Switch to English">EN</a>'
             )
         out = re.sub(
             r'<button\s+id="blog-language"[^>]*>.*?</button>',
@@ -1160,7 +1175,7 @@ def _localize_single_language_html(html_text, keep_lang, alt_href):
             count=1,
             flags=re.S,
         )
-    return out
+    return _add_nofollow_to_param_skill_links(out)
 
 
 def _flip_html_language_to_en(html_text):
@@ -1306,7 +1321,7 @@ def _build_english_blog_html(source, slug):
 
 def _seo_page_shell(*, depth, route, title_vi, title_en, desc_vi, desc_en, og_path,
                     json_ld_list, body_html, total, versions, analytics,
-                    lang="vi", hreflang_pair=None, alt_lang_href=None):
+                    lang="vi", hreflang_pair=None, alt_lang_href=None, alt_lang_nofollow=False):
     prefix = "../" * depth
     canonical = PRIMARY_ORIGIN + route
     og_url = PRIMARY_ORIGIN + og_path
@@ -1377,9 +1392,11 @@ def _seo_page_shell(*, depth, route, title_vi, title_en, desc_vi, desc_en, og_pa
 </body></html>
 '''
     if alt_lang_href:
-        html = _localize_single_language_html(html, lang, alt_lang_href)
+        html = _localize_single_language_html(html, lang, alt_lang_href, alt_nofollow=alt_lang_nofollow)
     elif is_en:
-        html = _flip_html_language_to_en(html)
+        html = _add_nofollow_to_param_skill_links(_flip_html_language_to_en(html))
+    else:
+        html = _add_nofollow_to_param_skill_links(html)
     return inject_web_analytics(html, analytics)
 
 
@@ -1760,7 +1777,7 @@ def generate_seo_pages(root, output, manifests, analytics):
         related_hubs_html = ""
         if matched_hubs:
             hlinks = "".join(
-                f'<a href="../../hub/{h["slug"]}/" data-guide-link><span data-language="vi">{escape(h["h1_vi"])} →</span><span data-language="en" hidden>{escape(h["h1_en"])} →</span></a>'
+                f'<a href="../../en/hub/{h["slug"]}/" data-guide-link><span data-language="vi">{escape(h["h1_vi"])} →</span><span data-language="en" hidden>{escape(h["h1_en"])} →</span></a>'
                 for h in matched_hubs[:4]
             )
             related_hubs_html = (
@@ -1769,11 +1786,12 @@ def generate_seo_pages(root, output, manifests, analytics):
                 f'<div class="guide-related-links">{hlinks}</div></section>'
             )
 
-        open_url = f"../../?lang=vi&amp;skill={quote(sid, safe='')}&amp;agent=codex"
+        open_url = f"../../?lang=en&amp;skill={quote(sid, safe='')}&amp;agent=codex"
+        vi_library_url = f"../../?lang=vi&skill={quote(sid, safe='')}&agent=codex"
         manifest_url = f"../../install-manifests/{quote(sid, safe='')}.json"
         body_html = (
-            f'<nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span>/</span>'
-            f'<a href="../../hub/" data-guide-link><span data-language="vi">Chuyên đề</span><span data-language="en" hidden>Topic Hubs</span></a><span>/</span>'
+            f'<nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../?lang=en" data-home>VAS</a><span>/</span>'
+            f'<a href="../../en/hub/" data-guide-link><span data-language="vi">Chuyên đề</span><span data-language="en" hidden>Topic Hubs</span></a><span>/</span>'
             f'<span>{escape(sid)}</span></nav>'
             f'<header class="guide-heading"><p class="guide-eyebrow">{escape(cat)} · {escape(lic)} · {file_count} files</p>'
             f'<h1>{escape(sid)}</h1>'
@@ -1788,11 +1806,11 @@ def generate_seo_pages(root, output, manifests, analytics):
             f'<p><span data-language="vi">Muốn cài không cần clone repo? Mở runbook trực tiếp trên thư viện VAS để bấm <strong>Copy Agent Prompt</strong> (tự động kiểm tra SHA-256 theo <a href="{manifest_url}">install manifest</a>).</span>'
             f'<span data-language="en" hidden>Prefer zero-clone install? Open the live runbook in the VAS library and click <strong>Copy Agent Prompt</strong> (verified via SHA-256 against the <a href="{manifest_url}">install manifest</a>).</span></p>'
             f'</article>'
-            f'<aside class="guide-companion" aria-label="Skill liên quan"><p class="guide-eyebrow">SKILL.MD RUNBOOK</p>'
+            f'<aside class="guide-companion" aria-label="Related skill"><p class="guide-eyebrow">SKILL.MD RUNBOOK</p>'
             f'<h2>{escape(sid)}</h2>'
             f'<p><span data-language="vi">Danh mục: <strong>{escape(cat)}</strong><br>Giấy phép: <strong>{escape(lic)}</strong><br>Gói tệp: <strong>{file_count} files</strong></span>'
             f'<span data-language="en" hidden>Category: <strong>{escape(cat)}</strong><br>License: <strong>{escape(lic)}</strong><br>Payload: <strong>{file_count} files</strong></span></p>'
-            f'<a class="button primary" data-catalog-skill="{escape(sid, quote=True)}" href="{open_url}"><span data-language="vi">Mở Runbook &amp; Copy Prompt →</span><span data-language="en" hidden>Open Runbook &amp; Copy Prompt →</span></a>'
+            f'<a class="button primary" data-catalog-skill="{escape(sid, quote=True)}" href="{open_url}" rel="nofollow"><span data-language="vi">Mở Runbook &amp; Copy Prompt →</span><span data-language="en" hidden>Open Runbook &amp; Copy Prompt →</span></a>'
             f'<a class="text-link" href="../../skills/{quote(sid, safe="")}/SKILL.md"><span data-language="vi">Xem tệp SKILL.md gốc ↗</span><span data-language="en" hidden>View raw SKILL.md ↗</span></a></aside></div>'
             f'{related_hubs_html}'
         )
@@ -1803,6 +1821,7 @@ def generate_seo_pages(root, output, manifests, analytics):
                 "name": sid,
                 "description": desc_seo,
                 "url": PRIMARY_ORIGIN + route,
+                "inLanguage": "en",
                 "codeRepository": f"https://github.com/{REPOSITORY}/tree/main/{skill['path']}",
                 "programmingLanguage": "Markdown",
                 "author": {"@type": "Organization", "name": author},
@@ -1813,7 +1832,7 @@ def generate_seo_pages(root, output, manifests, analytics):
                 "@type": "BreadcrumbList",
                 "itemListElement": [
                     {"@type": "ListItem", "position": 1, "name": "Vie Agentic Skill", "item": PRIMARY_ORIGIN},
-                    {"@type": "ListItem", "position": 2, "name": "Chuyên đề", "item": f"{PRIMARY_ORIGIN}hub/"},
+                    {"@type": "ListItem", "position": 2, "name": "Topic Hubs", "item": f"{PRIMARY_ORIGIN}en/hub/"},
                     {"@type": "ListItem", "position": 3, "name": sid, "item": PRIMARY_ORIGIN + route},
                 ],
             },
@@ -1824,6 +1843,7 @@ def generate_seo_pages(root, output, manifests, analytics):
             depth=2, route=route, title_vi=title_vi, title_en=title_en,
             desc_vi=desc_seo, desc_en=desc_seo, og_path=og_path,
             json_ld_list=json_ld, body_html=body_html, total=total, versions=versions, analytics=analytics,
+            lang="en", alt_lang_href=vi_library_url, alt_lang_nofollow=True,
         ), encoding="utf-8")
 
     # 5. Generate _site/llms.txt for AEO / GEO (AI Search citation)
