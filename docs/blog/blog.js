@@ -18,26 +18,28 @@
     }
     return null;
   }
-  const context = cleanGuide ? savedContext() : null;
+  const singleLang = main.dataset.singleLang === 'en' ? 'en' : (main.dataset.singleLang === 'vi' ? 'vi' : null);
+  const isNavToggle = toggle && toggle.tagName === 'A';
+  const context = (cleanGuide || singleLang) ? savedContext() : null;
   let saved;
   try { saved = localStorage.getItem('vas-language'); } catch (_) { /* Private storage can be unavailable. */ }
-  const defaultLang = main.dataset.defaultLang === 'en' ? 'en' : null;
-  let language = params.get('lang') || defaultLang || context?.language || saved;
+  const defaultLang = singleLang || (main.dataset.defaultLang === 'en' ? 'en' : null);
+  let language = singleLang || params.get('lang') || defaultLang || context?.language || saved;
   language = language === 'en' ? 'en' : 'vi';
   const agent = [params.get('agent'), context?.agent].find(value => agents.includes(value));
-  function rememberGuideContext() {
-    if (!cleanGuide && !document.querySelector(cleanLink)) return;
-    const current = { language, agent };
+  function rememberGuideContext(overrideLang) {
+    if (!cleanGuide && !singleLang && !document.querySelector(cleanLink)) return;
+    const current = { language: typeof overrideLang === 'string' ? overrideLang : language, agent };
     for (const storage of ['sessionStorage', 'localStorage']) {
       try { window[storage].setItem(contextKey, JSON.stringify(current)); }
       catch (_) { /* Explicit URL context still works without storage. */ }
     }
-    if (cleanGuide) {
+    if (cleanGuide || singleLang) {
       const url = new URL(location.href);
       url.searchParams.delete('lang');
       url.searchParams.delete('agent');
       const previous = history.state?.vasGuide;
-      if (url.href !== location.href || previous?.language !== language || previous?.agent !== agent) {
+      if (url.href !== location.href || previous?.language !== current.language || previous?.agent !== current.agent) {
         history.replaceState({ ...history.state, vasGuide: current }, '', url);
       }
     }
@@ -67,8 +69,13 @@
     rememberGuideContext();
   }
   toggle.addEventListener('click', () => {
-    language = language === 'vi' ? 'en' : 'vi';
-    try { localStorage.setItem('vas-language', language); } catch (_) { /* Keep in-page switching available. */ }
+    const nextLang = language === 'vi' ? 'en' : 'vi';
+    try { localStorage.setItem('vas-language', nextLang); } catch (_) { /* Keep in-page switching available. */ }
+    if (isNavToggle) {
+      rememberGuideContext(nextLang);
+      return;
+    }
+    language = nextLang;
     if (!cleanGuide) {
       const url = new URL(location.href);
       url.searchParams.set('lang', language);

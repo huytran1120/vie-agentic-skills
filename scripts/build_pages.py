@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from email.utils import format_datetime
 from hashlib import sha256
 from html import escape, unescape
+from html.parser import HTMLParser
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -1035,6 +1036,133 @@ def _inject_blog_static_skill_links(source, flagship_set, root_rel, lang="vi"):
     return out
 
 
+VOID_HTML_TAGS = frozenset({
+    "area", "base", "br", "col", "embed", "hr", "img", "input",
+    "link", "meta", "param", "source", "track", "wbr",
+})
+
+
+class _SingleLanguagePruner(HTMLParser):
+    """Strip elements belonging to the inactive language while preserving all other markup verbatim."""
+
+    def __init__(self, keep_lang):
+        super().__init__(convert_charrefs=False)
+        self.keep_lang = keep_lang
+        self.drop_lang = "en" if keep_lang == "vi" else "vi"
+        self.skip_depth = 0
+        self.parts = []
+        self.open_case = []
+
+    def _strip_hidden(self, raw_tag):
+        return re.sub(
+            r'\s+hidden(?:\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+))?(?=[\s/>])',
+            "",
+            raw_tag,
+            flags=re.I,
+        )
+
+    def handle_starttag(self, tag, attrs):
+        raw = self.get_starttag_text() or f"<{tag}>"
+        is_void = tag in VOID_HTML_TAGS
+        if self.skip_depth > 0:
+            if not is_void:
+                self.skip_depth += 1
+            return
+        attr_map = dict(attrs)
+        if attr_map.get("data-language") == self.drop_lang:
+            if not is_void:
+                self.skip_depth = 1
+            return
+        if attr_map.get("data-language") == self.keep_lang and any(k == "hidden" for k, _ in attrs):
+            raw = self._strip_hidden(raw)
+        if not is_void:
+            m = re.match(r"<\s*([^\s/>]+)", raw)
+            self.open_case.append((tag, m.group(1) if m else tag))
+        self.parts.append(raw)
+
+    def handle_startendtag(self, tag, attrs):
+        if self.skip_depth > 0:
+            return
+        attr_map = dict(attrs)
+        if attr_map.get("data-language") == self.drop_lang:
+            return
+        raw = self.get_starttag_text() or f"<{tag}/>"
+        if attr_map.get("data-language") == self.keep_lang and any(k == "hidden" for k, _ in attrs):
+            raw = self._strip_hidden(raw)
+        self.parts.append(raw)
+
+    def handle_endtag(self, tag):
+        if self.skip_depth > 0:
+            if tag not in VOID_HTML_TAGS:
+                self.skip_depth -= 1
+            return
+        out_name = tag
+        for idx in range(len(self.open_case) - 1, -1, -1):
+            if self.open_case[idx][0] == tag:
+                out_name = self.open_case.pop(idx)[1]
+                break
+        self.parts.append(f"</{out_name}>")
+
+    def handle_data(self, data):
+        if self.skip_depth == 0:
+            self.parts.append(data)
+
+    def handle_entityref(self, name):
+        if self.skip_depth == 0:
+            self.parts.append(f"&{name};")
+
+    def handle_charref(self, name):
+        if self.skip_depth == 0:
+            self.parts.append(f"&#{name};")
+
+    def handle_comment(self, data):
+        if self.skip_depth == 0:
+            self.parts.append(f"<!--{data}-->")
+
+    def handle_decl(self, decl):
+        if self.skip_depth == 0:
+            self.parts.append(f"<!{decl}>")
+
+    def handle_pi(self, data):
+        if self.skip_depth == 0:
+            self.parts.append(f"<?{data}>")
+
+
+def _localize_single_language_html(html_text, keep_lang, alt_href):
+    """Produce pure single-language HTML and convert #blog-language into a real VI <-> EN link."""
+    pruner = _SingleLanguagePruner(keep_lang)
+    pruner.feed(html_text)
+    pruner.close()
+    if pruner.skip_depth != 0:
+        raise ValueError(f"Unbalanced data-language markup while building {keep_lang} page (skip_depth={pruner.skip_depth})")
+    out = "".join(pruner.parts)
+    out = re.sub(
+        r'(<main\s+id="guide-main")(?![^>]*\bdata-single-lang=)',
+        rf'\1 data-single-lang="{keep_lang}"',
+        out,
+        count=1,
+    )
+    if alt_href:
+        if keep_lang == "en":
+            anchor = (
+                f'<a id="blog-language" class="icon-button" href="{escape(alt_href, quote=True)}" '
+                'hreflang="vi" lang="vi" aria-label="Chuyển sang tiếng Việt">VI</a>'
+            )
+        else:
+            anchor = (
+                f'<a id="blog-language" class="icon-button" href="{escape(alt_href, quote=True)}" '
+                'hreflang="en" lang="en" aria-label="Switch to English">EN</a>'
+            )
+        out = re.sub(
+            r'<button\s+id="blog-language"[^>]*>.*?</button>',
+            lambda _: anchor,
+            out,
+            count=1,
+            flags=re.S,
+        )
+    return out
+
+
 def _flip_html_language_to_en(html_text):
     html_text = re.sub(r'data-language="vi"(?!\s+hidden\b)', 'data-language="vi" hidden', html_text)
     html_text = re.sub(r'data-language="en"\s+hidden\b', 'data-language="en"', html_text)
@@ -1178,7 +1306,7 @@ def _build_english_blog_html(source, slug):
 
 def _seo_page_shell(*, depth, route, title_vi, title_en, desc_vi, desc_en, og_path,
                     json_ld_list, body_html, total, versions, analytics,
-                    lang="vi", hreflang_pair=None):
+                    lang="vi", hreflang_pair=None, alt_lang_href=None):
     prefix = "../" * depth
     canonical = PRIMARY_ORIGIN + route
     og_url = PRIMARY_ORIGIN + og_path
@@ -1248,7 +1376,9 @@ def _seo_page_shell(*, depth, route, title_vi, title_en, desc_vi, desc_en, og_pa
 <footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Thư viện skill AI mã nguồn mở. Quy trình rõ ràng, không cần NPX.</span><span data-language="en" hidden>Open-source AI agent skills. Clear playbooks, zero NPX.</span></p><div><a href="{home_href}" data-home><span data-language="vi">Thư viện skill</span><span data-language="en" hidden>Skill library</span></a><a href="{hub_href}" data-guide-link><span data-language="vi">Chuyên đề</span><span data-language="en" hidden>Topic hubs</span></a><a href="{blog_href}" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
 </body></html>
 '''
-    if is_en:
+    if alt_lang_href:
+        html = _localize_single_language_html(html, lang, alt_lang_href)
+    elif is_en:
         html = _flip_html_language_to_en(html)
     return inject_web_analytics(html, analytics)
 
@@ -1482,11 +1612,13 @@ def generate_seo_pages(root, output, manifests, analytics):
                     ],
                 })
             cur_out.parent.mkdir(parents=True, exist_ok=True)
+            hub_alt_href = f"../../../hub/{slug}/" if lang_code == "en" else f"../../en/hub/{slug}/"
             cur_out.write_text(_seo_page_shell(
                 depth=cur_depth, route=cur_route, title_vi=hub["title_vi"], title_en=hub["title_en"],
                 desc_vi=hub["desc_vi"], desc_en=hub["desc_en"], og_path=og_path,
                 json_ld_list=json_ld, body_html=body_html, total=total, versions=versions,
                 analytics=analytics, lang=lang_code, hreflang_pair=hub_hreflang,
+                alt_lang_href=hub_alt_href,
             ), encoding="utf-8")
 
         hub_cards.append(
@@ -1549,6 +1681,7 @@ def generate_seo_pages(root, output, manifests, analytics):
             },
         ]
         cur_out.parent.mkdir(parents=True, exist_ok=True)
+        hub_index_alt = "../../hub/" if lang_code == "en" else "../en/hub/"
         cur_out.write_text(_seo_page_shell(
             depth=cur_depth, route=cur_route,
             title_vi="Chuyên đề AI Agent Skills theo Lĩnh vực & Agent — VAS",
@@ -1556,23 +1689,24 @@ def generate_seo_pages(root, output, manifests, analytics):
             desc_vi="Khám phá 16 chuyên đề AI Agent Skills chuẩn hóa: UI/UX, Video AI, Playwright QA, LLM, DevOps, Bảo mật, SEO/AEO, Blender 3D và hướng dẫn cho từng Agent.",
             desc_en="Browse 16 curated AI Agent Skill hubs across UI/UX, Video AI, Playwright QA, LLM, DevOps, Security, SEO/AEO, Blender 3D and top AI coding agents.",
             og_path=default_og, json_ld_list=hub_index_json, body_html=hub_index_body,
-            total=total, versions=versions, analytics=analytics, lang=lang_code, hreflang_pair=hub_index_hreflang,
+            total=total, versions=versions, analytics=analytics, lang=lang_code,
+            hreflang_pair=hub_index_hreflang, alt_lang_href=hub_index_alt,
         ), encoding="utf-8")
 
-    # 3b. Generate static English Blog pages (/en/blog/ + /en/blog/<slug>/) and inject bidirectional hreflang on VI blog pages
+    # 3b. Generate static single-language VI & EN Blog pages (/blog/, /en/blog/, /blog/<slug>/, /en/blog/<slug>/)
     en_blog_routes = []
     blog_index_file = output / "blog/index.html"
     if blog_index_file.is_file():
         vi_src = blog_index_file.read_text(encoding="utf-8")
         en_html = _build_english_blog_html(vi_src, slug=None)
         if en_html:
-            blog_index_file.write_text(
-                _inject_hreflang(vi_src, f"{PRIMARY_ORIGIN}blog/", f"{PRIMARY_ORIGIN}en/blog/"),
-                encoding="utf-8",
-            )
+            vi_idx_out = _inject_hreflang(vi_src, f"{PRIMARY_ORIGIN}blog/", f"{PRIMARY_ORIGIN}en/blog/")
+            vi_idx_out = _localize_single_language_html(vi_idx_out, "vi", "../en/blog/")
+            blog_index_file.write_text(vi_idx_out, encoding="utf-8")
+            en_idx_out = _localize_single_language_html(en_html, "en", "../../blog/")
             en_idx = output / "en/blog/index.html"
             en_idx.parent.mkdir(parents=True, exist_ok=True)
-            en_idx.write_text(en_html, encoding="utf-8")
+            en_idx.write_text(en_idx_out, encoding="utf-8")
             en_blog_routes.append(("en/blog/", today))
     for slug, info in sorted(blog_meta.items()):
         vi_article = output / "blog" / slug / "index.html"
@@ -1583,8 +1717,10 @@ def generate_seo_pages(root, output, manifests, analytics):
         if en_html:
             vi_out = _inject_hreflang(vi_src, f"{PRIMARY_ORIGIN}blog/{slug}/", f"{PRIMARY_ORIGIN}en/blog/{slug}/")
             vi_out = _inject_blog_static_skill_links(vi_out, flagship_set, "../../", lang="vi")
+            vi_out = _localize_single_language_html(vi_out, "vi", f"../../en/blog/{slug}/")
             vi_article.write_text(vi_out, encoding="utf-8")
             en_out = _inject_blog_static_skill_links(en_html, flagship_set, "../../../", lang="en")
+            en_out = _localize_single_language_html(en_out, "en", f"../../../blog/{slug}/")
             en_article = output / "en/blog" / slug / "index.html"
             en_article.parent.mkdir(parents=True, exist_ok=True)
             en_article.write_text(en_out, encoding="utf-8")

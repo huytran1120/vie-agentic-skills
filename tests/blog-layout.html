@@ -14,14 +14,21 @@
   };
   const saved = new Map(['vas-language', 'vas-theme', 'vas-guide-context'].map(key => [key, localStorage.getItem(key)]));
   const savedGuideSession = sessionStorage.getItem('vas-guide-context');
-  const base = new URL(new URLSearchParams(location.search).has('artifact') ? '../_site/' : '../docs/', location.href);
+  const isArtifact = new URLSearchParams(location.search).has('artifact');
+  const base = new URL(isArtifact ? '../_site/' : '../docs/', location.href);
   const index = new URL('blog/', base);
+  const enIndex = new URL('en/blog/', base);
   const primary = 'https://vie-agentic-skills.vercel.app/';
   const agent = 'claude';
   const frames = new Set();
   let contract;
+  const routeForLocale = (url, locale = 'vi') => {
+    if (!isArtifact || locale !== 'en') return new URL(url);
+    const rel = url.pathname.slice(base.pathname.length);
+    return new URL(rel.startsWith('en/') ? rel : `en/${rel}`, base);
+  };
   const destination = (url, locale = 'vi') => {
-    const result = new URL(url);
+    const result = routeForLocale(url, locale);
     result.searchParams.set('lang', locale);
     result.searchParams.set('agent', agent);
     return result;
@@ -95,17 +102,32 @@
     if (article) check(Boolean(html.querySelector('.guide-prose')?.textContent.trim()), `${url.pathname}: article body must be static HTML`);
     const frame = await load(destination(url));
     try {
-      const win = frame.contentWindow, doc = frame.contentDocument;
+      let win = frame.contentWindow, doc = frame.contentDocument;
       const expectedCanonical = new URL(url.pathname.slice(base.pathname.length), primary).href;
       check(doc.querySelector('link[rel="canonical"]')?.href === expectedCanonical,
         `${url.pathname}: canonical must identify the primary Vercel route`);
       const initialHeading = doc.querySelector('h1').innerText.trim();
       for (const locale of contract.languages) {
-        if (doc.documentElement.lang !== locale) doc.getElementById('blog-language').click();
+        const langControl = doc.getElementById('blog-language');
+        if (doc.documentElement.lang !== locale) {
+          if (langControl.tagName === 'A') {
+            await navigate(frame, langControl);
+            win = frame.contentWindow;
+            doc = frame.contentDocument;
+          } else {
+            langControl.click();
+          }
+        }
         check(doc.documentElement.lang === locale, `${url.pathname}: language toggle must update the document`);
+        const isSingleLang = Boolean(doc.querySelector('[data-single-lang]'));
+        if (isSingleLang) {
+          const inactive = locale === 'vi' ? 'en' : 'vi';
+          check(doc.querySelectorAll(`[data-language="${inactive}"]`).length === 0,
+            `${win.location.pathname}: single-language HTML must strip inactive ${inactive} nodes`);
+        }
         const h1 = doc.querySelector('h1');
         if (locale === 'en') check(h1.innerText.trim() !== initialHeading, `${url.pathname}: English must update the visible heading`);
-        if (doc.querySelector('[data-clean-guide-url]')) {
+        if (doc.querySelector('[data-clean-guide-url]') || isSingleLang) {
           check(!win.location.search, `${url.pathname}: language switching must keep the canonical URL`);
         } else {
           check(new URL(win.location.href).searchParams.get('lang') === locale, `${url.pathname}: current URL must retain the selected language`);
@@ -190,7 +212,8 @@
     for (const locale of contract.languages) {
       const frame = await load(destination(index, locale));
       try {
-        const manimUrl = new URL('tao-video-khoa-hoc-manim-3b1b/', index);
+        const activeIndex = isArtifact && locale === 'en' ? enIndex : index;
+        const manimUrl = new URL('tao-video-khoa-hoc-manim-3b1b/', activeIndex);
         const link = [...frame.contentDocument.querySelectorAll('.guide-list [data-guide-link]')]
           .find(anchor => new URL(anchor.href).pathname === manimUrl.pathname);
         check(link?.href === manimUrl.href, `${locale}: blog must link to the canonical Manim URL`);
@@ -231,10 +254,11 @@
     for (const locale of contract.languages) {
       const frame = await load(destination(articles[0], locale));
       try {
+        const activeIndex = isArtifact && locale === 'en' ? enIndex : index;
         const blogLink = frame.contentDocument.querySelector('.guide-header [data-blog]');
         check(blogLink?.tagName === 'A', `${locale}: article header must offer a native Blog link`);
         await navigate(frame, blogLink);
-        check(frame.contentWindow.location.pathname === index.pathname, `${locale}: header Blog link must open the separate index`);
+        check(frame.contentWindow.location.pathname === activeIndex.pathname, `${locale}: header Blog link must open the separate index`);
         check(frame.contentDocument.documentElement.lang === locale, `${locale}: Blog navigation must preserve the language`);
         contextLinks(frame.contentDocument, locale, `${locale} blog index after native navigation`);
         const library = returnControl(frame.contentDocument, frame.contentWindow, `${locale} blog index`);

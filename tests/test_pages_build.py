@@ -666,11 +666,22 @@ class PagesBuildTests(unittest.TestCase):
         self.assertIn('"inLanguage": "en"', en_manim)
         self.assertNotIn('data-language="en" hidden', en_manim)
         self.assertIn('id="vas-web-analytics"', en_manim)
-        # Verify every generated /en/ page resolves all relative href/src assets cleanly inside _site/
+        # Verify every generated /blog/, /hub/, /en/blog/, /en/hub/ page is pure single-language HTML with native VI <-> EN link
+        vi_pages = sorted((output / "blog").rglob("index.html")) + sorted((output / "hub").rglob("index.html"))
         en_pages = sorted((output / "en").rglob("index.html"))
-        self.assertGreaterEqual(len(en_pages), 68)
+        self.assertGreaterEqual(len(vi_pages), 79)
+        self.assertGreaterEqual(len(en_pages), 79)
+        for vi_page in vi_pages:
+            raw = vi_page.read_text(encoding="utf-8")
+            self.assertIn('data-single-lang="vi"', raw, f"Missing single-lang VI marker in {vi_page}")
+            self.assertNotIn('data-language="en"', raw, f"Inactive EN markup leaked into VI page {vi_page}")
+            self.assertRegex(raw, r'<a id="blog-language"[^>]*hreflang="en"', f"Missing native EN switch link in {vi_page}")
         for en_page in en_pages:
             raw = en_page.read_text(encoding="utf-8")
+            self.assertIn('data-single-lang="en"', raw, f"Missing single-lang EN marker in {en_page}")
+            self.assertNotIn('data-language="vi"', raw, f"Inactive VI markup leaked into EN page {en_page}")
+            self.assertNotIn('data-language="en" hidden', raw, f"Hidden EN markup leaked into EN page {en_page}")
+            self.assertRegex(raw, r'<a id="blog-language"[^>]*hreflang="vi"', f"Missing native VI switch link in {en_page}")
             self.assertIn('<html lang="en"', raw, str(en_page))
             self.assertNotIn('data-language="en" hidden', raw, str(en_page))
             for attr, val in re.findall(r'\b(href|src)="([^"]+)"', raw):
