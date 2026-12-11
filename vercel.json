@@ -6,9 +6,21 @@
   "outputDirectory": "_site",
   "routes": [
     {
-      "src": "^/blog(?:/(.*))?$",
+      "src": "^/(?:blog|hub)(?:/.*)?$",
       "has": [
         { "type": "query", "key": "lang", "value": "en" }
+      ],
+      "transforms": [
+        { "type": "request.query", "op": "delete", "target": { "key": "lang" } },
+        { "type": "request.query", "op": "delete", "target": { "key": "agent" } },
+        { "type": "request.headers", "op": "set", "target": { "key": "x-vas-en-redirect" }, "args": "1" }
+      ],
+      "continue": true
+    },
+    {
+      "src": "^/blog(?:/(.*))?$",
+      "has": [
+        { "type": "header", "key": "x-vas-en-redirect", "value": "1" }
       ],
       "status": 308,
       "headers": {
@@ -18,7 +30,7 @@
     {
       "src": "^/hub(?:/(.*))?$",
       "has": [
-        { "type": "query", "key": "lang", "value": "en" }
+        { "type": "header", "key": "x-vas-en-redirect", "value": "1" }
       ],
       "status": 308,
       "headers": {
