@@ -2,10 +2,10 @@
   <rect width="800" height="450" rx="16" fill="#0A0F1D" stroke="#1E293B" stroke-width="1.5"/>
   
   <rect x="40" y="30" width="180" height="26" rx="13" fill="#0284C7" fill-opacity="0.2" stroke="#38BDF8" stroke-width="1"/>
-  <text x="130" y="47" fill="#7DD3FC" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">60K ★ DIAGRAM DESIGN</text>
+  <text x="130" y="47" fill="#7DD3FC" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">79K ★ DIAGRAM DESIGN</text>
   
   <text x="40" y="90" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="24" font-weight="800">Editorial Architecture &amp; System Diagrams</text>
-  <text x="40" y="114" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">45 Editorial Diagram Types • Rendered as Self-Contained HTML+SVG • Brand Colors &amp; Type</text>
+  <text x="40" y="114" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">54 Editorial Diagram Types • Rendered as Self-Contained HTML+SVG • Brand Colors &amp; Type</text>
 
   <!-- Diagram Visual Mockup -->
   <g transform="translate(40, 140)">
@@ -51,6 +51,6 @@
     <circle cx="220" cy="217" r="4" fill="#818CF8"/>
     <text x="232" y="221" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="10">Offline Runtime Engine</text>
     <circle cx="400" cy="217" r="4" fill="#34D399"/>
-    <text x="412" y="221" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="10">2,921+ Modular Domain Skills</text>
+    <text x="412" y="221" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="10">5,763+ Modular Domain Skills</text>
   </g>
 </svg>

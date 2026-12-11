@@ -26,8 +26,8 @@
       <text x="75" y="22" fill="#E2E8F0" font-family="monospace" font-size="11">user_id, SUM(amount) AS total_revenue</text>
       <text x="16" y="44" fill="#60A5FA" font-family="monospace" font-size="11">FROM</text>
       <text x="58" y="44" fill="#FACC15" font-family="monospace" font-size="11">`enterprise_dw.transactions_partitioned`</text>
-      <text x="16" y="66" fill="#60A5FA" font-family="monospace" font-size="11">WHERE</text>
-      <text x="65" y="66" fill="#A78BFA" font-family="monospace" font-size="11">_PARTITIONDATE &gt;= DATE_SUB(CURRENT_DATE(), INTERVAL 7 DAY)</text>
+      <text x="16" y="66" fill="#60A5FA" font-family="monospace" font-size="10">WHERE</text>
+      <text x="56" y="66" fill="#A78BFA" font-family="monospace" font-size="10">_PARTITIONDATE &gt;= DATE_SUB(CURRENT_DATE(), INTERVAL 7 DAY)</text>
       <text x="16" y="88" fill="#60A5FA" font-family="monospace" font-size="11">GROUP BY</text>
       <text x="88" y="88" fill="#E2E8F0" font-family="monospace" font-size="11">1 CLUSTER BY user_id;</text>
       <text x="16" y="106" fill="#10B981" font-family="monospace" font-size="10">✓ Optimized: Pruning unnecessary partitions</text>
