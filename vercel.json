@@ -4,6 +4,24 @@
   "installCommand": "",
   "buildCommand": "node --test tests/pages.test.cjs tests/ui-contract.test.cjs tests/analytics.test.cjs && python3 scripts/build_pages.py",
   "outputDirectory": "_site",
+  "redirects": [
+    {
+      "source": "/blog/:path*",
+      "has": [
+        { "type": "query", "key": "lang", "value": "en" }
+      ],
+      "destination": "/en/blog/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/hub/:path*",
+      "has": [
+        { "type": "query", "key": "lang", "value": "en" }
+      ],
+      "destination": "/en/hub/:path*",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

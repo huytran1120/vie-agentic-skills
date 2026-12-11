@@ -1073,13 +1073,53 @@ def generate_seo_pages(root, output, manifests, analytics):
     default_og = "assets/social-preview.png"
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
-    # 1. Pick flagship single-segment skill pages (strictly real IDs, safe paths)
+    # 1. Pick flagship single-segment skill pages (curated + hub & top-category expansion up to 350)
+    flagship_limit = 350
     flagship_ids = []
     seen_flag = set()
-    for sid in FLAGSHIP_SKILL_IDS:
-        if sid in by_id and "/" not in sid and sid not in seen_flag:
+
+    def _add_flagship(sid):
+        if len(flagship_ids) >= flagship_limit:
+            return
+        if sid in by_id and sid in manifests and "/" not in sid and sid not in seen_flag:
             flagship_ids.append(sid)
             seen_flag.add(sid)
+
+    for sid in FLAGSHIP_SKILL_IDS:
+        _add_flagship(sid)
+    # Include all single-segment skills featured across the 16 SEO hubs
+    for hub in SEO_HUBS:
+        for s in _hub_skills(hub, index_list, by_id):
+            _add_flagship(s["id"])
+    # Fill remaining slots deterministically across high-intent categories (round-robin)
+    priority_cats = (
+        "ai-ml", "development", "design", "frontend", "video", "blender",
+        "testing", "security", "devops", "cloud", "content", "data",
+        "marketing", "documentation", "mobile", "gamedev",
+    )
+    by_cat = {c: [] for c in priority_cats}
+    for s in index_list:
+        sid = s["id"]
+        cat = s.get("category", "")
+        if cat in by_cat and "/" not in sid and sid not in seen_flag and sid in manifests:
+            desc_len = len(s.get("description") or "")
+            if desc_len >= 60:
+                by_cat[cat].append((-min(desc_len, 240), sid))
+    for cat in priority_cats:
+        by_cat[cat].sort()
+    idx_cat = 0
+    while len(flagship_ids) < flagship_limit:
+        added_any = False
+        for cat in priority_cats:
+            bucket = by_cat[cat]
+            if idx_cat < len(bucket):
+                _add_flagship(bucket[idx_cat][1])
+                added_any = True
+                if len(flagship_ids) >= flagship_limit:
+                    break
+        if not added_any:
+            break
+        idx_cat += 1
     flagship_set = set(flagship_ids)
 
     # Map skill_id -> matching domain hubs & blogs for internal cross-linking
