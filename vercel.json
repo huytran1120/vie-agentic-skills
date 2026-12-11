@@ -6,11 +6,43 @@
   "outputDirectory": "_site",
   "redirects": [
     {
+      "source": "/blog/",
+      "has": [
+        { "type": "query", "key": "lang", "value": "en" }
+      ],
+      "destination": "/en/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug/",
+      "has": [
+        { "type": "query", "key": "lang", "value": "en" }
+      ],
+      "destination": "/en/blog/:slug/",
+      "permanent": true
+    },
+    {
       "source": "/blog/:path*",
       "has": [
         { "type": "query", "key": "lang", "value": "en" }
       ],
       "destination": "/en/blog/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/hub/",
+      "has": [
+        { "type": "query", "key": "lang", "value": "en" }
+      ],
+      "destination": "/en/hub/",
+      "permanent": true
+    },
+    {
+      "source": "/hub/:slug/",
+      "has": [
+        { "type": "query", "key": "lang", "value": "en" }
+      ],
+      "destination": "/en/hub/:slug/",
       "permanent": true
     },
     {
