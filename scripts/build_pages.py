@@ -254,6 +254,157 @@ SEO_HUBS = (
     },
 )
 
+AGENT_HUB_DEEP_GUIDES = {
+    "codex": {
+        "global_dir": "~/.codex/skills",
+        "setup_title_vi": "Cách OpenAI Codex nạp SKILL.md & Thiết lập chuẩn",
+        "setup_title_en": "How OpenAI Codex Loads SKILL.md & Recommended Setup",
+        "setup_body_vi": (
+            "<p><strong>OpenAI Codex</strong> tự động quét metadata YAML frontmatter (<code>name</code>, <code>description</code>) trong thư mục dự án <code>.codex/skills/</code> (hoặc thư mục dùng chung <code>.agents/skills/</code>) và thư mục toàn cục <code>~/.codex/skills/</code>. Toàn văn hướng dẫn và script chỉ được nạp khi tác vụ trùng khớp, giữ cửa sổ ngữ cảnh nhẹ.</p>"
+            "<ul><li><strong>Cài cho dự án:</strong> <code>./vas install code-review --target codex --mode copy --dest \"/path/to/app/.codex/skills\"</code></li>"
+            "<li><strong>Cài dùng chung nhiều repo:</strong> <code>./vas install code-review --target codex --global --mode link</code></li>"
+            "<li><strong>Prompt mẫu sau khi cài:</strong> <em>\"Use the code-review skill to audit my current git diff and list every security or regression risk with exact file paths.\"</em></li></ul>"
+        ),
+        "setup_body_en": (
+            "<p><strong>OpenAI Codex</strong> scans compact YAML frontmatter (<code>name</code>, <code>description</code>) inside project-level <code>.codex/skills/</code> (or shared <code>.agents/skills/</code>) and user-level <code>~/.codex/skills/</code>. Full <code>SKILL.md</code> runbooks and helper scripts load strictly on demand via progressive disclosure.</p>"
+            "<ul><li><strong>Project install (team-pinned):</strong> <code>./vas install code-review --target codex --mode copy --dest \"/path/to/app/.codex/skills\"</code></li>"
+            "<li><strong>Global install (symlinked):</strong> <code>./vas install code-review --target codex --global --mode link</code></li>"
+            "<li><strong>Starter prompt:</strong> <em>\"Use the code-review skill to audit my current git diff and list every security or regression risk with exact file paths.\"</em></li></ul>"
+        ),
+        "faqs": (
+            (
+                "Nên cài skill cho Codex vào .codex/skills hay .agents/skills?",
+                "Dùng --target codex (.codex/skills) nếu repo chỉ chạy OpenAI Codex; chọn --target workspace (.agents/skills) nếu nhóm dùng song song Codex, Google Antigravity, OpenCode hoặc Roo Code.",
+                "Should I install OpenAI Codex skills into .codex/skills or .agents/skills?",
+                "Use --target codex (.codex/skills) for Codex-only repositories, or --target workspace (.agents/skills) when your team shares the same skills across Codex, Google Antigravity, OpenCode, and Roo Code.",
+            ),
+            (
+                "Cài skill VAS cho OpenAI Codex có cần npx hay Node.js không?",
+                "Không. VAS CLI (vas.py) chạy thuần bằng thư viện chuẩn Python 3, còn nút Copy Agent Prompt trên web giúp Codex tự tải trực tiếp từng tệp và xác thực mã băm SHA-256 mà không cần clone repo.",
+                "Do OpenAI Codex skills on VAS require npx or npm packages?",
+                "No. VAS CLI (vas.py) runs strictly on the Python 3 standard library, and the Copy Agent Prompt button lets Codex fetch each skill directly with SHA-256 manifest verification and zero npx commands.",
+            ),
+            (
+                "Làm sao kiểm tra Codex đã nhận đúng skill vừa cài chưa?",
+                "Chạy ./vas status --target codex (với đúng --dest hoặc --global đã cài), xác nhận có tệp SKILL.md hợp lệ và mở phiên Codex mới để agent quét lại danh sách skill.",
+                "How do I verify that Codex detected an installed skill?",
+                "Run ./vas status --target codex with the same --dest or --global flag, confirm SKILL.md is present, and start a fresh Codex session so the frontmatter index refreshes.",
+            ),
+        ),
+    },
+    "cursor": {
+        "global_dir": "~/.cursor/skills",
+        "setup_title_vi": "Cách Cursor IDE sử dụng .cursor/skills & Khác biệt với .cursor/rules",
+        "setup_title_en": "How Cursor IDE Uses .cursor/skills vs. .cursor/rules",
+        "setup_body_vi": (
+            "<p>Trong <strong>Cursor IDE</strong>, <code>.cursor/rules/</code> phù hợp cho quy ước ngắn luôn bật của dự án, còn <code>.cursor/skills/</code> chứa các gói kỹ năng chuyên sâu chuẩn <code>SKILL.md</code> kèm <code>scripts/</code>, <code>examples/</code> và <code>references/</code> chỉ kích hoạt khi cần thiết.</p>"
+            "<ul><li><strong>Cài vào dự án:</strong> <code>./vas install refactoring-ui --target cursor --mode copy --dest \"/path/to/app/.cursor/skills\"</code></li>"
+            "<li><strong>Cài toàn cục cho máy cá nhân:</strong> <code>./vas install refactoring-ui --target cursor --global --mode link</code></li>"
+            "<li><strong>Prompt mẫu trong Cursor Agent:</strong> <em>\"Apply the refactoring-ui skill to audit our pricing page spacing, visual hierarchy, and contrast without changing brand tokens.\"</em></li></ul>"
+        ),
+        "setup_body_en": (
+            "<p>In <strong>Cursor IDE</strong>, <code>.cursor/rules/</code> works best for short always-on repository conventions, while <code>.cursor/skills/</code> holds modular <code>SKILL.md</code> playbooks bundled with <code>scripts/</code>, <code>examples/</code>, and <code>references/</code> that activate strictly when relevant.</p>"
+            "<ul><li><strong>Project install:</strong> <code>./vas install refactoring-ui --target cursor --mode copy --dest \"/path/to/app/.cursor/skills\"</code></li>"
+            "<li><strong>Global user install:</strong> <code>./vas install refactoring-ui --target cursor --global --mode link</code></li>"
+            "<li><strong>Starter prompt in Cursor Agent:</strong> <em>\"Apply the refactoring-ui skill to audit our pricing page spacing, visual hierarchy, and contrast without changing brand tokens.\"</em></li></ul>"
+        ),
+        "faqs": (
+            (
+                "Skill trong .cursor/skills khác gì với .cursor/rules?",
+                ".cursor/rules là quy tắc gọn luôn áp dụng theo glob/file; .cursor/skills là quy trình tác vụ hoàn chỉnh (SKILL.md + script + ví dụ) chỉ được nạp theo nhu cầu để không làm phình context.",
+                "How do .cursor/skills differ from .cursor/rules in Cursor IDE?",
+                ".cursor/rules defines compact always-on or file-scoped rules, whereas .cursor/skills packages multi-step SKILL.md workflows with scripts and references loaded on demand to keep context lean.",
+            ),
+            (
+                "Có thể cài nhiều skill cùng lúc cho Cursor không?",
+                "Có. Truyền danh sách ID cách nhau bởi dấu cách, ví dụ: ./vas install frontend-design webapp-testing code-review --target cursor --mode copy --dest \"/path/to/app/.cursor/skills\".",
+                "Can I install multiple VAS skills into Cursor at once?",
+                "Yes. Pass multiple skill IDs in a single command, for example: ./vas install frontend-design webapp-testing code-review --target cursor --mode copy --dest \"/path/to/app/.cursor/skills\".",
+            ),
+            (
+                "Làm sao chia sẻ bộ skill Cursor cho cả team?",
+                "Dùng --mode copy để sao chép trực tiếp thư mục skill vào .cursor/skills/ của repo và commit lên Git; đồng đội chỉ cần pull về là Cursor tự nhận.",
+                "How should a team share Cursor skills across contributors?",
+                "Install with --mode copy into the repository's .cursor/skills/ directory and commit the skill folders so every teammate gets deterministic, version-pinned runbooks automatically.",
+            ),
+        ),
+    },
+    "antigravity": {
+        "global_dir": "~/.gemini/antigravity/skills",
+        "setup_title_vi": "Cấu trúc .agents/skills trên Google Antigravity & Tương thích Universal",
+        "setup_title_en": "Google Antigravity .agents/skills Layout & Universal Compatibility",
+        "setup_body_vi": (
+            "<p><strong>Google Antigravity</strong> đọc chuẩn mở <code>agentskills.io</code> tại <code>.agents/skills/</code> (theo từng workspace) và <code>~/.gemini/antigravity/skills/</code> (toàn cục). Vì <code>.agents/skills/</code> là thư mục chuẩn dùng chung, một lần cài duy nhất tương thích ngay cả với OpenCode, Roo Code và OpenAI Codex.</p>"
+            "<ul><li><strong>Cài vào workspace hiện tại:</strong> <code>./vas install ai-agents-architect --target antigravity --mode link</code></li>"
+            "<li><strong>Cài toàn cục cho mọi workspace:</strong> <code>./vas install ai-agents-architect --target antigravity --global --mode link</code></li>"
+            "<li><strong>Prompt mẫu trong Antigravity:</strong> <em>\"Use the webapp-testing skill to verify desktop and mobile layouts, keyboard navigation, and console errors on localhost.\"</em></li></ul>"
+        ),
+        "setup_body_en": (
+            "<p><strong>Google Antigravity</strong> natively discovers Open Agent Skills (<code>agentskills.io</code>) from workspace-level <code>.agents/skills/</code> and global <code>~/.gemini/antigravity/skills/</code>. Because <code>.agents/skills/</code> is the universal standard directory, one install also works across OpenCode, Roo Code, and Codex.</p>"
+            "<ul><li><strong>Workspace install:</strong> <code>./vas install ai-agents-architect --target antigravity --mode link</code></li>"
+            "<li><strong>Global user install:</strong> <code>./vas install ai-agents-architect --target antigravity --global --mode link</code></li>"
+            "<li><strong>Starter prompt in Antigravity:</strong> <em>\"Use the webapp-testing skill to verify desktop and mobile layouts, keyboard navigation, and console errors on localhost.\"</em></li></ul>"
+        ),
+        "faqs": (
+            (
+                "Thư mục skill mặc định của Google Antigravity nằm ở đâu?",
+                "Trong dự án là .agents/skills/<skill-name>/SKILL.md; cấp người dùng toàn cục là ~/.gemini/antigravity/skills/<skill-name>/SKILL.md.",
+                "Where does Google Antigravity look for installed skills?",
+                "Antigravity reads workspace skills from .agents/skills/<skill-name>/SKILL.md and global user skills from ~/.gemini/antigravity/skills/<skill-name>/SKILL.md.",
+            ),
+            (
+                "Cài skill bằng Copy Agent Prompt trên Antigravity hoạt động thế nào?",
+                "Bấm Copy Agent Prompt trên bất kỳ skill nào của VAS và dán vào khung chat Antigravity: agent sẽ tải đúng các tệp trong install-manifests/<id>.json và đối chiếu mã băm SHA-256 trước khi ghi vào .agents/skills/.",
+                "How does zero-clone Copy Agent Prompt work in Google Antigravity?",
+                "Click Copy Agent Prompt on any VAS skill and paste it into Antigravity chat: the agent fetches the exact file list from install-manifests/<id>.json and verifies SHA-256 hashes before writing into .agents/skills/.",
+            ),
+            (
+                "Có nên cài tất cả 5.700+ skill vào Antigravity cùng lúc không?",
+                "Không. Hãy áp dụng Progressive Disclosure: chỉ cài 5–15 skill thực sự cần cho workspace hiện tại để danh sách frontmatter gọn nhẹ và agent kích hoạt đúng skill nhất.",
+                "Should I install all 5,700+ skills into Google Antigravity at once?",
+                "No. Follow Progressive Disclosure: install only the 5–15 skills relevant to your active project so frontmatter matching stays sharp and token overhead remains minimal.",
+            ),
+        ),
+    },
+    "claude-code": {
+        "global_dir": "~/.claude/skills",
+        "setup_title_vi": "Cách Claude Code nạp .claude/skills & Kết hợp CLAUDE.md",
+        "setup_title_en": "How Claude Code Loads .claude/skills Alongside CLAUDE.md",
+        "setup_body_vi": (
+            "<p><strong>Claude Code</strong> nạp toàn cục file <code>CLAUDE.md</code> cho bối cảnh kiến trúc dự án, và quét thư mục <code>.claude/skills/</code> (dự án) cùng <code>~/.claude/skills/</code> (toàn cục) để kích hoạt đúng <code>SKILL.md</code> theo từng tác vụ chuyên biệt như review PR, tạo video Remotion hay audit bảo mật.</p>"
+            "<ul><li><strong>Cài vào dự án:</strong> <code>./vas install code-review --target claude --mode copy --dest \"/path/to/app/.claude/skills\"</code></li>"
+            "<li><strong>Cài toàn cục:</strong> <code>./vas install code-review --target claude --global --mode link</code></li>"
+            "<li><strong>Prompt mẫu trong Claude Code:</strong> <em>\"Use the systematic-debugging skill to isolate the root cause of the failing CI test before proposing a minimal fix.\"</em></li></ul>"
+        ),
+        "setup_body_en": (
+            "<p><strong>Claude Code</strong> reads <code>CLAUDE.md</code> for persistent repository context and scans project-level <code>.claude/skills/</code> plus global <code>~/.claude/skills/</code> to trigger specialized <code>SKILL.md</code> runbooks on demand—such as PR reviews, Remotion video builds, or security audits.</p>"
+            "<ul><li><strong>Project install:</strong> <code>./vas install code-review --target claude --mode copy --dest \"/path/to/app/.claude/skills\"</code></li>"
+            "<li><strong>Global user install:</strong> <code>./vas install code-review --target claude --global --mode link</code></li>"
+            "<li><strong>Starter prompt in Claude Code:</strong> <em>\"Use the systematic-debugging skill to isolate the root cause of the failing CI test before proposing a minimal fix.\"</em></li></ul>"
+        ),
+        "faqs": (
+            (
+                "Khác biệt giữa .claude/skills và CLAUDE.md trong Claude Code là gì?",
+                "CLAUDE.md chứa quy tắc tổng quát được nạp vào mọi phiên chat; .claude/skills chứa các runbook chuyên sâu kèm script chỉ được tải đầy đủ khi tác vụ cần đến.",
+                "What is the difference between .claude/skills and CLAUDE.md in Claude Code?",
+                "CLAUDE.md holds always-loaded project context and conventions, while .claude/skills stores modular SKILL.md playbooks and scripts loaded strictly on demand for specialized tasks.",
+            ),
+            (
+                "Nên chọn --mode copy hay --mode link khi cài cho Claude Code?",
+                "Dùng --mode copy khi muốn đóng gói cố định vào repo cho cả nhóm (hoặc trên Windows tránh lỗi quyền symlink); dùng --mode link ở máy cá nhân để tự động cập nhật khi git pull VAS.",
+                "Should I use --mode copy or --mode link for Claude Code?",
+                "Use --mode copy for team repositories and Windows setups without symlink privileges; use --mode link locally when you want installed skills to update automatically after pulling VAS.",
+            ),
+            (
+                "Cài skill cho Claude Code từ VAS có an toàn và miễn phí không?",
+                "Có. Công cụ VAS mã nguồn mở MIT, mọi skill đều giữ nguyên tác giả & giấy phép gốc, và mỗi manifest cài đặt đều kèm mã băm SHA-256 để chống chỉnh sửa ngoài ý muốn.",
+                "Are VAS skills for Claude Code free and verified?",
+                "Yes. VAS tooling is MIT-licensed, every skill preserves upstream attribution and license files, and every zero-clone install manifest includes exact SHA-256 file checksums.",
+            ),
+        ),
+    },
+}
+
 FLAGSHIP_SKILL_IDS = (
     "refactoring-ui", "logo-design", "apple-design", "make-interfaces-feel-better",
     "diagram-design", "skillshare", "ai-search", "ads-incrementality-check",
@@ -837,6 +988,53 @@ def _inject_hreflang(source, vi_url, en_url):
     )
 
 
+def _inject_blog_static_skill_links(source, flagship_set, root_rel, lang="vi"):
+    """Inject clean, query-free /skill/<slug>/ links into built blog pages for top flagship skills."""
+    if not flagship_set or f'href="{root_rel}skill/' in source:
+        return source
+    found = []
+    seen = set()
+    for m in re.finditer(r'data-catalog-skill="([^"]+)"', source):
+        sid = m.group(1).strip()
+        if sid in flagship_set and sid not in seen:
+            found.append(sid)
+            seen.add(sid)
+    if not found:
+        return source
+    vi_attr = 'data-language="vi" hidden' if lang == "en" else 'data-language="vi"'
+    en_attr = 'data-language="en"' if lang == "en" else 'data-language="en" hidden'
+    out = source
+    # 1. Add clean static /skill/<sid>/ link inside .guide-companion for its primary skill
+    comp_match = re.search(r'<aside\s+class="guide-companion"[^>]*>.*?</aside>', out, flags=re.S)
+    if comp_match:
+        comp_block = comp_match.group(0)
+        comp_sid_m = re.search(r'data-catalog-skill="([^"]+)"', comp_block)
+        if comp_sid_m and comp_sid_m.group(1) in flagship_set:
+            csid = comp_sid_m.group(1)
+            clean_link = (
+                f'\n      <a class="text-link" href="{root_rel}skill/{quote(csid, safe="")}/">'
+                f'<span {vi_attr}>Trang tĩnh skill: {escape(csid)} ↗</span>'
+                f'<span {en_attr}>Static skill page: {escape(csid)} ↗</span></a>'
+            )
+            out = out[:comp_match.end() - len("</aside>")] + clean_link + "\n    </aside>" + out[comp_match.end():]
+    # 2. If article references 2+ flagship skills, add a compact clean /skill/ reference section before </main>
+    if len(found) >= 2:
+        pills = "".join(
+            f'<a href="{root_rel}skill/{quote(sid, safe="")}/">'
+            f'<span {vi_attr}>Skill {escape(sid)} →</span>'
+            f'<span {en_attr}>{escape(sid)} skill page →</span></a>'
+            for sid in found[:6]
+        )
+        section = (
+            '\n  <section class="guide-related" aria-label="Skill tĩnh liên quan">'
+            f'<h2><span {vi_attr}>Trang skill tĩnh được nhắc trong bài</span>'
+            f'<span {en_attr}>Static skill pages referenced in this guide</span></h2>'
+            f'<div class="guide-related-links">{pills}</div></section>\n'
+        )
+        out = out.replace("</main>", section + "</main>", 1)
+    return out
+
+
 def _flip_html_language_to_en(html_text):
     html_text = re.sub(r'data-language="vi"(?!\s+hidden\b)', 'data-language="vi" hidden', html_text)
     html_text = re.sub(r'data-language="en"\s+hidden\b', 'data-language="en"', html_text)
@@ -1148,13 +1346,34 @@ def generate_seo_pages(root, output, manifests, analytics):
         valid_blogs = [blog_meta[b] for b in hub.get("blogs", ()) if b in blog_meta]
 
         agent_cli_note = ""
+        agent_faq_html = ""
+        agent_deep = AGENT_HUB_DEEP_GUIDES.get(slug) if hub["kind"] == "agent" else None
         if hub["kind"] == "agent":
             target = hub["agent_key"]
             folder = hub["agent_dir"]
+            extra_setup = ""
+            if agent_deep:
+                extra_setup = (
+                    f'<h2><span data-language="vi">{escape(agent_deep["setup_title_vi"])}</span>'
+                    f'<span data-language="en" hidden>{escape(agent_deep["setup_title_en"])}</span></h2>'
+                    f'<div data-language="vi">{agent_deep["setup_body_vi"]}</div>'
+                    f'<div data-language="en" hidden>{agent_deep["setup_body_en"]}</div>'
+                )
+                faq_items_html = "".join(
+                    f'<details><summary><span data-language="vi">{escape(q_vi)}</span><span data-language="en" hidden>{escape(q_en)}</span></summary>'
+                    f'<p><span data-language="vi">{escape(a_vi)}</span><span data-language="en" hidden>{escape(a_en)}</span></p></details>'
+                    for q_vi, a_vi, q_en, a_en in agent_deep["faqs"]
+                )
+                agent_faq_html = (
+                    '<section class="guide-related"><h2><span data-language="vi">Câu hỏi thường gặp</span>'
+                    '<span data-language="en" hidden>Frequently Asked Questions</span></h2>'
+                    f'<div class="guide-prose">{faq_items_html}</div></section>'
+                )
             agent_cli_note = (
                 f'<div class="guide-prose"><p><span data-language="vi">Cài đặt chuẩn cho thư mục <code>{escape(folder)}</code> không cần NPX: chọn bất kỳ skill nào bên dưới để bấm <strong>Copy Agent Prompt</strong> hoặc chạy CLI:</span>'
                 f'<span data-language="en" hidden>Zero-NPX install into <code>{escape(folder)}</code>: open any skill below to use <strong>Copy Agent Prompt</strong> or run the Python 3 CLI:</span></p>'
-                f'<pre><code>./vas install &lt;skill-id&gt; --target {escape(target)} --mode link</code></pre></div>'
+                f'<pre><code>./vas install &lt;skill-id&gt; --target {escape(target)} --mode link</code></pre>'
+                f'{extra_setup}</div>'
             )
 
         eyebrow_vi = "Chuyên đề theo AI Agent" if hub["kind"] == "agent" else "Chuyên đề kỹ năng"
@@ -1214,6 +1433,7 @@ def generate_seo_pages(root, output, manifests, analytics):
                 f'<p class="guide-index-intro"><span data-language="vi">{escape(hub["desc_vi"])}</span><span data-language="en" hidden>{escape(hub["desc_en"])}</span></p></section>'
                 f'{agent_cli_note}'
                 f'<div class="guide-list">{"".join(items_html)}</div>'
+                f'{agent_faq_html}'
                 f'{related_blogs_html}'
                 f'<section class="guide-index-outro"><h2><span data-language="vi">Tìm kiếm toàn bộ {vi_total} skill trên VAS</span><span data-language="en" hidden>Search all {en_total} skills on VAS</span></h2>'
                 f'<a class="button primary" href="{catalog_link}" data-home><span data-language="vi">Mở thư viện đầy đủ →</span><span data-language="en" hidden>Open full library →</span></a></section>'
@@ -1248,6 +1468,19 @@ def generate_seo_pages(root, output, manifests, analytics):
                     ],
                 },
             ]
+            if agent_deep:
+                json_ld.append({
+                    "@context": "https://schema.org",
+                    "@type": "FAQPage",
+                    "mainEntity": [
+                        {
+                            "@type": "Question",
+                            "name": q_en if lang_code == "en" else q_vi,
+                            "acceptedAnswer": {"@type": "Answer", "text": a_en if lang_code == "en" else a_vi},
+                        }
+                        for q_vi, a_vi, q_en, a_en in agent_deep["faqs"]
+                    ],
+                })
             cur_out.parent.mkdir(parents=True, exist_ok=True)
             cur_out.write_text(_seo_page_shell(
                 depth=cur_depth, route=cur_route, title_vi=hub["title_vi"], title_en=hub["title_en"],
@@ -1348,13 +1581,13 @@ def generate_seo_pages(root, output, manifests, analytics):
         vi_src = vi_article.read_text(encoding="utf-8")
         en_html = _build_english_blog_html(vi_src, slug=slug)
         if en_html:
-            vi_article.write_text(
-                _inject_hreflang(vi_src, f"{PRIMARY_ORIGIN}blog/{slug}/", f"{PRIMARY_ORIGIN}en/blog/{slug}/"),
-                encoding="utf-8",
-            )
+            vi_out = _inject_hreflang(vi_src, f"{PRIMARY_ORIGIN}blog/{slug}/", f"{PRIMARY_ORIGIN}en/blog/{slug}/")
+            vi_out = _inject_blog_static_skill_links(vi_out, flagship_set, "../../", lang="vi")
+            vi_article.write_text(vi_out, encoding="utf-8")
+            en_out = _inject_blog_static_skill_links(en_html, flagship_set, "../../../", lang="en")
             en_article = output / "en/blog" / slug / "index.html"
             en_article.parent.mkdir(parents=True, exist_ok=True)
-            en_article.write_text(en_html, encoding="utf-8")
+            en_article.write_text(en_out, encoding="utf-8")
             en_blog_routes.append((f"en/blog/{slug}/", info["lastmod"] or today))
 
     # 3c. Generate VI (/feed.xml) and EN (/en/feed.xml) RSS 2.0 feeds

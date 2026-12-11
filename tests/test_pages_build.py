@@ -603,6 +603,8 @@ class PagesBuildTests(unittest.TestCase):
         # 1. Homepage SEO schema upgrades
         home = (output / "index.html").read_text(encoding="utf-8")
         self.assertIn('hreflang="x-default"', home)
+        self.assertNotIn('hreflang="vi" href="https://vie-agentic-skills.vercel.app/?lang=vi"', home)
+        self.assertNotIn('hreflang="en" href="https://vie-agentic-skills.vercel.app/?lang=en"', home)
         self.assertIn('"SearchAction"', home)
         self.assertIn('"FAQPage"', home)
         # 2. Topic & Agent Hub pages
@@ -618,6 +620,10 @@ class PagesBuildTests(unittest.TestCase):
             self.assertIn(f'rel="canonical" href="https://vie-agentic-skills.vercel.app/hub/{slug}/"', content)
             self.assertIn('"ItemList"', content)
             self.assertIn('id="vas-web-analytics"', content)
+            if slug in ("claude-code", "cursor", "codex", "antigravity"):
+                self.assertIn('"FAQPage"', content)
+                en_hub_content = (output / "en/hub" / slug / "index.html").read_text(encoding="utf-8")
+                self.assertIn('"FAQPage"', en_hub_content)
         # 3. Flagship static skill pages
         for sid in ("refactoring-ui", "logo-design", "ai-search", "code-review", "webapp-testing"):
             page = output / "skill" / sid / "index.html"
@@ -649,7 +655,9 @@ class PagesBuildTests(unittest.TestCase):
         sample_blog = (output / "blog/tao-video-khoa-hoc-manim-3b1b/index.html").read_text(encoding="utf-8")
         self.assertIn('"BreadcrumbList"', sample_blog)
         self.assertIn('hreflang="en" href="https://vie-agentic-skills.vercel.app/en/blog/tao-video-khoa-hoc-manim-3b1b/"', sample_blog)
+        self.assertIn('href="../../skill/', sample_blog)
         en_manim = (output / "en/blog/tao-video-khoa-hoc-manim-3b1b/index.html").read_text(encoding="utf-8")
+        self.assertIn('href="../../../skill/', en_manim)
         self.assertIn('<html lang="en"', en_manim)
         self.assertIn('data-default-lang="en"', en_manim)
         self.assertIn("<title>3Blue1Brown (3b1b) Style Video Explainer with Manim — VAS</title>", en_manim)

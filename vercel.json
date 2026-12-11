@@ -4,75 +4,48 @@
   "installCommand": "",
   "buildCommand": "node --test tests/pages.test.cjs tests/ui-contract.test.cjs tests/analytics.test.cjs && python3 scripts/build_pages.py",
   "outputDirectory": "_site",
-  "redirects": [
+  "routes": [
     {
-      "source": "/blog/",
+      "src": "^/blog(?:/(.*))?$",
       "has": [
         { "type": "query", "key": "lang", "value": "en" }
       ],
-      "destination": "/en/blog/",
-      "permanent": true
+      "status": 308,
+      "headers": {
+        "Location": "/en/blog/$1"
+      }
     },
     {
-      "source": "/blog/:slug/",
+      "src": "^/hub(?:/(.*))?$",
       "has": [
         { "type": "query", "key": "lang", "value": "en" }
       ],
-      "destination": "/en/blog/:slug/",
-      "permanent": true
+      "status": 308,
+      "headers": {
+        "Location": "/en/hub/$1"
+      }
     },
     {
-      "source": "/blog/:path*",
-      "has": [
-        { "type": "query", "key": "lang", "value": "en" }
-      ],
-      "destination": "/en/blog/:path*",
-      "permanent": true
+      "src": "^/assets/(.*)$",
+      "headers": {
+        "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800"
+      },
+      "continue": true
     },
     {
-      "source": "/hub/",
-      "has": [
-        { "type": "query", "key": "lang", "value": "en" }
-      ],
-      "destination": "/en/hub/",
-      "permanent": true
+      "src": "^/.*\\.(?:css|js)$",
+      "headers": {
+        "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800"
+      },
+      "continue": true
     },
     {
-      "source": "/hub/:slug/",
-      "has": [
-        { "type": "query", "key": "lang", "value": "en" }
-      ],
-      "destination": "/en/hub/:slug/",
-      "permanent": true
-    },
-    {
-      "source": "/hub/:path*",
-      "has": [
-        { "type": "query", "key": "lang", "value": "en" }
-      ],
-      "destination": "/en/hub/:path*",
-      "permanent": true
-    }
-  ],
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
-      ]
-    },
-    {
-      "source": "/assets/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }
-      ]
-    },
-    {
-      "source": "/(.*\\.(?:css|js))",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }
-      ]
+      "src": "^/(.*)$",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin"
+      },
+      "continue": true
     }
   ]
 }
