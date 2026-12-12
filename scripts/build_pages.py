@@ -34,7 +34,7 @@ SEO_HUBS = (
         "desc_vi": "Tổng hợp skill thiết kế giao diện chuẩn chuyên nghiệp cho Claude Code, Cursor, Codex: Refactoring UI, Apple HIG, Logo SVG, Stitch và Micro-Interactions.",
         "desc_en": "Curated UI/UX and design-system agent skills for Claude Code, Cursor and Codex: Refactoring UI, Apple HIG, SVG logo craft, Stitch and micro-interactions.",
         "categories": {"design", "frontend", "web-development", "ui-ux", "mobile"},
-        "featured_ids": ("refactoring-ui", "apple-design", "logo-design", "make-interfaces-feel-better", "diagram-design", "frontend-design", "senior-frontend", "ui-ux-pro-max", "impeccable", "generate-design", "shadcn-ui", "extract-design-md", "taste-design", "animate", "choreograph", "gestures", "hairline-create", "anatomy", "anatomy-reveal", "motion-design"),
+        "featured_ids": ("refactoring-ui", "apple-design", "logo-design", "make-interfaces-feel-better", "diagram-design", "frontend-design", "senior-frontend", "ui-ux-pro-max", "impeccable", "generate-design", "shadcn-ui", "extract-design-md", "taste-design", "heydamir-unslop", "animate", "choreograph", "gestures", "hairline-create", "anatomy", "anatomy-reveal", "motion-design"),
         "blogs": ("top-ai-agent-skills-cho-thiet-ke-ui-ux-chuyen-nghiep", "thiet-ke-ui-ux-chuan-apple-hig-voi-ai-agent", "thiet-ke-ui-tu-prompt-den-code-voi-google-stitch", "thiet-ke-ui-voi-ai-10-repo-github"),
     },
     {
@@ -90,7 +90,7 @@ SEO_HUBS = (
         "desc_vi": "Hơn 320 runbook kỹ thuật cho lập trình viên: review PR, thiết kế kiến trúc C4/Mermaid, TypeScript, Python, Swift, Rust và đồng bộ skill đa công cụ.",
         "desc_en": "Over 320 engineering runbooks for developers: PR reviews, C4/Mermaid architecture diagrams, TypeScript, Python, Swift, Rust and multi-tool skill sync.",
         "categories": {"development", "engineering", "architecture", "backend"},
-        "featured_ids": ("code-review", "systematic-debugging", "diagram-design", "stack-diagram", "skillshare", "react-components", "react-native"),
+        "featured_ids": ("superpowers", "code-review", "systematic-debugging", "diagram-design", "stack-diagram", "skillshare", "react-components", "react-native"),
         "blogs": ("top-5-repo-ai-github-trending-tuan-nay", "review-pull-request-bang-ai", "ve-so-do-kien-truc-mermaid-va-c4-model-voi-ai-agent", "dong-bo-va-chia-se-skill-agent-voi-skillshare", "tu-vibe-coder-den-agentic-engineer", "ghi-json-an-toan-nhieu-tien-trinh-python"),
     },
     {
@@ -132,7 +132,7 @@ SEO_HUBS = (
         "desc_vi": "Hơn 500 skill tăng trưởng thực chiến: kiểm toán AI Search (AEO/GEO), đo lường Ads Incrementality, SEO Local, Direct Response Copy, Threads & App Store.",
         "desc_en": "Over 500 performance marketing and growth skills: AI Search (AEO/GEO) audits, ads incrementality checks, local SEO, direct-response copy and App Store assets.",
         "categories": {"marketing", "content", "seo", "business"},
-        "featured_ids": ("ai-search", "ads-incrementality-check", "seo-geo", "seo", "copywriting", "content-strategy", "direct-response-copy", "site-audit", "keyword-research", "landing-page", "local-seo-plan", "meta-ads", "competitive-intel", "positioning-angles", "store-screenshots", "brand-voice", "creative"),
+        "featured_ids": ("ai-search", "ads-incrementality-check", "seo-geo", "seo", "copywriting", "unslop", "content-strategy", "direct-response-copy", "site-audit", "keyword-research", "landing-page", "local-seo-plan", "meta-ads", "competitive-intel", "positioning-angles", "store-screenshots", "brand-voice", "creative"),
         "blogs": ("toi-uu-seo-va-ai-search", "quy-trinh-marketing-voi-ai", "trang-so-sanh-va-landing-page-seo", "thiet-ke-anh-app-store"),
     },
     {
@@ -175,7 +175,7 @@ SEO_HUBS = (
         "h1_en": "Agent Skills Library for Claude Code",
         "desc_vi": "Cài đặt hơn 5.700 skill chuẩn SKILL.md vào thư mục .claude/skills của Claude Code không cần NPX: sao chép prompt cài nhanh hoặc dùng ./vas CLI.",
         "desc_en": "Install 5,700+ standard SKILL.md runbooks into Claude Code (.claude/skills) without NPX using Copy Agent Prompt or the Python 3 ./vas CLI.",
-        "featured_ids": ("code-review", "webapp-testing", "refactoring-ui", "apple-design", "logo-design", "claude-awesome-video-creation", "watch", "systematic-debugging", "ai-search", "skillshare", "diagram-design", "docker-expert", "pdf", "docx", "bigquery-sql", "cloudflare-security-audit"),
+        "featured_ids": ("superpowers", "code-review", "webapp-testing", "refactoring-ui", "apple-design", "logo-design", "claude-awesome-video-creation", "watch", "systematic-debugging", "ai-search", "skillshare", "diagram-design", "docker-expert", "pdf", "docx", "bigquery-sql", "cloudflare-security-audit"),
         "blogs": ("cai-skill-cho-claude-code", "agent-skills-la-gi", "agent-khong-nhan-skill", "10-anthropic-agent-skills-quan-trong-nhat", "tao-video-voi-claude-code-remotion"),
     },
     {
@@ -190,7 +190,7 @@ SEO_HUBS = (
         "h1_en": "Agent Skills Library for Cursor IDE",
         "desc_vi": "Tăng sức mạnh Cursor với hơn 5.700 skill chuẩn hóa cho UI/UX, kiểm thử Playwright, review code, Docker và tối ưu SEO — cài trực tiếp vào .cursor/skills.",
         "desc_en": "Extend Cursor IDE with 5,700+ structured skills for UI/UX, Playwright testing, code review, Docker and SEO installed cleanly into .cursor/skills.",
-        "featured_ids": ("refactoring-ui", "make-interfaces-feel-better", "frontend-design", "apple-design", "logo-design", "code-review", "webapp-testing", "systematic-debugging", "motion-prompt", "diagram-design", "install-master-pack", "skillshare", "shadcn-ui", "docker-expert", "ai-search", "cloudflare-security-audit"),
+        "featured_ids": ("superpowers", "refactoring-ui", "make-interfaces-feel-better", "frontend-design", "apple-design", "logo-design", "code-review", "webapp-testing", "systematic-debugging", "motion-prompt", "diagram-design", "install-master-pack", "skillshare", "shadcn-ui", "docker-expert", "ai-search", "cloudflare-security-audit"),
         "blogs": ("agent-skills-la-gi", "top-ai-agent-skills-cho-thiet-ke-ui-ux-chuyen-nghiep", "thiet-ke-ui-voi-ai-10-repo-github", "review-pull-request-bang-ai", "kham-pha-glorious-agent-skills-3600-ky-nang-ai"),
     },
     {
@@ -205,7 +205,7 @@ SEO_HUBS = (
         "h1_en": "Agent Skills Library for OpenAI Codex",
         "desc_vi": "Cài và vận hành hàng nghìn skill SKILL.md cho OpenAI Codex: hỗ trợ cả .codex/skills lẫn thư mục dùng chung .agents/skills, không cần NPX.",
         "desc_en": "Install and verify thousands of SKILL.md runbooks for OpenAI Codex across .codex/skills and shared .agents/skills directories with zero NPX.",
-        "featured_ids": ("code-review", "systematic-debugging", "webapp-testing", "refactoring-ui", "ai-agents-architect", "skillshare", "skillevaluator", "docker-expert", "bigquery-sql", "diagram-design", "pdf", "xlsx", "ai-search", "ads-incrementality-check", "cloudflare-security-audit", "motion-prompt"),
+        "featured_ids": ("superpowers", "code-review", "systematic-debugging", "webapp-testing", "refactoring-ui", "ai-agents-architect", "skillshare", "skillevaluator", "docker-expert", "bigquery-sql", "diagram-design", "pdf", "xlsx", "ai-search", "ads-incrementality-check", "cloudflare-security-audit", "motion-prompt"),
         "blogs": ("cai-agent-skills-cho-codex", "agent-skills-la-gi", "agent-khong-nhan-skill", "agent-skills-mcp-agents-md", "kien-truc-agent-harness-pi-opencode-hermes-openclaw"),
     },
     {
@@ -220,7 +220,7 @@ SEO_HUBS = (
         "h1_en": "Agent Skills Library for Google Antigravity",
         "desc_vi": "Nạp trực tiếp hơn 5.700 skill vào Google Antigravity thông qua thư mục chuẩn .agents/skills bằng Copy Agent Prompt hoặc ./vas install --target antigravity.",
         "desc_en": "Load 5,700+ modular skills into Google Antigravity via the standard .agents/skills directory using Copy Agent Prompt or ./vas install --target antigravity.",
-        "featured_ids": ("refactoring-ui", "logo-design", "apple-design", "generate-design", "code-review", "webapp-testing", "motion-prompt", "claude-awesome-video-creation", "ai-search", "ads-incrementality-check", "diagram-design", "skillshare", "gcloud", "bigquery-sql", "docker-expert", "skillevaluator"),
+        "featured_ids": ("superpowers", "frontend-design", "taste-design", "unslop", "heydamir-unslop", "refactoring-ui", "logo-design", "apple-design", "generate-design", "code-review", "webapp-testing", "motion-prompt", "claude-awesome-video-creation", "ai-search", "ads-incrementality-check", "diagram-design", "skillshare", "gcloud", "bigquery-sql", "docker-expert", "skillevaluator"),
         "blogs": ("agent-skills-la-gi", "thiet-ke-ui-tu-prompt-den-code-voi-google-stitch", "kien-truc-agentic-ai-agent-skills", "tu-vibe-coder-den-agentic-engineer", "dong-bo-va-chia-se-skill-agent-voi-skillshare"),
     },
     {
@@ -406,10 +406,229 @@ AGENT_HUB_DEEP_GUIDES = {
     },
 }
 
+SKILL_AGENT_TARGETS = (
+    ("Claude Code", "claude", ".claude/skills"),
+    ("Cursor IDE", "cursor", ".cursor/skills"),
+    ("OpenAI Codex", "codex", ".codex/skills"),
+    ("Google Antigravity", "antigravity", ".agents/skills"),
+    ("Windsurf", "windsurf", ".windsurf/skills"),
+    ("Cline", "cline", ".cline/skills"),
+    ("GitHub Copilot CLI", "copilot", ".github/skills"),
+)
+
+SKILL_DEEP_GUIDES = {
+    "frontend-design": {
+        "title_en": "Frontend Design Skill: Zero-NPX Install for AI Agents — VAS",
+        "h1_en": "Frontend Design Skill: Distinctive Production UI Without AI Templates",
+        "desc_en": "Install the frontend-design SKILL.md for Claude Code, Cursor, Codex, and Antigravity without NPX. Ground every UI in subject matter, deliberate typography, and two-pass design review.",
+        "what_it_changes": (
+            "<p>The <strong>frontend-design</strong> skill pushes coding agents to act like a design-studio lead rather than emitting generic SaaS templates. Before writing code, the agent defines a compact design plan (4 to 6 named hex tokens, deliberate typeface roles, ASCII layout wireframes, and subject-specific principles), then audits that plan against common AI-generated tells before building.</p>"
+            "<ul>"
+            "<li><strong>Breaks default AI clichés:</strong> Explicitly flags overused patterns such as warm cream + terracotta palettes, identical rounded SaaS card grids, ALL-CAPS eyebrow labels above every heading, and scattered fade-in animations.</li>"
+            "<li><strong>Two-pass workflow:</strong> Separates visual direction and self-critique from CSS/HTML implementation so spacing, selector specificity, keyboard focus, and reduced-motion rules stay coherent.</li>"
+            "<li><strong>Interface copy discipline:</strong> Uses active voice, plain user-facing labels, and concrete empty/error states instead of promotional filler.</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use the frontend-design skill to design a compact developer changelog page for a CLI tool. Show your 4-6 hex token plan and ASCII layout wireframe first, critique any generic defaults, then build the responsive HTML/CSS.",
+            "Apply frontend-design to redesign our settings screen: keep the existing functional sections, cut template chrome, enforce <=80ch reading width, and verify contrast and keyboard focus.",
+        ),
+        "related_skills": (
+            ("taste-design", "taste-design (DESIGN.md taste rules for Google Stitch)"),
+            ("heydamir-unslop", "heydamir-unslop (9-pass redline pass for vibecoded UI)"),
+            ("impeccable", "impeccable (full frontend critique, polish, and audit suite)"),
+            ("refactoring-ui", "refactoring-ui (hierarchy, spacing, and visual weight)"),
+        ),
+        "related_blog": ("thiet-ke-ui-voi-ai-10-repo-github", "AI UI Design: 10 GitHub Repositories for Codex and Claude Code"),
+        "faqs": (
+            (
+                "How do I install the frontend-design skill without NPX?",
+                "Run ./vas install frontend-design --target <agent> --mode link using the Python 3 VAS CLI (zero Node or NPX dependencies), or open the live runbook on VAS and click Copy Agent Prompt for no-clone SHA-256 verified installation.",
+            ),
+            (
+                "Which AI coding agents support the frontend-design SKILL.md?",
+                "It follows the open Agent Skills (SKILL.md) format and works across Claude Code (.claude/skills), Cursor (.cursor/skills), OpenAI Codex (.codex/skills), Google Antigravity (.agents/skills), Windsurf (.windsurf/skills), Cline (.cline/skills), and GitHub Copilot CLI (.github/skills).",
+            ),
+            (
+                "How does frontend-design differ from taste-design and heydamir-unslop?",
+                "Use frontend-design when designing a new interface from a brief using a two-pass plan-and-critique workflow; use taste-design to generate a semantic DESIGN.md for Google Stitch; use heydamir-unslop to run a 9-pass redline cleanup on an existing AI-looking screen.",
+            ),
+        ),
+    },
+    "taste-design": {
+        "title_en": "Taste Design Skill: Anti-Generic DESIGN.md for AI UI — VAS",
+        "h1_en": "Taste Design Skill: Semantic DESIGN.md Rules for Non-Generic Interfaces",
+        "desc_en": "Install the taste-design SKILL.md (Zero NPX) to generate strict DESIGN.md specifications with calibrated palettes, typography bans, asymmetric layouts, and spring motion rules.",
+        "what_it_changes": (
+            "<p><strong>taste-design</strong> translates anti-slop frontend engineering standards into a single source-of-truth <code>DESIGN.md</code> specification for Google Stitch and coding agents. Instead of vague adjectives, it encodes measurable atmosphere sliders (Density, Variance, Motion), explicit font bans, and component interaction rules.</p>"
+            "<ul>"
+            "<li><strong>Calibrated palette &amp; typography constraints:</strong> Enforces at most one accent color under 80% saturation, bans pure <code>#000000</code> and purple neon glows, and replaces default <code>Inter</code> with distinctive faces such as <code>Geist</code>, <code>Satoshi</code>, or <code>Cabinet Grotesk</code>.</li>"
+            "<li><strong>Asymmetric layout &amp; mobile collapse:</strong> Bans 3-column equal SaaS feature cards and centered high-variance heroes, enforces CSS Grid with <code>min-h-[100dvh]</code>, 44px touch targets, and zero horizontal overflow below 768px.</li>"
+            "<li><strong>Zero fabricated metrics:</strong> Explicitly prohibits invented dashboard stats (such as fake <code>99.98% UPTIME SLA</code> cards), emojis, and AI copy clichés.</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use the taste-design skill to generate a complete DESIGN.md for an observability dashboard (Density 7, Variance 5, Motion 4) with Zinc neutrals, one high-contrast accent, and strict component states.",
+            "Run taste-design to audit our existing DESIGN.md and replace generic Inter typography, centered hero chrome, and fabricated metric cards with concrete visual rules.",
+        ),
+        "related_skills": (
+            ("frontend-design", "frontend-design (two-pass UI direction and self-critique)"),
+            ("heydamir-unslop", "heydamir-unslop (redline cleanup for existing vibecoded screens)"),
+            ("extract-design-md", "extract-design-md (extract DESIGN.md tokens from an existing site)"),
+            ("apple-design", "apple-design (Apple Human Interface Guidelines for iOS/macOS)"),
+        ),
+        "related_blog": ("nang-tam-gu-tham-my-ui-ux-design-taste-frontend", "Elevate UI/UX Craft with Design Taste Frontend Skills"),
+        "faqs": (
+            (
+                "What does the taste-design skill output?",
+                "It generates a structured DESIGN.md file defining visual atmosphere, named hex palettes with functional roles, typography scales, hero rules, component states, responsive breakpoints, motion physics, and explicit anti-patterns.",
+            ),
+            (
+                "Can I use taste-design with Claude Code, Cursor, Codex, and Antigravity?",
+                "Yes. Install it via ./vas install taste-design --target <agent> --mode link (or Copy Agent Prompt) across all 7 supported agents; Stitch MCP is optional for direct screen generation.",
+            ),
+            (
+                "Why does taste-design ban Inter and 3-column equal feature cards?",
+                "Those defaults make AI-generated interfaces look interchangeable. Replacing them with intentional font pairings and asymmetric grids forces the agent to match the specific product domain.",
+            ),
+        ),
+    },
+    "unslop": {
+        "title_en": "Unslop Skill: Strip AI Writing Patterns via CLI (Zero NPX) — VAS",
+        "h1_en": "Unslop Skill: Deterministic CLI Cleanup for AI-Generated Text",
+        "desc_en": "Install the MIT-licensed unslop SKILL.md without NPX to pipe drafts, docs, and commit hooks through unslop --stdin --deterministic. Also compares UI unslopping with heydamir-unslop.",
+        "what_it_changes": (
+            "<p><strong>unslop</strong> (by MohamedAbdallah-14, MIT) runs as a deterministic command-line post-processing step that strips repetitive AI writing patterns before you publish docs, changelogs, or blog posts. Unlike prompt-only writing rules, piping text through <code>unslop --stdin --deterministic</code> produces reproducible output that works inside pre-commit hooks and CI checks.</p>"
+            "<ul>"
+            "<li><strong>Shell pipeline ready:</strong> Run <code>cat draft.md | unslop --stdin --deterministic &gt; clean.md</code> without mutating the source file in place.</li>"
+            "<li><strong>CI &amp; pre-commit quality gates:</strong> Compare original vs. cleaned Markdown in Git hooks so AI-sounding phrasing is caught before merge.</li>"
+            "<li><strong>Writing unslop vs. UI unslop:</strong> This <code>unslop</code> skill cleans <em>prose and Markdown</em> via CLI. If you are looking for Damir Sokolovsky's visual skill that fixes AI-looking UI layouts, purple gradients, and spacing, install its companion <a href=\"../heydamir-unslop/\">heydamir-unslop</a> skill.</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use the unslop skill to run a deterministic cleanup pass on docs/release-notes.md into a separate .clean.md file and show me the exact diff before replacing anything.",
+            "Use unslop to add a pre-commit check that flags AI writing patterns in changed Markdown files without modifying files automatically.",
+        ),
+        "related_skills": (
+            ("heydamir-unslop", "heydamir-unslop (UI unslop skill by @heydamir for React/Tailwind/CSS)"),
+            ("frontend-design", "frontend-design (distinctive visual design from scratch)"),
+            ("copywriting", "copywriting (clear conversion and product copy)"),
+            ("brand-voice", "brand-voice (consistent editorial tone guidelines)"),
+        ),
+        "related_blog": None,
+        "faqs": (
+            (
+                "What is the difference between unslop and heydamir-unslop on VAS?",
+                "unslop (MIT, by MohamedAbdallah-14) is a CLI pipeline skill for stripping AI writing patterns from text and Markdown. heydamir-unslop (CC BY 4.0, by Damir Sokolovsky) is the visual UI skill for cleaning up vibecoded React, Tailwind, and CSS interfaces.",
+            ),
+            (
+                "How do I install the unslop skill across my coding agents without NPX?",
+                "Run ./vas install unslop --target <agent> --mode link (or use Copy Agent Prompt on VAS for zero-clone SHA-256 verified setup), then install the underlying CLI once via pipx install unslop or uv tool install unslop.",
+            ),
+            (
+                "Why use --deterministic when running unslop in CI?",
+                "The --deterministic flag guarantees identical output for identical input across runs, preventing noisy diffs in Git hooks and automated pull-request checks.",
+            ),
+        ),
+    },
+    "heydamir-unslop": {
+        "title_en": "Unslop UI Skill (heydamir-unslop): Fix AI-Looking UI — VAS",
+        "h1_en": "Unslop UI Skill (heydamir-unslop): Turn Vibecoded Screens into Craft",
+        "desc_en": "Install Damir Sokolovsky's CC BY 4.0 unslop UI skill (heydamir-unslop) without NPX for Claude Code, Cursor, Codex, and Antigravity. Fixes spacing, color, icons, copy, type, and layout in 9 ordered passes.",
+        "what_it_changes": (
+            "<p>Created by Damir Sokolovsky (<code>@heydamir</code>, CC BY 4.0), <strong>heydamir-unslop</strong> audits an existing React, Tailwind, HTML, or CSS screen for AI design tells (purple gradients, glowing chrome, emoji labels, uneven spacing, hype copy) and fixes them in nine ordered redline passes while preserving every real feature and section.</p>"
+            "<ul>"
+            "<li><strong>Five-line direction first:</strong> Anchors the redesign to the real product (Product, Character, World, Moments, Signature) before touching CSS.</li>"
+            "<li><strong>Nine ordered passes:</strong> Fixes Spacing (4px grid), Color (one neutral ramp + one accent), Icons (unified stroke line icons), Copy, Type, Layout, Details, Visuals, and Motion in sequence.</li>"
+            "<li><strong>UI unslop vs. text unslop:</strong> Need to strip AI writing patterns in Markdown or CI pipelines instead? Use the companion <a href=\"../unslop/\">unslop</a> CLI skill.</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use the heydamir-unslop skill to audit our landing page, list every slop sign with its file location, propose the 5-line direction, and wait for my approval before editing.",
+            "Apply heydamir-unslop in light-polish mode to our dashboard sidebar and cards: align spacing to a 4px grid, replace emoji icons with unified line icons, and remove neon glows.",
+        ),
+        "related_skills": (
+            ("unslop", "unslop (deterministic CLI skill for stripping AI writing patterns)"),
+            ("frontend-design", "frontend-design (two-pass UI direction for new interfaces)"),
+            ("taste-design", "taste-design (anti-generic DESIGN.md rules for Stitch)"),
+            ("refactoring-ui", "refactoring-ui (practical hierarchy and spacing refinements)"),
+        ),
+        "related_blog": None,
+        "faqs": (
+            (
+                "How do I install Damir Sokolovsky's unslop UI skill without NPX?",
+                "Run ./vas install heydamir-unslop --target <agent> --mode link using VAS CLI (Python 3 standard library only), or click Copy Agent Prompt on VAS for zero-clone SHA-256 verified installation.",
+            ),
+            (
+                "Does heydamir-unslop rewrite my app's features or framework?",
+                "No. It preserves your existing features, content, section order, and stack (React, Tailwind, HTML, or CSS) while upgrading spacing, color contrast, typography, icons, and visual craft.",
+            ),
+            (
+                "What license does heydamir-unslop use?",
+                "It is licensed under CC BY 4.0 by Damir Sokolovsky (@heydamir); VAS preserves upstream attribution and license files in the installed skill directory.",
+            ),
+        ),
+    },
+    "superpowers": {
+        "title_en": "Superpowers Skill: TDD & Planning for AI Coding Agents — VAS",
+        "h1_en": "Superpowers Skill: Disciplined Software Engineering for Coding Agents",
+        "desc_en": "Install Jesse Vincent's MIT-licensed Superpowers skill (obra/superpowers) without NPX for Claude Code, Cursor, Codex, and Antigravity. Chains brainstorming, planning, TDD, debugging, and verification.",
+        "what_it_changes": (
+            "<p><strong>Superpowers</strong> (by Jesse Vincent, <code>obra/superpowers</code>, MIT) shifts AI coding agents from impulsive vibe coding into a repeatable 7-stage engineering workflow by orchestrating 14 composable skills across intent design, implementation planning, test-driven development, systematic debugging, and evidence-based verification.</p>"
+            "<ul>"
+            "<li><strong>7-stage engineering lifecycle:</strong> Brainstorming → Writing Plans → Execution &amp; TDD (Red-Green-Refactor) → Subagent-Driven Development → 4-Phase Systematic Debugging → Verification Before Completion → Finishing Development Branch.</li>"
+            "<li><strong>Hard quality gates:</strong> Requires a failing test before implementation code and verified command output before claiming any task is complete.</li>"
+            "<li><strong>Composable install:</strong> Install the master <code>superpowers</code> orchestrator alongside foundational skills (<code>brainstorming</code>, <code>test-driven-development</code>, <code>systematic-debugging</code>, <code>verification-before-completion</code>) in one zero-NPX command.</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use the superpowers skill to take this feature request through brainstorming, a granular implementation plan, and strict TDD before touching production files.",
+            "Apply the superpowers systematic-debugging and verification-before-completion workflow to isolate this failing test with root-cause evidence rather than guesswork.",
+        ),
+        "related_skills": (
+            ("systematic-debugging", "systematic-debugging (4-phase root cause analysis)"),
+            ("code-review", "code-review (structured PR and diff review checklists)"),
+            ("webapp-testing", "webapp-testing (automated browser and E2E verification)"),
+            ("skillevaluator", "skillevaluator (evaluate agent skill quality and impact)"),
+        ),
+        "related_blog": ("phuong-phap-luan-superpowers-cho-ai-coding-agent", "Superpowers Methodology for AI Coding Agents (Guide)"),
+        "faqs": (
+            (
+                "How do I install the Superpowers skill for Claude Code, Codex, Cursor, or Antigravity without NPX?",
+                "Run ./vas install superpowers --target <agent> --mode link (or install the full core bundle with ./vas install superpowers using-superpowers brainstorming test-driven-development systematic-debugging --target workspace --mode link), or use Copy Agent Prompt on VAS for zero-clone setup.",
+            ),
+            (
+                "What makes Superpowers different from a single coding prompt?",
+                "Superpowers orchestrates 14 specialized skills that enforce spec clarification before coding, failing tests before implementation (TDD), 4-phase root-cause debugging, and verified test logs before completion.",
+            ),
+            (
+                "Is Superpowers on VAS free and open-source?",
+                "Yes. Superpowers is MIT-licensed (obra/superpowers by Jesse Vincent) and available free on VAS with SHA-256 manifest verification and zero paywall.",
+            ),
+        ),
+    },
+}
+
+
+def _render_skill_7agent_install_html(sid):
+    rows = "".join(
+        f'<tr><td><strong>{escape(label)}</strong></td><td><code>{escape(folder)}/{escape(sid)}/SKILL.md</code></td>'
+        f'<td><code>./vas install {escape(sid)} --target {escape(target)} --mode link</code></td></tr>'
+        for label, target, folder in SKILL_AGENT_TARGETS
+    )
+    return (
+        '<h2>Zero-NPX installation across 7 AI coding agents</h2>'
+        '<p>Install with the Python 3 VAS CLI (<code>./vas</code>, zero Node/NPX dependencies) or click <strong>Copy Agent Prompt</strong> in the sidebar to let your agent fetch and SHA-256 verify the skill without cloning the repository.</p>'
+        '<div class="guide-table-wrap"><table><thead><tr><th>AI Coding Agent</th><th>Target Path</th><th>CLI Install Command</th></tr></thead>'
+        f'<tbody>{rows}</tbody></table></div>'
+    )
+
+
 FLAGSHIP_SKILL_IDS = (
+    "frontend-design", "taste-design", "unslop", "heydamir-unslop", "superpowers",
     "refactoring-ui", "logo-design", "apple-design", "make-interfaces-feel-better",
     "diagram-design", "skillshare", "ai-search", "ads-incrementality-check",
-    "frontend-design", "senior-frontend", "webapp-testing", "code-review",
+    "senior-frontend", "webapp-testing", "code-review",
     "systematic-debugging", "pdf", "docx", "pptx", "xlsx",
     "motion-prompt", "claude-awesome-video-creation", "video-shotcraft", "watch",
     "skillevaluator", "generate-design", "shadcn-ui", "extract-design-md",
@@ -1753,17 +1972,19 @@ def generate_seo_pages(root, output, manifests, analytics):
         manifest = manifests[sid]
         route = f"skill/{sid}/"
         skill_routes.append(route)
+        deep_guide = SKILL_DEEP_GUIDES.get(sid)
         cat = skill.get("category", "general")
         author = skill.get("author") or "VAS Community"
         lic = skill.get("license") or "See bundled LICENSE"
         desc_raw = skill.get("description") or f"Agent skill {sid} runbook and workflow for AI coding agents."
-        desc_seo = _clip(desc_raw, 152)
+        desc_seo = _clip(deep_guide["desc_en"], 158) if deep_guide else _clip(desc_raw, 152)
         headings, intro = _skill_headings_and_intro(root / skill["path"] / "SKILL.md")
         file_count = len(manifest.get("files", []))
         matched_hubs = skill_to_hubs.get(sid) or []
         og_path = matched_hubs[0]["og"] if matched_hubs and (output / matched_hubs[0]["og"]).is_file() else default_og
-        title_vi = _clip(f"{sid} — AI Agent Skill ({cat}) — VAS", 64)
-        title_en = _clip(f"{sid} — AI Agent Skill ({cat}) — VAS", 64)
+        title_en = deep_guide["title_en"] if deep_guide else _clip(f"{sid} — AI Agent Skill ({cat}) — VAS", 64)
+        title_vi = title_en
+        h1_text = deep_guide["h1_en"] if deep_guide else sid
 
         headings_html = ""
         if headings:
@@ -1786,23 +2007,72 @@ def generate_seo_pages(root, output, manifests, analytics):
                 f'<div class="guide-related-links">{hlinks}</div></section>'
             )
 
+        deep_sections_html = ""
+        faq_section_html = ""
+        faq_schema = None
+        if deep_guide:
+            prompts_lis = "".join(f"<li><code>{escape(p)}</code></li>" for p in deep_guide["prompts"])
+            rel_links = []
+            for rsid, rlabel in deep_guide.get("related_skills", ()):
+                if rsid in flagship_set:
+                    rel_links.append(f'<a href="../{quote(rsid, safe="")}/">{escape(rlabel)} →</a>')
+            if deep_guide.get("related_blog"):
+                bslug, blabel = deep_guide["related_blog"]
+                rel_links.append(f'<a href="../../en/blog/{quote(bslug, safe="")}/" data-guide-link>{escape(blabel)} →</a>')
+            rel_skills_html = (
+                f'<h2>Related skills &amp; guides</h2><div class="guide-related-links">{"".join(rel_links)}</div>'
+                if rel_links else ""
+            )
+            deep_sections_html = (
+                f'<h2>What this skill changes in real output</h2>{deep_guide["what_it_changes"]}'
+                f'{_render_skill_7agent_install_html(sid)}'
+                f'<h2>Starter prompt examples</h2><ul>{prompts_lis}</ul>'
+                f'{rel_skills_html}'
+            )
+            faq_items = "".join(
+                f'<details class="guide-faq"><summary>{escape(q)}</summary><p>{escape(a)}</p></details>'
+                for q, a in deep_guide["faqs"]
+            )
+            faq_section_html = (
+                '<section class="guide-related"><h2>Frequently Asked Questions</h2>'
+                f'<div class="guide-faq-list">{faq_items}</div></section>'
+            )
+            faq_schema = {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": q,
+                        "acceptedAnswer": {"@type": "Answer", "text": a},
+                    }
+                    for q, a in deep_guide["faqs"]
+                ],
+            }
+
         open_url = f"../../?lang=en&amp;skill={quote(sid, safe='')}&amp;agent=codex"
         vi_library_url = f"../../?lang=vi&skill={quote(sid, safe='')}&agent=codex"
         manifest_url = f"../../install-manifests/{quote(sid, safe='')}.json"
+        install_block_html = (
+            ""
+            if deep_guide else
+            f'<h2><span data-language="vi">Cài đặt nhanh bằng VAS CLI (Zero NPX)</span><span data-language="en" hidden>Quick install via VAS CLI (Zero NPX)</span></h2>'
+            f'<pre><code># Claude Code\n./vas install {escape(sid)} --target claude --mode link\n\n# Cursor\n./vas install {escape(sid)} --target cursor --mode link\n\n# OpenAI Codex / Google Antigravity\n./vas install {escape(sid)} --target antigravity --mode link</code></pre>'
+        )
         body_html = (
             f'<nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../?lang=en" data-home>VAS</a><span>/</span>'
             f'<a href="../../en/hub/" data-guide-link><span data-language="vi">Chuyên đề</span><span data-language="en" hidden>Topic Hubs</span></a><span>/</span>'
             f'<span>{escape(sid)}</span></nav>'
             f'<header class="guide-heading"><p class="guide-eyebrow">{escape(cat)} · {escape(lic)} · {file_count} files</p>'
-            f'<h1>{escape(sid)}</h1>'
+            f'<h1>{escape(h1_text)}</h1>'
             f'<p class="guide-byline"><span data-language="vi">Tác giả / Nguồn: {escape(author)} · Chuẩn SKILL.md cho Claude Code, Cursor, Codex, Antigravity</span>'
-            f'<span data-language="en" hidden>Author / Source: {escape(author)} · Standard SKILL.md for Claude Code, Cursor, Codex &amp; Antigravity</span></p></header>'
+            f'<span data-language="en" hidden>Author / Source: {escape(author)} · Standard SKILL.md for Claude Code, Cursor, Codex, Antigravity, Windsurf, Cline &amp; Copilot CLI</span></p></header>'
             f'<div class="guide-layout"><article class="guide-prose">'
             f'<p class="guide-lead">{escape(desc_raw)}</p>'
             + (f'<p>{escape(intro)}</p>' if intro and intro not in desc_raw else "")
+            + f'{deep_sections_html}'
             + f'{headings_html}'
-            f'<h2><span data-language="vi">Cài đặt nhanh bằng VAS CLI (Zero NPX)</span><span data-language="en" hidden>Quick install via VAS CLI (Zero NPX)</span></h2>'
-            f'<pre><code># Claude Code\n./vas install {escape(sid)} --target claude --mode link\n\n# Cursor\n./vas install {escape(sid)} --target cursor --mode link\n\n# OpenAI Codex / Google Antigravity\n./vas install {escape(sid)} --target antigravity --mode link</code></pre>'
+            + f'{install_block_html}'
             f'<p><span data-language="vi">Muốn cài không cần clone repo? Mở runbook trực tiếp trên thư viện VAS để bấm <strong>Copy Agent Prompt</strong> (tự động kiểm tra SHA-256 theo <a href="{manifest_url}">install manifest</a>).</span>'
             f'<span data-language="en" hidden>Prefer zero-clone install? Open the live runbook in the VAS library and click <strong>Copy Agent Prompt</strong> (verified via SHA-256 against the <a href="{manifest_url}">install manifest</a>).</span></p>'
             f'</article>'
@@ -1812,6 +2082,7 @@ def generate_seo_pages(root, output, manifests, analytics):
             f'<span data-language="en" hidden>Category: <strong>{escape(cat)}</strong><br>License: <strong>{escape(lic)}</strong><br>Payload: <strong>{file_count} files</strong></span></p>'
             f'<a class="button primary" data-catalog-skill="{escape(sid, quote=True)}" href="{open_url}" rel="nofollow"><span data-language="vi">Mở Runbook &amp; Copy Prompt →</span><span data-language="en" hidden>Open Runbook &amp; Copy Prompt →</span></a>'
             f'<a class="text-link" href="../../skills/{quote(sid, safe="")}/SKILL.md"><span data-language="vi">Xem tệp SKILL.md gốc ↗</span><span data-language="en" hidden>View raw SKILL.md ↗</span></a></aside></div>'
+            f'{faq_section_html}'
             f'{related_hubs_html}'
         )
         json_ld = [
@@ -1837,6 +2108,8 @@ def generate_seo_pages(root, output, manifests, analytics):
                 ],
             },
         ]
+        if faq_schema:
+            json_ld.append(faq_schema)
         sp = output / "skill" / sid / "index.html"
         sp.parent.mkdir(parents=True, exist_ok=True)
         sp.write_text(_seo_page_shell(

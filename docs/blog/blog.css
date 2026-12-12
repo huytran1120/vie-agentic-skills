@@ -112,3 +112,8 @@
   .guide-header .guide-nav a { font-size: 12px; min-height: 40px; }
   .guide-header .brand-short { display: inline; }
 }
+.guide-table-wrap { overflow-x: auto; max-width: 100%; margin: 20px 0 28px; -webkit-overflow-scrolling: touch; }
+.guide-table-wrap table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+.guide-table-wrap th, .guide-table-wrap td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.guide-table-wrap th { font-weight: 600; white-space: nowrap; }
+.guide-table-wrap td code { white-space: nowrap; font-size: 12.5px; }

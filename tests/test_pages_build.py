@@ -636,6 +636,22 @@ class PagesBuildTests(unittest.TestCase):
             self.assertIn('"SoftwareSourceCode"', content)
             self.assertIn(f"./vas install {sid}", content)
             self.assertRegex(content, r'<a[^>]*data-catalog-skill="[^"]*"[^>]*rel="[^"]*nofollow')
+        # 3b. Priority deep-guide skill pages: English-only, 7-agent zero-NPX table, FAQPage + SoftwareSourceCode
+        for sid in ("frontend-design", "taste-design", "unslop", "heydamir-unslop", "superpowers"):
+            page = output / "skill" / sid / "index.html"
+            self.assertTrue(page.is_file(), f"Missing priority skill page: {sid}")
+            content = page.read_text(encoding="utf-8")
+            self.assertIn(f'rel="canonical" href="https://vie-agentic-skills.vercel.app/skill/{sid}/"', content)
+            self.assertIn('<html lang="en"', content)
+            self.assertIn('data-single-lang="en"', content)
+            self.assertNotIn('data-language="vi"', content)
+            self.assertNotIn("npx ", content)
+            self.assertIn('"SoftwareSourceCode"', content)
+            self.assertIn('"FAQPage"', content)
+            self.assertIn('"BreadcrumbList"', content)
+            self.assertIn("Copy Agent Prompt", content)
+            for target in ("claude", "cursor", "codex", "antigravity", "windsurf", "cline", "copilot"):
+                self.assertIn(f"./vas install {sid} --target {target} --mode link", content)
         # 4. AEO llms.txt & enriched sitemap.xml
         llms = (output / "llms.txt").read_text(encoding="utf-8")
         self.assertIn("# Vie Agentic Skill (VAS)", llms)
