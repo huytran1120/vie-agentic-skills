@@ -21,7 +21,7 @@ class AppleDesignSkillsTests(unittest.TestCase):
         self.assertEqual(skill["source_repo"], "https://github.com/dickwu/apple-design-skill")
         self.assertTrue((ROOT / skill["path"] / "SKILL.md").is_file())
         self.assertTrue((ROOT / skill["path"] / "references/hig").is_dir())
-        self.assertEqual(len(self.index), 5782)
+        self.assertEqual(len(self.index), 5783)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # Vie Agentic Skill (VAS) - Catalog
 
-Tổng hợp **5,782** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
+Tổng hợp **5,783** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
 
 | Danh mục | Số lượng | Lệnh cài đặt nhanh |
 | :--- | :---: | :--- |
@@ -67,7 +67,7 @@ Tổng hợp **5,782** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **frontend** | 51 skills | `./vas install --category frontend --target codex` |
 | **fullstack** | 1 skills | `./vas install --category fullstack --target codex` |
 | **game-development** | 748 skills | `./vas install --category game-development --target codex` |
-| **general** | 129 skills | `./vas install --category general --target codex` |
+| **general** | 130 skills | `./vas install --category general --target codex` |
 | **granular-workflow-bundle** | 16 skills | `./vas install --category granular-workflow-bundle --target codex` |
 | **graphics-processing** | 38 skills | `./vas install --category graphics-processing --target codex` |
 | **growth** | 3 skills | `./vas install --category growth --target codex` |
@@ -3917,7 +3917,7 @@ Tổng hợp **5,782** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `write-like-meng-on-x` | `safe` | Write, rewrite, review, or continuously refine X/Twitter posts in Meng To's c... |
 | `x-bookmark-quote-posts` | `safe` | Check a user's latest X/Twitter bookmarks and turn recent saved posts into so... |
 
-### GENERAL (129 skills)
+### GENERAL (130 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -4028,6 +4028,7 @@ Tổng hợp **5,782** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `remotion-studio` | `safe` | Preview a Remotion video |
 | `remotion-to-hyperframes` | `safe` | Bring existing video code or footage into HyperFrames and verify it frame by ... |
 | `remotion-upgrade` | `safe` | Upgrade Remotion, and related packages |
+| `research-slides` | `safe` | Build, revise, or review research presentation decks (.pptx) — journal clubs ... |
 | `retrieving-developer-knowledge` | `safe` | Searches, retrieves, and synthesizes official Google developer documentation ... |
 | `reviews` | `safe` | Finds where a local business's Google reviews stall against the top 3 in the ... |
 | `safe-package-add` | `safe` | Check a package name before adding or installing it, so a coding agent never ... |

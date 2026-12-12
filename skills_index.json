@@ -77929,6 +77929,16 @@
     "author": "davidondrej"
   },
   {
+    "id": "research-slides",
+    "canonical_id": "research-slides",
+    "name": "research-slides",
+    "path": "skills/research-slides",
+    "description": "Build, revise, or review research presentation decks (.pptx) — journal clubs on a scientific paper and research-progress talks — in a clean, sparse academic style. Covers deck architecture, a pptxgenjs theme with native PowerPoint equations, a reproducible build (pptxgenjs → OMML → LibreOffice), density and visual QA tools, and safe revision of decks that have already been edited by hand in PowerPoint. Use when asked for slides, a deck, a journal club, a lab-meeting or seminar presentation, or edits to an existing research deck.",
+    "category": "general",
+    "tags": [],
+    "risk": "safe"
+  },
+  {
     "id": "resolve-scripting",
     "canonical_id": "resolve-scripting",
     "name": "resolve-scripting",

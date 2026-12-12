@@ -670,6 +670,12 @@
       "- **[omni-line/skills](https://github.com/omni-line/skills/tree/8658fd821dced81c44527fa10171d5d6eeb2d62a)**: 3 skill(s) (`omniline-connect`, `registry-config-hardening`, `safe-package-add`) imported at revision `8658fd821dced81c44527fa10171d5d6eeb2d62a` under the MIT License.",
       "- Discovered via X.com Skill Radar & Importer; upstream `LICENSE` preserved inside each standalone skill folder.",
       "- Installation via `./vas install` only links or copies static files and writes `.vas-manifest.json`."
+    ],
+    "researchslides": [
+      "- **[Chen-Po/research-slides-skill](https://github.com/Chen-Po/research-slides-skill/tree/3d1ca4d32a0babd505d8f0d7dbedf473179ef65a)**: Academic research presentation & journal-club PowerPoint deck skill (`research-slides`) by Chen-Po at revision `3d1ca4d32a0babd505d8f0d7dbedf473179ef65a` under the MIT License.",
+      "- Covers sparse academic deck architecture, `pptxgenjs` theme with native PowerPoint OMML equations, reproducible build pipeline (`pptxgenjs` → OMML → LibreOffice), visual/density QA scripts, and safe revision of hand-edited decks.",
+      "- Standalone payload preserves `SKILL.md`, `LICENSE`, `assets/`, `references/`, and `scripts/`.",
+      "- Installation via `./vas install` only links or copies static files and writes `.vas-manifest.json`."
     ]
   }
 }
