@@ -336,15 +336,51 @@ AGENT_HUB_DEEP_GUIDES = {
         "setup_title_en": "Google Antigravity .agents/skills Layout & Universal Compatibility",
         "setup_body_vi": (
             "<p><strong>Google Antigravity</strong> đọc chuẩn mở <code>agentskills.io</code> tại <code>.agents/skills/</code> (theo từng workspace) và <code>~/.gemini/antigravity/skills/</code> (toàn cục). Vì <code>.agents/skills/</code> là thư mục chuẩn dùng chung, một lần cài duy nhất tương thích ngay cả với OpenCode, Roo Code và OpenAI Codex.</p>"
-            "<ul><li><strong>Cài vào workspace hiện tại:</strong> <code>./vas install ai-agents-architect --target antigravity --mode link</code></li>"
-            "<li><strong>Cài toàn cục cho mọi workspace:</strong> <code>./vas install ai-agents-architect --target antigravity --global --mode link</code></li>"
+            "<ul><li><strong>Cài vào workspace hiện tại:</strong> <code>./vas install superpowers --target antigravity --mode link</code></li>"
+            "<li><strong>Cài toàn cục cho mọi workspace:</strong> <code>./vas install superpowers --target antigravity --global --mode link</code></li>"
             "<li><strong>Prompt mẫu trong Antigravity:</strong> <em>\"Use the webapp-testing skill to verify desktop and mobile layouts, keyboard navigation, and console errors on localhost.\"</em></li></ul>"
+            "<h3>15 skill nên cài đầu tiên cho Google Antigravity</h3>"
+            "<div class=\"guide-table-wrap\"><table><thead><tr><th>Nhóm việc</th><th>Skill</th><th>Khi nào nên dùng</th></tr></thead><tbody>"
+            "<tr><td>Kỷ luật lập trình</td><td><a href=\"../../skill/superpowers/\">superpowers</a></td><td>Điều phối đủ vòng đời brainstorming, lập kế hoạch, TDD và xác minh</td></tr>"
+            "<tr><td>Kỷ luật lập trình</td><td><a href=\"../../skill/code-review/\">code-review</a></td><td>Review git diff theo 2 trục chuẩn code và yêu cầu spec</td></tr>"
+            "<tr><td>Kỷ luật lập trình</td><td><a href=\"../../skill/systematic-debugging/\">systematic-debugging</a></td><td>Khoanh vùng nguyên nhân gốc theo 4 pha trước khi sửa lỗi</td></tr>"
+            "<tr><td>Frontend &amp; UI/UX</td><td><a href=\"../../skill/frontend-design/\">frontend-design</a></td><td>Thiết kế giao diện mới có bản sắc, tránh mẫu AI rập khuôn</td></tr>"
+            "<tr><td>Frontend &amp; UI/UX</td><td><a href=\"../../skill/impeccable/\">impeccable</a></td><td>Audit, tinh chỉnh phân cấp, màu sắc, motion và a11y cho UI</td></tr>"
+            "<tr><td>Frontend &amp; UI/UX</td><td><a href=\"../../skill/refactoring-ui/\">refactoring-ui</a></td><td>Chẩn đoán và nâng cấp layout, khoảng cách và typography</td></tr>"
+            "<tr><td>Frontend &amp; UI/UX</td><td><a href=\"../../skill/taste-design/\">taste-design</a></td><td>Sinh tệp DESIGN.md chuẩn mực cho Google Stitch và agent</td></tr>"
+            "<tr><td>Frontend &amp; UI/UX</td><td><a href=\"../../skill/heydamir-unslop/\">heydamir-unslop</a></td><td>Chỉnh sửa giao diện vibecoded trong 9 lượt redline có thứ tự</td></tr>"
+            "<tr><td>Kiểm thử &amp; QA</td><td><a href=\"../../skill/webapp-testing/\">webapp-testing</a></td><td>Kiểm thử ứng dụng web cục bộ bằng Playwright và chụp ảnh kiểm chứng</td></tr>"
+            "<tr><td>Kiểm thử &amp; QA</td><td><a href=\"../../skill/skillevaluator/\">skillevaluator</a></td><td>Chấm điểm chất lượng SKILL.md và chạy benchmark với NVIDIA SkillEvaluator</td></tr>"
+            "<tr><td>DevOps &amp; Dữ liệu</td><td><a href=\"../../skill/docker-expert/\">docker-expert</a></td><td>Đóng gói container multi-stage và kiểm tra bảo mật Docker</td></tr>"
+            "<tr><td>DevOps &amp; Dữ liệu</td><td><a href=\"../../skill/bigquery-sql/\">bigquery-sql</a></td><td>Tối ưu truy vấn và chi phí quét dữ liệu trên Google BigQuery</td></tr>"
+            "<tr><td>Video &amp; Motion</td><td><a href=\"../../skill/motion-prompt/\">motion-prompt</a></td><td>Chọn nhanh 192 hiệu ứng Canvas 2D cho web và video</td></tr>"
+            "<tr><td>Video &amp; Motion</td><td><a href=\"../../skill/remotion-create/\">remotion-create</a></td><td>Khởi tạo và dựng video bằng React + Remotion</td></tr>"
+            "<tr><td>Viết &amp; Đồng bộ</td><td><a href=\"../../skill/unslop/\">unslop</a></td><td>Lọc văn phong AI tự động qua CLI trong đường ống xuất bản</td></tr>"
+            "</tbody></table></div>"
         ),
         "setup_body_en": (
             "<p><strong>Google Antigravity</strong> natively discovers Open Agent Skills (<code>agentskills.io</code>) from workspace-level <code>.agents/skills/</code> and global <code>~/.gemini/antigravity/skills/</code>. Because <code>.agents/skills/</code> is the universal standard directory, one install also works across OpenCode, Roo Code, and Codex.</p>"
-            "<ul><li><strong>Workspace install:</strong> <code>./vas install ai-agents-architect --target antigravity --mode link</code></li>"
-            "<li><strong>Global user install:</strong> <code>./vas install ai-agents-architect --target antigravity --global --mode link</code></li>"
+            "<ul><li><strong>Workspace install:</strong> <code>./vas install superpowers --target antigravity --mode link</code></li>"
+            "<li><strong>Global user install:</strong> <code>./vas install superpowers --target antigravity --global --mode link</code></li>"
             "<li><strong>Starter prompt in Antigravity:</strong> <em>\"Use the webapp-testing skill to verify desktop and mobile layouts, keyboard navigation, and console errors on localhost.\"</em></li></ul>"
+            "<h3>15 Antigravity Skills to Install First</h3>"
+            "<div class=\"guide-table-wrap\"><table><thead><tr><th>Workflow</th><th>Skill</th><th>When to use</th></tr></thead><tbody>"
+            "<tr><td>Coding discipline</td><td><a href=\"../../../skill/superpowers/\">superpowers</a></td><td>Chain brainstorming, planning, TDD, debugging, and verification</td></tr>"
+            "<tr><td>Coding discipline</td><td><a href=\"../../../skill/code-review/\">code-review</a></td><td>Audit diffs along documented coding standards and originating spec</td></tr>"
+            "<tr><td>Coding discipline</td><td><a href=\"../../../skill/systematic-debugging/\">systematic-debugging</a></td><td>Run 4-phase root-cause isolation before proposing fixes</td></tr>"
+            "<tr><td>Frontend &amp; UI/UX</td><td><a href=\"../../../skill/frontend-design/\">frontend-design</a></td><td>Build distinctive interfaces with a two-pass plan-and-critique flow</td></tr>"
+            "<tr><td>Frontend &amp; UI/UX</td><td><a href=\"../../../skill/impeccable/\">impeccable</a></td><td>Design, audit, polish, simplify, harden, and animate product UI</td></tr>"
+            "<tr><td>Frontend &amp; UI/UX</td><td><a href=\"../../../skill/refactoring-ui/\">refactoring-ui</a></td><td>Fix spacing, visual hierarchy, color weight, and typography</td></tr>"
+            "<tr><td>Frontend &amp; UI/UX</td><td><a href=\"../../../skill/taste-design/\">taste-design</a></td><td>Generate anti-generic DESIGN.md rules for Stitch and coding agents</td></tr>"
+            "<tr><td>Frontend &amp; UI/UX</td><td><a href=\"../../../skill/heydamir-unslop/\">heydamir-unslop</a></td><td>Clean up vibecoded AI-looking UI across 9 ordered redline passes</td></tr>"
+            "<tr><td>Testing &amp; QA</td><td><a href=\"../../../skill/webapp-testing/\">webapp-testing</a></td><td>Verify local web apps with Playwright screenshots and console logs</td></tr>"
+            "<tr><td>Testing &amp; QA</td><td><a href=\"../../../skill/skillevaluator/\">skillevaluator</a></td><td>Score SKILL.md quality and run benchmarks with NVIDIA SkillEvaluator</td></tr>"
+            "<tr><td>DevOps &amp; Data</td><td><a href=\"../../../skill/docker-expert/\">docker-expert</a></td><td>Harden Dockerfiles, multi-stage builds, and container runtime configs</td></tr>"
+            "<tr><td>DevOps &amp; Data</td><td><a href=\"../../../skill/bigquery-sql/\">bigquery-sql</a></td><td>Optimize BigQuery SQL queries, partitioning, and scan costs</td></tr>"
+            "<tr><td>Video &amp; Motion</td><td><a href=\"../../../skill/motion-prompt/\">motion-prompt</a></td><td>Pick from 192 named Canvas 2D motion, transition, and UI effects</td></tr>"
+            "<tr><td>Video &amp; Motion</td><td><a href=\"../../../skill/remotion-create/\">remotion-create</a></td><td>Scaffold and render programmatic React videos in Remotion</td></tr>"
+            "<tr><td>Writing &amp; CI</td><td><a href=\"../../../skill/unslop/\">unslop</a></td><td>Strip AI writing tells deterministically via CLI in pre-commit/CI</td></tr>"
+            "</tbody></table></div>"
         ),
         "faqs": (
             (
@@ -604,6 +640,272 @@ SKILL_DEEP_GUIDES = {
             (
                 "Is Superpowers on VAS free and open-source?",
                 "Yes. Superpowers is MIT-licensed (obra/superpowers by Jesse Vincent) and available free on VAS with SHA-256 manifest verification and zero paywall.",
+            ),
+        ),
+    },
+    "impeccable": {
+        "title_en": "Impeccable Skill: Frontend UI Critique & Polish — VAS",
+        "h1_en": "Impeccable Skill: Design, Critique, Polish, and Harden Product UI",
+        "desc_en": "Install the impeccable SKILL.md without NPX for Claude Code, Cursor, Codex, and Antigravity. Covers UX hierarchy, typography, color, motion, accessibility, responsive edge cases, and DESIGN.md.",
+        "what_it_changes": (
+            "<p><strong>impeccable</strong> gives coding agents a structured design-engineering workflow for building, critiquing, simplifying, hardening, and animating web and mobile product interfaces—from landing pages and dashboards to forms, onboarding, and empty states.</p>"
+            "<ul>"
+            "<li><strong>Full lifecycle modes:</strong> Supports greenfield design, UX critique, visual polish, simplification of loud screens, boldening bland screens, and accessibility/edge-case hardening.</li>"
+            "<li><strong>Design-system continuity:</strong> Reads or establishes <code>DESIGN.md</code> tokens so typography, spacing, contrast, and interaction states stay consistent across components.</li>"
+            "<li><strong>Responsive &amp; accessible by default:</strong> Checks keyboard navigation, focus states, tap targets, and reduced-motion preferences alongside visual craft.</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use the impeccable skill to critique our checkout form for hierarchy, error states, keyboard focus, and mobile tap targets, then apply the highest-impact fixes.",
+            "Apply impeccable to document our existing UI palette, spacing, and typography tokens into DESIGN.md and polish the empty state on the dashboard.",
+        ),
+        "related_skills": (
+            ("frontend-design", "frontend-design (two-pass UI direction from scratch)"),
+            ("refactoring-ui", "refactoring-ui (Twelve Laws UI diagnostic rulebook)"),
+            ("heydamir-unslop", "heydamir-unslop (9-pass redline cleanup for vibecoded UI)"),
+            ("taste-design", "taste-design (anti-generic DESIGN.md rules for Stitch)"),
+        ),
+        "related_blog": ("top-ai-agent-skills-cho-thiet-ke-ui-ux-chuyen-nghiep", "Top AI Agent Skills for Professional UI/UX Design"),
+        "faqs": (
+            (
+                "How do I install the impeccable skill without NPX?",
+                "Run ./vas install impeccable --target <agent> --mode link using the Python 3 VAS CLI, or click Copy Agent Prompt on VAS for zero-clone SHA-256 verified installation.",
+            ),
+            (
+                "When should I choose impeccable over frontend-design?",
+                "Use impeccable when you need an all-in-one product UI suite covering critique, polish, simplification, accessibility hardening, and DESIGN.md documentation; use frontend-design for a focused two-pass aesthetic direction on a new brief.",
+            ),
+            (
+                "Does impeccable work on native mobile screens as well as web UI?",
+                "Yes. It covers websites, landing pages, SaaS dashboards, component libraries, and native iOS or Android interface screens.",
+            ),
+        ),
+    },
+    "refactoring-ui": {
+        "title_en": "Refactoring UI Skill: Diagnostic Web UI Rulebook — VAS",
+        "h1_en": "Refactoring UI Skill: Hierarchy, Spacing, and Color Diagnostics",
+        "desc_en": "Install the refactoring-ui SKILL.md without NPX for Claude Code, Cursor, Codex, and Antigravity. Applies the Twelve Laws and structured Tokens, Build, and Refine workflows to web UI.",
+        "what_it_changes": (
+            "<p>Distilled from <em>Refactoring UI</em> by Adam Wathan and Steve Schoger, <strong>refactoring-ui</strong> acts as a diagnostic rulebook that detects why a screen looks amateurish before changing a single CSS property, then routes work through Tokens, Build, or Refine workflows.</p>"
+            "<ul>"
+            "<li><strong>Detect before you decide (Step 0):</strong> Audits visual hierarchy, contrast, spacing scale, and font weights instead of making random cosmetic tweaks.</li>"
+            "<li><strong>The Twelve Laws:</strong> Enforces practical rules such as de-emphasizing secondary labels, limiting border/shadow noise, and using spacing to communicate grouping.</li>"
+            "<li><strong>Three targeted workflows:</strong> Workflow A (design tokens), Workflow B (new component/page build), and Workflow C (refining existing UI).</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use the refactoring-ui skill in Workflow C (Refine) to audit our pricing table hierarchy, button weight, and spacing rhythm, listing exact CSS changes.",
+            "Apply refactoring-ui Workflow A (Tokens) to define a clean neutral ramp, semantic colors, and modular spacing scale for our React dashboard.",
+        ),
+        "related_skills": (
+            ("impeccable", "impeccable (full UX critique, polish, and a11y hardening)"),
+            ("frontend-design", "frontend-design (distinctive visual identity from a brief)"),
+            ("heydamir-unslop", "heydamir-unslop (9-pass cleanup for AI-looking screens)"),
+            ("apple-design", "apple-design (Apple HIG standards for iOS/macOS)"),
+        ),
+        "related_blog": ("top-ai-agent-skills-cho-thiet-ke-ui-ux-chuyen-nghiep", "Top AI Agent Skills for Professional UI/UX Design"),
+        "faqs": (
+            (
+                "How do I install refactoring-ui for Claude Code, Cursor, Codex, or Antigravity?",
+                "Run ./vas install refactoring-ui --target <agent> --mode link with the Python 3 VAS CLI (zero NPX), or use Copy Agent Prompt on VAS for zero-clone SHA-256 verified setup.",
+            ),
+            (
+                "Does refactoring-ui require Tailwind CSS?",
+                "No. Its diagnostic laws, spacing scales, and hierarchy rules apply equally to plain CSS, CSS Modules, Tailwind, and component libraries.",
+            ),
+            (
+                "What are the three workflows inside refactoring-ui?",
+                "Workflow A defines design tokens, Workflow B guides building new pages or components, and Workflow C diagnoses and refines existing screens that feel off.",
+            ),
+        ),
+    },
+    "webapp-testing": {
+        "title_en": "Webapp Testing Skill: Playwright Verification for Agents — VAS",
+        "h1_en": "Webapp Testing Skill: Local Playwright E2E and Visual Checks",
+        "desc_en": "Install the webapp-testing SKILL.md without NPX for Claude Code, Cursor, Codex, and Antigravity. Uses Playwright reconnaissance-then-action patterns, server lifecycle helpers, and screenshot verification.",
+        "what_it_changes": (
+            "<p><strong>webapp-testing</strong> equips AI coding agents with a deterministic Playwright toolkit for testing local web apps, inspecting rendered DOM state, capturing screenshots, and surfacing browser console errors without flaky guessing.</p>"
+            "<ul>"
+            "<li><strong>Reconnaissance-then-action pattern:</strong> Inspects live rendered selectors and page state before writing assertions so tests match the real UI.</li>"
+            "<li><strong>Managed local servers:</strong> Includes the bundled <code>with_server.py</code> helper to start local dev servers cleanly, run Playwright checks, and tear processes down automatically.</li>"
+            "<li><strong>Visual &amp; log evidence:</strong> Captures desktop/mobile screenshots and console/network errors so regressions are verified rather than assumed fixed.</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use the webapp-testing skill to start our local app via with_server.py, verify login and navigation flows in Playwright, and report any console errors or layout overflows.",
+            "Apply webapp-testing to write a focused Playwright regression check for our search filter and capture desktop and 390px mobile screenshots.",
+        ),
+        "related_skills": (
+            ("superpowers", "superpowers (TDD, debugging, and verification-before-completion)"),
+            ("systematic-debugging", "systematic-debugging (4-phase root cause isolation)"),
+            ("code-review", "code-review (standards and spec diff review)"),
+            ("skillevaluator", "skillevaluator (evaluate and benchmark agent skills)"),
+        ),
+        "related_blog": ("kiem-thu-web-voi-playwright", "Web Testing with Playwright and AI Agents"),
+        "faqs": (
+            (
+                "How do I install webapp-testing without NPX?",
+                "Run ./vas install webapp-testing --target <agent> --mode link using the Python 3 VAS CLI, or click Copy Agent Prompt on VAS for zero-clone SHA-256 verified installation.",
+            ),
+            (
+                "Why does webapp-testing include with_server.py?",
+                "with_server.py starts one or more local servers, waits until their ports accept requests, executes your Playwright test script, and guarantees clean process shutdown afterward.",
+            ),
+            (
+                "What is the reconnaissance-then-action pattern?",
+                "The agent first inspects rendered DOM elements, ARIA roles, and console output on the running page before writing clicks or assertions, avoiding brittle invented selectors.",
+            ),
+        ),
+    },
+    "code-review": {
+        "title_en": "Code Review Skill: Standards & Spec PR Audits (Zero NPX) — VAS",
+        "h1_en": "Code Review Skill: Two-Axis Diff Review by Matt Pocock",
+        "desc_en": "Install Matt Pocock's MIT-licensed code-review SKILL.md without NPX for Claude Code, Cursor, Codex, and Antigravity. Audits diffs along both repo standards and originating spec.",
+        "what_it_changes": (
+            "<p>Authored by Matt Pocock (MIT), <strong>code-review</strong> structures pull-request and branch reviews along two explicit axes—<strong>Standards</strong> (does the code follow documented repository rules?) and <strong>Spec</strong> (does it actually satisfy the originating issue or specification?)—so agents catch real bugs instead of nitpicking style.</p>"
+            "<ul>"
+            "<li><strong>Fixed-point diff scope:</strong> Reviews changes cleanly since a commit, branch, tag, or merge-base with exact file and line citations.</li>"
+            "<li><strong>Two-axis accountability:</strong> Separates code-quality/standards violations from missing edge cases or spec drift.</li>"
+            "<li><strong>Actionable verdicts:</strong> Prioritizes regressions, security issues, and missing tests over subjective formatting comments.</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use the code-review skill to review all changes since origin/main against our AGENTS.md standards and the feature spec, listing blocking issues first.",
+            "Run code-review on the last 3 commits and flag any silent error handling, missing edge-case tests, or API contract drift.",
+        ),
+        "related_skills": (
+            ("superpowers", "superpowers (complete TDD and planning lifecycle)"),
+            ("systematic-debugging", "systematic-debugging (4-phase root cause analysis)"),
+            ("webapp-testing", "webapp-testing (Playwright E2E verification)"),
+            ("cloudflare-security-audit", "cloudflare-security-audit (cloud and app security checks)"),
+        ),
+        "related_blog": ("review-pull-request-bang-ai", "AI Pull Request Reviews with Structured Skills"),
+        "faqs": (
+            (
+                "How do I install the code-review skill without NPX?",
+                "Run ./vas install code-review --target <agent> --mode link via the Python 3 VAS CLI, or click Copy Agent Prompt on VAS for zero-clone SHA-256 verified setup.",
+            ),
+            (
+                "What are the two axes in Matt Pocock's code-review skill?",
+                "Axis 1 (Standards) checks adherence to the repository's documented conventions and safety rules; Axis 2 (Spec) verifies that every requirement and edge case from the originating issue is actually met.",
+            ),
+            (
+                "Can code-review run on uncommitted local changes?",
+                "Yes. You can point it at your current working diff, a specific commit range, or a branch merge-base before opening a pull request.",
+            ),
+        ),
+    },
+    "skillevaluator": {
+        "title_en": "NVIDIA SkillEvaluator Skill: Benchmark AI Agent Skills — VAS",
+        "h1_en": "NVIDIA SkillEvaluator Skill: Validate and Score SKILL.md Quality",
+        "desc_en": "Install the Apache-2.0 NVIDIA SkillEvaluator SKILL.md without NPX. Validate SKILL.md structure, author evals.json benchmarks, and interpret quality gates across 7 coding agents.",
+        "what_it_changes": (
+            "<p>Built by NVIDIA (Apache-2.0), <strong>skillevaluator</strong> teaches coding agents how to run, configure, and interpret NVIDIA's multi-tier <code>SkillEvaluator</code> framework—measuring both static <code>SKILL.md</code> quality and real task-outcome lift before skills reach production.</p>"
+            "<ul>"
+            "<li><strong>Static &amp; behavioral tiers:</strong> Guides agents through lightweight quality checks, security hygiene, and benchmark evaluation runs via <code>evals.json</code>.</li>"
+            "<li><strong>Clear verdict interpretation:</strong> Explains pass/fail exit codes, rubric breakdowns, and concrete remediation steps when a skill underperforms.</li>"
+            "<li><strong>CI quality gating:</strong> Helps teams gate new or edited agent skills with reproducible evaluation configs before merging.</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use the skillevaluator skill to validate skills/my-skill/SKILL.md, explain any rubric deductions, and draft an evals.json test suite for it.",
+            "Apply skillevaluator to interpret our latest benchmark report and identify which instructions in SKILL.md caused the failed assertions.",
+        ),
+        "related_skills": (
+            ("superpowers", "superpowers (verification-before-completion and skill authoring)"),
+            ("skillshare", "skillshare (sync and share verified skills across agents)"),
+            ("webapp-testing", "webapp-testing (automated browser verification)"),
+            ("code-review", "code-review (two-axis standards and spec review)"),
+        ),
+        "related_blog": ("danh-gia-kiem-thu-agent-skill-skillevaluator", "Evaluating and Testing Agent Skills with NVIDIA SkillEvaluator"),
+        "faqs": (
+            (
+                "How do I install the NVIDIA skillevaluator skill without NPX?",
+                "Run ./vas install skillevaluator --target <agent> --mode link using the Python 3 VAS CLI, or use Copy Agent Prompt on VAS for zero-clone SHA-256 verified installation.",
+            ),
+            (
+                "What does NVIDIA SkillEvaluator check?",
+                "It evaluates SKILL.md structure, clarity, security hygiene, and measurable task-level effectiveness using evals.json test cases and rubric verdicts.",
+            ),
+            (
+                "What license is skillevaluator published under?",
+                "It is open-source under the Apache-2.0 license by Christopher Kevin (NVIDIA), with full upstream attribution preserved in VAS.",
+            ),
+        ),
+    },
+    "motion-prompt": {
+        "title_en": "Motion Prompt Skill: 192 Canvas 2D Visual Effects — VAS",
+        "h1_en": "Motion Prompt Skill: 192 Named Canvas 2D Motion & UI Effects",
+        "desc_en": "Install the MIT-licensed motion-prompt SKILL.md (Zero NPX) by Shohei Ohtaki. Gives AI agents 192 named visual effects (#001-#192) with runnable dependency-free Canvas 2D references.",
+        "what_it_changes": (
+            "<p>Created by Shohei Ohtaki (MIT), <strong>motion-prompt</strong> gives coding and video agents a shared visual vocabulary of <strong>192 numbered effects (#001 to #192)</strong> spanning motion graphics, camera transitions, UI micro-interactions, landing-page effects, and lighting styles—each backed by a runnable, dependency-free Canvas 2D reference.</p>"
+            "<ul>"
+            "<li><strong>Exact effect naming:</strong> Eliminates vague prompts like \"make it dynamic\" by letting you pick numbered effects with deterministic motion curves.</li>"
+            "<li><strong>Zero-dependency Canvas 2D code:</strong> Agents can adapt the bundled reference implementations directly into web pages, interactive demos, or video frames.</li>"
+            "<li><strong>Cross-medium ready:</strong> Works for web landing pages, UI components, still-image look development, and AI video-generation prompts.</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use the motion-prompt skill to recommend 5 subtle hero background effects from the 192-effect catalog that respect prefers-reduced-motion, then implement my pick in vanilla Canvas 2D.",
+            "Apply motion-prompt to translate a kinetic typography transition into a precise video-generation prompt and Canvas 2D preview.",
+        ),
+        "related_skills": (
+            ("remotion-create", "remotion-create (programmatic React video creation)"),
+            ("frontend-design", "frontend-design (restrained, intentional UI motion)"),
+            ("video-shotcraft", "video-shotcraft (product demo and commercial video pacing)"),
+            ("animated-motion-diagram", "animated-motion-diagram (animated technical architecture diagrams)"),
+        ),
+        "related_blog": ("thu-vien-motion-prompt-192-hieu-ung-canvas-2d", "Motion Prompt Library: 192 Canvas 2D Effects for AI Agents"),
+        "faqs": (
+            (
+                "How do I install motion-prompt without NPX?",
+                "Run ./vas install motion-prompt --target <agent> --mode link using the Python 3 VAS CLI, or click Copy Agent Prompt on VAS for zero-clone SHA-256 verified installation.",
+            ),
+            (
+                "Do the 192 motion-prompt effects require external JavaScript libraries?",
+                "No. Each effect includes a runnable, dependency-free Canvas 2D reference implementation that agents can adapt cleanly.",
+            ),
+            (
+                "Can motion-prompt be used for both web UI and video generation?",
+                "Yes. It includes dedicated workflows for web pages/still images as well as structured descriptions for video-generation models.",
+            ),
+        ),
+    },
+    "remotion-create": {
+        "title_en": "Remotion Create Skill: Code-First React Videos — VAS",
+        "h1_en": "Remotion Create Skill: Scaffold and Build React Videos with AI",
+        "desc_en": "Install the remotion-create SKILL.md without NPX for Claude Code, Cursor, Codex, and Antigravity. Guides project scaffolding, live preview, multi-scene timelines, and TailwindCSS styling.",
+        "what_it_changes": (
+            "<p><strong>remotion-create</strong> guides AI coding agents through scaffolding, previewing, and building programmatic React videos with Remotion—structuring multi-scene timelines, TailwindCSS styling, and interactive previews cleanly before final render.</p>"
+            "<ul>"
+            "<li><strong>Preview-first workflow:</strong> Opens the Remotion Studio preview before writing complex scenes so timing, framing, and typography are verified iteratively.</li>"
+            "<li><strong>Clip timelines vs. multi-scene videos:</strong> Routes the architecture cleanly depending on whether you are assembling clips or choreographing animated React compositions.</li>"
+            "<li><strong>Pairs with render &amp; captions:</strong> Composes directly with <code>remotion-render</code> and <code>remotion-captions</code> for end-to-end automated video production.</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use the remotion-create skill to scaffold a 30-second 1080p product launch video with 4 animated scenes and TailwindCSS, opening the preview before refining animations.",
+            "Apply remotion-create to structure a multi-scene technical explainer timeline with synchronized captions and clean scene transitions.",
+        ),
+        "related_skills": (
+            ("remotion-render", "remotion-render (export and render Remotion compositions)"),
+            ("remotion-captions", "remotion-captions (timed captions and subtitles for Remotion)"),
+            ("motion-prompt", "motion-prompt (192 Canvas 2D motion and transition effects)"),
+            ("video-shotcraft", "video-shotcraft (product commercial storyboarding)"),
+        ),
+        "related_blog": ("tao-video-voi-claude-code-remotion", "Create Programmatic Videos with Claude Code and Remotion"),
+        "faqs": (
+            (
+                "How do I install remotion-create across my AI coding agents without NPX?",
+                "Run ./vas install remotion-create --target <agent> --mode link via the Python 3 VAS CLI (or install the full trio with ./vas install remotion-create remotion-render remotion-captions --target antigravity --mode link), or use Copy Agent Prompt on VAS.",
+            ),
+            (
+                "Why does remotion-create open the preview before building scenes?",
+                "Launching the live preview early lets you verify frame dimensions, fonts, and animation timing scene by scene instead of debugging a broken final MP4 render.",
+            ),
+            (
+                "Which companion skills pair best with remotion-create?",
+                "Pair it with remotion-render for video export, remotion-captions for synchronized subtitles, and motion-prompt or video-shotcraft for motion choreography.",
             ),
         ),
     },

@@ -624,6 +624,11 @@ class PagesBuildTests(unittest.TestCase):
                 self.assertIn('"FAQPage"', content)
                 en_hub_content = (output / "en/hub" / slug / "index.html").read_text(encoding="utf-8")
                 self.assertIn('"FAQPage"', en_hub_content)
+                if slug == "antigravity":
+                    self.assertIn("15 Antigravity Skills to Install First", en_hub_content)
+                    self.assertIn('href="../../../skill/superpowers/"', en_hub_content)
+                    self.assertIn("15 skill nên cài đầu tiên cho Google Antigravity", content)
+                    self.assertIn('href="../../skill/superpowers/"', content)
         # 3. Flagship static skill pages (pure English matching SKILL.md runbooks + nofollow on parameterized SPA CTA)
         for sid in ("refactoring-ui", "logo-design", "ai-search", "code-review", "webapp-testing"):
             page = output / "skill" / sid / "index.html"
@@ -637,7 +642,11 @@ class PagesBuildTests(unittest.TestCase):
             self.assertIn(f"./vas install {sid}", content)
             self.assertRegex(content, r'<a[^>]*data-catalog-skill="[^"]*"[^>]*rel="[^"]*nofollow')
         # 3b. Priority deep-guide skill pages: English-only, 7-agent zero-NPX table, FAQPage + SoftwareSourceCode
-        for sid in ("frontend-design", "taste-design", "unslop", "heydamir-unslop", "superpowers"):
+        for sid in (
+            "frontend-design", "taste-design", "unslop", "heydamir-unslop", "superpowers",
+            "impeccable", "refactoring-ui", "webapp-testing", "code-review",
+            "skillevaluator", "motion-prompt", "remotion-create",
+        ):
             page = output / "skill" / sid / "index.html"
             self.assertTrue(page.is_file(), f"Missing priority skill page: {sid}")
             content = page.read_text(encoding="utf-8")
