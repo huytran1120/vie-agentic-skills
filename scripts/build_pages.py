@@ -3023,7 +3023,7 @@ def build(root=ROOT, revision=None, report=False):
     for name in documents:
         shutil.copy2(root / name, output / name)
     (output / "index.html").write_text(inject_web_analytics(html, analytics))
-    # Static guides share catalog assets; version them just like the homepage.
+    # Static guides share catalog and media assets; version them so CDN/browser caches refresh on edits.
     for page in (output / "blog").rglob("*.html"):
         def version_guide_asset(match):
             value = match.group(2)
@@ -3035,7 +3035,12 @@ def build(root=ROOT, revision=None, report=False):
             version = sha256(asset.read_bytes()).hexdigest()[:12]
             return f'{match.group(1)}="{value}?v={version}"'
         source = render_catalog_counts(page.read_text(), len(manifests))
-        source = re.sub(r'(href|src)="([^"?#]+\.(?:css|js))"', version_guide_asset, source)
+        source = re.sub(
+            r'(href|src)="([^"?#]+\.(?:css|js|png|jpe?g|webp|svg|ico))"',
+            version_guide_asset,
+            source,
+            flags=re.IGNORECASE,
+        )
         if page.parent != (output / "blog") and page.name == "index.html":
             tm = re.search(r"<title>(.*?)</title>", source, re.S)
             page_title = re.sub(r"\s+—\s+VAS$", "", tm.group(1).strip()) if tm else page.parent.name

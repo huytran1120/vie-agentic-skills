@@ -120,7 +120,11 @@ class PagesBuildTests(unittest.TestCase):
             guide = root / "docs/blog/example/index.html"
             guide.parent.mkdir(parents=True)
             (root / "docs/blog/blog.css").write_text(".guide { color: inherit; }")
+            cover = root / "docs/assets/demos/example.png"
+            cover.parent.mkdir(parents=True, exist_ok=True)
+            cover.write_bytes(b"\x89PNG\r\n\x1a\ninitial-cover")
             guide.write_text('<link href="../../catalog.css"><link href="../blog.css">'
+                             '<img src="../../assets/demos/example.png" alt="Demo">'
                              '<script src="https://example.invalid/external.js"></script>'
                              '<a href="../../?skill=example">Read skill</a>'
                              '<span data-catalog-count="vi">999</span>'
@@ -129,14 +133,21 @@ class PagesBuildTests(unittest.TestCase):
             first = (output / "blog/example/index.html").read_text()
             self.assertRegex(first, r'href="../../catalog.css\?v=[0-9a-f]{12}"')
             self.assertRegex(first, r'href="../blog.css\?v=[0-9a-f]{12}"')
+            first_cover_v = sha256(cover.read_bytes()).hexdigest()[:12]
+            self.assertIn(f'src="../../assets/demos/example.png?v={first_cover_v}"', first)
             self.assertIn('src="https://example.invalid/external.js"', first)
             self.assertIn('href="../../?skill=example"', first)
             self.assertIn('<span data-catalog-count="vi">2</span>', first)
             self.assertIn('<span data-catalog-count="en">2</span>', first)
             with (root / "docs/catalog.css").open("a") as shared:
                 shared.write("body { line-height: 1.7; }")
+            cover.write_bytes(b"\x89PNG\r\n\x1a\nupdated-cover")
             PAGES.build(root, revision=REVISION)
-            self.assertNotEqual(first, (output / "blog/example/index.html").read_text())
+            second = (output / "blog/example/index.html").read_text()
+            self.assertNotEqual(first, second)
+            second_cover_v = sha256(cover.read_bytes()).hexdigest()[:12]
+            self.assertNotEqual(first_cover_v, second_cover_v)
+            self.assertIn(f'src="../../assets/demos/example.png?v={second_cover_v}"', second)
 
     def test_homepage_uses_the_catalog_total_for_hero_loading_and_footer(self):
         with tempfile.TemporaryDirectory(prefix="vie-catalog-count-") as temp:
