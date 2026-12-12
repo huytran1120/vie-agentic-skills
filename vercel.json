@@ -6,7 +6,7 @@
   "outputDirectory": "_site",
   "routes": [
     {
-      "src": "^/(?:blog|hub)(?:/.*)?$",
+      "src": "^/(?:blog|hub|tools)(?:/.*)?$",
       "has": [
         { "type": "query", "key": "lang", "value": "en" }
       ],
@@ -28,6 +28,64 @@
       }
     },
     {
+      "src": "^/tools(?:/(.*))?$",
+      "has": [
+        { "type": "header", "key": "x-vas-en-redirect", "value": "1" }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "/en/tools/$1"
+      }
+    },
+    {
+      "src": "^/hub/thiet-ke-ui-ux/?$",
+      "has": [{ "type": "header", "key": "x-vas-en-redirect", "value": "1" }],
+      "status": 308,
+      "headers": { "Location": "/en/hub/ui-ux-design/" }
+    },
+    {
+      "src": "^/hub/kiem-thu-va-qa/?$",
+      "has": [{ "type": "header", "key": "x-vas-en-redirect", "value": "1" }],
+      "status": 308,
+      "headers": { "Location": "/en/hub/testing-qa/" }
+    },
+    {
+      "src": "^/hub/ai-ml-va-llm/?$",
+      "has": [{ "type": "header", "key": "x-vas-en-redirect", "value": "1" }],
+      "status": 308,
+      "headers": { "Location": "/en/hub/ai-ml-llm/" }
+    },
+    {
+      "src": "^/hub/phat-trien-phan-mem/?$",
+      "has": [{ "type": "header", "key": "x-vas-en-redirect", "value": "1" }],
+      "status": 308,
+      "headers": { "Location": "/en/hub/software-development/" }
+    },
+    {
+      "src": "^/hub/devops-va-cloud/?$",
+      "has": [{ "type": "header", "key": "x-vas-en-redirect", "value": "1" }],
+      "status": 308,
+      "headers": { "Location": "/en/hub/devops-cloud/" }
+    },
+    {
+      "src": "^/hub/bao-mat-he-thong/?$",
+      "has": [{ "type": "header", "key": "x-vas-en-redirect", "value": "1" }],
+      "status": 308,
+      "headers": { "Location": "/en/hub/security-audit/" }
+    },
+    {
+      "src": "^/hub/blender-va-do-hoa-3d/?$",
+      "has": [{ "type": "header", "key": "x-vas-en-redirect", "value": "1" }],
+      "status": 308,
+      "headers": { "Location": "/en/hub/blender-3d-gamedev/" }
+    },
+    {
+      "src": "^/hub/tai-lieu-va-du-lieu/?$",
+      "has": [{ "type": "header", "key": "x-vas-en-redirect", "value": "1" }],
+      "status": 308,
+      "headers": { "Location": "/en/hub/documents-data/" }
+    },
+    {
       "src": "^/hub(?:/(.*))?$",
       "has": [
         { "type": "header", "key": "x-vas-en-redirect", "value": "1" }
@@ -36,6 +94,46 @@
       "headers": {
         "Location": "/en/hub/$1"
       }
+    },
+    {
+      "src": "^/en/hub/thiet-ke-ui-ux/?$",
+      "status": 308,
+      "headers": { "Location": "/en/hub/ui-ux-design/" }
+    },
+    {
+      "src": "^/en/hub/kiem-thu-va-qa/?$",
+      "status": 308,
+      "headers": { "Location": "/en/hub/testing-qa/" }
+    },
+    {
+      "src": "^/en/hub/ai-ml-va-llm/?$",
+      "status": 308,
+      "headers": { "Location": "/en/hub/ai-ml-llm/" }
+    },
+    {
+      "src": "^/en/hub/phat-trien-phan-mem/?$",
+      "status": 308,
+      "headers": { "Location": "/en/hub/software-development/" }
+    },
+    {
+      "src": "^/en/hub/devops-va-cloud/?$",
+      "status": 308,
+      "headers": { "Location": "/en/hub/devops-cloud/" }
+    },
+    {
+      "src": "^/en/hub/bao-mat-he-thong/?$",
+      "status": 308,
+      "headers": { "Location": "/en/hub/security-audit/" }
+    },
+    {
+      "src": "^/en/hub/blender-va-do-hoa-3d/?$",
+      "status": 308,
+      "headers": { "Location": "/en/hub/blender-3d-gamedev/" }
+    },
+    {
+      "src": "^/en/hub/tai-lieu-va-du-lieu/?$",
+      "status": 308,
+      "headers": { "Location": "/en/hub/documents-data/" }
     },
     {
       "src": "^/assets/(.*)$",

@@ -25,6 +25,7 @@ PAGES_LIMIT_BYTES = 1_000_000_000
 SEO_HUBS = (
     {
         "slug": "thiet-ke-ui-ux",
+        "en_slug": "ui-ux-design",
         "kind": "domain",
         "og": "assets/og/og-ui-design.png",
         "title_vi": "AI Agent Skills Thiết kế UI/UX & Frontend — VAS",
@@ -53,6 +54,7 @@ SEO_HUBS = (
     },
     {
         "slug": "kiem-thu-va-qa",
+        "en_slug": "testing-qa",
         "kind": "domain",
         "og": "assets/og/og-testing-security.png",
         "title_vi": "AI Agent Skills Kiểm thử Web, Playwright & QA — VAS",
@@ -67,6 +69,7 @@ SEO_HUBS = (
     },
     {
         "slug": "ai-ml-va-llm",
+        "en_slug": "ai-ml-llm",
         "kind": "domain",
         "og": "assets/og/og-agent-architecture.png",
         "title_vi": "AI Agent Skills về AI, ML, LLM & Computer Vision — VAS",
@@ -81,6 +84,7 @@ SEO_HUBS = (
     },
     {
         "slug": "phat-trien-phan-mem",
+        "en_slug": "software-development",
         "kind": "domain",
         "og": "assets/og/og-agent-architecture.png",
         "title_vi": "AI Agent Skills Lập trình Phần mềm & Kiến trúc — VAS",
@@ -95,6 +99,7 @@ SEO_HUBS = (
     },
     {
         "slug": "devops-va-cloud",
+        "en_slug": "devops-cloud",
         "kind": "domain",
         "og": "assets/og/og-devops-cloud.png",
         "title_vi": "AI Agent Skills DevOps, Docker, AWS & GCP — VAS",
@@ -109,6 +114,7 @@ SEO_HUBS = (
     },
     {
         "slug": "bao-mat-he-thong",
+        "en_slug": "security-audit",
         "kind": "domain",
         "og": "assets/og/og-testing-security.png",
         "title_vi": "AI Agent Skills Bảo mật Ứng dụng & Cloud Audit — VAS",
@@ -132,11 +138,12 @@ SEO_HUBS = (
         "desc_vi": "Hơn 500 skill tăng trưởng thực chiến: kiểm toán AI Search (AEO/GEO), đo lường Ads Incrementality, SEO Local, Direct Response Copy, Threads & App Store.",
         "desc_en": "Over 500 performance marketing and growth skills: AI Search (AEO/GEO) audits, ads incrementality checks, local SEO, direct-response copy and App Store assets.",
         "categories": {"marketing", "content", "seo", "business"},
-        "featured_ids": ("ai-search", "ads-incrementality-check", "seo-geo", "seo", "copywriting", "unslop", "content-strategy", "direct-response-copy", "site-audit", "keyword-research", "landing-page", "local-seo-plan", "meta-ads", "competitive-intel", "positioning-angles", "store-screenshots", "brand-voice", "creative"),
+        "featured_ids": ("ai-search", "ads-incrementality-check", "seo-geo", "seo", "copywriting", "unslop", "humanizer", "content-strategy", "direct-response-copy", "site-audit", "keyword-research", "landing-page", "local-seo-plan", "meta-ads", "competitive-intel", "positioning-angles", "store-screenshots", "brand-voice", "creative"),
         "blogs": ("toi-uu-seo-va-ai-search", "quy-trinh-marketing-voi-ai", "trang-so-sanh-va-landing-page-seo", "thiet-ke-anh-app-store"),
     },
     {
         "slug": "blender-va-do-hoa-3d",
+        "en_slug": "blender-3d-gamedev",
         "kind": "domain",
         "og": "assets/og/og-video-motion.png",
         "title_vi": "AI Agent Skills Blender 5.x, Three.js & GameDev 3D — VAS",
@@ -151,6 +158,7 @@ SEO_HUBS = (
     },
     {
         "slug": "tai-lieu-va-du-lieu",
+        "en_slug": "documents-data",
         "kind": "domain",
         "og": "assets/og/og-devops-cloud.png",
         "title_vi": "AI Agent Skills Xử lý Tài liệu (PDF/DOCX) & Dữ liệu — VAS",
@@ -262,15 +270,57 @@ AGENT_HUB_DEEP_GUIDES = {
         "setup_title_en": "How OpenAI Codex Loads SKILL.md & Recommended Setup",
         "setup_body_vi": (
             "<p><strong>OpenAI Codex</strong> tự động quét metadata YAML frontmatter (<code>name</code>, <code>description</code>) trong thư mục dự án <code>.codex/skills/</code> (hoặc thư mục dùng chung <code>.agents/skills/</code>) và thư mục toàn cục <code>~/.codex/skills/</code>. Toàn văn hướng dẫn và script chỉ được nạp khi tác vụ trùng khớp, giữ cửa sổ ngữ cảnh nhẹ.</p>"
-            "<ul><li><strong>Cài cho dự án:</strong> <code>./vas install code-review --target codex --mode copy --dest \"/path/to/app/.codex/skills\"</code></li>"
-            "<li><strong>Cài dùng chung nhiều repo:</strong> <code>./vas install code-review --target codex --global --mode link</code></li>"
+            "<ul><li><strong>Cài cho dự án:</strong> <code>./vas install superpowers --target codex --mode copy --dest \"/path/to/app/.codex/skills\"</code></li>"
+            "<li><strong>Cài dùng chung nhiều repo:</strong> <code>./vas install superpowers --target codex --global --mode link</code></li>"
             "<li><strong>Prompt mẫu sau khi cài:</strong> <em>\"Use the code-review skill to audit my current git diff and list every security or regression risk with exact file paths.\"</em></li></ul>"
+            "<h3>So sánh nhanh: .codex/skills vs .agents/skills vs AGENTS.md</h3>"
+            "<div class=\"guide-table-wrap\"><table><thead><tr><th>Cơ chế</th><th>Phạm vi</th><th>Khi nào nên chọn</th></tr></thead><tbody>"
+            "<tr><td><code>.codex/skills/</code></td><td>Riêng OpenAI Codex</td><td>Repo chỉ dùng Codex và muốn tách rõ skill khỏi công cụ khác</td></tr>"
+            "<tr><td><code>.agents/skills/</code></td><td>Đa agent (Universal)</td><td>Team dùng song song Codex, Google Antigravity, OpenCode hoặc Roo Code</td></tr>"
+            "<tr><td><code>AGENTS.md</code></td><td>Luôn nạp mỗi phiên</td><td>Quy tắc ngắn gọn luôn áp dụng cho repo (build, test, style)</td></tr>"
+            "</tbody></table></div>"
+            "<h3>12 skill nên cài đầu tiên cho OpenAI Codex</h3>"
+            "<div class=\"guide-table-wrap\"><table><thead><tr><th>Nhóm việc</th><th>Skill</th><th>Khi nào nên dùng</th></tr></thead><tbody>"
+            "<tr><td>Kỷ luật lập trình</td><td><a href=\"../../skill/superpowers/\">superpowers</a></td><td>Điều phối brainstorming, lập kế hoạch, TDD và xác minh trước khi kết thúc</td></tr>"
+            "<tr><td>Kỷ luật lập trình</td><td><a href=\"../../skill/code-review/\">code-review</a></td><td>Audit git diff theo 2 trục chuẩn code và yêu cầu spec</td></tr>"
+            "<tr><td>Kỷ luật lập trình</td><td><a href=\"../../skill/systematic-debugging/\">systematic-debugging</a></td><td>Khoanh vùng nguyên nhân gốc theo 4 pha trước khi sửa</td></tr>"
+            "<tr><td>Frontend &amp; UI/UX</td><td><a href=\"../../skill/frontend-design/\">frontend-design</a></td><td>Thiết kế UI mới có bản sắc bằng quy trình 2 bước lập kế hoạch &amp; tự phản biện</td></tr>"
+            "<tr><td>Frontend &amp; UI/UX</td><td><a href=\"../../skill/refactoring-ui/\">refactoring-ui</a></td><td>Chẩn đoán phân cấp thị giác, khoảng cách và typography</td></tr>"
+            "<tr><td>Frontend &amp; UI/UX</td><td><a href=\"../../skill/heydamir-unslop/\">heydamir-unslop</a></td><td>Chỉnh sửa màn hình vibecoded qua 9 lượt redline chuẩn</td></tr>"
+            "<tr><td>Kiểm thử &amp; QA</td><td><a href=\"../../skill/webapp-testing/\">webapp-testing</a></td><td>Kiểm thử ứng dụng web bằng Playwright và thu log/ảnh chụp</td></tr>"
+            "<tr><td>Kiểm thử &amp; QA</td><td><a href=\"../../skill/skillevaluator/\">skillevaluator</a></td><td>Đánh giá chất lượng SKILL.md và chạy benchmark NVIDIA SkillEvaluator</td></tr>"
+            "<tr><td>DevOps &amp; Hạ tầng</td><td><a href=\"../../skill/docker-expert/\">docker-expert</a></td><td>Tối ưu Dockerfile multi-stage và hardening bảo mật container</td></tr>"
+            "<tr><td>DevOps &amp; Hạ tầng</td><td><a href=\"../../skill/n8n-self-hosting/\">n8n-self-hosting</a></td><td>Triển khai n8n production bằng Docker Compose + Caddy HTTPS</td></tr>"
+            "<tr><td>Đồng bộ &amp; SEO</td><td><a href=\"../../skill/skillshare/\">skillshare</a></td><td>Đồng bộ bộ skill, hook và MCP giữa nhiều AI coding agent</td></tr>"
+            "<tr><td>Viết &amp; Xuất bản</td><td><a href=\"../../skill/unslop/\">unslop</a></td><td>Lọc văn phong AI nhất quán qua CLI trong pre-commit và CI</td></tr>"
+            "</tbody></table></div>"
         ),
         "setup_body_en": (
             "<p><strong>OpenAI Codex</strong> scans compact YAML frontmatter (<code>name</code>, <code>description</code>) inside project-level <code>.codex/skills/</code> (or shared <code>.agents/skills/</code>) and user-level <code>~/.codex/skills/</code>. Full <code>SKILL.md</code> runbooks and helper scripts load strictly on demand via progressive disclosure.</p>"
-            "<ul><li><strong>Project install (team-pinned):</strong> <code>./vas install code-review --target codex --mode copy --dest \"/path/to/app/.codex/skills\"</code></li>"
-            "<li><strong>Global install (symlinked):</strong> <code>./vas install code-review --target codex --global --mode link</code></li>"
+            "<ul><li><strong>Project install (team-pinned):</strong> <code>./vas install superpowers --target codex --mode copy --dest \"/path/to/app/.codex/skills\"</code></li>"
+            "<li><strong>Global install (symlinked):</strong> <code>./vas install superpowers --target codex --global --mode link</code></li>"
             "<li><strong>Starter prompt:</strong> <em>\"Use the code-review skill to audit my current git diff and list every security or regression risk with exact file paths.\"</em></li></ul>"
+            "<h3>Quick comparison: .codex/skills vs .agents/skills vs AGENTS.md</h3>"
+            "<div class=\"guide-table-wrap\"><table><thead><tr><th>Mechanism</th><th>Scope</th><th>Best used for</th></tr></thead><tbody>"
+            "<tr><td><code>.codex/skills/</code></td><td>Codex-specific</td><td>Repositories standardized exclusively on OpenAI Codex</td></tr>"
+            "<tr><td><code>.agents/skills/</code></td><td>Cross-agent universal</td><td>Teams sharing one skill folder across Codex, Google Antigravity, OpenCode, and Roo Code</td></tr>"
+            "<tr><td><code>AGENTS.md</code></td><td>Always loaded</td><td>Short repo-wide build, test, and coding rules needed in every session</td></tr>"
+            "</tbody></table></div>"
+            "<h3>12 Codex Skills to Install First</h3>"
+            "<div class=\"guide-table-wrap\"><table><thead><tr><th>Workflow</th><th>Skill</th><th>When to use</th></tr></thead><tbody>"
+            "<tr><td>Coding discipline</td><td><a href=\"../../../skill/superpowers/\">superpowers</a></td><td>Orchestrate brainstorming, planning, TDD, debugging, and verification</td></tr>"
+            "<tr><td>Coding discipline</td><td><a href=\"../../../skill/code-review/\">code-review</a></td><td>Audit diffs along documented coding standards and originating spec</td></tr>"
+            "<tr><td>Coding discipline</td><td><a href=\"../../../skill/systematic-debugging/\">systematic-debugging</a></td><td>Run 4-phase root-cause isolation before proposing minimal fixes</td></tr>"
+            "<tr><td>Frontend &amp; UI/UX</td><td><a href=\"../../../skill/frontend-design/\">frontend-design</a></td><td>Design distinctive UI with a two-pass token plan and self-critique</td></tr>"
+            "<tr><td>Frontend &amp; UI/UX</td><td><a href=\"../../../skill/refactoring-ui/\">refactoring-ui</a></td><td>Diagnose spacing rhythm, contrast, and visual hierarchy issues</td></tr>"
+            "<tr><td>Frontend &amp; UI/UX</td><td><a href=\"../../../skill/heydamir-unslop/\">heydamir-unslop</a></td><td>Clean up vibecoded AI-looking interfaces in 9 ordered redline passes</td></tr>"
+            "<tr><td>Testing &amp; QA</td><td><a href=\"../../../skill/webapp-testing/\">webapp-testing</a></td><td>Verify local web apps with Playwright screenshots and console checks</td></tr>"
+            "<tr><td>Testing &amp; QA</td><td><a href=\"../../../skill/skillevaluator/\">skillevaluator</a></td><td>Score SKILL.md quality and gate changes with NVIDIA SkillEvaluator</td></tr>"
+            "<tr><td>DevOps &amp; Infra</td><td><a href=\"../../../skill/docker-expert/\">docker-expert</a></td><td>Optimize multi-stage Dockerfiles and harden container runtime configs</td></tr>"
+            "<tr><td>DevOps &amp; Infra</td><td><a href=\"../../../skill/n8n-self-hosting/\">n8n-self-hosting</a></td><td>Deploy production n8n with Docker Compose and Caddy automatic HTTPS</td></tr>"
+            "<tr><td>Multi-agent sync</td><td><a href=\"../../../skill/skillshare/\">skillshare</a></td><td>Sync skills, hooks, and MCP configurations across coding agents</td></tr>"
+            "<tr><td>Writing &amp; CI</td><td><a href=\"../../../skill/unslop/\">unslop</a></td><td>Strip AI writing tells deterministically via CLI in pre-commit/CI</td></tr>"
+            "</tbody></table></div>"
         ),
         "faqs": (
             (
@@ -302,12 +352,54 @@ AGENT_HUB_DEEP_GUIDES = {
             "<ul><li><strong>Cài vào dự án:</strong> <code>./vas install refactoring-ui --target cursor --mode copy --dest \"/path/to/app/.cursor/skills\"</code></li>"
             "<li><strong>Cài toàn cục cho máy cá nhân:</strong> <code>./vas install refactoring-ui --target cursor --global --mode link</code></li>"
             "<li><strong>Prompt mẫu trong Cursor Agent:</strong> <em>\"Apply the refactoring-ui skill to audit our pricing page spacing, visual hierarchy, and contrast without changing brand tokens.\"</em></li></ul>"
+            "<h3>So sánh nhanh: .cursor/skills vs .cursor/rules</h3>"
+            "<div class=\"guide-table-wrap\"><table><thead><tr><th>Tiêu chí</th><th><code>.cursor/skills/</code></th><th><code>.cursor/rules/</code></th></tr></thead><tbody>"
+            "<tr><td>Cách nạp ngữ cảnh</td><td>Nạp tiến triển theo tác vụ (giữ context nhẹ)</td><td>Luôn nạp hoặc nạp theo glob tệp đang mở</td></tr>"
+            "<tr><td>Tài nguyên đi kèm</td><td>Hỗ trợ trọn gói <code>SKILL.md</code> + <code>scripts/</code> + <code>references/</code></td><td>Chỉ gồm tệp quy ước văn bản (<code>.mdc</code>)</td></tr>"
+            "<tr><td>Khả năng tái sử dụng</td><td>Chuẩn mở <code>agentskills.io</code>, dùng chung với Codex, Claude Code, Antigravity</td><td>Đặc thù riêng cho Cursor IDE</td></tr>"
+            "</tbody></table></div>"
+            "<h3>12 skill nên cài đầu tiên cho Cursor IDE</h3>"
+            "<div class=\"guide-table-wrap\"><table><thead><tr><th>Nhóm việc</th><th>Skill</th><th>Khi nào nên dùng</th></tr></thead><tbody>"
+            "<tr><td>Frontend &amp; UI/UX</td><td><a href=\"../../skill/frontend-design/\">frontend-design</a></td><td>Thiết kế giao diện mới có bản sắc, tránh mẫu AI rập khuôn</td></tr>"
+            "<tr><td>Frontend &amp; UI/UX</td><td><a href=\"../../skill/refactoring-ui/\">refactoring-ui</a></td><td>Tinh chỉnh phân cấp thị giác, khoảng cách và độ tương phản</td></tr>"
+            "<tr><td>Frontend &amp; UI/UX</td><td><a href=\"../../skill/impeccable/\">impeccable</a></td><td>Audit, làm gọn, chuẩn hóa a11y và hoàn thiện UI sản phẩm</td></tr>"
+            "<tr><td>Frontend &amp; UI/UX</td><td><a href=\"../../skill/heydamir-unslop/\">heydamir-unslop</a></td><td>Chỉnh sửa màn hình React/Tailwind vibecoded theo 9 lượt redline</td></tr>"
+            "<tr><td>Frontend &amp; UI/UX</td><td><a href=\"../../skill/apple-design/\">apple-design</a></td><td>Kiểm duyệt giao diện iOS/macOS theo Apple Human Interface Guidelines</td></tr>"
+            "<tr><td>Kỷ luật lập trình</td><td><a href=\"../../skill/superpowers/\">superpowers</a></td><td>Ép quy trình brainstorming, viết plan, TDD và xác minh bằng chứng</td></tr>"
+            "<tr><td>Kỷ luật lập trình</td><td><a href=\"../../skill/code-review/\">code-review</a></td><td>Review diff theo 2 trục chuẩn code và đúng yêu cầu spec</td></tr>"
+            "<tr><td>Kiểm thử &amp; QA</td><td><a href=\"../../skill/webapp-testing/\">webapp-testing</a></td><td>Chạy kiểm thử Playwright cục bộ kèm ảnh chụp và kiểm tra console</td></tr>"
+            "<tr><td>Motion &amp; Video</td><td><a href=\"../../skill/motion-prompt/\">motion-prompt</a></td><td>Chọn 192 hiệu ứng Canvas 2D không phụ thuộc thư viện ngoài</td></tr>"
+            "<tr><td>DevOps &amp; Bảo mật</td><td><a href=\"../../skill/docker-expert/\">docker-expert</a></td><td>Tối ưu Dockerfile production và bảo mật container</td></tr>"
+            "<tr><td>SEO &amp; AI Search</td><td><a href=\"../../skill/ai-search/\">ai-search</a></td><td>Kiểm toán khả năng xuất hiện trên ChatGPT, Perplexity và Gemini</td></tr>"
+            "<tr><td>Viết &amp; Biên tập</td><td><a href=\"../../skill/humanizer/\">humanizer</a></td><td>Biên tập văn bản tự nhiên hơn, bỏ các dấu vết viết kiểu AI</td></tr>"
+            "</tbody></table></div>"
         ),
         "setup_body_en": (
             "<p>In <strong>Cursor IDE</strong>, <code>.cursor/rules/</code> works best for short always-on repository conventions, while <code>.cursor/skills/</code> holds modular <code>SKILL.md</code> playbooks bundled with <code>scripts/</code>, <code>examples/</code>, and <code>references/</code> that activate strictly when relevant.</p>"
             "<ul><li><strong>Project install:</strong> <code>./vas install refactoring-ui --target cursor --mode copy --dest \"/path/to/app/.cursor/skills\"</code></li>"
             "<li><strong>Global user install:</strong> <code>./vas install refactoring-ui --target cursor --global --mode link</code></li>"
             "<li><strong>Starter prompt in Cursor Agent:</strong> <em>\"Apply the refactoring-ui skill to audit our pricing page spacing, visual hierarchy, and contrast without changing brand tokens.\"</em></li></ul>"
+            "<h3>Quick comparison: .cursor/skills vs .cursor/rules</h3>"
+            "<div class=\"guide-table-wrap\"><table><thead><tr><th>Dimension</th><th><code>.cursor/skills/</code></th><th><code>.cursor/rules/</code></th></tr></thead><tbody>"
+            "<tr><td>Context loading</td><td>Progressive disclosure on demand (lean token budget)</td><td>Always-on or glob-attached to open files</td></tr>"
+            "<tr><td>Bundled assets</td><td>Full <code>SKILL.md</code> + <code>scripts/</code> + <code>references/</code></td><td>Single text/Markdown rule file (<code>.mdc</code>)</td></tr>"
+            "<tr><td>Portability</td><td>Open <code>agentskills.io</code> standard shared across Codex, Claude Code, Antigravity</td><td>Cursor IDE specific</td></tr>"
+            "</tbody></table></div>"
+            "<h3>12 Cursor Skills to Install First</h3>"
+            "<div class=\"guide-table-wrap\"><table><thead><tr><th>Workflow</th><th>Skill</th><th>When to use</th></tr></thead><tbody>"
+            "<tr><td>Frontend &amp; UI/UX</td><td><a href=\"../../../skill/frontend-design/\">frontend-design</a></td><td>Build distinctive interfaces with a two-pass plan-and-critique flow</td></tr>"
+            "<tr><td>Frontend &amp; UI/UX</td><td><a href=\"../../../skill/refactoring-ui/\">refactoring-ui</a></td><td>Fix spacing rhythm, visual hierarchy, contrast, and typography</td></tr>"
+            "<tr><td>Frontend &amp; UI/UX</td><td><a href=\"../../../skill/impeccable/\">impeccable</a></td><td>Design, audit, polish, simplify, and harden accessibility on UI</td></tr>"
+            "<tr><td>Frontend &amp; UI/UX</td><td><a href=\"../../../skill/heydamir-unslop/\">heydamir-unslop</a></td><td>Clean up vibecoded React/Tailwind screens in 9 ordered redline passes</td></tr>"
+            "<tr><td>Frontend &amp; UI/UX</td><td><a href=\"../../../skill/apple-design/\">apple-design</a></td><td>Review iOS/macOS screens against Apple Human Interface Guidelines</td></tr>"
+            "<tr><td>Coding discipline</td><td><a href=\"../../../skill/superpowers/\">superpowers</a></td><td>Enforce brainstorming, plans, TDD, debugging, and verification</td></tr>"
+            "<tr><td>Coding discipline</td><td><a href=\"../../../skill/code-review/\">code-review</a></td><td>Audit diffs against documented repo standards and issue specs</td></tr>"
+            "<tr><td>Testing &amp; QA</td><td><a href=\"../../../skill/webapp-testing/\">webapp-testing</a></td><td>Verify local web apps with Playwright screenshots and console logs</td></tr>"
+            "<tr><td>Motion &amp; Video</td><td><a href=\"../../../skill/motion-prompt/\">motion-prompt</a></td><td>Pick from 192 dependency-free Canvas 2D motion and UI effects</td></tr>"
+            "<tr><td>DevOps &amp; Infra</td><td><a href=\"../../../skill/docker-expert/\">docker-expert</a></td><td>Harden Dockerfiles, multi-stage builds, and container runtime setup</td></tr>"
+            "<tr><td>SEO &amp; AI Search</td><td><a href=\"../../../skill/ai-search/\">ai-search</a></td><td>Audit brand visibility in ChatGPT, Perplexity, and Google AI answers</td></tr>"
+            "<tr><td>Writing &amp; Copy</td><td><a href=\"../../../skill/humanizer/\">humanizer</a></td><td>Remove repetitive AI writing tells from docs, posts, and UI copy</td></tr>"
+            "</tbody></table></div>"
         ),
         "faqs": (
             (
@@ -409,15 +501,57 @@ AGENT_HUB_DEEP_GUIDES = {
         "setup_title_en": "How Claude Code Loads .claude/skills Alongside CLAUDE.md",
         "setup_body_vi": (
             "<p><strong>Claude Code</strong> nạp toàn cục file <code>CLAUDE.md</code> cho bối cảnh kiến trúc dự án, và quét thư mục <code>.claude/skills/</code> (dự án) cùng <code>~/.claude/skills/</code> (toàn cục) để kích hoạt đúng <code>SKILL.md</code> theo từng tác vụ chuyên biệt như review PR, tạo video Remotion hay audit bảo mật.</p>"
-            "<ul><li><strong>Cài vào dự án:</strong> <code>./vas install code-review --target claude --mode copy --dest \"/path/to/app/.claude/skills\"</code></li>"
-            "<li><strong>Cài toàn cục:</strong> <code>./vas install code-review --target claude --global --mode link</code></li>"
+            "<ul><li><strong>Cài vào dự án:</strong> <code>./vas install superpowers --target claude --mode copy --dest \"/path/to/app/.claude/skills\"</code></li>"
+            "<li><strong>Cài toàn cục:</strong> <code>./vas install superpowers --target claude --global --mode link</code></li>"
             "<li><strong>Prompt mẫu trong Claude Code:</strong> <em>\"Use the systematic-debugging skill to isolate the root cause of the failing CI test before proposing a minimal fix.\"</em></li></ul>"
+            "<h3>So sánh nhanh: .claude/skills vs CLAUDE.md</h3>"
+            "<div class=\"guide-table-wrap\"><table><thead><tr><th>Tiêu chí</th><th><code>.claude/skills/</code></th><th><code>CLAUDE.md</code></th></tr></thead><tbody>"
+            "<tr><td>Chi phí token</td><td>Chỉ nạp metadata trước; nạp toàn văn khi đúng tác vụ</td><td>Nạp vào mọi phiên hội thoại của dự án</td></tr>"
+            "<tr><td>Cấu trúc</td><td>Thư mục mô-đun có <code>SKILL.md</code>, <code>scripts/</code>, <code>references/</code></td><td>Một tệp hướng dẫn ngắn ở gốc dự án</td></tr>"
+            "<tr><td>Dùng khi nào</td><td>Quy trình nhiều bước: TDD, Playwright QA, Remotion, UI audit</td><td>Kiến trúc repo, lệnh test/build, quy ước git</td></tr>"
+            "</tbody></table></div>"
+            "<h3>12 skill nên cài đầu tiên cho Claude Code</h3>"
+            "<div class=\"guide-table-wrap\"><table><thead><tr><th>Nhóm việc</th><th>Skill</th><th>Khi nào nên dùng</th></tr></thead><tbody>"
+            "<tr><td>Kỷ luật lập trình</td><td><a href=\"../../skill/superpowers/\">superpowers</a></td><td>Chuỗi 14 skill từ brainstorming, TDD đến xác minh hoàn thành</td></tr>"
+            "<tr><td>Kỷ luật lập trình</td><td><a href=\"../../skill/code-review/\">code-review</a></td><td>Review PR/diff theo 2 trục chuẩn code và đúng yêu cầu spec</td></tr>"
+            "<tr><td>Frontend &amp; UI/UX</td><td><a href=\"../../skill/frontend-design/\">frontend-design</a></td><td>Thiết kế UI mới có bản sắc, tránh mẫu AI rập khuôn</td></tr>"
+            "<tr><td>Frontend &amp; UI/UX</td><td><a href=\"../../skill/impeccable/\">impeccable</a></td><td>Audit, tinh chỉnh phân cấp, màu sắc, motion và a11y</td></tr>"
+            "<tr><td>Frontend &amp; UI/UX</td><td><a href=\"../../skill/heydamir-unslop/\">heydamir-unslop</a></td><td>Chỉnh sửa màn hình vibecoded theo 9 lượt redline chuẩn</td></tr>"
+            "<tr><td>Frontend &amp; UI/UX</td><td><a href=\"../../skill/taste-design/\">taste-design</a></td><td>Sinh tệp DESIGN.md sắc nét cho Stitch và coding agent</td></tr>"
+            "<tr><td>Kiểm thử &amp; QA</td><td><a href=\"../../skill/webapp-testing/\">webapp-testing</a></td><td>Kiểm thử Playwright cục bộ kèm ảnh chụp và kiểm tra console</td></tr>"
+            "<tr><td>Video &amp; Motion</td><td><a href=\"../../skill/remotion-create/\">remotion-create</a></td><td>Dựng video bằng React + Remotion từ kịch bản đến preview</td></tr>"
+            "<tr><td>Video &amp; Motion</td><td><a href=\"../../skill/motion-prompt/\">motion-prompt</a></td><td>Chọn 192 hiệu ứng Canvas 2D cho landing page và video</td></tr>"
+            "<tr><td>DevOps &amp; Hạ tầng</td><td><a href=\"../../skill/docker-expert/\">docker-expert</a></td><td>Tối ưu Dockerfile multi-stage và hardening container</td></tr>"
+            "<tr><td>Viết &amp; Biên tập</td><td><a href=\"../../skill/humanizer/\">humanizer</a></td><td>Chỉnh văn bản tự nhiên hơn theo bộ dấu hiệu viết kiểu AI</td></tr>"
+            "<tr><td>Viết &amp; CI</td><td><a href=\"../../skill/unslop/\">unslop</a></td><td>Lọc văn phong AI nhất quán qua CLI trước khi commit/publish</td></tr>"
+            "</tbody></table></div>"
         ),
         "setup_body_en": (
             "<p><strong>Claude Code</strong> reads <code>CLAUDE.md</code> for persistent repository context and scans project-level <code>.claude/skills/</code> plus global <code>~/.claude/skills/</code> to trigger specialized <code>SKILL.md</code> runbooks on demand—such as PR reviews, Remotion video builds, or security audits.</p>"
-            "<ul><li><strong>Project install:</strong> <code>./vas install code-review --target claude --mode copy --dest \"/path/to/app/.claude/skills\"</code></li>"
-            "<li><strong>Global user install:</strong> <code>./vas install code-review --target claude --global --mode link</code></li>"
+            "<ul><li><strong>Project install:</strong> <code>./vas install superpowers --target claude --mode copy --dest \"/path/to/app/.claude/skills\"</code></li>"
+            "<li><strong>Global user install:</strong> <code>./vas install superpowers --target claude --global --mode link</code></li>"
             "<li><strong>Starter prompt in Claude Code:</strong> <em>\"Use the systematic-debugging skill to isolate the root cause of the failing CI test before proposing a minimal fix.\"</em></li></ul>"
+            "<h3>Quick comparison: .claude/skills vs CLAUDE.md</h3>"
+            "<div class=\"guide-table-wrap\"><table><thead><tr><th>Dimension</th><th><code>.claude/skills/</code></th><th><code>CLAUDE.md</code></th></tr></thead><tbody>"
+            "<tr><td>Token overhead</td><td>Frontmatter scanned first; full runbook loads only when triggered</td><td>Loaded into every conversation in the repository</td></tr>"
+            "<tr><td>Structure</td><td>Modular directory with <code>SKILL.md</code>, <code>scripts/</code>, <code>references/</code></td><td>Single concise project memory file</td></tr>"
+            "<tr><td>Best used for</td><td>Multi-step workflows: TDD, Playwright QA, Remotion, UI audits</td><td>Repo architecture, build/test commands, commit rules</td></tr>"
+            "</tbody></table></div>"
+            "<h3>12 Claude Code Skills to Install First</h3>"
+            "<div class=\"guide-table-wrap\"><table><thead><tr><th>Workflow</th><th>Skill</th><th>When to use</th></tr></thead><tbody>"
+            "<tr><td>Coding discipline</td><td><a href=\"../../../skill/superpowers/\">superpowers</a></td><td>Chain 14 skills from brainstorming and TDD to evidence-backed completion</td></tr>"
+            "<tr><td>Coding discipline</td><td><a href=\"../../../skill/code-review/\">code-review</a></td><td>Audit PR diffs along repo coding standards and originating spec</td></tr>"
+            "<tr><td>Frontend &amp; UI/UX</td><td><a href=\"../../../skill/frontend-design/\">frontend-design</a></td><td>Design distinctive UI with a two-pass token plan and self-critique</td></tr>"
+            "<tr><td>Frontend &amp; UI/UX</td><td><a href=\"../../../skill/impeccable/\">impeccable</a></td><td>Critique, polish, simplify, animate, and harden accessibility</td></tr>"
+            "<tr><td>Frontend &amp; UI/UX</td><td><a href=\"../../../skill/heydamir-unslop/\">heydamir-unslop</a></td><td>Fix AI-looking vibecoded interfaces across 9 ordered redline passes</td></tr>"
+            "<tr><td>Frontend &amp; UI/UX</td><td><a href=\"../../../skill/taste-design/\">taste-design</a></td><td>Generate semantic DESIGN.md rules for Stitch and frontend agents</td></tr>"
+            "<tr><td>Testing &amp; QA</td><td><a href=\"../../../skill/webapp-testing/\">webapp-testing</a></td><td>Verify local web apps with Playwright screenshots and console logs</td></tr>"
+            "<tr><td>Video &amp; Motion</td><td><a href=\"../../../skill/remotion-create/\">remotion-create</a></td><td>Scaffold and preview programmatic React videos in Remotion</td></tr>"
+            "<tr><td>Video &amp; Motion</td><td><a href=\"../../../skill/motion-prompt/\">motion-prompt</a></td><td>Pick from 192 dependency-free Canvas 2D motion and UI effects</td></tr>"
+            "<tr><td>DevOps &amp; Infra</td><td><a href=\"../../../skill/docker-expert/\">docker-expert</a></td><td>Optimize multi-stage Dockerfiles and container security hardening</td></tr>"
+            "<tr><td>Writing &amp; Copy</td><td><a href=\"../../../skill/humanizer/\">humanizer</a></td><td>Rewrite AI-sounding prose into natural, concrete human writing</td></tr>"
+            "<tr><td>Writing &amp; CI</td><td><a href=\"../../../skill/unslop/\">unslop</a></td><td>Strip AI writing tells deterministically via CLI before merging</td></tr>"
+            "</tbody></table></div>"
         ),
         "faqs": (
             (
@@ -909,6 +1043,232 @@ SKILL_DEEP_GUIDES = {
             ),
         ),
     },
+    "humanizer": {
+        "title_en": "Humanizer Skill: Remove AI Writing Tells (Zero NPX) — VAS",
+        "h1_en": "Humanizer Skill: Natural Editing Based on Wikipedia AI Writing Signs",
+        "desc_en": "Install the MIT-licensed humanizer SKILL.md without NPX for Claude Code, Cursor, Codex, and Antigravity. Detects inflated hype, filler, hedging, and AI grammar patterns.",
+        "what_it_changes": (
+            "<p>Based on Wikipedia's comprehensive <em>Signs of AI writing</em> guide (MIT), <strong>humanizer</strong> systematically audits drafts across content, language, grammar, style, communication, and filler patterns—turning generic LLM prose into concrete, direct human writing.</p>"
+            "<ul>"
+            "<li><strong>Pattern-by-pattern cleanup:</strong> Catches inflated significance claims, rule-of-three padding, excessive hedging, em-dash overuse, and promotional adjectives.</li>"
+            "<li><strong>Preserves voice &amp; facts:</strong> Adds clarity and personality without inventing statistics or altering technical accuracy.</li>"
+            "<li><strong>Complements CLI unslop:</strong> Use <code>humanizer</code> for editorial rewriting in chat and pair with <a href=\"../unslop/\">unslop</a> for deterministic CI pipeline checks.</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use the humanizer skill to edit this product release post: cut inflated hype, remove filler transitions, and keep all technical metrics exact.",
+            "Apply humanizer to review our README introduction and list every AI writing pattern you replaced.",
+        ),
+        "related_skills": (
+            ("unslop", "unslop (deterministic CLI post-processor for CI and pre-commit)"),
+            ("heydamir-unslop", "heydamir-unslop (visual UI cleanup for AI-looking screens)"),
+            ("copywriting", "copywriting (clear conversion and landing page copy)"),
+            ("brand-voice", "brand-voice (repeatable editorial voice system)"),
+        ),
+        "related_blog": None,
+        "faqs": (
+            (
+                "How do I install the humanizer skill without NPX?",
+                "Run ./vas install humanizer --target <agent> --mode link via the Python 3 VAS CLI (zero NPX), or click Copy Agent Prompt on VAS for zero-clone SHA-256 verified installation.",
+            ),
+            (
+                "How is humanizer different from unslop?",
+                "humanizer guides the AI agent to rewrite prose interactively using Wikipedia's Signs of AI writing rubric, while unslop runs as a deterministic shell CLI step (unslop --stdin --deterministic) suited for Git hooks and CI.",
+            ),
+            (
+                "Does humanizer work on technical documentation and blog posts?",
+                "Yes. It removes vague filler and promotional phrasing while keeping technical terms, code snippets, and verified metrics intact.",
+            ),
+        ),
+    },
+    "skillshare": {
+        "title_en": "Skillshare Skill: Sync Skills & MCP Across AI Agents — VAS",
+        "h1_en": "Skillshare Skill: Manage and Sync Agent Skills, Hooks, and MCP",
+        "desc_en": "Install the MIT-licensed skillshare SKILL.md (by runkids) without NPX. Configure Skillshare CLI to install, audit, and sync skills, hooks, plugins, and MCP across coding agents.",
+        "what_it_changes": (
+            "<p>Created by <code>runkids</code> (MIT), <strong>skillshare</strong> teaches coding agents how to run the Skillshare CLI safely—keeping skills, custom agents, hooks, plugins, and MCP configurations synchronized across Claude Code, Cursor, Codex, Antigravity, Windsurf, and Cline without manual folder drifting.</p>"
+            "<ul>"
+            "<li><strong>Scoped resource sync:</strong> Separates workspace vs. global skill scopes and checks conflicts before applying updates.</li>"
+            "<li><strong>End-to-end agent configuration:</strong> Covers skills, hooks, plugins, shared memory notes, and MCP connection hygiene in one workflow.</li>"
+            "<li><strong>Pairs cleanly with VAS:</strong> Use <code>./vas</code> for zero-NPX catalog installs and <code>skillshare</code> for cross-tool synchronization across machines.</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use the skillshare skill to inspect our current skill directories across Claude Code, Cursor, and Codex and plan a safe sync without overwriting local edits.",
+            "Apply skillshare to document a team workflow for sharing project skills and MCP settings across contributors.",
+        ),
+        "related_skills": (
+            ("skillevaluator", "skillevaluator (benchmark and score SKILL.md quality)"),
+            ("superpowers", "superpowers (structured multi-skill engineering workflow)"),
+            ("code-review", "code-review (two-axis standards and spec diff review)"),
+        ),
+        "related_blog": ("dong-bo-va-chia-se-skill-agent-voi-skillshare", "Sync and Share AI Agent Skills with Skillshare"),
+        "faqs": (
+            (
+                "How do I install the skillshare skill without NPX?",
+                "Run ./vas install skillshare --target <agent> --mode link using the Python 3 VAS CLI, or click Copy Agent Prompt on VAS for zero-clone SHA-256 verified setup.",
+            ),
+            (
+                "What resources can the skillshare skill help manage?",
+                "It covers SKILL.md skills, custom agents, lifecycle hooks, plugins, shared memory notes, and MCP server configurations across supported AI tools.",
+            ),
+            (
+                "Is skillshare open-source?",
+                "Yes. It is published under the MIT license by runkids, with full upstream attribution preserved in VAS.",
+            ),
+        ),
+    },
+    "docker-expert": {
+        "title_en": "Docker Expert Skill: Production Multi-Stage & Security — VAS",
+        "h1_en": "Docker Expert Skill: Multi-Stage Builds and Container Hardening",
+        "desc_en": "Install the docker-expert SKILL.md without NPX for Claude Code, Cursor, Codex, and Antigravity. Covers multi-stage optimization, non-root security hardening, and production Compose.",
+        "what_it_changes": (
+            "<p><strong>docker-expert</strong> guides coding agents through production containerization: trimming bloated image layers with multi-stage builds, enforcing non-root runtime security, pinning base digests, and diagnosing container networking or healthcheck failures systematically.</p>"
+            "<ul>"
+            "<li><strong>Smaller, faster images:</strong> Applies deterministic layer caching, minimal runtime base images, and strict <code>.dockerignore</code> hygiene.</li>"
+            "<li><strong>Security hardening checklist:</strong> Enforces non-root users, read-only root filesystems where possible, secret-free layers, and dropped Linux capabilities.</li>"
+            "<li><strong>Production diagnostics:</strong> Walks through OOM kills, zombie processes, healthcheck tuning, and Compose startup ordering.</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use the docker-expert skill to audit our Dockerfile and docker-compose.yml for image size, layer caching, non-root execution, and secret leakage.",
+            "Apply docker-expert to convert our single-stage Python/Node Dockerfile into a hardened multi-stage production build with healthchecks.",
+        ),
+        "related_skills": (
+            ("n8n-self-hosting", "n8n-self-hosting (Docker Compose + Caddy HTTPS deployment)"),
+            ("cloudflare-security-audit", "cloudflare-security-audit (cloud and edge security review)"),
+            ("code-review", "code-review (standards and spec diff review)"),
+            ("superpowers", "superpowers (TDD and verified deployment changes)"),
+        ),
+        "related_blog": ("dong-goi-docker-chuan-production-voi-ai-agent", "Production Docker Packaging with AI Coding Agents"),
+        "faqs": (
+            (
+                "How do I install docker-expert without NPX?",
+                "Run ./vas install docker-expert --target <agent> --mode link via the Python 3 VAS CLI, or click Copy Agent Prompt on VAS for zero-clone SHA-256 verified installation.",
+            ),
+            (
+                "What security checks does docker-expert enforce?",
+                "It checks for non-root users, pinned base image versions, secret exclusion from build layers, minimal runtime dependencies, and proper container healthchecks.",
+            ),
+            (
+                "Does docker-expert cover Docker Compose as well as Dockerfiles?",
+                "Yes. It covers Dockerfile multi-stage builds, Compose service health/networking patterns, and common runtime failure diagnostics.",
+            ),
+        ),
+    },
+    "apple-design": {
+        "title_en": "Apple HIG Design Skill: iOS & macOS UI Review — VAS",
+        "h1_en": "Apple Design Skill: Human Interface Guidelines Review for AI Agents",
+        "desc_en": "Install the MIT-licensed apple-design SKILL.md without NPX. Audits iOS, macOS, and cross-platform UI against Apple HIG: navigation, Dynamic Type, dark mode, Liquid Glass, and accessibility.",
+        "what_it_changes": (
+            "<p>Authored by <code>dickwu</code> (MIT), <strong>apple-design</strong> equips AI agents with structured Apple Human Interface Guidelines (HIG) checklists to review and improve iOS, macOS, and cross-platform apps—checking native navigation patterns, touch targets, typography scales, dark mode contrast, Liquid Glass surfaces, and VoiceOver accessibility.</p>"
+            "<ul>"
+            "<li><strong>Platform-authentic patterns:</strong> Flags web-style anti-patterns on iOS/macOS and recommends native sheets, tab bars, toolbars, and focus hierarchies.</li>"
+            "<li><strong>Accessibility &amp; Dynamic Type:</strong> Verifies minimum 44pt tap targets, legible contrast across light/dark appearances, and scalable text layouts.</li>"
+            "<li><strong>Review &amp; improvement modes:</strong> Runs either a focused design critique report or concrete component-level refinement passes.</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use the apple-design skill to run a full Apple HIG review on our SwiftUI navigation bar, sheet presentation, Dynamic Type scaling, and dark mode contrast.",
+            "Apply apple-design in improvement mode to align our settings screen with macOS native spacing, typography hierarchy, and accessibility labels.",
+        ),
+        "related_skills": (
+            ("frontend-design", "frontend-design (distinctive visual design for web UI)"),
+            ("impeccable", "impeccable (cross-platform UI critique, polish, and hardening)"),
+            ("refactoring-ui", "refactoring-ui (visual hierarchy and spacing diagnostics)"),
+            ("taste-design", "taste-design (semantic DESIGN.md rules)"),
+        ),
+        "related_blog": ("thiet-ke-ui-ux-chuan-apple-hig-voi-ai-agent", "Designing UI/UX to Apple HIG Standards with AI Agents"),
+        "faqs": (
+            (
+                "How do I install the apple-design HIG skill without NPX?",
+                "Run ./vas install apple-design --target <agent> --mode link using the Python 3 VAS CLI, or click Copy Agent Prompt on VAS for zero-clone SHA-256 verified setup.",
+            ),
+            (
+                "Does apple-design cover both iOS and macOS interfaces?",
+                "Yes. It reviews iOS, macOS, and cross-platform mobile/desktop screens for HIG navigation, typography, dark mode, Liquid Glass materials, and accessibility.",
+            ),
+            (
+                "What license does apple-design use?",
+                "It is open-source under the MIT license (by dickwu), with upstream attribution preserved in VAS.",
+            ),
+        ),
+    },
+    "ai-search": {
+        "title_en": "AI Search (AEO/GEO) Skill: Audit ChatGPT & Perplexity — VAS",
+        "h1_en": "AI Search Skill: Measure and Improve AEO / GEO Citations",
+        "desc_en": "Install the ai-search SKILL.md without NPX for Claude Code, Cursor, Codex, and Antigravity. Audits whether ChatGPT, Perplexity, Gemini, and Google AI answers cite your site.",
+        "what_it_changes": (
+            "<p><strong>ai-search</strong> runs evidence-based Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) workflows across three modes—<strong>AUDIT</strong>, <strong>OPTIMIZE</strong>, and <strong>MONITOR</strong>—scoring how often ChatGPT, Perplexity, Gemini, and Google AI Overviews name and cite your pages for real buyer questions.</p>"
+            "<ul>"
+            "<li><strong>Observed-answer scoring:</strong> Evaluates real citations and explains why winning pages earn inclusion instead of guessing abstract scores.</li>"
+            "<li><strong>Actionable page fixes:</strong> Identifies missing structured data, unclear entity definitions, and direct-answer gaps you can fix on existing pages.</li>"
+            "<li><strong>Repeatable monitoring:</strong> Supports non-interactive re-checks to track citation progress after shipping content updates.</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use the ai-search skill in AUDIT mode for our website across 10 core buyer questions, compare the winning cited pages, and prioritize the top 3 on-page fixes.",
+            "Apply ai-search in OPTIMIZE mode to tighten our hub page definitions, FAQ schema, and citation-ready comparison tables.",
+        ),
+        "related_skills": (
+            ("seo-geo", "seo-geo (technical SEO and generative search optimization)"),
+            ("site-audit", "site-audit (technical crawl and indexing checklist)"),
+            ("keyword-research", "keyword-research (search demand and intent prioritization)"),
+            ("humanizer", "humanizer (clear, credible editorial prose)"),
+        ),
+        "related_blog": ("toi-uu-seo-va-ai-search", "Optimizing SEO and AI Search (AEO/GEO) with AI Agents"),
+        "faqs": (
+            (
+                "How do I install the ai-search skill without NPX?",
+                "Run ./vas install ai-search --target <agent> --mode link via the Python 3 VAS CLI, or use Copy Agent Prompt on VAS for zero-clone SHA-256 verified setup.",
+            ),
+            (
+                "Which AI search engines does the ai-search skill cover?",
+                "It evaluates citations and visibility across ChatGPT, Perplexity, Gemini, and Google AI answers across Audit, Optimize, and Monitor modes.",
+            ),
+            (
+                "Does ai-search replace traditional technical SEO?",
+                "No. It builds on clean crawling, canonicals, and structured data by sharpening entity clarity and direct answers so AI search engines cite your pages accurately.",
+            ),
+        ),
+    },
+    "n8n-self-hosting": {
+        "title_en": "n8n Self-Hosting Skill: Docker Compose & Caddy HTTPS — VAS",
+        "h1_en": "n8n Self-Hosting Skill: Production Linux VM Setup via SSH",
+        "desc_en": "Install the MIT-licensed n8n-self-hosting SKILL.md without NPX. Deploys production n8n on Linux using Docker Compose, Caddy automatic HTTPS, and strict secret hygiene.",
+        "what_it_changes": (
+            "<p>Authored by Romuald Czlonkowski (MIT), <strong>n8n-self-hosting</strong> walks coding agents through deploying a hardened, production self-hosted n8n instance on a fresh Linux VM over SSH using Docker Compose behind a Caddy reverse proxy with automatic TLS certificates.</p>"
+            "<ul>"
+            "<li><strong>Non-negotiable secret hygiene:</strong> Generates strong encryption keys and credentials safely without hardcoding secrets into logs or committed files.</li>"
+            "<li><strong>Automatic HTTPS with Caddy:</strong> Configures reverse-proxy headers, webhooks, and TLS renewal cleanly out of the box.</li>"
+            "<li><strong>Clear guardrails:</strong> Explicitly lists common self-hosting pitfalls to avoid (exposed ports, unpinned images, missing volume backups).</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use the n8n-self-hosting skill to prepare a hardened docker-compose.yml and Caddyfile for self-hosting n8n on Ubuntu with automatic HTTPS and safe env handling.",
+            "Apply n8n-self-hosting to audit our existing n8n Docker deployment for webhook TLS headers, secret hygiene, and backup persistence.",
+        ),
+        "related_skills": (
+            ("docker-expert", "docker-expert (Docker security hardening and multi-stage builds)"),
+            ("headless", "headless (secure SSH provisioning without exposing passwords)"),
+            ("cloudflare-security-audit", "cloudflare-security-audit (edge firewall and DNS hardening)"),
+        ),
+        "related_blog": ("trien-khai-n8n-docker-compose", "Deploy Production n8n with Docker Compose and AI Agents"),
+        "faqs": (
+            (
+                "How do I install the n8n-self-hosting skill without NPX?",
+                "Run ./vas install n8n-self-hosting --target <agent> --mode link via the Python 3 VAS CLI, or click Copy Agent Prompt on VAS for zero-clone SHA-256 verified installation.",
+            ),
+            (
+                "Why does n8n-self-hosting pair Docker Compose with Caddy?",
+                "Caddy automatically provisions and renews HTTPS certificates and forwards webhook headers cleanly without manual Certbot cron jobs.",
+            ),
+            (
+                "Does n8n-self-hosting enforce secret safety?",
+                "Yes. Rule 1 enforces strict secret hygiene so encryption keys and database credentials are never hardcoded or leaked into terminal history.",
+            ),
+        ),
+    },
 }
 
 
@@ -928,9 +1288,12 @@ def _render_skill_7agent_install_html(sid):
 
 FLAGSHIP_SKILL_IDS = (
     "frontend-design", "taste-design", "unslop", "heydamir-unslop", "superpowers",
-    "refactoring-ui", "logo-design", "apple-design", "make-interfaces-feel-better",
-    "diagram-design", "skillshare", "ai-search", "ads-incrementality-check",
-    "senior-frontend", "webapp-testing", "code-review",
+    "humanizer", "impeccable", "refactoring-ui", "webapp-testing", "code-review",
+    "skillevaluator", "motion-prompt", "remotion-create", "skillshare",
+    "docker-expert", "apple-design", "ai-search", "n8n-self-hosting",
+    "logo-design", "make-interfaces-feel-better",
+    "diagram-design", "ads-incrementality-check",
+    "senior-frontend",
     "systematic-debugging", "pdf", "docx", "pptx", "xlsx",
     "motion-prompt", "claude-awesome-video-creation", "video-shotcraft", "watch",
     "skillevaluator", "generate-design", "shadcn-ui", "extract-design-md",
@@ -1842,7 +2205,8 @@ def _build_english_blog_html(source, slug):
 
 def _seo_page_shell(*, depth, route, title_vi, title_en, desc_vi, desc_en, og_path,
                     json_ld_list, body_html, total, versions, analytics,
-                    lang="vi", hreflang_pair=None, alt_lang_href=None, alt_lang_nofollow=False):
+                    lang="vi", hreflang_pair=None, alt_lang_href=None, alt_lang_nofollow=False,
+                    extra_scripts=()):
     prefix = "../" * depth
     canonical = PRIMARY_ORIGIN + route
     og_url = PRIMARY_ORIGIN + og_path
@@ -1855,6 +2219,7 @@ def _seo_page_shell(*, depth, route, title_vi, title_en, desc_vi, desc_en, og_pa
     en_count = f"{total:,}"
     hub_href = f"{prefix}en/hub/" if is_en else f"{prefix}hub/"
     blog_href = f"{prefix}en/blog/" if is_en else f"{prefix}blog/"
+    validator_href = f"{prefix}en/tools/skill-validator/" if is_en else f"{prefix}tools/skill-validator/"
     home_catalog_href = f"{prefix}?lang=en#catalog" if is_en else f"{prefix}#catalog"
     home_href = f"{prefix}?lang=en" if is_en else prefix
     nav_label = "Navigation" if is_en else "Điều hướng"
@@ -1870,6 +2235,11 @@ def _seo_page_shell(*, depth, route, title_vi, title_en, desc_vi, desc_en, og_pa
     schemas = "\n".join(
         f'<script type="application/ld+json">{json.dumps(item, ensure_ascii=False)}</script>'
         for item in json_ld_list
+    )
+    extra_script_tags = "".join(
+        f'\n<script src="{prefix}{src}?v={versions[src]}" defer></script>'
+        for src in extra_scripts
+        if src in versions
     )
     html = f'''<!doctype html>
 <html lang="{lang}" data-theme="light">
@@ -1893,7 +2263,7 @@ def _seo_page_shell(*, depth, route, title_vi, title_en, desc_vi, desc_en, og_pa
 <meta name="twitter:description" content="{escape(active_desc, quote=True)}">
 <meta name="twitter:image" content="{og_url}">
 {schemas}
-<script src="{prefix}blog/blog.js?v={versions["blog/blog.js"]}" defer></script>
+<script src="{prefix}blog/blog.js?v={versions["blog/blog.js"]}" defer></script>{extra_script_tags}
 </head>
 <body>
 <a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
@@ -1909,7 +2279,7 @@ def _seo_page_shell(*, depth, route, title_vi, title_en, desc_vi, desc_en, og_pa
 <main id="guide-main" class="shell guide-main" tabindex="-1"{main_extra} data-page-titles='{titles_attr}' data-page-descriptions='{descs_attr}'>
 {body_html}
 </main>
-<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Thư viện skill AI mã nguồn mở. Quy trình rõ ràng, không cần NPX.</span><span data-language="en" hidden>Open-source AI agent skills. Clear playbooks, zero NPX.</span></p><div><a href="{home_href}" data-home><span data-language="vi">Thư viện skill</span><span data-language="en" hidden>Skill library</span></a><a href="{hub_href}" data-guide-link><span data-language="vi">Chuyên đề</span><span data-language="en" hidden>Topic hubs</span></a><a href="{blog_href}" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Thư viện skill AI mã nguồn mở. Quy trình rõ ràng, không cần NPX.</span><span data-language="en" hidden>Open-source AI agent skills. Clear playbooks, zero NPX.</span></p><div><a href="{home_href}" data-home><span data-language="vi">Thư viện skill</span><span data-language="en" hidden>Skill library</span></a><a href="{hub_href}" data-guide-link><span data-language="vi">Chuyên đề</span><span data-language="en" hidden>Topic hubs</span></a><a href="{blog_href}" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a><a href="{validator_href}" data-clean-guide-link><span data-language="vi">Kiểm tra SKILL.md</span><span data-language="en" hidden>SKILL.md Validator</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
 </body></html>
 '''
     if alt_lang_href:
@@ -1930,10 +2300,10 @@ def generate_seo_pages(root, output, manifests, analytics):
     en_total = f"{total:,}"
     versions = {
         rel: sha256((output / rel).read_bytes()).hexdigest()[:12]
-        for rel in ("catalog.css", "blog/blog.css", "blog/blog.js")
+        for rel in ("catalog.css", "blog/blog.css", "blog/blog.js", "tools/skill-validator.js")
         if (output / rel).is_file()
     }
-    if len(versions) < 3:
+    if not all(k in versions for k in ("catalog.css", "blog/blog.css", "blog/blog.js")):
         return [], []
     blog_meta = _blog_index_metadata(output)
     default_og = "assets/social-preview.png"
@@ -1995,14 +2365,15 @@ def generate_seo_pages(root, output, manifests, analytics):
     hub_cards = []
     en_hub_cards = []
 
-    # 2. Generate individual Hub pages (both VI /hub/<slug>/ and EN /en/hub/<slug>/)
+    # 2. Generate individual Hub pages (both VI /hub/<slug>/ and EN /en/hub/<en_slug>/)
     for idx_num, hub in enumerate(SEO_HUBS, start=1):
         skills = _hub_skills(hub, index_list, by_id)
         if not skills:
             continue
         slug = hub["slug"]
+        en_slug = hub.get("en_slug", slug)
         route = f"hub/{slug}/"
-        en_route = f"en/hub/{slug}/"
+        en_route = f"en/hub/{en_slug}/"
         hub_routes.append(route)
         en_hub_routes.append(en_route)
         hub_hreflang = (PRIMARY_ORIGIN + route, PRIMARY_ORIGIN + en_route)
@@ -2049,7 +2420,7 @@ def generate_seo_pages(root, output, manifests, analytics):
 
         for lang_code, cur_depth, cur_route, cur_out in (
             ("vi", 2, route, output / "hub" / slug / "index.html"),
-            ("en", 3, en_route, output / "en" / "hub" / slug / "index.html"),
+            ("en", 3, en_route, output / "en" / "hub" / en_slug / "index.html"),
         ):
             root_rel = "../" * cur_depth
             items_html = []
@@ -2150,7 +2521,7 @@ def generate_seo_pages(root, output, manifests, analytics):
                     ],
                 })
             cur_out.parent.mkdir(parents=True, exist_ok=True)
-            hub_alt_href = f"../../../hub/{slug}/" if lang_code == "en" else f"../../en/hub/{slug}/"
+            hub_alt_href = f"../../../hub/{slug}/" if lang_code == "en" else f"../../en/hub/{en_slug}/"
             cur_out.write_text(_seo_page_shell(
                 depth=cur_depth, route=cur_route, title_vi=hub["title_vi"], title_en=hub["title_en"],
                 desc_vi=hub["desc_vi"], desc_en=hub["desc_en"], og_path=og_path,
@@ -2170,10 +2541,10 @@ def generate_seo_pages(root, output, manifests, analytics):
         en_hub_cards.append(
             f'<article class="guide-list-item"><span class="guide-list-number">{idx_num:02d}</span><div>'
             f'<p class="guide-eyebrow"><span data-language="vi">{eyebrow_vi}</span><span data-language="en" hidden>{eyebrow_en}</span></p>'
-            f'<h2><a href="./{slug}/" data-guide-link><span data-language="vi">{escape(hub["h1_vi"])}</span><span data-language="en" hidden>{escape(hub["h1_en"])}</span></a></h2>'
+            f'<h2><a href="./{en_slug}/" data-guide-link><span data-language="vi">{escape(hub["h1_vi"])}</span><span data-language="en" hidden>{escape(hub["h1_en"])}</span></a></h2>'
             f'<p><span data-language="vi">{escape(hub["desc_vi"])}</span><span data-language="en" hidden>{escape(hub["desc_en"])}</span></p>'
-            f'<a class="text-link" href="./{slug}/" data-guide-link><span data-language="vi">Xem {len(skills)} skill chọn lọc →</span><span data-language="en" hidden>Explore {len(skills)} curated skills →</span></a>'
-            f'</div><code>/en/hub/{slug}/</code></article>'
+            f'<a class="text-link" href="./{en_slug}/" data-guide-link><span data-language="vi">Xem {len(skills)} skill chọn lọc →</span><span data-language="en" hidden>Explore {len(skills)} curated skills →</span></a>'
+            f'</div><code>/en/hub/{en_slug}/</code></article>'
         )
 
     # 3. Generate /hub/index.html and /en/hub/index.html
@@ -2300,7 +2671,7 @@ def generate_seo_pages(root, output, manifests, analytics):
         related_hubs_html = ""
         if matched_hubs:
             hlinks = "".join(
-                f'<a href="../../en/hub/{h["slug"]}/" data-guide-link><span data-language="vi">{escape(h["h1_vi"])} →</span><span data-language="en" hidden>{escape(h["h1_en"])} →</span></a>'
+                f'<a href="../../en/hub/{h.get("en_slug", h["slug"])}/" data-guide-link><span data-language="vi">{escape(h["h1_vi"])} →</span><span data-language="en" hidden>{escape(h["h1_en"])} →</span></a>'
                 for h in matched_hubs[:4]
             )
             related_hubs_html = (
@@ -2421,6 +2792,131 @@ def generate_seo_pages(root, output, manifests, analytics):
             lang="en", alt_lang_href=vi_library_url, alt_lang_nofollow=True,
         ), encoding="utf-8")
 
+    # 4b. Generate Free Client-Side SKILL.md Validator pages (/tools/skill-validator/ & /en/tools/skill-validator/)
+    tool_routes = []
+    if "tools/skill-validator.js" in versions:
+        val_hreflang = (
+            f"{PRIMARY_ORIGIN}tools/skill-validator/",
+            f"{PRIMARY_ORIGIN}en/tools/skill-validator/",
+        )
+        val_faqs = (
+            (
+                "Công cụ kiểm tra SKILL.md này có gửi nội dung của tôi lên máy chủ không?",
+                "Không. Toàn bộ quá trình phân tích YAML frontmatter, ước tính token và tạo lệnh chạy hoàn toàn trên trình duyệt của bạn (client-side), không gửi dữ liệu về máy chủ hay công cụ phân tích nào.",
+                "Does the SKILL.md Validator send my pasted file to any server?",
+                "No. YAML frontmatter checks, token estimation, and 7-agent install command generation run 100% locally in your browser with zero server uploads or form telemetry.",
+            ),
+            (
+                "Chuẩn SKILL.md yêu cầu những trường bắt buộc nào?",
+                "Theo đặc tả mở agentskills.io, mỗi tệp SKILL.md cần khối YAML frontmatter nằm giữa hai dòng --- với tối thiểu hai trường bắt buộc: name (chữ thường dạng kebab-case) và description (mô tả rõ chức năng và thời điểm kích hoạt).",
+                "Which fields are required in an agentskills.io SKILL.md file?",
+                "Every SKILL.md requires a YAML frontmatter block wrapped in --- lines with two required fields: a lowercase kebab-case name and a clear description explaining what the skill does and when agents should trigger it.",
+            ),
+            (
+                "Tại sao cần kiểm tra ngân sách token cho frontmatter và phần thân?",
+                "AI coding agent áp dụng Progressive Disclosure: luôn nạp phần frontmatter (name + description) để quyết định kích hoạt và chỉ đọc toàn văn phần thân khi cần. Giữ frontmatter gọn (~dưới 180 token) và tách tài liệu lớn sang references/ giúp tiết kiệm ngữ cảnh.",
+                "Why check frontmatter and body token budgets?",
+                "Coding agents use Progressive Disclosure: frontmatter loads in every session while the body loads only on demand. Keeping frontmatter under ~180 tokens and moving bulky reference tables into references/ keeps context lean.",
+            ),
+        )
+        for lang_code, cur_depth, cur_route, cur_out, alt_href in (
+            ("vi", 2, "tools/skill-validator/", output / "tools/skill-validator/index.html", "../../en/tools/skill-validator/"),
+            ("en", 3, "en/tools/skill-validator/", output / "en/tools/skill-validator/index.html", "../../../tools/skill-validator/"),
+        ):
+            root_rel = "../" * cur_depth
+            home_link = f"{root_rel}?lang=en" if lang_code == "en" else root_rel
+            hub_link = f"{root_rel}en/hub/" if lang_code == "en" else f"{root_rel}hub/"
+            tool_routes.append(cur_route)
+            val_faq_html = "".join(
+                f'<details><summary><span data-language="vi">{escape(q_vi)}</span><span data-language="en" hidden>{escape(q_en)}</span></summary>'
+                f'<p><span data-language="vi">{escape(a_vi)}</span><span data-language="en" hidden>{escape(a_en)}</span></p></details>'
+                for q_vi, a_vi, q_en, a_en in val_faqs
+            )
+            val_body = (
+                f'<nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="{home_link}" data-home>VAS</a><span>/</span>'
+                f'<a href="{hub_link}" data-guide-link><span data-language="vi">Chuyên đề</span><span data-language="en" hidden>Topic Hubs</span></a><span>/</span>'
+                f'<span><span data-language="vi">Kiểm tra SKILL.md</span><span data-language="en" hidden>SKILL.md Validator</span></span></nav>'
+                '<section class="guide-heading">'
+                '<p class="guide-eyebrow"><span data-language="vi">Công cụ miễn phí trên trình duyệt · Không gửi dữ liệu ra ngoài</span><span data-language="en" hidden>Free browser-only tool · Zero server uploads</span></p>'
+                '<h1><span data-language="vi">Kiểm tra chuẩn SKILL.md &amp; Tạo lệnh cài 7 AI Agent</span><span data-language="en" hidden>SKILL.md Validator &amp; 7-Agent Command Generator</span></h1>'
+                '<p class="guide-index-intro"><span data-language="vi">Dán tệp <code>SKILL.md</code> của bạn để kiểm tra tức thì chuẩn YAML frontmatter <code>agentskills.io</code>, ước tính số token Progressive Disclosure, rà lỗi đường dẫn/NPX và tạo sẵn lệnh cài cho Claude Code, Cursor, Codex, Antigravity, Windsurf, Cline và GitHub Copilot CLI.</span>'
+                '<span data-language="en" hidden>Paste any <code>SKILL.md</code> file to validate <code>agentskills.io</code> YAML frontmatter, estimate Progressive Disclosure token budgets, catch hardcoded paths or NPX commands, and generate ready-to-run install paths for Claude Code, Cursor, Codex, Antigravity, Windsurf, Cline, and GitHub Copilot CLI.</span></p>'
+                '</section>'
+                '<article class="guide-prose">'
+                '<div class="validator-actions">'
+                '<button class="button" type="button" data-validator-sample="valid"><span data-language="vi">Mẫu đạt chuẩn</span><span data-language="en" hidden>Load valid sample</span></button>'
+                '<button class="button" type="button" data-validator-sample="issues"><span data-language="vi">Mẫu có lỗi</span><span data-language="en" hidden>Load sample with issues</span></button>'
+                '<button class="button" type="button" data-validator-sample="minimal"><span data-language="vi">Khung tối giản</span><span data-language="en" hidden>Load starter template</span></button>'
+                '</div>'
+                '<label for="skill-md-input"><strong><span data-language="vi">Nội dung tệp SKILL.md</span><span data-language="en" hidden>Paste SKILL.md contents</span></strong></label>'
+                '<textarea id="skill-md-input" class="validator-input" spellcheck="false" aria-label="SKILL.md content"></textarea>'
+                '<div id="validator-metrics" class="validator-metrics" aria-live="polite"></div>'
+                '<h2><span data-language="vi">Kết quả kiểm tra chuẩn agentskills.io</span><span data-language="en" hidden>agentskills.io Spec &amp; Hygiene Checks</span></h2>'
+                '<ul id="validator-results" class="validator-results" aria-live="polite"></ul>'
+                '<h2><span data-language="vi">Thư mục &amp; lệnh cài đặt Zero-NPX cho 7 AI Agent</span><span data-language="en" hidden>Target Paths &amp; Zero-NPX Commands for 7 AI Agents</span></h2>'
+                '<div class="validator-actions">'
+                '<button id="validator-copy-all" class="button primary" type="button"><span data-language="vi">Sao chép cả 7 lệnh cài</span><span data-language="en" hidden>Copy all 7 install commands</span></button>'
+                '<span id="validator-status" class="validator-status" role="status" aria-live="polite"></span>'
+                '</div>'
+                '<div class="guide-table-wrap"><table><thead><tr>'
+                '<th><span data-language="vi">AI Coding Agent</span><span data-language="en" hidden>AI Coding Agent</span></th>'
+                '<th><span data-language="vi">Đường dẫn tệp</span><span data-language="en" hidden>Target Path</span></th>'
+                '<th><span data-language="vi">Lệnh cài VAS CLI</span><span data-language="en" hidden>VAS CLI Command</span></th>'
+                '</tr></thead><tbody id="validator-agent-rows"></tbody></table></div>'
+                '</article>'
+                '<section class="guide-related"><h2><span data-language="vi">Câu hỏi thường gặp</span><span data-language="en" hidden>Frequently Asked Questions</span></h2>'
+                f'<div class="guide-prose">{val_faq_html}</div></section>'
+            )
+            val_json = [
+                {
+                    "@context": "https://schema.org",
+                    "@type": "WebApplication",
+                    "name": "SKILL.md Validator & 7-Agent Command Generator" if lang_code == "en" else "Công cụ kiểm tra SKILL.md & Tạo lệnh 7 AI Agent",
+                    "description": (
+                        "Free browser-based validator for agentskills.io SKILL.md frontmatter, Progressive Disclosure token budgets, and zero-NPX install commands for 7 AI coding agents."
+                        if lang_code == "en"
+                        else "Công cụ trực tuyến miễn phí kiểm tra chuẩn YAML frontmatter SKILL.md (agentskills.io), ước tính token và tạo lệnh cài không cần NPX cho 7 AI coding agent."
+                    ),
+                    "url": PRIMARY_ORIGIN + cur_route,
+                    "applicationCategory": "DeveloperApplication",
+                    "operatingSystem": "Any",
+                    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+                    "inLanguage": "en" if lang_code == "en" else "vi-VN",
+                },
+                {
+                    "@context": "https://schema.org",
+                    "@type": "FAQPage",
+                    "mainEntity": [
+                        {
+                            "@type": "Question",
+                            "name": q_en if lang_code == "en" else q_vi,
+                            "acceptedAnswer": {"@type": "Answer", "text": a_en if lang_code == "en" else a_vi},
+                        }
+                        for q_vi, a_vi, q_en, a_en in val_faqs
+                    ],
+                },
+                {
+                    "@context": "https://schema.org",
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": 1, "name": "Vie Agentic Skill", "item": PRIMARY_ORIGIN},
+                        {"@type": "ListItem", "position": 2, "name": "SKILL.md Validator" if lang_code == "en" else "Kiểm tra SKILL.md", "item": PRIMARY_ORIGIN + cur_route},
+                    ],
+                },
+            ]
+            cur_out.parent.mkdir(parents=True, exist_ok=True)
+            cur_out.write_text(_seo_page_shell(
+                depth=cur_depth, route=cur_route,
+                title_vi="Kiểm tra SKILL.md Online & Tạo Lệnh 7 AI Agent — VAS",
+                title_en="SKILL.md Validator & 7-Agent Command Generator — VAS",
+                desc_vi="Kiểm tra chuẩn YAML frontmatter agentskills.io, ước tính token Progressive Disclosure và tạo lệnh cài Zero-NPX cho Claude Code, Cursor, Codex, Antigravity.",
+                desc_en="Free client-side SKILL.md validator: check agentskills.io YAML frontmatter, estimate Progressive Disclosure tokens, and generate zero-NPX install commands for 7 AI agents.",
+                og_path=default_og, json_ld_list=val_json, body_html=val_body,
+                total=total, versions=versions, analytics=analytics, lang=lang_code,
+                hreflang_pair=val_hreflang, alt_lang_href=alt_href,
+                extra_scripts=("tools/skill-validator.js",),
+            ), encoding="utf-8")
+
     # 5. Generate _site/llms.txt for AEO / GEO (AI Search citation)
     llms_lines = [
         "# Vie Agentic Skill (VAS)",
@@ -2434,13 +2930,16 @@ def generate_seo_pages(root, output, manifests, analytics):
         f"- Topic & Agent Hubs (VI): {PRIMARY_ORIGIN}hub/",
         f"- Practical Guides (EN): {PRIMARY_ORIGIN}en/blog/",
         f"- Practical Guides (VI): {PRIMARY_ORIGIN}blog/",
+        f"- Free SKILL.md Validator (EN): {PRIMARY_ORIGIN}en/tools/skill-validator/",
+        f"- Free SKILL.md Validator (VI): {PRIMARY_ORIGIN}tools/skill-validator/",
         "",
         "## Topic & Agent Hubs (English)",
         "",
     ]
     for hub in SEO_HUBS:
-        if f"en/hub/{hub['slug']}/" in en_hub_routes:
-            llms_lines.append(f"- [{hub['h1_en']}]({PRIMARY_ORIGIN}en/hub/{hub['slug']}/): {hub['desc_en']}")
+        en_slug = hub.get("en_slug", hub["slug"])
+        if f"en/hub/{en_slug}/" in en_hub_routes:
+            llms_lines.append(f"- [{hub['h1_en']}]({PRIMARY_ORIGIN}en/hub/{en_slug}/): {hub['desc_en']}")
     llms_lines.extend(["", "## Flagship Skills", ""])
     for sid in flagship_ids[:50]:
         llms_lines.append(f"- [{sid}]({PRIMARY_ORIGIN}skill/{sid}/): {_clip(by_id[sid].get('description', ''), 140)}")
@@ -2465,6 +2964,8 @@ def generate_seo_pages(root, output, manifests, analytics):
     for route in en_hub_routes:
         sitemap_entries.append((PRIMARY_ORIGIN + route, today))
     for route in skill_routes:
+        sitemap_entries.append((PRIMARY_ORIGIN + route, today))
+    for route in tool_routes:
         sitemap_entries.append((PRIMARY_ORIGIN + route, today))
 
     xml_lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

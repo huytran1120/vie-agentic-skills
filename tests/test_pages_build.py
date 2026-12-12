@@ -629,6 +629,44 @@ class PagesBuildTests(unittest.TestCase):
                     self.assertIn('href="../../../skill/superpowers/"', en_hub_content)
                     self.assertIn("15 skill nên cài đầu tiên cho Google Antigravity", content)
                     self.assertIn('href="../../skill/superpowers/"', content)
+                elif slug == "codex":
+                    self.assertIn("12 Codex Skills to Install First", en_hub_content)
+                    self.assertIn(".codex/skills vs .agents/skills", en_hub_content)
+                    self.assertIn("12 skill nên cài đầu tiên cho OpenAI Codex", content)
+                elif slug == "cursor":
+                    self.assertIn("12 Cursor Skills to Install First", en_hub_content)
+                    self.assertIn(".cursor/skills vs .cursor/rules", en_hub_content)
+                    self.assertIn("12 skill nên cài đầu tiên cho Cursor IDE", content)
+                elif slug == "claude-code":
+                    self.assertIn("12 Claude Code Skills to Install First", en_hub_content)
+                    self.assertIn(".claude/skills vs CLAUDE.md", en_hub_content)
+                    self.assertIn("12 skill nên cài đầu tiên cho Claude Code", content)
+        # 2b. Clean English domain hub slugs + 308 redirects from old Vietnamese slugs in vercel.json
+        en_domain_slug_map = {
+            "thiet-ke-ui-ux": "ui-ux-design",
+            "kiem-thu-va-qa": "testing-qa",
+            "ai-ml-va-llm": "ai-ml-llm",
+            "phat-trien-phan-mem": "software-development",
+            "devops-va-cloud": "devops-cloud",
+            "bao-mat-he-thong": "security-audit",
+            "blender-va-do-hoa-3d": "blender-3d-gamedev",
+            "tai-lieu-va-du-lieu": "documents-data",
+        }
+        vercel_cfg = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
+        redirect_map = {
+            r["src"]: r.get("headers", {}).get("Location")
+            for r in vercel_cfg.get("routes", [])
+            if r.get("status") == 308
+        }
+        for vi_slug, en_slug in en_domain_slug_map.items():
+            en_page = output / "en/hub" / en_slug / "index.html"
+            self.assertTrue(en_page.is_file(), f"Missing English domain hub: {en_slug}")
+            self.assertFalse((output / "en/hub" / vi_slug).exists(), f"Old VI slug should not exist under /en/hub/: {vi_slug}")
+            en_raw = en_page.read_text(encoding="utf-8")
+            self.assertIn(f'rel="canonical" href="https://vie-agentic-skills.vercel.app/en/hub/{en_slug}/"', en_raw)
+            self.assertIn(f'hreflang="vi" href="https://vie-agentic-skills.vercel.app/hub/{vi_slug}/"', en_raw)
+            self.assertEqual(redirect_map.get(f"^/en/hub/{vi_slug}/?$"), f"/en/hub/{en_slug}/")
+            self.assertEqual(redirect_map.get(f"^/hub/{vi_slug}/?$"), f"/en/hub/{en_slug}/")
         # 3. Flagship static skill pages (pure English matching SKILL.md runbooks + nofollow on parameterized SPA CTA)
         for sid in ("refactoring-ui", "logo-design", "ai-search", "code-review", "webapp-testing"):
             page = output / "skill" / sid / "index.html"
@@ -644,8 +682,9 @@ class PagesBuildTests(unittest.TestCase):
         # 3b. Priority deep-guide skill pages: English-only, 7-agent zero-NPX table, FAQPage + SoftwareSourceCode
         for sid in (
             "frontend-design", "taste-design", "unslop", "heydamir-unslop", "superpowers",
-            "impeccable", "refactoring-ui", "webapp-testing", "code-review",
-            "skillevaluator", "motion-prompt", "remotion-create",
+            "humanizer", "impeccable", "refactoring-ui", "webapp-testing", "code-review",
+            "skillevaluator", "motion-prompt", "remotion-create", "skillshare",
+            "docker-expert", "apple-design", "ai-search", "n8n-self-hosting",
         ):
             page = output / "skill" / sid / "index.html"
             self.assertTrue(page.is_file(), f"Missing priority skill page: {sid}")
@@ -661,10 +700,26 @@ class PagesBuildTests(unittest.TestCase):
             self.assertIn("Copy Agent Prompt", content)
             for target in ("claude", "cursor", "codex", "antigravity", "windsurf", "cline", "copilot"):
                 self.assertIn(f"./vas install {sid} --target {target} --mode link", content)
+        # 3c. Free client-side SKILL.md Validator (VI + EN) & IndexNow verification key file
+        vi_val = output / "tools/skill-validator/index.html"
+        en_val = output / "en/tools/skill-validator/index.html"
+        self.assertTrue(vi_val.is_file() and en_val.is_file())
+        for vpath, vlang in ((vi_val, "vi"), (en_val, "en")):
+            vhtml = vpath.read_text(encoding="utf-8")
+            self.assertIn(f'<html lang="{vlang}"', vhtml)
+            self.assertIn(f'data-single-lang="{vlang}"', vhtml)
+            self.assertIn('"WebApplication"', vhtml)
+            self.assertIn('"FAQPage"', vhtml)
+            self.assertIn("tools/skill-validator.js?v=", vhtml)
+            self.assertIn('id="skill-md-input"', vhtml)
+        indexnow_key = output / "0614805a10a843598404b2180c3237e6.txt"
+        self.assertTrue(indexnow_key.is_file())
+        self.assertEqual(indexnow_key.read_text(encoding="utf-8").strip(), "0614805a10a843598404b2180c3237e6")
         # 4. AEO llms.txt & enriched sitemap.xml
         llms = (output / "llms.txt").read_text(encoding="utf-8")
         self.assertIn("# Vie Agentic Skill (VAS)", llms)
-        self.assertIn("https://vie-agentic-skills.vercel.app/en/hub/thiet-ke-ui-ux/", llms)
+        self.assertIn("https://vie-agentic-skills.vercel.app/en/hub/ui-ux-design/", llms)
+        self.assertIn("https://vie-agentic-skills.vercel.app/en/tools/skill-validator/", llms)
         self.assertIn("https://vie-agentic-skills.vercel.app/en/blog/tao-video-khoa-hoc-manim-3b1b/", llms)
         self.assertIn("https://vie-agentic-skills.vercel.app/skill/refactoring-ui/", llms)
         sitemap = ET.parse(output / "sitemap.xml")
@@ -675,11 +730,15 @@ class PagesBuildTests(unittest.TestCase):
         self.assertEqual(len(locs), len(lastmods), "Every URL in built sitemap.xml needs <lastmod>")
         self.assertIn("https://vie-agentic-skills.vercel.app/hub/", locs)
         self.assertIn("https://vie-agentic-skills.vercel.app/en/hub/", locs)
+        self.assertIn("https://vie-agentic-skills.vercel.app/en/hub/ui-ux-design/", locs)
+        self.assertIn("https://vie-agentic-skills.vercel.app/tools/skill-validator/", locs)
+        self.assertIn("https://vie-agentic-skills.vercel.app/en/tools/skill-validator/", locs)
         self.assertIn("https://vie-agentic-skills.vercel.app/hub/claude-code/", locs)
         self.assertIn("https://vie-agentic-skills.vercel.app/en/hub/claude-code/", locs)
         self.assertIn("https://vie-agentic-skills.vercel.app/en/blog/", locs)
         self.assertIn("https://vie-agentic-skills.vercel.app/en/blog/tao-video-khoa-hoc-manim-3b1b/", locs)
         self.assertIn("https://vie-agentic-skills.vercel.app/skill/refactoring-ui/", locs)
+        self.assertIn("https://vie-agentic-skills.vercel.app/skill/humanizer/", locs)
         # 5. Blog BreadcrumbList & bidirectional hreflang + static /en/blog/ and /en/hub/
         sample_blog = (output / "blog/tao-video-khoa-hoc-manim-3b1b/index.html").read_text(encoding="utf-8")
         self.assertIn('"BreadcrumbList"', sample_blog)
@@ -739,7 +798,9 @@ class PagesBuildTests(unittest.TestCase):
             (output / "blog/index.html", False),
             (output / "en/blog/index.html", True),
             (output / "hub/thiet-ke-ui-ux/index.html", False),
-            (output / "en/hub/thiet-ke-ui-ux/index.html", True),
+            (output / "en/hub/ui-ux-design/index.html", True),
+            (output / "tools/skill-validator/index.html", False),
+            (output / "en/tools/skill-validator/index.html", True),
             (output / "skill/refactoring-ui/index.html", True),
             (output / "skill/webapp-testing/index.html", True),
             (output / "en/blog/tao-video-khoa-hoc-manim-3b1b/index.html", True),
