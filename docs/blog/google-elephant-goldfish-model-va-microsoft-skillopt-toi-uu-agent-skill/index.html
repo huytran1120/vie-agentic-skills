@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Google Elephant-Goldfish Model &amp; Microsoft SkillOpt: Tự tối ưu SKILL.md — VAS</title>
+  <meta name="description" content="Hướng dẫn dùng bộ 10 skill Google Elephant-Goldfish Model (26,8k sao) và Microsoft SkillOpt (19,8k sao) trên VAS: review thiết kế ngữ cảnh mới và tối ưu SKILL.md tự động.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/google-elephant-goldfish-model-va-microsoft-skillopt-toi-uu-agent-skill/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Google Elephant-Goldfish Model &amp; Microsoft SkillOpt: Tự tối ưu SKILL.md">
+  <meta property="og:description" content="Hướng dẫn dùng bộ 10 skill Google Elephant-Goldfish Model (26,8k sao) và Microsoft SkillOpt (19,8k sao) trên VAS: review thiết kế ngữ cảnh mới và tối ưu SKILL.md tự động.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/google-elephant-goldfish-model-va-microsoft-skillopt-toi-uu-agent-skill/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/egm-skillopt-agent-optimization.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Google Elephant-Goldfish Model &amp; Microsoft SkillOpt: Tự tối ưu SKILL.md">
+  <meta name="twitter:description" content="Hướng dẫn dùng bộ 10 skill Google Elephant-Goldfish Model (26,8k sao) và Microsoft SkillOpt (19,8k sao) trên VAS: review thiết kế ngữ cảnh mới và tối ưu SKILL.md tự động.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/egm-skillopt-agent-optimization.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Google Elephant-Goldfish Model & Microsoft SkillOpt: Tự tối ưu SKILL.md","description":"Hướng dẫn dùng bộ 10 skill Google Elephant-Goldfish Model (26,8k sao) và Microsoft SkillOpt (19,8k sao) trên VAS: review thiết kế ngữ cảnh mới và tối ưu SKILL.md tự động.","url":"https://vie-agentic-skills.vercel.app/blog/google-elephant-goldfish-model-va-microsoft-skillopt-toi-uu-agent-skill/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/google-elephant-goldfish-model-va-microsoft-skillopt-toi-uu-agent-skill/","inLanguage":["vi","en"],"datePublished":"2026-12-16","dateModified":"2026-12-16","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/egm-skillopt-agent-optimization.jpg"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.783</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,783</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
+  data-page-titles='{"vi":"Google Elephant-Goldfish Model & Microsoft SkillOpt: Tự tối ưu SKILL.md — VAS","en":"Google Elephant-Goldfish Model & Microsoft SkillOpt: Self-Optimizing SKILL.md — VAS"}'
+  data-page-descriptions='{"vi":"Hướng dẫn dùng bộ 10 skill Google Elephant-Goldfish Model (26,8k sao) và Microsoft SkillOpt (19,8k sao) trên VAS: review thiết kế ngữ cảnh mới và tối ưu SKILL.md tự động.","en":"Hands-on guide to Google Elephant-Goldfish Model (26.8k stars, 10 EGM skills) and Microsoft SkillOpt (19.8k stars, skillopt-sleep) on VAS: fresh-context design reviews and automated SKILL.md optimization."}'>
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Kiến trúc AI Agent · Google &amp; Microsoft Open Source</span><span data-language="en" hidden>AI Agent Architecture · Google &amp; Microsoft Open Source</span></p>
+    <h1><span data-language="vi">Google Elephant-Goldfish Model (26,8k★) &amp; Microsoft SkillOpt (19,8k★): Chống trôi ngữ cảnh và tự tối ưu SKILL.md</span><span data-language="en" hidden>Google Elephant-Goldfish Model (26.8k★) &amp; Microsoft SkillOpt (19.8k★): Fresh-Context Reviews and Self-Optimizing SKILL.md</span></h1>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-16">2026-12-16</time></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/egm-skillopt-agent-optimization.jpg" alt="Minh họa kiến trúc Google Elephant-Goldfish Model và Microsoft SkillOpt tối ưu hóa SKILL.md cho AI Coding Agent" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
+
+      <p class="guide-lead" data-language="vi">Hai dự án mã nguồn mở lớn vừa bùng nổ trên GitHub — <strong>Google Elephant-Goldfish Model</strong> (26.800+ sao, Apache-2.0) và <strong>Microsoft SkillOpt</strong> (19.800+ sao, MIT) — cùng giải quyết hai điểm yếu chí mạng nhất của AI Coding Agent hiện nay: <strong>trôi thiết kế khi phiên làm việc kéo dài</strong> và <strong>tệp SKILL.md tĩnh không tự tiến hóa từ sai sót thực tế</strong>. Cả bộ 11 skill từ hai kho này hiện đã có sẵn trên VAS để cài không cần <code>npx</code>.</p>
+      <p class="guide-lead" data-language="en" hidden>Two breakout open-source releases—<strong>Google’s Elephant-Goldfish Model</strong> (26,800+ stars, Apache-2.0) and <strong>Microsoft’s SkillOpt</strong> (19,800+ stars, MIT)—attack the two biggest bottlenecks in production AI coding agents: <strong>design drift during long sessions</strong> and <strong>static SKILL.md playbooks that never learn from real failures</strong>. All 11 skills from both repositories are now packaged in VAS for zero-NPX installation.</p>
+
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#egm-la-gi"><span data-language="vi">1. Google Elephant-Goldfish Model (EGM): Tách trí nhớ bền vững khỏi góc nhìn phản biện</span><span data-language="en" hidden>1. Google Elephant-Goldfish Model (EGM): Separating Durable Memory from Fresh-Context Review</span></a></li>
+          <li><a href="#bo-10-skill-egm"><span data-language="vi">2. Bản đồ 10 skill EGM đã tích hợp trong VAS</span><span data-language="en" hidden>2. Map of All 10 EGM Skills Integrated in VAS</span></a></li>
+          <li><a href="#microsoft-skillopt"><span data-language="vi">3. Microsoft SkillOpt (skillopt-sleep): Huấn luyện SKILL.md bằng chu kỳ tự học ban đêm</span><span data-language="en" hidden>3. Microsoft SkillOpt (skillopt-sleep): Optimizing SKILL.md Through Offline Sleep Cycles</span></a></li>
+          <li><a href="#ket-hop-workflow"><span data-language="vi">4. Khi nào dùng EGM, khi nào dùng SkillOpt và cách kết hợp với SkillEvaluator</span><span data-language="en" hidden>4. When to Use EGM vs. SkillOpt and How to Pair with SkillEvaluator</span></a></li>
+          <li><a href="#cai-dat-vas"><span data-language="vi">5. Cài đặt ngay bằng VAS CLI (Zero-NPX)</span><span data-language="en" hidden>5. Zero-NPX Installation via VAS CLI</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="egm-la-gi"><span data-language="vi">1. Google Elephant-Goldfish Model (EGM): Tách trí nhớ bền vững khỏi góc nhìn phản biện</span><span data-language="en" hidden>1. Google Elephant-Goldfish Model (EGM): Separating Durable Memory from Fresh-Context Review</span></h2>
+      <div data-language="vi">
+        <p>Khi một AI agent viết tài liệu thiết kế rồi tự đọc lại trong cùng cửa sổ ngữ cảnh, nó rơi vào bẫy <strong>thiên kiến xác nhận (confirmation bias)</strong>: agent nhớ ý định ngầm trong đầu mình và tự động bỏ qua các lỗ hổng logic hoặc giả định thiếu rõ ràng. <strong>Elephant-Goldfish Model (EGM)</strong> của Google tách quá trình kỹ thuật thành hai vai trò đối lập nhưng bổ trợ nhau:</p>
+        <ul>
+          <li><strong>Trí nhớ Voi (Elephant):</strong> Toàn bộ quyết định kiến trúc, giả định, hợp đồng API và phạm vi dự án được ghi ra tài liệu bền vững có cấu trúc chặt chẽ trong repo (design docs + directory READMEs).</li>
+          <li><strong>Phản biện Cá vàng (Goldfish Review Protocol):</strong> Mỗi vòng đánh giá được giao cho một reviewer agent ở <strong>ngữ cảnh hoàn toàn trắng</strong> — không biết lịch sử trò chuyện trước đó, chỉ đọc đúng bản thiết kế và mã nguồn thực tế để soi ra các chỗ mơ hồ, mâu thuẫn hoặc lệch giữa tài liệu với code.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <p>When an AI agent drafts a design document and reviews it inside the same conversation window, it falls into <strong>confirmation bias</strong>—remembering its own unspoken assumptions and glossing over ambiguous interfaces. Google’s <strong>Elephant-Goldfish Model (EGM)</strong> splits engineering rigor into two complementary roles:</p>
+        <ul>
+          <li><strong>The Elephant (Durable Memory):</strong> Architectural decisions, invariants, API contracts, and repository intent live in structured design documents and subtree READMEs rather than ephemeral chat transcripts.</li>
+          <li><strong>The Goldfish (Fresh-Context Reviewer):</strong> Every review cycle dispatches a reviewer agent with <strong>zero prior chat history</strong>. Reading only the written spec and codebase, the goldfish immediately exposes unstated assumptions, missing edge cases, and doc-to-code drift.</li>
+        </ul>
+      </div>
+
+      <h2 id="bo-10-skill-egm"><span data-language="vi">2. Bản đồ 10 skill EGM đã tích hợp trong VAS</span><span data-language="en" hidden>2. Map of All 10 EGM Skills Integrated in VAS</span></h2>
+      <div style="overflow-x: auto; margin-block: 24px;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px; text-align: left;">
+          <thead>
+            <tr style="border-bottom: 2px solid var(--line);">
+              <th style="padding: 10px 12px; color: var(--ink);">Skill ID</th>
+              <th style="padding: 10px 12px; color: var(--ink);"><span data-language="vi">Vai trò trong quy trình EGM</span><span data-language="en" hidden>Role in EGM Workflow</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--line);">
+              <td style="padding: 10px 12px;"><a data-catalog-skill="egm" href="../../?lang=vi&amp;skill=egm&amp;agent=antigravity"><code>egm</code></a> / <a data-catalog-skill="egm-lite" href="../../?lang=vi&amp;skill=egm-lite&amp;agent=antigravity"><code>egm-lite</code></a></td>
+              <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Điểm khởi chạy &amp; điều phối toàn bộ vòng đời EGM (bản đầy đủ và bản gọn cho tác vụ nhỏ).</span><span data-language="en" hidden>Entrypoint orchestrators for full EGM lifecycles and lightweight single-feature tasks.</span></td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line);">
+              <td style="padding: 10px 12px;"><a data-catalog-skill="egm-brainstorm" href="../../?lang=vi&amp;skill=egm-brainstorm&amp;agent=antigravity"><code>egm-brainstorm</code></a> &amp; <a data-catalog-skill="egm-draft" href="../../?lang=vi&amp;skill=egm-draft&amp;agent=antigravity"><code>egm-draft</code></a></td>
+              <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Biến ý tưởng sơ khai thành bản tóm tắt khái niệm rồi soạn tài liệu thiết kế từng phần rõ ràng.</span><span data-language="en" hidden>Turns rough ideas into a structured concepts brief, then drafts the design doc section-by-section.</span></td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line);">
+              <td style="padding: 10px 12px;"><a data-catalog-skill="egm-review" href="../../?lang=vi&amp;skill=egm-review&amp;agent=antigravity"><code>egm-review</code></a> &amp; <a data-catalog-skill="egm-review-loop" href="../../?lang=vi&amp;skill=egm-review-loop&amp;agent=antigravity"><code>egm-review-loop</code></a></td>
+              <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Chạy giao thức Goldfish Review (ngữ cảnh trắng) một lượt hoặc lặp nhiều vòng cho tới khi sạch lỗi thiết kế.</span><span data-language="en" hidden>Executes single-pass or multi-round fresh-context Goldfish Reviews until every critical finding is closed.</span></td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line);">
+              <td style="padding: 10px 12px;"><a data-catalog-skill="egm-resolve" href="../../?lang=vi&amp;skill=egm-resolve&amp;agent=antigravity"><code>egm-resolve</code></a> &amp; <a data-catalog-skill="egm-drift-report" href="../../?lang=vi&amp;skill=egm-drift-report&amp;agent=antigravity"><code>egm-drift-report</code></a></td>
+              <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Xử lý từng nhận xét review và quét toàn bộ repo phát hiện độ lệch giữa tài liệu thiết kế với mã nguồn thực tế.</span><span data-language="en" hidden>Resolves review findings systematically and audits doc-to-code drift across the repository.</span></td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line);">
+              <td style="padding: 10px 12px;"><a data-catalog-skill="egm-bootstrap" href="../../?lang=vi&amp;skill=egm-bootstrap&amp;agent=antigravity"><code>egm-bootstrap</code></a> &amp; <a data-catalog-skill="egm-in-chat" href="../../?lang=vi&amp;skill=egm-in-chat&amp;agent=antigravity"><code>egm-in-chat</code></a></td>
+              <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Khởi tạo hệ thống <code>README.md</code> cho từng thư mục con và hỗ trợ chạy EGM trực tiếp trong hội thoại ngắn.</span><span data-language="en" hidden>Bootstraps subtree directory READMEs and runs streamlined EGM workflows directly inside chat sessions.</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="microsoft-skillopt"><span data-language="vi">3. Microsoft SkillOpt (skillopt-sleep): Huấn luyện SKILL.md bằng chu kỳ tự học ban đêm</span><span data-language="en" hidden>3. Microsoft SkillOpt (skillopt-sleep): Optimizing SKILL.md Through Offline Sleep Cycles</span></h2>
+      <div data-language="vi">
+        <p>Nếu EGM giữ cho thiết kế dự án sắc bén, thì <strong>Microsoft SkillOpt</strong> tập trung vào chính tệp <code>SKILL.md</code>. Thay vì fine-tune trọng số mô hình tốn kém, SkillOpt coi các câu lệnh và quy trình trong <code>SKILL.md</code> như <strong>tham số không gian văn bản có thể tối ưu hóa (trainable text-space parameters)</strong> trong khi giữ nguyên mô hình LLM gốc.</p>
+        <p>Với skill <a data-catalog-skill="skillopt-sleep" href="../../?lang=vi&amp;skill=skillopt-sleep&amp;agent=antigravity">skillopt-sleep</a>, AI agent có thể chạy một chu kỳ "ngủ" ngoại tuyến (offline sleep cycle) để rà lại nhật ký phiên làm việc đã qua: tìm những lần người dùng phải sửa tay hoặc agent hiểu nhầm ngữ cảnh, sau đó đề xuất bản vá tối giản cho tệp <code>SKILL.md</code> để các phiên sau chạy chính xác hơn ngay từ lần đầu.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>While EGM keeps project architecture consistent, <strong>Microsoft SkillOpt</strong> optimizes the <code>SKILL.md</code> playbooks themselves. Rather than fine-tuning expensive model weights, SkillOpt treats skill instructions as <strong>trainable natural-language parameters</strong> while keeping the underlying foundation model frozen.</p>
+        <p>Using <a data-catalog-skill="skillopt-sleep" href="../../?lang=en&amp;skill=skillopt-sleep&amp;agent=antigravity">skillopt-sleep</a>, your coding agent runs an offline "sleep cycle" over past session transcripts—pinpointing recurring user corrections, tool failures, and blind spots, then proposing surgical updates to your <code>SKILL.md</code> files so future runs succeed on the first attempt.</p>
+      </div>
+
+      <h2 id="ket-hop-workflow"><span data-language="vi">4. Khi nào dùng EGM, khi nào dùng SkillOpt và cách kết hợp với SkillEvaluator</span><span data-language="en" hidden>4. When to Use EGM vs. SkillOpt and How to Pair with SkillEvaluator</span></h2>
+      <div data-language="vi">
+        <ul>
+          <li><strong>Trước khi code tính năng lớn:</strong> Chạy <a data-catalog-skill="egm-brainstorm" href="../../?lang=vi&amp;skill=egm-brainstorm&amp;agent=antigravity">egm-brainstorm</a> → <a data-catalog-skill="egm-draft" href="../../?lang=vi&amp;skill=egm-draft&amp;agent=antigravity">egm-draft</a> → <a data-catalog-skill="egm-review" href="../../?lang=vi&amp;skill=egm-review&amp;agent=antigravity">egm-review</a> để chốt bản thiết kế qua mắt reviewer ngữ cảnh trắng.</li>
+          <li><strong>Sau mỗi tuần code nhiều PR:</strong> Chạy <a data-catalog-skill="egm-drift-report" href="../../?lang=vi&amp;skill=egm-drift-report&amp;agent=antigravity">egm-drift-report</a> để phát hiện tài liệu bị lỗi thời so với mã nguồn.</li>
+          <li><strong>Cuối tuần nâng cấp bộ skill nội bộ:</strong> Chạy <a data-catalog-skill="skillopt-sleep" href="../../?lang=vi&amp;skill=skillopt-sleep&amp;agent=antigravity">skillopt-sleep</a> để tinh chỉnh <code>SKILL.md</code> từ lịch sử thực chiến, rồi dùng <a data-catalog-skill="skillevaluator" href="../../?lang=vi&amp;skill=skillevaluator&amp;agent=antigravity">skillevaluator</a> chấm điểm A/B xác nhận Skill Lift thực sự tăng trước khi merge.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <ul>
+          <li><strong>Before shipping a major feature:</strong> Run <a data-catalog-skill="egm-brainstorm" href="../../?lang=en&amp;skill=egm-brainstorm&amp;agent=antigravity">egm-brainstorm</a> → <a data-catalog-skill="egm-draft" href="../../?lang=en&amp;skill=egm-draft&amp;agent=antigravity">egm-draft</a> → <a data-catalog-skill="egm-review" href="../../?lang=en&amp;skill=egm-review&amp;agent=antigravity">egm-review</a> to validate the spec with a fresh-context Goldfish reviewer.</li>
+          <li><strong>After a heavy sprint of PRs:</strong> Run <a data-catalog-skill="egm-drift-report" href="../../?lang=en&amp;skill=egm-drift-report&amp;agent=antigravity">egm-drift-report</a> to catch stale docs before they mislead future agent sessions.</li>
+          <li><strong>Weekly playbook tuning:</strong> Run <a data-catalog-skill="skillopt-sleep" href="../../?lang=en&amp;skill=skillopt-sleep&amp;agent=antigravity">skillopt-sleep</a> to distill lessons into <code>SKILL.md</code> patches, then benchmark the updated skill with <a data-catalog-skill="skillevaluator" href="../../?lang=en&amp;skill=skillevaluator&amp;agent=antigravity">skillevaluator</a> to verify positive Skill Lift before merging.</li>
+        </ul>
+      </div>
+
+      <h2 id="cai-dat-vas"><span data-language="vi">5. Cài đặt ngay bằng VAS CLI (Zero-NPX)</span><span data-language="en" hidden>5. Zero-NPX Installation via VAS CLI</span></h2>
+      <pre><code class="language-bash"># Cài bộ lõi Google Elephant-Goldfish Model (EGM)
+./vas install egm egm-review egm-draft egm-drift-report --target antigravity --mode link
+
+# Cài Microsoft SkillOpt offline sleep-cycle optimizer
+./vas install skillopt-sleep --target antigravity --mode link
+
+# Kiểm tra trạng thái cài đặt
+./vas status --target antigravity</code></pre>
+      <div data-language="vi">
+        <p><strong>Prompt mẫu:</strong></p>
+        <blockquote><em>"Dùng skill <a data-catalog-skill="egm-review" href="../../?lang=vi&amp;skill=egm-review&amp;agent=antigravity">egm-review</a> đánh giá tài liệu thiết kế kiến trúc hiện tại bằng góc nhìn ngữ cảnh trắng, chỉ ra mọi giả định ngầm và rủi ro biên trước khi bắt đầu triển khai."</em></blockquote>
+      </div>
+      <div data-language="en" hidden>
+        <p><strong>Starter prompt:</strong></p>
+        <blockquote><em>"Use <a data-catalog-skill="egm-review" href="../../?lang=en&amp;skill=egm-review&amp;agent=antigravity">egm-review</a> to run a fresh-context Goldfish Review on our architecture design doc and list every unstated assumption or edge-case gap before we start coding."</em></blockquote>
+      </div>
+    </article>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body>
+</html>

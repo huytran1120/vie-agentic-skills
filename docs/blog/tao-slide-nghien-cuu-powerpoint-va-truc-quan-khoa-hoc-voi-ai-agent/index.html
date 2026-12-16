@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tạo Slide Nghiên cứu PowerPoint &amp; Trực quan Khoa học 3D với AI — VAS</title>
+  <meta name="description" content="Hướng dẫn dùng research-slides (PowerPoint công thức OMML chuẩn), 4 skill SciVis (ParaView, Napari, TTK, VMD) và ncu-report-skill (MIT HAN Lab CUDA profiling) trên VAS.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/tao-slide-nghien-cuu-powerpoint-va-truc-quan-khoa-hoc-voi-ai-agent/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Tạo Slide Nghiên cứu PowerPoint &amp; Trực quan Khoa học 3D với AI">
+  <meta property="og:description" content="Hướng dẫn dùng research-slides (PowerPoint công thức OMML chuẩn), 4 skill SciVis (ParaView, Napari, TTK, VMD) và ncu-report-skill (MIT HAN Lab CUDA profiling) trên VAS.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/tao-slide-nghien-cuu-powerpoint-va-truc-quan-khoa-hoc-voi-ai-agent/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/research-slides-scivis-gpu.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tạo Slide Nghiên cứu PowerPoint &amp; Trực quan Khoa học 3D với AI">
+  <meta name="twitter:description" content="Hướng dẫn dùng research-slides (PowerPoint công thức OMML chuẩn), 4 skill SciVis (ParaView, Napari, TTK, VMD) và ncu-report-skill (MIT HAN Lab CUDA profiling) trên VAS.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/research-slides-scivis-gpu.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Tạo Slide Nghiên cứu PowerPoint & Trực quan Khoa học 3D với AI","description":"Hướng dẫn dùng research-slides (PowerPoint công thức OMML chuẩn), 4 skill SciVis (ParaView, Napari, TTK, VMD) và ncu-report-skill (MIT HAN Lab CUDA profiling) trên VAS.","url":"https://vie-agentic-skills.vercel.app/blog/tao-slide-nghien-cuu-powerpoint-va-truc-quan-khoa-hoc-voi-ai-agent/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/tao-slide-nghien-cuu-powerpoint-va-truc-quan-khoa-hoc-voi-ai-agent/","inLanguage":["vi","en"],"datePublished":"2026-12-16","dateModified":"2026-12-16","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/research-slides-scivis-gpu.jpg"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.783</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,783</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
+  data-page-titles='{"vi":"Tạo Slide Nghiên cứu PowerPoint & Trực quan Khoa học 3D với AI — VAS","en":"Academic PowerPoint Slides, 3D SciVis & GPU Profiling with AI Agents — VAS"}'
+  data-page-descriptions='{"vi":"Hướng dẫn dùng research-slides (PowerPoint công thức OMML chuẩn), 4 skill SciVis (ParaView, Napari, TTK, VMD) và ncu-report-skill (MIT HAN Lab CUDA profiling) trên VAS.","en":"Build editable academic PowerPoint decks with native OMML equations (research-slides), automate ParaView/Napari/VMD 3D SciVis, and profile CUDA kernels with MIT HAN Lab ncu-report-skill."}'>
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Khoa học, Học thuật &amp; Hiệu năng GPU</span><span data-language="en" hidden>Academic Research, SciVis &amp; GPU Performance</span></p>
+    <h1><span data-language="vi">Tạo Slide Báo cáo Khoa học PowerPoint chuẩn công thức, Trực quan 3D &amp; Profiling GPU với AI Agent</span><span data-language="en" hidden>Academic PowerPoint Decks with Native Equations, 3D Scientific Visualization &amp; CUDA Profiling via AI Agents</span></h1>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-16">2026-12-16</time></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/research-slides-scivis-gpu.jpg" alt="Minh họa quy trình tạo slide khoa học PowerPoint, trực quan hóa 3D ParaView/Napari và phân tích hiệu năng GPU Nsight Compute bằng AI Agent" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
+
+      <p class="guide-lead" data-language="vi">Nhóm nghiên cứu, sinh viên sau đại học và kỹ sư hệ thống AI thường tốn hàng giờ cho ba việc lặp lại: <strong>soạn slide seminar/journal club chuẩn học thuật</strong>, <strong>xuất hình ảnh khoa học 3D từ ParaView/Napari/VMD</strong> và <strong>đọc báo cáo Nsight Compute để tối ưu nhân CUDA</strong>. Sáu skill mã nguồn mở giấy phép MIT vừa được nạp vào VAS giải quyết trọn gói cả chuỗi nghiên cứu này.</p>
+      <p class="guide-lead" data-language="en" hidden>Researchers, grad students, and ML systems engineers lose hours every week to three repetitive tasks: <strong>crafting clean journal-club PowerPoint decks</strong>, <strong>rendering 3D scientific visualizations in ParaView/Napari/VMD</strong>, and <strong>diagnosing CUDA kernel bottlenecks in NVIDIA Nsight Compute</strong>. Six newly imported MIT-licensed skills in VAS automate this entire research workflow.</p>
+
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#research-slides"><span data-language="vi">1. research-slides: Slide PowerPoint học thuật sạch đẹp, công thức OMML chỉnh sửa được</span><span data-language="en" hidden>1. research-slides: Sparse Academic PowerPoint Decks with Editable OMML Equations</span></a></li>
+          <li><a href="#scivis-4-skills"><span data-language="vi">2. Bộ 4 skill SciVisAgentSkills: ParaView, Napari, TTK và VMD/MDAnalysis không cần GUI</span><span data-language="en" hidden>2. SciVisAgentSkills: Headless ParaView, Napari, TTK &amp; VMD/MDAnalysis</span></a></li>
+          <li><a href="#ncu-report-skill"><span data-language="vi">3. ncu-report-skill (MIT HAN Lab): Tự động hóa phân tích báo cáo NVIDIA Nsight Compute</span><span data-language="en" hidden>3. ncu-report-skill (MIT HAN Lab): Automated NVIDIA Nsight Compute GPU Profiling</span></a></li>
+          <li><a href="#cai-dat-vas"><span data-language="vi">4. Lệnh cài đặt Zero-NPX và prompt thực chiến</span><span data-language="en" hidden>4. Zero-NPX Installation &amp; Practical Prompts</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="research-slides"><span data-language="vi">1. research-slides: Slide PowerPoint học thuật sạch đẹp, công thức OMML chỉnh sửa được</span><span data-language="en" hidden>1. research-slides: Sparse Academic PowerPoint Decks with Editable OMML Equations</span></h2>
+      <div data-language="vi">
+        <p>Các công cụ tạo slide AI thông thường hay sinh ra slide sặc sỡ kiểu marketing: tiêu đề 40pt chiếm nửa trang, biểu tượng màu mè và công thức toán bị dán thành ảnh mờ không thể sửa. Skill <a data-catalog-skill="research-slides" href="../../?lang=vi&amp;skill=research-slides&amp;agent=claude">research-slides</a> (từ <code>Chen-Po/research-slides-skill</code>, MIT) đi ngược hoàn toàn lối mòn đó:</p>
+        <ul>
+          <li><strong>Bố cục học thuật tối giản:</strong> Được đo đạc trực tiếp từ bản slide mà các nhà nghiên cứu thực tế giữ lại sau khi tự chỉnh tay — bỏ khung trang trí thừa, ưu tiên biểu đồ rõ chữ và mật độ thông tin dễ theo dõi khi báo cáo lab meeting hoặc journal club.</li>
+          <li><strong>Công thức toán PowerPoint gốc (OMML):</strong> Quy trình <code>pptxgenjs → OMML → LibreOffice</code> xuất tệp <code>.pptx</code> có công thức toán native chỉnh sửa trực tiếp trong PowerPoint.</li>
+          <li><strong>Kiểm tra chất lượng trực quan tích hợp:</strong> Đi kèm các script <code>deck_metrics.py</code>, <code>contact_sheet.py</code>, <code>diff_decks.py</code> để so sánh phiên bản và sửa slide an toàn ngay cả khi bạn đã tự biên tập tay trên PowerPoint.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <p>Generic AI slide generators produce marketing fluff: oversized 40pt titles, decorative icons on every slide, and blurry rasterized math equations. <a data-catalog-skill="research-slides" href="../../?lang=en&amp;skill=research-slides&amp;agent=claude">research-slides</a> (<code>Chen-Po/research-slides-skill</code>, MIT) takes the opposite approach built specifically for lab meetings and journal clubs:</p>
+        <ul>
+          <li><strong>Measured academic restraint:</strong> Defaults derived from comparing first-draft decks against final decks researchers actually presented—clean hierarchy, zero decorative banners, and scannable evidence slides.</li>
+          <li><strong>Native PowerPoint equations (OMML):</strong> Reproducible <code>pptxgenjs → OMML → LibreOffice</code> build pipeline outputting editable <code>.pptx</code> files with real PowerPoint equations.</li>
+          <li><strong>Built-in visual &amp; density QA:</strong> Includes <code>deck_metrics.py</code>, <code>contact_sheet.py</code>, and <code>diff_decks.py</code> so agents can verify typography density and safely revise hand-edited decks.</li>
+        </ul>
+      </div>
+
+      <h2 id="scivis-4-skills"><span data-language="vi">2. Bộ 4 skill SciVisAgentSkills: ParaView, Napari, TTK và VMD/MDAnalysis không cần GUI</span><span data-language="en" hidden>2. SciVisAgentSkills: Headless ParaView, Napari, TTK &amp; VMD/MDAnalysis</span></h2>
+      <div data-language="vi">
+        <p>Từ kho <code>KuangshiAi/SciVisAgentSkills</code> (MIT), VAS đã tích hợp đầy đủ 4 skill kết xuất hình ảnh khoa học chạy tự động trên server/cluster:</p>
+        <ul>
+          <li><a data-catalog-skill="paraview-viz" href="../../?lang=vi&amp;skill=paraview-viz&amp;agent=antigravity">paraview-viz</a>: Trực quan hóa dữ liệu thể tích (volume), lưới phần tử hữu hạn (mesh) và trường dòng chảy bằng ParaView Python scripting.</li>
+          <li><a data-catalog-skill="napari-viz" href="../../?lang=vi&amp;skill=napari-viz&amp;agent=antigravity">napari-viz</a>: Xử lý và xuất ảnh kính hiển vi đa kênh, ảnh sinh học (bioimage) bằng Napari ở chế độ tự động.</li>
+          <li><a data-catalog-skill="ttk-viz" href="../../?lang=vi&amp;skill=ttk-viz&amp;agent=antigravity">ttk-viz</a>: Phân tích dữ liệu tô-pô (Topological Data Analysis) với Topology ToolKit (TTK) trên nền ParaView.</li>
+          <li><a data-catalog-skill="vmd-mdanalysis-viz" href="../../?lang=vi&amp;skill=vmd-mdanalysis-viz&amp;agent=antigravity">vmd-mdanalysis-viz</a>: Kết xuất cấu trúc phân tử và phân tích quỹ đạo động lực học phân tử với VMD, MDAnalysis và GROMACS.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <p>From <code>KuangshiAi/SciVisAgentSkills</code> (MIT), four reproducible scientific visualization playbooks are now available for scripted cluster or workstation rendering:</p>
+        <ul>
+          <li><a data-catalog-skill="paraview-viz" href="../../?lang=en&amp;skill=paraview-viz&amp;agent=antigravity">paraview-viz</a>: Volume rendering, mesh slicing, and flow-field visualization via ParaView Python scripts.</li>
+          <li><a data-catalog-skill="napari-viz" href="../../?lang=en&amp;skill=napari-viz&amp;agent=antigravity">napari-viz</a>: Automated bioimage and multi-channel microscopy visualization with Napari.</li>
+          <li><a data-catalog-skill="ttk-viz" href="../../?lang=en&amp;skill=ttk-viz&amp;agent=antigravity">ttk-viz</a>: Topological Data Analysis (TDA) pipelines using Topology ToolKit (TTK) on top of ParaView.</li>
+          <li><a data-catalog-skill="vmd-mdanalysis-viz" href="../../?lang=en&amp;skill=vmd-mdanalysis-viz&amp;agent=antigravity">vmd-mdanalysis-viz</a>: Molecular structure rendering and trajectory analysis with VMD, MDAnalysis, and GROMACS.</li>
+        </ul>
+      </div>
+
+      <h2 id="ncu-report-skill"><span data-language="vi">3. ncu-report-skill (MIT HAN Lab): Tự động hóa phân tích báo cáo NVIDIA Nsight Compute</span><span data-language="en" hidden>3. ncu-report-skill (MIT HAN Lab): Automated NVIDIA Nsight Compute GPU Profiling</span></h2>
+      <div data-language="vi">
+        <p>Khi tối ưu nhân CUDA viết tay, Triton hay CUTLASS/CuTe mà không đo đạc đúng điểm nghẽn (memory-bound, warp stall, occupancy), việc sửa code rất dễ đoán mò. Skill <a data-catalog-skill="ncu-report-skill" href="../../?lang=vi&amp;skill=ncu-report-skill&amp;agent=antigravity">ncu-report-skill</a> của <strong>MIT HAN Lab</strong> trang bị đầy đủ helper Python (<code>analyze_reports.py</code>, <code>extract_stall_hotspots.py</code>, <code>plot_timeline.py</code>) và tài liệu Blackwell CUDA để AI agent tự kiểm tra môi trường GPU/CUDA, thu thập profile <code>ncu</code>, trích xuất điểm nghẽn stall và xuất biểu đồ timeline đưa thẳng vào báo cáo kết quả.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Optimizing hand-written CUDA, Triton, or CUTLASS/CuTe kernels without concrete roofline and stall evidence leads to guesswork. <strong>MIT HAN Lab’s</strong> <a data-catalog-skill="ncu-report-skill" href="../../?lang=en&amp;skill=ncu-report-skill&amp;agent=antigravity">ncu-report-skill</a> bundles Python analysis helpers (<code>analyze_reports.py</code>, <code>extract_stall_hotspots.py</code>, <code>plot_timeline.py</code>) and Blackwell CUDA references so your agent verifies the GPU/CUDA environment, collects Nsight Compute profiles, extracts warp-stall hotspots, and generates timeline plots ready for your progress deck.</p>
+      </div>
+
+      <h2 id="cai-dat-vas"><span data-language="vi">4. Lệnh cài đặt Zero-NPX và prompt thực chiến</span><span data-language="en" hidden>4. Zero-NPX Installation &amp; Practical Prompts</span></h2>
+      <pre><code class="language-bash"># Cài skill tạo slide báo cáo khoa học PowerPoint
+./vas install research-slides --target claude --mode link
+
+# Cài bộ trực quan hóa khoa học 3D &amp; GPU profiling
+./vas install paraview-viz napari-viz ttk-viz vmd-mdanalysis-viz ncu-report-skill --target antigravity --mode link</code></pre>
+      <div data-language="vi">
+        <p><strong>Prompt mẫu:</strong></p>
+        <blockquote><em>"Dùng <a data-catalog-skill="research-slides" href="../../?lang=vi&amp;skill=research-slides&amp;agent=claude">research-slides</a> dựng bộ slide journal club 12 trang từ tệp bài báo PDF của tôi, giữ phong cách học thuật tối giản, chuyển toàn bộ phương trình sang OMML chỉnh sửa được và chạy contact sheet kiểm tra mật độ chữ."</em></blockquote>
+      </div>
+      <div data-language="en" hidden>
+        <p><strong>Starter prompt:</strong></p>
+        <blockquote><em>"Use <a data-catalog-skill="research-slides" href="../../?lang=en&amp;skill=research-slides&amp;agent=claude">research-slides</a> to build a 12-slide journal club deck from my paper PDF in a sparse academic layout, convert all equations to editable PowerPoint OMML, and generate a contact sheet to audit slide density."</em></blockquote>
+      </div>
+    </article>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body>
+</html>

@@ -1269,6 +1269,111 @@ SKILL_DEEP_GUIDES = {
             ),
         ),
     },
+    "egm-review": {
+        "title_en": "EGM Review Skill (Google Elephant-Goldfish Model): Zero-NPX Install — VAS",
+        "h1_en": "EGM Review Skill: Fresh-Context Goldfish Design Reviews for AI Agents",
+        "desc_en": "Install Google's egm-review SKILL.md (Elephant-Goldfish Model, 26.8k stars, Apache-2.0) for Claude Code, Codex, Cursor, and Antigravity without NPX.",
+        "what_it_changes": (
+            "<p>The <strong>egm-review</strong> skill implements Google's Goldfish Review Protocol from the Elephant-Goldfish Model (26.8k+ GitHub stars, Apache-2.0). Instead of letting an agent review its own design document inside a biased conversation window, it dispatches a fresh-context reviewer to expose unstated assumptions, missing edge cases, and doc-to-code drift.</p>"
+            "<ul>"
+            "<li><strong>Zero confirmation bias:</strong> Evaluates architecture specs strictly from written artifacts without inheriting chat history.</li>"
+            "<li><strong>Pairs with 9 sibling EGM skills:</strong> Connects cleanly with <code>egm-brainstorm</code>, <code>egm-draft</code>, <code>egm-review-loop</code>, and <code>egm-drift-report</code>.</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use egm-review to run a fresh-context Goldfish Review on our architecture design document and list every unstated assumption or edge-case gap.",
+        ),
+        "related_skills": (
+            ("egm", "egm (Elephant-Goldfish Model entrypoint orchestrator)"),
+            ("skillopt-sleep", "skillopt-sleep (Microsoft SkillOpt offline SKILL.md optimizer)"),
+            ("skillevaluator", "skillevaluator (A/B Skill Lift benchmark evaluator)"),
+        ),
+        "related_blog": ("google-elephant-goldfish-model-va-microsoft-skillopt-toi-uu-agent-skill", "Google Elephant-Goldfish Model & Microsoft SkillOpt Guide"),
+        "faqs": (
+            ("How do I install egm-review without NPX?", "Run ./vas install egm-review --target <agent> --mode link using the Python 3 VAS CLI, or copy the SHA-256 verified Agent Prompt on VAS."),
+            ("What license does egm-review use?", "egm-review is distributed under the Apache-2.0 License from google/elephant-goldfish-model."),
+        ),
+    },
+    "skillopt-sleep": {
+        "title_en": "Microsoft SkillOpt (skillopt-sleep) Skill: Self-Optimizing SKILL.md — VAS",
+        "h1_en": "Microsoft SkillOpt (skillopt-sleep): Optimize SKILL.md via Offline Sleep Cycles",
+        "desc_en": "Install Microsoft's skillopt-sleep SKILL.md (19.8k stars, MIT) for Claude Code, Codex, Cursor, and Antigravity without NPX to auto-refine agent skills from past runs.",
+        "what_it_changes": (
+            "<p><strong>skillopt-sleep</strong> brings Microsoft's SkillOpt text-space optimization workflow (19.8k+ GitHub stars, MIT) directly to your coding agent. It reviews past session logs during an offline sleep cycle, identifies recurring user corrections or tool failures, and proposes minimal patches to your <code>SKILL.md</code> playbooks while keeping model weights frozen.</p>"
+        ),
+        "prompts": (
+            "Run skillopt-sleep on our recent coding sessions to surface recurring mistakes and propose surgical improvements to our local SKILL.md files.",
+        ),
+        "related_skills": (
+            ("egm-review", "egm-review (Google fresh-context design review protocol)"),
+            ("skillevaluator", "skillevaluator (measure Skill Lift before and after skill edits)"),
+        ),
+        "related_blog": ("google-elephant-goldfish-model-va-microsoft-skillopt-toi-uu-agent-skill", "Google Elephant-Goldfish Model & Microsoft SkillOpt Guide"),
+        "faqs": (
+            ("Does skillopt-sleep require fine-tuning an LLM?", "No. It optimizes natural-language instructions inside SKILL.md files while keeping the base model frozen."),
+            ("How do I install skillopt-sleep without NPX?", "Run ./vas install skillopt-sleep --target <agent> --mode link with the Python 3 VAS CLI."),
+        ),
+    },
+    "research-slides": {
+        "title_en": "Research Slides Skill: Editable Academic PowerPoint Decks & OMML Math — VAS",
+        "h1_en": "Research Slides Skill: Clean Academic PowerPoint Decks with Native Equations",
+        "desc_en": "Install research-slides SKILL.md (MIT) without NPX to build sparse journal-club and progress-talk PowerPoint (.pptx) decks with editable OMML equations and built-in visual QA.",
+        "what_it_changes": (
+            "<p><strong>research-slides</strong> (MIT) replaces generic, cluttered AI slide templates with measured academic typography and a reproducible <code>pptxgenjs → OMML → LibreOffice</code> build pipeline. Output decks contain native editable PowerPoint equations and include density/visual QA scripts (<code>deck_metrics.py</code>, <code>contact_sheet.py</code>, <code>diff_decks.py</code>) for safely revising hand-edited presentations.</p>"
+        ),
+        "prompts": (
+            "Use research-slides to build a 12-slide journal club PowerPoint deck from my paper PDF with native editable OMML equations and run contact_sheet.py to audit density.",
+        ),
+        "related_skills": (
+            ("paraview-viz", "paraview-viz (scripted ParaView 3D scientific visualization)"),
+            ("ncu-report-skill", "ncu-report-skill (MIT HAN Lab CUDA Nsight Compute profiling)"),
+        ),
+        "related_blog": ("tao-slide-nghien-cuu-powerpoint-va-truc-quan-khoa-hoc-voi-ai-agent", "Academic PowerPoint Decks, 3D SciVis & GPU Profiling Guide"),
+        "faqs": (
+            ("Are equations in research-slides editable in PowerPoint?", "Yes. The pipeline converts equations into native PowerPoint OMML rather than pasting blurry images."),
+            ("How do I install research-slides without NPX?", "Run ./vas install research-slides --target <agent> --mode link via the Python 3 VAS CLI."),
+        ),
+    },
+    "ncu-report-skill": {
+        "title_en": "MIT HAN Lab ncu-report-skill: NVIDIA Nsight Compute CUDA Profiling — VAS",
+        "h1_en": "ncu-report-skill: Automated NVIDIA Nsight Compute GPU Kernel Analysis",
+        "desc_en": "Install MIT HAN Lab's ncu-report-skill SKILL.md (MIT) without NPX to profile CUDA, Triton, and CUTLASS kernels with Nsight Compute and extract warp-stall hotspots.",
+        "what_it_changes": (
+            "<p><strong>ncu-report-skill</strong> from MIT HAN Lab (MIT) equips coding agents with Python analysis scripts (<code>analyze_reports.py</code>, <code>extract_stall_hotspots.py</code>, <code>plot_timeline.py</code>) and Blackwell CUDA references to collect Nsight Compute metrics, pinpoint memory/compute bottlenecks, and generate timeline visuals before optimizing kernels.</p>"
+        ),
+        "prompts": (
+            "Use ncu-report-skill to inspect my CUDA environment, analyze the latest Nsight Compute report, and identify the top warp-stall hotspots.",
+        ),
+        "related_skills": (
+            ("research-slides", "research-slides (academic PowerPoint decks with native equations)"),
+            ("paraview-viz", "paraview-viz (ParaView volume & mesh visualization)"),
+        ),
+        "related_blog": ("tao-slide-nghien-cuu-powerpoint-va-truc-quan-khoa-hoc-voi-ai-agent", "Academic PowerPoint Decks, 3D SciVis & GPU Profiling Guide"),
+        "faqs": (
+            ("Which GPU kernel stacks does ncu-report-skill support?", "It supports hand-written CUDA, Triton, and CUTLASS/CuTe workloads profiled with NVIDIA Nsight Compute."),
+            ("How do I install ncu-report-skill without NPX?", "Run ./vas install ncu-report-skill --target <agent> --mode link via the Python 3 VAS CLI."),
+        ),
+    },
+    "safe-package-add": {
+        "title_en": "Safe Package Add Skill (Omni Line): Block Slopsquatting for AI Agents — VAS",
+        "h1_en": "safe-package-add Skill: Stop AI Agents from Installing Hallucinated Packages",
+        "desc_en": "Install Omni Line's safe-package-add SKILL.md (MIT) without NPX so coding agents verify npm/PyPI package names, block typosquatting, and prevent supply-chain hijacking.",
+        "what_it_changes": (
+            "<p><strong>safe-package-add</strong> (MIT, Omni Line) inserts a supply-chain verification gate before your coding agent adds any dependency. It checks real registry existence, catches typosquatting and hijacked releases, and refuses hallucinated package names before editing lockfiles.</p>"
+        ),
+        "prompts": (
+            "Use safe-package-add to verify these proposed npm and Python dependencies before adding them to package.json and requirements.txt.",
+        ),
+        "related_skills": (
+            ("registry-config-hardening", "registry-config-hardening (prevent npm/PyPI dependency confusion)"),
+            ("agency-database-optimizer", "agency-database-optimizer (zero-downtime PostgreSQL migrations)"),
+        ),
+        "related_blog": ("agency-agents-283-chuyen-gia-ai-va-bao-mat-chuoi-cung-ung-omni-line", "The Agency 283 AI Specialists & Omni Line Supply-Chain Guide"),
+        "faqs": (
+            ("What attack does safe-package-add prevent?", "It blocks slopsquatting (LLM-hallucinated package names registered by attackers), typosquatting, and known malicious package versions."),
+            ("How do I install safe-package-add without NPX?", "Run ./vas install safe-package-add --target <agent> --mode link via the Python 3 VAS CLI."),
+        ),
+    },
 }
 
 
@@ -1315,6 +1420,7 @@ FLAGSHIP_SKILL_IDS = (
     "remotion-create", "remotion-render", "remotion-captions", "blender-video-editing",
     "postgres-schema-design", "system-prompt-defense-audit", "3d-games", "web-game-architecture",
     "tdd-workflows-tdd-refactor", "playwright-skill", "threads-growth", "hook-writer",
+    "egm-review", "skillopt-sleep", "research-slides", "ncu-report-skill", "safe-package-add",
 )
 
 

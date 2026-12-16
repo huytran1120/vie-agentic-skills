@@ -80,6 +80,9 @@ SLUGS = (
     "xu-huong-ai-coding-agent-va-bo-quy-tac-skill-md-2026",
     "google-research-harness2-recursive-agent-harnessing",
     "top-5-repo-ai-github-trending-tuan-nay",
+    "google-elephant-goldfish-model-va-microsoft-skillopt-toi-uu-agent-skill",
+    "tao-slide-nghien-cuu-powerpoint-va-truc-quan-khoa-hoc-voi-ai-agent",
+    "agency-agents-283-chuyen-gia-ai-va-bao-mat-chuoi-cung-ung-omni-line",
 )
 LINKED_SKILLS = {
     "ai-agents-architect",
