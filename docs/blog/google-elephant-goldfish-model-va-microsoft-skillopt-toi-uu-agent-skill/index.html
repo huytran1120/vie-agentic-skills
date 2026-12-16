@@ -145,14 +145,18 @@
       </div>
 
       <h2 id="cai-dat-vas"><span data-language="vi">5. Cài đặt ngay bằng VAS CLI (Zero-NPX)</span><span data-language="en" hidden>5. Zero-NPX Installation via VAS CLI</span></h2>
+      <p data-language="vi">VAS cài runbook. Để chạy Goldfish Review, thiết lập <a href="https://egm.dev/install">plugin EGM đầy đủ</a> cho agent có khả năng gọi subagent. Để chạy chu kỳ SkillOpt, thiết lập plugin <a href="https://github.com/microsoft/SkillOpt/tree/7b32f4892cc4c8a0e6dc1ef46ff99087047f8027">SkillOpt-Sleep từ upstream</a> và xác nhận runner <code>scripts/sleep.sh</code> có trong thư mục plugin.</p>
+      <p data-language="en" hidden>VAS installs the runbooks. To run Goldfish Review, set up the <a href="https://egm.dev/install">full EGM plugin</a> on an agent that supports subagents. To run a SkillOpt cycle, set up the <a href="https://github.com/microsoft/SkillOpt/tree/7b32f4892cc4c8a0e6dc1ef46ff99087047f8027">upstream SkillOpt-Sleep plugin</a> and verify that its plugin directory contains <code>scripts/sleep.sh</code>.</p>
+      <p data-language="vi">Chạy lệnh từ kho VAS và thay <code>/path/to/project</code> bằng đường dẫn dự án đích.</p>
+      <p data-language="en" hidden>Run these commands from the VAS checkout and replace <code>/path/to/project</code> with your target project path.</p>
       <pre><code class="language-bash"># Cài bộ lõi Google Elephant-Goldfish Model (EGM)
-./vas install egm egm-review egm-draft egm-drift-report --target antigravity --mode link
+./vas install egm egm-review egm-draft egm-drift-report --target antigravity --mode link --dest "/path/to/project/.agents/skills"
 
 # Cài Microsoft SkillOpt offline sleep-cycle optimizer
-./vas install skillopt-sleep --target antigravity --mode link
+./vas install skillopt-sleep --target antigravity --mode link --dest "/path/to/project/.agents/skills"
 
 # Kiểm tra trạng thái cài đặt
-./vas status --target antigravity</code></pre>
+./vas status --target antigravity --dest "/path/to/project/.agents/skills"</code></pre>
       <div data-language="vi">
         <p><strong>Prompt mẫu:</strong></p>
         <blockquote><em>"Dùng skill <a data-catalog-skill="egm-review" href="../../?lang=vi&amp;skill=egm-review&amp;agent=antigravity">egm-review</a> đánh giá tài liệu thiết kế kiến trúc hiện tại bằng góc nhìn ngữ cảnh trắng, chỉ ra mọi giả định ngầm và rủi ro biên trước khi bắt đầu triển khai."</em></blockquote>

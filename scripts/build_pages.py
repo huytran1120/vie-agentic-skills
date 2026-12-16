@@ -1274,7 +1274,7 @@ SKILL_DEEP_GUIDES = {
         "h1_en": "EGM Review Skill: Fresh-Context Goldfish Design Reviews for AI Agents",
         "desc_en": "Install Google's egm-review SKILL.md (Elephant-Goldfish Model, 26.8k stars, Apache-2.0) for Claude Code, Codex, Cursor, and Antigravity without NPX.",
         "what_it_changes": (
-            "<p>The <strong>egm-review</strong> skill implements Google's Goldfish Review Protocol from the Elephant-Goldfish Model (26.8k+ GitHub stars, Apache-2.0). Instead of letting an agent review its own design document inside a biased conversation window, it dispatches a fresh-context reviewer to expose unstated assumptions, missing edge cases, and doc-to-code drift.</p>"
+            "<p>The <strong>egm-review</strong> skill implements Google's Goldfish Review Protocol from the Elephant-Goldfish Model (26.8k+ GitHub stars, Apache-2.0). Instead of letting an agent review its own design document inside a biased conversation window, it dispatches a fresh-context reviewer to expose unstated assumptions, missing edge cases, and doc-to-code drift. Running a review requires the <a href=\"https://egm.dev/install\">full upstream EGM plugin</a> and a harness with subagents.</p>"
             "<ul>"
             "<li><strong>Zero confirmation bias:</strong> Evaluates architecture specs strictly from written artifacts without inheriting chat history.</li>"
             "<li><strong>Pairs with 9 sibling EGM skills:</strong> Connects cleanly with <code>egm-brainstorm</code>, <code>egm-draft</code>, <code>egm-review-loop</code>, and <code>egm-drift-report</code>.</li>"
@@ -1290,7 +1290,7 @@ SKILL_DEEP_GUIDES = {
         ),
         "related_blog": ("google-elephant-goldfish-model-va-microsoft-skillopt-toi-uu-agent-skill", "Google Elephant-Goldfish Model & Microsoft SkillOpt Guide"),
         "faqs": (
-            ("How do I install egm-review without NPX?", "Run ./vas install egm-review --target <agent> --mode link using the Python 3 VAS CLI, or copy the SHA-256 verified Agent Prompt on VAS."),
+            ("How do I install egm-review without NPX?", "Install the runbook with the VAS Agent Prompt or the Python CLI. To run a review, install the full upstream EGM plugin and use an agent that supports subagents."),
             ("What license does egm-review use?", "egm-review is distributed under the Apache-2.0 License from google/elephant-goldfish-model."),
         ),
     },
@@ -1299,7 +1299,7 @@ SKILL_DEEP_GUIDES = {
         "h1_en": "Microsoft SkillOpt (skillopt-sleep): Optimize SKILL.md via Offline Sleep Cycles",
         "desc_en": "Install Microsoft's skillopt-sleep SKILL.md (19.8k stars, MIT) for Claude Code, Codex, Cursor, and Antigravity without NPX to auto-refine agent skills from past runs.",
         "what_it_changes": (
-            "<p><strong>skillopt-sleep</strong> brings Microsoft's SkillOpt text-space optimization workflow (19.8k+ GitHub stars, MIT) directly to your coding agent. It reviews past session logs during an offline sleep cycle, identifies recurring user corrections or tool failures, and proposes minimal patches to your <code>SKILL.md</code> playbooks while keeping model weights frozen.</p>"
+            "<p><strong>skillopt-sleep</strong> brings Microsoft's SkillOpt text-space optimization workflow (19.8k+ GitHub stars, MIT) directly to your coding agent. It reviews past session logs during an offline sleep cycle, identifies recurring user corrections or tool failures, and proposes minimal patches to your <code>SKILL.md</code> playbooks while keeping model weights frozen. Running a cycle requires the <a href=\"https://github.com/microsoft/SkillOpt/tree/7b32f4892cc4c8a0e6dc1ef46ff99087047f8027\">upstream SkillOpt-Sleep plugin</a> and its runner.</p>"
         ),
         "prompts": (
             "Run skillopt-sleep on our recent coding sessions to surface recurring mistakes and propose surgical improvements to our local SKILL.md files.",
@@ -1311,7 +1311,7 @@ SKILL_DEEP_GUIDES = {
         "related_blog": ("google-elephant-goldfish-model-va-microsoft-skillopt-toi-uu-agent-skill", "Google Elephant-Goldfish Model & Microsoft SkillOpt Guide"),
         "faqs": (
             ("Does skillopt-sleep require fine-tuning an LLM?", "No. It optimizes natural-language instructions inside SKILL.md files while keeping the base model frozen."),
-            ("How do I install skillopt-sleep without NPX?", "Run ./vas install skillopt-sleep --target <agent> --mode link with the Python 3 VAS CLI."),
+            ("How do I install skillopt-sleep without NPX?", "Install the runbook with the VAS Agent Prompt or the Python CLI. To run a cycle, set up the upstream SkillOpt-Sleep plugin and verify that its scripts/sleep.sh runner is available."),
         ),
     },
     "research-slides": {

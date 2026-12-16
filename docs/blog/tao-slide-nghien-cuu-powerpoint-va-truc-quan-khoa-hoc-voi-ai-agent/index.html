@@ -114,11 +114,13 @@
       </div>
 
       <h2 id="cai-dat-vas"><span data-language="vi">4. Lệnh cài đặt Zero-NPX và prompt thực chiến</span><span data-language="en" hidden>4. Zero-NPX Installation &amp; Practical Prompts</span></h2>
+      <p data-language="vi">Chạy lệnh từ kho VAS và thay <code>/path/to/project</code> bằng đường dẫn dự án đích.</p>
+      <p data-language="en" hidden>Run these commands from the VAS checkout and replace <code>/path/to/project</code> with your target project path.</p>
       <pre><code class="language-bash"># Cài skill tạo slide báo cáo khoa học PowerPoint
-./vas install research-slides --target claude --mode link
+./vas install research-slides --target claude --mode link --dest "/path/to/project/.claude/skills"
 
 # Cài bộ trực quan hóa khoa học 3D &amp; GPU profiling
-./vas install paraview-viz napari-viz ttk-viz vmd-mdanalysis-viz ncu-report-skill --target antigravity --mode link</code></pre>
+./vas install paraview-viz napari-viz ttk-viz vmd-mdanalysis-viz ncu-report-skill --target antigravity --mode link --dest "/path/to/project/.agents/skills"</code></pre>
       <div data-language="vi">
         <p><strong>Prompt mẫu:</strong></p>
         <blockquote><em>"Dùng <a data-catalog-skill="research-slides" href="../../?lang=vi&amp;skill=research-slides&amp;agent=claude">research-slides</a> dựng bộ slide journal club 12 trang từ tệp bài báo PDF của tôi, giữ phong cách học thuật tối giản, chuyển toàn bộ phương trình sang OMML chỉnh sửa được và chạy contact sheet kiểm tra mật độ chữ."</em></blockquote>
