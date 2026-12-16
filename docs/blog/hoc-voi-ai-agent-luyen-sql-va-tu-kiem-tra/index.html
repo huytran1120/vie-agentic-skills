@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cách học với AI agent: Luyện SQL và tự kiểm tra — VAS</title>
+  <meta name="description" content="Dùng AI làm gia sư SQL với bài kiểm tra đầu vào, gợi ý từng bước, nhật ký lỗi và bài kiểm tra cuối buổi tự làm.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/hoc-voi-ai-agent-luyen-sql-va-tu-kiem-tra/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Cách học với AI agent: Luyện SQL và tự kiểm tra">
+  <meta property="og:description" content="Dùng AI làm gia sư SQL với bài kiểm tra đầu vào, gợi ý từng bước, nhật ký lỗi và bài kiểm tra cuối buổi tự làm.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/hoc-voi-ai-agent-luyen-sql-va-tu-kiem-tra/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/agent-architecture-mcp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cách học với AI agent: Luyện SQL và tự kiểm tra">
+  <meta name="twitter:description" content="Dùng AI làm gia sư SQL với bài kiểm tra đầu vào, gợi ý từng bước, nhật ký lỗi và bài kiểm tra cuối buổi tự làm.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/agent-architecture-mcp.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Cách học với AI agent: Luyện SQL và tự kiểm tra", "description": "Dùng AI làm gia sư SQL với bài kiểm tra đầu vào, gợi ý từng bước, nhật ký lỗi và bài kiểm tra cuối buổi tự làm.", "url": "https://vie-agentic-skills.vercel.app/blog/hoc-voi-ai-agent-luyen-sql-va-tu-kiem-tra/", "mainEntityOfPage": "https://vie-agentic-skills.vercel.app/blog/hoc-voi-ai-agent-luyen-sql-va-tu-kiem-tra/", "inLanguage": ["vi", "en"], "datePublished": "2026-12-16", "dateModified": "2026-12-16", "author": {"@type": "Person", "name": "Huy Tran", "url": "https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"}, "publisher": {"@type": "Organization", "name": "Vie Agentic Skill", "url": "https://vie-agentic-skills.vercel.app/"}, "image": "https://vie-agentic-skills.vercel.app/assets/blog/agent-architecture-mcp.png"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">4.159</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">4,159</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1" data-page-titles="{&quot;vi&quot;: &quot;Cách học với AI agent: Luyện SQL và tự kiểm tra — VAS&quot;, &quot;en&quot;: &quot;How to Learn With an AI Agent: SQL Practice and Self-Assessment — VAS&quot;}" data-page-descriptions="{&quot;vi&quot;: &quot;Dùng AI làm gia sư SQL với bài kiểm tra đầu vào, gợi ý từng bước, nhật ký lỗi và bài kiểm tra cuối buổi tự làm.&quot;, &quot;en&quot;: &quot;Use an AI agent as a SQL tutor with a diagnostic, incremental hints, a mistake log, and an unaided assessment.&quot;}">
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a> / <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Học và thực hành</span><span data-language="en" hidden>Learning and practice</span></p>
+    <h1><span data-language="vi">Cách học với AI agent: Luyện SQL và tự kiểm tra</span><span data-language="en" hidden>How to Learn With an AI Agent: SQL Practice and Self-Assessment</span></h1>
+    <p class="guide-byline"><span data-language="vi">Tác giả <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật</span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated</span> <time datetime="2026-12-16">2026-12-16</time></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/agent-architecture-mcp.png" alt="Minh họa các lớp hướng dẫn của AI agent" width="1200" height="675" decoding="async"></figure>
+      <p class="guide-lead"><span data-language="vi">Muốn học SQL với AI, hãy chọn một việc bạn cần tự làm được sau buổi học. Ví dụ dưới đây dùng AI để ra đề, gợi ý và phản hồi. Cuối buổi, bạn tự viết lại truy vấn trên dữ liệu mới để xem mình đã nắm phần nào.</span><span data-language="en" hidden>Pick a SQL task you want to handle on your own after the session. In this guide, the agent sets exercises, offers hints, and gives feedback. At the end, write a new query on a fresh fixture to see what you can do unaided.</span></p>
+      <p><span data-language="vi">Bài này áp dụng ý tưởng kiểm tra đầu vào, luyện theo lỗi và tự kiểm tra lại từ Greg Isenberg vào một bài SQL cụ thể. Nghiên cứu toán trung học mà tác giả dẫn cũng cho thấy lợi ích khi làm bài có AI có thể khác kết quả khi làm bài độc lập. Đó là lý do bài luyện bên dưới đo hai việc này riêng.</span><span data-language="en" hidden>This guide applies Greg Isenberg’s ideas of early diagnosis, targeted practice, and an unaided check to a SQL exercise. The high-school mathematics study he cites also found that gains during AI-assisted practice could differ from performance once assistance was removed. This exercise measures the two separately.</span> <a href="https://x.com/gregisenberg/status/2132214273338228872"><span data-language="vi">Bài gốc của Greg Isenberg</span><span data-language="en" hidden>Greg Isenberg’s original article</span></a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40560616/"><span data-language="vi">Nghiên cứu của Bastani và cộng sự</span><span data-language="en" hidden>Study by Bastani et al.</span></a></p>
+
+      <h2 id="kiem-tra-dau-vao"><span data-language="vi">Bài kiểm tra đầu vào trong 10 phút</span><span data-language="en" hidden>A ten-minute diagnostic</span></h2>
+      <p><span data-language="vi">Mục tiêu là dùng LEFT JOIN để đếm đơn đã thanh toán cho từng khách, kể cả khách có kết quả bằng 0. Với dữ liệu bên dưới, hãy dự đoán kết quả trước khi chạy truy vấn. Đầu ra mong đợi là An có 1, Bình có 0 và Chi có 0.</span><span data-language="en" hidden>The goal is to use a LEFT JOIN to count paid orders per customer, including customers with zero paid orders. Predict the rows before running your query. The expected counts are An 1, Bình 0, and Chi 0.</span></p>
+      <pre><code>CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT);
+CREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER,
+                     status TEXT);
+INSERT INTO customers VALUES (1, 'An'), (2, 'Bình'), (3, 'Chi');
+INSERT INTO orders VALUES (10, 1, 'paid'), (11, 1, 'pending'),
+                          (12, 3, 'pending');</code></pre>
+      <p><span data-language="vi">Nếu mất khách không có đơn, nhờ agent hỏi điều gì xảy ra với các cột phía bảng orders sau LEFT JOIN. Nếu khách không có đơn lại được đếm là 1, thử giải thích sự khác nhau giữa COUNT(*) và đếm cột id của đơn. Mỗi lần chỉ sửa một lỗi và chạy lại.</span><span data-language="en" hidden>If a customer disappears, ask the agent to have you predict what the orders columns look like after an unmatched LEFT JOIN. If a customer with no orders gets counted as one, explain how COUNT(*) differs from counting the order ID. Change one thing and rerun.</span></p>
+
+      <h2 id="prompt-gia-su"><span data-language="vi">Prompt gia sư để luyện theo lỗi</span><span data-language="en" hidden>A tutor prompt for targeted practice</span></h2>
+      <pre data-language="vi"><code>Dùng dữ liệu SQL ở trên. Hỏi mình dự đoán kết quả trước.
+Chờ mình gửi truy vấn, rồi chỉ ra một dòng sai trong kết quả.
+Cho một gợi ý mỗi lượt. Chờ mình thử lại rồi mới nhận xét.
+Ghi lỗi lặp lại và tạo một bài tương tự với dữ liệu mới.
+Giữ đáp án bài mới đến khi mình nộp bài.</code></pre>
+      <pre data-language="en" hidden><code>Use the SQL fixture above. First ask me to predict the rows.
+Wait for my query, then point out one incorrect result row.
+Give one hint per turn. Wait for another attempt before feedback.
+Log recurring errors and prepare a similar task with fresh data.
+Reveal the answer to the new task after I submit my attempt.</code></pre>
+      <p data-language="vi">Nếu muốn agent theo dõi tiến độ qua nhiều buổi, mở <a data-catalog-skill="socratic-tutor" href="../../?lang=vi&amp;skill=socratic-tutor&amp;agent=codex">socratic-tutor</a> và chọn agent để lấy prompt cài vào dự án. Lưu nhật ký gồm ba mục ngắn cho mỗi lỗi: dự đoán của bạn, kết quả khi chạy, và cách tự nhận ra lỗi ở lần sau.</p>
+      <p data-language="en" hidden>To track progress across sessions, open <a data-catalog-skill="socratic-tutor" href="../../?lang=en&amp;skill=socratic-tutor&amp;agent=codex">socratic-tutor</a> and choose your agent to get the installation prompt. Keep a brief log for each mistake with your prediction, the result you got, and how you will spot the issue next time.</p>
+
+      <h2 id="tu-kiem-tra"><span data-language="vi">Tự làm bài cuối buổi</span><span data-language="en" hidden>Finish with an unaided check</span></h2>
+      <p><span data-language="vi">Mở dữ liệu mới và đóng cửa sổ chat trong lúc làm bài. Thử đếm đơn hoàn tiền theo khách, vẫn giữ những khách có kết quả bằng 0. Đạt khi bạn trả đủ khách, đếm đúng đơn và giải thích được vị trí đặt điều kiện lọc. Ngày mai, làm lại với một bảng khác để xem bạn còn nhớ cách xử lý hay không.</span><span data-language="en" hidden>Open the fresh fixture and close the chat while you work. Count refunded orders per customer while retaining customers whose count is zero. Pass if you keep every customer, count the right orders, and explain where your filter belongs. Try again with a different fixture tomorrow to see what stuck.</span></p>
+      <p><a href="../phuong-phap-socratic-cho-ai-agent-gia-su-hoc-tap/" data-guide-link data-clean-guide-link><span data-language="vi">Đọc thêm về cách dùng Socratic Tutor</span><span data-language="en" hidden>Read the Socratic Tutor guide</span></a> · <a href="../toi-uu-truy-van-bigquery-sql-voi-ai-agent/" data-guide-link data-clean-guide-link><span data-language="vi">Bước tiếp theo với BigQuery SQL</span><span data-language="en" hidden>Continue with BigQuery SQL</span></a></p>
+    </article>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body>
+</html>
