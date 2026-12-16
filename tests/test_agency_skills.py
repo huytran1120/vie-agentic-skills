@@ -26,7 +26,7 @@ class AgencySkillsTests(unittest.TestCase):
     def test_exact_identity_and_metadata(self):
         self.assertEqual(self.imported["skill_count"], 283)
         self.assertEqual(self.imported["skipped"], [])
-        self.assertEqual(self.imported["revision"], "b37b5bb33b78f2c1d6567d98e25ca818e3259219")
+        self.assertEqual(self.imported["revision"], "dca2ec4dfad654e7e0b355786aa79566ecdeb7d1")
         self.assertEqual(self.imported["duplicate_check"]["catalog_count_before"], 3576)
         self.assertFalse(self.imported["duplicate_check"]["upstream_is_fork"])
         self.assertIn("zero existing duplicates", self.imported["duplicate_check"]["collision_rationale"])
@@ -34,7 +34,7 @@ class AgencySkillsTests(unittest.TestCase):
         # Check in source-credits.json
         self.assertIn("agency", self.credits["sections"])
         self.assertIn("msitarzewski/agency-agents", self.credits["sections"]["agency"][0])
-        self.assertIn("b37b5bb33b78f2c1d6567d98e25ca818e3259219", self.credits["sections"]["agency"][0])
+        self.assertIn("dca2ec4dfad654e7e0b355786aa79566ecdeb7d1", self.credits["sections"]["agency"][0])
         self.assertIn("MIT", self.credits["sections"]["agency"][0])
 
         # Verify category taxonomy remains exactly 119
@@ -74,7 +74,7 @@ class AgencySkillsTests(unittest.TestCase):
             self.assertEqual(skill["author"], "AgentLand Contributors")
             self.assertEqual(skill["license"], "MIT")
             self.assertEqual(skill["source_repo"], "msitarzewski/agency-agents")
-            self.assertEqual(skill["source_revision"], "b37b5bb33b78f2c1d6567d98e25ca818e3259219")
+            self.assertEqual(skill["source_revision"], "dca2ec4dfad654e7e0b355786aa79566ecdeb7d1")
             self.assertIn("agency-agents", skill["tags"])
             self.assertIn("the-agency", skill["tags"])
 

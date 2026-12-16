@@ -13,7 +13,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 UPSTREAM_REPO = Path("/tmp/agency-agents-temp")
 UPSTREAM_CONVERTED = UPSTREAM_REPO / "integrations" / "antigravity"
-UPSTREAM_REV = "b37b5bb33b78f2c1d6567d98e25ca818e3259219"
+UPSTREAM_REV = "dca2ec4dfad654e7e0b355786aa79566ecdeb7d1"
 AUTHOR = "AgentLand Contributors"
 AUTHOR_URL = "https://github.com/msitarzewski/agency-agents"
 LICENSE_NAME = "MIT"

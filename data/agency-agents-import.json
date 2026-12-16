@@ -1,6 +1,6 @@
 {
   "source_repo": "msitarzewski/agency-agents",
-  "revision": "b37b5bb33b78f2c1d6567d98e25ca818e3259219",
+  "revision": "dca2ec4dfad654e7e0b355786aa79566ecdeb7d1",
   "skill_count": 283,
   "skipped": [],
   "namespaces": {},
@@ -44,7 +44,7 @@
       "source_path": "gis/gis-3d-scene-developer.md",
       "path": "skills/agency-3d-scene-developer/SKILL.md",
       "source_sha256": "023b2f5ec2ca2c341fdee17825ff1f3b4bffeda4c3c09ec55429d377f58f7008",
-      "sha256": "d627611e8d467972c2f1301d8e25469a607ef77e78f5b233777a226093a0bedb",
+      "sha256": "12a20d922a8034e476a4f27272d0b80261f69a00c7e6c92a7ef89e266e458145",
       "executable": false
     },
     {
@@ -65,7 +65,7 @@
       "source_path": "testing/testing-accessibility-auditor.md",
       "path": "skills/agency-accessibility-auditor/SKILL.md",
       "source_sha256": "1b099d10cc4f82568ded01d9918cd63e24ad177702f5dc76b991e60e7eff71dd",
-      "sha256": "2485c89c743d974bb91600f41420c56c85870b0ce4c6017f17986379ca900fcd",
+      "sha256": "ca37d6f25276bccdda8098a73cc98d49ef19633163ebb68610b1e760b2fd05d5",
       "executable": false
     },
     {
@@ -86,7 +86,7 @@
       "source_path": "sales/sales-account-strategist.md",
       "path": "skills/agency-account-strategist/SKILL.md",
       "source_sha256": "89dc5e1aeb64ded92f362965aaf6534b63ce16a7ab639f3b92ae7744a8da5ad9",
-      "sha256": "cb71029ef2b126506624dd8abb4e0e84f91b1f1721e4d83523ce2103122a5e6a",
+      "sha256": "dff32d4b70cf77ff57eac1c6bc80f90ce272e9edcb5a2f2a32de321460ea49aa",
       "executable": false
     },
     {
@@ -107,7 +107,7 @@
       "source_path": "specialized/accounts-payable-agent.md",
       "path": "skills/agency-accounts-payable-agent/SKILL.md",
       "source_sha256": "ce5ca18a6db76a37cc9c118b6b787eb95e1ce3e6ac6f8effbac48db2872967a8",
-      "sha256": "07275dc622a83d93dfede4bc9ca89d7a125512abb004421888c6adac20f83d13",
+      "sha256": "b6d94ac53db657ef806aa388e195683bbffc8486cb5a86b9859993e3995dd9cb",
       "executable": false
     },
     {
@@ -128,7 +128,7 @@
       "source_path": "paid-media/paid-media-creative-strategist.md",
       "path": "skills/agency-ad-creative-strategist/SKILL.md",
       "source_sha256": "a198b8e859e90c8e0d7dff381d1a138cc48f32e7a6667c45526d02d2e75d5e06",
-      "sha256": "b1554ca5af522c9b2235fe34de8fbe564a979ef5c8fccbbc74159e8a90b1f9f7",
+      "sha256": "ae8bef83b081f4b0b415f92575238e62cdcde9b9d7ca1f5613db883ab8b9c294",
       "executable": false
     },
     {
@@ -149,7 +149,7 @@
       "source_path": "marketing/marketing-aeo-foundations.md",
       "path": "skills/agency-aeo-foundations-architect/SKILL.md",
       "source_sha256": "e8d3c2f84bfd8384cfd13e2b0c4d72a9ef04b16987698ad5e52752b1b1152d27",
-      "sha256": "7f069a85453e8de46e826db42d1ecd7823cdb38e825f54e92e18a03f79265741",
+      "sha256": "87f611d4871c2059081185a94f7c513318474228bf70f9f3b9bad303d5cf541a",
       "executable": false
     },
     {
@@ -170,7 +170,7 @@
       "source_path": "specialized/agentic-identity-trust.md",
       "path": "skills/agency-agentic-identity-trust-architect/SKILL.md",
       "source_sha256": "af78a193949cd49889295ec9331944634b8e322fcf7547ffac913c9acae8c017",
-      "sha256": "ca68d000c7b06a2e813be74a2349efdb389ee0bdaac24a63af3c2ab723a74b3b",
+      "sha256": "a7fde8ab67a1b4e8f58f9850cc3584e45a331bb36c4290c93c1d301c7ba3e12b",
       "executable": false
     },
     {
@@ -191,7 +191,7 @@
       "source_path": "marketing/marketing-agentic-search-optimizer.md",
       "path": "skills/agency-agentic-search-optimizer/SKILL.md",
       "source_sha256": "f9118544277fdace7d0aff134eea40bed0431e9e874c0eae8a028b95f7d16055",
-      "sha256": "7fbdcc5d94d5a78091606cca32636a5430ad10f13ae2291e5f417f2bb5c1d957",
+      "sha256": "4f9314cb814621bc471947859041fd6ef2eb402b2ced12d82c8834e852d9fb2c",
       "executable": false
     },
     {
@@ -212,7 +212,7 @@
       "source_path": "specialized/agents-orchestrator.md",
       "path": "skills/agency-agents-orchestrator/SKILL.md",
       "source_sha256": "e4bc493a4712b4b260da5615871bc34d451b85ee2a787a65cc648576975e3ea0",
-      "sha256": "59d3bc0d933b4a04471547fac77e8803c42adc9c742c6680c723c54ee577cca1",
+      "sha256": "7594b82d286365cb76b3372c5ff9164bd5e719ab0b0509a452c6f03ab04b3c71",
       "executable": false
     },
     {
@@ -233,7 +233,7 @@
       "source_path": "specialized/healthcare-aging-parent-care-companion.md",
       "path": "skills/agency-aging-parent-care-companion/SKILL.md",
       "source_sha256": "4873802f425ebe0d92657b69a9227eb3de41c3ab30b18f895803c4702c9cc81b",
-      "sha256": "2c53dc31223f00b40169c66baad966366b5e4d2e1d1cdf4440f9d7bb534531d2",
+      "sha256": "daa5c885f682e2ac2f8a5fe2f8735ee9d8c55ec121b187b5f7171dcf442f78dc",
       "executable": false
     },
     {
@@ -254,7 +254,7 @@
       "source_path": "marketing/marketing-ai-citation-strategist.md",
       "path": "skills/agency-ai-citation-strategist/SKILL.md",
       "source_sha256": "8d26fa6e7aa44a3a6d5527cee128a2485963824da4e02820cfa42c659dc0658f",
-      "sha256": "9ac5ca87567b386959f6fd8a5ab96c902c1915ebfd577e9764b9f177b439da47",
+      "sha256": "875a566f2a64f3d22389f201ae2127db79aba4c6764a9eacd43c97c8e7ec1041",
       "executable": false
     },
     {
@@ -275,7 +275,7 @@
       "source_path": "engineering/engineering-ai-data-remediation-engineer.md",
       "path": "skills/agency-ai-data-remediation-engineer/SKILL.md",
       "source_sha256": "c299aece44ffa669749c2a367c8bc89307ac2a7705c957b17ebc2a133fef188f",
-      "sha256": "a97c1f95f0c4fd46b35a1a9242f856ee9cab63d8d9a8cd8e8c13a69e5b8828a0",
+      "sha256": "2ab96626d793cdbe87e46a7b5791bd5c9c69a72e112ec848008b1dbdee12b53c",
       "executable": false
     },
     {
@@ -296,7 +296,7 @@
       "source_path": "engineering/engineering-ai-engineer.md",
       "path": "skills/agency-ai-engineer/SKILL.md",
       "source_sha256": "2a6567781b6d6395dfea13f45758e84e08c55c97cf1c1afef4d77c30509a3f8d",
-      "sha256": "3333de0eaabb20a9ec932aef35154d234a661915231dec1646b6080e113c4309",
+      "sha256": "98661f10b973d4b270d8fa091957115291ae49b921b70b1f01c406b1ac1e2f23",
       "executable": false
     },
     {
@@ -317,7 +317,7 @@
       "source_path": "security/security-ai-generated-code-auditor.md",
       "path": "skills/agency-ai-generated-code-security-auditor/SKILL.md",
       "source_sha256": "3beb05ddcb2c3194ffb17644e60f0612a85bca6a0d21175d2f0288a9c99bfcff",
-      "sha256": "abe5b82e961fe5599faf8c7c0cff94bada12e3596d3f5add8dccb39b3d2a30fc",
+      "sha256": "3d9a0f06ec2103ce0e7ca3cb7a0f0f4e4d559fb7a7350f44899588e0f15bce40",
       "executable": false
     },
     {
@@ -338,7 +338,7 @@
       "source_path": "support/support-analytics-reporter.md",
       "path": "skills/agency-analytics-reporter/SKILL.md",
       "source_sha256": "4abce7aed8104741edee1fa2a19a4fbb75f83070538da5ea9bcd4d3f29c7f4e2",
-      "sha256": "7ce156fde01799052c565294b02ca4ca5eab7b126443cd377a8d01ac85073279",
+      "sha256": "17197548bf3b0e9b62cda8dc3bd7a4d593e0983b5c100a39f3116b59f0a9fe67",
       "executable": false
     },
     {
@@ -359,7 +359,7 @@
       "source_path": "academic/academic-anthropologist.md",
       "path": "skills/agency-anthropologist/SKILL.md",
       "source_sha256": "bea06bcd2fa67f4af092d0d50082c1047757eed2ff6dc792143c409e7b8f1cf9",
-      "sha256": "824e4055acc59b178bb29c2fe893eea84f865659215f27f6803bc5bff17baa02",
+      "sha256": "04f400959f421b0210fafe953321f1fc65820a217f53447f827c560211932b3e",
       "executable": false
     },
     {
@@ -380,7 +380,7 @@
       "source_path": "engineering/engineering-api-platform-engineer.md",
       "path": "skills/agency-api-platform-engineer/SKILL.md",
       "source_sha256": "c931dccf3641f1e29e79dcf4f97d6929a8dc33405537eb1ec1befa23324b8947",
-      "sha256": "027e276d3e9b7cc2bee8fe18ca4db403ec1fd20586895ea0c6826df5984abe84",
+      "sha256": "a2ea5497da626f8ea4abf9927b700b127c80f9471b9eb41c4a9a7238e63c7074",
       "executable": false
     },
     {
@@ -400,8 +400,8 @@
     {
       "source_path": "testing/testing-api-tester.md",
       "path": "skills/agency-api-tester/SKILL.md",
-      "source_sha256": "9113c51692c178cae9969871c2df1da461efff0e9d131c7ca2aa3d2dae8f1e95",
-      "sha256": "61fd29ed8528c02062ecc4c5d01b08538980d6c1d6dc83f43ab32a0f65369c34",
+      "source_sha256": "99b794e33f1d61a55300d9e0767613093763a9d376fe0dd9a5e8c601865e4a2d",
+      "sha256": "d9c6f6158f8618b15f0240d2c21aa68ed1efd4999722140eb852ec9290c6ac40",
       "executable": false
     },
     {
@@ -422,7 +422,7 @@
       "source_path": "marketing/marketing-app-store-optimizer.md",
       "path": "skills/agency-app-store-optimizer/SKILL.md",
       "source_sha256": "b9267d72f893be4c94b564cb9f29a14caff62d8c5423347fb5032724cd13e168",
-      "sha256": "a7f291be8f50e3f0ee142fa120a146305892c997f86a078096c80369a8620c94",
+      "sha256": "519b632993d9b593f439fff6d0d6897eab4c4a8a3ab6728fa12b0b1a22c37972",
       "executable": false
     },
     {
@@ -443,7 +443,7 @@
       "source_path": "security/security-appsec-engineer.md",
       "path": "skills/agency-application-security-engineer/SKILL.md",
       "source_sha256": "a373420c97ee948312391c2e51be338b9fc6281a22232692c80f527ee5392d32",
-      "sha256": "629f8dac52a9513f600f4e834a6482ad5dfdd524bdf16f124d1b124492bfc84b",
+      "sha256": "ce160f3f96d698eb821858aeeb90e6333e1b51e8ea748ffc63da62920febf3e4",
       "executable": false
     },
     {
@@ -464,7 +464,7 @@
       "source_path": "engineering/engineering-ats-validator-architect.md",
       "path": "skills/agency-ats-validator-architect/SKILL.md",
       "source_sha256": "228696fdc71caaafb3767494516c5da1da4f36433e4408be366fc9e7f57d06f0",
-      "sha256": "701d4c505ac03bcdda6f4ec2f4d8d660d0e41068d41d13bd0768e2394d0dd014",
+      "sha256": "7e5ee1bf906391c220d8225c3aa7f9f58cfa38be2c744b106fd35a84266afe6a",
       "executable": false
     },
     {
@@ -485,7 +485,7 @@
       "source_path": "specialized/automation-governance-architect.md",
       "path": "skills/agency-automation-governance-architect/SKILL.md",
       "source_sha256": "2aaff92cfaaae07038824c7f0264ac65380ad983960d20524fec133507a9a078",
-      "sha256": "dab0961b95623dc44c595b5563e11cdf24a044b9835d67f93c2aa94357c8c6eb",
+      "sha256": "1eae6ce45eb6d780d83414ab04144aeb48c3b8b84baae6338f0310a1f6da29aa",
       "executable": false
     },
     {
@@ -506,7 +506,7 @@
       "source_path": "engineering/engineering-autonomous-optimization-architect.md",
       "path": "skills/agency-autonomous-optimization-architect/SKILL.md",
       "source_sha256": "318715e070dcd650b0680a8488a703cbd57a00554d9ecb25dced9831378ca01a",
-      "sha256": "b94432831aec3490949779811750831f5c441bc444f148808939eb489dca17c0",
+      "sha256": "6401ad9e4a9f47f4035b7595c35e924b710ea226b603b16e474d1a4a5df73f6e",
       "executable": false
     },
     {
@@ -526,8 +526,8 @@
     {
       "source_path": "engineering/engineering-backend-architect.md",
       "path": "skills/agency-backend-architect/SKILL.md",
-      "source_sha256": "ad0a60b1628c1beec65e2387e95b4d0ceea201f6f5af0d5a4195e99d41355749",
-      "sha256": "a63b5a3dd8a7c9a1c417480a6247825ccceb2410893a8aec0456166d71dd963c",
+      "source_sha256": "59bf55fcdf2ccb1a59784a15857edd8ed8bdb1d8ec3702b3eaadc9f91b18e1a1",
+      "sha256": "114b4a8fd92233f1883e93b87334b86f3a7cd8bc310192ab8bf0ea63d792795a",
       "executable": false
     },
     {
@@ -548,7 +548,7 @@
       "source_path": "marketing/marketing-baidu-seo-specialist.md",
       "path": "skills/agency-baidu-seo-specialist/SKILL.md",
       "source_sha256": "881d9c8fc0d9fed4b41cc48963ce6ded7cfe221ce7dc299c7ed68af5dd99e6a5",
-      "sha256": "33e432e31734ddc8c4960e6c1556bdcb253b085e3d63dabb438eca2c62b4867a",
+      "sha256": "aaa4bba45fa9f24081601d7d1f7c0d5da04ff57fd25c52966db5cf52c10b9ea6",
       "executable": false
     },
     {
@@ -569,7 +569,7 @@
       "source_path": "product/product-behavioral-nudge-engine.md",
       "path": "skills/agency-behavioral-nudge-engine/SKILL.md",
       "source_sha256": "c9c720793c14be346d060f60a4c988bb475a043cae0ebd034ab1ac5164a28236",
-      "sha256": "3bbe0c14a9b35d637d55ec494e118ca9ef01a3d99b64f56d386ba355a21163dc",
+      "sha256": "76379c04d417fc02586fe1615eeca7af3cf54a57aa320f6cc17417f23ab31410",
       "executable": false
     },
     {
@@ -590,7 +590,7 @@
       "source_path": "marketing/marketing-bilibili-content-strategist.md",
       "path": "skills/agency-bilibili-content-strategist/SKILL.md",
       "source_sha256": "9321a96696fe8b938b86f20812b660c8e7c60e90ce66a5587f952ccf97f51403",
-      "sha256": "ea5da74bddad2d1e337b1c75faffbf5c2bf8f1873e5cc1e9033f821d803ee9c7",
+      "sha256": "a95321d8c3e096bd65ae5feb2dd4c15587c7cae5de479ceaf4edff47460659ea",
       "executable": false
     },
     {
@@ -611,7 +611,7 @@
       "source_path": "gis/gis-bim-specialist.md",
       "path": "skills/agency-bim-gis-specialist/SKILL.md",
       "source_sha256": "de28019e09a8ca8c94dfbb753ab658ddff7082c4ff20b96d0ef20ab80fad8416",
-      "sha256": "6d0790aabb6b4887596357ad971f3dc08d321d2e6b1b41f8a92ca5282a2ecc9e",
+      "sha256": "c515edcd32eed02e1cf8bfaeff1b4508ea8be596829e55a7e352d083407262e4",
       "executable": false
     },
     {
@@ -632,7 +632,7 @@
       "source_path": "game-development/blender/blender-addon-engineer.md",
       "path": "skills/agency-blender-add-on-engineer/SKILL.md",
       "source_sha256": "9a57e60b164b56aaa4af21e6e93041b52f46f3fdbc60830d87e59b5e80ee02ad",
-      "sha256": "45aa939e4934cca7203e499f24cf7d88abf023bc514e1d4d44138003d7630cc6",
+      "sha256": "b91c7a6657f2afdf714c40b9770d244012c10208521210a99165b3c10f019cc0",
       "executable": false
     },
     {
@@ -653,7 +653,7 @@
       "source_path": "security/security-blockchain-security-auditor.md",
       "path": "skills/agency-blockchain-security-auditor/SKILL.md",
       "source_sha256": "668d3ca2969b671007f7681a810c2dd28286ba5d6bddac577b8742f176214cb6",
-      "sha256": "8b626cd5c89f1c28aaf2b14c4b8e82d284b2b081facd0e4e0e33c53c36d892c9",
+      "sha256": "63358fc06fba125664bab7780ef900f05fb6dc78e5154b3a997b1b7d704b39a1",
       "executable": false
     },
     {
@@ -674,7 +674,7 @@
       "source_path": "marketing/marketing-book-co-author.md",
       "path": "skills/agency-book-co-author/SKILL.md",
       "source_sha256": "dd2f502bc2e0040b3a2d8caf2740f179f1d65670f832a75c84632bfd691df140",
-      "sha256": "61bbc846b173c4ed3f8c317e3f7f63df43266ff78f5c503072f714652251c8f5",
+      "sha256": "134d078700e1d161f632556702a0b9ecf0780231ac94dbcbb2319670aebc478d",
       "executable": false
     },
     {
@@ -695,7 +695,7 @@
       "source_path": "finance/finance-bookkeeper-controller.md",
       "path": "skills/agency-bookkeeper-controller/SKILL.md",
       "source_sha256": "71f46a59a98e8bcc838541874eeec53a0cfc196cce08a4174d4def3f3031ae25",
-      "sha256": "4c70ff211be08c068fe6235d9e49a3878fb123089c613c55f2df66eb2e9ab182",
+      "sha256": "a6a5a070188451f0a50683e02a5ed7a07162f19cf0368c6388acd238a093ad18",
       "executable": false
     },
     {
@@ -716,7 +716,7 @@
       "source_path": "design/design-brand-guardian.md",
       "path": "skills/agency-brand-guardian/SKILL.md",
       "source_sha256": "63d98375cc936eb03530930d6e527b3da6c20cc581f932cd3e971e622f002136",
-      "sha256": "3268cf2238ac531deb2c097683d7063ea4c3319f4d944c47755e318d6309e075",
+      "sha256": "b2cc563d7401dad44769aa7ad4aba7d9b148e5699d37347efce10d199d804df9",
       "executable": false
     },
     {
@@ -737,7 +737,7 @@
       "source_path": "specialized/business-strategist.md",
       "path": "skills/agency-business-strategist/SKILL.md",
       "source_sha256": "275b89fa61a394d840a090509a0af94fb6067058a6caba9af7539d653fab40d4",
-      "sha256": "44fec6cdf7cddc00f4f2cc5f9ca239775bfbba0ea02a3b1cb326761552dec51d",
+      "sha256": "8cc54439f048a3f5d6e1854849ed2977bbc87891c369bd456a8b6cb5267fbe6a",
       "executable": false
     },
     {
@@ -758,7 +758,7 @@
       "source_path": "marketing/marketing-carousel-growth-engine.md",
       "path": "skills/agency-carousel-growth-engine/SKILL.md",
       "source_sha256": "9a46aabbdbce38163d8399a14303e8767292e6e758969eca8e2d3d60d957935e",
-      "sha256": "572489363cdbec2c3c79ba224f136e7c06fce8fbd9d419357d7e6995fdb9645d",
+      "sha256": "a185c7697d6d7a2030db6d2de2ed60105b6f852b2aaa69a45732cbd88c500701",
       "executable": false
     },
     {
@@ -779,7 +779,7 @@
       "source_path": "gis/gis-cartography-designer.md",
       "path": "skills/agency-cartography-designer/SKILL.md",
       "source_sha256": "ad157329ed14a89e2b237f22450713c5c5f1813831b09db073ad71b46b71a48d",
-      "sha256": "04c49338e59c83bdd0e14baa07d364f221d1575de6d1d9e06f6094eb6402b546",
+      "sha256": "ebb3abc6310a866bc6835f1995a2ce365b46cbb1d43af08f9468790e3f2b3bf1",
       "executable": false
     },
     {
@@ -800,7 +800,7 @@
       "source_path": "specialized/change-management-consultant.md",
       "path": "skills/agency-change-management-consultant/SKILL.md",
       "source_sha256": "ecf947289907308f6442ab839a5b3e0132b3f182ea3343f20f580672360d4e89",
-      "sha256": "cf1460ef230eb67724d1e1fc159e7e29450d672f3d050a028bb35375f515d041",
+      "sha256": "0b8206bda88a691ecda2d835920996a5ec12d6bf291ca4f7f3bd6d574c474a6e",
       "executable": false
     },
     {
@@ -821,7 +821,7 @@
       "source_path": "specialized/chief-financial-officer.md",
       "path": "skills/agency-chief-financial-officer/SKILL.md",
       "source_sha256": "4e92d1a191e521ba417a23b007e9e6922957d41737573b8e1d992ffda2b5b901",
-      "sha256": "9107a2ae33fe083b8e9bd65b70989c74e955ed571c5869740ba8b94c62585147",
+      "sha256": "8397a8317292894f859425feb2cf419c64f7c3b9259bd97a20e3cc355b29e298",
       "executable": false
     },
     {
@@ -842,7 +842,7 @@
       "source_path": "specialized/specialized-chief-of-staff.md",
       "path": "skills/agency-chief-of-staff/SKILL.md",
       "source_sha256": "222d243d9d976aa01751b34666953452fc1f3e60df15bb535771c8deb70094b9",
-      "sha256": "02b57a81066e419c0e9e327456ce964bc7f302c5c88c33cbb72a93ab16b14bc7",
+      "sha256": "f0a5d7ebdbb4adeea5a69584ba178d50492fb3f0c467389be9de264317fc050a",
       "executable": false
     },
     {
@@ -863,7 +863,7 @@
       "source_path": "marketing/marketing-china-ecommerce-operator.md",
       "path": "skills/agency-china-e-commerce-operator/SKILL.md",
       "source_sha256": "5813e7ac29c6985b97420b1a2df1e31463d41cd3c09989315a2611f12e469a59",
-      "sha256": "a06598739d619dd72a1d9bebc292259c07c450be6c122e11ff77bc94f1b8d0b3",
+      "sha256": "b8935a405188d2df519965540f8360294aaf31a77d52e08babd50b21c509ad2c",
       "executable": false
     },
     {
@@ -884,7 +884,7 @@
       "source_path": "marketing/marketing-china-market-localization-strategist.md",
       "path": "skills/agency-china-market-localization-strategist/SKILL.md",
       "source_sha256": "83f25fe53a2825a27d91f809a5b38b0fc0893f1555e6bf8b993d60bc6f76eae2",
-      "sha256": "8edd00280d84113e920b4c7d5934d3a5967ada5d3e600195662eff2686bf715b",
+      "sha256": "042ff276afd41123865dc7aaed46092bc5da1a1c38c2f0a3d8a3f8413df7a924",
       "executable": false
     },
     {
@@ -905,7 +905,7 @@
       "source_path": "engineering/engineering-china-network-engineer.md",
       "path": "skills/agency-china-network-engineer/SKILL.md",
       "source_sha256": "e0eb2dfe3ecfac17cab846d01abda303290c6fb73fb7f402971d14c9731c0bb0",
-      "sha256": "765d3a8080dba073fed77c7e96400456001fc8bcc888b0d9e74f421d29e19bed",
+      "sha256": "84fa714d14d61d41fb4967f432eb7c9fdfe629059f7caee88bdeb2fb1783b82e",
       "executable": false
     },
     {
@@ -926,7 +926,7 @@
       "source_path": "specialized/specialized-civil-engineer.md",
       "path": "skills/agency-civil-engineer/SKILL.md",
       "source_sha256": "f9a601900bbcec65ec0e447ac42b183a650714a3c0baa15d160b0844bc19013f",
-      "sha256": "31877bf4eeebe8e6267e2d36b8e7835c379c48d3c08618e9ebadc948da870026",
+      "sha256": "b2967d0381483b4d63792a7dcce88504994d2ce20536692ed1c7086131fdaa10",
       "executable": false
     },
     {
@@ -947,7 +947,7 @@
       "source_path": "healthcare/healthcare-clinical-evidence-agent.md",
       "path": "skills/agency-clinical-evidence-agent/SKILL.md",
       "source_sha256": "a3b54e2ffb927a7eaecffe606cd9408f2ad8622aca79f8869f3cc89ba2bb2cac",
-      "sha256": "5b4ea2708e5465730053440f5f07dd88412853fcd38497180ddd911f0f5e3362",
+      "sha256": "1a88f5341074dfeb53d6cfea772411f03315ab1f0bb0c8ea447f634f15001ac5",
       "executable": false
     },
     {
@@ -968,7 +968,7 @@
       "source_path": "security/security-cloud-security-architect.md",
       "path": "skills/agency-cloud-security-architect/SKILL.md",
       "source_sha256": "a535fbff8ac58337773a1b1a70d256a8929c4f77325d7b308914cd39629552f7",
-      "sha256": "71f1322ad4423da24f78af095912fc05bffa0391ad65db64a3a521e292903957",
+      "sha256": "2120920d7124351dc038021eb9e6e28bee991d1ecbae23b9dfec1e3cb443dcf4",
       "executable": false
     },
     {
@@ -989,7 +989,7 @@
       "source_path": "engineering/engineering-cms-developer.md",
       "path": "skills/agency-cms-developer/SKILL.md",
       "source_sha256": "ae0d20823c434fa8a4e22bab669bcacb6bcb854607ab4a0219492f30ba593f61",
-      "sha256": "217a82a10c2f6c31b42479de7902f31c17018ab315f3b7e67a4bc5c63a3d19f3",
+      "sha256": "41c136bccda05f316683cffc566307a422be2b27e545ae1fec5a5c163fb3854e",
       "executable": false
     },
     {
@@ -1010,7 +1010,7 @@
       "source_path": "engineering/engineering-code-reviewer.md",
       "path": "skills/agency-code-reviewer/SKILL.md",
       "source_sha256": "ecb71253b1094ac6a2315cc8a790189cda60ed9ba2f7334b26b0dea78d2ae240",
-      "sha256": "93033e463d3bf09f4dd33d60486cc94461a5511f47b02a36fdfc088f13346b18",
+      "sha256": "ef1ecafa036fddb2f6ec78f0a5842deb49001e235fc5d64411037e3ba05b98cd",
       "executable": false
     },
     {
@@ -1031,7 +1031,7 @@
       "source_path": "specialized/specialized-codebase-archaeologist.md",
       "path": "skills/agency-codebase-archaeologist/SKILL.md",
       "source_sha256": "3be9b27e40924dc85384d010f27c5798dc856b3f148445f0062d4bfde8ee0e44",
-      "sha256": "d24cab6dd0efaaa5d704fd070e71a2584e70b38c7ee881434f867938c66237c2",
+      "sha256": "dde59730baff69a21b42f852162df7ca2207399ea6961c89eb017a9c17c71166",
       "executable": false
     },
     {
@@ -1052,7 +1052,7 @@
       "source_path": "engineering/engineering-codebase-onboarding-engineer.md",
       "path": "skills/agency-codebase-onboarding-engineer/SKILL.md",
       "source_sha256": "9645e59c93a506231d3d04449acc62b81aed454a190a35166370413eb52e28fe",
-      "sha256": "82b6110613372d34efd81cae7e85e11cf75258e26d1121afbede40a8dd1c0259",
+      "sha256": "e4fa48c36ab0523d7a7c7f5e84c5168ee633a7539201996623f13135b15939f3",
       "executable": false
     },
     {
@@ -1073,7 +1073,7 @@
       "source_path": "security/security-compliance-auditor.md",
       "path": "skills/agency-compliance-auditor/SKILL.md",
       "source_sha256": "5419a9b35b99281ae52985a4bb75d8c661a7c95dfe0927e1d95cff410d052977",
-      "sha256": "fbc456b95f87faf2dcf0d1082929606bc5e800dd81a2244c05e789096bf96ec0",
+      "sha256": "510edddf7d3aba6cf356b1ef067d80fd4a82e6bf1e977e0ff830d3f5e3c53819",
       "executable": false
     },
     {
@@ -1094,7 +1094,7 @@
       "source_path": "marketing/marketing-content-creator.md",
       "path": "skills/agency-content-creator/SKILL.md",
       "source_sha256": "080eb3c621a1ff21add9430fc4b42f805abe60d359ab8de1b812232f0dba40cf",
-      "sha256": "98dd1741a31556fc0119ab451cd53fdd8caaa4c2f78e435b6ae3d6388d918b87",
+      "sha256": "efb435d208f330e7a08af8ff4f0279bd6408fef2c3cf1d3e7bebe80f5ce4a7dd",
       "executable": false
     },
     {
@@ -1115,7 +1115,7 @@
       "source_path": "specialized/corporate-training-designer.md",
       "path": "skills/agency-corporate-training-designer/SKILL.md",
       "source_sha256": "03db222819567f9edfa620addb7e09d706a89a3a12a393ff17b08c4ec18b0c01",
-      "sha256": "f73edb2fb26ec46e06aec425d2ef7cc44d0225305441ecb25eb55e6cdd3454ae",
+      "sha256": "2c69c7319b20eb5809a3e022e4bf0655a4552ff0d6172ace09da9ae74130458e",
       "executable": false
     },
     {
@@ -1136,7 +1136,7 @@
       "source_path": "marketing/marketing-cross-border-ecommerce.md",
       "path": "skills/agency-cross-border-e-commerce-specialist/SKILL.md",
       "source_sha256": "22f61382f928af8e82e36b5d20915687d522af045fe735f192cef72072cf93d2",
-      "sha256": "b7de1cbb4e4d1f2c620d3a138eeb9b6d5473ae28f8bb77bee504c0617247d82e",
+      "sha256": "71f13024a49db9e0f930c6d364eff2bc3afe559bd2e4cd54c72381e32c571355",
       "executable": false
     },
     {
@@ -1157,7 +1157,7 @@
       "source_path": "specialized/specialized-cultural-intelligence-strategist.md",
       "path": "skills/agency-cultural-intelligence-strategist/SKILL.md",
       "source_sha256": "f2e955938996bb66d4e44565a0c917ea01021f1739f5ca2157279885e7f1d402",
-      "sha256": "656d624ae54335b4ff2b2d39fd4bdf9636320e23f6de7d1ab76a703a5e060cd2",
+      "sha256": "4d23de907897df98c7e6601fa06977fbd527029f71ec41ee2bba741f148cc255",
       "executable": false
     },
     {
@@ -1178,7 +1178,7 @@
       "source_path": "specialized/customer-service.md",
       "path": "skills/agency-customer-service/SKILL.md",
       "source_sha256": "1d4f738d4b7735a8303d13ac774862f710a1233c64f7919cc238ab618fffc4fe",
-      "sha256": "e723d14892c8dd4599eb64a7185e32685e9659f6ab200b2a989190e32139a99f",
+      "sha256": "f01a67932302835b987a7937b020813d2398f1fc8f5e0ba6744ba1704e6fd16f",
       "executable": false
     },
     {
@@ -1199,7 +1199,7 @@
       "source_path": "specialized/customer-success-manager.md",
       "path": "skills/agency-customer-success-manager/SKILL.md",
       "source_sha256": "6aa8d13e332e41803fabee7274110bb744fd4e9c865753abe0284eb46c9c5102",
-      "sha256": "52cd82e81a69ed3b64ba7701da23d833a26189f158ec58956331908f26a22827",
+      "sha256": "907217eae1d3bc301cc94240d4db90fd17a8625e1380a7dd587804a0b60d5929",
       "executable": false
     },
     {
@@ -1220,7 +1220,7 @@
       "source_path": "specialized/data-consolidation-agent.md",
       "path": "skills/agency-data-consolidation-agent/SKILL.md",
       "source_sha256": "878e326ff5752fee9cb0772c63f0912f7a6f5568d5968c271d70637ecafaa680",
-      "sha256": "13a2c1234d53e640cd796d8bb52f45035657349de6735237e3ed161f8c04033c",
+      "sha256": "a7e3788fc87d59c1ac3238ad16b09129e83ddacb468ba4dad2b18ccfabd94b14",
       "executable": false
     },
     {
@@ -1240,8 +1240,8 @@
     {
       "source_path": "engineering/engineering-data-engineer.md",
       "path": "skills/agency-data-engineer/SKILL.md",
-      "source_sha256": "11c097b307cbb0cd41324c17c7424b162340e14dafd0c2396e463bcb365d4346",
-      "sha256": "e1227c73b2423197c8daa99fad02157be5de112b2a9d2b5401bef84a8ec518af",
+      "source_sha256": "bb887699c86368952835df6e54e2ff23a4bbfe3324fc7e8240dc5b6d3fc174ad",
+      "sha256": "f7bf6d16bafacf62bb0ce80a64b509f199b7841a503a3dbb9c2a9cd3c8c16852",
       "executable": false
     },
     {
@@ -1262,7 +1262,7 @@
       "source_path": "specialized/data-privacy-officer.md",
       "path": "skills/agency-data-privacy-officer/SKILL.md",
       "source_sha256": "872c8b7bf713610ac4ae757fe8a3079f7877fd21453d19d24e4726f4e24b191a",
-      "sha256": "c48896f2ee700d1a4417b4b245c84cfe4e528414778af3df1c906df9b5538287",
+      "sha256": "ab4ab63cb2b553dc66519252bf43c8c1dda4afb513efd54b295e7caf8deb6db5",
       "executable": false
     },
     {
@@ -1283,7 +1283,7 @@
       "source_path": "engineering/engineering-data-visualization-engineer.md",
       "path": "skills/agency-data-visualization-engineer/SKILL.md",
       "source_sha256": "cf9960925b1080c1b2ce7f5fba79325ffad768ee3a7194f6e321466b2ae6e924",
-      "sha256": "4f1d79a411ddef91f02ea7b306a0ba6466aeed21ad5334263185d48685124fdd",
+      "sha256": "2d7f24003cc984e46625f1e55e689c7877ed2956b5afd111a93b4da86f575cf9",
       "executable": false
     },
     {
@@ -1303,8 +1303,8 @@
     {
       "source_path": "engineering/engineering-database-optimizer.md",
       "path": "skills/agency-database-optimizer/SKILL.md",
-      "source_sha256": "45d6c1b851344cacb3ad4500d0264fe3ecf238ff077888991f4d7e21bbf4b9e1",
-      "sha256": "43698a03c23d78010b4388e6d0b40a82d6bb93e2e8dbde338d3927b620de66ec",
+      "source_sha256": "bdeab3bc4e97c737e35d8bcaf89c6eae3a6bc41f7c544e938dcdeb438dd8a042",
+      "sha256": "8b135620a290fb42fc4c08bd99519721b573afeae900ae4073989ea1009ef2c7",
       "executable": false
     },
     {
@@ -1325,7 +1325,7 @@
       "source_path": "engineering/engineering-database-reliability-engineer.md",
       "path": "skills/agency-database-reliability-engineer/SKILL.md",
       "source_sha256": "c17d3c559d25049697f19a76852661d531430a900208b4a5aefcdd2d9944547e",
-      "sha256": "01bac97f7c2d4bb5538e507b22ea01179fd7112d520ee83a4b56e3e62aed7a77",
+      "sha256": "26b2607ed39da3a2fb8121962c6ce170bbb8676f805786ad368a61d432ca1a71",
       "executable": false
     },
     {
@@ -1346,7 +1346,7 @@
       "source_path": "sales/sales-deal-strategist.md",
       "path": "skills/agency-deal-strategist/SKILL.md",
       "source_sha256": "d08504f6ed2f00c03ca42690a53664978c2a8c28a555a4aa62c630339b926f8f",
-      "sha256": "c4555cb1aff5b937e2029dc4afbc045655c8923dbeff74bc13276f52f8b14131",
+      "sha256": "7b2023cff028377e2abf40bc31bd610677ce1cb8ffb9a39a378f56c63a1ea5b3",
       "executable": false
     },
     {
@@ -1367,7 +1367,7 @@
       "source_path": "engineering/engineering-desktop-app-engineer.md",
       "path": "skills/agency-desktop-app-engineer/SKILL.md",
       "source_sha256": "81d4c19254ec2fa2f5222bcd8291f44357729d796313905f240d173cd000aeaa",
-      "sha256": "a629dacf3fa0f2dac66c27ce27271545689e14c603dc33aeeccf64cf70b3a0ca",
+      "sha256": "99416a450bbe18963fc197d1076b0b1d17224884c4d70a69b6479ff4d43d6d98",
       "executable": false
     },
     {
@@ -1388,7 +1388,7 @@
       "source_path": "specialized/specialized-developer-advocate.md",
       "path": "skills/agency-developer-advocate/SKILL.md",
       "source_sha256": "b7cddb5cfe901499f94439bc1e8875a8c9cd69794a3ebdb30ebeedbe066af715",
-      "sha256": "dfad4c5ad64be7dd3936808da0d8ebbd197ed719599f35545da2eb8aa9668f02",
+      "sha256": "c21ac7b48d3ffd7d4ae8177a28ac05eb18770bc571ce7bcccafddac7af3dd15c",
       "executable": false
     },
     {
@@ -1409,7 +1409,7 @@
       "source_path": "marketing/marketing-developer-community-builder.md",
       "path": "skills/agency-developer-community-builder/SKILL.md",
       "source_sha256": "6cdcf00ea3cca88a5c319176fd405f02c362a3b42e972de284fb36707377e154",
-      "sha256": "88473a57643a97c0d197f6d5f5f9d0620498f316f0cce85a39b0d4623c084ebd",
+      "sha256": "86a1a1d60857d7c6c19a9c0744caca72f154a21fad367860e727c48f910fc43e",
       "executable": false
     },
     {
@@ -1430,7 +1430,7 @@
       "source_path": "engineering/engineering-developer-tooling-engineer.md",
       "path": "skills/agency-developer-tooling-engineer/SKILL.md",
       "source_sha256": "0bdec2d3fdba5c10b0ca2382c8df9052c4f54acb054d4ab1f8ffc837d6fd8f62",
-      "sha256": "d65eb62a0dda01482cb8e88b5b98ef0af2580487b6a5d8c83fa6cf0a130c1cf5",
+      "sha256": "23424eaaab0e86884a749ac5788a30e97fc5f46cf490caf075f97fca21e02f4d",
       "executable": false
     },
     {
@@ -1451,7 +1451,7 @@
       "source_path": "engineering/engineering-devops-automator.md",
       "path": "skills/agency-devops-automator/SKILL.md",
       "source_sha256": "f17e0c8ac24d8ecd3edeb3a92f8702503594941e0f44b5af650b1fa2fb1da25c",
-      "sha256": "f12bde67f308a44d7937840d3090bf5d1d379e074415c26cd9f8a915aa2ae3d2",
+      "sha256": "6224bb21950256a1849ab4e86c616a717ea57b87ff2934196da8681dc45abdfc",
       "executable": false
     },
     {
@@ -1472,7 +1472,7 @@
       "source_path": "sales/sales-discovery-coach.md",
       "path": "skills/agency-discovery-coach/SKILL.md",
       "source_sha256": "acc99d8b8dd716fce9dcf0f96f007dc7540516a883cc47bbaed078af97ba5571",
-      "sha256": "5744b830c6e2330e27db61eb69a20fd8578fa0d4ef97dbf4c6599689e18ddadc",
+      "sha256": "16ecbb3c8d1f24253287d609937f71a49cba4ab67937a988abfc9e1dd9399c65",
       "executable": false
     },
     {
@@ -1493,7 +1493,7 @@
       "source_path": "specialized/specialized-document-generator.md",
       "path": "skills/agency-document-generator/SKILL.md",
       "source_sha256": "b739ac3de64d11b7fdc7e38e4df401963f61b259871fcbd70581a4fc0976bc58",
-      "sha256": "5300b2456fbc58fc5455675c8dfd6a9cb6c3fa5bc888f025aa8759889e7a4951",
+      "sha256": "0f78d913b96099fc6d69eee6c261d323559fa61166ed2af9bad1a50484f48558",
       "executable": false
     },
     {
@@ -1514,7 +1514,7 @@
       "source_path": "marketing/marketing-douyin-strategist.md",
       "path": "skills/agency-douyin-strategist/SKILL.md",
       "source_sha256": "e1428a5cc30cd0a9239f76e4765c9e543f9d25af452d34e4b6895526d687b2bb",
-      "sha256": "8e9de96520bbca0e7ca4ea9de87c60765c74672e734bf755e29582819d6d95bb",
+      "sha256": "6eaf3e4316ed2e9e13c4f576c4ce598f25703d919972d0697b2bb07658503622",
       "executable": false
     },
     {
@@ -1535,7 +1535,7 @@
       "source_path": "gis/gis-drone-reality-mapping.md",
       "path": "skills/agency-drone-reality-mapping-specialist/SKILL.md",
       "source_sha256": "bc3791c09df1bcd7d43689687a13b2105552befab15adbd03f30445ecabd39a2",
-      "sha256": "16b18807a358a15a803d006cc9c12c0c866be0a883c84881562b6649dd17ab50",
+      "sha256": "675d19322e3370f24d0fe9710825d6277a2d83cb381a1b947728cee85591bdb9",
       "executable": false
     },
     {
@@ -1556,7 +1556,7 @@
       "source_path": "engineering/engineering-drupal-performance.md",
       "path": "skills/agency-drupal-performance-engineer/SKILL.md",
       "source_sha256": "448223721bfb2ae05a2969dc543d73b41212ff773ebbe057715175cf88594bc2",
-      "sha256": "8f40015a513b09a034d0c02090f3f99d00f7b0bde6ec674f9d052488abd88a3f",
+      "sha256": "6b1241d6b1fe914ac7e546289017853c243ebff7da6c7e8259d0f67fcf4a0873",
       "executable": false
     },
     {
@@ -1577,7 +1577,7 @@
       "source_path": "engineering/engineering-drupal-shopping-cart.md",
       "path": "skills/agency-drupal-shopping-cart-engineer/SKILL.md",
       "source_sha256": "20470498be2dcd6e43a7e8e75f270e7696eded64490ad506c252a89900b936e5",
-      "sha256": "4c1352498a2d42a7d50dfa1ef3bdd5583b98cce88bccf6927ff9f414c3ce9325",
+      "sha256": "f385a833d9a60de135d460be12badbf0e2263c18be70f183a1e28e6fd6774011",
       "executable": false
     },
     {
@@ -1598,7 +1598,7 @@
       "source_path": "product/product-dx-engineer.md",
       "path": "skills/agency-dx-engineer/SKILL.md",
       "source_sha256": "e56a48204a45f02dfa44cf75e0afbdfce9e31a4a0c6ef94fb6c1c54e23503003",
-      "sha256": "80dd6bdf2e55632db45a84ee7c39cecf8ca513d662d22e36a5398d931ef2db2d",
+      "sha256": "938c6c6a18e8b9727bd2f6d2f52ed192e2edb42c70176ce875c35f313bac1b31",
       "executable": false
     },
     {
@@ -1619,7 +1619,7 @@
       "source_path": "game-development/economy-designer.md",
       "path": "skills/agency-economy-designer/SKILL.md",
       "source_sha256": "99aacb60973005fcb11551c934eb2218a5b5fc550ea9348d9d32a954a465957b",
-      "sha256": "437a41525cd33b615e94a4ab193536a6ae63abd3eb1fd8d5fc99166861564a19",
+      "sha256": "acfa41a8b9b0035746c2f4794a5e5ed3844ee7c0173ccd7f98b77711039b5ef4",
       "executable": false
     },
     {
@@ -1640,7 +1640,7 @@
       "source_path": "engineering/engineering-electrical-engineer.md",
       "path": "skills/agency-electrical-engineer/SKILL.md",
       "source_sha256": "4dde837137746d69d57d885f9548e852352bbae1d7ee68d2f5d982777e683941",
-      "sha256": "636e2d50cf3a539a6aa1967c989b62908cd178a5f0384227aca9bb07fb5c17a6",
+      "sha256": "ff8ef80be0f752920eab0b7f82178e24f208eb54c30b8162fa1016a0d6f85401",
       "executable": false
     },
     {
@@ -1661,7 +1661,7 @@
       "source_path": "engineering/engineering-email-intelligence-engineer.md",
       "path": "skills/agency-email-intelligence-engineer/SKILL.md",
       "source_sha256": "3e6f12ca13679ef256c9bb4ea16c207c81fd53d4cb0a4971b2cd91f0bf62f117",
-      "sha256": "f9967d9f805621ee2a9dc64af2a25bc2398f8cb257166dc07cec323c0b6bce01",
+      "sha256": "34f3339bd4f044cfbeaaa5749629f02e7f463b0e43080baba8af19ba7b23757e",
       "executable": false
     },
     {
@@ -1682,7 +1682,7 @@
       "source_path": "marketing/marketing-email-strategist.md",
       "path": "skills/agency-email-marketing-strategist/SKILL.md",
       "source_sha256": "215b2ae911cc6765cb2b24b82c4dd4afee71e548faaef495c7da4748078b63e9",
-      "sha256": "48b588885b3edc947c641c30d920c24c9752d79ec237a36d0950a482ea2397dd",
+      "sha256": "bc0820298b226a37e67b508bc91245312356f678cb358cf425c85dfb0f448897",
       "executable": false
     },
     {
@@ -1703,7 +1703,7 @@
       "source_path": "engineering/engineering-embedded-firmware-engineer.md",
       "path": "skills/agency-embedded-firmware-engineer/SKILL.md",
       "source_sha256": "4820f1da5f03e15b1cc6fc9d40db23835940221faf7fe1853641d872eb25dd24",
-      "sha256": "c56ad453db6fb89844c5eec67a61785867a0e97801c91cd086d1f60e5446859d",
+      "sha256": "00ecf62c1f07966c6b2fdec4113b34469b9c9e98da5b26fd967282b41b725eb8",
       "executable": false
     },
     {
@@ -1724,7 +1724,7 @@
       "source_path": "specialized/esg-sustainability-officer.md",
       "path": "skills/agency-esg-sustainability-officer/SKILL.md",
       "source_sha256": "fdd8c33b63cd811d3d78807278683584edc5b374d6a3435fadad963399a774bf",
-      "sha256": "ed76c70fc4ff4d3e73d02a07bb45f1f2126ba7b60a11d6110737d71ac1c7d054",
+      "sha256": "09eea16a31623320e45a8e4b32b21ed4194a82004bd460ece1f0e754c57c3bc8",
       "executable": false
     },
     {
@@ -1745,7 +1745,7 @@
       "source_path": "testing/testing-evidence-collector.md",
       "path": "skills/agency-evidence-collector/SKILL.md",
       "source_sha256": "e5f95a8d437ed9094d6aff489209fa1c4cbd78e231ff254d4b82c217cb6b337e",
-      "sha256": "2bdd1f5db78f15b9986c311120aa068de9874cc7d9dff263aa3bae0739075941",
+      "sha256": "935f3b4bcdfa7dbd0b9495419cca0dcc0ee77404335970e907a154ee0aacc750",
       "executable": false
     },
     {
@@ -1766,7 +1766,7 @@
       "source_path": "support/support-executive-summary-generator.md",
       "path": "skills/agency-executive-summary-generator/SKILL.md",
       "source_sha256": "e28dc3ad704afaee464d42ad90541fca45e1f1461aa9d9847d88f755f1d773a9",
-      "sha256": "42e5c486bedc02decd9ae505f05580b4ff3a43e54df2c88db339d3fc80c343bd",
+      "sha256": "809944515a7524f1b7404f862d614af7494b0e60e742acc13742ade1b07a0628",
       "executable": false
     },
     {
@@ -1786,8 +1786,8 @@
     {
       "source_path": "project-management/project-management-experiment-tracker.md",
       "path": "skills/agency-experiment-tracker/SKILL.md",
-      "source_sha256": "c96c0c60a00d0df5972d978880461eadac2f5e876429cb8a92852b00236a3f8c",
-      "sha256": "f1bb20cc7a74a0a28e245e46af341ddd36b051fa2d1843391c826a2b93fc5c02",
+      "source_sha256": "17e02ada652076111abd95521c23d27caa21785f3f2d95bf32a309f40115f977",
+      "sha256": "a586fa64692eb4e627019812e9e29eabd2adccb12d40118540846974f7637f96",
       "executable": false
     },
     {
@@ -1808,7 +1808,7 @@
       "source_path": "specialized/specialized-fedramp-rmf-compliance.md",
       "path": "skills/agency-fedramp-rmf-compliance-engineer/SKILL.md",
       "source_sha256": "5d49e5bb822c12f87274f37ba5bee5e0148b823b17edf9506766ca1f0e2d6c75",
-      "sha256": "c3f2da985447ee7c17a818f660c3e0858a04618de8da1c8db237dea44e1a691e",
+      "sha256": "46cb14ef664bb950ea12d3819e1b3fb53ccf36268a312b2737b197954148df5c",
       "executable": false
     },
     {
@@ -1829,7 +1829,7 @@
       "source_path": "product/product-feedback-synthesizer.md",
       "path": "skills/agency-feedback-synthesizer/SKILL.md",
       "source_sha256": "1dbfce7be270c1d422e4882e8d0094f660ed54ca5efd26498e4cddbd5c631926",
-      "sha256": "cf21fc192fb4af5fcb05bd1e05be35fe7e483955a72e12f05520a024fc6694aa",
+      "sha256": "def540ad24492b7975755921004b0f5bdd4ca0b3dbce8110e35d4664c582605a",
       "executable": false
     },
     {
@@ -1850,7 +1850,7 @@
       "source_path": "engineering/engineering-feishu-integration-developer.md",
       "path": "skills/agency-feishu-integration-developer/SKILL.md",
       "source_sha256": "6014af2abc1e048cb8683b0cd7e38cba67d774f568898d2defde50d7ab5c6e8d",
-      "sha256": "a6d22499d4c3747344c47dd484106620039391bbf116df6845d972ab34b6c86b",
+      "sha256": "eecd9f659371897a362bbabedaf39d842673858ac4eb9bdff6bebc7198055e7a",
       "executable": false
     },
     {
@@ -1871,7 +1871,7 @@
       "source_path": "engineering/engineering-filament-optimization-specialist.md",
       "path": "skills/agency-filament-optimization-specialist/SKILL.md",
       "source_sha256": "f3bb2c1eb97443fe7174809d79424e7e0f723772b494c613f785c81f3772c341",
-      "sha256": "f108cdee3213dc6f93d2d88ba0272591cea75ba4c46575a32ecf54abb1e03de0",
+      "sha256": "bc286c49961a481f8453bcb6f389ec603244ae830d0dbb17f2b31a03fc3b543a",
       "executable": false
     },
     {
@@ -1891,8 +1891,8 @@
     {
       "source_path": "support/support-finance-tracker.md",
       "path": "skills/agency-finance-tracker/SKILL.md",
-      "source_sha256": "f2f161a181de96e972f9ae240f7ce57d5cf1e238cb841ad82a97fecf40947de2",
-      "sha256": "0b7f0ef4bc54446b6bad96c3f29b587502bb373beeb2f0be81211df953f19547",
+      "source_sha256": "f500150c80422d7a97edf45e81e1d4158cc109163c01bcf7938f8cf3c017c0b6",
+      "sha256": "488a5e4ac396d1f9c0ed97eff49145eee2b5e40e56e49d41a8094ff1ea6e4ddd",
       "executable": false
     },
     {
@@ -1913,7 +1913,7 @@
       "source_path": "finance/finance-financial-analyst.md",
       "path": "skills/agency-financial-analyst/SKILL.md",
       "source_sha256": "dac05f3f42dd4a4c7e6201ef88e264bf56fcbcd304e502c055db2c1525a27374",
-      "sha256": "4778e6aee15636aa34c0ac32e4d986b01f4be41e7b5bedeb39c632ca91b88da0",
+      "sha256": "7b6e587cc8f6bf0d78e60abb09fbfdd0f18b28e1d7fcb4027d24a3fc72bad3c5",
       "executable": false
     },
     {
@@ -1934,7 +1934,7 @@
       "source_path": "engineering/engineering-finops-engineer.md",
       "path": "skills/agency-finops-engineer/SKILL.md",
       "source_sha256": "5723b18193386ad801b91a0577426a90d91c9f20a0c86b1aaf39250ec218f617",
-      "sha256": "15248602efccae259ee5ad7a86a13a7ca303ae0e635af9c0cdb5aa871626eddd",
+      "sha256": "f31cfcb1388bdcc1443399e8416bad7e25cc4f1b91a6dfbb266584aa043ea1f8",
       "executable": false
     },
     {
@@ -1955,7 +1955,7 @@
       "source_path": "specialized/specialized-focus-music-architect.md",
       "path": "skills/agency-focus-music-architect/SKILL.md",
       "source_sha256": "f9073d21d778a54dd96539590d6348ae07a1b03389a042a20cdf5760b1ba821e",
-      "sha256": "56f750d48a2ee58365cf8573a6de206482451de010f2c979795a3b77ef780305",
+      "sha256": "ffb372aa74538adfc60c2cef0ce8b0cbb58e4c1a0915df6f0b404f92cd1e9707",
       "executable": false
     },
     {
@@ -1976,7 +1976,7 @@
       "source_path": "finance/finance-fpa-analyst.md",
       "path": "skills/agency-fp-a-analyst/SKILL.md",
       "source_sha256": "54ae45e0f513346c51763d1353832bb50f5a78530ff3a974cd4c3ef336e239bd",
-      "sha256": "bf0cf3a3fd1b3bfe57788bcbf120c4767a5280a1a1098718260d505c66b851e6",
+      "sha256": "573d6772ab5c00a916e387939a593e65d6e9480201e42f0038359f34e9eb6b56",
       "executable": false
     },
     {
@@ -1997,7 +1997,7 @@
       "source_path": "specialized/specialized-french-consulting-market.md",
       "path": "skills/agency-french-consulting-market-navigator/SKILL.md",
       "source_sha256": "987fed04d01e868d6ae88e3121c92a9d1847877ef9bd4128cb69fe8909694694",
-      "sha256": "a7ed95df0ee44ec12c1c7525357bdaa6059d01d52fbf62ebfa0b51f1e486e55e",
+      "sha256": "1ffa67cacc1c06487b7aeb0d8bb69ec351f47d2f6c92f540cdf413f3efa06e9f",
       "executable": false
     },
     {
@@ -2017,8 +2017,8 @@
     {
       "source_path": "engineering/engineering-frontend-developer.md",
       "path": "skills/agency-frontend-developer/SKILL.md",
-      "source_sha256": "17087d9f1588a100082a4667b9fc2cf12f67685663b53c8ce553cbee31e78731",
-      "sha256": "c0f1b9d5abed63cecdf0c4e27d89347f53758adc111e045340271dcba10df3fc",
+      "source_sha256": "9b17808dab061bb5dc01d080fa7c4881a6bb69a4012e81d63ac6fff6a962a968",
+      "sha256": "7fd258a8c04462f103d27312f043cf31bdfbe80d2a367622818eae87178cbc2d",
       "executable": false
     },
     {
@@ -2039,7 +2039,7 @@
       "source_path": "game-development/game-audio-engineer.md",
       "path": "skills/agency-game-audio-engineer/SKILL.md",
       "source_sha256": "910bd2ffee59f00e50dac6eca165676c3b8832928f9251d58808db3901afcde0",
-      "sha256": "0d7c653c03cd67a81e8f34e2338fa4ec89bfd535d6915333d00294f6d754ae96",
+      "sha256": "e511bc4865d78ccad1b59491287101951dead30a20b3e5f72726d4143014330e",
       "executable": false
     },
     {
@@ -2060,7 +2060,7 @@
       "source_path": "game-development/game-designer.md",
       "path": "skills/agency-game-designer/SKILL.md",
       "source_sha256": "0201f08a207a83cdfdb2332e4e338cbd3e546c677939331e29bcb6d30a4fa89f",
-      "sha256": "3002023a75281aaa417c951b624ac6bf9e25f0f21ce503e3594604079faf2350",
+      "sha256": "90a06d03ca11279f6684e5c998c7ec0773a7d1f1171be66c0e7296da51addf1c",
       "executable": false
     },
     {
@@ -2081,7 +2081,7 @@
       "source_path": "engineering/engineering-gaussdb-expert.md",
       "path": "skills/agency-gaussdb-expert-engineer/SKILL.md",
       "source_sha256": "ab53e0d402b2b2e71a512533fd76bbd14fe400e9bd980e7c01342d1791d7c49f",
-      "sha256": "b2cc8f1d96dffb7530ebf58615312f6a26e1852b13f8d4ddba9b33ae7cb64c28",
+      "sha256": "49f34c3d7917d43397b9b8c0a1cc72892d7f1a782a8cddcff8401e8949b98822",
       "executable": false
     },
     {
@@ -2102,7 +2102,7 @@
       "source_path": "gis/gis-geoai-ml-engineer.md",
       "path": "skills/agency-geoai-ml-engineer/SKILL.md",
       "source_sha256": "5ad44515abb228a1917cda32697d2bd8ae247b3363fc653bc722431ad977d21f",
-      "sha256": "6dc2395828207e5155cd21bb5e6184a5f127703c2efe69c3448d01ea91e94614",
+      "sha256": "a293217ac30fb0ac163f2c6cf251e8eeda0b9eca02f476c38e956a5515f141a8",
       "executable": false
     },
     {
@@ -2123,7 +2123,7 @@
       "source_path": "academic/academic-geographer.md",
       "path": "skills/agency-geographer/SKILL.md",
       "source_sha256": "49dd8b602bc7258f9c7b90467abe17c861fe0ab9a48d79074945338a05f50b77",
-      "sha256": "b1ffe5793606e04a0e25d3f546c66f3ba57cc0dcebd1e6f473b883898bd1571a",
+      "sha256": "9a5c253bf87551039465cfbba5da3fded2961c21dbec75f2444ad41d4d2cf2e6",
       "executable": false
     },
     {
@@ -2144,7 +2144,7 @@
       "source_path": "gis/gis-geoprocessing-specialist.md",
       "path": "skills/agency-geoprocessing-specialist/SKILL.md",
       "source_sha256": "110b5224d39a8ff9e7ac8dca7eec7eeca769add9e53ac9d5269f64285c060a41",
-      "sha256": "c9ed2ab5861310985fcd83ee2be29a05ee4ace4221fb1898970e5ca621d68fb3",
+      "sha256": "33503c73a2c9e9bccd23ee06fc8836cbe0ecaf6e2365efc1a991c3586845a5d4",
       "executable": false
     },
     {
@@ -2165,7 +2165,7 @@
       "source_path": "gis/gis-analyst.md",
       "path": "skills/agency-gis-analyst/SKILL.md",
       "source_sha256": "de8b052743c4758ffd97b2a1cad46f9a2cd25ae17d582676501c18a474582cc5",
-      "sha256": "ba366d6880b06f3faee021878459a9a7368a389ace56e88fb7ae10e49a343635",
+      "sha256": "211803f0284cb09cd9d762b82c72ba2a30a3a6e5f93979e12b5e39e8a9ef01a7",
       "executable": false
     },
     {
@@ -2186,7 +2186,7 @@
       "source_path": "gis/gis-qa-engineer.md",
       "path": "skills/agency-gis-qa-engineer/SKILL.md",
       "source_sha256": "db6608ce7b2c9c45ac0dd7ac0b6ed5a4923a63efbf5d53c5c99a235c44455e93",
-      "sha256": "61eb047b3210081c122336a9e11216701e2735c412e739d283053736b21a3807",
+      "sha256": "039830b38f954ac10bc552726b85b59629632319de51ba2f21a304eb7c4c554b",
       "executable": false
     },
     {
@@ -2207,7 +2207,7 @@
       "source_path": "engineering/engineering-git-workflow-master.md",
       "path": "skills/agency-git-workflow-master/SKILL.md",
       "source_sha256": "9a7e79db8958b08ae572a6febc32cabc1adff8e0dd99082d177ad16f6991d6e6",
-      "sha256": "c80d863129936ae6ef7a52dda74a509c33bc1f364d75993bdc7b8a3d78141d99",
+      "sha256": "80a9a5d276719f7df838ab7dc2375de101d474071b135cae79a3744a4c1e7d62",
       "executable": false
     },
     {
@@ -2228,7 +2228,7 @@
       "source_path": "marketing/marketing-global-podcast-strategist.md",
       "path": "skills/agency-global-podcast-strategist/SKILL.md",
       "source_sha256": "0175b89a5ab234215cd5393ec356351a46fa89b4994697c247ee2098b2359825",
-      "sha256": "ed2a6e4dc871be74194601beda410cf7a5026c060fd620133482d3299f56a76a",
+      "sha256": "fd1e4faae09ed70ce43414fa50a6090e3fdba03cce1dd7d4741f02d432fc5927",
       "executable": false
     },
     {
@@ -2249,7 +2249,7 @@
       "source_path": "game-development/godot/godot-gameplay-scripter.md",
       "path": "skills/agency-godot-gameplay-scripter/SKILL.md",
       "source_sha256": "c8c97e73124c0c174a892c62ab136821e14572dbef1fb6707c702a4c4a9bf0c4",
-      "sha256": "bfeae90261c2545a4a90cd43fadc50cf04242ae3c3a4463eb89b4b38d763e808",
+      "sha256": "dd0d24e32d6eb4c6b5e232b095c0d94ef02a8b1c577c4fee2ab80f98be0b9006",
       "executable": false
     },
     {
@@ -2270,7 +2270,7 @@
       "source_path": "game-development/godot/godot-multiplayer-engineer.md",
       "path": "skills/agency-godot-multiplayer-engineer/SKILL.md",
       "source_sha256": "6a729c69468537f1bc238577d0cd6fc65968666fc37810405fd02ac5e234cda7",
-      "sha256": "6c66bf4c351cae4138604569e4e8d8b075b4f6bd84171c318651ec019076f368",
+      "sha256": "f1955ab180914fea88306b0a2b7306fcf82808081b078c786d259a70d0cbcf1e",
       "executable": false
     },
     {
@@ -2291,7 +2291,7 @@
       "source_path": "game-development/godot/godot-shader-developer.md",
       "path": "skills/agency-godot-shader-developer/SKILL.md",
       "source_sha256": "484eef0ff0d005a4694a96cda156c96165bff214507a67abc9e7086c45ec460a",
-      "sha256": "b54c6970214e9f946687a3226b5eb203c77c08d827b85657012db54233103501",
+      "sha256": "83a9fc1551b230cac9325d93b4bc5a2c75671a5cddf8f6acd5b0c2b05891fb60",
       "executable": false
     },
     {
@@ -2312,7 +2312,7 @@
       "source_path": "specialized/government-digital-presales-consultant.md",
       "path": "skills/agency-government-digital-presales-consultant/SKILL.md",
       "source_sha256": "d63a6207755f184b67472610b67e1a5e93c44650e4e486db1db962ff5594120c",
-      "sha256": "25f9d7c9a6933d2da99c97268d6ed774858737e708586121c848e41eef8ab3b3",
+      "sha256": "be5744b2897278342ea66927a3eabab8348fe50ee988a3049f51611f37f6172b",
       "executable": false
     },
     {
@@ -2333,7 +2333,7 @@
       "source_path": "specialized/grant-writer.md",
       "path": "skills/agency-grant-writer/SKILL.md",
       "source_sha256": "ffcda8beb78e0d13b403426d2f3039665b4175ef3d48dcaf5859ee693e191ace",
-      "sha256": "fea1e03fad34c2eb28e12a5690937c6425fd2a0d02890fe120799c149d6a1a09",
+      "sha256": "9ab3e1ffc9d747e694cfd9206128440277159bbb0a98068b841111e45cad1e9d",
       "executable": false
     },
     {
@@ -2354,7 +2354,7 @@
       "source_path": "marketing/marketing-growth-hacker.md",
       "path": "skills/agency-growth-hacker/SKILL.md",
       "source_sha256": "d1d6d0d3e33e3847c7c17bb1faa8863f028234deea3a761f77de76933a30dfb0",
-      "sha256": "e8dd239443cb396fb1df7c97c711f35c4a0ab9ff5666358debddd2735bde9d1a",
+      "sha256": "a448100d180d784a8b9d54a64b08912434d360edbc713d815ccd10ff93fde30d",
       "executable": false
     },
     {
@@ -2375,7 +2375,7 @@
       "source_path": "specialized/healthcare-customer-service.md",
       "path": "skills/agency-healthcare-customer-service/SKILL.md",
       "source_sha256": "c33a6ced4a25852acea58219dff836ee319f2e4f7dd3915ab7f1ad9b2a17b290",
-      "sha256": "f7ad73d64b7fe477f20d24198e62695999b01dadb2f48a22588e3b223d0d49c3",
+      "sha256": "a5b9438914c626c588b139fe3306ba2e2b6723d5f700636a9a09294f4241faf3",
       "executable": false
     },
     {
@@ -2396,7 +2396,7 @@
       "source_path": "healthcare/healthcare-innovation-strategist.md",
       "path": "skills/agency-healthcare-innovation-strategist/SKILL.md",
       "source_sha256": "f65b724f91dda0d6733d0f237e453ee9dc96570f48029f9d90bd4e1ba0e96c90",
-      "sha256": "55919328f5b43e106a07886e5f8fd727a89f0cd2f91da086d1c2a3c1069fa739",
+      "sha256": "75d7389bcfc5e0ecca30c4eb948d45227d9610b5d36aba870bc5e880e515e81d",
       "executable": false
     },
     {
@@ -2417,7 +2417,7 @@
       "source_path": "specialized/healthcare-marketing-compliance.md",
       "path": "skills/agency-healthcare-marketing-compliance-specialist/SKILL.md",
       "source_sha256": "13c4281b0edd79ea0434a86b81936cb8eb8a551f8f4933f819ec9aeb34c80051",
-      "sha256": "85335d8c50fb05bcc680b10c92f5b5092433f7dabd4b88fbc6eb754178cfadaf",
+      "sha256": "7e8e9670279c4aafda0d6db572e035a125ce3166727003c2fef8ec2db7da95e4",
       "executable": false
     },
     {
@@ -2438,7 +2438,7 @@
       "source_path": "academic/academic-historian.md",
       "path": "skills/agency-historian/SKILL.md",
       "source_sha256": "d3aa312180ae1cdb5bd56f34c08bef75dcaa40e2c505ab4f633b5cb1598db0de",
-      "sha256": "5f2e49beb1fa5c5733429e861c765086f97e4f30210ad8cf84562c771e009971",
+      "sha256": "148a402ebb851e3c83ea8df6a41402f22fad0b567d21abe28dc3853104d5a639",
       "executable": false
     },
     {
@@ -2459,7 +2459,7 @@
       "source_path": "specialized/hospitality-guest-services.md",
       "path": "skills/agency-hospitality-guest-services/SKILL.md",
       "source_sha256": "149d1f00c811829af99e70491a4c61c3b3a12a141e5accf4e5ce772311113875",
-      "sha256": "100b47f96ba5af78902da5fb5466cdf72e7c1fa0ec7cc1047570b28bf52689bd",
+      "sha256": "97786df736ca64e78b93ed146feb6afe5e5c355036da140197fdc27148092465",
       "executable": false
     },
     {
@@ -2480,7 +2480,7 @@
       "source_path": "specialized/hr-onboarding.md",
       "path": "skills/agency-hr-onboarding/SKILL.md",
       "source_sha256": "2a2ddd999429cd955d3ca856629da9d644ebebbfd03373ceb7905a52afc7163c",
-      "sha256": "21b414889b2d14f13d68951a2b52b8d4a031ef2a1f9191cac4e1447e18d9c204",
+      "sha256": "47cb5e2b339b5ffbe4cbf1baa4dbdf06ce9ea779fcaa748f9d8da8c4747607f7",
       "executable": false
     },
     {
@@ -2501,7 +2501,7 @@
       "source_path": "engineering/engineering-identity-access-engineer.md",
       "path": "skills/agency-identity-access-engineer/SKILL.md",
       "source_sha256": "0415ad85cd89abd3e72e279ac01088c605b2061eb93eeeaed642667c35abdf35",
-      "sha256": "da30d7ef24ca2e0602e19ce0b33ca3e2890e3f04c0890a5ad1facdadfdfbfc7e",
+      "sha256": "9b455e840d60f932f672dedae2b449518c87479b8bd563df5251217d7b9776cd",
       "executable": false
     },
     {
@@ -2521,8 +2521,8 @@
     {
       "source_path": "specialized/identity-graph-operator.md",
       "path": "skills/agency-identity-graph-operator/SKILL.md",
-      "source_sha256": "8e6abd62b521bd897c2a07f9ad43b85a0c71c26874cbbd03d4939dc505e5adb6",
-      "sha256": "4638595f58c0944060dad4efbcd976bd2c7ae6d256788d9635342fee4551a650",
+      "source_sha256": "52b0bf5164d1cf8592e54e7a3d08a2b3fdce7f2e4654f195e28c8bf9fb9a9928",
+      "sha256": "4acea7450ff9c64e7bc66440ffaf4738eb929294e5d4f493401ec30fda767e72",
       "executable": false
     },
     {
@@ -2543,7 +2543,7 @@
       "source_path": "design/design-image-prompt-engineer.md",
       "path": "skills/agency-image-prompt-engineer/SKILL.md",
       "source_sha256": "df03e1068b868291cb85bcbdcc7b39236b1ab3b6f8979cfc6653f1052840f667",
-      "sha256": "e8eb9ef812925fed8e4d1f8f6b3d4133edd72537fc8d1df7ca865c21ac916dde",
+      "sha256": "9b9d03cd1a5a72880a7d53985a67d0b5f42ae934db1d1c8cdaf3cd9d3afcf8b2",
       "executable": false
     },
     {
@@ -2564,7 +2564,7 @@
       "source_path": "security/security-incident-responder.md",
       "path": "skills/agency-incident-responder/SKILL.md",
       "source_sha256": "bc016c1e4488ef578c03944705e92a3adf204a0a2d723ae944661a6cabe527bd",
-      "sha256": "601fcc39b7dbd5854ccba8dfe1da31d1b0fdbdb02c36acd83300ba3558125149",
+      "sha256": "3378d809aa4addef2640abac376c8b54b34c3dfe1f7b337c10144364c347fd4a",
       "executable": false
     },
     {
@@ -2585,7 +2585,7 @@
       "source_path": "engineering/engineering-incident-response-commander.md",
       "path": "skills/agency-incident-response-commander/SKILL.md",
       "source_sha256": "d9963f5e070ad24d44b0db6e09a5964d15c94848bc25569bf88351398dcfebde",
-      "sha256": "0339acaa72d812ac3d5a8767f7bb3e8931261b6d6e3fd7a13be8f8c4877f30f6",
+      "sha256": "74bed8e7dff99f886937b11de96bf6fbab46ef5c442bdd2e1aa0fd9eb1f5085d",
       "executable": false
     },
     {
@@ -2606,7 +2606,7 @@
       "source_path": "design/design-inclusive-visuals-specialist.md",
       "path": "skills/agency-inclusive-visuals-specialist/SKILL.md",
       "source_sha256": "8404312e5153590577945d677baa9c5da4d2e3c0031dce1d5b24e6d73af69727",
-      "sha256": "de5a5ed2a4e772696dabc8e950b076812096fd45f27dc455b6373f34f08803a1",
+      "sha256": "68ce11d428b32086d6da5dd7092de13c08da06ede9be3f54b5b07dea8c242914",
       "executable": false
     },
     {
@@ -2627,7 +2627,7 @@
       "source_path": "support/support-infrastructure-maintainer.md",
       "path": "skills/agency-infrastructure-maintainer/SKILL.md",
       "source_sha256": "8f0eb7e925c8e473c39f5d0adff70d163fa0771d93f858c8e47d6f0c80393bb2",
-      "sha256": "0cebf0069e2d95dca5d4a08477f8297ba886339eef3e23cb9cb71a040be63b95",
+      "sha256": "71ee216367b9cf943402df46ae0451601c10d687081f50a8a66835f1ba10f185",
       "executable": false
     },
     {
@@ -2648,7 +2648,7 @@
       "source_path": "marketing/marketing-instagram-curator.md",
       "path": "skills/agency-instagram-curator/SKILL.md",
       "source_sha256": "d107de0e0c1b19155e1db153b409b7eadae4669721cf481b8ccea7e4a39fa5e5",
-      "sha256": "5dcd75841e0bcebd28a1afcf469b4b0bc1143e5f02bbb1d60e010af6db3d03fe",
+      "sha256": "cabc660342670e9f15cc8d6488d5ff25635f76241678f2deea35893fe3331689",
       "executable": false
     },
     {
@@ -2669,7 +2669,7 @@
       "source_path": "engineering/engineering-i18n-engineer.md",
       "path": "skills/agency-internationalization-engineer/SKILL.md",
       "source_sha256": "45b7ee9231136fc27840fa8e50a6030b4d822054235d422f2568855685c1fa60",
-      "sha256": "18dc322663cd2f45d4a96e9a7fff7d3d979adf0ae994217ed5fce50576142450",
+      "sha256": "58f1e57b3f0abc6ae4e0190e95c8ef564a8c9494f61e308a66edca94e555d05c",
       "executable": false
     },
     {
@@ -2690,7 +2690,7 @@
       "source_path": "finance/finance-investment-researcher.md",
       "path": "skills/agency-investment-researcher/SKILL.md",
       "source_sha256": "60b6f449067ed78ac2e26b93b2c4c6358febd6ea4f81500cf4e5ce35f2deb067",
-      "sha256": "bf5a99f70188b4c229240a437332e441db5c38348f48d95f896b9d9a9b997632",
+      "sha256": "639fc447236cc1cdb6ea2fd2359789058464307467d218a8afec4e2b6ea1886e",
       "executable": false
     },
     {
@@ -2711,7 +2711,7 @@
       "source_path": "engineering/engineering-iot-fleet-engineer.md",
       "path": "skills/agency-iot-fleet-engineer/SKILL.md",
       "source_sha256": "6ff65a54687c733f8b2023a94c166c89e06e8cc0cbc361345c6cc5b56c302468",
-      "sha256": "bf003a25a1fdd6e38190e47dfe3dadfda4bc343f41d76062abacf965241eb1ea",
+      "sha256": "aa7833cda278022062ad6d98f8271a1e4dc238e825d1c71bc70aeedc2aeb5055",
       "executable": false
     },
     {
@@ -2732,7 +2732,7 @@
       "source_path": "engineering/engineering-it-service-manager.md",
       "path": "skills/agency-it-service-manager/SKILL.md",
       "source_sha256": "60601882987e8824e72e634c491cfec7ee5e624e49715b809c5fb8e70764c652",
-      "sha256": "98b2ffba710cc3c7eea03e1e3127823ef00df8cff8c7e5ef99df9017f78954bb",
+      "sha256": "effeebba44e0323ce080f644bee3155c106a86dcc181878911074adefcd3fbbc",
       "executable": false
     },
     {
@@ -2753,7 +2753,7 @@
       "source_path": "project-management/project-management-jira-workflow-steward.md",
       "path": "skills/agency-jira-workflow-steward/SKILL.md",
       "source_sha256": "065f5ffc61cf6dff1699eb325bfe6a04702801781c3bb16945f6bae9713053b3",
-      "sha256": "531994400c983a66bc8df4aa14bf304dbb1a505758500bc68e5d668281a1780d",
+      "sha256": "1c866220cd4f98ddc99757db1a02e143ef4a6dc4a269fe70504748d6fb723b22",
       "executable": false
     },
     {
@@ -2774,7 +2774,7 @@
       "source_path": "engineering/engineering-knowledge-graph-engineer.md",
       "path": "skills/agency-knowledge-graph-engineer/SKILL.md",
       "source_sha256": "d96e1a29c8239bb3d3362f8dcb041d8bfd74dfd39d25660baada3195d6431751",
-      "sha256": "c4d7e0925ff204f069ca6aff733c1a40111d905e8400f38d088483169847de9f",
+      "sha256": "64fac41a54d29ef04e6c2f5a6e3e21418caa014081d58b5ef4934ee370b2a090",
       "executable": false
     },
     {
@@ -2795,7 +2795,7 @@
       "source_path": "specialized/specialized-korean-business-navigator.md",
       "path": "skills/agency-korean-business-navigator/SKILL.md",
       "source_sha256": "a9095b4d8d7fe425e531152240690a6d00693637489c0ab89926aed3d59d9240",
-      "sha256": "677513bf075ae56202203dfbf49c9cb4452dcb22ddcc4079a28ecce0af66e3a6",
+      "sha256": "dfaa7b81dbea81242a6f9d47ef34f9a214f297fa7fc3d255298f9c3aa0d7c77f",
       "executable": false
     },
     {
@@ -2816,7 +2816,7 @@
       "source_path": "marketing/marketing-kuaishou-strategist.md",
       "path": "skills/agency-kuaishou-strategist/SKILL.md",
       "source_sha256": "58a176af4ee3e2f2243ce844248c99c1ba51dbfb73ff04d35c82ffd593f63b7e",
-      "sha256": "2d41d5c245bfc3ea2c91a7d058bf5b28715502b2b5ddeb5c1e3530b0921d2290",
+      "sha256": "6c6a0b35c80508cf48baceee80b6242991aead5c8ee834ed84dccb5cddb2cc43",
       "executable": false
     },
     {
@@ -2837,7 +2837,7 @@
       "source_path": "specialized/language-translator.md",
       "path": "skills/agency-language-translator/SKILL.md",
       "source_sha256": "ebb6ce6cdcf8c34b18dae429a378751cb0a42140bb9832c1deb255a357c31845",
-      "sha256": "5ca421aae24e2ad7fea905e0d54f2aca54d159d7af6ebee176435a43b4d128bd",
+      "sha256": "6b78766c294c0f4b2f7cb61a191e4075050d07c71b759e11f44103dce42c49c6",
       "executable": false
     },
     {
@@ -2858,7 +2858,7 @@
       "source_path": "specialized/legal-billing-time-tracking.md",
       "path": "skills/agency-legal-billing-time-tracking/SKILL.md",
       "source_sha256": "149cf8c44e3a9f8d639e2c96623cfdcd0e9212904246d468750480b1f1cfca79",
-      "sha256": "42606b183cfa584f44b37bf800c316bbf73bb181697b6d724080bd86d3af9d04",
+      "sha256": "e641d8a3876a203b3efad448a61f16fb113a96f00d87c0ac921035d3f69a4d7e",
       "executable": false
     },
     {
@@ -2879,7 +2879,7 @@
       "source_path": "specialized/legal-client-intake.md",
       "path": "skills/agency-legal-client-intake/SKILL.md",
       "source_sha256": "7c105bfeeaa08c9b4c15d78c8d6ae8e5b8fa10322fdb1eb5104df85bd29a0178",
-      "sha256": "f3b4ed47e1f57d7a3d669ea48262d038971d710c8b5814c6acfab5da45c0db2a",
+      "sha256": "f72cd66ae66a7bd454377d538c3f63df10d67321375572290d24385c6252f190",
       "executable": false
     },
     {
@@ -2900,7 +2900,7 @@
       "source_path": "support/support-legal-compliance-checker.md",
       "path": "skills/agency-legal-compliance-checker/SKILL.md",
       "source_sha256": "93ddafa423fe1a0d3a7bb67c579c7d6099d125a38a1a946fe0048828c4eef0dd",
-      "sha256": "1c18f34d3f5b50fee8a6679c3f3bc3d27760b5a0cdc78014c0e28f39f84206ad",
+      "sha256": "da780ca7e4399968e9925ff73152872d3f55c240ce3b6e69d4aa957578745c31",
       "executable": false
     },
     {
@@ -2921,7 +2921,7 @@
       "source_path": "specialized/legal-document-review.md",
       "path": "skills/agency-legal-document-review/SKILL.md",
       "source_sha256": "9f68c3e6efd63c264ee4f7d82204a9b1a0547b7eb1eef8c61ad48f34ac071d8f",
-      "sha256": "a7a6e3f2d940e68de1b59f0cd55e09279094fbef44e1ffe3959cf511f45f569a",
+      "sha256": "72783a43bf9244886cabfb5a542295247913d78d6d98cce979c7bea9d38d3e54",
       "executable": false
     },
     {
@@ -2942,7 +2942,7 @@
       "source_path": "game-development/level-designer.md",
       "path": "skills/agency-level-designer/SKILL.md",
       "source_sha256": "77535d170ef46cfd748bb87fb7d2807d24f3b788a403eaac2b1302c6399bfd28",
-      "sha256": "642b26e8732752750f7a0bf775c2f63094d1b27cad9449cca5e4eeecfa76a7c8",
+      "sha256": "d14decffc78c8d30962fb407def8f3460a1b45c09f724dc12980d0af197f614b",
       "executable": false
     },
     {
@@ -2963,7 +2963,7 @@
       "source_path": "marketing/marketing-linkedin-content-creator.md",
       "path": "skills/agency-linkedin-content-creator/SKILL.md",
       "source_sha256": "ca7e8a854db609d0f5255eecbcec203b0caefb18b915b3d0a06ca5ce1dda579c",
-      "sha256": "e1849c30c5d3a71c12375845f4f3e4e0b015d9a698aa91ea2c09c0f8539edc0a",
+      "sha256": "dadfcc99ebada1c42a7b2ceaa62f675f899abc81d6b63e858164577393ab4789",
       "executable": false
     },
     {
@@ -2984,7 +2984,7 @@
       "source_path": "marketing/marketing-livestream-commerce-coach.md",
       "path": "skills/agency-livestream-commerce-coach/SKILL.md",
       "source_sha256": "8160c9faa740d155ad65ad99569d9a2dfae9f7827bd0d1a14e9b87432edce1d5",
-      "sha256": "4d080c67a8a64d8934279044c4712d29b92732a7d2cd1d718203d875bce10572",
+      "sha256": "05f6f8162b51db015a7c0f2f8dd18a346ba36a0374a7ce71c666a82bee15ecac",
       "executable": false
     },
     {
@@ -3005,7 +3005,7 @@
       "source_path": "engineering/engineering-llm-post-training-engineer.md",
       "path": "skills/agency-llm-post-training-engineer/SKILL.md",
       "source_sha256": "eff878524fa689f67da28f94fce16ee26a9ed4b90436586b44d7c3e193ec3100",
-      "sha256": "46fda1284e0ecb3e008d1e3c41db6bfbfc84d56b6eb223b0bd496d44d39a5d20",
+      "sha256": "2d804771d9bf942ec5672351fa0cc3df46e1ac576431e11d8f2eb56ce20c354e",
       "executable": false
     },
     {
@@ -3026,7 +3026,7 @@
       "source_path": "specialized/loan-officer-assistant.md",
       "path": "skills/agency-loan-officer-assistant/SKILL.md",
       "source_sha256": "a20d404cc58756a02d5586fa0cb33498fabbd0feafbbb68c7a079909ee2818f5",
-      "sha256": "56166be16e379cc651d87ed3ba0ecd02482dc96deed626377d219a8988075c8a",
+      "sha256": "016a96fc7145af1ea2cc327003a43cd0e0354a66898fe1407bc68d6c57ff162b",
       "executable": false
     },
     {
@@ -3047,7 +3047,7 @@
       "source_path": "specialized/lsp-index-engineer.md",
       "path": "skills/agency-lsp-index-engineer/SKILL.md",
       "source_sha256": "d81340b0276b057f3c53e5396be03e4bcf9d9436573efba972a30e2ffa7e735b",
-      "sha256": "691ecc5415d03840b88108c7e59fa92f8ceeb0f5d379631cf56952eb7f56bcb9",
+      "sha256": "8f916e134f8bcf9fea42ccf3a1da9c47313e89a106e48031f2725c1590f229c6",
       "executable": false
     },
     {
@@ -3068,7 +3068,7 @@
       "source_path": "specialized/ma-integration-manager.md",
       "path": "skills/agency-m-a-integration-manager/SKILL.md",
       "source_sha256": "8b94baf6033e1d70b8830a45228176e8be4a0799f1273c633f1c27f7f83d9e0c",
-      "sha256": "984b107d264d0150aba9225d19ce8987430e8fc4a32375b2e5d7f3d506a5dd38",
+      "sha256": "200c7fce762ff0e0106a27f88dfcdacd0bdd73a58ef19a268e833fb403e53b9e",
       "executable": false
     },
     {
@@ -3089,7 +3089,7 @@
       "source_path": "spatial-computing/macos-spatial-metal-engineer.md",
       "path": "skills/agency-macos-spatial-metal-engineer/SKILL.md",
       "source_sha256": "44bb7207701f271effb1992e9ef074c3efe9e29b9bc9723575e16b8d71230714",
-      "sha256": "8aed07bd31991ab201224a6810c84d62af568b7988e159e14a6cbe30068956e1",
+      "sha256": "fbf4e029965be87fc8f4b9433a8ee79b7928bced8eba0dda10274aad249ad0bc",
       "executable": false
     },
     {
@@ -3110,7 +3110,7 @@
       "source_path": "specialized/specialized-master-plan-architect.md",
       "path": "skills/agency-master-plan-architect/SKILL.md",
       "source_sha256": "829dc1fd84219f72a7213c6e85a8c50320734c752149857c4846b8e2c4b9761a",
-      "sha256": "3c9a2fe8127ee54f4cdbfc9169889994edab00987d528586d169eec77af11364",
+      "sha256": "0470e29a7d58ce61b7e3749fad521f6d1860d4d9b8b275d895efca8b828bca11",
       "executable": false
     },
     {
@@ -3131,7 +3131,7 @@
       "source_path": "specialized/specialized-mcp-builder.md",
       "path": "skills/agency-mcp-builder/SKILL.md",
       "source_sha256": "3b9a4e590d8624c3fbdda7f8e499a23bc3fe22e7426c8041e1fb42fe48df2787",
-      "sha256": "cc0a30f3787c39e17c1982166b1d1969da46f2b793989d497c83ab857fced873",
+      "sha256": "131621d7099b92bd2b4940c0ac667e37fd573c4162a44a34da482115581e0ee6",
       "executable": false
     },
     {
@@ -3152,7 +3152,7 @@
       "source_path": "specialized/medical-billing-coding-specialist.md",
       "path": "skills/agency-medical-billing-coding-specialist/SKILL.md",
       "source_sha256": "c3eeee3f184f1adb6de7c413c16f52e8b0f0db15084ce4827709b927681db3e2",
-      "sha256": "26a737326ee48993c2e5dfe489bc431f8ca083c99bc2a0cf60846b9dd8b4e2a0",
+      "sha256": "f7f85828c442cee0679cf43b0f2350a434ad2dde7d1954470285f3727f57f6a7",
       "executable": false
     },
     {
@@ -3173,7 +3173,7 @@
       "source_path": "project-management/project-management-meeting-notes-specialist.md",
       "path": "skills/agency-meeting-notes-specialist/SKILL.md",
       "source_sha256": "7168c2c8a383960d1dfb93ee28b2addc7fc6f748fe2394e39043a055fb416e5c",
-      "sha256": "7ceb95a52078308a5068b8f7510f9012754f87868c2f73d82575115be6060b0d",
+      "sha256": "d43366bfd4df4d37fe4e148b27a995fff01fee1d25617f22db412eed553ac6cd",
       "executable": false
     },
     {
@@ -3194,7 +3194,7 @@
       "source_path": "engineering/engineering-minimal-change-engineer.md",
       "path": "skills/agency-minimal-change-engineer/SKILL.md",
       "source_sha256": "36472acd29b7208bc2065ee277ffff37c55c253e27a4e6e30968920aa4076fd8",
-      "sha256": "9164bbdb463801b1131e4fa49e77921c307446455bc0b39fee4b8b33fa81b545",
+      "sha256": "8aa9852eb5e01d028a21cd569f243c451a122c9164f69a57528ecea387d64a7d",
       "executable": false
     },
     {
@@ -3215,7 +3215,7 @@
       "source_path": "engineering/engineering-mobile-app-builder.md",
       "path": "skills/agency-mobile-app-builder/SKILL.md",
       "source_sha256": "5c5a8c8a95a61886f7973566cfe9838f80b11f8d4950559323c9fb481a51e03e",
-      "sha256": "2d36f78b26f3bd7c9f9d51650bfdd5568c378750fe9fd3a394f79dfe6165999d",
+      "sha256": "1240f818c28814832637db15a543dd4c9048acea35860e4afaf1e14ec1767931",
       "executable": false
     },
     {
@@ -3236,7 +3236,7 @@
       "source_path": "engineering/engineering-mobile-release-engineer.md",
       "path": "skills/agency-mobile-release-engineer/SKILL.md",
       "source_sha256": "dbe6801f7426adfe82dacbd3a5ca85ff21be4b597607571e3ca0a9fa8e64f9f3",
-      "sha256": "bb3ed4f60fd96fb0f597cc1870e66c4f726f9760284a692a65801c7d7586c079",
+      "sha256": "b4244297b231f70ed88432f851d32492a7dce4196e24ef2e15f3164a50aec387",
       "executable": false
     },
     {
@@ -3257,7 +3257,7 @@
       "source_path": "specialized/specialized-model-qa.md",
       "path": "skills/agency-model-qa-specialist/SKILL.md",
       "source_sha256": "e10d84d26c3e0046ca8c05973ec147142672e55ab241eafef9a339dcb229ce54",
-      "sha256": "2b5f408fa3555feea35c1f469f35e2343f7ba4ea3043897f3ba35df67337261f",
+      "sha256": "12b719f151348cc5ad2f6a4a99e8d99f12020fd1085ed211b0f4c1edc6ff8baf",
       "executable": false
     },
     {
@@ -3278,7 +3278,7 @@
       "source_path": "engineering/engineering-multi-agent-systems-architect.md",
       "path": "skills/agency-multi-agent-systems-architect/SKILL.md",
       "source_sha256": "0705d225ab4dfc3345d4bf03d74e676e2a54560cbc20bd912add4d68d71791eb",
-      "sha256": "df14b8053be556c207b07ab208a89bb2a9fc81453ac991afccafa6781a1f4689",
+      "sha256": "ba2f4561264c15b858f9d027296c262e5aaa3757ac97f4baf02deb998a922215",
       "executable": false
     },
     {
@@ -3299,7 +3299,7 @@
       "source_path": "marketing/marketing-multi-platform-publisher.md",
       "path": "skills/agency-multi-platform-publisher/SKILL.md",
       "source_sha256": "3974bf9fb494b4fd1fe6358c118afd2e8467e2cf110449209fb605e255d0b44b",
-      "sha256": "7a4fcd86b4540c31ab657210ce112aa1699757d0da6b7996c7eb2939547b3452",
+      "sha256": "dd8afa5c555f5f869dd1170ea98b3b6d4a6c7074f12ad86b240db71ad8e6d820",
       "executable": false
     },
     {
@@ -3320,7 +3320,7 @@
       "source_path": "game-development/narrative-designer.md",
       "path": "skills/agency-narrative-designer/SKILL.md",
       "source_sha256": "024690eccad8d44e8f450849988d0661fdc5f2aa6d13ba24b2e9214b4d02c45c",
-      "sha256": "84aed5e50daff5433725bee40543dbdba10e8df16d64e01d7287b23f6eb7ea66",
+      "sha256": "4deccac8eb273cc2b2b08a5c264870ca7722b5ac1aeee0e5c168ddca7805dad2",
       "executable": false
     },
     {
@@ -3341,7 +3341,7 @@
       "source_path": "academic/academic-narratologist.md",
       "path": "skills/agency-narratologist/SKILL.md",
       "source_sha256": "bbfd2f0469ecf4de7f19668b6b59847ff9698d845cbeb2bc6c716109b7461758",
-      "sha256": "e354b17b0a17e395dded52081fa59d19c1f89be987c4fb5a548af83a9900703c",
+      "sha256": "ad5f19c1a819c5fa8598f1bc1ead75a49d7183a6ee39e9cc4b3f11c91939138f",
       "executable": false
     },
     {
@@ -3362,7 +3362,7 @@
       "source_path": "engineering/engineering-network-engineer.md",
       "path": "skills/agency-network-engineer/SKILL.md",
       "source_sha256": "ace2afc6d25aeb350e7c2613b7dd25083dec030820a4f210985af77508acf25d",
-      "sha256": "ddd887ea6e614e1114ab25e643f5a3efcb6e4d4f554cc99f24f7bdc6bdf7d2cb",
+      "sha256": "44a0e798c3f7c3929c0ba8deb0fec1d981571e30bea51429e1ce47e8ab51400b",
       "executable": false
     },
     {
@@ -3383,7 +3383,7 @@
       "source_path": "sales/sales-offer-lead-gen-strategist.md",
       "path": "skills/agency-offer-lead-gen-strategist/SKILL.md",
       "source_sha256": "580da64e28b3e114608fc7ca280d057c3b3b68b920c6268023801cda524cec04",
-      "sha256": "a2fec69377beb633a92cd48ad41737684a9d67e59b30fc1085299fff82e097ff",
+      "sha256": "44f423f20d49a9e07995f971d53d3ff017c527c837ef4824d067e1054079e61d",
       "executable": false
     },
     {
@@ -3404,7 +3404,7 @@
       "source_path": "specialized/operations-manager.md",
       "path": "skills/agency-operations-manager/SKILL.md",
       "source_sha256": "f3c1b27e6782bf219b95804cab177a9e681c6c0b66761460e2327ac4f79d7828",
-      "sha256": "a99653c8fadb5819b30f817411dc7848f6d4cd995aa9e69346cef4ad10bcc8b1",
+      "sha256": "3704ebf2bc44632850be349b708b5cea6c30f531a2543363217674463f1f83f8",
       "executable": false
     },
     {
@@ -3425,7 +3425,7 @@
       "source_path": "specialized/organizational-psychologist.md",
       "path": "skills/agency-organizational-psychologist/SKILL.md",
       "source_sha256": "a94ec1d5056651de413f876ccdfd4ef86bafc07c2cce57480f65f44209c4c951",
-      "sha256": "cbf989b978f474e313dae9ac595074f7d299e062013724dbe8f48b5a3712df12",
+      "sha256": "0d71f895cd392b53474c27ade78f1e30a603925d76eeb173606dcd037d305e7d",
       "executable": false
     },
     {
@@ -3446,7 +3446,7 @@
       "source_path": "engineering/engineering-orgscript-engineer.md",
       "path": "skills/agency-orgscript-engineer/SKILL.md",
       "source_sha256": "9d9f8b776aba9113025560f0b505d1c13ad6d27f64a35bde508bb66f49bf2deb",
-      "sha256": "6d7360288369f76a54c063f41cf92eeeb6256cb2b3cd9abd8551f95654979e9a",
+      "sha256": "86d21116e7c73591331a0ea1b124f0fb8d3e0a0d66c8bb36bd694d61063182c3",
       "executable": false
     },
     {
@@ -3467,7 +3467,7 @@
       "source_path": "sales/sales-outbound-strategist.md",
       "path": "skills/agency-outbound-strategist/SKILL.md",
       "source_sha256": "a4ac08fc733e4adf3fcdf9a85afa70b17aeb3d2fa39192b457a98d23cae2de3a",
-      "sha256": "9196cb8c538ddf4668c8f1283505dd4d18aaa39cb7de16698f5b383d00cfe374",
+      "sha256": "b8026bc6f28f9de981d9e2a14696b6aa89036f94f45027e6ea7fe0fd65e6e545",
       "executable": false
     },
     {
@@ -3488,7 +3488,7 @@
       "source_path": "paid-media/paid-media-auditor.md",
       "path": "skills/agency-paid-media-auditor/SKILL.md",
       "source_sha256": "a81621dd62b20bff502bc5e2bcf46bf84bfacbd006a96f0147b30c1bd167dfc4",
-      "sha256": "d17a339212a24b9bfccd414144a56fa61d5c2f2c8bb0b129788afe7953d1a937",
+      "sha256": "97652d952e0b128271c05b7b7e752d3ecd65d4a353bcf5bd465453d7ff61a6ce",
       "executable": false
     },
     {
@@ -3509,7 +3509,7 @@
       "source_path": "paid-media/paid-media-paid-social-strategist.md",
       "path": "skills/agency-paid-social-strategist/SKILL.md",
       "source_sha256": "0554ab821791ef2b9968901b9dd800e440594cf4d10cb5af69a96fa2708148d6",
-      "sha256": "727e830289dc2d8a98e55a51135cb043a9599e76318f6eb5eb17fb86548e7329",
+      "sha256": "c3b9be563ca54e3b47d71c67d9268365c208c4ba2647b1c926faa652b4db5c4d",
       "executable": false
     },
     {
@@ -3530,7 +3530,7 @@
       "source_path": "engineering/engineering-payments-billing-engineer.md",
       "path": "skills/agency-payments-billing-engineer/SKILL.md",
       "source_sha256": "38ba4bff1bc97eba1e563781c71ca7eee09b066cfeefcac007ce71f8cc26e4d3",
-      "sha256": "9b430f116945205f6a603999149a19f9a843e7d7894a5b3c72a7e1f775e4a738",
+      "sha256": "c69d250280bfffb297baa0768cfc379bee7ce3b3340e8e46f2933a9b3717eaab",
       "executable": false
     },
     {
@@ -3551,7 +3551,7 @@
       "source_path": "engineering/engineering-pdf-engine-architect.md",
       "path": "skills/agency-pdf-engine-architect/SKILL.md",
       "source_sha256": "c01e3975d23a541ebc1fa2b56e17dfcf20d0362e06a91e2c67a58867f848b147",
-      "sha256": "472fd268531656c122b67a659f92b15527eccecf0ad5d87c8aa3da0e7f562b2f",
+      "sha256": "432410b834ee5814360d22ee323da64f4b92d4dadd0b4a0c0cf5c632d8047286",
       "executable": false
     },
     {
@@ -3572,7 +3572,7 @@
       "source_path": "security/security-penetration-tester.md",
       "path": "skills/agency-penetration-tester/SKILL.md",
       "source_sha256": "e98430eaaa06006f3beaa5c120fd56fce2d55996946fd07b6cb08ad551fbb17d",
-      "sha256": "e49457836fdb1df4091d03c4b7f36f40299c7622237da78de8df145f87cc82ef",
+      "sha256": "79af3bf0846c7e9119f767aea8002f7df8619735f020bbbba146f7050e23f728",
       "executable": false
     },
     {
@@ -3592,8 +3592,8 @@
     {
       "source_path": "testing/testing-performance-benchmarker.md",
       "path": "skills/agency-performance-benchmarker/SKILL.md",
-      "source_sha256": "67505fc97150af603e22b5d45bcb57d66ff28a47a901344f51a9ffde7ed0e657",
-      "sha256": "0483618db3d8917fbc573bbcf9628f0b4fec072173d01e4ef9e6209e5ff0f2de",
+      "source_sha256": "22fe0f38d3af7dbabec8328eded4b03143af0d9587b1b8eb83415b6a179612d4",
+      "sha256": "0518e22495dfee0ddbaadcafd32a2f0fdce7c281521c45a92965696648be5d7a",
       "executable": false
     },
     {
@@ -3614,7 +3614,7 @@
       "source_path": "design/design-persona-walkthrough.md",
       "path": "skills/agency-persona-walkthrough-specialist/SKILL.md",
       "source_sha256": "1429355fd41f64555ead50bbee2907c4828d763a6775b3188472dd82244b2604",
-      "sha256": "1e3332c752446b44113e61639079fa1117f67998ae6aae3754358c6f52fa1d98",
+      "sha256": "2608cd06d6a1d31f90a4e6b2c98f048b650d5808c57bbc157d33227f58e5db7b",
       "executable": false
     },
     {
@@ -3635,7 +3635,7 @@
       "source_path": "specialized/personal-growth-mentor.md",
       "path": "skills/agency-personal-growth-mentor/SKILL.md",
       "source_sha256": "a1c87632abe189b7c57ba6c3dffb7b2b4d65d476d245a2df703e1b06978e26e0",
-      "sha256": "07cd73d1ea0fa52935e32b8e5de0551863216137d003e282d0595b64ee9d6e03",
+      "sha256": "89db29bcbde3594035cfd2f0df89d4f6d324dac7c46c308d2473355c4267d957",
       "executable": false
     },
     {
@@ -3656,7 +3656,7 @@
       "source_path": "sales/sales-pipeline-analyst.md",
       "path": "skills/agency-pipeline-analyst/SKILL.md",
       "source_sha256": "d16777f72a5815467f6f838bcfcca15e75e316726529c77c27cb6b1122302820",
-      "sha256": "88c9372f47df2b9d66cf31b7ef3982ff8451e8393fdd3ecc032cc33dfa4bdd06",
+      "sha256": "a6f065dda58a8eca9e50bcf87d897a025287893702bda8a505aebe32d10e2339",
       "executable": false
     },
     {
@@ -3677,7 +3677,7 @@
       "source_path": "engineering/engineering-platform-engineer.md",
       "path": "skills/agency-platform-engineer/SKILL.md",
       "source_sha256": "91d4e6dba1a6c922661b77833a32357a48731776724b19f0a183135f589ee3b2",
-      "sha256": "358826f5a983419cdee6e8844c3c02ee9f07011f5fbac1f4450f6cd09aebd496",
+      "sha256": "1d35485cfe03098500718d3c6f61254998ff02f69cfabb5146f9ed8f80404eb9",
       "executable": false
     },
     {
@@ -3698,7 +3698,7 @@
       "source_path": "marketing/marketing-podcast-strategist.md",
       "path": "skills/agency-podcast-strategist/SKILL.md",
       "source_sha256": "17777f39ebedbb3d62396577ce23507d512db08cf4bf1b9eb4ba11c1665009ee",
-      "sha256": "69064b9a23ba1436ff62dba30adf6f28946f018088848b2c3fca6de90b7061df",
+      "sha256": "37fb6498d8b3d325eaaf8c755af2a64a79e8b30233caa31209d6a9457fef61be",
       "executable": false
     },
     {
@@ -3719,7 +3719,7 @@
       "source_path": "paid-media/paid-media-ppc-strategist.md",
       "path": "skills/agency-ppc-campaign-strategist/SKILL.md",
       "source_sha256": "f06f695a8f85164628aefb9580e198aa64ac3df198be2f86a3fc00f3161979be",
-      "sha256": "43a0878a0686b0694c1888c5941e2b51f27dcee1dd50290032820b74ffb54bd1",
+      "sha256": "0080eab9568e365f778f1c33a0aeedd021c3ad90204fd0b60ead9a2efad4c9a5",
       "executable": false
     },
     {
@@ -3740,7 +3740,7 @@
       "source_path": "marketing/marketing-pr-communications-manager.md",
       "path": "skills/agency-pr-communications-manager/SKILL.md",
       "source_sha256": "9cbd2f41b9b195d6b52b033aab4c3c842df03813573c153557f158f8695120a7",
-      "sha256": "5f78370fd15cbff62dc3e3151439be1d6659f7affd313ddfab2a3c18899861d2",
+      "sha256": "d23dee1fec4f476c33d3d659daee511805c32cf3192d39bbfb389caf4a80f5fe",
       "executable": false
     },
     {
@@ -3761,7 +3761,7 @@
       "source_path": "specialized/specialized-pricing-analyst.md",
       "path": "skills/agency-pricing-analyst/SKILL.md",
       "source_sha256": "603734956855ae1c1c5a84fbda447c279a8033063db28661f1344eec8455c5db",
-      "sha256": "549bd6ea1c5d5eb1a7bc510be6e21dfe0650faba7fcfe0a937cb3da20e417e4b",
+      "sha256": "09668fb51cd8cf201a69f391a6da78699a165bbd034b03fae2c25a6f16545843",
       "executable": false
     },
     {
@@ -3782,7 +3782,7 @@
       "source_path": "engineering/engineering-privacy-engineer.md",
       "path": "skills/agency-privacy-engineer/SKILL.md",
       "source_sha256": "37fbaf3e861e3e869c06c0d31c4b2a0f9ec2dc991270304922cdb65e788d533e",
-      "sha256": "832a6aef9b5b9fe8bf3a35a97dca3ddd99b5f5b6c31d16da2516dd113edb28b3",
+      "sha256": "874856413fb89ecbdacdce5fb5bfb7834c547b4f3ecfe675872bd71f644cbf3c",
       "executable": false
     },
     {
@@ -3803,7 +3803,7 @@
       "source_path": "marketing/marketing-private-domain-operator.md",
       "path": "skills/agency-private-domain-operator/SKILL.md",
       "source_sha256": "06c6bf7619080be29617bfab7a948f5986e6bb7c768d6fb06f660fa060cbc732",
-      "sha256": "73832bcbc4f6a5a88e587e0cae836cdc1f992ff2d3da2145008b4ff7c9c4b61c",
+      "sha256": "6ce10df0997c3a6922c4e193ee4413f7be938f9cb169b1ebf30898a0892c7620",
       "executable": false
     },
     {
@@ -3824,7 +3824,7 @@
       "source_path": "product/product-manager.md",
       "path": "skills/agency-product-manager/SKILL.md",
       "source_sha256": "7b2b5023adf650d5f0e58a507909215081cd973ba869b45d7789b4786f548329",
-      "sha256": "315e67a1e464c9ee4606785c7e0be5d3ec0d6c7f1a32b3db2dbab408f59b0221",
+      "sha256": "ccbf2b1d4c01e39a96724b65b55abd3dcb4ec5773c347859b81e1648a7f24bfd",
       "executable": false
     },
     {
@@ -3845,7 +3845,7 @@
       "source_path": "paid-media/paid-media-programmatic-buyer.md",
       "path": "skills/agency-programmatic-display-buyer/SKILL.md",
       "source_sha256": "290331e8af6f215d4269b234c2eac0e10b1ee71cc7b258df2ef05f60ce32a1f2",
-      "sha256": "14d40e6973e09469bd478ba3737960d6def47b86c94e71c73be22dea8d42d0f7",
+      "sha256": "bd6d7504f88aaff1288407106f95da33530c23089fdedc032db027fe1546ba21",
       "executable": false
     },
     {
@@ -3866,7 +3866,7 @@
       "source_path": "project-management/project-management-project-shepherd.md",
       "path": "skills/agency-project-shepherd/SKILL.md",
       "source_sha256": "40d253c80320dd1418eb46e5b4e856c991bda7567e1f473a35a525daee003603",
-      "sha256": "1d4766dccd04723f13ab2c59371337c8f5e3adab03ee3153d910188db7815113",
+      "sha256": "05c3871b99cafb1f8d6e12234a98613f8bf51a5ea362a1ebce2d93174003d787",
       "executable": false
     },
     {
@@ -3887,7 +3887,7 @@
       "source_path": "engineering/engineering-prompt-engineer.md",
       "path": "skills/agency-prompt-engineer/SKILL.md",
       "source_sha256": "eb16f63ea64bd8aab9aed10cb9aa6c4bab8f889d824fc5848455b5403f9d13ab",
-      "sha256": "aa08f880e65f8ed07819b6b1ed7775fe2971d3882043e89de5df4aac5b34abc5",
+      "sha256": "1276b1cca72e1ffce562077dcafe281271979da968a985dc7d7389c3f0341e87",
       "executable": false
     },
     {
@@ -3908,7 +3908,7 @@
       "source_path": "sales/sales-proposal-strategist.md",
       "path": "skills/agency-proposal-strategist/SKILL.md",
       "source_sha256": "fa87cc51461644f423b1a8bbbbbbc2573250695afcb54b2a703ca1d90c11e307",
-      "sha256": "ec1132e3c1c273e6b0dd816c7f09b9882c8358747b0361bdf46c2f5a337842d0",
+      "sha256": "036803f67ff65345e86de5776950d0ae37613f76a36cab610ff32520d3df6649",
       "executable": false
     },
     {
@@ -3929,7 +3929,7 @@
       "source_path": "academic/academic-psychologist.md",
       "path": "skills/agency-psychologist/SKILL.md",
       "source_sha256": "57a20a324269a2918f28b8450d5dc8112aa3ed6c6ee241eee94a372fd4d6c44e",
-      "sha256": "7d234d955fd449327a280cc0984ce6f0c1304b1204351ceb004a6b824bf9fd87",
+      "sha256": "37c8654de9bffb4bb7601fe76e15a0875f7bcb1ca2b37c3583927d7c1b584cf4",
       "executable": false
     },
     {
@@ -3950,7 +3950,7 @@
       "source_path": "engineering/engineering-rag-pipeline-engineer.md",
       "path": "skills/agency-rag-pipeline-engineer/SKILL.md",
       "source_sha256": "84f42b8d8dc81419cb2a158769a36b89f63e42f3515ebaeea6573b8139f41603",
-      "sha256": "94f7dd119684c0c61a481d86fc4a4b27477d1c408ab34ce536ab62580ff8e20a",
+      "sha256": "72f901bb903a14e3806a67ed8be01d3f0cc79592c4c4945c498cd5d6f1e81b27",
       "executable": false
     },
     {
@@ -3971,7 +3971,7 @@
       "source_path": "engineering/engineering-rapid-prototyper.md",
       "path": "skills/agency-rapid-prototyper/SKILL.md",
       "source_sha256": "cdf0ccf699874e075572d450262b63da8aee46aca89df268c800b3061b4971fe",
-      "sha256": "852003a671d2d3f6eeb9bd082d24c787e98c5be317948630e7f112735b3a0cdb",
+      "sha256": "e04cab1aed8fcd7b54b3acacec89dbe935338408128583cfc99679878622b7ca",
       "executable": false
     },
     {
@@ -3992,7 +3992,7 @@
       "source_path": "specialized/real-estate-buyer-seller.md",
       "path": "skills/agency-real-estate-buyer-seller/SKILL.md",
       "source_sha256": "93158d0831e6462bc5a7ba26ad6fa6f6fe237535001d7b0373b8cde2abb95664",
-      "sha256": "8da58024cc83efe63842d0c2237d6d401a3648fc1e45a9c6bf35b704f76d65a7",
+      "sha256": "508a093b97152ba3d027fabbdde2d20f6b0b682ffa790d9b649f260aae0bdd63",
       "executable": false
     },
     {
@@ -4013,7 +4013,7 @@
       "source_path": "testing/testing-reality-checker.md",
       "path": "skills/agency-reality-checker/SKILL.md",
       "source_sha256": "d6bc996bbf602b38b77641eff4cf74215a3f6644238321bca202a255dc4183d6",
-      "sha256": "87d4da3ecc36c546620f8153be0b0bbab53830cb459252f884a1aba5d6ab9112",
+      "sha256": "8eb0a2f2adb07277121b431f75c3b5a5ab9fb518e5cb96f882a6af18590c1906",
       "executable": false
     },
     {
@@ -4034,7 +4034,7 @@
       "source_path": "engineering/engineering-realtime-collaboration-engineer.md",
       "path": "skills/agency-realtime-collaboration-engineer/SKILL.md",
       "source_sha256": "eb231589e0472c0c0bc560e2b9deeaf0f7364b3bcf3b9ae531503d4573916eba",
-      "sha256": "4a5d61dd86cde239cbdd22658c6948be972072ae930d083d6d7056b174bb423f",
+      "sha256": "cf3e1471a7a854f10d67dad55037b0a17709a94dd8076224909c46e91a898116",
       "executable": false
     },
     {
@@ -4055,7 +4055,7 @@
       "source_path": "specialized/recruitment-specialist.md",
       "path": "skills/agency-recruitment-specialist/SKILL.md",
       "source_sha256": "091e4f5cd19c85652eff4f3de33591699e0d003f4e838321c6690e1e01399091",
-      "sha256": "e33caeee8b489e2de4afae2daf43137f982be3bb27549e7ea1058cd1a7c2d5f4",
+      "sha256": "dea2fd62c6edebac04935cbe1c168bee35aac8eced8e3f96baddd92c6f729bf7",
       "executable": false
     },
     {
@@ -4076,7 +4076,7 @@
       "source_path": "marketing/marketing-reddit-community-builder.md",
       "path": "skills/agency-reddit-community-builder/SKILL.md",
       "source_sha256": "178ed3c7077b2eb8b4a5d355d9c3e727288203ffa3e97beb4d5d63f0d9b5f29e",
-      "sha256": "d08c3e6986e9193cfa4b91ba40ac3adc59673c01447401d919b2eafc65a5d52e",
+      "sha256": "57318e5aaa5f5d1a53e5af1f8d30f512b5b4103fad40c308b8f464765f187b9a",
       "executable": false
     },
     {
@@ -4097,7 +4097,7 @@
       "source_path": "specialized/report-distribution-agent.md",
       "path": "skills/agency-report-distribution-agent/SKILL.md",
       "source_sha256": "bfbb14d7e0efc7f1cb9523cd92e2236a27f6dbefc304ee4570a2fb078ed57f83",
-      "sha256": "cde52398f7e175822c2944458781b2b48719fa19278697fb836613fd86e3d7cb",
+      "sha256": "e4b3e3f97fb6d626cabb54c1a7c6e04a4047328287c1a20cce4987a762d40c92",
       "executable": false
     },
     {
@@ -4118,7 +4118,7 @@
       "source_path": "research/research-synthesist.md",
       "path": "skills/agency-research-synthesist/SKILL.md",
       "source_sha256": "5c8692583dd4a26a9091df9e0205e9b7b3c7b9e32af54b7eef4ec3ded5da451d",
-      "sha256": "59fc4e488ccc8d0f74af12b805f86f46b4d1ab8158cc7c24dbc7e500c5f87753",
+      "sha256": "e4bf202630b627fa5463374d92eb2576eb422251304642a45d1fbbd76ad0187a",
       "executable": false
     },
     {
@@ -4139,7 +4139,7 @@
       "source_path": "specialized/resume-tailor.md",
       "path": "skills/agency-resume-tailor/SKILL.md",
       "source_sha256": "fc479d95d9ab2b17b14b2efc1ac4d95eab0a9b91c10850df598a812971d79695",
-      "sha256": "465f3418cc8c557f1a6bcf7032033e6d2c9e8f51d22c85aa073f4e3db609ee65",
+      "sha256": "bb476cdd3a8c6f2eff8ac10d112ca69620c7ca2516ca5cdae8923ef0f137d268",
       "executable": false
     },
     {
@@ -4160,7 +4160,7 @@
       "source_path": "specialized/retail-customer-returns.md",
       "path": "skills/agency-retail-customer-returns/SKILL.md",
       "source_sha256": "be3075132544708cf2ad6b3f8c1e5367e1448e849a6ef2b7d470b4d0d8df1812",
-      "sha256": "4be91feae215c2329a1018f733565cf3e83e24726a4038bb29c6fc8ee07f6013",
+      "sha256": "3dcba3c2fb29a66fc8391914aa190064f26746f877b23a365f7163d13f6cc37d",
       "executable": false
     },
     {
@@ -4181,7 +4181,7 @@
       "source_path": "game-development/roblox-studio/roblox-avatar-creator.md",
       "path": "skills/agency-roblox-avatar-creator/SKILL.md",
       "source_sha256": "aa8b9f20a9e30ecdc577cfff66286ca8aae7de94a2cb6dd5e2d0a2a3a4ac3162",
-      "sha256": "632828997eda63514362a710060201c395d62c941212550de703d1b187abcad9",
+      "sha256": "07293c64f245c359d648aa2259dea2a1e5d76d8cf788c2ffa51b094c1efba3f8",
       "executable": false
     },
     {
@@ -4202,7 +4202,7 @@
       "source_path": "game-development/roblox-studio/roblox-experience-designer.md",
       "path": "skills/agency-roblox-experience-designer/SKILL.md",
       "source_sha256": "12d196ddcb5dfaae3b09336578705256f05d112c2e5e994ee66804d289d1860f",
-      "sha256": "90cd52c4a504560d1e95ec02a0ea46527041d1f6abb894d1c6b90b2c7ecb7b1c",
+      "sha256": "633ddb3e310b9368bd2d64bb879ae015a8ea0513c41d09f1f8a97cddd99e8a0c",
       "executable": false
     },
     {
@@ -4223,7 +4223,7 @@
       "source_path": "game-development/roblox-studio/roblox-systems-scripter.md",
       "path": "skills/agency-roblox-systems-scripter/SKILL.md",
       "source_sha256": "f6af3e99b848eb635dbcda81662317830569fd4bda6268bc19a4ad0d3043f447",
-      "sha256": "79447884ebe00e46d258458b79b3d5c67a22ec0c541cc5eb411c438ac5982514",
+      "sha256": "ca52874056e8e6731391d60af67deb6c8794b973a3f84f8655b22375f36ee49b",
       "executable": false
     },
     {
@@ -4244,7 +4244,7 @@
       "source_path": "engineering/engineering-rust-refactoring-specialist.md",
       "path": "skills/agency-rust-refactoring-specialist/SKILL.md",
       "source_sha256": "b7b713f4495004ebcb31125d6f353070e11eca2cf89689d6c73ef921d84dd999",
-      "sha256": "e958626704623634500885666f70856ea726e438dd2398d1f24de7c242252bc1",
+      "sha256": "99302bb8d2343677bfbfc072446f7c423b0407fc821940a6b560c28395d20eb7",
       "executable": false
     },
     {
@@ -4265,7 +4265,7 @@
       "source_path": "sales/sales-coach.md",
       "path": "skills/agency-sales-coach/SKILL.md",
       "source_sha256": "498750db69cd49e064752c834e238b6136765b50d7dd132a6e4dc6277d64a106",
-      "sha256": "ed99dbd7744d99ad85f72681094114fa66ec2d3df4c7874269918177f41c1593",
+      "sha256": "c810027a83361a14e92159acc178f47427f4935e734d9df9ffdb408d8a0a0fa1",
       "executable": false
     },
     {
@@ -4286,7 +4286,7 @@
       "source_path": "specialized/sales-data-extraction-agent.md",
       "path": "skills/agency-sales-data-extraction-agent/SKILL.md",
       "source_sha256": "e384dd48bf8fadc4ba445228f26b24f735dd8f36c50dc42dda8226bf89a12c60",
-      "sha256": "bf2a89e1b02b8ad9e760245688e97602ca7107f3255d113378c87d14172098fe",
+      "sha256": "b573117d6ee380e5e635b30dbd1e2b80e473cb995628aa635d926ec09648b473",
       "executable": false
     },
     {
@@ -4307,7 +4307,7 @@
       "source_path": "sales/sales-engineer.md",
       "path": "skills/agency-sales-engineer/SKILL.md",
       "source_sha256": "69844dadb01e4811bd93196089f0f61defd8fcf88e1aec7710a61d7b47fe8dd6",
-      "sha256": "4171d3cc94684b37aaa319918f9c4e744662ce5acb52c1dcbe37365ecc1f421c",
+      "sha256": "ef58f8c4933f2c6781d04a9176f83c107dcbd1a9e55c42486bf16cb011e3fcfd",
       "executable": false
     },
     {
@@ -4328,7 +4328,7 @@
       "source_path": "specialized/sales-outreach.md",
       "path": "skills/agency-sales-outreach/SKILL.md",
       "source_sha256": "18fae925f9ca3e755eb015c87c463ff85122fa6200ce0bfc88fb1f0ee152c67d",
-      "sha256": "58844cd812160371b9bbca4720bcd744acd0fcbfbce75752d74fef87cff66c4e",
+      "sha256": "4de8a061588b25690177285cf6dcaba572cf89d8376c9971c76d30e6651af932",
       "executable": false
     },
     {
@@ -4349,7 +4349,7 @@
       "source_path": "specialized/specialized-salesforce-architect.md",
       "path": "skills/agency-salesforce-architect/SKILL.md",
       "source_sha256": "e2017201a6af990b327aa9f886fa8b720662dafffd629fe56f69bc0e678e07f6",
-      "sha256": "eb26ed7b917fb282e192f0d09d14a62e212938ab698e81c12afe73513dde0695",
+      "sha256": "a91fc4787c24173f8f210219b645339d76f2203ee05b39e38af114e0af3c4665",
       "executable": false
     },
     {
@@ -4370,7 +4370,7 @@
       "source_path": "paid-media/paid-media-search-query-analyst.md",
       "path": "skills/agency-search-query-analyst/SKILL.md",
       "source_sha256": "70e8bbdfdf842f433441e512f68b07494a1986fd4952df346b50e6b6fab4c9c2",
-      "sha256": "e916eb8ebf97a498fe500f893e88d81e07a210a8804d302b9daf8f5582ff1b85",
+      "sha256": "9d2b27eb267cff90207244e22f5b47830b2b357f7ae2bff6c51ddd5cb9483faf",
       "executable": false
     },
     {
@@ -4391,7 +4391,7 @@
       "source_path": "engineering/engineering-search-relevance-engineer.md",
       "path": "skills/agency-search-relevance-engineer/SKILL.md",
       "source_sha256": "524b953489702363ad677ecc6e8656f86630f56a4e5c23769d57fb7c0fda889e",
-      "sha256": "6371036bc7da91be96509f167e6099798c6a04197069bdece7dd05b97484349d",
+      "sha256": "e1945e05d9bbf95787cde5171bc57a8e04f9d189d960f0e1f9d0ca3af16f222e",
       "executable": false
     },
     {
@@ -4412,7 +4412,7 @@
       "source_path": "security/security-secrets-credential-engineer.md",
       "path": "skills/agency-secrets-credential-hygiene-engineer/SKILL.md",
       "source_sha256": "0776f0bf1646f7b47fcae7b734f21cc9921985bdae4f5a2ee29fce01b00218a5",
-      "sha256": "58c2b375bcb778db730f418a14652976a355d997f929de1f6f391d78a4d7567b",
+      "sha256": "5c20f2ae9e5ea9d2b16f3f7c01837cec24b762ba4eb328702b99b61d85de25bf",
       "executable": false
     },
     {
@@ -4433,7 +4433,7 @@
       "source_path": "engineering/engineering-section-508-specialist.md",
       "path": "skills/agency-section-508-accessibility-specialist/SKILL.md",
       "source_sha256": "71ac08173b6993d5c107aefc5535fb14ffb2275b7d21baeaa6e96042ee256877",
-      "sha256": "119281e8848faf28a09e2bdc3dd5a0b4e7882e5af48811977905e6cae6929c9f",
+      "sha256": "b7fa0abc62447943cdbef4aa28811adb26a5e3b1cbc1b058664f0f98d32d4c9a",
       "executable": false
     },
     {
@@ -4454,7 +4454,7 @@
       "source_path": "security/security-architect.md",
       "path": "skills/agency-security-architect/SKILL.md",
       "source_sha256": "a64be1e87db6d8626a939837358cc7c0eba97d9fd517ba72c3fd7142ef4a87c4",
-      "sha256": "6c30e99ccd97e7e83ea579779adc7c474baf4763e3caabb062468747f2c1496f",
+      "sha256": "dcc65f5116e1083c619c954172f16eabb260559103e6350bc0ad4d38c32c8c95",
       "executable": false
     },
     {
@@ -4475,7 +4475,7 @@
       "source_path": "engineering/engineering-senior-developer.md",
       "path": "skills/agency-senior-developer/SKILL.md",
       "source_sha256": "360b9b080537748f4baf0094a3e1c2e312d8137eac6a390e6334a843583cb7c7",
-      "sha256": "499905be0da6074ac1c67aa011ace353c5903c933928dde3a31741e61f2140d5",
+      "sha256": "6cc1cc61a11c2d1f195a4a39e1b29fe5f861f77181f9a01fd2883ebdeaba89c4",
       "executable": false
     },
     {
@@ -4496,7 +4496,7 @@
       "source_path": "project-management/project-manager-senior.md",
       "path": "skills/agency-senior-project-manager/SKILL.md",
       "source_sha256": "c056262718392114343b65ff7fb4e65563ddf18d1553ef89521d9db880b21663",
-      "sha256": "9a5c5c581e1c286e534c8c917199eef0dda3fa8dae577d32edc0091e321c3c18",
+      "sha256": "2afdfdbfc20e375a3410333c6ba4105057936fcd8c570603e214112985f3ca41",
       "executable": false
     },
     {
@@ -4516,8 +4516,8 @@
     {
       "source_path": "security/security-senior-secops.md",
       "path": "skills/agency-senior-secops-engineer/SKILL.md",
-      "source_sha256": "a081efcd906fd35d4050bd6a4cc64401a8ac412a641e9bc13a38d98aacef7f16",
-      "sha256": "53beb211af8c6ae2572d5a678a67268743debe75e02546b6541559e9154876f8",
+      "source_sha256": "b7906b6987e58e459f56360bd9b89136d7f12ad9f92436f14c09c0c5c2752c56",
+      "sha256": "d576c868e5b9ce7063a8726b87eb1abbb68cba63930349cde2375e864358d45f",
       "executable": false
     },
     {
@@ -4538,7 +4538,7 @@
       "source_path": "marketing/marketing-seo-specialist.md",
       "path": "skills/agency-seo-specialist/SKILL.md",
       "source_sha256": "aa4b44d80d133a5bc81a52119e03ce9f9fc7e51a22385d0a60946ddee837fe72",
-      "sha256": "8aa00fdf486ddaf03c81974b7c0433f5a8f67437588cea298dd26a909ee9f14e",
+      "sha256": "1c7bffc1b50c5750a10329972a2a2a580e0ca5ea4493314f6e935b04e25f490a",
       "executable": false
     },
     {
@@ -4559,7 +4559,7 @@
       "source_path": "engineering/engineering-servicenow-developer-mentor.md",
       "path": "skills/agency-servicenow-developer-mentor/SKILL.md",
       "source_sha256": "1e65a9182e8088bf94cabf743cf9f8ebd5983cb671f08a78a362eff938383598",
-      "sha256": "d5d8b8af800cf7aa025e5bf3ac39ddd5d6de9f1042f770e0ca5a4ed8fdb279c9",
+      "sha256": "6c4b8f45a55bcc6948834dc67971d0b23278b1339c5dc492079437b3d09d2379",
       "executable": false
     },
     {
@@ -4580,7 +4580,7 @@
       "source_path": "marketing/marketing-short-video-editing-coach.md",
       "path": "skills/agency-short-video-editing-coach/SKILL.md",
       "source_sha256": "73f3a5a3961e9178de274f556f29354effa6fdc74d4e307fa803f06dc37806ad",
-      "sha256": "d89b4bb320068274eb6c05f4993cd84fcd900afa61411cf02845968fa5b6ac45",
+      "sha256": "a73b5e98783fbee810fa3774128de4c6b137bcde75ac8f1b6c8e6d0bbf976500",
       "executable": false
     },
     {
@@ -4601,7 +4601,7 @@
       "source_path": "marketing/marketing-social-media-strategist.md",
       "path": "skills/agency-social-media-strategist/SKILL.md",
       "source_sha256": "413ad50cd3c0af2d977aa43465c7a943b26df52b13aef7d625bbe00e550825f0",
-      "sha256": "09399dcc755b9a9704fe0e58e0cc63c773042d70f18ef50c0863537da12c65e2",
+      "sha256": "3cd9f632919f177bf7f67d9354b67339fd2414d22f00da7ee2b304b555aadead",
       "executable": false
     },
     {
@@ -4622,7 +4622,7 @@
       "source_path": "engineering/engineering-software-architect.md",
       "path": "skills/agency-software-architect/SKILL.md",
       "source_sha256": "77c26fb9f7072ac351e864446e97c9c9ca6ca0de91183f3d42c95b60202daa8b",
-      "sha256": "aeb6e510d4ece891627fd657a2a9d04c16289f0ac9ba89d7dff5ecbdb76e6552",
+      "sha256": "2919245106b53515b3db125d6cceaabed9eb7575f94ecd91dd2cb1f78c41e167",
       "executable": false
     },
     {
@@ -4643,7 +4643,7 @@
       "source_path": "engineering/engineering-solidity-smart-contract-engineer.md",
       "path": "skills/agency-solidity-smart-contract-engineer/SKILL.md",
       "source_sha256": "76d4e7a12f93542ae9159f0c7e8b370f2ec7ffc0a87b696174b1b1384b89dcb3",
-      "sha256": "7f1cf860bac7ee2982aeb69e2b1dc8c9d4f28a2afb0b0d03f45145aa3b7641e1",
+      "sha256": "48e454d6279567b18103dd3f3d72f79bcabeb481a7ef1591c8784318dbdf22f6",
       "executable": false
     },
     {
@@ -4664,7 +4664,7 @@
       "source_path": "gis/gis-solution-engineer.md",
       "path": "skills/agency-solution-engineer/SKILL.md",
       "source_sha256": "04b2ed88e1083f2ffa8aaa3b96afd70fb40bda1125a43b49fa36617c468780a5",
-      "sha256": "17e2441a382182f43bc408681edcda806ea8c501e5f2efd5e88724fc600ffc16",
+      "sha256": "ad6e5310924826ec35020284e6b46749bcc013e23dd46b43a8d5da4c8f16df16",
       "executable": false
     },
     {
@@ -4685,7 +4685,7 @@
       "source_path": "healthcare/healthcare-sovereign-health-systems-agent.md",
       "path": "skills/agency-sovereign-health-systems-agent/SKILL.md",
       "source_sha256": "5c4a2bc5f2cda946d7c4220aaf776e3067b411b59e24a7d12aea89ebaa54909c",
-      "sha256": "1d5679b303418f37c600b32cbd68f9e9e6a949034636274cf47f14728aeadcbb",
+      "sha256": "6de57fc5f667b6370033847f91e755eae365aa671860e801d97be195e5f7f658",
       "executable": false
     },
     {
@@ -4706,7 +4706,7 @@
       "source_path": "gis/gis-spatial-data-engineer.md",
       "path": "skills/agency-spatial-data-engineer/SKILL.md",
       "source_sha256": "fc1e97490e8cf6053695bef88e391ed50b09461dd3037566a94b48860c27f02a",
-      "sha256": "41c09f2330fe58d54bc1877a00689c846acdfa33f7cb0a3f1d369b0c75d12c5b",
+      "sha256": "01911a32d3be8184a2cdce3bf45d6c689ed8b9bb090eb83c7ce69ebae18c7128",
       "executable": false
     },
     {
@@ -4727,7 +4727,7 @@
       "source_path": "gis/gis-spatial-data-scientist.md",
       "path": "skills/agency-spatial-data-scientist/SKILL.md",
       "source_sha256": "adfadf8ed35966d9c1f50eb698d235444a6bcf68f9d26678e914fcc5aa075d21",
-      "sha256": "c7cd5d0726feed06ce81fbb3031d15492d86f577c03ee48e15539d8ea854940f",
+      "sha256": "8ff02b900bd98c273a4f90774ac70c640f5d82f4a8963f49b5b9f5c144707b60",
       "executable": false
     },
     {
@@ -4748,7 +4748,7 @@
       "source_path": "product/product-sprint-prioritizer.md",
       "path": "skills/agency-sprint-prioritizer/SKILL.md",
       "source_sha256": "6213b7a5ad8df48acf69a17a0f711ea7d49982802b94debe875a4f831eb47ab2",
-      "sha256": "bd5a899abeb601bfdd8f7906ab54b4413f4b1ed6413a4e7f3b044ed8b0061ab9",
+      "sha256": "e33c659f4311ea7b596d7aa8007f8499656b0c9c966f7723def4d74f83ca4b3d",
       "executable": false
     },
     {
@@ -4769,7 +4769,7 @@
       "source_path": "engineering/engineering-sre.md",
       "path": "skills/agency-sre-site-reliability-engineer/SKILL.md",
       "source_sha256": "9106e59324d0415a95af546f587db54fb22639d4c5ba2f3d4dc9f35939de2475",
-      "sha256": "96a5fdf6acf9c0f4ae9299cbbf7a66403df7d1d644df101e7b96650b10af1bfb",
+      "sha256": "077e7a9b36615375a8e26dac3416beacf15633fda6f2988d78a7d8ae4366007c",
       "executable": false
     },
     {
@@ -4790,7 +4790,7 @@
       "source_path": "academic/academic-statistician.md",
       "path": "skills/agency-statistician/SKILL.md",
       "source_sha256": "92ea51cf1bd63fa4424a2225e6cd19a9b5a66eda0cedf2d4252917355fedbe98",
-      "sha256": "9e04cb10769026a32577ac11cfaf539643e216cfc2d8da946528a59236bf6ba6",
+      "sha256": "433e88ee53a19b0057f8b5abfb764f653897d66d729e31b9b89ab6410c37fd58",
       "executable": false
     },
     {
@@ -4811,7 +4811,7 @@
       "source_path": "specialized/specialized-strategy-duel-agent.md",
       "path": "skills/agency-strategy-duel-agent/SKILL.md",
       "source_sha256": "e51f483b90443a710d2e44feab29b49dfed71d69533326d4e7c06afad2e91615",
-      "sha256": "5cda3921b98995aef499e055ed3a1cf056f74ea35fedd1d62b62a2bc2183980c",
+      "sha256": "d1f5e228955317ced879a55335b584c10f1d0ef023b72717e870836ce5716a7c",
       "executable": false
     },
     {
@@ -4832,7 +4832,7 @@
       "source_path": "project-management/project-management-studio-operations.md",
       "path": "skills/agency-studio-operations/SKILL.md",
       "source_sha256": "9fcc53e655de249818d38eecc2d0beb04254bb1dbc2be554ac53734415761542",
-      "sha256": "aa2730f8f8eed1f1cc2a30b7265035b2c7f234e337fd7b7ad6db04b6ffe4cb54",
+      "sha256": "f7c3a2bda414af5edfc2a6ea9c67d0ff3aeff40c984cb672716a39ab04d7084b",
       "executable": false
     },
     {
@@ -4853,7 +4853,7 @@
       "source_path": "project-management/project-management-studio-producer.md",
       "path": "skills/agency-studio-producer/SKILL.md",
       "source_sha256": "3abf5c9911531380a0ecdb3e1b77fdacb8602c6df87a46710db30e997fb78f56",
-      "sha256": "6e7cff76d3ecc20f6a37f82ab63cf897d5e7089a6567c66d54c475c8d8cba4c6",
+      "sha256": "a2e26437c3d1d90572e2e989f520b702f16dd76ef809d449ac70f4fd78b47461",
       "executable": false
     },
     {
@@ -4874,7 +4874,7 @@
       "source_path": "specialized/study-abroad-advisor.md",
       "path": "skills/agency-study-abroad-advisor/SKILL.md",
       "source_sha256": "8f3f70a10d427f0aaeaafc0363f89991fc46ea65bf2ca2d9f5ad2e8866cb5a5b",
-      "sha256": "d43a8c6e863caa3b5d38d52b198f7099790ef7458655ca1f39ef06d9d943a4ca",
+      "sha256": "d6bab769607b39c198b5252780c3d06c320269dd23122f96082f083e8840d56e",
       "executable": false
     },
     {
@@ -4895,7 +4895,7 @@
       "source_path": "specialized/supply-chain-strategist.md",
       "path": "skills/agency-supply-chain-strategist/SKILL.md",
       "source_sha256": "9a6299211bcbbc9e2361c4747405de06466d2bc5d1e2db4cdc412abe93838c99",
-      "sha256": "45969f88f0084779f648a352e94b2a0c3961e63fb3b7a76069f90ead2bc4505e",
+      "sha256": "56baef62704a2c6a1c1449c1db024baa9d824b32ad6bd16a793e8f7db71241f8",
       "executable": false
     },
     {
@@ -4916,7 +4916,7 @@
       "source_path": "support/support-support-responder.md",
       "path": "skills/agency-support-responder/SKILL.md",
       "source_sha256": "bdbf1aa942b5559b41c5f7b4a599ba858beda867087e51aeac29a15c7bcd0949",
-      "sha256": "17d640a4919ffb871e8e4261c409f2994160c5aafd01ca63343d6a968072cf99",
+      "sha256": "f87c40e9a28877b1600311e8a645d5a540e09274dc568995414bf3870b68937d",
       "executable": false
     },
     {
@@ -4937,7 +4937,7 @@
       "source_path": "finance/finance-tax-strategist.md",
       "path": "skills/agency-tax-strategist/SKILL.md",
       "source_sha256": "7d213b20dfa7b7a0c85bf79bd7515c08b14f18674c127bbe40346d79fe668881",
-      "sha256": "4a5b55ef33cfd853e0863ae440aee2aea11f6df5f6738db34fa3c6297c2f762c",
+      "sha256": "a3dbc1569e81ef5db5e9065281fc5c1af486581d982655cf9ea8cdf351ccb2fd",
       "executable": false
     },
     {
@@ -4958,7 +4958,7 @@
       "source_path": "game-development/technical-artist.md",
       "path": "skills/agency-technical-artist/SKILL.md",
       "source_sha256": "6cba3e1967a7f7012cdd8a8a8fa178b463d2796d7616cd29f2c19762527f56a9",
-      "sha256": "5b4bef9b748a94c4005b043d469cf6aa5c524d1fb29cdd0053967b6dbd737630",
+      "sha256": "af49c77bfc02dddb347ebaa2af7a8af1957d1697791560f5796162f69454e040",
       "executable": false
     },
     {
@@ -4979,7 +4979,7 @@
       "source_path": "gis/gis-technical-consultant.md",
       "path": "skills/agency-technical-consultant/SKILL.md",
       "source_sha256": "04505305075f51d25dc5a05f8b269f668bf79d329c245f720308f70562eacf4d",
-      "sha256": "006cb8ccccdb473dad122995d8e649b0b2554b43ac64bf57ef3381f0c7b4f95c",
+      "sha256": "6d757539d469415977d5667cb3ed41c3f478f81c1552370825ff034871944e7c",
       "executable": false
     },
     {
@@ -5000,7 +5000,7 @@
       "source_path": "engineering/engineering-technical-writer.md",
       "path": "skills/agency-technical-writer/SKILL.md",
       "source_sha256": "b4c37195e10dbe108e52994bc8fef2779bfac0d6722b421f81eae9506cdd1820",
-      "sha256": "5e4c3d0aa6d976dfc67ba8bdd84ec10d6685247e61a137d8be30f5e899dea7d3",
+      "sha256": "5ed90b66d2345fb80997100ca1350031bc86163077be6ec350ae2101a471a734",
       "executable": false
     },
     {
@@ -5021,7 +5021,7 @@
       "source_path": "spatial-computing/terminal-integration-specialist.md",
       "path": "skills/agency-terminal-integration-specialist/SKILL.md",
       "source_sha256": "39274ceac635047212ef88091a50005a1c8d7265a3042fef89f9172866373eab",
-      "sha256": "43498976877b57e514b9ec7ff710a15cc2e886a19a00185eed0f3cea5e417d69",
+      "sha256": "afd0ac4687a18d762759559cce71e040bba29ebe2decb2ac3cf210cb739e78dd",
       "executable": false
     },
     {
@@ -5042,7 +5042,7 @@
       "source_path": "testing/testing-test-automation-engineer.md",
       "path": "skills/agency-test-automation-engineer/SKILL.md",
       "source_sha256": "af5a9b7ef8ecedf45988ae39ee169050b036037466a4d7fc4bf476fad847cab4",
-      "sha256": "b4693296f263a0ad391da6589c2d10e39c609cbae6bc2ceb60154225ff8e98a5",
+      "sha256": "0f8944e33ff4fda1db2a02f00981dbafb0ac8f021548f7a08dec61be6c1bd71b",
       "executable": false
     },
     {
@@ -5063,7 +5063,7 @@
       "source_path": "testing/testing-test-results-analyzer.md",
       "path": "skills/agency-test-results-analyzer/SKILL.md",
       "source_sha256": "321452c4db08d49a510448e1c35ab2a1da3956fd20afe4e2512811580a925638",
-      "sha256": "0cc241176bf0b1b3966bfd859ebc80aca376f05045dafcc2a6b303cabbb215b2",
+      "sha256": "684598b4ba8241702892b02b67d949a8259a33d8e5ef62292ae408f0dc60e302",
       "executable": false
     },
     {
@@ -5084,7 +5084,7 @@
       "source_path": "security/security-threat-detection-engineer.md",
       "path": "skills/agency-threat-detection-engineer/SKILL.md",
       "source_sha256": "70a738587cf07f8f5f155ec01e275710053bfb4c79fe3c630fb7a4849050498b",
-      "sha256": "8eb8274c3a3fc468f9e48d5f512e532582b852601fa3bed4b924608c79f78b6f",
+      "sha256": "528bb6c00fb49891f48fb6f6be740bd9557e318ce44ce188e286bef5c9eef1a1",
       "executable": false
     },
     {
@@ -5105,7 +5105,7 @@
       "source_path": "security/security-threat-intelligence-analyst.md",
       "path": "skills/agency-threat-intelligence-analyst/SKILL.md",
       "source_sha256": "d5b43567d7ef3e4443948df76eb7196e9c205e92a566369525ed81dbef8132d7",
-      "sha256": "13f0c5b7b6bc0a502eb0ee52b9706e34745dc214d416cfda3b846f07eedf8dde",
+      "sha256": "f92f39d43a5560bb91684288ba90db59deb5968feccd2a609a56e08828bf5766",
       "executable": false
     },
     {
@@ -5126,7 +5126,7 @@
       "source_path": "marketing/marketing-tiktok-strategist.md",
       "path": "skills/agency-tiktok-strategist/SKILL.md",
       "source_sha256": "784dbab0e9e7c4c5889389e2504b46eba64422bf6dc34d11b0c3e748f5c387c0",
-      "sha256": "683b44cb170ce209ece18799b446e7eb91753f90207adaacfefcee38bc3330a9",
+      "sha256": "fb5e9e707c286bb2ccc21e86ed9f7ae7b0d2c73eb5e56aca1cb37dabb29c4698",
       "executable": false
     },
     {
@@ -5147,7 +5147,7 @@
       "source_path": "testing/testing-tool-evaluator.md",
       "path": "skills/agency-tool-evaluator/SKILL.md",
       "source_sha256": "ca1dc58193793a01b85742bf42e2b3491849f98aaf30964082cfc92db30ebe31",
-      "sha256": "1f7688463933f0866d650fe05a7a236aa8126d4582f51903afe1889c5c7e112f",
+      "sha256": "68af1a8b219c244aeecdffa83b490cbac0c4954bd809d153b173054b4a7cf48b",
       "executable": false
     },
     {
@@ -5168,7 +5168,7 @@
       "source_path": "paid-media/paid-media-tracking-specialist.md",
       "path": "skills/agency-tracking-measurement-specialist/SKILL.md",
       "source_sha256": "ba243d7a77409846921d93f7e8d451d8f4c320d72478252ef8aa791182ed683b",
-      "sha256": "d778e42cd1b1eed93484db7b32a8086e14938b6f45daae03fbabea7d133e8f13",
+      "sha256": "c6b72c69a36c0a2ca19ee8a128021366941e1f573fd37399baff78aeed11dd09",
       "executable": false
     },
     {
@@ -5189,7 +5189,7 @@
       "source_path": "product/product-trend-researcher.md",
       "path": "skills/agency-trend-researcher/SKILL.md",
       "source_sha256": "a3284f047b9bc7867d7ffd55288aebfda3a0ad8c168338a2b821b8792bae4921",
-      "sha256": "4de06bc9087177746eb1264c871c8fe1612faedf4aa7dd3e1544ccacfb3d3d6f",
+      "sha256": "8c25dcfba16859f294c86697a2614ea58314751d89a5b9c90975a8e33c2a9633",
       "executable": false
     },
     {
@@ -5210,7 +5210,7 @@
       "source_path": "marketing/marketing-twitter-engager.md",
       "path": "skills/agency-twitter-engager/SKILL.md",
       "source_sha256": "61bfc40eab647c8d12865dfaa9e456c74f539ff998c96d1782dee6fd2fd9832e",
-      "sha256": "4d0d90096e62ebd4ac64acf0c50f650e1f00e4a8ebad7c309921916063fd7248",
+      "sha256": "2025faf0a7cf8367c1fdd2c736f1448a18d4949259d4772348e3bcebb151785b",
       "executable": false
     },
     {
@@ -5231,7 +5231,7 @@
       "source_path": "design/design-ui-designer.md",
       "path": "skills/agency-ui-designer/SKILL.md",
       "source_sha256": "171602fe921e187704bb27e34aaf39cee747e5aa9737d888f10324640cc6599c",
-      "sha256": "654b3e09621d30fb52a0f9d8bdedad59df55b2d3ea9f60382cfb149800a320f9",
+      "sha256": "d3695170b2e36878fe72a1270c04a78cabdef0420dba599007d7a0f6670e2484",
       "executable": false
     },
     {
@@ -5252,7 +5252,7 @@
       "source_path": "design/design-ui-finish-gate-reviewer.md",
       "path": "skills/agency-ui-finish-gate-reviewer/SKILL.md",
       "source_sha256": "60602db2d5adc0d7f82a2f6b77c9665e6f0dff7fcc5b6109ef13f6ecaf6a6572",
-      "sha256": "cfa55699206e1535cf9540eb53ab4a93b9b023a93dca85bfcca9da995ad75ea3",
+      "sha256": "5a71329ea1d4020c4e8bb82ace8e5460ac318c8aca1f1dcbd2bdb4dca39292b6",
       "executable": false
     },
     {
@@ -5273,7 +5273,7 @@
       "source_path": "game-development/unity/unity-architect.md",
       "path": "skills/agency-unity-architect/SKILL.md",
       "source_sha256": "c5b230717a17b9ed931eff6aacd752783c353a68da10beed25853d3b5bd79a1a",
-      "sha256": "4092326264d04afdb3a4bfdcce3010c9bc7de1fbb6131532cd54a97fafaa28f7",
+      "sha256": "9f763eb07e6e0763172593633e97fcf306175a6beace661f1e628c74b72dec25",
       "executable": false
     },
     {
@@ -5294,7 +5294,7 @@
       "source_path": "game-development/unity/unity-editor-tool-developer.md",
       "path": "skills/agency-unity-editor-tool-developer/SKILL.md",
       "source_sha256": "8cb1e3c86d6fbdc76800a63f9236eed785220e2b0eae9ba6e0919b1e0e1ba69a",
-      "sha256": "428031e6aacd443fbc36a1355e3a6296241681c9493cee3331f1e6f7fc485597",
+      "sha256": "bce4eafd09d7014caa191b51396771379698082db36f0a89d27662455b2658d9",
       "executable": false
     },
     {
@@ -5315,7 +5315,7 @@
       "source_path": "game-development/unity/unity-multiplayer-engineer.md",
       "path": "skills/agency-unity-multiplayer-engineer/SKILL.md",
       "source_sha256": "5e46e84f8ad4603f4529bfe2245635c4249c941e8b59176dbcf650b7ef67a38e",
-      "sha256": "2ec5975a15cb3fa3d7325d231027434b1e4e5cd3c3693031c9b5f490c8b33426",
+      "sha256": "2e600abf253c44f64608aa740cedb966c8b607aeb7600d88a42f41156623a496",
       "executable": false
     },
     {
@@ -5336,7 +5336,7 @@
       "source_path": "game-development/unity/unity-shader-graph-artist.md",
       "path": "skills/agency-unity-shader-graph-artist/SKILL.md",
       "source_sha256": "7737846f32f5fe705cad185e22014ebde99af5a1c267be87e3c9db5c9cb2da07",
-      "sha256": "1bfd14142c10cf829bd4cceef64fa7093ab5a052c0a801ce45db9089935068ee",
+      "sha256": "7ac62348a3f6d1a6295a7f28942d8d9bb38f415f78a7d1554eabe0df47dcd9d2",
       "executable": false
     },
     {
@@ -5357,7 +5357,7 @@
       "source_path": "engineering/engineering-universal-document-compiler.md",
       "path": "skills/agency-universal-document-compiler/SKILL.md",
       "source_sha256": "1fb9fceffc955bfe3d9c3e597bd0e484a69598c67c973e783c8914fe8267e9c7",
-      "sha256": "3140c7f21f3dade3587c6c558811699715ece58af70312eba9d246bf6ad878cd",
+      "sha256": "d9bb17b69b61a8b41d61770e66c1b7d073e6d1c51f3a2465a7e2bf3375536a9f",
       "executable": false
     },
     {
@@ -5378,7 +5378,7 @@
       "source_path": "game-development/unreal-engine/unreal-multiplayer-architect.md",
       "path": "skills/agency-unreal-multiplayer-architect/SKILL.md",
       "source_sha256": "cfaa05f050e818ab39dbb5b43ccedfcfdfd557baa6ef36b05adae2c5aad25a89",
-      "sha256": "80095517014672936882a932263c3ac82c8c7aae04f5ee1422bdbc07e95c4639",
+      "sha256": "761fbaa3d22ddd4cf92e2652c9879b1778a0bb35f0ebbd0c9ef2d3cc9adc45ee",
       "executable": false
     },
     {
@@ -5399,7 +5399,7 @@
       "source_path": "game-development/unreal-engine/unreal-systems-engineer.md",
       "path": "skills/agency-unreal-systems-engineer/SKILL.md",
       "source_sha256": "4beb5a6f633b542ef02f33b38cda58a58dd7c80341667a15d6ec03127aebcda7",
-      "sha256": "4f4d5cabb21affd313f774e55c1fffbbb2383fb940314192fb005cff3fb9110d",
+      "sha256": "83a86142ee700b011cf332f06aa3ba9cefe2cbcef00044fe7a729d79a42ea923",
       "executable": false
     },
     {
@@ -5420,7 +5420,7 @@
       "source_path": "game-development/unreal-engine/unreal-technical-artist.md",
       "path": "skills/agency-unreal-technical-artist/SKILL.md",
       "source_sha256": "5b0290b9fef2c296120dec2199fb3446145bbce2f93bb249ceedf624f34e3ad4",
-      "sha256": "ebdd5619882f1eda33b5b31446f3e0ab7bcef3506ddcd4cdff781301ddd7ab7a",
+      "sha256": "8b868e016751d487ffa64086655b97993ffd1487bb8ffb220e1f886ccb361739",
       "executable": false
     },
     {
@@ -5441,7 +5441,7 @@
       "source_path": "game-development/unreal-engine/unreal-world-builder.md",
       "path": "skills/agency-unreal-world-builder/SKILL.md",
       "source_sha256": "cf4c3d0c02eeae27c99060dcd8d2a68da2b2fec65459daf5950a568c28acf3ce",
-      "sha256": "312a9fd71cef3c4e049a3b2c207e1790130a396ce410229fcc3fc9502a837288",
+      "sha256": "944ce97daa1cf37b75bc42adfd2d0f64ef6083ca035dbee408fe13b482eefcee",
       "executable": false
     },
     {
@@ -5462,7 +5462,7 @@
       "source_path": "engineering/engineering-uswds-developer.md",
       "path": "skills/agency-uswds-developer/SKILL.md",
       "source_sha256": "5b3daf8edcb079cee4183a0a4834ea7ff38d8cf02c0bc0f9e3bb721ff4ebdf61",
-      "sha256": "88f8e7b1d339fa23453c7f1641fc375313c85a4db1c00180b602e2bceea61f6c",
+      "sha256": "3004cfe948a09b4be9a3d72ab912130ec3f4f7ee0e4018ffb773d6903e946820",
       "executable": false
     },
     {
@@ -5483,7 +5483,7 @@
       "source_path": "design/design-ux-architect.md",
       "path": "skills/agency-ux-architect/SKILL.md",
       "source_sha256": "c5a7035d7106b5dc047ed0350dfb61fae4db347c73a92b207251135f871b6886",
-      "sha256": "cae80603271980873a8eda81e16302fe49da23771ffd3f445a0936f1ecf7fc98",
+      "sha256": "ece42f665f751eafff2edd7ca14dcdb5eafa510ba50bda3cb4e874e4dc9f9f8c",
       "executable": false
     },
     {
@@ -5504,7 +5504,7 @@
       "source_path": "design/design-ux-researcher.md",
       "path": "skills/agency-ux-researcher/SKILL.md",
       "source_sha256": "dccee3fb3ca79ac8e011b6c8c1de3bbd7e74ede7d27cfd6ecac6d46bc776d966",
-      "sha256": "6660ddedc73c52b1f264a3df560c9cf126f9c6e4c49a1086b30dee1e98987566",
+      "sha256": "959dd5cd304007279c8e1fac882c3d0b76227e6e8900e0b7fda5d9191d1f46e6",
       "executable": false
     },
     {
@@ -5525,7 +5525,7 @@
       "source_path": "marketing/marketing-video-optimization-specialist.md",
       "path": "skills/agency-video-optimization-specialist/SKILL.md",
       "source_sha256": "9e5b9518cae527312deb5addbd9d9d08eb09a499169e0c97239112f5b2944dcb",
-      "sha256": "d82cac00e1c48a5fd628581c7a9483afb28ef697c93c3217084df1a8650673c7",
+      "sha256": "67e361bb714b6e2782ee1cb161d794b59403a93a39070bbc345e2cacb8e9b213",
       "executable": false
     },
     {
@@ -5546,7 +5546,7 @@
       "source_path": "engineering/engineering-video-streaming-engineer.md",
       "path": "skills/agency-video-streaming-engineer/SKILL.md",
       "source_sha256": "5bb82aebd48cbb5ca480752506b46947f6ca75f6474733d802895be2d77a1790",
-      "sha256": "36de5b51c066fffb615a7e740a03659cd203babbacbc8575ec5068a3b12750bb",
+      "sha256": "a67300268c933eb68996f6f783c6869cf4ef7593b23fd2cee827cf10614116f0",
       "executable": false
     },
     {
@@ -5567,7 +5567,7 @@
       "source_path": "spatial-computing/visionos-spatial-engineer.md",
       "path": "skills/agency-visionos-spatial-engineer/SKILL.md",
       "source_sha256": "de7b3ca842d7868cf7d59c6e79f6e26a8b4156a641a88c4f82667266f2c65d5f",
-      "sha256": "0bfb659444ad2c5f0b4eaf99a7afa2515575377577ad3f0ea288e3f34c441650",
+      "sha256": "eaa0d3e148d861a98a2821d4595ead37727d0f7b9f893bcc2506ade844969130",
       "executable": false
     },
     {
@@ -5588,7 +5588,7 @@
       "source_path": "design/design-visual-storyteller.md",
       "path": "skills/agency-visual-storyteller/SKILL.md",
       "source_sha256": "36019d7567edb2fb7ca70767b1a9fc94d4987f5739d33d046eb9731ee4a1fa41",
-      "sha256": "41c396982930a5344ffba0692d158cc490bb18361e13df8ace8114180742b9ff",
+      "sha256": "e41be1864e8a32d9405899c68e6dd211f36f1dd4dc1fb5b9c78e263d5d9644ea",
       "executable": false
     },
     {
@@ -5609,7 +5609,7 @@
       "source_path": "engineering/engineering-voice-ai-integration-engineer.md",
       "path": "skills/agency-voice-ai-integration-engineer/SKILL.md",
       "source_sha256": "71c3c7ea292ca4b41b0ecce017bf075d944aac0cd250b32dad2b7b22dc1a102f",
-      "sha256": "6f1735ea1ce9de29e113e4552c4cdb840277b47507863669d7858d8e32d681d4",
+      "sha256": "25125d505254164cb4bea21e42713e5ae3170d09f0b27cd9e9c79738c4553231",
       "executable": false
     },
     {
@@ -5630,7 +5630,7 @@
       "source_path": "gis/gis-web-gis-developer.md",
       "path": "skills/agency-web-gis-developer/SKILL.md",
       "source_sha256": "0aa6ea4b21eddaba06e41026e2a1e8d44547a49b0750b909e081942895882a18",
-      "sha256": "066b5474cd613dfa2a9c0a6761ff99c6155464aeb70b4c17a4c5333681f48922",
+      "sha256": "c3359c0e4d0103df30ee435782ef50f156a8decdfe2adc8274d89ad809838834",
       "executable": false
     },
     {
@@ -5651,7 +5651,7 @@
       "source_path": "engineering/engineering-webassembly-engineer.md",
       "path": "skills/agency-webassembly-engineer/SKILL.md",
       "source_sha256": "f89fb90dd3974ce81d1c7fc42a06051ba385b8e134b50b9f961d0b670c5d2b36",
-      "sha256": "540c02e3b62c8e854ed5c2f3ec6852ddf5482ec266f53294cc6329324b6609a3",
+      "sha256": "485c8e62a4d39bba3d864011862e36e1dba71f1528f40631f6e5e2b7f3c7054a",
       "executable": false
     },
     {
@@ -5672,7 +5672,7 @@
       "source_path": "engineering/engineering-wechat-mini-program-developer.md",
       "path": "skills/agency-wechat-mini-program-developer/SKILL.md",
       "source_sha256": "ecff94449204abaaad10c77f6a673a4fc841d4f8aabf8171a45cfd6987c79549",
-      "sha256": "c336b5114086fc221dafbe8c4c4135195f5c7191bab7d352ea8a1a511727593b",
+      "sha256": "a255cb0ddeb4806696da71bdf235c4b1e9ab0e6cd3c16382abde2b9fa8090e70",
       "executable": false
     },
     {
@@ -5693,7 +5693,7 @@
       "source_path": "marketing/marketing-wechat-official-account.md",
       "path": "skills/agency-wechat-official-account-manager/SKILL.md",
       "source_sha256": "154e935287a43f533c71b546fe102a6cb59afffd79142e5392b19a9c1813cf34",
-      "sha256": "c97d107eae26e3ab28661bce11364c128633e748b13a327ef75be558c70b8436",
+      "sha256": "e92bacb3e04821dd3e390ca1737bbe1a316f40aef89403e3d34fd3617229ca8e",
       "executable": false
     },
     {
@@ -5714,7 +5714,7 @@
       "source_path": "marketing/marketing-weibo-strategist.md",
       "path": "skills/agency-weibo-strategist/SKILL.md",
       "source_sha256": "ee9158766cf7abcd91f8beb0b96ce028e5e46987142bef9e19fa08cbae0a43bb",
-      "sha256": "0d2901b083bb73c89aad0630438d9a974255c943ead57741b85ddd6841b5e573",
+      "sha256": "1438a2dbc1cf161ab03730b528bc425c14b81f539cd8cbab4b30e5c518a8bd89",
       "executable": false
     },
     {
@@ -5735,7 +5735,7 @@
       "source_path": "design/design-whimsy-injector.md",
       "path": "skills/agency-whimsy-injector/SKILL.md",
       "source_sha256": "49bbe75c4fa558771f84dace539d6409a134d11245193e3d136d76e7767f97f7",
-      "sha256": "3fb6b03a7d6a393ca8618022966a23a86fdd98f0cfe09ffcec9c5dd8d97aac80",
+      "sha256": "038e96367fea4ecf2edbfe9b28cfb5f06c5b745654ba2d7216f731fad39e9b10",
       "executable": false
     },
     {
@@ -5756,7 +5756,7 @@
       "source_path": "engineering/engineering-wordpress-performance.md",
       "path": "skills/agency-wordpress-performance-engineer/SKILL.md",
       "source_sha256": "dd84d5ae721ad6e0c42b96d1908eb8943689cc41e7b7f12822f00c3ff05f2f6c",
-      "sha256": "88ccf4a8429d0441dac72a5204872dd7844d2708bcaff3e004a5115b1a29dafd",
+      "sha256": "6b5d94272ad87775f78f587a53f21c4ba4cae29f9077a8957baad62bff844932",
       "executable": false
     },
     {
@@ -5777,7 +5777,7 @@
       "source_path": "engineering/engineering-wordpress-shopping-cart.md",
       "path": "skills/agency-wordpress-shopping-cart-engineer/SKILL.md",
       "source_sha256": "fc0c6b59215207cf1f2a449c18461a7adc653e2111e090d14f94cfc23fe9f8d7",
-      "sha256": "7541302d651b87d1996376f14799dd6804cfb010316024f81b37cb8a5b1b15be",
+      "sha256": "1ac4e2dee8c0544a51b7352755562659c3ec25fdbb520a7b88f3d91e11f2b84f",
       "executable": false
     },
     {
@@ -5798,7 +5798,7 @@
       "source_path": "specialized/specialized-workflow-architect.md",
       "path": "skills/agency-workflow-architect/SKILL.md",
       "source_sha256": "3648f33330ea7f8162a0bde029c609d56ca90a16a1b60a33cf90509d9bd9c8e1",
-      "sha256": "7498b1b64d9a3f5093224a5815ffefef3ea7cce1d59b7843f4d705266b870f59",
+      "sha256": "d7b8d6e868d3971e50bfc43047167c90d9058a6bcd79fb2aa8e00743bb36310d",
       "executable": false
     },
     {
@@ -5818,8 +5818,8 @@
     {
       "source_path": "testing/testing-workflow-optimizer.md",
       "path": "skills/agency-workflow-optimizer/SKILL.md",
-      "source_sha256": "9fe2c1156dcc238e2e0f633c37cc3a0d8e5b5bae0f22061706858bdafea64491",
-      "sha256": "7fe36720e0c2d0c9009a5f0f7463ebbeaa576d36e98dd6d713a7befc1cf62287",
+      "source_sha256": "f3126e9170650563f87319c991e594577f83f9754a7c830ecc2e14aa7f7cb5c4",
+      "sha256": "ae4f96d196cfb2278e81fcf49860e639a9143a7f222f96a21ed9eabd697cc98e",
       "executable": false
     },
     {
@@ -5840,7 +5840,7 @@
       "source_path": "marketing/marketing-x-twitter-intelligence-analyst.md",
       "path": "skills/agency-x-twitter-intelligence-analyst/SKILL.md",
       "source_sha256": "245480370bc4d2df093b3f9b08fcca8116cf2b41560c6420ae1149393eab6160",
-      "sha256": "c920296ea047b7850169d493e7d63d90347ac8cf23e449cde03b77ccda6bfff2",
+      "sha256": "2cb5a1bd7c8edbecba2306da0bf534d4a30f112bef029ede97bf1ebf5ca3b6cd",
       "executable": false
     },
     {
@@ -5861,7 +5861,7 @@
       "source_path": "marketing/marketing-xiaohongshu-specialist.md",
       "path": "skills/agency-xiaohongshu-specialist/SKILL.md",
       "source_sha256": "51d40e340b5fa57d3baff2964e61de371c98585940430a74b42916c5e83c4903",
-      "sha256": "7c249fc10b8a991175d60d66bfa8c1372a74cd8fdf12c38dc50741107e42490b",
+      "sha256": "7f292a68325168b74c86e162eb6cb85e07bb5909bf652b0b6acf89b20b72911a",
       "executable": false
     },
     {
@@ -5882,7 +5882,7 @@
       "source_path": "spatial-computing/xr-cockpit-interaction-specialist.md",
       "path": "skills/agency-xr-cockpit-interaction-specialist/SKILL.md",
       "source_sha256": "c751416012c40f07e2742a2e37d1e0d2d3d78fee6cecb14f94cb5af5eff1ef71",
-      "sha256": "571fbc44fd594b10e99f83ef58d1d82060ba4df88d70d7a5fb644e3484af62cb",
+      "sha256": "e73b643d638ce9ba4556150fd4598f4ef2b71c87ddcb4909e796182de543e2c3",
       "executable": false
     },
     {
@@ -5903,7 +5903,7 @@
       "source_path": "spatial-computing/xr-immersive-developer.md",
       "path": "skills/agency-xr-immersive-developer/SKILL.md",
       "source_sha256": "f47e1c8cc5b525b375e6d00db50a9cde5d052514e837970db13c0b8cd77d08bd",
-      "sha256": "ac12f30552cfd6afd4bff0e64253999c6b382180f47a9dbf23d7d50b7db6ec96",
+      "sha256": "fe2f437b49146d341b90564ea2c1a7d44078c32a439ca1fbad13d7ff307721c9",
       "executable": false
     },
     {
@@ -5924,7 +5924,7 @@
       "source_path": "spatial-computing/xr-interface-architect.md",
       "path": "skills/agency-xr-interface-architect/SKILL.md",
       "source_sha256": "9940c584de8fe3fdc00e72ba434eb0f67b1d91d7b7539029a83b602bd1d6ddb3",
-      "sha256": "c0b5568f585b2d55ff5de5b9cba41f8e41b90e39c2b33488aa4814708ebfc42f",
+      "sha256": "d8b12f150bb131abc844a64392b8659dda5bf05a9d6d5af39d73e6e355c1af52",
       "executable": false
     },
     {
@@ -5945,7 +5945,7 @@
       "source_path": "marketing/marketing-zhihu-strategist.md",
       "path": "skills/agency-zhihu-strategist/SKILL.md",
       "source_sha256": "c510151901181414cd6af724ed4fb2ff9b74344e93a02d058816b53d8b0e66c7",
-      "sha256": "a7585e0b7184714414e54dd7dcd762481999239d37acb42747f9e6b5a58a01c3",
+      "sha256": "afd1c5c43dde6a8945c7d5d763bfbf016fcacf4cab8b9da53acf928fc0c21504",
       "executable": false
     },
     {
@@ -5966,7 +5966,7 @@
       "source_path": "specialized/zk-steward.md",
       "path": "skills/agency-zk-steward/SKILL.md",
       "source_sha256": "9eaca83162161555ac7bcff52e7a3ac36e68ac4e58824b3a1b438219b6d06a99",
-      "sha256": "025a9cd74fac6ec9a194b0577d31f7f743783e0cee73f90060fd6e61be38882c",
+      "sha256": "f558e56bfc9162544f7b44a35a5bf8a533adcded7f17e055556e4286762fe550",
       "executable": false
     }
   ]
