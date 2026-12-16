@@ -50,7 +50,7 @@ SEO_HUBS = (
         "desc_en": "Code-first video and motion graphics skills for AI agents: Remotion, Manim, Motion Prompt Canvas 2D effects, Video Shotcraft, FFmpeg and Anidoodle.",
         "categories": {"media", "video", "animation"},
         "featured_ids": ("motion-prompt", "claude-awesome-video-creation", "video-shotcraft", "watch", "ffmpeg-skill", "manim-composer", "manimce-best-practices", "research-explainer", "anidoodle", "cinetic", "reanimate", "huashu-art-motion", "editonny", "stageshow", "animated-motion-diagram", "remotion-create", "remotion-render", "remotion-captions"),
-        "blogs": ("thu-vien-motion-prompt-192-hieu-ung-canvas-2d", "tao-video-voi-claude-code-remotion", "tao-video-khoa-hoc-manim-3b1b", "lam-video-quang-cao-san-pham-remotion-video-shotcraft", "de-ai-agent-xem-video", "xu-ly-video-va-am-thanh-tu-dong-voi-ffmpeg-va-ai"),
+        "blogs": ("bo-skill-dung-video", "thu-vien-motion-prompt-192-hieu-ung-canvas-2d", "tao-video-voi-claude-code-remotion", "tao-video-khoa-hoc-manim-3b1b", "lam-video-quang-cao-san-pham-remotion-video-shotcraft", "de-ai-agent-xem-video", "xu-ly-video-va-am-thanh-tu-dong-voi-ffmpeg-va-ai"),
     },
     {
         "slug": "kiem-thu-va-qa",

@@ -38,6 +38,7 @@ SLUGS = (
     "tao-video-khoa-hoc-manim-3b1b",
     "manimce-vs-manimgl-nen-chon-ban-nao",
     "hoc-voi-ai-agent-luyen-sql-va-tu-kiem-tra",
+    "bo-skill-dung-video",
     "idroid-chay-ios-tren-android",
     "wasmdroid-chay-android-tren-trinh-duyet",
     "larpcity-neo-ban-thu-nghiem-cpp",

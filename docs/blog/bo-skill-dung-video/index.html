@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bộ Dựng video với AI từ footage thô đến bản dựng nháp — VAS</title>
+  <meta name="description" content="Dùng watch để chọn đoạn, ffmpeg-skill để cắt clip và editonny để xuất bản dựng nháp. Có ví dụ và cách cài từng skill trên VAS.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/bo-skill-dung-video/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Bộ Dựng video với AI từ footage thô đến bản dựng nháp">
+  <meta property="og:description" content="Dùng watch để chọn đoạn, ffmpeg-skill để cắt clip và editonny để xuất bản dựng nháp. Có ví dụ và cách cài từng skill trên VAS.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/bo-skill-dung-video/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/bo-skill-dung-video.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bộ Dựng video với AI từ footage thô đến bản dựng nháp">
+  <meta name="twitter:description" content="Dùng watch để chọn đoạn, ffmpeg-skill để cắt clip và editonny để xuất bản dựng nháp. Có ví dụ và cách cài từng skill trên VAS.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/bo-skill-dung-video.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Bộ Dựng video với AI từ footage thô đến bản dựng nháp", "description": "Dùng watch để chọn đoạn, ffmpeg-skill để cắt clip và editonny để xuất bản dựng nháp. Có ví dụ và cách cài từng skill trên VAS.", "url": "https://vie-agentic-skills.vercel.app/blog/bo-skill-dung-video/", "mainEntityOfPage": "https://vie-agentic-skills.vercel.app/blog/bo-skill-dung-video/", "inLanguage": ["vi", "en"], "datePublished": "2026-12-16", "dateModified": "2026-12-16", "author": {"@type": "Person", "name": "Huy Tran", "url": "https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"}, "publisher": {"@type": "Organization", "name": "Vie Agentic Skill", "url": "https://vie-agentic-skills.vercel.app/"}, "image": "https://vie-agentic-skills.vercel.app/assets/blog/bo-skill-dung-video.png"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.783</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,783</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1" data-page-titles="{&quot;vi&quot;: &quot;Bộ Dựng video với AI từ footage thô đến bản dựng nháp — VAS&quot;, &quot;en&quot;: &quot;AI Video Editing Kit From Raw Footage to a Rough Cut — VAS&quot;}" data-page-descriptions="{&quot;vi&quot;: &quot;Dùng watch để chọn đoạn, ffmpeg-skill để cắt clip và editonny để xuất bản dựng nháp. Có ví dụ và cách cài từng skill trên VAS.&quot;, &quot;en&quot;: &quot;Use watch to pick takes, ffmpeg-skill to trim clips, and editonny to export a rough cut. Includes a worked example and VAS install steps.&quot;}">
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Quy trình dựng video</span><span data-language="en" hidden>Video editing workflow</span></p>
+    <h1><span data-language="vi">Bộ Dựng video với AI từ footage thô đến bản dựng nháp</span><span data-language="en" hidden>AI Video Editing Kit From Raw Footage to a Rough Cut</span></h1>
+    <p class="guide-byline"><span data-language="vi">Tác giả <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật</span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated</span> <time datetime="2026-12-16">2026-12-16</time></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/bo-skill-dung-video.png" alt="Hai take quay thô qua bước chọn đoạn và cắt clip thành bản nháp MP4 dài 33 giây" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
+      <p class="guide-lead"><span data-language="vi">Có hai take quay thô và muốn ghép thành một video demo ngắn? Dùng AI để tìm đoạn đáng giữ, cắt clip theo mốc đã chọn rồi xuất một bản nháp để xem lại. Ví dụ dưới đây đi từ hai file MP4 đến bản dựng dọc khoảng 30 giây.</span><span data-language="en" hidden>Have two raw takes and want to turn them into a short demo? Use an agent to find the good takes, trim to the timestamps you picked, and export a draft for review. This example takes two MP4 files to a roughly 30-second vertical cut.</span></p>
+      <p><a class="text-link" href="#cai-dat"><span data-language="vi">Cài 3 skill cho dự án ↓</span><span data-language="en" hidden>Install the three skills in your project ↓</span></a></p>
+      <ol>
+        <li><a href="#chon-doan"><span data-language="vi">Xem footage và ghi lại đoạn nên giữ</span><span data-language="en" hidden>Inspect footage and log the selects</span></a></li>
+        <li><a href="#cat-clip"><span data-language="vi">Cắt clip theo mốc đã duyệt</span><span data-language="en" hidden>Trim clips to the approved timestamps</span></a></li>
+        <li><a href="#dung-nhap"><span data-language="vi">Ghép clip, thêm phụ đề và xuất bản nháp</span><span data-language="en" hidden>Assemble, caption, and export the draft</span></a></li>
+      </ol>
+
+      <h2 id="cai-dat"><span data-language="vi">Cài từng skill trên VAS</span><span data-language="en" hidden>Install each skill on VAS</span></h2>
+      <p><span data-language="vi">Mở từng skill, chọn agent bạn đang dùng, bấm <strong>Copy Agent Prompt</strong> rồi dán vào chat khi agent đang mở thư mục dự án video. Làm lần lượt với cả ba skill.</span><span data-language="en" hidden>Open each skill, choose your agent, and click <strong>Copy Agent Prompt</strong>. Paste the prompt into the agent chat with your video project open. Repeat for all three skills.</span></p>
+      <ul>
+        <li><a data-catalog-skill="watch" href="../../?lang=vi&amp;skill=watch&amp;agent=codex"><span data-language="vi">Cài watch</span><span data-language="en" hidden>Install watch</span></a></li>
+        <li><a data-catalog-skill="ffmpeg-skill" href="../../?lang=vi&amp;skill=ffmpeg-skill&amp;agent=codex"><span data-language="vi">Cài ffmpeg-skill</span><span data-language="en" hidden>Install ffmpeg-skill</span></a></li>
+        <li><a data-catalog-skill="editonny" href="../../?lang=vi&amp;skill=editonny&amp;agent=codex"><span data-language="vi">Cài editonny</span><span data-language="en" hidden>Install editonny</span></a></li>
+      </ul>
+      <h3><span data-language="vi">Cài qua terminal</span><span data-language="en" hidden>Install from the terminal</span></h3>
+      <p><span data-language="vi">Nếu đã clone VAS, chạy các lệnh dưới đây từ thư mục repo VAS. Thay <code>/path/to/video-project</code> bằng đường dẫn tuyệt đối đến dự án. Ví dụ dùng thư mục <code>.agents/skills</code> của Codex. Với Claude Code, dùng <code>--target claude</code> và đổi đích sang <code>.claude/skills</code> trong dự án.</span><span data-language="en" hidden>If you have cloned VAS, run these commands from the VAS repo. Replace <code>/path/to/video-project</code> with the absolute path to your project. The example uses Codex’s <code>.agents/skills</code> directory. For Claude Code, use <code>--target claude</code> and target the project’s <code>.claude/skills</code> directory.</span></p>
+      <pre><code>./vas install watch --target workspace --mode copy \
+  --dest "/path/to/video-project/.agents/skills"
+./vas install ffmpeg-skill --target workspace --mode copy \
+  --dest "/path/to/video-project/.agents/skills"
+./vas install editonny --target workspace --mode copy \
+  --dest "/path/to/video-project/.agents/skills"</code></pre>
+      <p><span data-language="vi">Sau khi cài, nhờ agent chạy thiết lập lần đầu theo runbook. Ví dụ dùng FFmpeg, FFprobe và WhisperX cục bộ để đọc footage. Bước dựng còn cần bộ máy dựng, công cụ render và mô hình phiên âm cục bộ theo hướng dẫn trong skill.</span><span data-language="en" hidden>After installing, ask your agent to follow the first-run setup in the runbooks. This example uses FFmpeg, FFprobe, and local WhisperX to inspect footage. The assembly step also needs the editing engine, renderer, and local transcription model described in its skill.</span></p>
+
+      <h2 id="chon-doan"><span data-language="vi">1. Xem footage và chọn đoạn</span><span data-language="en" hidden>1. Inspect footage and pick the selects</span></h2>
+      <p data-language="vi">Đặt hai take quay dọc cùng tỷ lệ vào <code>footage/</code>. Nhờ <a data-catalog-skill="watch" href="../../?lang=vi&amp;skill=watch&amp;agent=codex">watch</a> đọc từng file bằng chế độ local với WhisperX. Dùng cả lời thoại và khung hình để chọn đoạn nói trọn ý và đoạn demo nhìn rõ. Lưu tên file, mốc bắt đầu và kết thúc trên file gốc vào <code>notes/selects.md</code>.</p>
+      <p data-language="en" hidden>Put two vertical takes with matching aspect ratios in <code>footage/</code>. Ask <a data-catalog-skill="watch" href="../../?lang=en&amp;skill=watch&amp;agent=codex">watch</a> to inspect each file in local mode with WhisperX. Use speech and frames to find complete lines and a clearly visible demo. Save the source filenames and start and end times in <code>notes/selects.md</code>.</p>
+      <p><span data-language="vi">Ví dụ danh sách đoạn giữ dưới đây dùng mốc minh họa. Mở các cảnh tương ứng trong footage của bạn và chốt lại mốc trước khi cắt.</span><span data-language="en" hidden>The selects below use example timestamps. Play the corresponding scenes in your own footage and confirm the actual timestamps before cutting.</span></p>
+      <pre data-language="vi"><code>footage/take-01.mp4  00:12–00:20  Mở bài
+footage/take-02.mp4  00:04–00:22  Demo thao tác
+footage/take-02.mp4  00:30–00:37  Câu chốt</code></pre>
+      <pre data-language="en" hidden><code>footage/take-01.mp4  00:12–00:20  Intro
+footage/take-02.mp4  00:04–00:22  Demo
+footage/take-02.mp4  00:30–00:37  Closing line</code></pre>
+
+      <h2 id="cat-clip"><span data-language="vi">2. Cắt từng clip theo mốc đã chọn</span><span data-language="en" hidden>2. Trim each clip to its planned timestamps</span></h2>
+      <p data-language="vi">Dùng <a data-catalog-skill="ffmpeg-skill" href="../../?lang=vi&amp;skill=ffmpeg-skill&amp;agent=codex">ffmpeg-skill</a> để tạo ba clip trong <code>work/</code>. Ví dụ chạy từ thư mục dự án sau khi cài theo lệnh Codex ở trên. Mỗi clip bắt đầu từ 00:00, còn mốc trong <code>notes/selects.md</code> dùng để tìm lại đoạn trên footage gốc.</p>
+      <p data-language="en" hidden>Use <a data-catalog-skill="ffmpeg-skill" href="../../?lang=en&amp;skill=ffmpeg-skill&amp;agent=codex">ffmpeg-skill</a> to write three clips to <code>work/</code>. Run this from the project directory after installing with the Codex commands above. Each clip starts at 00:00. The timestamps in <code>notes/selects.md</code> still point to the original footage.</p>
+      <pre><code>mkdir -p work
+CUT=".agents/skills/ffmpeg-skill/scripts/cut.py"
+python3 "$CUT" footage/take-01.mp4 \
+  --start 00:12 --end 00:20 --accurate -o work/01-intro.mp4
+python3 "$CUT" footage/take-02.mp4 \
+  --start 00:04 --end 00:22 --accurate -o work/02-demo.mp4
+python3 "$CUT" footage/take-02.mp4 \
+  --start 00:30 --end 00:37 --accurate -o work/03-outro.mp4</code></pre>
+      <p><span data-language="vi">Xem vài giây ở đầu và cuối mỗi clip. Nếu lời thoại bị hụt chữ, chỉnh mốc trên file gốc rồi cắt lại. Ba đoạn trong ví dụ dài tổng cộng khoảng 33 giây.</span><span data-language="en" hidden>Play the first and last few seconds of each clip. If a word gets clipped, adjust the source timestamps and cut again. The three example clips run for about 33 seconds in total.</span></p>
+
+      <h2 id="dung-nhap"><span data-language="vi">3. Ghép clip và xuất bản dựng nháp</span><span data-language="en" hidden>3. Assemble the clips and export a rough cut</span></h2>
+      <p data-language="vi">Đưa ba clip đã cắt cho <a data-catalog-skill="editonny" href="../../?lang=vi&amp;skill=editonny&amp;agent=codex">editonny</a> theo thứ tự mở bài → demo → câu chốt. Dùng danh sách đoạn giữ để giải thích vai trò từng clip. Sau khi agent kiểm tra media, đọc và xác nhận thẻ thiết lập trước khi dựng.</p>
+      <p data-language="en" hidden>Give <a data-catalog-skill="editonny" href="../../?lang=en&amp;skill=editonny&amp;agent=codex">editonny</a> the three trimmed clips in intro → demo → closing order. Use the selects log to explain the purpose of each clip. Once the agent has inspected the media, review and confirm the settings card before it edits.</p>
+      <h3><span data-language="vi">Prompt mẫu để dán vào agent</span><span data-language="en" hidden>Prompt to paste into your agent</span></h3>
+      <pre data-language="vi"><code>Dùng editonny để dựng bản nháp demo dọc khoảng 30–35 giây.
+Ghép work/01-intro.mp4, work/02-demo.mp4 và
+work/03-outro.mp4 theo thứ tự. Đọc notes/selects.md
+để hiểu từng đoạn. Giữ trọn lời thoại đã chọn.
+Giữ khung hình gốc, thêm phụ đề tiếng Việt theo lời nói
+và giữ âm thanh gốc. Tắt nhạc và hiệu ứng.
+Cho mình duyệt thiết lập và xem một đoạn mẫu.
+Sau khi duyệt, xuất MP4 và gửi đường dẫn bản nháp.</code></pre>
+      <pre data-language="en" hidden><code>Use editonny to make a 30–35 second vertical demo draft.
+Join work/01-intro.mp4, work/02-demo.mp4, and
+work/03-outro.mp4 in order. Read notes/selects.md
+for context. Keep the selected dialogue intact.
+Keep the original framing and audio, and caption the
+Vietnamese speech as spoken. Leave music and effects off.
+Show me the settings for approval and a sample to review.
+After approval, export an MP4 and share the draft path.</code></pre>
+      <p><span data-language="vi">Khi xem bản nháp, kiểm tra ba chỗ dễ sót nhất. Câu mở phải vào thẳng ý, đoạn demo phải khớp với lời đang nói, và phụ đề phải xuất hiện đúng lúc mà vẫn thấy rõ phần thao tác. Ghi mốc trên bản nháp nếu cần sửa ở vòng sau.</span><span data-language="en" hidden>When reviewing the draft, check that the intro gets straight to the point, the demo matches the narration, and the captions appear on cue without covering the action. Note the draft timestamps for any changes you want in the next pass.</span></p>
+    </article>
+    <aside class="guide-companion" aria-labelledby="video-pack-summary">
+      <h2 id="video-pack-summary"><span data-language="vi">Đầu vào và đầu ra</span><span data-language="en" hidden>Inputs and outputs</span></h2>
+      <p><span data-language="vi"><strong>Đầu vào</strong> · Hai take MP4 quay dọc</span><span data-language="en" hidden><strong>Input</strong> · Two vertical MP4 takes</span></p>
+      <p><span data-language="vi"><strong>File làm việc</strong> · Danh sách mốc và ba clip đã cắt</span><span data-language="en" hidden><strong>Working files</strong> · A selects log and three trimmed clips</span></p>
+      <p><span data-language="vi"><strong>Bản giao</strong> · Một MP4 nháp có phụ đề</span><span data-language="en" hidden><strong>Deliverable</strong> · A captioned MP4 draft</span></p>
+    </aside>
+  </div>
+  <section class="guide-related" aria-labelledby="related-title">
+    <h2 id="related-title"><span data-language="vi">Đọc tiếp</span><span data-language="en" hidden>Read next</span></h2>
+    <div class="guide-related-links">
+      <a href="../de-ai-agent-xem-video/" data-guide-link><span data-language="vi">Đọc khung hình và lời thoại với AI agent</span><span data-language="en" hidden>Inspect frames and speech with an AI agent</span></a>
+      <a href="../xu-ly-video-va-am-thanh-tu-dong-voi-ffmpeg-va-ai/" data-guide-link><span data-language="vi">Xử lý video và âm thanh với FFmpeg</span><span data-language="en" hidden>Process video and audio with FFmpeg</span></a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body>
+</html>
