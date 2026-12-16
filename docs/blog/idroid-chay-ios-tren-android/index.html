@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iDroid là gì? Cách dự án chạy iOS trên Android — VAS</title>
+  <meta name="description" content="Tìm hiểu iDroid, vai trò của ikernel, khả năng tương thích GPU và giới hạn khi chạy iOS trên điện thoại Android.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/idroid-chay-ios-tren-android/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="iDroid là gì? Cách dự án chạy iOS trên Android">
+  <meta property="og:description" content="Tìm hiểu iDroid, vai trò của ikernel, khả năng tương thích GPU và giới hạn khi chạy iOS trên điện thoại Android.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/idroid-chay-ios-tren-android/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/top-5-ai-github-repos-trending-week.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="iDroid là gì? Cách dự án chạy iOS trên Android">
+  <meta name="twitter:description" content="Tìm hiểu iDroid, vai trò của ikernel, khả năng tương thích GPU và giới hạn khi chạy iOS trên điện thoại Android.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/top-5-ai-github-repos-trending-week.jpg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "iDroid là gì? Cách dự án chạy iOS trên Android", "description": "Tìm hiểu iDroid, vai trò của ikernel, khả năng tương thích GPU và giới hạn khi chạy iOS trên điện thoại Android.", "url": "https://vie-agentic-skills.vercel.app/blog/idroid-chay-ios-tren-android/", "mainEntityOfPage": "https://vie-agentic-skills.vercel.app/blog/idroid-chay-ios-tren-android/", "inLanguage": ["vi", "en"], "datePublished": "2026-12-16", "dateModified": "2026-12-16", "author": {"@type": "Person", "name": "Huy Tran", "url": "https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"}, "publisher": {"@type": "Organization", "name": "Vie Agentic Skill", "url": "https://vie-agentic-skills.vercel.app/"}, "image": "https://vie-agentic-skills.vercel.app/assets/blog/top-5-ai-github-repos-trending-week.jpg"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.783</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,783</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1" data-page-titles="{&quot;vi&quot;: &quot;iDroid là gì? Cách dự án chạy iOS trên Android — VAS&quot;, &quot;en&quot;: &quot;What Is iDroid? How It Runs iOS on Android — VAS&quot;}" data-page-descriptions="{&quot;vi&quot;: &quot;Tìm hiểu iDroid, vai trò của ikernel, khả năng tương thích GPU và giới hạn khi chạy iOS trên điện thoại Android.&quot;, &quot;en&quot;: &quot;How iDroid uses ikernel to run iOS on Android, what GPU compatibility means, and how to interpret a demo.&quot;}">
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a> / <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Tương thích iOS và Android</span><span data-language="en" hidden>iOS and Android compatibility</span></p>
+    <h1><span data-language="vi">iDroid là gì? Cách dự án chạy iOS trên Android</span><span data-language="en" hidden>What Is iDroid? How It Runs iOS on Android</span></h1>
+    <p class="guide-byline"><span data-language="vi">Tác giả <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật</span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated</span> <time datetime="2026-12-16">2026-12-16</time></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/top-5-ai-github-repos-trending-week.jpg" alt="Ảnh minh họa các dự án GitHub" width="1200" height="675" decoding="async"></figure>
+      <p class="guide-lead"><span data-language="vi">iDroid thử chạy môi trường iOS bên trong một ứng dụng Android trên thiết bị ARM64. Theo README, mã máy chạy trực tiếp trên CPU. Thành phần ikernel tiếp nhận yêu cầu của tiến trình iOS và cung cấp các dịch vụ mà tiến trình mong đợi từ nhân XNU.</span><span data-language="en" hidden>iDroid experiments with running an iOS environment inside an Android app on ARM64 devices. Its README describes native CPU execution. The ikernel component handles requests from iOS processes and provides services those processes expect from the XNU kernel.</span> <a href="https://github.com/tiann/iDroid">iDroid · GitHub</a></p>
+      <h2 id="kien-truc"><span data-language="vi">CPU chạy được mã ARM64 rồi còn thiếu gì?</span><span data-language="en" hidden>What is still needed once ARM64 instructions run?</span></h2>
+      <p><span data-language="vi">Một tiến trình còn cần giao tiếp với hệ điều hành và phần cứng. iDroid thay thế một phần giao diện của nhân và chuyển các yêu cầu đồ họa Metal sang Vulkan trên GPU phù hợp. Từng lớp có thể tương thích ở mức khác nhau, nên việc mở được màn hình chính chưa đủ để suy ra ứng dụng dùng âm thanh, đồ họa hoặc mạng đều chạy như trên iPhone.</span><span data-language="en" hidden>Instruction execution is only one part of compatibility. An iOS process still needs operating-system services and hardware access. iDroid implements part of the kernel interface and translates Metal requests to Vulkan on supported GPUs. Each layer can reach a different level of compatibility. Booting to the home screen tells you little about an individual app’s audio, graphics, or network behavior.</span></p>
+      <h2 id="cach-doi-chieu"><span data-language="vi">Cách đọc một bản demo iDroid</span><span data-language="en" hidden>How to interpret an iDroid demo</span></h2>
+      <p><span data-language="vi">Ghi lại model máy, GPU, phiên bản Android và bản iDroid trước khi so sánh hai video. Tách thời gian khởi động, khả năng mở ứng dụng và tốc độ hiển thị thành ba phép đo. Nếu mục tiêu là đánh giá một ứng dụng cụ thể, chọn một thao tác có thể lặp lại để tìm điểm nào hoạt động và điểm nào còn lỗi.</span><span data-language="en" hidden>Record the device model, GPU, Android version, and project build before comparing two videos. Track startup time, the ability to open an app, and display performance as separate checks. To evaluate a particular app, pick one repeatable action and document the behavior you observed. Treat each result as evidence about that configuration, especially when the project still lists known device and driver limitations.</span></p>
+      <h2 id="doc-tiep"><span data-language="vi">Tài liệu liên quan</span><span data-language="en" hidden>Related guides</span></h2>
+      <p data-language="vi">Nếu đang làm dự án Android, dùng skill dưới đây để chuẩn bị quy trình kiểm thử của riêng bạn. <a data-catalog-skill="android-profiler" href="../../?lang=vi&amp;skill=android-profiler&amp;agent=codex">android-profiler</a>.</p>
+      <p data-language="en" hidden>For your own Android project, use this VAS skill to organize your development and test workflow. <a data-catalog-skill="android-profiler" href="../../?lang=en&amp;skill=android-profiler&amp;agent=codex">android-profiler</a>.</p>
+      <p><a href="../wasmdroid-chay-android-tren-trinh-duyet/" data-guide-link data-clean-guide-link><span data-language="vi">wasmdroid là gì? Chạy Android trong tab trình duyệt</span><span data-language="en" hidden>What Is wasmdroid? Running Android in a Browser Tab</span></a></p>
+    </article>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body>
+</html>
