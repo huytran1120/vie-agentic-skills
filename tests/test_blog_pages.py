@@ -36,6 +36,7 @@ SLUGS = (
     "tu-readme-den-video-demo",
     "ghi-json-an-toan-nhieu-tien-trinh-python",
     "tao-video-khoa-hoc-manim-3b1b",
+    "manimce-vs-manimgl-nen-chon-ban-nao",
     "kien-truc-agentic-ai-agent-skills",
     "van-hanh-google-cloud-an-toan-gcloud-cli",
     "thiet-lap-may-headless-qua-ssh-khong-lo-mat-khau",

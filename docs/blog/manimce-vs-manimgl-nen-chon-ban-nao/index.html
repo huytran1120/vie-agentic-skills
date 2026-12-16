@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ManimCE hay ManimGL? Chọn đúng bản để làm video kiểu 3Blue1Brown — VAS</title>
+  <meta name="description" content="Phân biệt Manim Community và ManimGL qua lệnh chạy, dòng import và cách chọn phiên bản khi làm video toán học bằng Python.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/manimce-vs-manimgl-nen-chon-ban-nao/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="ManimCE hay ManimGL? Chọn đúng bản để làm video kiểu 3Blue1Brown">
+  <meta property="og:description" content="Phân biệt Manim Community và ManimGL qua lệnh chạy, dòng import và cách chọn phiên bản khi làm video toán học bằng Python.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/manimce-vs-manimgl-nen-chon-ban-nao/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/manim-3b1b-explainer.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ManimCE hay ManimGL? Chọn đúng bản để làm video kiểu 3Blue1Brown">
+  <meta name="twitter:description" content="Phân biệt Manim Community và ManimGL qua lệnh chạy, dòng import và cách chọn phiên bản khi làm video toán học bằng Python.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/manim-3b1b-explainer.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "ManimCE hay ManimGL? Chọn đúng bản để làm video kiểu 3Blue1Brown", "description": "Phân biệt Manim Community và ManimGL qua lệnh chạy, dòng import và cách chọn phiên bản khi làm video toán học bằng Python.", "url": "https://vie-agentic-skills.vercel.app/blog/manimce-vs-manimgl-nen-chon-ban-nao/", "mainEntityOfPage": "https://vie-agentic-skills.vercel.app/blog/manimce-vs-manimgl-nen-chon-ban-nao/", "inLanguage": ["vi", "en"], "datePublished": "2026-12-16", "dateModified": "2026-12-16", "author": {"@type": "Person", "name": "Huy Tran", "url": "https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"}, "publisher": {"@type": "Organization", "name": "Vie Agentic Skill", "url": "https://vie-agentic-skills.vercel.app/"}, "image": "https://vie-agentic-skills.vercel.app/assets/blog/manim-3b1b-explainer.png"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">4.159</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">4,159</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1" data-page-titles="{&quot;vi&quot;: &quot;ManimCE hay ManimGL? Chọn đúng bản để làm video kiểu 3Blue1Brown — VAS&quot;, &quot;en&quot;: &quot;ManimCE vs ManimGL: Which to Choose for 3Blue1Brown-Style Videos? — VAS&quot;}" data-page-descriptions="{&quot;vi&quot;: &quot;Phân biệt Manim Community và ManimGL qua lệnh chạy, dòng import và cách chọn phiên bản khi làm video toán học bằng Python.&quot;, &quot;en&quot;: &quot;Compare Manim Community and ManimGL by CLI, imports, and examples. Pick the right Python environment for your math animation.&quot;}">
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a> / <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Hoạt họa toán học</span><span data-language="en" hidden>Math animation</span></p>
+    <h1><span data-language="vi">ManimCE hay ManimGL? Chọn đúng bản để làm video kiểu 3Blue1Brown</span><span data-language="en" hidden>ManimCE vs ManimGL: Which to Choose for 3Blue1Brown-Style Videos?</span></h1>
+    <p class="guide-byline"><span data-language="vi">Tác giả <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật</span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated</span> <time datetime="2026-12-16">2026-12-16</time></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/manim-3b1b-explainer.png" alt="Minh họa hoạt họa toán học bằng Manim" width="1200" height="675" decoding="async"></figure>
+      <p class="guide-lead"><span data-language="vi">Nếu bắt đầu một dự án Python mới và muốn làm video toán học kiểu 3Blue1Brown, Manim Community Edition (ManimCE) là một lựa chọn khởi đầu. Nếu bạn muốn chạy lại mã nguồn 3Blue1Brown, hãy kiểm tra phiên bản và cấu hình của repo trước. Nhiều dự án dùng ManimGL hoặc một revision cụ thể.</span><span data-language="en" hidden>For a new Python project inspired by 3Blue1Brown, Manim Community Edition (ManimCE) is a starting point. To reproduce an existing 3Blue1Brown scene, inspect its repository and dependency configuration first. The project may use ManimGL or require a specific revision.</span></p>
+      <h2 id="chon-phien-ban"><span data-language="vi">Cách nhận diện ManimCE và ManimGL</span><span data-language="en" hidden>How to recognize ManimCE and ManimGL</span></h2>
+      <dl>
+        <dt><strong>Manim Community Edition</strong></dt>
+        <dd><span data-language="vi">Gói thường dùng là <code>manim</code>. Mã mẫu thường import từ <code>manim</code>, và lệnh render bắt đầu bằng <code>manim</code>.</span><span data-language="en" hidden>The usual package is <code>manim</code>. Scenes typically import from <code>manim</code>, and the command starts with <code>manim</code>.</span></dd>
+        <dt><strong>ManimGL</strong></dt>
+        <dd><span data-language="vi">Gói thường dùng là <code>manimgl</code>, mã thường import từ <code>manimlib</code>, và lệnh thường bắt đầu bằng <code>manimgl</code>. Với repo cũ, dùng tệp dependency và README để xác định phiên bản chính xác.</span><span data-language="en" hidden>The usual package is <code>manimgl</code>, scenes often import from <code>manimlib</code>, and the CLI usually starts with <code>manimgl</code>. For older repositories, use the dependency files and README to identify the exact version.</span></dd>
+      </dl>
+      <p><span data-language="vi">Hai bản dùng API riêng. Nếu chạy ví dụ cũ gặp lỗi import hoặc thiếu phương thức, hãy kiểm tra môi trường và phiên bản trước khi sửa mã. Đổi một dòng import có thể chưa đủ để chuyển cả cảnh giữa hai bản.</span><span data-language="en" hidden>The editions have separate APIs. If an older example fails with an import or missing-method error, check the environment and version before editing the source. Changing one import may still leave scene APIs incompatible.</span> <a href="https://docs.manim.community/en/stable/faq/installation.html"><span data-language="vi">FAQ cài đặt của Manim Community</span><span data-language="en" hidden>Manim Community installation FAQ</span></a></p>
+
+      <h2 id="render-thu"><span data-language="vi">Render thử một cảnh ManimCE</span><span data-language="en" hidden>Render a small ManimCE scene</span></h2>
+      <p><span data-language="vi">Sau khi cài ManimCE theo tài liệu cho hệ điều hành của bạn, lưu mẫu sau thành <code>intro.py</code>. Cảnh này dùng hình cơ bản để bạn xác nhận môi trường render trước khi thêm công thức hoặc âm thanh.</span><span data-language="en" hidden>After installing ManimCE for your operating system, save this example as <code>intro.py</code>. It uses basic shapes so you can check rendering before adding equations or audio.</span></p>
+      <pre><code>from manim import Circle, Create, Scene, Transform, Square
+
+class ShapeIntro(Scene):
+    def construct(self):
+        shape = Square()
+        self.play(Create(shape))
+        self.play(Transform(shape, Circle()))
+        self.wait()</code></pre>
+      <pre><code>manim -ql intro.py ShapeIntro</code></pre>
+      <p><span data-language="vi">Mở video mà CLI báo đã xuất. Nếu dự án dùng uv và môi trường chưa được kích hoạt, chạy <code>uv run manim -ql intro.py ShapeIntro</code> từ thư mục dự án. Nếu render lỗi, đọc lỗi đầu tiên trong terminal và đối chiếu hướng dẫn cài cho hệ điều hành của bạn.</span><span data-language="en" hidden>Open the video reported by the CLI. For a uv project without an activated environment, run <code>uv run manim -ql intro.py ShapeIntro</code> from the project directory. If rendering fails, start with the first terminal error and check the installation guide for your operating system.</span> <a href="https://docs.manim.community/en/stable/tutorials/quickstart.html"><span data-language="vi">Quickstart ManimCE</span><span data-language="en" hidden>ManimCE quickstart</span></a></p>
+
+      <h2 id="skill-vas"><span data-language="vi">Chọn skill VAS theo phiên bản</span><span data-language="en" hidden>Choose the VAS skill for your edition</span></h2>
+      <p data-language="vi">Mở <a data-catalog-skill="manimce-best-practices" href="../../?lang=vi&amp;skill=manimce-best-practices&amp;agent=codex">manimce-best-practices</a> cho dự án ManimCE hoặc <a data-catalog-skill="manimgl-best-practices" href="../../?lang=vi&amp;skill=manimgl-best-practices&amp;agent=codex">manimgl-best-practices</a> cho ManimGL. Chọn agent, sao chép prompt cài đặt và dán vào dự án đích. Sau khi cài runbook, yêu cầu agent đọc tệp dependency, xác nhận đúng CLI rồi render một cảnh ngắn.</p>
+      <p data-language="en" hidden>Open <a data-catalog-skill="manimce-best-practices" href="../../?lang=en&amp;skill=manimce-best-practices&amp;agent=codex">manimce-best-practices</a> for ManimCE projects or <a data-catalog-skill="manimgl-best-practices" href="../../?lang=en&amp;skill=manimgl-best-practices&amp;agent=codex">manimgl-best-practices</a> for ManimGL. Choose your agent, copy the installation prompt, and paste it into your target project. Once the runbook is installed, ask the agent to inspect the dependencies, confirm the CLI, and render one short scene.</p>
+      <p><span data-language="vi">Khi cảnh thử đã chạy được, xem ví dụ biến tổng các số lẻ thành hình vuông và cách chia kịch bản thành từng cảnh.</span><span data-language="en" hidden>Once the smoke test renders, see how to turn the sum of odd numbers into a square and plan the explanation scene by scene.</span> <a href="../tao-video-khoa-hoc-manim-3b1b/" data-guide-link data-clean-guide-link><span data-language="vi">Ví dụ Manim tạo video kiểu 3Blue1Brown</span><span data-language="en" hidden>Worked example for a 3Blue1Brown-style video</span></a></p>
+    </article>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body>
+</html>
