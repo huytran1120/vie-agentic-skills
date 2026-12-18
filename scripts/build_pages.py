@@ -1377,7 +1377,7 @@ SKILL_DEEP_GUIDES = {
     "reanimate": {
         "title_en": "Reanimate Skill: Reverse-Engineer & Clone Web/Video Animations — VAS",
         "h1_en": "Reanimate Skill: Frame-by-Frame Animation Cloning for AI Coding Agents",
-        "desc_en": "Install the reanimate SKILL.md (MIT) for Claude Code, Codex, Cursor, and Antigravity without NPX. Capture live URLs, videos, GIFs, or WebGL scenes, extract easing curves, and rebuild motion with side-by-side verification.",
+        "desc_en": "Rebuild animations from websites, videos, or GIFs. Use reanimate to measure timing and easing, then compare the result frame by frame.",
         "what_it_changes": (
             "<p>The <strong>reanimate</strong> skill (MIT) gives coding agents a rigorous frame-by-frame motion reverse-engineering workflow instead of guessing CSS keyframes. The agent captures a reference URL, video, GIF, or Three.js/WebGL scene, measures timing and easing curves, rebuilds the animation in your target stack, and verifies visual fidelity side by side.</p>"
             "<ul>"
@@ -1402,7 +1402,7 @@ SKILL_DEEP_GUIDES = {
     "manimce-best-practices": {
         "title_en": "ManimCE Best Practices Skill: 3Blue1Brown (3b1b) Style Python Videos — VAS",
         "h1_en": "ManimCE Best Practices Skill: Build 3Blue1Brown (3b1b) Style Math Animations",
-        "desc_en": "Install manimce-best-practices SKILL.md without NPX for Claude Code, Codex, Cursor, and Antigravity. Write clean Manim Community Edition Python scenes with VGroup layout, TransformMatchingTex, and 3b1b pacing.",
+        "desc_en": "Build math animations in Manim Community Edition with Python. Use this skill for VGroup layouts, smooth equation transitions, and 3Blue1Brown-style pacing.",
         "what_it_changes": (
             "<p><strong>manimce-best-practices</strong> equips AI coding agents with production rules for <strong>Manim Community Edition (ManimCE)</strong> so generated Python scenes look like crisp 3Blue1Brown (3b1b) style math explainers instead of overlapping text and broken coordinates.</p>"
             "<ul>"
@@ -2772,7 +2772,7 @@ def generate_seo_pages(root, output, manifests, analytics):
             en_idx = output / "en/blog/index.html"
             en_idx.parent.mkdir(parents=True, exist_ok=True)
             en_idx.write_text(en_idx_out, encoding="utf-8")
-            en_blog_routes.append(("en/blog/", today))
+            en_blog_routes.append(("en/blog/", None))
     for slug, info in sorted(blog_meta.items()):
         vi_article = output / "blog" / slug / "index.html"
         if not vi_article.is_file():
@@ -2789,7 +2789,7 @@ def generate_seo_pages(root, output, manifests, analytics):
             en_article = output / "en/blog" / slug / "index.html"
             en_article.parent.mkdir(parents=True, exist_ok=True)
             en_article.write_text(en_out, encoding="utf-8")
-            en_blog_routes.append((f"en/blog/{slug}/", info["lastmod"] or today))
+            en_blog_routes.append((f"en/blog/{slug}/", info["lastmod"]))
 
     # 3c. Generate VI (/feed.xml) and EN (/en/feed.xml) RSS 2.0 feeds
     generate_rss_feeds(output, blog_meta, today=today)
@@ -2806,7 +2806,7 @@ def generate_seo_pages(root, output, manifests, analytics):
         author = skill.get("author") or "VAS Community"
         lic = skill.get("license") or "See bundled LICENSE"
         desc_raw = skill.get("description") or f"Agent skill {sid} runbook and workflow for AI coding agents."
-        desc_seo = _clip(deep_guide["desc_en"], 158) if deep_guide else _clip(desc_raw, 152)
+        desc_seo = deep_guide["desc_en"] if deep_guide else _clip(desc_raw, 152)
         headings, intro = _skill_headings_and_intro(root / skill["path"] / "SKILL.md")
         file_count = len(manifest.get("files", []))
         matched_hubs = skill_to_hubs.get(sid) or []
@@ -3104,25 +3104,19 @@ def generate_seo_pages(root, output, manifests, analytics):
         llms_lines.append(f"- [{info['title_en']}]({PRIMARY_ORIGIN}en/blog/{slug}/)")
     (output / "llms.txt").write_text("\n".join(llms_lines) + "\n", encoding="utf-8")
 
-    # 6. Build enriched _site/sitemap.xml with <lastmod> + VI/EN blogs + VI/EN hubs + flagship skills
+    # 6. List canonical URLs. Include lastmod only where the article supplies a date.
     sitemap_entries = [
-        (PRIMARY_ORIGIN, today),
-        (f"{PRIMARY_ORIGIN}blog/", today),
-        (f"{PRIMARY_ORIGIN}hub/", today),
-        (f"{PRIMARY_ORIGIN}en/hub/", today),
+        (PRIMARY_ORIGIN, None),
+        (f"{PRIMARY_ORIGIN}blog/", None),
+        (f"{PRIMARY_ORIGIN}hub/", None),
+        (f"{PRIMARY_ORIGIN}en/hub/", None),
     ]
     for slug, info in sorted(blog_meta.items()):
-        sitemap_entries.append((f"{PRIMARY_ORIGIN}blog/{slug}/", info["lastmod"] or today))
+        sitemap_entries.append((f"{PRIMARY_ORIGIN}blog/{slug}/", info["lastmod"]))
     for route, lastmod in en_blog_routes:
         sitemap_entries.append((PRIMARY_ORIGIN + route, lastmod))
-    for route in hub_routes:
-        sitemap_entries.append((PRIMARY_ORIGIN + route, today))
-    for route in en_hub_routes:
-        sitemap_entries.append((PRIMARY_ORIGIN + route, today))
-    for route in skill_routes:
-        sitemap_entries.append((PRIMARY_ORIGIN + route, today))
-    for route in tool_routes:
-        sitemap_entries.append((PRIMARY_ORIGIN + route, today))
+    for route in (*hub_routes, *en_hub_routes, *skill_routes, *tool_routes):
+        sitemap_entries.append((PRIMARY_ORIGIN + route, None))
 
     xml_lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     seen_urls = set()
@@ -3130,7 +3124,8 @@ def generate_seo_pages(root, output, manifests, analytics):
         if loc in seen_urls:
             continue
         seen_urls.add(loc)
-        xml_lines.append(f"  <url><loc>{escape(loc)}</loc><lastmod>{lastmod}</lastmod></url>")
+        lastmod_xml = f"<lastmod>{lastmod}</lastmod>" if lastmod else ""
+        xml_lines.append(f"  <url><loc>{escape(loc)}</loc>{lastmod_xml}</url>")
     xml_lines.append("</urlset>")
     (output / "sitemap.xml").write_text("\n".join(xml_lines) + "\n", encoding="utf-8")
 

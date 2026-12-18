@@ -25,7 +25,7 @@
   <meta name="twitter:title" content="Google Research Harness²: Đệ quy tối ưu Agent Harness">
   <meta name="twitter:description" content="Phân tích Google Research Harness² (27.8k sao): 2 tầng đệ quy Propose–Probe–Compose, 8 thành phần C1–C8, song song vs tuần tự, benchmark và cách chạy.">
   <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/harness2-recursive-agent-harness.jpg">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Google Research Harness²: Đệ quy tối ưu Agent Harness","description":"Phân tích Google Research Harness² (27.8k sao): 2 tầng đệ quy Propose–Probe–Compose, 8 thành phần C1–C8, song song vs tuần tự, benchmark và cách chạy.","url":"https://vie-agentic-skills.vercel.app/blog/google-research-harness2-recursive-agent-harnessing/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/google-research-harness2-recursive-agent-harnessing/","inLanguage":["vi","en"],"datePublished":"2026-12-10","dateModified":"2026-12-10","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/harness2-recursive-agent-harness.jpg"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Google Research Harness²: Đệ quy tối ưu Agent Harness","description":"Phân tích Google Research Harness² (27.8k sao): 2 tầng đệ quy Propose–Probe–Compose, 8 thành phần C1–C8, song song vs tuần tự, benchmark và cách chạy.","url":"https://vie-agentic-skills.vercel.app/blog/google-research-harness2-recursive-agent-harnessing/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/google-research-harness2-recursive-agent-harnessing/","inLanguage":["vi","en"],"datePublished":"2026-12-10","dateModified":"2026-12-18","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/harness2-recursive-agent-harness.jpg"}</script>
   <script src="../blog.js" defer></script>
 </head>
 <body>
@@ -43,12 +43,12 @@
 </div></header>
 <main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
   data-page-titles='{"vi":"Google Research Harness²: Đệ quy tối ưu Agent Harness — VAS","en":"Google Research harness2 (Harness²): Architecture, Benchmark & Setup — VAS"}'
-  data-page-descriptions='{"vi":"Phân tích Google Research Harness² (27.8k sao): 2 tầng đệ quy Propose–Probe–Compose, 8 thành phần C1–C8, song song vs tuần tự, benchmark và cách chạy.","en":"Complete guide to github.com/google-research/harness2: Propose–Probe–Compose recursive loop, 8 C1–C8 harness components, +11.5 WorkBuddy-Bench gains &amp; setup."}'>
+  data-page-descriptions='{"vi":"Phân tích Google Research Harness² (27.8k sao): 2 tầng đệ quy Propose–Probe–Compose, 8 thành phần C1–C8, song song vs tuần tự, benchmark và cách chạy.","en":"Learn how Google Research Harness² uses recursive harnessing, how to run it, and where it gained up to 11.5 points on WorkBuddy-Bench."}'>
   <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
   <header class="guide-heading">
     <p class="guide-eyebrow"><span data-language="vi">Nghiên cứu AI Agent &amp; Kiến trúc Harness</span><span data-language="en" hidden>AI Agent Research &amp; Harness Architecture</span></p>
     <h1><span data-language="vi">Google Research Harness²: Phân tích chuyên sâu kiến trúc đệ quy tối ưu AI Agent Harness</span><span data-language="en" hidden>Google Research Harness²: Deep Dive into Recursive Agent Harnessing for an Open World</span></h1>
-    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-10">2026-12-10</time></p>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-18">2026-12-18</time></p>
   </header>
   <div class="guide-layout">
     <article class="guide-prose">
@@ -296,20 +296,20 @@
           <tbody>
             <tr style="border-bottom: 1px solid var(--line);">
               <td style="padding: 10px 12px; font-weight: 600; color: var(--ink);">WorkBuddy-Bench (<code>wb</code>)</td>
-              <td style="padding: 10px 12px; color: var(--muted);"><a href="https://github.com/Tencent/workbuddy-bench">Tencent/workbuddy-bench</a> · 3 tập con: <code>--subset office</code>, <code>web</code>, <code>code</code></td>
+              <td style="padding: 10px 12px; color: var(--muted);"><a href="https://github.com/Tencent/workbuddy-bench">Tencent/workbuddy-bench</a> · <span data-language="vi">Ba tập con gồm <code>--subset office</code>, <code>web</code> và <code>code</code></span><span data-language="en" hidden>Three subsets include <code>--subset office</code>, <code>web</code>, and <code>code</code></span></td>
               <td style="padding: 10px 12px; color: var(--muted);">Docker Engine (Harbor runtime)</td>
               <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Lên tới <strong>+11,5 điểm</strong></span><span data-language="en" hidden>Up to <strong>+11.5 points</strong></span></td>
             </tr>
             <tr style="border-bottom: 1px solid var(--line);">
               <td style="padding: 10px 12px; font-weight: 600; color: var(--ink);">LAB (<code>lab</code>)</td>
-              <td style="padding: 10px 12px; color: var(--muted);"><a href="https://github.com/harveyai/harvey-labs">harveyai/harvey-labs</a> · 1.143 tác vụ pháp lý theo lĩnh vực hành nghề, chấm <em>Partial</em> &amp; <em>All-pass</em></td>
+              <td style="padding: 10px 12px; color: var(--muted);"><a href="https://github.com/harveyai/harvey-labs">harveyai/harvey-labs</a> · <span data-language="vi">1.143 tác vụ pháp lý theo lĩnh vực hành nghề, chấm <em>Partial</em> và <em>All-pass</em></span><span data-language="en" hidden>1,143 legal tasks grouped by practice area, scored with <em>Partial</em> and <em>All-pass</em> metrics</span></td>
               <td style="padding: 10px 12px; color: var(--muted);">Pandoc + Poppler</td>
               <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Lên tới <strong>+11,8 điểm %</strong> (partial pass rate)</span><span data-language="en" hidden>Up to <strong>+11.8 percentage points</strong> (partial pass rate)</span></td>
             </tr>
             <tr>
               <td style="padding: 10px 12px; font-weight: 600; color: var(--ink);">JobBench (<code>jb</code>)</td>
-              <td style="padding: 10px 12px; color: var(--muted);"><a href="https://github.com/Job-Bench/job-bench-eval">Job-Bench/job-bench-eval</a> · Tác vụ nghề nghiệp nhóm theo danh mục nghề, chấm theo trọng số rubric</td>
-              <td style="padding: 10px 12px; color: var(--muted);">Hugging Face public dataset (không cần token)</td>
+              <td style="padding: 10px 12px; color: var(--muted);"><a href="https://github.com/Job-Bench/job-bench-eval">Job-Bench/job-bench-eval</a> · <span data-language="vi">Tác vụ nhóm theo danh mục nghề, chấm theo trọng số rubric</span><span data-language="en" hidden>Tasks grouped by occupation and scored with weighted rubrics</span></td>
+              <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Bộ dữ liệu công khai trên Hugging Face, không cần token</span><span data-language="en" hidden>Public Hugging Face dataset (no token required)</span></td>
               <td style="padding: 10px 12px; color: var(--muted);"><span data-language="vi">Lên tới <strong>+4,5 điểm</strong></span><span data-language="en" hidden>Up to <strong>+4.5 points</strong></span></td>
             </tr>
           </tbody>

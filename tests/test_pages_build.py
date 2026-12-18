@@ -3,6 +3,7 @@ from email.utils import parsedate_to_datetime
 import functools
 import io
 from hashlib import sha256
+from html import escape
 from html.parser import HTMLParser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import importlib.util
@@ -735,10 +736,17 @@ class PagesBuildTests(unittest.TestCase):
         self.assertIn("https://vie-agentic-skills.vercel.app/skill/refactoring-ui/", llms)
         sitemap = ET.parse(output / "sitemap.xml")
         ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-        locs = [n.text for n in sitemap.findall(".//sm:loc", ns)]
-        lastmods = [n.text for n in sitemap.findall(".//sm:lastmod", ns)]
+        url_entries = sitemap.findall("sm:url", ns)
+        locs = [entry.findtext("sm:loc", namespaces=ns) for entry in url_entries]
+        lastmods = {loc: entry.findtext("sm:lastmod", namespaces=ns) for loc, entry in zip(locs, url_entries)}
         self.assertEqual(len(locs), len(set(locs)), "Duplicate URLs in built sitemap.xml")
-        self.assertEqual(len(locs), len(lastmods), "Every URL in built sitemap.xml needs <lastmod>")
+        for loc, lastmod in lastmods.items():
+            if not re.fullmatch(r"/(?:en/)?blog/[^/]+/", urlparse(loc).path):
+                self.assertIsNone(lastmod, f"Unexpected modification date for generated route {loc}")
+        for slug, article in PAGES._blog_index_metadata(ROOT / "docs").items():
+            for prefix in ("", "en/"):
+                url = f"{PAGES.PRIMARY_ORIGIN}{prefix}blog/{slug}/"
+                self.assertEqual(lastmods[url], article["lastmod"], url)
         self.assertIn("https://vie-agentic-skills.vercel.app/hub/", locs)
         self.assertIn("https://vie-agentic-skills.vercel.app/en/hub/", locs)
         self.assertIn("https://vie-agentic-skills.vercel.app/en/hub/ui-ux-design/", locs)
@@ -765,6 +773,15 @@ class PagesBuildTests(unittest.TestCase):
         self.assertIn('"inLanguage": "en"', en_manim)
         self.assertNotIn('data-language="en" hidden', en_manim)
         self.assertIn('id="vas-web-analytics"', en_manim)
+        en_harness = (output / "en/blog/google-research-harness2-recursive-agent-harnessing/index.html").read_text(encoding="utf-8")
+        self.assertIn("up to 11.5 points on WorkBuddy-Bench", en_harness)
+        self.assertIn("1,143 legal tasks grouped by practice area", en_harness)
+        self.assertIn("Tasks grouped by occupation and scored with weighted rubrics", en_harness)
+        self.assertNotIn("không cần token", en_harness)
+        for skill_id in ("reanimate", "manimce-best-practices", "research-slides"):
+            page = (output / "skill" / skill_id / "index.html").read_text(encoding="utf-8")
+            description = escape(PAGES.SKILL_DEEP_GUIDES[skill_id]["desc_en"], quote=True)
+            self.assertIn(f'<meta name="description" content="{description}">', page, skill_id)
         # Verify every generated /blog/, /hub/, /en/blog/, /en/hub/ page is pure single-language HTML with native VI <-> EN link
         vi_pages = sorted((output / "blog").rglob("index.html")) + sorted((output / "hub").rglob("index.html"))
         en_pages = sorted((output / "en").rglob("index.html"))
