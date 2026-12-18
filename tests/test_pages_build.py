@@ -855,7 +855,7 @@ class PagesBuildTests(unittest.TestCase):
             "media": "http://search.yahoo.com/mrss/",
         }
         expected_articles = len(list((output / "blog").glob("*/index.html")))
-        self.assertEqual(expected_articles, 73)
+        self.assertEqual(expected_articles, 79)
         for feed_rel, expected_self, link_prefix in (
             ("feed.xml", "https://vie-agentic-skills.vercel.app/feed.xml", "https://vie-agentic-skills.vercel.app/blog/"),
             ("en/feed.xml", "https://vie-agentic-skills.vercel.app/en/feed.xml", "https://vie-agentic-skills.vercel.app/en/blog/"),

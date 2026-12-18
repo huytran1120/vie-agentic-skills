@@ -91,6 +91,12 @@ SLUGS = (
     "google-elephant-goldfish-model-va-microsoft-skillopt-toi-uu-agent-skill",
     "tao-slide-nghien-cuu-powerpoint-va-truc-quan-khoa-hoc-voi-ai-agent",
     "agency-agents-283-chuyen-gia-ai-va-bao-mat-chuoi-cung-ung-omni-line",
+    "5-cong-cu-nang-cap-ai-assistant-humanizer-context-mode-x-content",
+    "humanizer-khu-mui-van-ai-cho-blog-va-tai-lieu-ky-thuat",
+    "context-mode-va-progressive-disclosure-giam-99-phan-tram-token-ai-agent",
+    "tu-dong-hoa-noi-dung-da-nen-tang-mo-hinh-aitoearn-voi-ai-agent",
+    "doc-va-trich-xuat-bai-dang-x-twitter-cho-ai-agent-khong-can-api-key",
+    "theo-doi-xu-huong-x-da-ngon-ngu-mo-hinh-muse-xkit-cho-ai-agent",
 )
 LINKED_SKILLS = {
     "ai-agents-architect",

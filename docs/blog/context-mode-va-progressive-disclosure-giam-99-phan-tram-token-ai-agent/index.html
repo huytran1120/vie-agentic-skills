@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Context Mode &amp; Progressive Disclosure: Giảm 99% Token Thừa — VAS</title>
+  <meta name="description" content="Giải mã kiến trúc Context Mode (sandbox cục bộ + SQLite FTS5) kết hợp Progressive Disclosure trên Vie Agentic Skill để giảm 99% dữ liệu rác tràn cửa sổ ngữ cảnh AI Agent.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/context-mode-va-progressive-disclosure-giam-99-phan-tram-token-ai-agent/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Context Mode &amp; Progressive Disclosure: Giảm 99% Token Thừa">
+  <meta property="og:description" content="Giải mã kiến trúc Context Mode (sandbox cục bộ + SQLite FTS5) kết hợp Progressive Disclosure trên Vie Agentic Skill để giảm 99% dữ liệu rác tràn cửa sổ ngữ cảnh AI Agent.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/context-mode-va-progressive-disclosure-giam-99-phan-tram-token-ai-agent/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/context-mode-sqlite-compression.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Context Mode &amp; Progressive Disclosure: Giảm 99% Token Thừa">
+  <meta name="twitter:description" content="Giải mã kiến trúc Context Mode (sandbox cục bộ + SQLite FTS5) kết hợp Progressive Disclosure trên Vie Agentic Skill để giảm 99% dữ liệu rác tràn cửa sổ ngữ cảnh AI Agent.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/context-mode-sqlite-compression.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Context Mode & Progressive Disclosure: Giảm 99% Token Thừa","description":"Giải mã kiến trúc Context Mode (sandbox cục bộ + SQLite FTS5) kết hợp Progressive Disclosure trên Vie Agentic Skill để giảm 99% dữ liệu rác tràn cửa sổ ngữ cảnh AI Agent.","url":"https://vie-agentic-skills.vercel.app/blog/context-mode-va-progressive-disclosure-giam-99-phan-tram-token-ai-agent/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/context-mode-va-progressive-disclosure-giam-99-phan-tram-token-ai-agent/","inLanguage":["vi","en"],"datePublished":"2026-12-18","dateModified":"2026-12-18","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/context-mode-sqlite-compression.jpg"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.783</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,783</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
+  data-page-titles='{"vi":"Context Mode & Progressive Disclosure: Giảm 99% Token Thừa — VAS","en":"Context Mode & Progressive Disclosure: Cut AI Agent Context Bloat by 99% — VAS"}'
+  data-page-descriptions='{"vi":"Giải mã kiến trúc Context Mode (sandbox cục bộ + SQLite FTS5) kết hợp Progressive Disclosure trên Vie Agentic Skill để giảm 99% dữ liệu rác tràn cửa sổ ngữ cảnh AI Agent.","en":"How local sandbox execution, SQLite FTS5 indexing (Context Mode pattern), and VAS Progressive Disclosure keep coding agent context windows lean and cut wasted tokens by 99%."}'>
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Kỹ thuật Ngữ cảnh &amp; Tối ưu Token</span><span data-language="en" hidden>Context Engineering &amp; Token Efficiency</span></p>
+    <h1><span data-language="vi">Context Mode &amp; Progressive Disclosure: Cách nén đầu ra cục bộ giảm 99% dữ liệu tràn ngữ cảnh AI Coding Agent</span><span data-language="en" hidden>Context Mode &amp; Progressive Disclosure: Cutting AI Coding Agent Context Bloat by 99% with Local Indexing</span></h1>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-18">2026-12-18</time></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/context-mode-sqlite-compression.jpg" alt="Minh họa cơ chế lọc dữ liệu Context Mode qua chỉ mục SQLite FTS5 giúp giữ cửa sổ ngữ cảnh AI Agent siêu gọn" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
+
+      <p class="guide-lead" data-language="vi">Khi một AI Coding Agent chạy test, đọc log build hay tải trang tài liệu, hàng trăm kilobyte văn bản thô bị đổ thẳng vào cửa sổ ngữ cảnh. Hệ quả là <strong>hao token cực nhanh</strong>, <strong>agent quên yêu cầu ban đầu</strong> và chất lượng sinh code tụt dốc chỉ sau 15 phút làm việc. Mô hình <strong>Context Mode</strong> (chạy lệnh trong sandbox cục bộ + lập chỉ mục SQLite FTS5 tại máy) kết hợp nguyên tắc <strong>Progressive Disclosure</strong> của <a href="https://github.com/huytran1120/vie-agentic-skills">Vie Agentic Skill (VAS)</a> giải quyết tận gốc bài toán này.</p>
+      <p class="guide-lead" data-language="en" hidden>Every time a coding agent runs a test suite, inspects build logs, or fetches documentation, hundreds of kilobytes of raw output flood the prompt window. Costs spike, instructions fade, and code quality degrades within minutes. Pairing the <strong>Context Mode</strong> pattern (local sandbox execution + on-device SQLite FTS5 indexing) with <strong>Progressive Disclosure</strong> in <a href="https://github.com/huytran1120/vie-agentic-skills">Vie Agentic Skill (VAS)</a> keeps context lean from start to finish.</p>
+
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#tai-sao-context-bi-nhiem-ban"><span data-language="vi">1. Tại sao cửa sổ ngữ cảnh lớn vẫn "thua" log rác?</span><span data-language="en" hidden>1. Why Even Huge Context Windows Degrade Under Raw Tool Logs</span></a></li>
+          <li><a href="#co-che-context-mode"><span data-language="vi">2. Kiến trúc 3 lớp của mô hình Context Mode (Zero Telemetry, Offline)</span><span data-language="en" hidden>2. Three-Layer Architecture of the Context Mode Pattern (Offline, Zero Telemetry)</span></a></li>
+          <li><a href="#progressive-disclosure-vas"><span data-language="vi">3. Kết hợp Progressive Disclosure trong kho 5.783 skill của VAS</span><span data-language="en" hidden>3. Combining Local Indexing with VAS Progressive Disclosure Across 5,783 Skills</span></a></li>
+          <li><a href="#cai-dat-vas"><span data-language="vi">4. Bộ skill kiến trúc ngữ cảnh nên cài từ VAS</span><span data-language="en" hidden>4. Recommended Context-Architecture Skills on VAS</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="tai-sao-context-bi-nhiem-ban"><span data-language="vi">1. Tại sao cửa sổ ngữ cảnh lớn vẫn "thua" log rác?</span><span data-language="en" hidden>1. Why Even Huge Context Windows Degrade Under Raw Tool Logs</span></h2>
+      <div data-language="vi">
+        <p>Dù mô hình hỗ trợ 200K–1M token, hiện tượng <em>context rot</em> (mục ngữ cảnh) vẫn xảy ra ngay khi 80% cửa sổ bị chiếm bởi stack trace lặp lại, JSON dài hàng nghìn dòng hoặc file lock. Agent mất khả năng chú ý vào ràng buộc nghiệp vụ quan trọng và bắt đầu tự sửa vòng lặp sai chỗ.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Even with 200K–1M token windows, <em>context rot</em> kicks in as soon as 80% of the prompt is filled with repetitive test logs, giant JSON payloads, or lockfile diffs. Attention dilutes, architectural constraints get forgotten, and the agent enters futile fix loops.</p>
+      </div>
+
+      <h2 id="co-che-context-mode"><span data-language="vi">2. Kiến trúc 3 lớp của mô hình Context Mode (Zero Telemetry, Offline)</span><span data-language="en" hidden>2. Three-Layer Architecture of the Context Mode Pattern (Offline, Zero Telemetry)</span></h2>
+      <div data-language="vi">
+        <ul>
+          <li><strong>Sandbox cục bộ tại máy:</strong> Mọi lệnh đọc log, quét file lớn hoặc parse dữ liệu chạy trong tiến trình cục bộ tách biệt, không bơm toàn bộ stdout về LLM.</li>
+          <li><strong>Chỉ mục SQLite FTS5 theo từng dự án:</strong> Toàn bộ đầu ra đầy đủ được lưu thành bảng tìm kiếm toàn văn (<code>context.db</code>) ngay trên ổ cứng máy người dùng — không gửi telemetry ra ngoài, chạy hoàn toàn offline.</li>
+          <li><strong>Trả về đúng đoạn trích cần thiết:</strong> Agent chỉ truy vấn FTS5 lấy vài chục dòng khớp lỗi hoặc tóm tắt cấu trúc, giúp <strong>giảm tới 99% số byte đi vào cửa sổ ngữ cảnh</strong>.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <ul>
+          <li><strong>Local sandbox execution:</strong> Heavy shell commands, file parses, and page fetches execute in an isolated local process rather than dumping raw stdout into the conversation.</li>
+          <li><strong>Per-project SQLite FTS5 index:</strong> Complete outputs are stored locally in a fast full-text database (<code>context.db</code>) on disk—fully offline with zero telemetry.</li>
+          <li><strong>Targeted retrieval only:</strong> The agent queries FTS5 for the exact matching error lines or summary slices, cutting context bytes by up to <strong>99%</strong>.</li>
+        </ul>
+      </div>
+
+      <h2 id="progressive-disclosure-vas"><span data-language="vi">3. Kết hợp Progressive Disclosure trong kho 5.783 skill của VAS</span><span data-language="en" hidden>3. Combining Local Indexing with VAS Progressive Disclosure Across 5,783 Skills</span></h2>
+      <div data-language="vi">
+        <p>Context Mode giải quyết <strong>đầu ra công cụ (tool output)</strong>, còn kiến trúc <strong>Progressive Disclosure</strong> của <a href="https://github.com/huytran1120/vie-agentic-skills">Vie Agentic Skill (VAS)</a> giải quyết <strong>đầu vào tri thức (skill instructions)</strong>:</p>
+        <ul>
+          <li>Không bao giờ nhồi toàn bộ hàng nghìn skill vào system prompt: chỉ dùng <code>./vas install &lt;skill&gt; --mode link</code> gắn đúng 3–6 kỹ năng cần cho sprint.</li>
+          <li>AI Agent chỉ đọc phần frontmatter YAML ngắn (<code>name</code>, <code>description</code>) khi khởi động và chỉ mở toàn văn <code>SKILL.md</code> khi tác vụ thực sự khớp.</li>
+          <li>Kết hợp <a data-catalog-skill="egm-review" href="../../?lang=vi&amp;skill=egm-review&amp;agent=antigravity">egm-review</a> (review bằng subagent ngữ cảnh trắng) và <a data-catalog-skill="ai-agents-architect" href="../../?lang=vi&amp;skill=ai-agents-architect&amp;agent=antigravity">ai-agents-architect</a> để tách phiên thực thi dài thành các bước gọn, có điểm kiểm chứng rõ ràng.</li>
+        </ul>
+        <p>Đọc thêm trong chuỗi bài: <a href="../5-cong-cu-nang-cap-ai-assistant-humanizer-context-mode-x-content/" data-guide-link data-clean-guide-link>5 nhóm công cụ nâng cấp AI Assistant 2026</a> · <a href="../google-elephant-goldfish-model-va-microsoft-skillopt-toi-uu-agent-skill/" data-guide-link data-clean-guide-link>Google EGM &amp; Microsoft SkillOpt</a>.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Context Mode tames <strong>tool output bloat</strong>, while <strong>Progressive Disclosure</strong> in <a href="https://github.com/huytran1120/vie-agentic-skills">Vie Agentic Skill (VAS)</a> tames <strong>instruction bloat</strong>:</p>
+        <ul>
+          <li>Never dump thousands of playbooks into your system prompt: symlink only the 3–6 skills needed for the active sprint via <code>./vas install</code>.</li>
+          <li>Your agent scans tiny YAML frontmatter (<code>name</code>, <code>description</code>) at startup and reads full <code>SKILL.md</code> runbooks strictly on demand.</li>
+          <li>Pair <a data-catalog-skill="egm-review" href="../../?lang=en&amp;skill=egm-review&amp;agent=antigravity">egm-review</a> (fresh-context review) with <a data-catalog-skill="ai-agents-architect" href="../../?lang=en&amp;skill=ai-agents-architect&amp;agent=antigravity">ai-agents-architect</a> to keep long coding sessions modular and deterministic.</li>
+        </ul>
+        <p>Related guides: <a href="../5-cong-cu-nang-cap-ai-assistant-humanizer-context-mode-x-content/" data-guide-link data-clean-guide-link>5 High-Impact Upgrades for Your AI Assistant</a> · <a href="../google-elephant-goldfish-model-va-microsoft-skillopt-toi-uu-agent-skill/" data-guide-link data-clean-guide-link>Google EGM &amp; Microsoft SkillOpt</a>.</p>
+      </div>
+
+      <h2 id="cai-dat-vas"><span data-language="vi">4. Bộ skill kiến trúc ngữ cảnh nên cài từ VAS</span><span data-language="en" hidden>4. Recommended Context-Architecture Skills on VAS</span></h2>
+      <pre><code class="language-bash">./vas install ai-agents-architect egm-review skillshare superpowers \
+  --target antigravity --mode link --dest "/path/to/project/.agents/skills"</code></pre>
+      <div data-language="vi">
+        <blockquote><em>"Dùng <a data-catalog-skill="ai-agents-architect" href="../../?lang=vi&amp;skill=ai-agents-architect&amp;agent=antigravity">ai-agents-architect</a> thiết kế lớp lọc log cục bộ bằng SQLite FTS5 cho quy trình test của dự án này để mỗi lần chạy test chỉ trả về tối đa 30 dòng bằng chứng lỗi vào ngữ cảnh agent."</em></blockquote>
+      </div>
+      <div data-language="en" hidden>
+        <blockquote><em>"Use <a data-catalog-skill="ai-agents-architect" href="../../?lang=en&amp;skill=ai-agents-architect&amp;agent=antigravity">ai-agents-architect</a> to design a local SQLite FTS5 log indexer for our test runner so each run returns at most 30 high-signal failure lines to the agent context."</em></blockquote>
+      </div>
+    </article>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body>
+</html>
