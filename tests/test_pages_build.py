@@ -759,7 +759,7 @@ class PagesBuildTests(unittest.TestCase):
         self.assertIn('href="../../../skill/', en_manim)
         self.assertIn('<html lang="en"', en_manim)
         self.assertIn('data-default-lang="en"', en_manim)
-        self.assertIn("<title>3Blue1Brown (3b1b) Style Video Explainer with Manim — VAS</title>", en_manim)
+        self.assertIn("<title>3Blue1Brown (3b1b) Style Math Videos with Manim &amp; Python — VAS</title>", en_manim)
         self.assertIn('rel="canonical" href="https://vie-agentic-skills.vercel.app/en/blog/tao-video-khoa-hoc-manim-3b1b/"', en_manim)
         self.assertIn('hreflang="vi" href="https://vie-agentic-skills.vercel.app/blog/tao-video-khoa-hoc-manim-3b1b/"', en_manim)
         self.assertIn('"inLanguage": "en"', en_manim)

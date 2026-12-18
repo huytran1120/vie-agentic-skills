@@ -1374,6 +1374,56 @@ SKILL_DEEP_GUIDES = {
             ("How do I install safe-package-add without NPX?", "Run ./vas install safe-package-add --target <agent> --mode link via the Python 3 VAS CLI."),
         ),
     },
+    "reanimate": {
+        "title_en": "Reanimate Skill: Reverse-Engineer & Clone Web/Video Animations — VAS",
+        "h1_en": "Reanimate Skill: Frame-by-Frame Animation Cloning for AI Coding Agents",
+        "desc_en": "Install the reanimate SKILL.md (MIT) for Claude Code, Codex, Cursor, and Antigravity without NPX. Capture live URLs, videos, GIFs, or WebGL scenes, extract easing curves, and rebuild motion with side-by-side verification.",
+        "what_it_changes": (
+            "<p>The <strong>reanimate</strong> skill (MIT) gives coding agents a rigorous frame-by-frame motion reverse-engineering workflow instead of guessing CSS keyframes. The agent captures a reference URL, video, GIF, or Three.js/WebGL scene, measures timing and easing curves, rebuilds the animation in your target stack, and verifies visual fidelity side by side.</p>"
+            "<ul>"
+            "<li><strong>Evidence-backed timing:</strong> Extracts real keyframes, spring curves, and choreography offsets directly from captured frames.</li>"
+            "<li><strong>Built-in side-by-side QA:</strong> Compares rebuilt frames against the reference capture so subtle timing drift is caught automatically.</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use the reanimate skill to capture this reference animation URL frame by frame, extract its timing and easing curves, rebuild it in React/CSS, and verify the rendered frames side by side.",
+        ),
+        "related_skills": (
+            ("motion-prompt", "motion-prompt (192 Canvas 2D motion effect prompts)"),
+            ("remotion-create", "remotion-create (programmatic React video creation)"),
+            ("animate", "animate (purposeful web UI motion and transitions)"),
+        ),
+        "related_blog": ("quy-trinh-motion-graphics-va-blender-5-bang-ai-agent", "Motion Graphics & Animation Workflow with AI Agents"),
+        "faqs": (
+            ("What does the reanimate skill do?", "It captures live web pages, videos, GIFs, or WebGL scenes frame by frame, extracts exact timing and easing curves, rebuilds the motion in code, and verifies fidelity side by side."),
+            ("How do I install reanimate without NPX?", "Run ./vas install reanimate --target <agent> --mode link via the Python 3 VAS CLI, or use Copy Agent Prompt on VAS for zero-clone SHA-256 verified setup."),
+        ),
+    },
+    "manimce-best-practices": {
+        "title_en": "ManimCE Best Practices Skill: 3Blue1Brown (3b1b) Style Python Videos — VAS",
+        "h1_en": "ManimCE Best Practices Skill: Build 3Blue1Brown (3b1b) Style Math Animations",
+        "desc_en": "Install manimce-best-practices SKILL.md without NPX for Claude Code, Codex, Cursor, and Antigravity. Write clean Manim Community Edition Python scenes with VGroup layout, TransformMatchingTex, and 3b1b pacing.",
+        "what_it_changes": (
+            "<p><strong>manimce-best-practices</strong> equips AI coding agents with production rules for <strong>Manim Community Edition (ManimCE)</strong> so generated Python scenes look like crisp 3Blue1Brown (3b1b) style math explainers instead of overlapping text and broken coordinates.</p>"
+            "<ul>"
+            "<li><strong>Clean relative layout:</strong> Enforces <code>VGroup</code>, <code>next_to()</code>, <code>arrange()</code>, and safe viewport margins instead of fragile hardcoded coordinates.</li>"
+            "<li><strong>Smooth equation morphing:</strong> Uses <code>TransformMatchingTex</code> and structured pacing so every visual transition tracks the mathematical argument.</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use manimce-best-practices to write a clean 3Blue1Brown-style ManimCE Python scene animating why the sum of the first n odd numbers equals n², using VGroup layout and smooth transitions.",
+        ),
+        "related_skills": (
+            ("manim-composer", "manim-composer (scene-by-scene Manim storyboard planner)"),
+            ("research-explainer", "research-explainer (data-traceable scientific explainer pipeline)"),
+            ("manimgl-best-practices", "manimgl-best-practices (ManimGL edition rules)"),
+        ),
+        "related_blog": ("tao-video-khoa-hoc-manim-3b1b", "3Blue1Brown (3b1b) Style Math Videos with Manim & Python"),
+        "faqs": (
+            ("Should I use ManimCE or ManimGL for 3b1b style videos?", "Start new Python math video projects with Manim Community Edition (manimce-best-practices); use ManimGL only when reproducing older 3Blue1Brown repositories that require manimlib."),
+            ("How do I install manimce-best-practices without NPX?", "Run ./vas install manimce-best-practices --target <agent> --mode link using the Python 3 VAS CLI, or copy the Agent Prompt on VAS."),
+        ),
+    },
 }
 
 
