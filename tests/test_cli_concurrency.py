@@ -45,6 +45,9 @@ class CliConcurrencyTests(unittest.TestCase):
         self.catalog = self.root / "catalog"
         self.catalog.mkdir()
         shutil.copy2(ROOT / "vas.py", self.catalog / "vas.py")
+        shutil.copytree(ROOT / "vas_core", self.catalog / "vas_core")
+        (self.catalog / "scripts").mkdir()
+        shutil.copy2(ROOT / "scripts/skill_reviews.py", self.catalog / "scripts")
         skills = []
         for skill_id in ("pdf", "docx", "xlsx"):
             source = self.catalog / "skills" / skill_id

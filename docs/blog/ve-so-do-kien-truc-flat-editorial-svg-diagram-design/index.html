@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Vẽ sơ đồ kiến trúc Flat Editorial SVG với diagram-design: Tuyên ngôn No Mermaid Slop — VAS</title>
-  <meta name="description" content="Hướng dẫn sử dụng skill diagram-design (79.300 sao GitHub của Cathryn Lavery): tạo 54 loại sơ đồ kiến trúc phẳng chuẩn báo chí SVG thay thế Mermaid xơ cứng.">
+  <title>Sơ đồ kiến trúc SVG với Diagram Design</title>
+  <meta name="description" content="Dùng diagram-design để vẽ sơ đồ kiến trúc SVG theo phong cách báo chí. Tìm hiểu cách chọn bố cục và làm rõ luồng dữ liệu giữa các thành phần.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f3efea">
   <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/ve-so-do-kien-truc-flat-editorial-svg-diagram-design/">
@@ -15,17 +15,17 @@
   <link rel="stylesheet" href="../blog.css">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Vie Agentic Skill">
-  <meta property="og:title" content="Vẽ sơ đồ kiến trúc Flat Editorial SVG với diagram-design: Tuyên ngôn No Mermaid Slop">
-  <meta property="og:description" content="Hướng dẫn sử dụng skill diagram-design (79.300 sao GitHub của Cathryn Lavery): tạo 54 loại sơ đồ kiến trúc phẳng chuẩn báo chí SVG thay thế Mermaid xơ cứng.">
+  <meta property="og:title" content="Sơ đồ kiến trúc SVG với Diagram Design">
+  <meta property="og:description" content="Dùng diagram-design để vẽ sơ đồ kiến trúc SVG theo phong cách báo chí. Tìm hiểu cách chọn bố cục và làm rõ luồng dữ liệu giữa các thành phần.">
   <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/ve-so-do-kien-truc-flat-editorial-svg-diagram-design/">
-  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/demos/diagram-design.png">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/ve-so-do-kien-truc-flat-editorial-svg-diagram-design-vas.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Vẽ sơ đồ kiến trúc Flat Editorial SVG với diagram-design: Tuyên ngôn No Mermaid Slop">
-  <meta name="twitter:description" content="Hướng dẫn sử dụng skill diagram-design (79.300 sao GitHub của Cathryn Lavery): tạo 54 loại sơ đồ kiến trúc phẳng chuẩn báo chí SVG thay thế Mermaid xơ cứng.">
-  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/demos/diagram-design.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Vẽ sơ đồ kiến trúc Flat Editorial SVG với diagram-design: Tuyên ngôn No Mermaid Slop", "description": "Hướng dẫn sử dụng skill diagram-design (79.300 sao GitHub của Cathryn Lavery): tạo 54 loại sơ đồ kiến trúc phẳng chuẩn báo chí SVG thay thế Mermaid xơ cứng.", "url": "https://vie-agentic-skills.vercel.app/blog/ve-so-do-kien-truc-flat-editorial-svg-diagram-design/", "mainEntityOfPage": "https://vie-agentic-skills.vercel.app/blog/ve-so-do-kien-truc-flat-editorial-svg-diagram-design/", "inLanguage": ["vi", "en"], "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Person", "name": "Huy Tran", "url": "https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"}, "publisher": {"@type": "Organization", "name": "Vie Agentic Skill", "url": "https://vie-agentic-skills.vercel.app/"}, "image": "https://vie-agentic-skills.vercel.app/assets/demos/diagram-design.png"}</script>
+  <meta name="twitter:title" content="Sơ đồ kiến trúc SVG với Diagram Design">
+  <meta name="twitter:description" content="Dùng diagram-design để vẽ sơ đồ kiến trúc SVG theo phong cách báo chí. Tìm hiểu cách chọn bố cục và làm rõ luồng dữ liệu giữa các thành phần.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/ve-so-do-kien-truc-flat-editorial-svg-diagram-design-vas.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Sơ đồ kiến trúc SVG với Diagram Design","description":"Dùng diagram-design để vẽ sơ đồ kiến trúc SVG theo phong cách báo chí. Tìm hiểu cách chọn bố cục và làm rõ luồng dữ liệu giữa các thành phần.","url":"https://vie-agentic-skills.vercel.app/blog/ve-so-do-kien-truc-flat-editorial-svg-diagram-design/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/ve-so-do-kien-truc-flat-editorial-svg-diagram-design/","inLanguage":["vi","en"],"datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/ve-so-do-kien-truc-flat-editorial-svg-diagram-design-vas.jpg"}</script>
   <script src="../blog.js" defer></script>
 </head>
 <body>
@@ -41,7 +41,7 @@
     <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
   </div>
 </div></header>
-<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1" data-page-titles='{"vi":"Vẽ sơ đồ kiến trúc Flat Editorial SVG với diagram-design: Tuyên ngôn No Mermaid Slop — VAS","en":"Flat Editorial SVG Architecture Diagrams with diagram-design: No Mermaid Slop — VAS"}' data-page-descriptions='{"vi":"Hướng dẫn sử dụng skill diagram-design (79.300 sao GitHub của Cathryn Lavery): tạo 54 loại sơ đồ kiến trúc phẳng chuẩn báo chí SVG thay thế Mermaid xơ cứng.","en":"Guide to Cathryn Lavery&#39;s 79.3k-star diagram-design skill: producing 54 publication-grade Flat Editorial SVG diagram types replacing rigid Mermaid cliches."}'>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1" data-page-titles="{&quot;vi&quot;: &quot;Sơ đồ kiến trúc SVG với Diagram Design&quot;, &quot;en&quot;: &quot;Draw SVG Architecture Diagrams with Diagram Design&quot;}" data-page-descriptions="{&quot;vi&quot;: &quot;Dùng diagram-design để vẽ sơ đồ kiến trúc SVG theo phong cách báo chí. Tìm hiểu cách chọn bố cục và làm rõ luồng dữ liệu giữa các thành phần.&quot;, &quot;en&quot;: &quot;Create editorial SVG architecture diagrams with diagram-design. Choose a layout, organize components and illustrate data flow between services.&quot;}">
   <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
   <header class="guide-heading">
     <p class="guide-eyebrow"><span data-language="vi">Kiến trúc phần mềm &amp; Sơ đồ</span><span data-language="en" hidden>Software Architecture &amp; Diagrams</span></p>
@@ -50,7 +50,7 @@
   </header>
   <div class="guide-layout">
     <article class="guide-prose">
-      <figure class="guide-cover"><img src="../../assets/demos/diagram-design.png" alt="Sơ đồ kiến trúc phẳng Flat Editorial SVG với hệ thống phân cấp khối và chú thích kỹ thuật rõ nét" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
+      <figure class="guide-cover"><img src="../../assets/blog/ve-so-do-kien-truc-flat-editorial-svg-diagram-design-vas.jpg" alt="Sơ đồ kiến trúc phẳng Flat Editorial SVG với hệ thống phân cấp khối và chú thích kỹ thuật rõ nét" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
       <p class="guide-lead" data-language="vi">Trong nhiều năm qua, sơ đồ dạng Mermaid là lựa chọn mặc định khi lập trình viên cần vẽ kiến trúc hệ thống bằng Markdown. Tuy nhiên, Mermaid ngày càng bộc lộ sự xơ cứng: màu sắc hộp khối hỗn loạn, đường kẻ đan chéo rối mắt, đổ bóng rẻ tiền và phông chữ monospace thô cứng — thường bị gọi là <strong>Mermaid Slop</strong>. Dự án <a data-catalog-skill="diagram-design" href="../../?lang=vi&amp;skill=diagram-design&amp;agent=codex">diagram-design</a> của Cathryn Lavery (đạt kỷ lục hơn <strong>79.300 sao trên GitHub</strong>) đưa ra tuyên ngôn đanh thép: <em>"No shadows, No Mermaid slop"</em>. Skill này hướng dẫn AI sinh ra các sơ đồ độc lập định dạng <strong>HTML + SVG phẳng chuẩn tạp chí</strong> với độ nét vô cực, bao phủ tới 54 loại sơ đồ khác nhau.</p>
       <p class="guide-lead" data-language="en" hidden>For years, Mermaid has been the default for rendering architecture diagrams from Markdown. Yet Mermaid diagrams suffer from predictable fatigue: harsh pastel boxes, tangled criss-crossing connectors, muddy box-shadows, and clunky monospace labels — increasingly labeled as <strong>Mermaid Slop</strong>. Cathryn Lavery's <a data-catalog-skill="diagram-design" href="../../?lang=en&amp;skill=diagram-design&amp;agent=codex">diagram-design</a> (boasting over <strong>79,300 GitHub stars</strong>) takes a decisive stance: <em>"No shadows, No Mermaid slop"</em>. This skill instructs coding agents to output standalone, infinite-resolution <strong>Flat Editorial HTML/SVG graphics</strong> spanning 54 architectural topologies.</p>
 

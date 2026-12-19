@@ -4,7 +4,7 @@ Vie Agentic Skill (VAS) - CLI & Antigravity Installer
 Author: Huy Tran (https://github.com/huytran1120)
 License: MIT
 
-Zero-dependency tool to search, inspect, install, and manage 2,951+ agentic skills
+Zero-dependency tool to search, inspect, install, and manage agentic skills
 specifically designed for Google Antigravity and AI coding agents. No npm/npx required.
 """
 
@@ -12,49 +12,21 @@ import sys
 import os
 import json
 import shutil
-import argparse
-import re
-import stat
-import tempfile
-import errno
-import time
-from contextlib import contextmanager
 from pathlib import Path
 
-# ANSI colors
-class Colors:
-    HEADER = '\033[95m'
-    BLUE = '\033[94m'
-    CYAN = '\033[96m'
-    GREEN = '\033[92m'
-    YELLOW = '\033[93m'
-    RED = '\033[91m'
-    BOLD = '\033[1m'
-    DIM = '\033[2m'
-    RESET = '\033[0m'
-
-    @classmethod
-    def disable(cls):
-        cls.HEADER = ''
-        cls.BLUE = ''
-        cls.CYAN = ''
-        cls.GREEN = ''
-        cls.YELLOW = ''
-        cls.RED = ''
-        cls.BOLD = ''
-        cls.DIM = ''
-        cls.RESET = ''
-
-if not sys.stdout.isatty():
-    Colors.disable()
+from vas_core.arguments import build_parser
+from vas_core.metadata import parse_skill, quoted_description
+from vas_core.display import Colors, cmd_antigravity_guide
+from vas_core.transactions import (
+    LOCK_NAME, MANIFEST_NAME, check_manifest_file, destination_lock, load_manifest,
+    manifest_target, remove_installation, save_manifest, target_owners,
+    temporary_slot, validate_manifest, validate_target_name,
+)
 
 # Base directories
 REPO_ROOT = Path(__file__).resolve().parent
 SKILLS_DIR = REPO_ROOT / "skills"
 INDEX_FILE = REPO_ROOT / "skills_index.json"
-MANIFEST_NAME = ".vas-manifest.json"
-LOCK_NAME = ".vas.lock"
-
 HOME = Path.home()
 
 # Multi-Agent target configurations: (workspace_relative_dir, global_home_dir, human_label)
@@ -196,57 +168,9 @@ def scan_skills_locally():
             )
             skills.append(metadata)
 
+    from scripts.skill_reviews import apply_reviews
+    apply_reviews(REPO_ROOT, skills)
     return skills
-
-
-def quoted_description(lines, start, value):
-    """Read a YAML flow-quoted description without adding a YAML dependency."""
-    quote, raw, index = value[0], [], start
-    line, position = value[1:], 0
-    while True:
-        join_next = False
-        while position < len(line):
-            char = line[position]
-            if char == quote:
-                if quote == "'" and line[position:position + 2] == "''":
-                    raw.append("''")
-                    position += 2
-                    continue
-                text = re.sub(r"[ \t]*\n(?:[ \t]*\n)*[ \t]*",
-                              lambda match: " " if match[0].count("\n") == 1 else "\n" * (match[0].count("\n") - 1),
-                              "".join(raw))
-                if quote == "'":
-                    return text.replace("''", "'").strip(), index
-                escapes = {"0": "\0", "a": "\a", "b": "\b", "t": "\t", "n": "\n", "v": "\v",
-                           "f": "\f", "r": "\r", "e": "\x1b", " ": " ", '"': '"', "/": "/",
-                           "\\": "\\", "N": "\x85", "_": "\xa0", "L": "\u2028", "P": "\u2029"}
-
-                def unescape(match):
-                    code = match[0][1:]
-                    if code[0] in "xuU":
-                        return chr(int(code[1:], 16))
-                    if code not in escapes:
-                        raise ValueError(f"Invalid quoted description escape: {match[0]}")
-                    return escapes[code]
-
-                return re.sub(r'\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}|.)',
-                              unescape, text).strip(), index
-            if quote == '"' and char == "\\":
-                if position + 1 == len(line):
-                    join_next = True
-                    position += 1
-                else:
-                    raw.append(line[position:position + 2])
-                    position += 2
-            else:
-                raw.append(char)
-                position += 1
-        index += 1
-        if index >= len(lines) or (lines[index] and not lines[index][0].isspace() and not lines[index].startswith(quote)):
-            raise ValueError("Unterminated quoted description")
-        if not join_next:
-            raw.append("\n")
-        line, position = lines[index].strip(), 0
 
 
 def extract_skill_metadata(skill_md_path, skill_id, catalog_by_key=None, overrides=None):
@@ -263,112 +187,7 @@ def extract_skill_metadata(skill_md_path, skill_id, catalog_by_key=None, overrid
             if s.get("path"):
                 catalog_by_key[s["path"]] = s
 
-    base_id = skill_id.split("/")[-1]
-    source_meta = catalog_by_key.get(skill_id) or catalog_by_key.get(base_id) or {}
-    rel_path = str(skill_md_path.parent.relative_to(REPO_ROOT))
-
-    name = skill_id
-    description = source_meta.get("description", "")
-    category = "general"
-    tags = list(source_meta.get("tags", []))
-    risk = source_meta.get("risk", "safe")
-    canonical_id = source_meta.get("canonical_id", base_id)
-    provenance_fields = (
-        "source", "source_repo", "author", "license", "license_source",
-        "source_revision", "source_path",
-    )
-    provenance = {
-        key: source_meta[key]
-        for key in provenance_fields
-        if isinstance(source_meta.get(key), str) and source_meta[key]
-    }
-
-    fm_cat = None
-    try:
-        with open(skill_md_path, "r", encoding="utf-8", errors="ignore") as f:
-            content = f.read(8192)
-
-        match = re.search(r"^---\s*\n(.*?)\n---", content, re.DOTALL)
-        if match:
-            fm_text = match.group(1)
-            lines = fm_text.splitlines()
-            i = 0
-            while i < len(lines):
-                line = lines[i]
-                stripped = line.strip()
-                if not stripped or stripped.startswith("#"):
-                    i += 1
-                    continue
-
-                if line.startswith("name:"):
-                    name = line.split(":", 1)[1].strip().strip('"\'')
-                elif line.startswith("category:"):
-                    fm_cat = line.split(":", 1)[1].strip().strip('"\'')
-                elif line.startswith("risk:"):
-                    risk = line.split(":", 1)[1].strip().strip('"\'')
-                elif line.partition(":")[0] in provenance_fields:
-                    key, _, value = line.partition(":")
-                    provenance[key] = value.strip().strip('"\'')
-                elif line.startswith("description:"):
-                    val = line.split(":", 1)[1].strip()
-                    if val in (">-", ">", "|", "|-") or not val:
-                        desc_lines = []
-                        i += 1
-                        while i < len(lines) and (lines[i].startswith("  ") or not lines[i].strip()):
-                            if lines[i].strip():
-                                desc_lines.append(lines[i].strip())
-                            i += 1
-                        description = " ".join(desc_lines)
-                        continue
-                    elif val.startswith(("'", '"')):
-                        parsed, last = quoted_description(lines, i, val)
-                        # Preserve existing single-line metadata while fixing flow folding.
-                        description = parsed if last > i else val.strip('"\'')
-                        i = last
-                    else:
-                        description = val.strip('"\'')
-                elif line.startswith("tags:"):
-                    val = line.split(":", 1)[1].strip()
-                    if val.startswith("[") and val.endswith("]"):
-                        tags = [t.strip().strip('"\'') for t in val[1:-1].split(",") if t.strip()]
-                    else:
-                        tag_lines = []
-                        i += 1
-                        while i < len(lines) and lines[i].startswith("  "):
-                            t_stripped = lines[i].strip()
-                            if t_stripped.startswith("- "):
-                                tag_lines.append(t_stripped[2:].strip().strip('"\''))
-                            i += 1
-                        tags = tag_lines
-                        continue
-                i += 1
-    except Exception:
-        pass
-
-    # Category hierarchy:
-    # 1. Maintainer override
-    # 2. Curated catalog.json
-    # 3. Explicit frontmatter (not default "general")
-    # 4. Fallback to "general"
-    final_cat = (
-        overrides.get(skill_id)
-        or overrides.get(base_id)
-        or (source_meta.get("category") if source_meta.get("category") else None)
-        or (fm_cat if fm_cat and fm_cat != "general" else None)
-        or "general"
-    )
-
-    return {
-        "id": skill_id,
-        "canonical_id": canonical_id,
-        "name": name or skill_id,
-        "path": rel_path,
-        "description": description or "No description available",
-        "category": final_cat,
-        "tags": tags,
-        "risk": risk,
-        **provenance,
-    }
+    return parse_skill(skill_md_path, skill_id, catalog_by_key, overrides, REPO_ROOT)
 
 
 def resolve_target_dirs(target_type, custom_path=None, is_global=False):
@@ -403,121 +222,6 @@ def resolve_target_dirs(target_type, custom_path=None, is_global=False):
 def resolve_target_dir(target_type, custom_path=None, is_global=False):
     """Determine the destination folder for skills."""
     return resolve_target_dirs(target_type, custom_path, is_global)[0]
-
-
-def validate_target_name(name):
-    """A receipt may address one immediate child, never a traversable path."""
-    if (not isinstance(name, str) or not name or name in (".", "..")
-            or name.rstrip(" .").casefold() in (MANIFEST_NAME, LOCK_NAME)
-            or "/" in name or "\\" in name or ":" in name
-            or any(ord(char) < 32 or ord(char) == 127 for char in name)):
-        raise ValueError(f"Invalid manifest target name: {name!r}")
-    return name
-
-
-def manifest_target(skill_id, entry):
-    return validate_target_name(entry["target_name"] if "target_name" in entry else skill_id.rsplit("/", 1)[-1])
-
-
-def validate_manifest(data):
-    if not isinstance(data, dict):
-        raise ValueError("Invalid VAS manifest: expected an object")
-    for skill_id, entry in data.items():
-        if not isinstance(skill_id, str) or not skill_id or not isinstance(entry, dict):
-            raise ValueError("Invalid VAS manifest entry")
-        manifest_target(skill_id, entry)
-        if entry.get("mode") not in ("link", "copy"):
-            raise ValueError(f"Invalid installation mode in manifest for {skill_id}")
-    return data
-
-
-def check_manifest_file(path):
-    try:
-        mode = path.lstat().st_mode
-    except FileNotFoundError:
-        return
-    if stat.S_ISLNK(mode) or not stat.S_ISREG(mode):
-        raise ValueError(f"Refusing non-regular or symlinked VAS manifest: {path}")
-
-
-def load_manifest(dest_dir):
-    """Invalid receipts fail closed instead of being mistaken for an empty ledger."""
-    manifest_file = dest_dir / MANIFEST_NAME
-    check_manifest_file(manifest_file)
-    try:
-        descriptor = os.open(manifest_file, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
-    except FileNotFoundError:
-        return {}
-    with os.fdopen(descriptor, "r", encoding="utf-8") as stream:
-        if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
-            raise ValueError(f"Refusing non-regular VAS manifest: {manifest_file}")
-        return validate_manifest(json.load(stream))
-
-
-def save_manifest(dest_dir, manifest_data):
-    """Replace a complete, flushed receipt without following the destination file."""
-    validate_manifest(manifest_data)
-    manifest_file = dest_dir / MANIFEST_NAME
-    check_manifest_file(manifest_file)
-    temporary = None
-    try:
-        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=dest_dir,
-                                         prefix=".vas-receipt-", suffix=".tmp", delete=False) as stream:
-            temporary = Path(stream.name)
-            json.dump(manifest_data, stream, indent=2, ensure_ascii=False)
-            stream.flush()
-            os.fsync(stream.fileno())
-        check_manifest_file(manifest_file)
-        os.replace(temporary, manifest_file)
-        temporary = None
-    finally:
-        if temporary is not None:
-            temporary.unlink(missing_ok=True)
-
-
-@contextmanager
-def destination_lock(dest_dir):
-    path = dest_dir / LOCK_NAME
-    if path.is_symlink() or (path.exists() and not path.is_file()):
-        raise ValueError(f"Refusing non-regular or symlinked VAS lock: {path}")
-    descriptor = os.open(path, os.O_RDWR | os.O_CREAT | getattr(os, "O_NOFOLLOW", 0), 0o600)
-    with os.fdopen(descriptor, "r+b", buffering=0) as stream:
-        if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
-            raise ValueError(f"Refusing non-regular VAS lock: {path}")
-        if os.name == "nt":
-            import msvcrt
-            stream.seek(0)
-            while True:
-                try:
-                    msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
-                    break
-                except OSError as error:
-                    if error.errno not in (errno.EACCES, errno.EAGAIN, errno.EDEADLK):
-                        raise
-                    time.sleep(0.05)
-        else:
-            import fcntl
-            fcntl.flock(stream.fileno(), fcntl.LOCK_EX)
-        yield
-
-
-def target_owners(manifest, target_name):
-    return [key for key, entry in manifest.items() if manifest_target(key, entry) == target_name]
-
-
-def temporary_slot(dest_dir, target_name, purpose):
-    """Reserve a unique sibling; never remove a guessed pre-existing temp path."""
-    slot = Path(tempfile.mkdtemp(prefix=f".{purpose}_{target_name}_", dir=dest_dir))
-    slot.rmdir()
-    return slot
-
-
-def remove_installation(path):
-    # The final child may be a skill symlink. Unlink it, never traverse its source.
-    if path.is_symlink() or path.is_file():
-        path.unlink()
-    elif path.exists():
-        shutil.rmtree(path)
 
 
 # CLI Subcommands
@@ -668,7 +372,10 @@ def cmd_show(args):
     print(f"{Colors.BOLD}Skill:{Colors.RESET}        {Colors.GREEN}{skill.get('id')}{Colors.RESET}")
     print(f"{Colors.BOLD}Name:{Colors.RESET}         {skill.get('name', 'N/A')}")
     print(f"{Colors.BOLD}Category:{Colors.RESET}     {Colors.YELLOW}{skill.get('category', 'N/A')}{Colors.RESET}")
-    print(f"{Colors.BOLD}Risk Level:{Colors.RESET}   {skill.get('risk', 'safe')}")
+    print(f"{Colors.BOLD}Risk Level:{Colors.RESET}   {skill.get('risk', 'unknown')} (metadata only)")
+    print(f"{Colors.BOLD}VAS review:{Colors.RESET}   {skill.get('review_status', 'unreviewed')}")
+    if skill.get("last_reviewed"):
+        print(f"Reviewed:     {skill['last_reviewed']} ({skill['reviewed_revision']})")
     print(f"{Colors.BOLD}Source:{Colors.RESET}       {skill.get('source_repo') or skill.get('source', 'personal/community')}")
     if skill.get("author"):
         print(f"{Colors.BOLD}Author:{Colors.RESET}       {skill['author']}")
@@ -803,6 +510,20 @@ def cmd_install(args):
     else:
         print(f"{Colors.RED}Error: Provide skill ID(s), --pack, --category, --tag, or --all.{Colors.RESET}")
         sys.exit(1)
+
+    # Warn once per selection, before modifying any target (including --target all).
+    scripted = []
+    for raw_id in targets_to_install:
+        sid = resolve_skill_id(raw_id, skills_by_id, aliases)
+        row = skills_by_id.get(sid, {})
+        if row.get("has_scripts") or (row and (SKILLS_DIR / sid / "scripts").is_dir()):
+            scripted.append(sid)
+    if scripted:
+        preview = ", ".join(scripted[:5])
+        if len(scripted) > 5:
+            preview += f" and {len(scripted) - 5} more"
+        print(f"Warning: scripts included in {preview}. Inspect code and permissions before use. "
+              "Installation does not execute these scripts.", file=sys.stderr)
 
     total_installed = 0
     total_failed = 0
@@ -1129,7 +850,7 @@ def cmd_sync(args):
     if min_file.parent.exists():
         summaries, metadata = [], {}
         for skill in scanned:
-            summary = {key: skill[key] for key in ("id", "name", "category", "tags")}
+            summary = {key: skill[key] for key in ("id", "name", "category", "tags", "risk", "has_scripts") if key in skill}
             text = skill["description"]
             summary["description"] = text if len(text) <= 72 else (text[:72].rsplit(" ", 1)[0] + "…")
             summaries.append(summary)
@@ -1188,148 +909,21 @@ def cmd_sync(args):
         print(f"{Colors.YELLOW}Warning: Could not update CATALOG.md: {e}{Colors.RESET}\n")
 
 
-def cmd_antigravity_guide(args):
-    """Print architectural guide on using VAS with all supported AI agents."""
-    print(f"""
-{Colors.HEADER}{Colors.BOLD}======================================================================
-  Vie Agentic Skill (VAS) - Universal Multi-Agent Guide
-======================================================================{Colors.RESET}
-
-{Colors.BOLD}1. Universal Agent Skills Architecture:{Colors.RESET}
-   VAS adheres to the Open Agent Skills specification (agentskills.io).
-   All playbooks (SKILL.md) are vendor-neutral and natively executable by:
-   - Google Antigravity (.agents/skills)
-   - Claude Code (.claude/skills)
-   - Cursor (.cursor/skills)
-   - Windsurf by Codeium (.windsurf/skills)
-   - OpenAI Codex / OpenCode (.codex/skills or .agents/skills)
-   - Cline / Roo Code (.cline/skills)
-   - GitHub Copilot CLI (.github/skills)
-
-{Colors.BOLD}2. Progressive Disclosure Across Agents:{Colors.RESET}
-   Agents only load the concise frontmatter summary at startup.
-   The full detailed playbook and scripts are loaded into memory ONLY
-   when you ask a relevant question, saving up to 99% of prompt tokens!
-
-{Colors.BOLD}3. Common Workflows (Zero NPX):{Colors.RESET}
-   - Search for a skill:
-     {Colors.CYAN}./vas search security{Colors.RESET}
-   - View details:
-     {Colors.CYAN}./vas show ui-ux-pro-max{Colors.RESET}
-   - Install for Google Antigravity (or universal standard):
-     {Colors.CYAN}./vas install ui-ux-pro-max --target antigravity --mode link{Colors.RESET}
-   - Install for OpenAI Codex:
-     {Colors.CYAN}./vas install ui-ux-pro-max --target codex --mode link{Colors.RESET}
-   - Install for Claude Code:
-     {Colors.CYAN}./vas install ui-ux-pro-max --target claude --mode link{Colors.RESET}
-   - Install for Cursor:
-     {Colors.CYAN}./vas install ui-ux-pro-max --target cursor --mode link{Colors.RESET}
-   - Install for Windsurf:
-     {Colors.CYAN}./vas install ui-ux-pro-max --target windsurf --mode link{Colors.RESET}
-   - Install for Cline:
-     {Colors.CYAN}./vas install ui-ux-pro-max --target cline --mode link{Colors.RESET}
-   - Install for OpenCode or Roo Code using the shared .agents/skills folder:
-     {Colors.CYAN}./vas install ui-ux-pro-max --target workspace --mode link{Colors.RESET}
-   - Install for GitHub Copilot CLI:
-     {Colors.CYAN}./vas install ui-ux-pro-max --target copilot --mode link{Colors.RESET}
-   - Install for ALL AI agents at once:
-     {Colors.CYAN}./vas install ui-ux-pro-max --target all{Colors.RESET}
-   - Check installed skills:
-     {Colors.CYAN}./vas status --target codex{Colors.RESET}
-
-{Colors.HEADER}======================================================================{Colors.RESET}
-""")
-
-
 def main():
-    TARGET_CHOICES = [
-        "workspace", "antigravity", "claude", "cursor",
-        "windsurf", "codex", "cline", "copilot", "gemini",
-        "global", "global-agents", "all"
-    ]
-
-    parser = argparse.ArgumentParser(
-        prog="vas",
-        description="Vie Agentic Skill (VAS) - Universal AI Agent Skills Manager (Zero NPX)"
-    )
-    subparsers = parser.add_subparsers(dest="command", help="Sub-commands")
-
-    # search
-    p_search = subparsers.add_parser("search", help="Search skills by keyword")
-    p_search.add_argument("query", help="Keyword to search for")
-    p_search.add_argument("--limit", type=int, default=20, help="Max results to display (default: 20)")
-    p_search.set_defaults(func=cmd_search)
-
-    # list
-    p_list = subparsers.add_parser("list", help="List skills with optional filters")
-    p_list.add_argument("--category", "-c", help="Filter by category")
-    p_list.add_argument("--tag", "-t", help="Filter by tag")
-    p_list.add_argument("--limit", "-l", type=int, default=50, help="Max skills to show (default: 50)")
-    p_list.set_defaults(func=cmd_list)
-
-    # show / info
-    p_show = subparsers.add_parser("show", aliases=["info"], help="Display skill details and preview")
-    p_show.add_argument("skill_id", help="Exact skill ID")
-    p_show.set_defaults(func=cmd_show)
-
-    # categories
-    p_cats = subparsers.add_parser("categories", help="List all skill categories")
-    p_cats.set_defaults(func=cmd_categories)
-
-    # tags
-    p_tags = subparsers.add_parser("tags", help="List popular skill tags")
-    p_tags.add_argument("--limit", type=int, default=50, help="Max tags to display")
-    p_tags.set_defaults(func=cmd_tags)
-
-    # install
-    p_packs = subparsers.add_parser("packs", help="List starter packs for install --pack")
-    p_packs.add_argument("--lang", choices=("en", "vi"), default="en")
-    p_packs.set_defaults(func=cmd_packs)
-
-    p_install = subparsers.add_parser("install", help="Install skills for AI agents (Antigravity, Claude, Cursor, Codex, Windsurf, Cline, Copilot)")
-    p_install.add_argument("skill_ids", nargs="*", help="Skill ID(s) to install")
-    p_install.add_argument("--target", choices=TARGET_CHOICES, default="workspace",
-                           help="Target AI agent: workspace, antigravity, claude, cursor, windsurf, codex, cline, copilot, all (default: workspace -> .agents/skills)")
-    p_install.add_argument("--mode", choices=["copy", "link"], default="link",
-                           help="Installation mode: link (symlink, zero disk space, auto updates) or copy (default: link)")
-    p_install.add_argument("--global", dest="is_global", action="store_true",
-                           help="Install globally in user's home directory for the selected target")
-    p_install.add_argument("--dest", help="Custom destination directory")
-    p_install.add_argument("--pack", help="Install a curated starter pack, e.g. frontend-ui")
-    p_install.add_argument("--category", "-c", help="Install all skills in this category")
-    p_install.add_argument("--tag", "-t", help="Install all skills with this tag")
-    p_install.add_argument("--all", action="store_true", help="Install ALL catalog skills")
-    p_install.set_defaults(func=cmd_install)
-
-    # uninstall / remove
-    p_uninst = subparsers.add_parser("uninstall", aliases=["remove"], help="Uninstall skills from target agent")
-    p_uninst.add_argument("skill_ids", nargs="+", help="Skill ID(s) to uninstall")
-    p_uninst.add_argument("--target", choices=TARGET_CHOICES, default="workspace")
-    p_uninst.add_argument("--global", dest="is_global", action="store_true",
-                          help="Uninstall from user's global config directory for the selected target")
-    p_uninst.add_argument("--dest", help="Custom destination directory")
-    p_uninst.set_defaults(func=cmd_uninstall)
-
-    # status
-    p_status = subparsers.add_parser("status", help="Show installed skills for target agent")
-    p_status.add_argument("--target", choices=TARGET_CHOICES, default="workspace")
-    p_status.add_argument("--global", dest="is_global", action="store_true",
-                          help="Inspect user's global directory for the selected target")
-    p_status.add_argument("--dest", help="Custom destination directory")
-    p_status.set_defaults(func=cmd_status)
-
-    # init
-    p_init = subparsers.add_parser("init", help="Initialize workspace for AI agents")
-    p_init.set_defaults(func=cmd_init)
-
-    # sync
-    p_sync = subparsers.add_parser("sync", help="Rebuild skills_index.json")
-    p_sync.set_defaults(func=cmd_sync)
-
-    # guide
-    p_guide = subparsers.add_parser("guide", help="Multi-agent integration guide")
-    p_guide.set_defaults(func=cmd_antigravity_guide)
-
+    parser = build_parser({
+        "search": cmd_search,
+        "list": cmd_list,
+        "show": cmd_show,
+        "categories": cmd_categories,
+        "tags": cmd_tags,
+        "packs": cmd_packs,
+        "install": cmd_install,
+        "uninstall": cmd_uninstall,
+        "status": cmd_status,
+        "init": cmd_init,
+        "sync": cmd_sync,
+        "antigravity_guide": cmd_antigravity_guide,
+    })
     args = parser.parse_args()
     if hasattr(args, "func"):
         try:

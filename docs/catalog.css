@@ -367,7 +367,7 @@ button.filter-chip { min-height: 44px; padding: 8px 14px; }
   .detail-heading { align-items: start; flex-direction: column; }
   .detail-layout { grid-template-columns: 1fr; }
   .detail-sidebar { grid-row: 1; }
-  .runbook-toc, .detail-source-note { display: none; }
+  .runbook-toc { display: none; }
   .collection-grid { grid-template-columns: 1fr; }
   .collection-card { padding: 22px; }
   .steps { gap: 20px; }

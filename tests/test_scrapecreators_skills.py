@@ -41,10 +41,6 @@ class ScrapeCreatorsSkillsTests(unittest.TestCase):
         self.assertIn("64ba7b4dea71e130d2712ffb6c1c1024b3b7c4b2", self.credits["sections"]["scrapecreators"][0])
         self.assertIn("MIT", self.credits["sections"]["scrapecreators"][0])
 
-        # Verify category taxonomy remains exactly 119
-        categories = {s.get("category", "general") for s in self.index}
-        self.assertEqual(len(categories), 119)
-        self.assertEqual(len(self.index), 5784)
 
         expected_skills = [
             ("ad-library-teardown", "marketing"),

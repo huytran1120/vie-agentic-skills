@@ -95,6 +95,8 @@ python3 vas.py uninstall code-review --target claude --dest "/path/to/my-app/.cl
 
 Chạy `python3 vas.py --help` hoặc `python3 vas.py install --help` để xem đầy đủ tham số. Với skill có tiền tố thư mục (namespaced), dùng ID đầy đủ như `blender-skills/blender-director`.
 
+**Trước khi cài**, dùng `./vas show <skill_id>` để xem nguồn và tình trạng rà soát. Nhãn rủi ro đến từ metadata. Khi thiếu dữ liệu, VAS hiển thị `unknown`. Hãy đọc script, quyền truy cập và giấy phép của từng skill. [Quy trình kiểm tra nguồn và ghi nhận rà soát](docs/skill-review-policy.md).
+
 <a id="chon-agent"></a>
 ## 4. Hỗ trợ đa Agent & Thư mục cài
 

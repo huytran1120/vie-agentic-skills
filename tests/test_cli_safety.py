@@ -23,6 +23,9 @@ class CliSafetyTests(unittest.TestCase):
         self.catalog.mkdir()
         self.cli = self.catalog / "vas.py"
         shutil.copy2(ROOT / "vas.py", self.cli)
+        shutil.copytree(ROOT / "vas_core", self.catalog / "vas_core")
+        (self.catalog / "scripts").mkdir()
+        shutil.copy2(ROOT / "scripts/skill_reviews.py", self.catalog / "scripts")
         self.project = self.root / "project"
         self.project.mkdir()
         self.home = self.root / "home"
@@ -67,6 +70,19 @@ class CliSafetyTests(unittest.TestCase):
 
     def receipts(self, destination):
         return json.loads((destination / MANIFEST).read_text(encoding="utf-8"))
+
+    def test_script_notice_precedes_install_without_running_payload(self):
+        scripts = self.catalog / "skills/pdf/scripts"
+        scripts.mkdir()
+        (scripts / "tool.py").write_text("raise RuntimeError('must not run')")
+        shown = self.run_cli("show", "pdf")
+        self.assert_success(shown)
+        self.assertIn("unknown (metadata only)", shown.stdout)
+        self.assertIn("unreviewed", shown.stdout)
+        result = self.run_cli("install", "legacy-pdf", "--target", "codex")
+        self.assert_success(result)
+        self.assertIn("scripts included in pdf", result.stderr)
+        self.assertTrue((self.project / ".codex/skills/pdf/scripts/tool.py").is_file())
 
     def test_install_preserves_unmanaged_skill_directory(self):
         for mode in ("link", "copy"):

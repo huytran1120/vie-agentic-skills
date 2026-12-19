@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Kiến trúc Bộ nhớ Đa tầng CoALA: PostgreSQL pgvector vs Mem0 vs Zep vs Letta — VAS</title>
-  <meta name="description" content="Thiết kế kiến trúc bộ nhớ 5 tầng theo mô hình CoALA cho AI Agent và so sánh thực tế chi phí, độ chính xác giữa PostgreSQL pgvector, Mem0, Zep/Graphiti và Letta năm 2026.">
+  <title>Kiến trúc bộ nhớ CoALA, Mem0, Zep và Letta</title>
+  <meta name="description" content="Thiết kế kiến trúc bộ nhớ 5 tầng theo mô hình CoALA cho AI Agent và so sánh thực tế chi phí, độ chính xác giữa PostgreSQL pgvector, Mem0, Zep/Graphiti.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f3efea">
   <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/kien-truc-bo-nho-da-tang-coala-va-so-sanh-mem0-zep-letta-pgvector/">
@@ -15,17 +15,17 @@
   <link rel="stylesheet" href="../blog.css">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Vie Agentic Skill">
-  <meta property="og:title" content="Kiến trúc Bộ nhớ Đa tầng CoALA: PostgreSQL pgvector vs Mem0 vs Zep vs Letta">
-  <meta property="og:description" content="Thiết kế kiến trúc bộ nhớ 5 tầng theo mô hình CoALA cho AI Agent và so sánh thực tế chi phí, độ chính xác giữa PostgreSQL pgvector, Mem0, Zep/Graphiti và Letta năm 2026.">
+  <meta property="og:title" content="Kiến trúc bộ nhớ CoALA, Mem0, Zep và Letta">
+  <meta property="og:description" content="Thiết kế kiến trúc bộ nhớ 5 tầng theo mô hình CoALA cho AI Agent và so sánh thực tế chi phí, độ chính xác giữa PostgreSQL pgvector, Mem0, Zep/Graphiti.">
   <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/kien-truc-bo-nho-da-tang-coala-va-so-sanh-mem0-zep-letta-pgvector/">
   <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/coala-5-layer-memory-architecture.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Kiến trúc Bộ nhớ Đa tầng CoALA: PostgreSQL pgvector vs Mem0 vs Zep vs Letta">
-  <meta name="twitter:description" content="Thiết kế bộ nhớ 5 tầng CoALA, khóa lai K = V + fact, phê bình bảng xếp hạng LoCoMo/LongMemEval và so sánh PostgreSQL pgvector vs Mem0 vs Zep vs Letta.">
+  <meta name="twitter:title" content="Kiến trúc bộ nhớ CoALA, Mem0, Zep và Letta">
+  <meta name="twitter:description" content="Thiết kế kiến trúc bộ nhớ 5 tầng theo mô hình CoALA cho AI Agent và so sánh thực tế chi phí, độ chính xác giữa PostgreSQL pgvector, Mem0, Zep/Graphiti.">
   <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/coala-5-layer-memory-architecture.jpg">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Kiến trúc Bộ nhớ Đa tầng CoALA: PostgreSQL pgvector vs Mem0 vs Zep vs Letta","description":"Thiết kế kiến trúc bộ nhớ 5 tầng theo mô hình CoALA cho AI Agent và so sánh thực tế chi phí, độ chính xác giữa PostgreSQL pgvector, Mem0, Zep/Graphiti và Letta năm 2026.","url":"https://vie-agentic-skills.vercel.app/blog/kien-truc-bo-nho-da-tang-coala-va-so-sanh-mem0-zep-letta-pgvector/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/kien-truc-bo-nho-da-tang-coala-va-so-sanh-mem0-zep-letta-pgvector/","inLanguage":["vi","en"],"datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/coala-5-layer-memory-architecture.jpg"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Kiến trúc bộ nhớ CoALA, Mem0, Zep và Letta","description":"Thiết kế kiến trúc bộ nhớ 5 tầng theo mô hình CoALA cho AI Agent và so sánh thực tế chi phí, độ chính xác giữa PostgreSQL pgvector, Mem0, Zep/Graphiti.","url":"https://vie-agentic-skills.vercel.app/blog/kien-truc-bo-nho-da-tang-coala-va-so-sanh-mem0-zep-letta-pgvector/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/kien-truc-bo-nho-da-tang-coala-va-so-sanh-mem0-zep-letta-pgvector/","inLanguage":["vi","en"],"datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/coala-5-layer-memory-architecture.jpg"}</script>
   <script src="../blog.js" defer></script>
 </head>
 <body>
@@ -42,8 +42,8 @@
   </div>
 </div></header>
 <main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
-  data-page-titles='{"vi":"Kiến trúc Bộ nhớ Đa tầng CoALA: PostgreSQL pgvector vs Mem0 vs Zep vs Letta — VAS","en":"CoALA 5-Layer AI Agent Memory Architecture: PostgreSQL pgvector vs Mem0 vs Zep vs Letta — VAS"}'
-  data-page-descriptions='{"vi":"Thiết kế kiến trúc bộ nhớ 5 tầng theo mô hình CoALA cho AI Agent và so sánh thực tế chi phí, độ chính xác giữa PostgreSQL pgvector, Mem0, Zep/Graphiti và Letta năm 2026.","en":"How to implement the 5-layer CoALA memory architecture for AI agents and objectively compare PostgreSQL pgvector, Mem0, Zep/Graphiti, and Letta on TCO, temporal accuracy, and benchmark pitfalls."}'>
+  data-page-titles="{&quot;vi&quot;: &quot;Kiến trúc bộ nhớ CoALA, Mem0, Zep và Letta&quot;, &quot;en&quot;: &quot;CoALA Memory Architecture: Mem0, Zep and Letta&quot;}"
+  data-page-descriptions="{&quot;vi&quot;: &quot;Thiết kế kiến trúc bộ nhớ 5 tầng theo mô hình CoALA cho AI Agent và so sánh thực tế chi phí, độ chính xác giữa PostgreSQL pgvector, Mem0, Zep/Graphiti.&quot;, &quot;en&quot;: &quot;How to implement the 5-layer CoALA memory architecture for AI agents and objectively compare PostgreSQL pgvector, Mem0, Zep/Graphiti, and Letta on TCO.&quot;}">
   <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
   <header class="guide-heading">
     <p class="guide-eyebrow"><span data-language="vi">Kiến trúc Bộ nhớ AI Agent · So sánh Nền tảng</span><span data-language="en" hidden>AI Agent Memory Architecture · Storage Comparison</span></p>

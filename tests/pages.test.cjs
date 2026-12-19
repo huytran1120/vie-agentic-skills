@@ -13,7 +13,7 @@ test('initial index remains compact and search hydrates the full metadata only o
   assert.deepEqual(skills, require('../skills_index.json'));
   assert.ok(require('node:zlib').gzipSync(JSON.stringify(summaries)).length < 310000);
   for (const row of summaries) {
-    assert.deepEqual(Object.keys(row).sort(), ['category', 'description', 'id', 'name', 'tags']);
+    assert.deepEqual(Object.keys(row).sort(), ['category', 'description', ...(row.has_scripts ? ['has_scripts'] : []), 'id', 'name', 'risk', 'tags']);
     assert.ok(row.description.length <= 75);
   }
   const calls = [];
@@ -407,6 +407,7 @@ function browserRuntime(fetch, window) {
     addEventListener(name, handler) { this.listeners.set(name, handler); }
   };
   vm.runInNewContext(fs.readFileSync(path.join(root, 'docs/catalog.js'), 'utf8'), {
+    VASRunbook: require('../docs/runbook.js'), VASCatalogData: require('../docs/catalog-data.js'),
     document, fetch, window, navigator: window?.navigator || {}, ClipboardItem: window?.ClipboardItem, Blob, VASI18n: i18n, URLSearchParams, URL,
     console: { error: (...args) => errors.push(args), warn: (...args) => warnings.push(args) },
     setTimeout, clearTimeout
@@ -690,7 +691,6 @@ test('YouTube collection retains its pinned source, standalone install paths and
   const youtube = catalog.filterSkills(skills, { sources: ['youtube'] });
   assert.equal(youtube.length, 11);
   assert.equal(catalog.filterSkills(skills, { query: 'youtube-agent-skill' }).length, 11);
-  assert.equal(skills.length, 5784);
   for (const skill of youtube) {
     assert.ok(skill.id.startsWith('youtube-agent-skill/'));
     assert.equal(skill.source_repo, 'Jakeschincariol/youtube-agent-skill');

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LarpCity Neo là gì? Bản C++ thử nghiệm khác nhánh chính thế nào? — VAS</title>
-  <meta name="description" content="Phân biệt LarpCity Neo, nhánh C++ thử nghiệm, với bản LarpCity chính và đọc đúng kết quả thử tương thích.">
+  <title>LarpCity Neo: bản thử nghiệm C++</title>
+  <meta name="description" content="Phân biệt LarpCity Neo, nhánh C++ thử nghiệm, với bản LarpCity chính và đọc đúng kết quả thử tương thích. Xem cách áp dụng từng bước trong dự án thực tế.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f3efea">
   <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/larpcity-neo-ban-thu-nghiem-cpp/">
@@ -15,17 +15,17 @@
   <link rel="stylesheet" href="../blog.css">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Vie Agentic Skill">
-  <meta property="og:title" content="LarpCity Neo là gì? Bản C++ thử nghiệm khác nhánh chính thế nào?">
-  <meta property="og:description" content="Phân biệt LarpCity Neo, nhánh C++ thử nghiệm, với bản LarpCity chính và đọc đúng kết quả thử tương thích.">
+  <meta property="og:title" content="LarpCity Neo: bản thử nghiệm C++">
+  <meta property="og:description" content="Phân biệt LarpCity Neo, nhánh C++ thử nghiệm, với bản LarpCity chính và đọc đúng kết quả thử tương thích. Xem cách áp dụng từng bước trong dự án thực tế.">
   <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/larpcity-neo-ban-thu-nghiem-cpp/">
-  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/top-5-ai-github-repos-trending-week.jpg">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/larpcity-neo-ban-thu-nghiem-cpp-vas.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="LarpCity Neo là gì? Bản C++ thử nghiệm khác nhánh chính thế nào?">
-  <meta name="twitter:description" content="Phân biệt LarpCity Neo, nhánh C++ thử nghiệm, với bản LarpCity chính và đọc đúng kết quả thử tương thích.">
-  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/top-5-ai-github-repos-trending-week.jpg">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "LarpCity Neo là gì? Bản C++ thử nghiệm khác nhánh chính thế nào?", "description": "Phân biệt LarpCity Neo, nhánh C++ thử nghiệm, với bản LarpCity chính và đọc đúng kết quả thử tương thích.", "url": "https://vie-agentic-skills.vercel.app/blog/larpcity-neo-ban-thu-nghiem-cpp/", "mainEntityOfPage": "https://vie-agentic-skills.vercel.app/blog/larpcity-neo-ban-thu-nghiem-cpp/", "inLanguage": ["vi", "en"], "datePublished": "2026-12-16", "dateModified": "2026-12-18", "author": {"@type": "Person", "name": "Huy Tran", "url": "https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"}, "publisher": {"@type": "Organization", "name": "Vie Agentic Skill", "url": "https://vie-agentic-skills.vercel.app/"}, "image": "https://vie-agentic-skills.vercel.app/assets/blog/top-5-ai-github-repos-trending-week.jpg"}</script>
+  <meta name="twitter:title" content="LarpCity Neo: bản thử nghiệm C++">
+  <meta name="twitter:description" content="Phân biệt LarpCity Neo, nhánh C++ thử nghiệm, với bản LarpCity chính và đọc đúng kết quả thử tương thích. Xem cách áp dụng từng bước trong dự án thực tế.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/larpcity-neo-ban-thu-nghiem-cpp-vas.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"LarpCity Neo: bản thử nghiệm C++","description":"Phân biệt LarpCity Neo, nhánh C++ thử nghiệm, với bản LarpCity chính và đọc đúng kết quả thử tương thích. Xem cách áp dụng từng bước trong dự án thực tế.","url":"https://vie-agentic-skills.vercel.app/blog/larpcity-neo-ban-thu-nghiem-cpp/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/larpcity-neo-ban-thu-nghiem-cpp/","inLanguage":["vi","en"],"datePublished":"2026-12-16","dateModified":"2026-12-18","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/larpcity-neo-ban-thu-nghiem-cpp-vas.jpg"}</script>
   <script src="../blog.js" defer></script>
 </head>
 <body>
@@ -41,7 +41,7 @@
     <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
   </div>
 </div></header>
-<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1" data-page-titles="{&quot;vi&quot;: &quot;LarpCity Neo là gì? Bản C++ thử nghiệm khác nhánh chính thế nào? — VAS&quot;, &quot;en&quot;: &quot;What Is LarpCity Neo? How the Experimental C++ Edition Differs — VAS&quot;}" data-page-descriptions="{&quot;vi&quot;: &quot;Phân biệt LarpCity Neo, nhánh C++ thử nghiệm, với bản LarpCity chính và đọc đúng kết quả thử tương thích.&quot;, &quot;en&quot;: &quot;Understand the experimental C++ edition of LarpCity and how to compare its compatibility reports with the main project.&quot;}">
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1" data-page-titles="{&quot;vi&quot;: &quot;LarpCity Neo: bản thử nghiệm C++&quot;, &quot;en&quot;: &quot;LarpCity Neo: An Experimental C++ Project&quot;}" data-page-descriptions="{&quot;vi&quot;: &quot;Phân biệt LarpCity Neo, nhánh C++ thử nghiệm, với bản LarpCity chính và đọc đúng kết quả thử tương thích. Xem cách áp dụng từng bước trong dự án thực tế.&quot;, &quot;en&quot;: &quot;Understand the experimental C++ edition of LarpCity and how to compare its compatibility reports with the main project. Explore a hands-on example.&quot;}">
   <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a> / <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
   <header class="guide-heading">
     <p class="guide-eyebrow"><span data-language="vi">Tương thích Xbox và đồ họa Windows</span><span data-language="en" hidden>Xbox compatibility and Windows graphics</span></p>
@@ -50,7 +50,7 @@
   </header>
   <div class="guide-layout">
     <article class="guide-prose">
-      <figure class="guide-cover"><img src="../../assets/blog/top-5-ai-github-repos-trending-week.jpg" alt="Ảnh minh họa các dự án GitHub" width="1200" height="675" decoding="async"></figure>
+      <figure class="guide-cover"><img src="../../assets/blog/larpcity-neo-ban-thu-nghiem-cpp-vas.jpg" alt="Ảnh minh họa các dự án GitHub" width="1200" height="675" decoding="async"></figure>
       <p class="guide-lead"><span data-language="vi">README của dự án mô tả Neo là bản C++ thử nghiệm của LarpCity và có chuỗi bản phát hành riêng. Tên Neo là dấu hiệu để nhận diện nhánh. Số thứ tự Test của Neo không cùng thang với số phiên bản của LarpCity chính.</span><span data-language="en" hidden>The project’s README describes Neo as an experimental C++ edition of LarpCity with a separate release track. Use the Neo name to identify the branch. Its numbered test builds and the main project’s version numbers track different releases.</span> <a href="https://git.larpcity.xyz/larpcity/larpcity-neo"><span data-language="vi">Kho mã nguồn LarpCity Neo</span><span data-language="en" hidden>LarpCity Neo repository</span></a></p>
       <h2 id="kien-truc"><span data-language="vi">Bản thử nghiệm đang kiểm tra điều gì?</span><span data-language="en" hidden>What does a test release actually evaluate?</span></h2>
       <p><span data-language="vi">Mô tả các bản thử nghiệm đề cập áp lực bộ nhớ, tương thích shader và lỗi mất thiết bị đồ họa. Mỗi mục ảnh hưởng đến một khía cạnh khác nhau. Ví dụ, một bản có thể hết lỗi khi khởi động nhưng vẫn vấp ở cảnh nhiều hiệu ứng. Đọc ghi chú của đúng bản trước khi diễn giải một video benchmark.</span><span data-language="en" hidden>The indexed test notes discuss memory pressure, shader compatibility, and graphics-device removal. These are different issues. A build may start successfully and still fail in a scene with heavier effects. Read the notes for the exact build shown before treating a gameplay clip or benchmark as evidence of a general improvement.</span></p>

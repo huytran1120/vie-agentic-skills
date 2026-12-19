@@ -76,6 +76,7 @@
     const tags = normalize([skill.category, ...(skill.tags || [])].join(' '));
     return words.every(word => tags.includes(word)) ? 4 : 5;
   }
+  const searchCache = new WeakMap();
   function filterSkills(skills, { query = '', group = 'all', category = 'all', sort = 'recommended', sources = [] } = {}) {
     const phrase = normalize(query).trim();
     const words = phrase.split(/\s+/).filter(Boolean);
@@ -87,7 +88,8 @@
       let rank = 0;
       if (words.length) {
         const summaries = i18n.messages[`summary.${skill.id}`] || [];
-        const text = normalize([skill.id, skill.name, skill.description, ...summaries, skill.category, skill.source, skill.source_repo, skill.author, ...(skill.tags || [])].join(' '));
+        const text = searchCache.get(skill) || normalize([skill.id, skill.name, skill.description, ...summaries, skill.category, skill.source, skill.source_repo, skill.author, ...(skill.tags || [])].join(' '));
+        searchCache.set(skill, text);
         const taskMatch = vietnameseTasks.get(skill.id)?.some(task => matchesVietnameseTask(taskQuery, task.phrase, text));
         if (!taskMatch && !words.every(word => text.includes(word))) continue;
         if (sort === 'recommended') rank = searchRank(skill, phrase, words, taskMatch);
@@ -265,149 +267,8 @@
     return false;
   }
 
-  // Render repository Markdown as text and a small, explicit set of safe elements.
-  // Raw HTML is always escaped; link destinations must use an approved protocol.
-  function renderMarkdown(markdown, baseUrl = 'https://example.invalid/skills/', language = 'vi') {
-    const lines = String(markdown).replace(/^\uFEFF/, '').replace(/^---\s*\r?\n[\s\S]*?\r?\n---\s*(?:\r?\n|$)/, '').replace(/\r\n?/g, '\n').split('\n');
-    const headings = [], ids = new Map(), aliases = new Map(), sourceIds = new Map(), fragments = [];
-    const references = new Map();
-    const referenceKey = label => label.trim().replace(/\s+/g, ' ').toLowerCase();
-    let referenceFence = null;
-    for (let i = 0; i < lines.length; i++) {
-      const fence = lines[i].match(/^\s*(`{3,}|~{3,})/);
-      if (fence) {
-        if (!referenceFence) referenceFence = fence[1];
-        else if (fence[1][0] === referenceFence[0] && fence[1].length >= referenceFence.length) referenceFence = null;
-        continue;
-      }
-      if (referenceFence) continue;
-      const definition = lines[i].match(/^ {0,3}\[([^\]]+)\]:\s*(?:<([^<>]+)>|(\S+))(?:\s+(?:"[^"]*"|'[^']*'|\([^)]*\)))?\s*$/);
-      if (definition) {
-        const key = referenceKey(definition[1]);
-        if (!references.has(key)) references.set(key, definition[2] || definition[3]);
-        lines[i] = '';
-      }
-    }
-    function inline(value, depth = 0) {
-      if (depth > 16) return escapeHtml(value);
-      const tokens = String(value).split(/(`[^`]+`|!?\[[^\]]*\]\([^\s)]+\)|\*\*[^*]+\*\*|__[^_]+__|!?\[[^\]]+\](?:\[[^\]]*\])?)/g);
-      return tokens.map(token => {
-        if (token.startsWith('`') && token.endsWith('`')) return `<code>${escapeHtml(token.slice(1, -1))}</code>`;
-        if ((token.startsWith('**') && token.endsWith('**')) || (token.startsWith('__') && token.endsWith('__'))) return `<strong>${inline(token.slice(2, -2), depth + 1)}</strong>`;
-        let link = token.match(/^!?\[([^\]]*)\]\(([^\s)]+)\)$/);
-        if (!link) {
-          const reference = token.match(/^!?\[([^\]]+)\](?:\[([^\]]*)\])?$/);
-          const destination = reference && references.get(referenceKey(reference[2] || reference[1]));
-          if (destination) link = [token, reference[1], destination];
-        }
-        if (link) {
-          try {
-            if (link[2].startsWith('#')) {
-              const position = fragments.push(link[2].slice(1)) - 1;
-              return `<a data-runbook-fragment="${position}" href="#">${escapeHtml(link[1] || link[2])}</a>`;
-            }
-            const url = new URL(link[2], baseUrl);
-            if (['https:', 'http:', 'mailto:'].includes(url.protocol)) return `<a href="${escapeHtml(url.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link[1] || link[2])}</a>`;
-          } catch (_) { /* Invalid destinations remain plain text. */ }
-        }
-        return escapeHtml(token);
-      }).join('');
-    }
-    const cells = line => line.trim().replace(/^\||\|$/g, '').split('|').map(cell => cell.trim());
-    const tableRule = line => /^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(line || '');
-    const indentation = line => line.match(/^[ \t]*/)[0].replace(/\t/g, '    ').length;
-    function listItem(line) {
-      const match = line.match(/^([ \t]*)([-+*]|\d{1,9}[.)])([ \t]+)(.*)$/);
-      return match ? { indent: indentation(match[1]), ordered: /^\d/.test(match[2]), number: parseInt(match[2], 10), content: match[4], contentIndent: indentation(match[1]) + match[2].length + match[3].replace(/\t/g, '    ').length } : null;
-    }
-    const blockStart = line => /^(?:#{1,6}\s|`{3,}|~{3,}|>|(?:[-*_]\s*){3,}$)/.test(line.trim());
-    function renderList(input, start) {
-      const first = listItem(input[start]), items = [];
-      let i = start;
-      while (i < input.length) {
-        const marker = listItem(input[i]);
-        if (!marker || marker.indent !== first.indent || marker.ordered !== first.ordered) break;
-        const body = [marker.content]; i++;
-        while (i < input.length) {
-          if (!input[i].trim()) {
-            let next = i + 1;
-            while (next < input.length && !input[next].trim()) next++;
-            if (next === input.length || indentation(input[next]) <= first.indent) break;
-            body.push(''); i++; continue;
-          }
-          const nested = listItem(input[i]), indent = indentation(input[i]);
-          if (nested && nested.indent <= first.indent) break;
-          if (indent <= first.indent && blockStart(input[i])) break;
-          // Continuation text stays in the current item; deeper markers become nested lists.
-          const expanded = input[i].replace(/\t/g, '    ');
-          body.push(expanded.slice(Math.min(indent, marker.contentIndent))); i++;
-        }
-        let html = renderBlocks(body);
-        if (html.startsWith('<p>') && html.indexOf('</p>') === html.length - 4) html = html.slice(3, -4);
-        items.push(`<li>${html}</li>`);
-        // A blank line between sibling markers makes one list, rather than restarting at 1.
-        let next = i;
-        while (next < input.length && !input[next].trim()) next++;
-        const sibling = listItem(input[next] || '');
-        if (!sibling || sibling.indent !== first.indent || sibling.ordered !== first.ordered) break;
-        i = next;
-      }
-      const tag = first.ordered ? 'ol' : 'ul';
-      return { html: `<${tag}${first.ordered && first.number !== 1 ? ` start="${first.number}"` : ''}>${items.join('')}</${tag}>`, next: i };
-    }
-    function renderBlocks(input) {
-      const parts = [];
-      for (let i = 0; i < input.length;) {
-        const line = input[i];
-        if (!line.trim()) { i++; continue; }
-        const fence = line.match(/^\s*(`{3,}|~{3,})([^\s]*)/);
-        if (fence) {
-          const code = []; i++;
-          while (i < input.length && !input[i].trim().startsWith(fence[1])) code.push(input[i++]);
-          if (i < input.length) i++;
-          parts.push(`<div class="code-block"><div class="code-heading"><span>${escapeHtml(fence[2] || 'TEXT')}</span><button class="text-button" data-copy-code>${i18n.translate('copy.codeButton', language)}</button></div><pre><code>${escapeHtml(code.join('\n'))}</code></pre></div>`); continue;
-        }
-        const heading = line.match(/^(#{1,6})\s+(.+?)\s*#*$/);
-        if (heading) {
-          const text = heading[2].replace(/[*`]/g, ''), slug = 'runbook-' + (normalize(text).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section');
-          const suffix = ids.get(slug) || 0; ids.set(slug, suffix + 1); const id = slug + (suffix ? `-${suffix + 1}` : '');
-          const sourceSlug = text.toLowerCase().replace(/[^\p{L}\p{N}_ -]/gu, '').replace(/ /g, '-');
-          const sourceSuffix = sourceIds.get(sourceSlug) || 0; sourceIds.set(sourceSlug, sourceSuffix + 1);
-          aliases.set(sourceSlug + (sourceSuffix ? `-${sourceSuffix}` : ''), id);
-          const normalizedAlias = slug.slice('runbook-'.length) + (suffix ? `-${suffix}` : '');
-          if (!aliases.has(normalizedAlias)) aliases.set(normalizedAlias, id);
-          aliases.set(id, id);
-          const level = Math.max(2, Math.min(6, heading[1].length + 1));
-          parts.push(`<h${level} id="${id}">${inline(heading[2])}</h${level}>`); headings.push({ id, text, level }); i++; continue;
-        }
-        if (tableRule(input[i + 1])) {
-          const header = cells(line); i += 2; const rows = [];
-          while (i < input.length && input[i].includes('|') && input[i].trim()) rows.push(cells(input[i++]));
-          parts.push(`<div class="table-scroll"><table><thead><tr>${header.map(cell => `<th>${inline(cell)}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr>${header.map((_, index) => `<td>${inline(row[index] || '')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`); continue;
-        }
-        if (/^\s*(?:[-*_]\s*){3,}$/.test(line)) { parts.push('<hr>'); i++; continue; }
-        if (/^\s*>/.test(line)) {
-          const quote = []; while (i < input.length && /^\s*>/.test(input[i])) quote.push(input[i++].replace(/^\s*>\s?/, ''));
-          parts.push(`<blockquote>${inline(quote.join(' '))}</blockquote>`); continue;
-        }
-        const list = listItem(line);
-        if (list) {
-          const rendered = renderList(input, i); parts.push(rendered.html); i = rendered.next; continue;
-        }
-        const paragraph = [line]; i++;
-        while (i < input.length && input[i].trim() && !blockStart(input[i]) && !listItem(input[i]) && !tableRule(input[i + 1])) paragraph.push(input[i++]);
-        parts.push(`<p>${inline(paragraph.join(' '))}</p>`);
-      }
-      return parts.join('\n');
-    }
-    const html = renderBlocks(lines).replace(/ data-runbook-fragment="(\d+)" href="#"/g, (_, index) => {
-      const fragment = fragments[Number(index)];
-      let decoded = fragment;
-      try { decoded = decodeURIComponent(fragment); } catch (_) { /* Keep malformed escapes as a harmless local fragment. */ }
-      return ` href="#${escapeHtml(aliases.get(decoded) || fragment)}"`;
-    });
-    return { html, headings };
-  }
+  const createRenderer = typeof module !== 'undefined' && module.exports ? require('./runbook.js') : globalThis.VASRunbook;
+  const renderMarkdown = createRenderer({ escapeHtml, normalize, i18n });
 
   function primaryWebsiteUrl(location) {
     if (location?.hostname !== 'huytran1120.github.io' || !/^\/vie-agentic-skills(?:\/|$)/.test(location.pathname)) return null;
@@ -590,6 +451,8 @@
   }
   function installation(skill) {
     return `<aside class="detail-sidebar"><section class="install-panel"><h2>${icon('terminal')}${t('install.title')}</h2><p>${t('install.description')}</p>
+      ${skill.has_scripts ? `<p class="field-help"><strong>${t('install.scripts')}</strong></p>` : ''}
+      <p class="detail-source-note">${riskNote(skill)}</p>
       <label for="agent-select">Agent</label><select id="agent-select">${agents.map(agent => `<option value="${agent[0]}">${agentLabel(agent)}</option>`).join('')}</select>
       <section class="quick-install" aria-labelledby="quick-install-title"><h3 id="quick-install-title">${t('quick.title')}</h3><p class="field-help">${t('quick.description')}</p>
         <button class="button primary copy-install" data-copy-agent-prompt="${escapeHtml(skill.id)}">${icon('copy')}${t('quick.copy')}</button>
@@ -609,11 +472,34 @@
         <div><h3>${t('install.uninstallTitle')}</h3><p class="field-help">${t('install.uninstallHelp')}</p><pre class="installation-code"><code id="install-uninstall"></code></pre><button class="button secondary" data-copy-element="install-uninstall">${t('install.copyUninstall')}</button></div>
       </div></details></details></section>
       <nav class="runbook-toc" aria-label="${t('runbook.toc')}"><h2>${t('runbook.toc')}</h2><div id="runbook-toc-links"><p>${t('runbook.structure')}</p></div></nav>
-      <p class="detail-source-note">${riskNote(skill)}</p></aside>`;
+      </aside>`;
   }
   function quickCopyButton(skill) {
     const agent = agentLabel(agents.find(agent => agent[0] === state.target));
     return `<button class="button secondary skill-open" data-copy-agent-prompt="${escapeHtml(skill.id)}" aria-label="${escapeHtml(t('quick.copyLabel', { id: skill.id, agent }))}">${icon('copy')}<span data-agent-install-label>${escapeHtml(t('quick.copyFor', { agent }))}</span></button>`;
+  }
+  const loader = globalThis.VASCatalogData(async url => {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return response.json();
+  }, skillBase === '.');
+
+  async function loadDetail(id) {
+    try {
+      const row = await loader.detail(state.skills, id);
+      if (!row) return;
+      state.skills = state.skills.map(skill => skill.id === id ? row : skill);
+      if (state.selected !== id) return;
+      const description = document.querySelector('.detail-description');
+      if (description) {
+        description.textContent = row.description;
+        document.querySelector('.detail-provenance').innerHTML = provenance(row);
+        document.querySelector('.detail-source-note').innerHTML = riskNote(row);
+      }
+    } catch (error) {
+      console.warn('Cannot load skill details:', error);
+      if (state.selected === id) toast(t('detail.incomplete'));
+    }
   }
   let metadataReady = false, metadataRequest = null;
   function hydrateCatalog() {
@@ -622,16 +508,8 @@
     if (metadataRequest) return metadataRequest;
     metadataRequest = (async () => {
       try {
-        const response = await fetch('./skills.meta.json');
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const metadata = await response.json();
-        state.skills = state.skills.map(skill => {
-          const row = metadata[skill.id];
-          if (row?.path !== `skills/${skill.id}` || typeof row.description !== 'string') {
-            throw new Error('Inconsistent skill metadata');
-          }
-          return { ...row, ...skill, description: row.description };
-        });
+        const enrich = await loader.search();
+        state.skills = enrich(state.skills);
         metadataReady = true;
         renderSourceCounts();
         if (byId('filters-dialog').open) renderMobileFilters();
@@ -664,7 +542,8 @@
   });
   function renderResults() {
     if (!state.loaded) return;
-    if (!metadataReady && (state.selected || state.query || state.sources.length || state.group !== 'all' || state.category !== 'all')) hydrateCatalog();
+    if (state.selected) loadDetail(state.selected);
+    else if (!metadataReady && (state.query || state.sources.length)) hydrateCatalog();
     byId('library-view').hidden = Boolean(state.selected); byId('detail-view').hidden = !state.selected;
     discovery?.render();
     if (state.selected) { renderDetail(); return; }
@@ -691,7 +570,7 @@
       retrySearch.textContent = t('results.tryQuery', { query: suggestion });
     }
     byId('skills-results').classList.toggle('is-grid', state.view === 'grid');
-    byId('skills-results').innerHTML = visible.map(skill => `<article class="skill-row" data-skill="${escapeHtml(skill.id)}"><div class="skill-symbol">${icon(skillIcon(skill))}</div><div class="skill-info"><h3><button class="skill-name" data-open-skill="${escapeHtml(skill.id)}">${escapeHtml(skill.id)}</button></h3><p class="skill-description">${escapeHtml(Object.hasOwn(i18n.messages, `summary.${skill.id}`) ? t(`summary.${skill.id}`) : skill.description)}</p><div class="skill-metadata"><div class="skill-tags">${[skill.category, ...(skill.tags || []).filter(tag => tag !== skill.category)].slice(0, 3).map(tag => `<span>${escapeHtml(tag)}</span>`).join('')}</div>${skill.author ? `<span class="skill-author">${escapeHtml(t('skill.source', { author: skill.author }))}${skill.license === 'MIT' ? ' · MIT' : ''}</span>` : ''}</div></div><div class="skill-actions">${discovery?.saveButton(skill.id) || ''}${quickCopyButton(skill)}<button class="button secondary skill-open" data-open-skill="${escapeHtml(skill.id)}" aria-label="${escapeHtml(t('skill.openLabel', { id: skill.id }))}"><span aria-hidden="true">↗</span>${t('skill.open')}</button></div></article>`).join('');
+    byId('skills-results').innerHTML = visible.map(skill => `<article class="skill-row" data-skill="${escapeHtml(skill.id)}"><div class="skill-symbol">${icon(skillIcon(skill))}</div><div class="skill-info"><h3><button class="skill-name" data-open-skill="${escapeHtml(skill.id)}">${escapeHtml(skill.id)}</button></h3><p class="skill-description">${escapeHtml(Object.hasOwn(i18n.messages, `summary.${skill.id}`) ? t(`summary.${skill.id}`) : skill.description)}</p><div class="skill-metadata"><div class="skill-tags">${skill.has_scripts ? `<span title="${t('install.scripts')}">${t('install.scriptTag')}</span>` : ''}${[skill.category, ...(skill.tags || []).filter(tag => tag !== skill.category)].slice(0, 3).map(tag => `<span>${escapeHtml(tag)}</span>`).join('')}</div>${skill.author ? `<span class="skill-author">${escapeHtml(t('skill.source', { author: skill.author }))}${skill.license === 'MIT' ? ' · MIT' : ''}</span>` : ''}</div></div><div class="skill-actions">${discovery?.saveButton(skill.id) || ''}${quickCopyButton(skill)}<button class="button secondary skill-open" data-open-skill="${escapeHtml(skill.id)}" aria-label="${escapeHtml(t('skill.openLabel', { id: skill.id }))}"><span aria-hidden="true">↗</span>${t('skill.open')}</button></div></article>`).join('');
     byId('pagination-controls').hidden = !visible.length; byId('pagination-status').textContent = t('results.pagination', { visible: count(visible.length), total: count(filtered.length), noun: runbookNoun(filtered.length) });
     byId('load-more').hidden = visible.length >= filtered.length;
     document.querySelectorAll('[data-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === state.view)));
@@ -702,7 +581,10 @@
     return `${skill.author ? `<span>${escapeHtml(skill.author)}</span>` : ''}<span>${escapeHtml(skill.license || t('detail.license'))}</span><span class="skill-tag">${escapeHtml(skill.category)}</span>${source ? `<a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(skill.source_repo)} ↗</a>` : ''}`;
   }
   function riskNote(skill) {
-    return `${icon('shield')}${escapeHtml(t('install.risk', { risk: skill.risk || 'unknown' }))}`;
+    const status = skill.review_status === 'reviewed' && skill.last_reviewed && skill.reviewed_revision
+      ? t('install.reviewed', { date: skill.last_reviewed, hash: skill.reviewed_revision.slice(0, 12) })
+      : t('install.unreviewed');
+    return icon('shield') + escapeHtml(t('install.risk', { risk: skill.risk || 'unknown' }) + ' ' + status);
   }
   function renderDetail() {
     const skill = state.skills.find(skill => skill.id === state.selected);

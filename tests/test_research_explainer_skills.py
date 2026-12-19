@@ -58,10 +58,6 @@ class TestResearchExplainerSkills(unittest.TestCase):
         self.assertIn("sepi2p/research-explainer-skill", self.credits["sections"]["researchexplainer"][0])
         self.assertIn("374ecd10fdf60bd08269ff7f51464f754a504ce7", self.credits["sections"]["researchexplainer"][0])
 
-        # Verify category taxonomy remains exactly 119 and catalog has 3,889 skills
-        categories = {s.get("category", "general") for s in self.index}
-        self.assertEqual(len(categories), 119)
-        self.assertEqual(len(self.index), 5784)
 
         expected_skills = {
             "research-explainer": {

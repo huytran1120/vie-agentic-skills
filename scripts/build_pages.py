@@ -18,7 +18,9 @@ import sys
 if str(Path(__file__).resolve().parent) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from site_builder.skill_directory import directory_html, extend_directory
 from site_builder.packs import generate_packs
+from site_builder.catalog_data import publish_catalog_data
 from site_builder.assets import publish_skills, publish_registry
 from site_builder.config import (
     EXCLUDED,
@@ -310,6 +312,7 @@ def generate_seo_pages(root, output, manifests, analytics):
         if not added_any:
             break
         idx_cat += 1
+    extend_directory(root, flagship_ids, by_id, manifests, priority_cats)
     flagship_set = set(flagship_ids)
 
     # Map skill_id -> matching domain hubs & blogs for internal cross-linking
@@ -513,7 +516,8 @@ def generate_seo_pages(root, output, manifests, analytics):
             f'<p class="guide-index-intro"><span data-language="vi">16 trang chuyên đề tổng hợp các nhóm kỹ năng quan trọng nhất từ kho {vi_total} skill của Vie Agentic Skill, kèm hướng dẫn cài đặt chuẩn cho Claude Code, Cursor, Codex, Antigravity, Windsurf và Cline.</span>'
             f'<span data-language="en" hidden>16 curated topic and agent hubs indexing the most practical workflows from Vie Agentic Skill’s {en_total}-skill catalog for Claude Code, Cursor, Codex, Antigravity, Windsurf and Cline.</span></p></section>'
             f'<div class="guide-list">{"".join(cards)}</div>'
-            '<section class="guide-index-outro"><h2><span data-language="vi">Cần tìm kiếm nhanh toàn bộ kho skill?</span><span data-language="en" hidden>Need full-catalog instant search?</span></h2>'
+            + directory_html(flagship_ids, by_id, cur_depth)
+            + '<section class="guide-index-outro"><h2><span data-language="vi">Cần tìm kiếm nhanh toàn bộ kho skill?</span><span data-language="en" hidden>Need full-catalog instant search?</span></h2>'
             f'<a class="button primary" href="{cat_href}" data-home><span data-language="vi">Về thư viện skill →</span><span data-language="en" hidden>Browse the skill library →</span></a></section>'
         )
         hub_index_json = [
@@ -602,7 +606,7 @@ def generate_seo_pages(root, output, manifests, analytics):
         deep_guide = SKILL_DEEP_GUIDES.get(sid)
         cat = skill.get("category", "general")
         author = skill.get("author") or "VAS Community"
-        lic = skill.get("license") or "See bundled LICENSE"
+        lic = skill.get("license") or "License not specified"
         desc_raw = skill.get("description") or f"Agent skill {sid} runbook and workflow for AI coding agents."
         desc_seo = deep_guide["desc_en"] if deep_guide else _clip(desc_raw, 152)
         headings, intro = _skill_headings_and_intro(root / skill["path"] / "SKILL.md")
@@ -681,6 +685,11 @@ def generate_seo_pages(root, output, manifests, analytics):
 
         open_url = f"../../?lang=en&amp;skill={quote(sid, safe='')}&amp;agent=codex"
         vi_library_url = f"../../?lang=vi&skill={quote(sid, safe='')}&agent=codex"
+        review = "No VAS review recorded for this version."
+        if skill.get("review_status") == "reviewed":
+            review = f'VAS reviewed this version on {skill["last_reviewed"]} ({skill["reviewed_revision"][:12]}).'
+        if skill.get("has_scripts"):
+            review += " Inspect the included scripts and their permissions before use."
         manifest_url = f"../../install-manifests/{quote(sid, safe='')}.json"
         install_block_html = (
             ""
@@ -699,6 +708,7 @@ def generate_seo_pages(root, output, manifests, analytics):
             f'<div class="guide-layout"><article class="guide-prose">'
             f'<p class="guide-lead">{escape(desc_raw)}</p>'
             + (f'<p>{escape(intro)}</p>' if intro and intro not in desc_raw else "")
+            + f'<p class="skill-review">{escape(review)}</p>'
             + f'{deep_sections_html}'
             + f'{headings_html}'
             + f'{install_block_html}'
@@ -969,6 +979,7 @@ def build(root=ROOT, revision=None, report=False):
     if output.exists():
         shutil.rmtree(output)
     shutil.copytree(root / "docs", output)
+    publish_catalog_data(output)
     remote = publish_skills(root, output, manifests)
     if remote:
         html = html.replace('data-skill-base="."', 'data-skill-base="." data-media-map="./media-links.json"')

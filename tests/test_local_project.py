@@ -81,7 +81,12 @@ class LocalProjectTests(unittest.TestCase):
                     ast.parse(example)
 
     def test_catalog_retains_all_skills_and_matches_local_scan(self):
-        self.assertEqual(len(self.index), 5784)
+        # Independent filesystem inventory covers both flat and namespaced skills.
+        directory = ROOT / "skills"
+        expected = {file.parent.relative_to(directory).as_posix()
+                    for pattern in ("*/SKILL.md", "*/*/SKILL.md")
+                    for file in directory.glob(pattern) if file.is_file()}
+        self.assertSetEqual(set(self.by_id), expected)
         self.assertEqual(len(self.by_id), len(self.index))
         self.assertEqual(len({s["category"] for s in self.index}), 119)
         self.assertEqual(VAS.scan_skills_locally(), self.index)

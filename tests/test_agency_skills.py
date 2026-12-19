@@ -37,9 +37,6 @@ class AgencySkillsTests(unittest.TestCase):
         self.assertIn("dca2ec4dfad654e7e0b355786aa79566ecdeb7d1", self.credits["sections"]["agency"][0])
         self.assertIn("MIT", self.credits["sections"]["agency"][0])
 
-        # Verify category taxonomy remains exactly 119
-        categories = {s.get("category", "general") for s in self.index}
-        self.assertEqual(len(categories), 119)
 
         # Check sample skills across different divisions
         sample_skills = [

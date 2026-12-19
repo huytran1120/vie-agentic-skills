@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VODKA là gì? Lớp tương thích Xbox Series dùng D3D12 trên Windows — VAS</title>
-  <meta name="description" content="Tìm hiểu VODKA, quan hệ với larp, yêu cầu nền tảng Windows D3D12 và cách đọc benchmark theo GPU.">
+  <title>VODKA và lớp tương thích Xbox Series trên Windows</title>
+  <meta name="description" content="Tìm hiểu VODKA, quan hệ với larp, yêu cầu nền tảng Windows D3D12 và cách đọc benchmark theo GPU. Xem cách áp dụng từng bước trong dự án thực tế.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f3efea">
   <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/vodka-tuong-thich-xbox-series-d3d12-windows/">
@@ -15,17 +15,17 @@
   <link rel="stylesheet" href="../blog.css">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Vie Agentic Skill">
-  <meta property="og:title" content="VODKA là gì? Lớp tương thích Xbox Series dùng D3D12 trên Windows">
-  <meta property="og:description" content="Tìm hiểu VODKA, quan hệ với larp, yêu cầu nền tảng Windows D3D12 và cách đọc benchmark theo GPU.">
+  <meta property="og:title" content="VODKA và lớp tương thích Xbox Series trên Windows">
+  <meta property="og:description" content="Tìm hiểu VODKA, quan hệ với larp, yêu cầu nền tảng Windows D3D12 và cách đọc benchmark theo GPU. Xem cách áp dụng từng bước trong dự án thực tế.">
   <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/vodka-tuong-thich-xbox-series-d3d12-windows/">
-  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/top-5-ai-github-repos-trending-week.jpg">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/vodka-tuong-thich-xbox-series-d3d12-windows-vas.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="VODKA là gì? Lớp tương thích Xbox Series dùng D3D12 trên Windows">
-  <meta name="twitter:description" content="Tìm hiểu VODKA, quan hệ với larp, yêu cầu nền tảng Windows D3D12 và cách đọc benchmark theo GPU.">
-  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/top-5-ai-github-repos-trending-week.jpg">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "VODKA là gì? Lớp tương thích Xbox Series dùng D3D12 trên Windows", "description": "Tìm hiểu VODKA, quan hệ với larp, yêu cầu nền tảng Windows D3D12 và cách đọc benchmark theo GPU.", "url": "https://vie-agentic-skills.vercel.app/blog/vodka-tuong-thich-xbox-series-d3d12-windows/", "mainEntityOfPage": "https://vie-agentic-skills.vercel.app/blog/vodka-tuong-thich-xbox-series-d3d12-windows/", "inLanguage": ["vi", "en"], "datePublished": "2026-12-16", "dateModified": "2026-12-16", "author": {"@type": "Person", "name": "Huy Tran", "url": "https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"}, "publisher": {"@type": "Organization", "name": "Vie Agentic Skill", "url": "https://vie-agentic-skills.vercel.app/"}, "image": "https://vie-agentic-skills.vercel.app/assets/blog/top-5-ai-github-repos-trending-week.jpg"}</script>
+  <meta name="twitter:title" content="VODKA và lớp tương thích Xbox Series trên Windows">
+  <meta name="twitter:description" content="Tìm hiểu VODKA, quan hệ với larp, yêu cầu nền tảng Windows D3D12 và cách đọc benchmark theo GPU. Xem cách áp dụng từng bước trong dự án thực tế.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/vodka-tuong-thich-xbox-series-d3d12-windows-vas.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"VODKA và lớp tương thích Xbox Series trên Windows","description":"Tìm hiểu VODKA, quan hệ với larp, yêu cầu nền tảng Windows D3D12 và cách đọc benchmark theo GPU. Xem cách áp dụng từng bước trong dự án thực tế.","url":"https://vie-agentic-skills.vercel.app/blog/vodka-tuong-thich-xbox-series-d3d12-windows/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/vodka-tuong-thich-xbox-series-d3d12-windows/","inLanguage":["vi","en"],"datePublished":"2026-12-16","dateModified":"2026-12-16","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/vodka-tuong-thich-xbox-series-d3d12-windows-vas.jpg"}</script>
   <script src="../blog.js" defer></script>
 </head>
 <body>
@@ -41,7 +41,7 @@
     <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
   </div>
 </div></header>
-<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1" data-page-titles="{&quot;vi&quot;: &quot;VODKA là gì? Lớp tương thích Xbox Series dùng D3D12 trên Windows — VAS&quot;, &quot;en&quot;: &quot;What Is VODKA? Xbox Series Compatibility With D3D12 on Windows — VAS&quot;}" data-page-descriptions="{&quot;vi&quot;: &quot;Tìm hiểu VODKA, quan hệ với larp, yêu cầu nền tảng Windows D3D12 và cách đọc benchmark theo GPU.&quot;, &quot;en&quot;: &quot;Learn how VODKA relates to larp, what it expects from Windows D3D12, and how to read GPU benchmark results.&quot;}">
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1" data-page-titles="{&quot;vi&quot;: &quot;VODKA và lớp tương thích Xbox Series trên Windows&quot;, &quot;en&quot;: &quot;VODKA: Xbox Series Compatibility on Windows&quot;}" data-page-descriptions="{&quot;vi&quot;: &quot;Tìm hiểu VODKA, quan hệ với larp, yêu cầu nền tảng Windows D3D12 và cách đọc benchmark theo GPU. Xem cách áp dụng từng bước trong dự án thực tế.&quot;, &quot;en&quot;: &quot;Learn how VODKA relates to larp, what it expects from Windows D3D12, and how to read GPU benchmark results. Explore a hands-on example.&quot;}">
   <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a> / <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
   <header class="guide-heading">
     <p class="guide-eyebrow"><span data-language="vi">Tương thích Xbox và đồ họa Windows</span><span data-language="en" hidden>Xbox compatibility and Windows graphics</span></p>
@@ -50,7 +50,7 @@
   </header>
   <div class="guide-layout">
     <article class="guide-prose">
-      <figure class="guide-cover"><img src="../../assets/blog/top-5-ai-github-repos-trending-week.jpg" alt="Ảnh minh họa các dự án GitHub" width="1200" height="675" decoding="async"></figure>
+      <figure class="guide-cover"><img src="../../assets/blog/vodka-tuong-thich-xbox-series-d3d12-windows-vas.jpg" alt="Ảnh minh họa các dự án GitHub" width="1200" height="675" decoding="async"></figure>
       <p class="guide-lead"><span data-language="vi">VODKA là một nhánh Windows x64 phát triển từ larp. README mô tả dự án gồm lớp tương thích Xbox Series và launcher desktop, với trọng tâm là tốc độ hiển thị, bộ nhớ đồ họa và cấu hình trên PC. Số đo công bố gắn với GPU, driver và preset cụ thể.</span><span data-language="en" hidden>VODKA is a Windows x64 fork of larp. Its README describes an Xbox Series compatibility layer and a desktop launcher focused on rendered frame rate, VRAM stability, and PC setup. The published numbers belong to particular combinations of GPU, driver, and preset.</span> <a href="https://github.com/skuza-oss/vodka">VODKA · GitHub</a></p>
       <h2 id="kien-truc"><span data-language="vi">D3D12 hỗ trợ đến mức nào mới quan trọng?</span><span data-language="en" hidden>Which D3D12 capabilities matter?</span></h2>
       <p><span data-language="vi">Theo tài liệu dự án, khả năng chạy phụ thuộc các tính năng GPU và driver cụ thể, gồm Shader Model 6.6 và direct descriptor indexing. NVIDIA RTX là nhóm cấu hình dự án đã thử. Radeon RDNA 2 trở lên được mô tả là thử nghiệm. Khi đọc báo cáo tương thích, ghi rõ đời GPU và driver thay vì chỉ ghi tên hãng.</span><span data-language="en" hidden>The project specifies particular GPU and driver capabilities, including Shader Model 6.6 and direct descriptor indexing. Its README identifies NVIDIA RTX as a tested configuration and describes AMD RDNA 2 and newer support as experimental. A useful compatibility report identifies the GPU generation and driver, because two cards under the same vendor label can expose different capabilities.</span></p>

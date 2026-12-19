@@ -548,9 +548,9 @@ AGENT_HUB_DEEP_GUIDES = {
             ),
             (
                 "Cài skill cho Claude Code từ VAS có an toàn và miễn phí không?",
-                "Có. Công cụ VAS mã nguồn mở MIT, mọi skill đều giữ nguyên tác giả & giấy phép gốc, và mỗi manifest cài đặt đều kèm mã băm SHA-256 để chống chỉnh sửa ngoài ý muốn.",
+                "Công cụ VAS dùng giấy phép MIT. Kiểm tra giấy phép, mã nguồn và quyền truy cập của từng skill trước khi dùng. SHA-256 trong manifest giúp đối chiếu nội dung tệp.",
                 "Are VAS skills for Claude Code free and verified?",
-                "Yes. VAS tooling is MIT-licensed, every skill preserves upstream attribution and license files, and every zero-clone install manifest includes exact SHA-256 file checksums.",
+                "VAS tooling is MIT-licensed. Check each skill’s license, source and permissions before use. Manifest SHA-256 checksums verify file integrity only.",
             ),
         ),
     },

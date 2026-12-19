@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Bảo mật Bộ nhớ AI Agent: OWASP ASI06, Ghost Vectors HNSW &amp; GDPR Điều 17 — VAS</title>
-  <meta name="description" content="Hướng dẫn phòng thủ đầu độc bộ nhớ OWASP ASI06 (MINJA, AgentPoison), xóa sạch lỗ hổng Ghost Vectors trên chỉ mục HNSW theo GDPR Điều 17 bằng Crypto-Shredding và cô lập ngữ cảnh đa tác tử.">
+  <title>Bảo mật bộ nhớ AI Agent với OWASP ASI06</title>
+  <meta name="description" content="Hướng dẫn phòng thủ đầu độc bộ nhớ OWASP ASI06 (MINJA, AgentPoison), xóa sạch lỗ hổng Ghost Vectors trên chỉ mục HNSW theo GDPR Điều 17.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f3efea">
   <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/bao-mat-bo-nho-ai-agent-owasp-asi06-ghost-vectors-gdpr-va-da-tac-tu/">
@@ -15,17 +15,17 @@
   <link rel="stylesheet" href="../blog.css">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Vie Agentic Skill">
-  <meta property="og:title" content="Bảo mật Bộ nhớ AI Agent: OWASP ASI06, Ghost Vectors HNSW &amp; GDPR Điều 17">
-  <meta property="og:description" content="Hướng dẫn phòng thủ đầu độc bộ nhớ OWASP ASI06 (MINJA, AgentPoison), xóa sạch lỗ hổng Ghost Vectors trên chỉ mục HNSW theo GDPR Điều 17 bằng Crypto-Shredding và cô lập ngữ cảnh đa tác tử.">
+  <meta property="og:title" content="Bảo mật bộ nhớ AI Agent với OWASP ASI06">
+  <meta property="og:description" content="Hướng dẫn phòng thủ đầu độc bộ nhớ OWASP ASI06 (MINJA, AgentPoison), xóa sạch lỗ hổng Ghost Vectors trên chỉ mục HNSW theo GDPR Điều 17.">
   <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/bao-mat-bo-nho-ai-agent-owasp-asi06-ghost-vectors-gdpr-va-da-tac-tu/">
   <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/ai-memory-security-owasp-gdpr.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Bảo mật Bộ nhớ AI Agent: OWASP ASI06, Ghost Vectors HNSW &amp; GDPR Điều 17">
-  <meta name="twitter:description" content="Phòng chống đầu độc bộ nhớ OWASP ASI06, xử lý Ghost Vectors HNSW bằng Crypto-Shredding đáp ứng GDPR Điều 17 và kiến trúc đa tác tử Blackboard.">
+  <meta name="twitter:title" content="Bảo mật bộ nhớ AI Agent với OWASP ASI06">
+  <meta name="twitter:description" content="Hướng dẫn phòng thủ đầu độc bộ nhớ OWASP ASI06 (MINJA, AgentPoison), xóa sạch lỗ hổng Ghost Vectors trên chỉ mục HNSW theo GDPR Điều 17.">
   <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/ai-memory-security-owasp-gdpr.jpg">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Bảo mật Bộ nhớ AI Agent: OWASP ASI06, Ghost Vectors HNSW & GDPR Điều 17","description":"Hướng dẫn phòng thủ đầu độc bộ nhớ OWASP ASI06 (MINJA, AgentPoison), xóa sạch lỗ hổng Ghost Vectors trên chỉ mục HNSW theo GDPR Điều 17 bằng Crypto-Shredding và cô lập ngữ cảnh đa tác tử.","url":"https://vie-agentic-skills.vercel.app/blog/bao-mat-bo-nho-ai-agent-owasp-asi06-ghost-vectors-gdpr-va-da-tac-tu/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/bao-mat-bo-nho-ai-agent-owasp-asi06-ghost-vectors-gdpr-va-da-tac-tu/","inLanguage":["vi","en"],"datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/ai-memory-security-owasp-gdpr.jpg"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Bảo mật bộ nhớ AI Agent với OWASP ASI06","description":"Hướng dẫn phòng thủ đầu độc bộ nhớ OWASP ASI06 (MINJA, AgentPoison), xóa sạch lỗ hổng Ghost Vectors trên chỉ mục HNSW theo GDPR Điều 17.","url":"https://vie-agentic-skills.vercel.app/blog/bao-mat-bo-nho-ai-agent-owasp-asi06-ghost-vectors-gdpr-va-da-tac-tu/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/bao-mat-bo-nho-ai-agent-owasp-asi06-ghost-vectors-gdpr-va-da-tac-tu/","inLanguage":["vi","en"],"datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/ai-memory-security-owasp-gdpr.jpg"}</script>
   <script src="../blog.js" defer></script>
 </head>
 <body>
@@ -42,8 +42,8 @@
   </div>
 </div></header>
 <main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
-  data-page-titles='{"vi":"Bảo mật Bộ nhớ AI Agent: OWASP ASI06, Ghost Vectors HNSW & GDPR Điều 17 — VAS","en":"AI Agent Memory Security: OWASP ASI06, HNSW Ghost Vectors & GDPR Article 17 — VAS"}'
-  data-page-descriptions='{"vi":"Hướng dẫn phòng thủ đầu độc bộ nhớ OWASP ASI06 (MINJA, AgentPoison), xóa sạch lỗ hổng Ghost Vectors trên chỉ mục HNSW theo GDPR Điều 17 bằng Crypto-Shredding và cô lập ngữ cảnh đa tác tử.","en":"Defend AI agents against OWASP ASI06 memory poisoning (MINJA, AgentPoison), eliminate HNSW Ghost Vectors for GDPR Article 17 via Crypto-Shredding, and isolate multi-agent context safely."}'>
+  data-page-titles="{&quot;vi&quot;: &quot;Bảo mật bộ nhớ AI Agent với OWASP ASI06&quot;, &quot;en&quot;: &quot;Protect AI Agent Memory Against OWASP ASI06&quot;}"
+  data-page-descriptions="{&quot;vi&quot;: &quot;Hướng dẫn phòng thủ đầu độc bộ nhớ OWASP ASI06 (MINJA, AgentPoison), xóa sạch lỗ hổng Ghost Vectors trên chỉ mục HNSW theo GDPR Điều 17.&quot;, &quot;en&quot;: &quot;Defend AI agents against OWASP ASI06 memory poisoning (MINJA, AgentPoison), eliminate HNSW Ghost Vectors for GDPR Article 17 via Crypto-Shredding.&quot;}">
   <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
   <header class="guide-heading">
     <p class="guide-eyebrow"><span data-language="vi">Bảo mật Bộ nhớ AI · Đa tác tử &amp; Tuân thủ GDPR</span><span data-language="en" hidden>AI Memory Security · Multi-Agent &amp; GDPR Compliance</span></p>

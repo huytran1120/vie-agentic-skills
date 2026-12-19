@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Quản lý Bộ nhớ &amp; Tối ưu Token cho Trợ lý AI 2026: Context Engineering &amp; KV-Cache — VAS</title>
-  <meta name="description" content="Hướng dẫn thực chiến quản lý bộ nhớ và tối ưu token cho trợ lý AI 2026: vượt qua Context Rot (32K–64K), vách đá giá 200K–272K, kiến trúc CoALA 5 tầng, nén KV-Cache và 6 chỉ số giám sát sản xuất.">
+  <title>Quản lý bộ nhớ và tối ưu token cho trợ lý AI</title>
+  <meta name="description" content="Quản lý bộ nhớ và tối ưu token cho trợ lý AI 2026: vượt qua Context Rot (32K–64K), vách đá giá 200K–272K, kiến trúc CoALA 5 tầng, nén KV-Cache.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f3efea">
   <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/quan-ly-bo-nho-va-toi-uu-token-cho-tro-ly-ai-context-engineering/">
@@ -15,17 +15,17 @@
   <link rel="stylesheet" href="../blog.css">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Vie Agentic Skill">
-  <meta property="og:title" content="Quản lý Bộ nhớ &amp; Tối ưu Token cho Trợ lý AI 2026: Context Engineering &amp; KV-Cache">
-  <meta property="og:description" content="Hướng dẫn thực chiến quản lý bộ nhớ và tối ưu token cho trợ lý AI 2026: vượt qua Context Rot (32K–64K), vách đá giá 200K–272K, kiến trúc CoALA 5 tầng, nén KV-Cache và 6 chỉ số giám sát sản xuất.">
+  <meta property="og:title" content="Quản lý bộ nhớ và tối ưu token cho trợ lý AI">
+  <meta property="og:description" content="Quản lý bộ nhớ và tối ưu token cho trợ lý AI 2026: vượt qua Context Rot (32K–64K), vách đá giá 200K–272K, kiến trúc CoALA 5 tầng, nén KV-Cache.">
   <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/quan-ly-bo-nho-va-toi-uu-token-cho-tro-ly-ai-context-engineering/">
   <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/ai-memory-token-context-engineering.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Quản lý Bộ nhớ &amp; Tối ưu Token cho Trợ lý AI 2026: Context Engineering &amp; KV-Cache">
-  <meta name="twitter:description" content="Hướng dẫn thực chiến quản lý bộ nhớ và tối ưu token cho trợ lý AI 2026: vượt qua Context Rot, vách đá giá ngữ cảnh dài, CoALA 5 tầng và 6 KPI vận hành.">
+  <meta name="twitter:title" content="Quản lý bộ nhớ và tối ưu token cho trợ lý AI">
+  <meta name="twitter:description" content="Quản lý bộ nhớ và tối ưu token cho trợ lý AI 2026: vượt qua Context Rot (32K–64K), vách đá giá 200K–272K, kiến trúc CoALA 5 tầng, nén KV-Cache.">
   <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/ai-memory-token-context-engineering.jpg">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Quản lý Bộ nhớ & Tối ưu Token cho Trợ lý AI 2026: Context Engineering & KV-Cache","description":"Hướng dẫn thực chiến quản lý bộ nhớ và tối ưu token cho trợ lý AI 2026: vượt qua Context Rot (32K–64K), vách đá giá 200K–272K, kiến trúc CoALA 5 tầng, nén KV-Cache và 6 chỉ số giám sát sản xuất.","url":"https://vie-agentic-skills.vercel.app/blog/quan-ly-bo-nho-va-toi-uu-token-cho-tro-ly-ai-context-engineering/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/quan-ly-bo-nho-va-toi-uu-token-cho-tro-ly-ai-context-engineering/","inLanguage":["vi","en"],"datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/ai-memory-token-context-engineering.jpg"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Quản lý bộ nhớ và tối ưu token cho trợ lý AI","description":"Quản lý bộ nhớ và tối ưu token cho trợ lý AI 2026: vượt qua Context Rot (32K–64K), vách đá giá 200K–272K, kiến trúc CoALA 5 tầng, nén KV-Cache.","url":"https://vie-agentic-skills.vercel.app/blog/quan-ly-bo-nho-va-toi-uu-token-cho-tro-ly-ai-context-engineering/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/quan-ly-bo-nho-va-toi-uu-token-cho-tro-ly-ai-context-engineering/","inLanguage":["vi","en"],"datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/ai-memory-token-context-engineering.jpg"}</script>
   <script src="../blog.js" defer></script>
 </head>
 <body>
@@ -42,8 +42,8 @@
   </div>
 </div></header>
 <main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
-  data-page-titles='{"vi":"Quản lý Bộ nhớ & Tối ưu Token cho Trợ lý AI 2026: Context Engineering & KV-Cache — VAS","en":"AI Agent Memory Management & Token Optimization (2026): Context Engineering & KV-Cache — VAS"}'
-  data-page-descriptions='{"vi":"Hướng dẫn thực chiến quản lý bộ nhớ và tối ưu token cho trợ lý AI 2026: vượt qua Context Rot (32K–64K), vách đá giá 200K–272K, kiến trúc CoALA 5 tầng, nén KV-Cache và 6 chỉ số giám sát sản xuất.","en":"Production guide to AI agent memory management and token optimization in 2026: overcoming Context Rot (32K–64K), the 200K–272K pricing cliff, 5-layer CoALA architecture, KV-cache compaction, and 6 observability KPIs."}'>
+  data-page-titles="{&quot;vi&quot;: &quot;Quản lý bộ nhớ và tối ưu token cho trợ lý AI&quot;, &quot;en&quot;: &quot;AI Agent Memory and Token Optimization&quot;}"
+  data-page-descriptions="{&quot;vi&quot;: &quot;Quản lý bộ nhớ và tối ưu token cho trợ lý AI 2026: vượt qua Context Rot (32K–64K), vách đá giá 200K–272K, kiến trúc CoALA 5 tầng, nén KV-Cache.&quot;, &quot;en&quot;: &quot;Production guide to AI agent memory management and token optimization: overcoming Context Rot (32K–64K), the 200K–272K pricing cliff.&quot;}">
   <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
   <header class="guide-heading">
     <p class="guide-eyebrow"><span data-language="vi">Trụ cột Kỹ thuật Ngữ cảnh · Bộ nhớ &amp; Token AI</span><span data-language="en" hidden>Context Engineering Pillar · AI Memory &amp; Token Efficiency</span></p>

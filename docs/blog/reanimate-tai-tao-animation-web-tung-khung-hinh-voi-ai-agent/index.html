@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Reanimate Skill: Tái tạo Animation Web Từng Khung Hình bằng AI — VAS</title>
-  <meta name="description" content="Hướng dẫn dùng skill reanimate trên VAS để sao chép và kiểm chứng chuyển động CSS, React, Canvas/WebGL từ website, video hoặc GIF từng khung hình với Playwright và ffmpeg.">
+  <title>Reanimate: tái tạo chuyển động web theo khung hình</title>
+  <meta name="description" content="Hướng dẫn dùng skill reanimate trên VAS để sao chép và kiểm chứng chuyển động CSS, React, Canvas/WebGL từ website, video hoặc GIF từng khung hình.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f3efea">
   <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/reanimate-tai-tao-animation-web-tung-khung-hinh-voi-ai-agent/">
@@ -15,17 +15,17 @@
   <link rel="stylesheet" href="../blog.css">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Vie Agentic Skill">
-  <meta property="og:title" content="Reanimate Skill: Tái tạo Animation Web Từng Khung Hình bằng AI">
-  <meta property="og:description" content="Hướng dẫn dùng skill reanimate trên VAS để sao chép và kiểm chứng chuyển động CSS, React, Canvas/WebGL từ website, video hoặc GIF từng khung hình với Playwright và ffmpeg.">
+  <meta property="og:title" content="Reanimate: tái tạo chuyển động web theo khung hình">
+  <meta property="og:description" content="Hướng dẫn dùng skill reanimate trên VAS để sao chép và kiểm chứng chuyển động CSS, React, Canvas/WebGL từ website, video hoặc GIF từng khung hình.">
   <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/reanimate-tai-tao-animation-web-tung-khung-hinh-voi-ai-agent/">
   <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/reanimate-frame-by-frame-motion.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Reanimate Skill: Tái tạo Animation Web Từng Khung Hình bằng AI">
-  <meta name="twitter:description" content="Sao chép và kiểm chứng chuyển động web, video, GIF hoặc WebGL từng khung hình với skill reanimate trên Vie Agentic Skill.">
+  <meta name="twitter:title" content="Reanimate: tái tạo chuyển động web theo khung hình">
+  <meta name="twitter:description" content="Hướng dẫn dùng skill reanimate trên VAS để sao chép và kiểm chứng chuyển động CSS, React, Canvas/WebGL từ website, video hoặc GIF từng khung hình.">
   <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/reanimate-frame-by-frame-motion.jpg">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Reanimate Skill: Tái tạo Animation Web Từng Khung Hình bằng AI","description":"Hướng dẫn dùng skill reanimate trên VAS để sao chép và kiểm chứng chuyển động CSS, React, Canvas/WebGL từ website, video hoặc GIF từng khung hình với Playwright và ffmpeg.","url":"https://vie-agentic-skills.vercel.app/blog/reanimate-tai-tao-animation-web-tung-khung-hinh-voi-ai-agent/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/reanimate-tai-tao-animation-web-tung-khung-hinh-voi-ai-agent/","inLanguage":["vi","en"],"datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/reanimate-frame-by-frame-motion.jpg"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Reanimate: tái tạo chuyển động web theo khung hình","description":"Hướng dẫn dùng skill reanimate trên VAS để sao chép và kiểm chứng chuyển động CSS, React, Canvas/WebGL từ website, video hoặc GIF từng khung hình.","url":"https://vie-agentic-skills.vercel.app/blog/reanimate-tai-tao-animation-web-tung-khung-hinh-voi-ai-agent/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/reanimate-tai-tao-animation-web-tung-khung-hinh-voi-ai-agent/","inLanguage":["vi","en"],"datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/reanimate-frame-by-frame-motion.jpg"}</script>
   <script src="../blog.js" defer></script>
 </head>
 <body>
@@ -42,8 +42,8 @@
   </div>
 </div></header>
 <main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
-  data-page-titles='{"vi":"Reanimate Skill: Tái tạo Animation Web Từng Khung Hình bằng AI — VAS","en":"Reanimate Skill Tutorial: Frame-by-Frame Web Animation Reverse-Engineering — VAS"}'
-  data-page-descriptions='{"vi":"Hướng dẫn dùng skill reanimate trên VAS để sao chép và kiểm chứng chuyển động CSS, React, Canvas/WebGL từ website, video hoặc GIF từng khung hình với Playwright và ffmpeg.","en":"How to use the reanimate skill in VAS to capture, spec, rebuild, and frame-by-frame verify CSS, React, Canvas, and WebGL animations from any website, video, or GIF."}'>
+  data-page-titles="{&quot;vi&quot;: &quot;Reanimate: tái tạo chuyển động web theo khung hình&quot;, &quot;en&quot;: &quot;Reanimate: Frame-by-Frame Web Animation&quot;}"
+  data-page-descriptions="{&quot;vi&quot;: &quot;Hướng dẫn dùng skill reanimate trên VAS để sao chép và kiểm chứng chuyển động CSS, React, Canvas/WebGL từ website, video hoặc GIF từng khung hình.&quot;, &quot;en&quot;: &quot;How to use the reanimate skill in VAS to capture, spec, rebuild, and frame-by-frame verify CSS, React, Canvas, and WebGL animations from any website.&quot;}">
   <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
   <header class="guide-heading">
     <p class="guide-eyebrow"><span data-language="vi">Hoạt họa Web · Kiểm chứng Từng Khung Hình</span><span data-language="en" hidden>Web Motion · Frame-by-Frame Verification</span></p>

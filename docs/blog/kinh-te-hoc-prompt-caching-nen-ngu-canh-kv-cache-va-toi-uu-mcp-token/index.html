@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Kinh tế học Prompt Caching, Nén KV-Cache &amp; Giảm 85% Token MCP — VAS</title>
-  <meta name="description" content="Cách bảo toàn KV-Cache hit rate >91% bằng quy tắc nén muộn theo khối, cắt 85% token công cụ MCP với defer_loading, so sánh giá Prompt Caching Claude/OpenAI/Gemini cuối 2026 và SGLang vs vLLM.">
+  <title>Prompt Caching, nén ngữ cảnh và chi phí token</title>
+  <meta name="description" content="Cách bảo toàn KV-Cache hit rate &gt;91% bằng quy tắc nén muộn theo khối, cắt 85% token công cụ MCP với defer_loading. Xem ví dụ thực tế với VAS.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f3efea">
   <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/kinh-te-hoc-prompt-caching-nen-ngu-canh-kv-cache-va-toi-uu-mcp-token/">
@@ -15,17 +15,17 @@
   <link rel="stylesheet" href="../blog.css">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Vie Agentic Skill">
-  <meta property="og:title" content="Kinh tế học Prompt Caching, Nén KV-Cache &amp; Giảm 85% Token MCP">
-  <meta property="og:description" content="Cách bảo toàn KV-Cache hit rate >91% bằng quy tắc nén muộn theo khối, cắt 85% token công cụ MCP với defer_loading, so sánh giá Prompt Caching Claude/OpenAI/Gemini cuối 2026 và SGLang vs vLLM.">
+  <meta property="og:title" content="Prompt Caching, nén ngữ cảnh và chi phí token">
+  <meta property="og:description" content="Cách bảo toàn KV-Cache hit rate &gt;91% bằng quy tắc nén muộn theo khối, cắt 85% token công cụ MCP với defer_loading. Xem ví dụ thực tế với VAS.">
   <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/kinh-te-hoc-prompt-caching-nen-ngu-canh-kv-cache-va-toi-uu-mcp-token/">
   <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/prompt-caching-kv-cache-mcp.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Kinh tế học Prompt Caching, Nén KV-Cache &amp; Giảm 85% Token MCP">
-  <meta name="twitter:description" content="Quy tắc nén muộn theo khối bảo toàn KV-Cache, MCP defer_loading giảm 85% token, cảnh báo định dạng TOON và bảng giá Prompt Caching cuối 2026.">
+  <meta name="twitter:title" content="Prompt Caching, nén ngữ cảnh và chi phí token">
+  <meta name="twitter:description" content="Cách bảo toàn KV-Cache hit rate &gt;91% bằng quy tắc nén muộn theo khối, cắt 85% token công cụ MCP với defer_loading. Xem ví dụ thực tế với VAS.">
   <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/prompt-caching-kv-cache-mcp.jpg">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Kinh tế học Prompt Caching, Nén KV-Cache & Giảm 85% Token MCP","description":"Cách bảo toàn KV-Cache hit rate >91% bằng quy tắc nén muộn theo khối, cắt 85% token công cụ MCP với defer_loading, so sánh giá Prompt Caching Claude/OpenAI/Gemini cuối 2026 và SGLang vs vLLM.","url":"https://vie-agentic-skills.vercel.app/blog/kinh-te-hoc-prompt-caching-nen-ngu-canh-kv-cache-va-toi-uu-mcp-token/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/kinh-te-hoc-prompt-caching-nen-ngu-canh-kv-cache-va-toi-uu-mcp-token/","inLanguage":["vi","en"],"datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/prompt-caching-kv-cache-mcp.jpg"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Prompt Caching, nén ngữ cảnh và chi phí token","description":"Cách bảo toàn KV-Cache hit rate >91% bằng quy tắc nén muộn theo khối, cắt 85% token công cụ MCP với defer_loading. Xem ví dụ thực tế với VAS.","url":"https://vie-agentic-skills.vercel.app/blog/kinh-te-hoc-prompt-caching-nen-ngu-canh-kv-cache-va-toi-uu-mcp-token/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/kinh-te-hoc-prompt-caching-nen-ngu-canh-kv-cache-va-toi-uu-mcp-token/","inLanguage":["vi","en"],"datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/prompt-caching-kv-cache-mcp.jpg"}</script>
   <script src="../blog.js" defer></script>
 </head>
 <body>
@@ -42,8 +42,8 @@
   </div>
 </div></header>
 <main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
-  data-page-titles='{"vi":"Kinh tế học Prompt Caching, Nén KV-Cache & Giảm 85% Token MCP — VAS","en":"Prompt Caching Economics, Cache-Aware Compaction & 85% MCP Token Savings — VAS"}'
-  data-page-descriptions='{"vi":"Cách bảo toàn KV-Cache hit rate >91% bằng quy tắc nén muộn theo khối, cắt 85% token công cụ MCP với defer_loading, so sánh giá Prompt Caching Claude/OpenAI/Gemini cuối 2026 và SGLang vs vLLM.","en":"Keep >91% KV-cache hit rates with block compaction, cut MCP tool bloat by 85% via deferred loading, avoid TOON tool-output cascades, compare late-2026 Prompt Caching economics, and evaluate SGLang vs vLLM."}'>
+  data-page-titles="{&quot;vi&quot;: &quot;Prompt Caching, nén ngữ cảnh và chi phí token&quot;, &quot;en&quot;: &quot;Prompt Caching, Context Compression and Token Costs&quot;}"
+  data-page-descriptions="{&quot;vi&quot;: &quot;Cách bảo toàn KV-Cache hit rate &gt;91% bằng quy tắc nén muộn theo khối, cắt 85% token công cụ MCP với defer_loading. Xem ví dụ thực tế với VAS.&quot;, &quot;en&quot;: &quot;Keep &gt;91% KV-cache hit rates with block compaction, cut MCP tool bloat by 85% via deferred loading, avoid TOON tool-output cascades.&quot;}">
   <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
   <header class="guide-heading">
     <p class="guide-eyebrow"><span data-language="vi">Tối ưu Token · KV-Cache &amp; Giao thức MCP</span><span data-language="en" hidden>Token Optimization · KV-Cache &amp; MCP Protocol</span></p>

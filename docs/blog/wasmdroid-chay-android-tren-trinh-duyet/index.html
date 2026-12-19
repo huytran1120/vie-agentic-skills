@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>wasmdroid là gì? Chạy Android trong tab trình duyệt — VAS</title>
-  <meta name="description" content="Tìm hiểu cách wasmdroid chạy LineageOS trong trình duyệt và cách đánh giá một bản demo APK bằng WebAssembly.">
+  <meta name="description" content="Tìm hiểu cách wasmdroid chạy LineageOS trong trình duyệt và cách đánh giá một bản demo APK bằng WebAssembly. Xem ví dụ thực tế với VAS.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f3efea">
   <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/wasmdroid-chay-android-tren-trinh-duyet/">
@@ -15,17 +15,17 @@
   <link rel="stylesheet" href="../blog.css">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Vie Agentic Skill">
-  <meta property="og:title" content="wasmdroid là gì? Chạy Android trong tab trình duyệt">
-  <meta property="og:description" content="Tìm hiểu cách wasmdroid chạy LineageOS trong trình duyệt và cách đánh giá một bản demo APK bằng WebAssembly.">
+  <meta property="og:title" content="wasmdroid là gì? Chạy Android trong tab trình duyệt — VAS">
+  <meta property="og:description" content="Tìm hiểu cách wasmdroid chạy LineageOS trong trình duyệt và cách đánh giá một bản demo APK bằng WebAssembly. Xem ví dụ thực tế với VAS.">
   <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/wasmdroid-chay-android-tren-trinh-duyet/">
-  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/top-5-ai-github-repos-trending-week.jpg">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/wasmdroid-chay-android-tren-trinh-duyet-vas.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="wasmdroid là gì? Chạy Android trong tab trình duyệt">
-  <meta name="twitter:description" content="Tìm hiểu cách wasmdroid chạy LineageOS trong trình duyệt và cách đánh giá một bản demo APK bằng WebAssembly.">
-  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/top-5-ai-github-repos-trending-week.jpg">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "wasmdroid là gì? Chạy Android trong tab trình duyệt", "description": "Tìm hiểu cách wasmdroid chạy LineageOS trong trình duyệt và cách đánh giá một bản demo APK bằng WebAssembly.", "url": "https://vie-agentic-skills.vercel.app/blog/wasmdroid-chay-android-tren-trinh-duyet/", "mainEntityOfPage": "https://vie-agentic-skills.vercel.app/blog/wasmdroid-chay-android-tren-trinh-duyet/", "inLanguage": ["vi", "en"], "datePublished": "2026-12-16", "dateModified": "2026-12-16", "author": {"@type": "Person", "name": "Huy Tran", "url": "https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"}, "publisher": {"@type": "Organization", "name": "Vie Agentic Skill", "url": "https://vie-agentic-skills.vercel.app/"}, "image": "https://vie-agentic-skills.vercel.app/assets/blog/top-5-ai-github-repos-trending-week.jpg"}</script>
+  <meta name="twitter:title" content="wasmdroid là gì? Chạy Android trong tab trình duyệt — VAS">
+  <meta name="twitter:description" content="Tìm hiểu cách wasmdroid chạy LineageOS trong trình duyệt và cách đánh giá một bản demo APK bằng WebAssembly. Xem ví dụ thực tế với VAS.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/wasmdroid-chay-android-tren-trinh-duyet-vas.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"wasmdroid là gì? Chạy Android trong tab trình duyệt — VAS","description":"Tìm hiểu cách wasmdroid chạy LineageOS trong trình duyệt và cách đánh giá một bản demo APK bằng WebAssembly. Xem ví dụ thực tế với VAS.","url":"https://vie-agentic-skills.vercel.app/blog/wasmdroid-chay-android-tren-trinh-duyet/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/wasmdroid-chay-android-tren-trinh-duyet/","inLanguage":["vi","en"],"datePublished":"2026-12-16","dateModified":"2026-12-16","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/wasmdroid-chay-android-tren-trinh-duyet-vas.jpg"}</script>
   <script src="../blog.js" defer></script>
 </head>
 <body>
@@ -41,7 +41,7 @@
     <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
   </div>
 </div></header>
-<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1" data-page-titles="{&quot;vi&quot;: &quot;wasmdroid là gì? Chạy Android trong tab trình duyệt — VAS&quot;, &quot;en&quot;: &quot;What Is wasmdroid? Running Android in a Browser Tab — VAS&quot;}" data-page-descriptions="{&quot;vi&quot;: &quot;Tìm hiểu cách wasmdroid chạy LineageOS trong trình duyệt và cách đánh giá một bản demo APK bằng WebAssembly.&quot;, &quot;en&quot;: &quot;See how wasmdroid runs LineageOS in a browser and how to evaluate a WebAssembly-based APK demo.&quot;}">
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1" data-page-titles="{&quot;vi&quot;: &quot;wasmdroid là gì? Chạy Android trong tab trình duyệt — VAS&quot;, &quot;en&quot;: &quot;What Is wasmdroid? Running Android in a Browser Tab — VAS&quot;}" data-page-descriptions="{&quot;vi&quot;: &quot;Tìm hiểu cách wasmdroid chạy LineageOS trong trình duyệt và cách đánh giá một bản demo APK bằng WebAssembly. Xem ví dụ thực tế với VAS.&quot;, &quot;en&quot;: &quot;See how wasmdroid runs LineageOS in a browser and how to evaluate a WebAssembly-based APK demo. See how to apply the workflow to your own project.&quot;}">
   <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a> / <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
   <header class="guide-heading">
     <p class="guide-eyebrow"><span data-language="vi">Android và WebAssembly</span><span data-language="en" hidden>Android and WebAssembly</span></p>
@@ -50,7 +50,7 @@
   </header>
   <div class="guide-layout">
     <article class="guide-prose">
-      <figure class="guide-cover"><img src="../../assets/blog/top-5-ai-github-repos-trending-week.jpg" alt="Ảnh minh họa các dự án GitHub" width="1200" height="675" decoding="async"></figure>
+      <figure class="guide-cover"><img src="../../assets/blog/wasmdroid-chay-android-tren-trinh-duyet-vas.jpg" alt="Ảnh minh họa các dự án GitHub" width="1200" height="675" decoding="async"></figure>
       <p class="guide-lead"><span data-language="vi">wasmdroid đưa môi trường Android dựa trên LineageOS vào tab trình duyệt. README mô tả dự án dùng unkernel, một nhân Linux được biên dịch sang WebAssembly. Dự án cung cấp các môi trường Android khác nhau và nhận tệp APK của người dùng.</span><span data-language="en" hidden>wasmdroid brings a LineageOS-based Android environment to the browser. The repository describes its use of unkernel, a Linux kernel compiled to WebAssembly. The project offers several Android environments and accepts user-supplied APKs.</span> <a href="https://github.com/Aditya1404Sal/wasmdroid">wasmdroid · GitHub</a></p>
       <h2 id="kien-truc"><span data-language="vi">WebAssembly đứng ở đâu trong kiến trúc?</span><span data-language="en" hidden>Where does WebAssembly fit?</span></h2>
       <p><span data-language="vi">WebAssembly là định dạng mã mà trình duyệt có thể chạy. Trong wasmdroid, lớp Android vẫn có môi trường riêng để chạy ứng dụng. Khi xem demo, phân biệt giao diện trang web với màn hình Android bên trong, rồi kiểm tra thao tác gửi tệp, mở ứng dụng và lưu trạng thái từng bước. Ba việc này có thể thành công hoặc thất bại vì những nguyên nhân khác nhau.</span><span data-language="en" hidden>WebAssembly is a code format browsers can execute. The Android environment still provides the services that apps expect. When evaluating a demo, distinguish the web controls from the Android display inside them. Test file transfer, app startup, and persistence as separate steps so that you can identify which layer is responsible for a problem.</span></p>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Tạo Slide Nghiên cứu PowerPoint &amp; Trực quan Khoa học 3D với AI — VAS</title>
-  <meta name="description" content="Hướng dẫn dùng research-slides (PowerPoint công thức OMML chuẩn), 4 skill SciVis (ParaView, Napari, TTK, VMD) và ncu-report-skill (MIT HAN Lab CUDA profiling) trên VAS.">
+  <title>Tạo slide nghiên cứu với AI</title>
+  <meta name="description" content="Hướng dẫn dùng research-slides (PowerPoint công thức OMML chuẩn), 4 skill SciVis (ParaView, Napari, TTK, VMD). Xem ví dụ thực tế với VAS.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f3efea">
   <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/tao-slide-nghien-cuu-powerpoint-va-truc-quan-khoa-hoc-voi-ai-agent/">
@@ -15,17 +15,17 @@
   <link rel="stylesheet" href="../blog.css">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Vie Agentic Skill">
-  <meta property="og:title" content="Tạo Slide Nghiên cứu PowerPoint &amp; Trực quan Khoa học 3D với AI">
-  <meta property="og:description" content="Hướng dẫn dùng research-slides (PowerPoint công thức OMML chuẩn), 4 skill SciVis (ParaView, Napari, TTK, VMD) và ncu-report-skill (MIT HAN Lab CUDA profiling) trên VAS.">
+  <meta property="og:title" content="Tạo slide nghiên cứu với AI">
+  <meta property="og:description" content="Hướng dẫn dùng research-slides (PowerPoint công thức OMML chuẩn), 4 skill SciVis (ParaView, Napari, TTK, VMD). Xem ví dụ thực tế với VAS.">
   <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/tao-slide-nghien-cuu-powerpoint-va-truc-quan-khoa-hoc-voi-ai-agent/">
   <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/research-slides-scivis-gpu.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Tạo Slide Nghiên cứu PowerPoint &amp; Trực quan Khoa học 3D với AI">
-  <meta name="twitter:description" content="Hướng dẫn dùng research-slides (PowerPoint công thức OMML chuẩn), 4 skill SciVis (ParaView, Napari, TTK, VMD) và ncu-report-skill (MIT HAN Lab CUDA profiling) trên VAS.">
+  <meta name="twitter:title" content="Tạo slide nghiên cứu với AI">
+  <meta name="twitter:description" content="Hướng dẫn dùng research-slides (PowerPoint công thức OMML chuẩn), 4 skill SciVis (ParaView, Napari, TTK, VMD). Xem ví dụ thực tế với VAS.">
   <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/research-slides-scivis-gpu.jpg">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Tạo Slide Nghiên cứu PowerPoint & Trực quan Khoa học 3D với AI","description":"Hướng dẫn dùng research-slides (PowerPoint công thức OMML chuẩn), 4 skill SciVis (ParaView, Napari, TTK, VMD) và ncu-report-skill (MIT HAN Lab CUDA profiling) trên VAS.","url":"https://vie-agentic-skills.vercel.app/blog/tao-slide-nghien-cuu-powerpoint-va-truc-quan-khoa-hoc-voi-ai-agent/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/tao-slide-nghien-cuu-powerpoint-va-truc-quan-khoa-hoc-voi-ai-agent/","inLanguage":["vi","en"],"datePublished":"2026-12-16","dateModified":"2026-12-16","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/research-slides-scivis-gpu.jpg"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Tạo slide nghiên cứu với AI","description":"Hướng dẫn dùng research-slides (PowerPoint công thức OMML chuẩn), 4 skill SciVis (ParaView, Napari, TTK, VMD). Xem ví dụ thực tế với VAS.","url":"https://vie-agentic-skills.vercel.app/blog/tao-slide-nghien-cuu-powerpoint-va-truc-quan-khoa-hoc-voi-ai-agent/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/tao-slide-nghien-cuu-powerpoint-va-truc-quan-khoa-hoc-voi-ai-agent/","inLanguage":["vi","en"],"datePublished":"2026-12-16","dateModified":"2026-12-16","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/research-slides-scivis-gpu.jpg"}</script>
   <script src="../blog.js" defer></script>
 </head>
 <body>
@@ -42,8 +42,8 @@
   </div>
 </div></header>
 <main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
-  data-page-titles='{"vi":"Tạo Slide Nghiên cứu PowerPoint & Trực quan Khoa học 3D với AI — VAS","en":"Academic PowerPoint Slides, 3D SciVis & GPU Profiling with AI Agents — VAS"}'
-  data-page-descriptions='{"vi":"Hướng dẫn dùng research-slides (PowerPoint công thức OMML chuẩn), 4 skill SciVis (ParaView, Napari, TTK, VMD) và ncu-report-skill (MIT HAN Lab CUDA profiling) trên VAS.","en":"Build editable academic PowerPoint decks with native OMML equations (research-slides), automate ParaView/Napari/VMD 3D SciVis, and profile CUDA kernels with MIT HAN Lab ncu-report-skill."}'>
+  data-page-titles="{&quot;vi&quot;: &quot;Tạo slide nghiên cứu với AI&quot;, &quot;en&quot;: &quot;Build Research Slides with AI&quot;}"
+  data-page-descriptions="{&quot;vi&quot;: &quot;Hướng dẫn dùng research-slides (PowerPoint công thức OMML chuẩn), 4 skill SciVis (ParaView, Napari, TTK, VMD). Xem ví dụ thực tế với VAS.&quot;, &quot;en&quot;: &quot;Build editable academic PowerPoint decks with native OMML equations (research-slides), automate ParaView/Napari/VMD 3D SciVis, and profile CUDA kernels.&quot;}">
   <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
   <header class="guide-heading">
     <p class="guide-eyebrow"><span data-language="vi">Khoa học, Học thuật &amp; Hiệu năng GPU</span><span data-language="en" hidden>Academic Research, SciVis &amp; GPU Performance</span></p>

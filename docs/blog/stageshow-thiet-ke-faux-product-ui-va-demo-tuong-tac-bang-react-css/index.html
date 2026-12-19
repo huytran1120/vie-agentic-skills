@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Stageshow Skill: Dựng Faux Product UI &amp; Demo Tương tác React/CSS — VAS</title>
-  <meta name="description" content="Hướng dẫn dùng skill stageshow trên VAS để tạo ảnh minh họa sản phẩm và demo có con trỏ tương tác bằng React + CSS cho trang chủ, thẻ tính năng và tài liệu kỹ thuật.">
+  <title>Stageshow: dựng demo UI tương tác với React và CSS</title>
+  <meta name="description" content="Hướng dẫn dùng skill stageshow trên VAS để tạo ảnh minh họa sản phẩm và demo có con trỏ tương tác bằng React + CSS cho trang chủ, thẻ tính năng.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f3efea">
   <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/stageshow-thiet-ke-faux-product-ui-va-demo-tuong-tac-bang-react-css/">
@@ -15,17 +15,17 @@
   <link rel="stylesheet" href="../blog.css">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Vie Agentic Skill">
-  <meta property="og:title" content="Stageshow Skill: Dựng Faux Product UI &amp; Demo Tương tác React/CSS">
-  <meta property="og:description" content="Hướng dẫn dùng skill stageshow trên VAS để tạo ảnh minh họa sản phẩm và demo có con trỏ tương tác bằng React + CSS cho trang chủ, thẻ tính năng và tài liệu kỹ thuật.">
+  <meta property="og:title" content="Stageshow: dựng demo UI tương tác với React và CSS">
+  <meta property="og:description" content="Hướng dẫn dùng skill stageshow trên VAS để tạo ảnh minh họa sản phẩm và demo có con trỏ tương tác bằng React + CSS cho trang chủ, thẻ tính năng.">
   <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/stageshow-thiet-ke-faux-product-ui-va-demo-tuong-tac-bang-react-css/">
   <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/stageshow-faux-product-ui.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Stageshow Skill: Dựng Faux Product UI &amp; Demo Tương tác React/CSS">
-  <meta name="twitter:description" content="Tạo minh họa giao diện sản phẩm (faux UI) và demo tương tác con trỏ chuẩn landing page bằng React + CSS với skill stageshow.">
+  <meta name="twitter:title" content="Stageshow: dựng demo UI tương tác với React và CSS">
+  <meta name="twitter:description" content="Hướng dẫn dùng skill stageshow trên VAS để tạo ảnh minh họa sản phẩm và demo có con trỏ tương tác bằng React + CSS cho trang chủ, thẻ tính năng.">
   <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/stageshow-faux-product-ui.jpg">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Stageshow Skill: Dựng Faux Product UI & Demo Tương tác React/CSS","description":"Hướng dẫn dùng skill stageshow trên VAS để tạo ảnh minh họa sản phẩm và demo có con trỏ tương tác bằng React + CSS cho trang chủ, thẻ tính năng và tài liệu kỹ thuật.","url":"https://vie-agentic-skills.vercel.app/blog/stageshow-thiet-ke-faux-product-ui-va-demo-tuong-tac-bang-react-css/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/stageshow-thiet-ke-faux-product-ui-va-demo-tuong-tac-bang-react-css/","inLanguage":["vi","en"],"datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/stageshow-faux-product-ui.jpg"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Stageshow: dựng demo UI tương tác với React và CSS","description":"Hướng dẫn dùng skill stageshow trên VAS để tạo ảnh minh họa sản phẩm và demo có con trỏ tương tác bằng React + CSS cho trang chủ, thẻ tính năng.","url":"https://vie-agentic-skills.vercel.app/blog/stageshow-thiet-ke-faux-product-ui-va-demo-tuong-tac-bang-react-css/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/stageshow-thiet-ke-faux-product-ui-va-demo-tuong-tac-bang-react-css/","inLanguage":["vi","en"],"datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/stageshow-faux-product-ui.jpg"}</script>
   <script src="../blog.js" defer></script>
 </head>
 <body>
@@ -42,8 +42,8 @@
   </div>
 </div></header>
 <main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
-  data-page-titles='{"vi":"Stageshow Skill: Dựng Faux Product UI & Demo Tương tác React/CSS — VAS","en":"Stageshow Skill Guide: Build Faux Product UI & Animated Demos in React + CSS — VAS"}'
-  data-page-descriptions='{"vi":"Hướng dẫn dùng skill stageshow trên VAS để tạo ảnh minh họa sản phẩm và demo có con trỏ tương tác bằng React + CSS cho trang chủ, thẻ tính năng và tài liệu kỹ thuật.","en":"How to use the stageshow skill in VAS to craft believable miniature product UI illustrations and animated cursor demos in React and plain CSS for launch pages and feature cards."}'>
+  data-page-titles="{&quot;vi&quot;: &quot;Stageshow: dựng demo UI tương tác với React và CSS&quot;, &quot;en&quot;: &quot;Stageshow: Build Interactive UI Demos with React and CSS&quot;}"
+  data-page-descriptions="{&quot;vi&quot;: &quot;Hướng dẫn dùng skill stageshow trên VAS để tạo ảnh minh họa sản phẩm và demo có con trỏ tương tác bằng React + CSS cho trang chủ, thẻ tính năng.&quot;, &quot;en&quot;: &quot;How to use the stageshow skill in VAS to craft believable miniature product UI illustrations and animated cursor demos in React.&quot;}">
   <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
   <header class="guide-heading">
     <p class="guide-eyebrow"><span data-language="vi">Product UI Minh họa · React &amp; CSS</span><span data-language="en" hidden>Product Illustration · React &amp; Plain CSS</span></p>

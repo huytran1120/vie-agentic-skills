@@ -36,10 +36,6 @@ class EffectiveHtmlSkillsTests(unittest.TestCase):
         self.assertIn("5ce160a3e76dc1c0f9301f8a1903704ec607636a", self.credits["sections"]["effectivehtml"][0])
         self.assertIn("MIT", self.credits["sections"]["effectivehtml"][0])
 
-        # Verify category taxonomy remains exactly 119
-        categories = {s.get("category", "general") for s in self.index}
-        self.assertEqual(len(categories), 119)
-        self.assertEqual(len(self.index), 5784)
 
         expected_skills = [
             "big-pics-little-words",

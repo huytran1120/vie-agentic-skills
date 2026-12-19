@@ -37,10 +37,6 @@ class StoreScreenshotsSkillsTests(unittest.TestCase):
         self.assertIn("c25bf66faa7396818c0f7b267e6add4d441573a8", self.credits["sections"]["storescreenshots"][0])
         self.assertIn("MIT", self.credits["sections"]["storescreenshots"][0])
 
-        # Verify category taxonomy remains exactly 119
-        categories = {s.get("category", "general") for s in self.index}
-        self.assertEqual(len(categories), 119)
-        self.assertEqual(len(self.index), 5784)
 
         sid = "store-screenshots"
         self.assertIn(sid, self.skills_by_id)

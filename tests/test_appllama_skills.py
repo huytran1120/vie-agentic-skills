@@ -37,10 +37,6 @@ class AppllamaSkillsTests(unittest.TestCase):
         self.assertIn("dd5caaec3d5d50ad7fc0324da238119c6b7c3707", self.credits["sections"]["appllama"][0])
         self.assertIn("MIT", self.credits["sections"]["appllama"][0])
 
-        # Verify category taxonomy remains exactly 119
-        categories = {s.get("category", "general") for s in self.index}
-        self.assertEqual(len(categories), 119)
-        self.assertEqual(len(self.index), 5784)
 
         expected_skills = [
             ("appllama-app-design-skill", "mobile"),

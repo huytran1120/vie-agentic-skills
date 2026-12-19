@@ -633,7 +633,14 @@ class PagesBuildTests(unittest.TestCase):
             self.assertTrue(url.startswith(f"https://raw.githubusercontent.com/{PAGES.REPOSITORY}/{REVISION}/skills/"))
         for sid in ids:
             self.assertTrue((output / "skills" / sid / "SKILL.md").is_file(), sid)
-        for page in (output / "skill").glob("*/index.html"):
+        skill_pages = list((output / "skill").glob("*/index.html"))
+        self.assertGreaterEqual(len(skill_pages), 500)
+        for prefix in ("hub", "en/hub"):
+            directory = (output / prefix / "index.html").read_text()
+            for page in skill_pages:
+                self.assertIn(f'/skill/{page.parent.name}/"', directory, page.parent.name)
+        for page in skill_pages:
+            self.assertIn('class="skill-review"', page.read_text())
             self.assertIn(f'data-feedback="{page.parent.name}"', page.read_text())
         self.assertIn("api/categories.json", (output / "llms.txt").read_text())
         self.assertLess(sum(p.stat().st_size for p in output.rglob("*") if p.is_file()), 600_000_000)
@@ -794,7 +801,7 @@ class PagesBuildTests(unittest.TestCase):
         self.assertIn('data-default-lang="en"', en_manim)
         self.assertIn("3b1b style video", en_manim)
         self.assertIn("Four growing squares", en_manim)
-        self.assertIn("<title>3Blue1Brown (3b1b) Style Math Videos with Manim &amp; Python — VAS</title>", en_manim)
+        self.assertIn("<title>3Blue1Brown (3b1b) Style Math Videos with Manim &amp; Python</title>", en_manim)
         self.assertIn('rel="canonical" href="https://vie-agentic-skills.vercel.app/en/blog/tao-video-khoa-hoc-manim-3b1b/"', en_manim)
         self.assertIn('hreflang="vi" href="https://vie-agentic-skills.vercel.app/blog/tao-video-khoa-hoc-manim-3b1b/"', en_manim)
         self.assertIn('"inLanguage": "en"', en_manim)
@@ -809,11 +816,14 @@ class PagesBuildTests(unittest.TestCase):
             page = (output / "skill" / skill_id / "index.html").read_text(encoding="utf-8")
             description = escape(PAGES.SKILL_DEEP_GUIDES[skill_id]["desc_en"], quote=True)
             self.assertIn(f'<meta name="description" content="{description}">', page, skill_id)
+        from test_blog_pages import SLUGS
+
         # Verify every generated /blog/, /hub/, /en/blog/, /en/hub/ page is pure single-language HTML with native VI <-> EN link
         vi_pages = sorted((output / "blog").rglob("index.html")) + sorted((output / "hub").rglob("index.html"))
         en_pages = sorted((output / "en").rglob("index.html"))
-        self.assertGreaterEqual(len(vi_pages), 96)
-        self.assertGreaterEqual(len(en_pages), 96)
+        for prefix in ("blog", "en/blog"):
+            self.assertSetEqual({p.parent.name for p in (output / prefix).glob("*/index.html")},
+                                set(SLUGS), prefix)
         for vi_page in vi_pages:
             raw = vi_page.read_text(encoding="utf-8")
             self.assertIn('data-single-lang="vi"', raw, f"Missing single-lang VI marker in {vi_page}")
@@ -881,8 +891,7 @@ class PagesBuildTests(unittest.TestCase):
             "dc": "http://purl.org/dc/elements/1.1/",
             "media": "http://search.yahoo.com/mrss/",
         }
-        expected_articles = len(list((output / "blog").glob("*/index.html")))
-        self.assertEqual(expected_articles, 96)
+        expected_articles = len(SLUGS)
         for feed_rel, expected_self, link_prefix in (
             ("feed.xml", "https://vie-agentic-skills.vercel.app/feed.xml", "https://vie-agentic-skills.vercel.app/blog/"),
             ("en/feed.xml", "https://vie-agentic-skills.vercel.app/en/feed.xml", "https://vie-agentic-skills.vercel.app/en/blog/"),
