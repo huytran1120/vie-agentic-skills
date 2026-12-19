@@ -1871,8 +1871,8 @@ test('researchexplainer retains exact source filtering, MIT / CC licenses and ag
 
 test('googleskills retains exact source filtering, Apache-2.0 license and agent prompts', () => {
   const gSkills = catalog.filterSkills(skills, { sources: ['googleskills'] });
-  assert.equal(gSkills.length, 184);
-  assert.equal(catalog.filterSkills(skills, { query: 'google/skills' }).length, 184);
+  assert.equal(gSkills.length, 219);
+  assert.equal(catalog.filterSkills(skills, { query: 'google/skills' }).length, 219);
   const gcloudSkill = gSkills.find(s => s.id === 'gcloud');
   assert.ok(gcloudSkill);
   assert.equal(gcloudSkill.source_repo, 'google/skills');
@@ -1882,7 +1882,7 @@ test('googleskills retains exact source filtering, Apache-2.0 license and agent 
   assert.equal(gcloudSkill.risk, 'safe');
 
   for (const language of ['vi', 'en']) {
-    assert.ok(i18n.translate('collections.googleskills', language).startsWith('184 '));
+    assert.ok(i18n.translate('collections.googleskills', language).startsWith('219 '));
     for (const [agent] of catalog.agents.filter(([key]) => key !== 'all')) {
       const prompt = catalog.agentInstallPrompt(gcloudSkill, agent, language);
       assert.ok(prompt.includes(`/install-manifests/${gcloudSkill.id}.json`));
@@ -1894,7 +1894,7 @@ test('googleskills retains exact source filtering, Apache-2.0 license and agent 
 
   const html = fs.readFileSync(path.join(root, 'docs/index.html'), 'utf8');
   assert.ok(html.includes('name="source" value="googleskills"'));
-  assert.ok(html.includes('data-source-count="googleskills">184<'));
+  assert.ok(html.includes('data-source-count="googleskills">219<'));
   assert.ok(html.includes('id="googleskills-collection"'));
 });
 

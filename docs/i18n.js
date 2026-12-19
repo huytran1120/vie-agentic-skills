@@ -192,7 +192,7 @@
     'collections.effectivehtml': ['8 skill · Effective HTML →', '8 skills · Effective HTML →'],
     'collections.videocreation': ['1 skill · Video Creation →', '1 skill · Video Creation →'],
     'collections.researchexplainer': ['4 skill · Research Explainer & Manim →', '4 skills · Research Explainer & Manim →'],
-    'collections.googleskills': ['184 skill · Google Skills →', '184 skills · Google Skills →'],
+    'collections.googleskills': ['219 skill · Google Skills →', '219 skills · Google Skills →'],
     'collections.headless': ['1 skill · Headless →', '1 skill · Headless →'],
     'collections.motionprompt': ['1 skill · Motion Prompt →', '1 skill · Motion Prompt →'],
     'collections.janestreet': ['1 skill · Jane Street →', '1 skill · Jane Street →'],

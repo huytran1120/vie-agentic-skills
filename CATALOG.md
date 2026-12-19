@@ -1,6 +1,6 @@
 # Vie Agentic Skill (VAS) - Catalog
 
-Tổng hợp **5,821** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
+Tổng hợp **5,856** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
 
 | Danh mục | Số lượng | Lệnh cài đặt nhanh |
 | :--- | :---: | :--- |
@@ -12,7 +12,7 @@ Tổng hợp **5,821** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **agent-tooling** | 3 skills | `./vas install --category agent-tooling --target codex` |
 | **ai** | 1 skills | `./vas install --category ai --target codex` |
 | **ai-agents** | 24 skills | `./vas install --category ai-agents --target codex` |
-| **ai-ml** | 365 skills | `./vas install --category ai-ml --target codex` |
+| **ai-ml** | 372 skills | `./vas install --category ai-ml --target codex` |
 | **ai-research** | 3 skills | `./vas install --category ai-research --target codex` |
 | **ai-testing** | 1 skills | `./vas install --category ai-testing --target codex` |
 | **analysis** | 3 skills | `./vas install --category analysis --target codex` |
@@ -29,7 +29,7 @@ Tổng hợp **5,821** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **business** | 188 skills | `./vas install --category business --target codex` |
 | **business-strategy** | 3 skills | `./vas install --category business-strategy --target codex` |
 | **career-jobs** | 2 skills | `./vas install --category career-jobs --target codex` |
-| **cloud** | 235 skills | `./vas install --category cloud --target codex` |
+| **cloud** | 240 skills | `./vas install --category cloud --target codex` |
 | **code** | 18 skills | `./vas install --category code --target codex` |
 | **code-quality** | 45 skills | `./vas install --category code-quality --target codex` |
 | **coding** | 1 skills | `./vas install --category coding --target codex` |
@@ -45,7 +45,7 @@ Tổng hợp **5,821** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **data-ai** | 14 skills | `./vas install --category data-ai --target codex` |
 | **data-engineering** | 15 skills | `./vas install --category data-engineering --target codex` |
 | **data-science** | 7 skills | `./vas install --category data-science --target codex` |
-| **database** | 26 skills | `./vas install --category database --target codex` |
+| **database** | 31 skills | `./vas install --category database --target codex` |
 | **database-processing** | 6 skills | `./vas install --category database-processing --target codex` |
 | **databases** | 3 skills | `./vas install --category databases --target codex` |
 | **debugging** | 4 skills | `./vas install --category debugging --target codex` |
@@ -54,7 +54,7 @@ Tổng hợp **5,821** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **developer-tools** | 16 skills | `./vas install --category developer-tools --target codex` |
 | **development** | 326 skills | `./vas install --category development --target codex` |
 | **development-and-testing** | 6 skills | `./vas install --category development-and-testing --target codex` |
-| **devops** | 216 skills | `./vas install --category devops --target codex` |
+| **devops** | 232 skills | `./vas install --category devops --target codex` |
 | **devtools** | 6 skills | `./vas install --category devtools --target codex` |
 | **document-processing** | 4 skills | `./vas install --category document-processing --target codex` |
 | **document-verification** | 7 skills | `./vas install --category document-verification --target codex` |
@@ -76,7 +76,7 @@ Tổng hợp **5,821** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **legal** | 9 skills | `./vas install --category legal --target codex` |
 | **leiloeiro** | 6 skills | `./vas install --category leiloeiro --target codex` |
 | **lifestyle** | 1 skills | `./vas install --category lifestyle --target codex` |
-| **marketing** | 430 skills | `./vas install --category marketing --target codex` |
+| **marketing** | 432 skills | `./vas install --category marketing --target codex` |
 | **mcp** | 8 skills | `./vas install --category mcp --target codex` |
 | **media** | 159 skills | `./vas install --category media --target codex` |
 | **media-processing** | 3 skills | `./vas install --category media-processing --target codex` |
@@ -313,7 +313,7 @@ Tổng hợp **5,821** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `pydantic-ai` | `safe` | Build production-ready AI agents with PydanticAI — type-safe tool use, struct... |
 | `superpowers-lab` | `safe` | Evaluate experimental Claude workflow skills in an isolated lab with reproduc... |
 
-### AI-ML (365 skills)
+### AI-ML (372 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -328,6 +328,7 @@ Tổng hợp **5,821** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `agent-platform-access-audit` | `safe` | Audits AI agent data access, blast radius, and blocked policy operations in G... |
 | `agent-platform-alert-configuration` | `safe` | Configures best-practice alerting policies for AI agents using OpenTelemetry ... |
 | `agent-platform-architecture` | `safe` | Designs, engineers, and validates enterprise Gemini platform architectures. U... |
+| `agent-platform-autorater-customization` | `safe` | >- Customizes an autorater (evaluation metric) for an AI agent so its grades ... |
 | `agent-platform-deploy` | `safe` | Deploy open models or custom weights from Model Garden to Agent Platform endp... |
 | `agent-platform-endpoint-management` | `safe` | Manages Agent Platform serving endpoints. Use when you need to create, list, ... |
 | `agent-platform-eval-flywheel` | `safe` | Measures and improves the quality of AI models and agents on Google Cloud usi... |
@@ -610,6 +611,7 @@ Tổng hợp **5,821** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `gke-ai-troubleshooting-tpu-mxla-hang` | `safe` | Diagnose GKE Cloud TPU multi-slice training hangs (Megascale `HANG_DETECTED` ... |
 | `gke-ai-troubleshooting-tpu-performance-degradation` | `safe` | Diagnose GKE Cloud TPU training throughput drops and step-time regressions (1... |
 | `google-antigravity-sdk` | `unknown` | Design, implement, and debug autonomous AI agents and multi-agent systems usi... |
+| `graph-flow-gnn` | `safe` | >- Builds, trains, evaluates, and saves Graph Neural Networks (GNNs) with Gra... |
 | `hf-cli` | `critical` | Curated upstream guidance for Hf Cli; use when the workflow matches the user ... |
 | `hf-mcp` | `critical` | Use Hugging Face Hub via MCP server tools. Search models, datasets, Spaces, p... |
 | `hf-mem` | `critical` | Hugging Face CLI to estimate the required memory to load Safetensors or GGUF ... |
@@ -632,6 +634,7 @@ Tổng hợp **5,821** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `huggingface-spaces` | `critical` | Build, deploy, and maintain applications on Hugging Face Spaces — Gradio / Do... |
 | `huggingface-zerogpu` | `critical` | AI demos and GPU compute with Gradio Spaces and Hugging Face Spaces ZeroGPU. |
 | `hybrid-search-implementation` | `safe` | Combine vector and keyword search for improved retrieval. Use when implementi... |
+| `iap-agent-platform-troubleshooting` | `safe` | >- Diagnoses Identity-Aware Proxy (IAP) denials of outbound requests from Gem... |
 | `ilya-sutskever` | `safe` | Agente que simula Ilya Sutskever — co-fundador da OpenAI, ex-Chief Scientist,... |
 | `infinite-gratitude` | `safe` | Plan and synthesize multi-perspective research; use parallel agents only when... |
 | `langchain-architecture` | `critical` | Master the LangChain framework for building sophisticated LLM applications wi... |
@@ -650,6 +653,10 @@ Tổng hợp **5,821** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `manage-skills` | `critical` | Discover, list, create, edit, toggle, copy, move, and delete AI agent skills ... |
 | `mesh-memory` | `safe` | Self-hosted semantic memory for AI agents via MCP. Save worklogs, decisions, ... |
 | `ml-engineer` | `critical` | Build production ML systems with PyTorch 2.x, TensorFlow, and modern ML frame... |
+| `mldiagnostics-byo-profile` | `safe` | >- Imports existing standalone XProf .xplane.pb traces from Cloud Storage or ... |
+| `mldiagnostics-infra-setup` | `safe` | >- Audits and sets up Google Cloud ML Diagnostics project and cluster infrast... |
+| `mldiagnostics-mlrun-discovery` | `safe` | >- Discovers, lists, filters, and inspects Google Cloud ML Diagnostics Machin... |
+| `mldiagnostics-profile-capture` | `safe` | >- Captures live on-demand XProf profiles, starts or stops Preview continuous... |
 | `mlops-engineer` | `critical` | Build comprehensive ML pipelines, experiment tracking, and model registries w... |
 | `mmx-cli` | `critical` | Use mmx to generate text, images, video, speech, and music via the MiniMax AI... |
 | `molykit` | `critical` | CRITICAL: Use for MolyKit AI chat toolkit. Triggers on: BotClient, OpenAI, SS... |
@@ -1296,7 +1303,7 @@ Tổng hợp **5,821** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `healthcare-job-search` | `safe` | Find open US healthcare jobs (nursing, CNA, allied health, therapy, imaging, ... |
 | `neverapply` | `critical` | Find matching jobs, tailor resumes, prepare for interviews and apply to jobs ... |
 
-### CLOUD (235 skills)
+### CLOUD (240 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -1475,7 +1482,10 @@ Tổng hợp **5,821** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `dataform-bigquery` | `unknown` | Expertise in generating clean, correct, and efficient Dataform pipeline |
 | `dbt-bigquery` | `unknown` | Expert guidance for creating, modifying, and optimizing dbt pipelines |
 | `developer-device-platform-basics` | `safe` | Provides guidance and instructions on managing remote devices on Developer De... |
+| `developer-device-platform-device-run` | `safe` | >- Runs automated, non-interactive jobs on remote Android devices with Develo... |
+| `developer-device-platform-device-streaming` | `safe` | >- Provides guidance and instructions on managing remote devices on Developer... |
 | `discovering-gcp-data-assets` | `unknown` | Finds and inspects data assets within Google Cloud. Relevant when any of the ... |
+| `earth-engine-basics` | `safe` | >- Sets up the Google Earth Engine Python client: installation, authenticatio... |
 | `enforcing-resource-attribution` | `unknown` | Enforces resource attribution for CLI commands. Use this skill whenever you a... |
 | `finding-google-skills` | `safe` | Google platform decision and setup guidance, loaded on demand from Google's s... |
 | `firebase` | `critical` | Firebase gives you a complete backend in minutes - auth, database, |
@@ -1521,6 +1531,8 @@ Tổng hợp **5,821** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `hf-cloud-aws-context-discovery` | `safe` | Discover the effective local AWS profile, region, account, and caller identit... |
 | `hybrid-cloud-architect` | `critical` | Expert hybrid cloud architect specializing in complex multi-cloud solutions a... |
 | `hybrid-cloud-networking` | `critical` | Configure secure, high-performance connectivity between on-premises and cloud... |
+| `integration-connectors-network-troubleshooting` | `safe` | >- Diagnoses network connectivity, Private Service Connect, load balancer, fi... |
+| `integration-connectors-troubleshooting` | `safe` | >- Diagnoses Google Cloud Integration Connectors connections that fail to pro... |
 | `istio-traffic-management` | `critical` | Comprehensive guide to Istio traffic management for production service mesh d... |
 | `launch-with-aws` | `unknown` | Migrates vibe-coded web applications to AWS. Handles the full workflow from a... |
 | `managing-python-dependencies` | `unknown` | Ensures proper Python dependency management, avoiding global `pip install` an... |
@@ -1875,11 +1887,13 @@ Tổng hợp **5,821** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `data-structure-protocol` | `safe` | Give agents persistent structural memory of a codebase — navigate dependencie... |
 | `plotly` | `critical` | Interactive visualization library. Use when you need hover info, zoom, pan, o... |
 
-### DATABASE (26 skills)
+### DATABASE (31 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
 | `alloydb-basics` | `safe` | Manages clusters, instances, and backups for AlloyDB for PostgreSQL, and inte... |
+| `bigquery-migration-data-loader` | `safe` | >- Provisions BigQuery datasets, ingests staged Parquet files directly into n... |
+| `bigquery-search` | `safe` | >- Manages and queries BigQuery AI indexes (CREATE AI INDEX, DROP AI INDEX) f... |
 | `bigtable-basics` | `safe` | Assists in provisioning instances/tables, designing performant schemas, and q... |
 | `claimable-postgres` | `critical` | Provision instant temporary Postgres databases via Claimable Postgres by Neon... |
 | `cloud-databases-onboarding` | `safe` | Guides users through discovering their database requirements, recommends a Go... |
@@ -1902,6 +1916,9 @@ Tổng hợp **5,821** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `redis-cli` | `critical` | Redis command-line interface (redis-cli) reference and usage guide. Use this ... |
 | `saas-multi-tenant` | `critical` | Design and implement multi-tenant SaaS architectures with row-level security,... |
 | `spanner-basics` | `safe` | Assists in provisioning instances and databases, designing performant schemas... |
+| `spanner-graph-query-tuning` | `safe` | >- Tunes and troubleshoots Spanner Graph on Google Cloud ISO GQL queries and ... |
+| `spanner-graph-schema-best-practices` | `safe` | >- Designs, reviews, and optimizes physical table schemas, indexes, and graph... |
+| `spanner-relational-to-graph` | `safe` | >- Analyzes existing Spanner relational schemas on Google Cloud (DDL, foreign... |
 | `sql-optimization-patterns` | `critical` | Diagnose slow SQL with query plans, preserve query results, and verify indexi... |
 | `sqlmap-database-pentesting` | `offensive` | Provide systematic methodologies for automated SQL injection detection and ex... |
 | `supabase-postgres-best-practices` | `critical` | Postgres performance optimization and best practices from Supabase. Use this ... |
@@ -2631,7 +2648,7 @@ Tổng hợp **5,821** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `systematic-debugging` | `critical` | Use when encountering any bug, test failure, or unexpected behavior, before p... |
 | `test-fixing` | `critical` | Systematically identify and fix all failing tests using smart grouping strate... |
 
-### DEVOPS (216 skills)
+### DEVOPS (232 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -2677,6 +2694,9 @@ Tổng hợp **5,821** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `cloud-monitoring-metric-selection` | `safe` | Retrieve, query, and identify relevant Cloud Monitoring metric descriptors on... |
 | `cloud-monitoring-notification-channels-configuration` | `safe` | Generates Terraform HCL configurations for Cloud Monitoring notification chan... |
 | `cloud-monitoring-promql-query` | `safe` | Generates valid PromQL queries from Cloud Monitoring metric descriptors and r... |
+| `cloud-operator-admin-setup` | `safe` | >- Sets up and manages the organization-wide settings of the Google Cloud ope... |
+| `cloud-operator-setup` | `safe` | >- Sets up the user's personal operator agent in a Google Cloud organization ... |
+| `cloud-operator-share-context` | `safe` | >- Shares Google Cloud operating context the user or their team already have ... |
 | `cloud-trace-querying` | `safe` | Query Cloud Trace spans, filter by latency thresholds or error status, correl... |
 | `cloudflare-pages` | `critical` | Deploy static sites and full-stack apps on Cloudflare Pages with previews, |
 | `cloudflare-r2` | `critical` | Manage Cloudflare R2 buckets, lifecycle, and signed URLs. Use for low-egress |
@@ -2684,6 +2704,13 @@ Tổng hợp **5,821** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `cloudflare-zero-trust` | `critical` | Protect internal apps with Cloudflare Access, device posture, and Zero |
 | `cloudformation` | `critical` | Deploy AWS resources with CloudFormation templates. Create stacks, use |
 | `cloudish` | `critical` | Deploy a Dockerfile, source folder, or existing image to Cloudish as a runnin... |
+| `compute-host-events-troubleshooting` | `safe` | >- Investigates, diagnoses, and mitigates Google Compute Engine virtual machi... |
+| `compute-log-troubleshooting` | `safe` | >- Diagnoses, filters, and resolves in-guest Google Compute Engine virtual ma... |
+| `compute-mig-autoscaling-troubleshooting` | `safe` | >- Diagnoses and resolves Google Compute Engine Managed Instance Group (MIG) ... |
+| `compute-mig-healthcheck-troubleshooting` | `safe` | >- Diagnoses and resolves Google Compute Engine Managed Instance Group (MIG) ... |
+| `compute-resource-availability-troubleshooting` | `safe` | >- Diagnoses, mitigates, and prevents Google Compute Engine resource availabi... |
+| `compute-spot-capacity-advice` | `safe` | >- Evaluates Google Compute Engine (GCE) Spot VM capacity obtainability, plac... |
+| `compute-vm-creation` | `safe` | >- Guides the planning, configuration, and provisioning of standalone Google ... |
 | `container-registries` | `critical` | Manage container registries including ECR, ACR, GCR, and Docker Hub. |
 | `convex-backend` | `critical` | Build reactive backends with Convex functions, schema validation, auth |
 | `cron-doctor` | `safe` | Diagnose and validate cron expressions before they ship. Catches the five sil... |
@@ -2737,6 +2764,7 @@ Tổng hợp **5,821** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `gke-app-onboarding` | `safe` | Manages GKE application onboarding, covering containerization, deployment man... |
 | `gke-basics` | `safe` | Manages core GKE cluster provisioning, credentials, Autopilot vs Standard sel... |
 | `gke-batch-hpc` | `safe` | Runs batch and HPC workloads on GKE, utilizing job queues and parallel proces... |
+| `gke-capacity-triage` | `safe` | >- Triage a GKE workload stuck Pending because node provisioning fails with a... |
 | `gke-cluster-autoscaler` | `safe` | Trigger on mention of GKE cluster autoscaler, node autoscaling, node pool aut... |
 | `gke-cluster-creation` | `safe` | Plans and executes GKE cluster creation, provisioning, and production readine... |
 | `gke-compute-classes` | `safe` | Configures, optimizes, and troubleshoots GKE ComputeClasses. Use when configu... |
@@ -2751,11 +2779,15 @@ Tổng hợp **5,821** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `gke-observability` | `safe` | Configures GKE observability, including Cloud Logging, Cloud Monitoring, and ... |
 | `gke-productionize` | `safe` | Orchestrates comprehensive production readiness reviews and assessments for G... |
 | `gke-reliability` | `safe` | Improves GKE workload reliability, using PDBs, health probes, and topology sp... |
+| `gke-statefulset-without-probes` | `safe` | >- Audits, detects, and proposes fixes for GKE StatefulSets that are protecte... |
+| `gke-unprotected-statefulset` | `safe` | >- Audits, detects, and proposes fixes for GKE StatefulSets that lack a match... |
 | `gke-upgrades` | `safe` | Plans, executes, and validates Google Kubernetes Engine (GKE) cluster upgrade... |
 | `gke-workload-scaling` | `safe` | Manages scaling for GKE workloads using HPA and VPA. Use when configuring Hor... |
 | `gke-workload-scaling-troubleshooting` | `safe` | Diagnoses GKE HorizontalPodAutoscaler (HPA) failures \u2014 metrics showing a... |
 | `gke-workload-troubleshooting` | `safe` | Diagnoses GKE workload failures (CrashLoopBackOff, OOMKilled, ImagePullBackOf... |
 | `google-agents-cli-onboarding` | `safe` | Onboarding entrypoint for agents-cli in Agent Platform. It should be used whe... |
+| `google-cicd-release-orchestration` | `safe` | >- Use this skill when you need to design Cloud Deploy delivery pipelines or ... |
+| `google-cicd-terraform` | `safe` | >- Architect, provision, and troubleshoot infrastructure on Google Cloud usin... |
 | `google-cloud-slo-alert-configuration` | `safe` | Configures Cloud Monitoring PromQL-based Service Level Objective (SLO) alerti... |
 | `gpu-kubernetes-operations` | `critical` | Operate GPU-backed Kubernetes clusters for AI inference and training |
 | `gpu-server-management` | `critical` | Set up and manage NVIDIA GPU servers for AI workloads |
@@ -2824,6 +2856,7 @@ Tổng hợp **5,821** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `semantic-versioning` | `critical` | Automate versioning and changelog generation using semantic versioning |
 | `service-mesh` | `critical` | Implement Istio and Linkerd service meshes. Configure mTLS, traffic management, |
 | `service-mesh-observability` | `critical` | Complete guide to observability patterns for Istio, Linkerd, and service mesh... |
+| `servicehealth-incident-correlation` | `safe` | >- Checks Personalized Service Health (PSH) events and resource-level impacts... |
 | `setup-pre-commit` | `critical` | Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and... |
 | `shipping-and-launch` | `critical` | Prepares production launches. Use when preparing to deploy to production, or ... |
 | `solidping` | `critical` | Run SolidPing uptime monitoring through its hosted MCP server: list and diagn... |
@@ -4211,7 +4244,7 @@ Tổng hợp **5,821** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | :--- | :---: | :--- |
 | `party-planning` | `safe` | Estimate party food and drink quantities, select games, and draft hosting tim... |
 
-### MARKETING (430 skills)
+### MARKETING (432 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -4386,6 +4419,7 @@ Tổng hợp **5,821** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `data-manager-api-audience-ingestion` | `safe` | Guides developers through managing (adding, removing, and clearing) audience ... |
 | `data-manager-api-event-ingestion` | `safe` | Guides developers through implementing event and conversion ingestion to Goog... |
 | `data-manager-api-setup` | `safe` | Guides developers through client library installation and authentication setu... |
+| `data-manager-api-troubleshooting` | `safe` | >- Diagnoses and fixes errors, warnings, and missing data for Data Manager AP... |
 | `define-my-content-pillars` | `safe` | Find the three to five subjects someone can post about repeatedly, from what ... |
 | `descript` | `unknown` | The Descript craft skill — edit talk content (podcasts, interviews, talking-h... |
 | `design-and-templates` | `unknown` | The reusable on-brand template-SYSTEM skill -- build a brand kit + a small se... |
@@ -4432,6 +4466,7 @@ Tổng hợp **5,821** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `google-mobile-ads-interstitial` | `safe` | Provides instructions for implementing, integrating, or configuring Google Mo... |
 | `google-mobile-ads-rewarded` | `safe` | Provides instructions for implementing, integrating, or configuring Google Mo... |
 | `google-mobile-ads-validate` | `safe` | Validates a project's Google Mobile Ads (GMA) SDK integration for iOS, Androi... |
+| `google-publisher-tag-migrate-to-setconfig` | `safe` | >- Migrates web publisher JavaScript and TypeScript code from deprecated Goog... |
 | `growth-engine` | `none` | Motor de crescimento para produtos digitais -- growth hacking, SEO, ASO, vira... |
 | `hashtag-strategy` | `unknown` | Use to build a hashtag and discoverability strategy for social posts — the mo... |
 | `headline-psychologist` | `safe` | Draft and compare audience-aware headlines when copy needs clearer relevance ... |

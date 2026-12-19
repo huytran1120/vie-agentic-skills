@@ -9175,6 +9175,29 @@
     "source_path": "skills/cloud/agent-platform-architecture/SKILL.md"
   },
   {
+    "id": "agent-platform-autorater-customization",
+    "canonical_id": "agent-platform-autorater-customization",
+    "name": "agent-platform-autorater-customization",
+    "path": "skills/agent-platform-autorater-customization",
+    "description": ">- Customizes an autorater (evaluation metric) for an AI agent so its grades match the user's own judgment, starting from the agent's real trajectories. Use when a user wants a metric tailored to their agent, wants to turn failing trajectories into rubrics, says an existing autorater grades their agent wrong, or wants an autorater to agree with human labels (autorater hillclimbing, judge calibration). Don't use for quick evals with built-in metrics or for improving the agent itself (use agent-platform-eval-flywheel).",
+    "category": "ai-ml",
+    "tags": [
+      "agent",
+      "ai-ml",
+      "google",
+      "google-cloud"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/cloud/agent-platform-autorater-customization",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/cloud/agent-platform-autorater-customization/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE",
+    "has_scripts": true
+  },
+  {
     "id": "agent-platform-deploy",
     "canonical_id": "agent-platform-deploy",
     "name": "agent-platform-deploy",
@@ -18772,6 +18795,28 @@
     "has_scripts": true
   },
   {
+    "id": "bigquery-migration-data-loader",
+    "canonical_id": "bigquery-migration-data-loader",
+    "name": "bigquery-migration-data-loader",
+    "path": "skills/bigquery-migration-data-loader",
+    "description": ">- Provisions BigQuery datasets, ingests staged Parquet files directly into native BigQuery tables by using bq load, and deploys already-translated views from local or Cloud Storage BigQuery Migration Service (BQMS) translation outputs. Use when provisioning target BigQuery datasets for warehouse migrations, batch loading staged Parquet files into native BigQuery tables by using bq load, auditing loaded table row counts, or deploying already-translated BigQuery views into a target dataset. Don't use for extracting source database catalog metadata, translating SQL queries, views, stored procedures, or DDL schemas to GoogleSQL (use bigquery-migration-sql-translator), exporting or unloading source database tables (such as Snowflake, Databricks, Teradata, or Oracle) to Parquet on Cloud Storage, or running post-migration cross-database data validation.",
+    "category": "database",
+    "tags": [
+      "bigquery",
+      "database",
+      "google",
+      "google-cloud"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/cloud/bigquery-migration-data-loader",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/cloud/bigquery-migration-data-loader/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE"
+  },
+  {
     "id": "bigquery-migration-sql-translator",
     "canonical_id": "bigquery-migration-sql-translator",
     "name": "bigquery-migration-sql-translator",
@@ -18844,6 +18889,28 @@
     "license_source": "https://github.com/google/skills/blob/2194d3b8b1f31975fef2f1a0ae6b9ab55bd7ceee/LICENSE",
     "source_revision": "2194d3b8b1f31975fef2f1a0ae6b9ab55bd7ceee",
     "source_path": "skills/cloud/bigquery-optimization/SKILL.md"
+  },
+  {
+    "id": "bigquery-search",
+    "canonical_id": "bigquery-search",
+    "name": "bigquery-search",
+    "path": "skills/bigquery-search",
+    "description": ">- Manages and queries BigQuery AI indexes (CREATE AI INDEX, DROP AI INDEX) for semantic search across one or more text columns. Use when finding BigQuery rows by meaning rather than exact words, checking AI index status, coverage, or metadata (INFORMATION_SCHEMA.AI_INDEXES, AI_INDEX_COLUMNS), or writing AI.SEARCH queries on AI-indexed tables. Don't use for AI.SEARCH on tables with an AI.EMBED generated column (use bigquery-ai-ml, which owns AI.SEARCH on AI.EMBED columns and VECTOR_SEARCH; this skill is only for CREATE AI INDEX); for SEARCH() keyword lookups (use bigquery-optimization); or for finding datasets and tables.",
+    "category": "database",
+    "tags": [
+      "bigquery",
+      "database",
+      "google",
+      "google-cloud"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/cloud/bigquery-search",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/cloud/bigquery-search/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE"
   },
   {
     "id": "bigquery-sql",
@@ -26754,6 +26821,72 @@
     "source_path": "skills/cloud/cloud-operator/SKILL.md"
   },
   {
+    "id": "cloud-operator-admin-setup",
+    "canonical_id": "cloud-operator-admin-setup",
+    "name": "cloud-operator-admin-setup",
+    "path": "skills/cloud-operator-admin-setup",
+    "description": ">- Sets up and manages the organization-wide settings of the Google Cloud operator agent (\\\"Gemini for Google Cloud operations\\\" in the console): turning it on or off for the organization, its settings, and user access. Use when an organization administrator wants to set it up for the whole organization or change it, or when Google Cloud operator is turned off for the organization or the user has no access there. Don't use when someone asks to set up Google Cloud operator or their operator agent for themselves, even in a named organization (use `cloud-operator-setup`).",
+    "category": "devops",
+    "tags": [
+      "cloud",
+      "devops",
+      "google",
+      "google-cloud"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/cloud/cloud-operator-admin-setup",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/cloud/cloud-operator-admin-setup/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE"
+  },
+  {
+    "id": "cloud-operator-setup",
+    "canonical_id": "cloud-operator-setup",
+    "name": "cloud-operator-setup",
+    "path": "skills/cloud-operator-setup",
+    "description": ">- Sets up the user's personal operator agent in a Google Cloud organization via the `google-cloud-operator` MCP server: finds the organization, checks or creates the agent, saves the organization (and the project, if any), and offers to share the user's existing Google Cloud operating context with the operator agent's memory. Use when the user runs this skill, asks to set up Google Cloud operator or their operator agent (also in a named organization, but not for the whole organization as its administrator), asks to create their agent, or chooses setup when the cloud-operator skill asks. Don't use for ordinary Google Cloud requests or installing gcloud.",
+    "category": "devops",
+    "tags": [
+      "cloud",
+      "devops",
+      "google",
+      "google-cloud"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/cloud/cloud-operator-setup",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/cloud/cloud-operator-setup/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE"
+  },
+  {
+    "id": "cloud-operator-share-context",
+    "canonical_id": "cloud-operator-share-context",
+    "name": "cloud-operator-share-context",
+    "path": "skills/cloud-operator-share-context",
+    "description": ">- Shares Google Cloud operating context the user or their team already have — environments, projects, services and regions, product preferences, best practices, architecture guidance, runbooks — found in agent instruction files, local memory, skills and workflows, and the repository's Google Cloud docs, with the operator agent's memory after the user reviews the list. Use when the user runs this skill, accepts the cloud-operator or cloud-operator-setup skill's offer to share their existing Google Cloud context, or asks to share, import or save that context or a Google Cloud fact for the operator agent. Don't use for ordinary Google Cloud requests, which go to the cloud-operator skill.",
+    "category": "devops",
+    "tags": [
+      "cloud",
+      "devops",
+      "google",
+      "google-cloud"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/cloud/cloud-operator-share-context",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/cloud/cloud-operator-share-context/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE"
+  },
+  {
     "id": "cloud-penetration-testing",
     "canonical_id": "cloud-penetration-testing",
     "name": "cloud-penetration-testing",
@@ -28455,6 +28588,94 @@
     "source_path": "skills/cloud/compute-future-reservations/SKILL.md"
   },
   {
+    "id": "compute-host-events-troubleshooting",
+    "canonical_id": "compute-host-events-troubleshooting",
+    "name": "compute-host-events-troubleshooting",
+    "path": "skills/compute-host-events-troubleshooting",
+    "description": ">- Investigates, diagnoses, and mitigates Google Compute Engine virtual machine (VM) host events, including planned infrastructure maintenance (migrateOnHostMaintenance, terminateOnHostMaintenance), physical host hardware errors (hostError), guest OS terminations (guestTerminate), and Spot or Preemptible VM preemptions (compute.instances.preempted) using shutdown-script metadata. Use ONLY when an existing Compute Engine VM unexpectedly reboots, stops, crashes, is preempted, or becomes unresponsive due to physical host maintenance, hardware errors, or Local SSD recovery. DO NOT read or use for creating new standalone VMs, Managed Instance Group (MIG) autoscaler scale-out or scale-in failures, Google Kubernetes Engine (GKE) clusters, application OOM debugging, or VPC firewall issues.",
+    "category": "devops",
+    "tags": [
+      "compute",
+      "devops",
+      "google",
+      "google-cloud"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/cloud/compute-host-events-troubleshooting",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/cloud/compute-host-events-troubleshooting/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE"
+  },
+  {
+    "id": "compute-log-troubleshooting",
+    "canonical_id": "compute-log-troubleshooting",
+    "name": "compute-log-troubleshooting",
+    "path": "skills/compute-log-troubleshooting",
+    "description": ">- Diagnoses, filters, and resolves in-guest Google Compute Engine virtual machine (VM) OS, boot, agent, storage, and service authorization issues using Cloud Logging, Serial Console output, Cloud Monitoring, gcloud CLI, and MCP tools. Use only when analyzing Compute Engine VM system or application logs, investigating Out-of-Memory (OOM) process kills, full-disk (ENOSPC) or filesystem resize failures, startup-script or systemd unit errors, Ops Agent ingestion failures, or VM service account and OAuth access scope 403 errors. Don't use for creating new VMs (compute-vm-creation), physical host hardware errors (hostError), host maintenance policies or windows, Local SSD recovery timeouts, or Spot preemptions (compute-host-events-troubleshooting), MIG autoscaling (compute-mig-autoscaling-troubleshooting), GKE clusters or Pods, or multi-hop VPC packet-drop and NAT diagnostics (google-cloud-networking-observability).",
+    "category": "devops",
+    "tags": [
+      "compute",
+      "devops",
+      "google",
+      "google-cloud"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/cloud/compute-log-troubleshooting",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/cloud/compute-log-troubleshooting/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE"
+  },
+  {
+    "id": "compute-mig-autoscaling-troubleshooting",
+    "canonical_id": "compute-mig-autoscaling-troubleshooting",
+    "name": "compute-mig-autoscaling-troubleshooting",
+    "path": "skills/compute-mig-autoscaling-troubleshooting",
+    "description": ">- Diagnoses and resolves Google Compute Engine Managed Instance Group (MIG) autoscaling failures, scale-out blocks, and scale-in stalls. Use ONLY when a Compute Engine MIG fails to add or remove VM instances during load changes, hits quota or zonal stockout limits, reaches maxNumReplicas (CAPPED_AT_MAX_NUM_REPLICAS), conflicts with HTTP(S) load balancer maxRate settings, fails to scale in to zero instances, or fails to read Cloud Monitoring scaling metrics. DO NOT read or use for Google Kubernetes Engine (GKE) Horizontal Pod Autoscaler (HPA), GKE Cluster Autoscaler, standalone single-VM creation, or single-VM host maintenance reboots.",
+    "category": "devops",
+    "tags": [
+      "compute",
+      "devops",
+      "google",
+      "google-cloud"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/cloud/compute-mig-autoscaling-troubleshooting",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/cloud/compute-mig-autoscaling-troubleshooting/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE"
+  },
+  {
+    "id": "compute-mig-healthcheck-troubleshooting",
+    "canonical_id": "compute-mig-healthcheck-troubleshooting",
+    "name": "compute-mig-healthcheck-troubleshooting",
+    "path": "skills/compute-mig-healthcheck-troubleshooting",
+    "description": ">- Diagnoses and resolves Google Compute Engine Managed Instance Group (MIG) health check failures, autohealing recreate loops, probe timeouts, slow-boot initial delay terminations, and unhealthy instance states (UNHEALTHY, TIMEOUT, UNKNOWN). Use ONLY when Compute Engine MIG VMs are repeatedly recreated by autohealing, report failing detailedHealthState values, fail HTTP/HTTPS/HTTP2/TCP/SSL/gRPC health checks shared with or separate from Load Balancer Backend Services, or drop Google health check probe CIDR ranges at VPC firewall rules. DO NOT read or use for Google Kubernetes Engine (GKE) Pod liveness/readiness/startup probes, MIG autoscaler replica, quota, or zonal capacity limits without health check failures (use compute-mig-autoscaling-troubleshooting or compute-resource-availability-troubleshooting), or standalone single-VM host maintenance reboots (use compute-host-events-troubleshooting).",
+    "category": "devops",
+    "tags": [
+      "compute",
+      "devops",
+      "google",
+      "google-cloud"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/cloud/compute-mig-healthcheck-troubleshooting",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/cloud/compute-mig-healthcheck-troubleshooting/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE"
+  },
+  {
     "id": "compute-on-demand-reservations",
     "canonical_id": "compute-on-demand-reservations",
     "name": "compute-on-demand-reservations",
@@ -28477,6 +28698,72 @@
     "license_source": "https://github.com/google/skills/blob/2194d3b8b1f31975fef2f1a0ae6b9ab55bd7ceee/LICENSE",
     "source_revision": "2194d3b8b1f31975fef2f1a0ae6b9ab55bd7ceee",
     "source_path": "skills/cloud/compute-on-demand-reservations/SKILL.md"
+  },
+  {
+    "id": "compute-resource-availability-troubleshooting",
+    "canonical_id": "compute-resource-availability-troubleshooting",
+    "name": "compute-resource-availability-troubleshooting",
+    "path": "skills/compute-resource-availability-troubleshooting",
+    "description": ">- Diagnoses, mitigates, and prevents Google Compute Engine resource availability and capacity stockout errors (ZONE_RESOURCE_POOL_EXHAUSTED, ZONE_RESOURCE_POOL_EXHAUSTED_WITH_DETAILS, and machine type or accelerator unavailable in zone). Use ONLY when VM creation, Managed Instance Group (MIG) scale-out, or stopped instance startup fails due to regional or zonal hardware capacity exhaustion for GPUs, TPUs, or specific CPU shapes. DO NOT read or use for IAM permission errors, project quota limit increases without stockouts, general greenfield VM creation, or unexpected host reboots on already-running VMs.",
+    "category": "devops",
+    "tags": [
+      "compute",
+      "devops",
+      "google",
+      "google-cloud"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/cloud/compute-resource-availability-troubleshooting",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/cloud/compute-resource-availability-troubleshooting/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE"
+  },
+  {
+    "id": "compute-spot-capacity-advice",
+    "canonical_id": "compute-spot-capacity-advice",
+    "name": "compute-spot-capacity-advice",
+    "path": "skills/compute-spot-capacity-advice",
+    "description": ">- Evaluates Google Compute Engine (GCE) Spot VM capacity obtainability, placement likelihood, and machine family or regional flexibility. Use when planning batch workloads, finding available Spot CPU or GPU capacity, assessing stockout risks, or optimizing instance distribution across zones. Don't use for TPU availability, on-demand reservation capacity (use compute-on-demand-reservations), or future GPU/TPU calendar bookings (use compute-future-reservations).",
+    "category": "devops",
+    "tags": [
+      "compute",
+      "devops",
+      "google",
+      "google-cloud"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/cloud/compute-spot-capacity-advice",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/cloud/compute-spot-capacity-advice/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE"
+  },
+  {
+    "id": "compute-vm-creation",
+    "canonical_id": "compute-vm-creation",
+    "name": "compute-vm-creation",
+    "path": "skills/compute-vm-creation",
+    "description": ">- Guides the planning, configuration, and provisioning of standalone Google Compute Engine virtual machines (VMs) and bare metal (-metal) instances using gcloud CLI commands or direct MCP tool execution. Use ONLY when the user wants to create, configure, or provision a new standalone Compute Engine VM or bare metal instance from conversational intents (hardware sizing, region selection, OS image, networking, security defaults). DO NOT read or use for Google Kubernetes Engine (GKE) Autopilot or Standard clusters, Kubernetes node pools or Pods, container orchestration, managing existing VMs, Managed Instance Groups (MIGs), or Instance Templates.",
+    "category": "devops",
+    "tags": [
+      "compute",
+      "devops",
+      "google",
+      "google-cloud"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/cloud/compute-vm-creation",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/cloud/compute-vm-creation/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE"
   },
   {
     "id": "computer-use-agents",
@@ -31653,6 +31940,28 @@
     "source_path": "skills/ads/data-manager-api-setup/SKILL.md"
   },
   {
+    "id": "data-manager-api-troubleshooting",
+    "canonical_id": "data-manager-api-troubleshooting",
+    "name": "data-manager-api-troubleshooting",
+    "path": "skills/data-manager-api-troubleshooting",
+    "description": ">- Diagnoses and fixes errors, warnings, and missing data for Data Manager API event and audience ingestion requests. Use when an IngestEvents, IngestAudienceMembers, RemoveAudienceMembers, RemoveAllAudienceMembers, or RetrieveRequestStatus call fails (INVALID_ARGUMENT, REQUIRED_FIELD_MISSING, INVALID_HEX_ENCODING, PERMISSION_DENIED, UNAUTHENTICATED, RESOURCE_EXHAUSTED, INVALID_REQUEST_ID), when a response has fieldWarnings, when checking request status or diagnostics, when request status shows FAILED or PARTIAL_SUCCESS or processing errors, when finding which records failed, or when a request returned 200 but conversions or audience members are missing. Don't use for writing new ingestion code (use the data-manager-api-event-ingestion or data-manager-api-audience-ingestion skills) or first-time credential setup (use the data-manager-api-setup skill).",
+    "category": "marketing",
+    "tags": [
+      "data",
+      "google",
+      "google-cloud",
+      "marketing"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/ads/data-manager-api-troubleshooting",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/ads/data-manager-api-troubleshooting/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE"
+  },
+  {
     "id": "data-privacy-compliance",
     "canonical_id": "data-privacy-compliance",
     "name": "Data Privacy Compliance",
@@ -34761,6 +35070,51 @@
     "has_scripts": true
   },
   {
+    "id": "developer-device-platform-device-run",
+    "canonical_id": "developer-device-platform-device-run",
+    "name": "developer-device-platform-device-run",
+    "path": "skills/developer-device-platform-device-run",
+    "description": ">- Runs automated, non-interactive jobs on remote Android devices with Developer Device Platform (DDP) Device Run using `gcloud beta device-run sessions`: native Android executables or shell scripts (for example CLI tools, custom runners, test harnesses or benchmarks) and Android instrumentation tests, on one or many devices, then waits for completion and collects per-device outputs and logs. Use when running a binary or test suite on remote devices without an interactive connection. Don't use it for interactive device reservations, adb tunnels or screen streaming (use developer-device-platform-device-streaming), or for local devices.",
+    "category": "cloud",
+    "tags": [
+      "cloud",
+      "developer",
+      "google",
+      "google-cloud"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/cloud/developer-device-platform-device-run",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/cloud/developer-device-platform-device-run/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE"
+  },
+  {
+    "id": "developer-device-platform-device-streaming",
+    "canonical_id": "developer-device-platform-device-streaming",
+    "name": "developer-device-platform-device-streaming",
+    "path": "skills/developer-device-platform-device-streaming",
+    "description": ">- Provides guidance and instructions on managing remote devices on Developer Device Platform (DDP). Use when reserving remote Android devices, establishing connection tunnels, checking session status, or extending/cancelling leases. Don't use for running executables or instrumentation tests on devices (use developer-device-platform-device-run), or for iOS or local device/hardware inquiries.",
+    "category": "cloud",
+    "tags": [
+      "cloud",
+      "developer",
+      "google",
+      "google-cloud"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/cloud/developer-device-platform-device-streaming",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/cloud/developer-device-platform-device-streaming/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE",
+    "has_scripts": true
+  },
+  {
     "id": "developer-growth-analysis",
     "canonical_id": "developer-growth-analysis",
     "name": "developer-growth-analysis",
@@ -36714,6 +37068,29 @@
     "risk": "safe",
     "source": "community",
     "author": "renat"
+  },
+  {
+    "id": "earth-engine-basics",
+    "canonical_id": "earth-engine-basics",
+    "name": "earth-engine-basics",
+    "path": "skills/earth-engine-basics",
+    "description": ">- Sets up the Google Earth Engine Python client: installation, authentication, and Cloud project registration. Use when initializing Earth Engine or when ee.Initialize() fails with credential, quota project, disabled API, IAM, or registration errors. Don't use for help authoring Earth Engine analysis scripts or for the Earth Engine Code Editor (JavaScript).",
+    "category": "cloud",
+    "tags": [
+      "cloud",
+      "earth",
+      "google",
+      "google-cloud"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/cloud/earth-engine-basics",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/cloud/earth-engine-basics/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE",
+    "has_scripts": true
   },
   {
     "id": "eas-app-stores",
@@ -51305,6 +51682,28 @@
     "source_path": "skills/cloud/gke-batch-hpc/SKILL.md"
   },
   {
+    "id": "gke-capacity-triage",
+    "canonical_id": "gke-capacity-triage",
+    "name": "gke-capacity-triage",
+    "path": "skills/gke-capacity-triage",
+    "description": ">- Triage a GKE workload stuck Pending because node provisioning fails with a Compute Engine capacity error (ZONE_RESOURCE_POOL_EXHAUSTED, \\\"GCE out of resources\\\", scale.up.error.out.of.resources) or a quota error (QUOTA_EXCEEDED). Separates resource unavailability from quota limits and configuration causes, explains why the ComputeClass fallback didn't help, and gives the documented ComputeClass, Pod-level, or cluster-level fix to apply. Use when a user pastes a scale-up failure alert or asks why Pods are stuck Pending, lack nodes, or hit a stockout. Don't use for Standard-cluster TPU slices whose specific reservation lacks consumable instances, such as one held by unhealthy node pools with auto-repair disabled (gke-ai-troubleshooting-tpu-reservation-stockout), autoscaler enablement, profiles, or scale-down (gke-cluster-autoscaler), ComputeClass authoring without an incident (gke-compute-classes), Pods already on a node (gke-workload-troubleshooting, gke-storage-troubleshooting), or non-GKE clusters.",
+    "category": "devops",
+    "tags": [
+      "devops",
+      "gke",
+      "google",
+      "google-cloud"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/cloud/gke-capacity-triage",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/cloud/gke-capacity-triage/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE"
+  },
+  {
     "id": "gke-cluster-autoscaler",
     "canonical_id": "gke-cluster-autoscaler",
     "name": "gke-cluster-autoscaler",
@@ -51723,6 +52122,28 @@
     "source_path": "skills/cloud/gke-service-networking/SKILL.md"
   },
   {
+    "id": "gke-statefulset-without-probes",
+    "canonical_id": "gke-statefulset-without-probes",
+    "name": "gke-statefulset-without-probes",
+    "path": "skills/gke-statefulset-without-probes",
+    "description": ">- Audits, detects, and proposes fixes for GKE StatefulSets that are protected by a PodDisruptionBudget (PDB) but lack container readiness probes (GKE insight subtype PDB_STATEFULSET_WITHOUT_PROBES), causing replacement Pods to be counted as healthy before they are ready during voluntary disruptions. Use when asked to check, audit, or propose fixes for the PDB_STATEFULSET_WITHOUT_PROBES condition, missing readinessProbe configurations on PDB-protected GKE StatefulSets, or premature eviction of StatefulSet replicas during node pool upgrades or drains despite having a PDB. Don't use for StatefulSets missing a PDB (PDB_UNPROTECTED_STATEFULSET), PDBs that allow zero disruptions (PDB_UNPERMISSIVE), general probe and PDB setup unrelated to this condition (use gke-reliability), Pods stuck in Pending (use gke-workload-troubleshooting), ComputeClass configuration (use gke-compute-classes), manifest generation (use gke-manifest-generation), or cluster upgrade planning (use gke-upgrades).",
+    "category": "devops",
+    "tags": [
+      "devops",
+      "gke",
+      "google",
+      "google-cloud"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/cloud/gke-statefulset-without-probes",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/cloud/gke-statefulset-without-probes/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE"
+  },
+  {
     "id": "gke-storage",
     "canonical_id": "gke-storage",
     "name": "gke-storage",
@@ -51768,6 +52189,28 @@
     "license_source": "https://github.com/google/skills/blob/2194d3b8b1f31975fef2f1a0ae6b9ab55bd7ceee/LICENSE",
     "source_revision": "2194d3b8b1f31975fef2f1a0ae6b9ab55bd7ceee",
     "source_path": "skills/cloud/gke-storage-troubleshooting/SKILL.md"
+  },
+  {
+    "id": "gke-unprotected-statefulset",
+    "canonical_id": "gke-unprotected-statefulset",
+    "name": "gke-unprotected-statefulset",
+    "path": "skills/gke-unprotected-statefulset",
+    "description": ">- Audits, detects, and proposes fixes for GKE StatefulSets that lack a matching PodDisruptionBudget (PDB) to prevent simultaneous Pod evictions during voluntary node drains (GKE insight subtype PDB_UNPROTECTED_STATEFULSET). Use when investigating the PDB_UNPROTECTED_STATEFULSET insight, checking whether GKE StatefulSets have a matching PDB, or proposing fixes for selector mismatches where an existing PDB does not match the StatefulSet's .spec.selector. Don't use for existing PDBs that allow zero disruptions or block node drains (PDB_UNPERMISSIVE), general probe and PDB setup unrelated to this insight (use gke-reliability), upgrade planning (use gke-upgrades), Pods stuck in Pending (use gke-workload-troubleshooting), node autoscaling or capacity stockouts (use gke-cluster-autoscaler), ComputeClass configuration (use gke-compute-classes), or general Kubernetes manifest generation (use gke-manifest-generation).",
+    "category": "devops",
+    "tags": [
+      "devops",
+      "gke",
+      "google",
+      "google-cloud"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/cloud/gke-unprotected-statefulset",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/cloud/gke-unprotected-statefulset/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE"
   },
   {
     "id": "gke-upgrades",
@@ -53052,6 +53495,48 @@
     "license": "Apache-2.0"
   },
   {
+    "id": "google-cicd-release-orchestration",
+    "canonical_id": "google-cicd-release-orchestration",
+    "name": "google-cicd-release-orchestration",
+    "path": "skills/google-cicd-release-orchestration",
+    "description": ">- Use this skill when you need to design Cloud Deploy delivery pipelines or manage releases for applications deploying to Cloud Run or Google Kubernetes Engine (GKE). This skill encodes best practices for multi-environment deployment, deployment strategies (like canary), and release management (including rollbacks and automations). Always activate this skill for these tasks to ensure robust and consistent configuration. DO NOT use for single-step direct deployments to Cloud Storage, Cloud Run, or GKE without Cloud Deploy (use `google-cicd-deploy`), end-to-end CI/CD source-to-build trigger architecture design (use `google-cicd-pipeline-design`), or Terraform HCL infrastructure provisioning (use `google-cicd-terraform`).",
+    "category": "devops",
+    "tags": [
+      "devops",
+      "google",
+      "google-cloud"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/cloud/google-cicd-release-orchestration",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/cloud/google-cicd-release-orchestration/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE"
+  },
+  {
+    "id": "google-cicd-terraform",
+    "canonical_id": "google-cicd-terraform",
+    "name": "google-cicd-terraform",
+    "path": "skills/google-cicd-terraform",
+    "description": ">- Architect, provision, and troubleshoot infrastructure on Google Cloud using Terraform. This skill ensures best practices like GCS backend usage and least-privilege IAM are followed. Enforces Google's Cloud Foundation Fabric patterns and rigorous validation protocols to ensure secure, idempotent, and scalable deployments across environments. Activate when the user requests infrastructure changes, pipeline design involving Terraform, or debugging Terraform issues. DO NOT use when deploying application code or container images directly via `gcloud` or `kubectl` without Terraform (use `google-cicd-deploy`), designing high-level CI/CD architecture before choosing an IaC tool (use `google-cicd-pipeline-design`), or managing Cloud Deploy releases and rollouts via `clouddeploy.yaml` (use `google-cicd-release-orchestration`).",
+    "category": "devops",
+    "tags": [
+      "devops",
+      "google",
+      "google-cloud"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/cloud/google-cicd-terraform",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/cloud/google-cicd-terraform/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE"
+  },
+  {
     "id": "google-cloud-auth",
     "canonical_id": "google-cloud-auth",
     "name": "google-cloud-auth",
@@ -54105,6 +54590,27 @@
     "author": "WHOISABHISHEKADHIKARI"
   },
   {
+    "id": "google-publisher-tag-migrate-to-setconfig",
+    "canonical_id": "google-publisher-tag-migrate-to-setconfig",
+    "name": "google-publisher-tag-migrate-to-setconfig",
+    "path": "skills/google-publisher-tag-migrate-to-setconfig",
+    "description": ">- Migrates web publisher JavaScript and TypeScript code from deprecated Google Publisher Tag (GPT) setter and getter methods on googletag.pubads() and googletag.Slot to setConfig() and getConfig(). Use when auditing, updating, or refactoring GPT or googletag code in web scripts, ad wrappers, or frontend components to replace deprecated configuration APIs (such as setTargeting, clearTargeting, updateTargetingFromMap, collapseEmptyDivs, setCollapseEmptyDiv, enableSingleRequest, disableInitialLoad, enableLazyLoad, setSafeFrameConfig, setForceSafeFrame, setCategoryExclusion, clearCategoryExclusions, setVideoContent, setLocation, setCookieOptions, setRequestNonPersonalizedAds, or getTargeting). Don't use for non-GPT ad server integrations.",
+    "category": "marketing",
+    "tags": [
+      "google",
+      "google-cloud",
+      "marketing"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/ads/google-publisher-tag-migrate-to-setconfig",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/ads/google-publisher-tag-migrate-to-setconfig/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE"
+  },
+  {
     "id": "google-sheets-automation",
     "canonical_id": "google-sheets-automation",
     "name": "google-sheets-automation",
@@ -54267,6 +54773,28 @@
     "source": "julianromli",
     "source_repo": "https://github.com/julianromli/ai-skills",
     "source_revision": "98e0b9e705419b684748b8931ea55d66c3d0374d"
+  },
+  {
+    "id": "graph-flow-gnn",
+    "canonical_id": "graph-flow-gnn",
+    "name": "graph-flow-gnn",
+    "path": "skills/graph-flow-gnn",
+    "description": ">- Builds, trains, evaluates, and saves Graph Neural Networks (GNNs) with Graph Flow (Distributed Graph Flow, the open-source dgf Python library), the JAX successor of TensorFlow GNN. Use when writing dgf code for node prediction (node classification or regression) or link prediction (recommendation, two-tower retrieval), loading a BigQuery or Spanner property graph into dgf, building or validating a dgf graph and schema from tables or CSV files, fixing feature semantics, train/validation splits, or label leakage, modeling temporal or dynamic graphs (snapshots, event logs, timeseries), analyzing feature importance, or assembling custom GNNs from dgf JAX/Flax layers. Don't use for Graph ML solution design on Google Cloud such as use-case fit, data discovery, ontology mapping, or readiness audits (use google-cloud-solution-graph-ml), graph queries or graph DDL without ML (SQL/GQL), or non-graph tabular ML.",
+    "category": "ai-ml",
+    "tags": [
+      "ai-ml",
+      "google",
+      "google-cloud",
+      "graph"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/cloud/graph-flow-gnn",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/cloud/graph-flow-gnn/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE"
   },
   {
     "id": "graph-pathfinding",
@@ -57594,6 +58122,28 @@
     "has_scripts": true
   },
   {
+    "id": "iap-agent-platform-troubleshooting",
+    "canonical_id": "iap-agent-platform-troubleshooting",
+    "name": "iap-agent-platform-troubleshooting",
+    "path": "skills/iap-agent-platform-troubleshooting",
+    "description": ">- Diagnoses Identity-Aware Proxy (IAP) denials of outbound requests from Gemini Enterprise Agent Platform agents that run on Agent Runtime and send traffic through Agent Gateway. Use when an agent request fails with \\\"Egress request is not authorized\\\", when Cloud Audit Logs show an IAP egressViaIAP decision with granted false, when IAP audit entries are missing while debugging agent egress, or when Access policies, IAP allow policies, policy bindings, or Agent Registry entries might block agent egress. Don't use for Gemini model IAM permission errors (such as aiplatform.endpoints.predict), Agent Platform API errors, or Agent Runtime deployment or 500 errors (use agent-platform-troubleshooting instead). Don't use for setting up, creating, or connecting an Agent Gateway, or for IAP web apps, IAP TCP forwarding, or SSH.",
+    "category": "ai-ml",
+    "tags": [
+      "ai-ml",
+      "google",
+      "google-cloud",
+      "iap"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/cloud/iap-agent-platform-troubleshooting",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/cloud/iap-agent-platform-troubleshooting/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE"
+  },
+  {
     "id": "ice-frost-skill-vfx",
     "canonical_id": "ice-frost-skill-vfx",
     "name": "ice-frost-skill-vfx",
@@ -59201,6 +59751,50 @@
     "source": "upstream",
     "source_repo": "https://github.com/SDF-01/GloriousAgentSkills",
     "source_revision": "f50704da7f6f3fd4018f0afbd9d158de7b7170f6"
+  },
+  {
+    "id": "integration-connectors-network-troubleshooting",
+    "canonical_id": "integration-connectors-network-troubleshooting",
+    "name": "integration-connectors-network-troubleshooting",
+    "path": "skills/integration-connectors-network-troubleshooting",
+    "description": ">- Diagnoses network connectivity, Private Service Connect, load balancer, firewall, and Cloud DNS failures for Google Cloud Integration Connectors across public and private backends. Use when a connection fails with CData socket error codes 10001-10005 (Connection refused, No route to host, Proxy authentication failed, Connection timed out, or Connection reset), URL scheme errors, UnknownHostException, UnresolvedAddressException, PENDING Private Service Connect Endpoint Attachments, or static IP allowlist drops. Do not use for OAuth, Secret Manager, caller IAM, schema refresh, or HTTP 429 node throttling (use integration-connectors-troubleshooting).",
+    "category": "cloud",
+    "tags": [
+      "cloud",
+      "google",
+      "google-cloud",
+      "integration"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/cloud/integration-connectors-network-troubleshooting",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/cloud/integration-connectors-network-troubleshooting/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE"
+  },
+  {
+    "id": "integration-connectors-troubleshooting",
+    "canonical_id": "integration-connectors-troubleshooting",
+    "name": "integration-connectors-troubleshooting",
+    "path": "skills/integration-connectors-troubleshooting",
+    "description": ">- Diagnoses Google Cloud Integration Connectors connections that fail to provision, enter ERROR or AUTHORIZATION_REQUIRED state, fail schema refresh, return HTTP 403 or 429, drop events, or incur unexpected node charges. Use when troubleshooting Connectors REST v1 or v2 APIs, Secret Manager or OAuth credentials, cross-project service accounts, runtime entityTypes or actions, Cloud Logging trace IDs, or VPC Service Controls. Do not use for Private Service Connect, DNS, load balancer, or CData socket errors 10001-10005 (use integration-connectors-network-troubleshooting) or workflow execution failures (use application-integration-troubleshooting).",
+    "category": "cloud",
+    "tags": [
+      "cloud",
+      "google",
+      "google-cloud",
+      "integration"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/cloud/integration-connectors-troubleshooting",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/cloud/integration-connectors-troubleshooting/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE"
   },
   {
     "id": "interactive-content",
@@ -66635,6 +67229,96 @@
     ],
     "risk": "critical",
     "source": "community"
+  },
+  {
+    "id": "mldiagnostics-byo-profile",
+    "canonical_id": "mldiagnostics-byo-profile",
+    "name": "mldiagnostics-byo-profile",
+    "path": "skills/mldiagnostics-byo-profile",
+    "description": ">- Imports existing standalone XProf .xplane.pb traces from Cloud Storage or local disk into managed Cloud XProf as read-only Bring-Your-Own-Profile MachineLearningRuns (list_existing_sessions_only=true) using gcloud alpha mldiagnostics. Use when viewing existing GCS or local .xplane.pb traces in managed XProf without a live workload, staging local or bucket-root traces into a scanned GCS prefix, diagnosing empty scanned session lists, bucket-root or 30-second timeout edge cases, or P4SA storage permission errors, or tearing down imported BYO runs. Don't use for live on-demand, continuous, or snapshot profiling on active runs (use mldiagnostics-profile-capture), deep HLO or roofline trace analysis, discovering existing training runs (use mldiagnostics-mlrun-discovery), or cluster and daemon setup (use mldiagnostics-infra-setup).",
+    "category": "ai-ml",
+    "tags": [
+      "ai-ml",
+      "google",
+      "google-cloud",
+      "mldiagnostics"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/cloud/mldiagnostics-byo-profile",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/cloud/mldiagnostics-byo-profile/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE",
+    "has_scripts": true
+  },
+  {
+    "id": "mldiagnostics-infra-setup",
+    "canonical_id": "mldiagnostics-infra-setup",
+    "name": "mldiagnostics-infra-setup",
+    "path": "skills/mldiagnostics-infra-setup",
+    "description": ">- Audits and sets up Google Cloud ML Diagnostics project and cluster infrastructure: Cluster Director API enablement, least-privilege IAM roles, Cloud Logging _Default Observability Analytics (Log Analytics), multi-orchestrator daemon deployment on GKE Standard, Slurm (Cluster Director), and Compute Engine / Custom VMs, and optional OpenTelemetry collector routing. Use when onboarding a project, cluster, or VM fleet for ML Diagnostics or fixing missing charts, 403 artifact pull errors, or daemon heartbeat failures. Don't use for editing Python training code or ML Diagnostics SDK parameters, enriching Kubernetes workload manifests (JobSet, LeaderWorkerSet, RayJob), discovering existing runs (use mldiagnostics-mlrun-discovery), capturing on-demand profiles, or analyzing run failures.",
+    "category": "ai-ml",
+    "tags": [
+      "ai-ml",
+      "google",
+      "google-cloud",
+      "mldiagnostics"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/cloud/mldiagnostics-infra-setup",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/cloud/mldiagnostics-infra-setup/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE",
+    "has_scripts": true
+  },
+  {
+    "id": "mldiagnostics-mlrun-discovery",
+    "canonical_id": "mldiagnostics-mlrun-discovery",
+    "name": "mldiagnostics-mlrun-discovery",
+    "path": "skills/mldiagnostics-mlrun-discovery",
+    "description": ">- Discovers, lists, filters, and inspects Google Cloud ML Diagnostics MachineLearningRuns, workload mappings, profiler targets, and XProf profiler sessions across GKE, Slurm (Cluster Director), and Compute Engine / Custom workloads using gcloud alpha mldiagnostics. Use when locating a training run or run ID from a GKE Job/JobSet, Slurm job ID, or TPU/GPU VM workload name, inspecting an existing mlrun ID, listing recent or active runs, comparing run configs, or retrieving GCS profile paths, host topology, and Cloud Console or XProf URIs. Don't use for triggering live profile captures, root-cause or monitored-event analysis, importing standalone GCS traces, or cluster and daemon setup.",
+    "category": "ai-ml",
+    "tags": [
+      "ai-ml",
+      "google",
+      "google-cloud",
+      "mldiagnostics"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/cloud/mldiagnostics-mlrun-discovery",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/cloud/mldiagnostics-mlrun-discovery/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE"
+  },
+  {
+    "id": "mldiagnostics-profile-capture",
+    "canonical_id": "mldiagnostics-profile-capture",
+    "name": "mldiagnostics-profile-capture",
+    "path": "skills/mldiagnostics-profile-capture",
+    "description": ">- Captures live on-demand XProf profiles, starts or stops Preview continuous profiling sweeps, takes continuous profiling snapshots, and troubleshoots live capture or target failures for active Google Cloud ML Diagnostics runs across GKE, Slurm (Cluster Director), and Compute Engine / Custom workloads using gcloud alpha mldiagnostics. Use when triggering an on-demand profile capture, managing a continuous profiling sweep, taking a snapshot from an active sweep, or diagnosing missing targets, port 9999 errors, or failed captures on an active run. Don't use for listing or discovering ML runs without a capture request (use mldiagnostics-mlrun-discovery), importing existing Cloud Storage or local .xplane.pb traces into BYO runs, analyzing profile bottlenecks or monitored events, cluster or daemon installation (use mldiagnostics-infra-setup), or framework SDK code edits.",
+    "category": "ai-ml",
+    "tags": [
+      "ai-ml",
+      "google",
+      "google-cloud",
+      "mldiagnostics"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/cloud/mldiagnostics-profile-capture",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/cloud/mldiagnostics-profile-capture/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE"
   },
   {
     "id": "mlkit-agent-api",
@@ -88725,6 +89409,28 @@
     "source": "community"
   },
   {
+    "id": "servicehealth-incident-correlation",
+    "canonical_id": "servicehealth-incident-correlation",
+    "name": "servicehealth-incident-correlation",
+    "path": "skills/servicehealth-incident-correlation",
+    "description": ">- Checks Personalized Service Health (PSH) events and resource-level impacts to determine whether a Google Cloud incident affects a project or its resources, returning an impact verdict with affected resources, published symptoms, and workarounds. Use when asked whether Google Cloud is having an outage or affecting a project or its resources, when looking up a PSH event, or when triaging live Google Cloud workload issues or alerts whose symptoms suggest a possible Google Cloud service disruption—even if the user does not suspect an outage. Don't use for local code or build errors, routine alerts or automations that neither ask for a service health check nor suggest a platform disruption, configuring PSH alerts, or checking non-project-specific public status.",
+    "category": "devops",
+    "tags": [
+      "devops",
+      "google",
+      "google-cloud",
+      "servicehealth"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/cloud/servicehealth-incident-correlation",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/cloud/servicehealth-incident-correlation/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE"
+  },
+  {
     "id": "session-handoff",
     "canonical_id": "session-handoff",
     "name": "session-handoff",
@@ -91007,6 +91713,72 @@
     "license_source": "https://github.com/google/skills/blob/2194d3b8b1f31975fef2f1a0ae6b9ab55bd7ceee/LICENSE",
     "source_revision": "2194d3b8b1f31975fef2f1a0ae6b9ab55bd7ceee",
     "source_path": "skills/cloud/spanner-basics/SKILL.md"
+  },
+  {
+    "id": "spanner-graph-query-tuning",
+    "canonical_id": "spanner-graph-query-tuning",
+    "name": "spanner-graph-query-tuning",
+    "path": "skills/spanner-graph-query-tuning",
+    "description": ">- Tunes and troubleshoots Spanner Graph on Google Cloud ISO GQL queries and execution plans. Use when optimizing slow Spanner Graph GQL queries, diagnosing distributed cross apply versus hash join execution operators and index seek prefixes, eliminating multi-arm star query Cartesian products with chained query aggregation, bounding super-node fan-out, decorrelating slow subqueries or optional matches, optimizing deep quantified variable-length paths, or applying join method, index, and path factorization query hints. Don't use for relational-to-property-graph schema mapping over existing relational tables (use spanner-relational-to-graph) or physical schema, table, and interleaving design (use spanner-graph-schema-best-practices).",
+    "category": "database",
+    "tags": [
+      "database",
+      "google",
+      "google-cloud",
+      "spanner"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/cloud/spanner-graph-query-tuning",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/cloud/spanner-graph-query-tuning/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE"
+  },
+  {
+    "id": "spanner-graph-schema-best-practices",
+    "canonical_id": "spanner-graph-schema-best-practices",
+    "name": "spanner-graph-schema-best-practices",
+    "path": "skills/spanner-graph-schema-best-practices",
+    "description": ">- Designs, reviews, and optimizes physical table schemas, indexes, and graph topologies for Spanner Graph on Google Cloud. Use when creating a new Spanner Graph schema, selecting node and edge primary key types, optimizing forward, reverse, or per-node Top-K edge traversals, designing interleaved node or edge tables and covering indexes, configuring cascading deletes and row deletion policies (TTL), evaluating schematized versus schemaless dynamic label graphs, or folding 1:1 and N:1 edges into node tables. Don't use for tuning GQL query syntax or execution plans without schema changes (use spanner-graph-query-tuning), or when creating a zero-change graph overlay on existing relational tables (use spanner-relational-to-graph).",
+    "category": "database",
+    "tags": [
+      "database",
+      "google",
+      "google-cloud",
+      "spanner"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/cloud/spanner-graph-schema-best-practices",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/cloud/spanner-graph-schema-best-practices/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE"
+  },
+  {
+    "id": "spanner-relational-to-graph",
+    "canonical_id": "spanner-relational-to-graph",
+    "name": "spanner-relational-to-graph",
+    "path": "skills/spanner-relational-to-graph",
+    "description": ">- Analyzes existing Spanner relational schemas on Google Cloud (DDL, foreign keys, interleaved tables, and junction tables) and generates `CREATE PROPERTY GRAPH` DDL statements (`NODE TABLES`, `EDGE TABLES`) without modifying underlying relational tables. Use when mapping existing Spanner tables to a Spanner Graph, identifying node and edge candidates from relational tables, creating SQL bridge views for implicit `ARRAY`/`JSON` or type-mismatched relationships, mapping polymorphic or self-referential tables, or troubleshooting `CREATE PROPERTY GRAPH` DDL compiler errors. Don't use for greenfield physical table design (use spanner-graph-schema-best-practices) or tuning slow ISO GQL queries (use spanner-graph-query-tuning).",
+    "category": "database",
+    "tags": [
+      "database",
+      "google",
+      "google-cloud",
+      "spanner"
+    ],
+    "risk": "safe",
+    "author": "Google",
+    "source": "https://github.com/google/skills/tree/4f45609398939b38c39045e4c1d0a184b99838ac/skills/cloud/spanner-relational-to-graph",
+    "source_repo": "google/skills",
+    "source_revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
+    "source_path": "skills/cloud/spanner-relational-to-graph/SKILL.md",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/google/skills/blob/4f45609398939b38c39045e4c1d0a184b99838ac/LICENSE"
   },
   {
     "id": "spark-optimization",
