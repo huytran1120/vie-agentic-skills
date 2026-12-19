@@ -65,6 +65,14 @@ All ongoing website development and deployment target Vercel.
    └── references/       # Optional: In-depth specifications and reference material
    ```
 
+## GitHub repo to bilingual blog
+
+When a user message consists solely of one GitHub repository URL or owner/repo
+in this project, use [.agents/skills/vas-blog-writer/SKILL.md](.agents/skills/vas-blog-writer/SKILL.md)
+to research, write, verify and commit a bilingual VAS article locally. Respect
+the active task if the link answers a question or supplies context for another
+request. Never infer permission to push, deploy or request indexing from a URL.
+
 ## Agent Runbook
 
 - **To search for a skill**:
