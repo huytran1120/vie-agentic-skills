@@ -1,0 +1,256 @@
+{
+  "domain": "publication",
+  "n_tasks": 2,
+  "seed": null,
+  "done": 2,
+  "failed": 0,
+  "tasks": [
+    {
+      "task": "1-popost-carousel-ai",
+      "status": "ok",
+      "library_entries_before": {
+        "agg": 0,
+        "seq": 0
+      }
+    },
+    {
+      "task": "2-opentv-storyboard-ai",
+      "status": "ok",
+      "library_entries_before": {
+        "agg": 1,
+        "seq": 1
+      }
+    }
+  ],
+  "training": {
+    "agg": {
+      "1-popost-carousel-ai": {
+        "base": {
+          "cases": 7,
+          "missed": [
+            "vi/language",
+            "vi/anchor",
+            "en/language",
+            "en/anchor"
+          ],
+          "false_alarms": [],
+          "passed": 3
+        },
+        "selected": {
+          "cases": 7,
+          "missed": [
+            "vi/anchor",
+            "en/anchor"
+          ],
+          "false_alarms": [],
+          "passed": 5
+        },
+        "rules": [
+          "language"
+        ]
+      },
+      "2-opentv-storyboard-ai": {
+        "base": {
+          "cases": 9,
+          "missed": [
+            "vi/language",
+            "vi/anchor",
+            "vi/alt",
+            "en/language",
+            "en/anchor",
+            "en/alt"
+          ],
+          "false_alarms": [],
+          "passed": 3
+        },
+        "selected": {
+          "cases": 9,
+          "missed": [],
+          "false_alarms": [],
+          "passed": 9
+        },
+        "rules": [
+          "alt",
+          "anchor",
+          "language"
+        ]
+      }
+    },
+    "seq": {
+      "1-popost-carousel-ai": {
+        "base": {
+          "cases": 7,
+          "missed": [
+            "vi/language",
+            "vi/anchor",
+            "en/language",
+            "en/anchor"
+          ],
+          "false_alarms": [],
+          "passed": 3
+        },
+        "selected": {
+          "cases": 7,
+          "missed": [],
+          "false_alarms": [],
+          "passed": 7
+        },
+        "rules": [
+          "alt",
+          "anchor",
+          "language"
+        ]
+      },
+      "2-opentv-storyboard-ai": {
+        "base": {
+          "cases": 9,
+          "missed": [
+            "vi/language",
+            "vi/anchor",
+            "vi/alt",
+            "en/language",
+            "en/anchor",
+            "en/alt"
+          ],
+          "false_alarms": [],
+          "passed": 3
+        },
+        "selected": {
+          "cases": 9,
+          "missed": [],
+          "false_alarms": [],
+          "passed": 9
+        },
+        "rules": [
+          "alt",
+          "anchor",
+          "language"
+        ]
+      }
+    }
+  },
+  "policies": {
+    "agg": [
+      "alt",
+      "anchor",
+      "language"
+    ],
+    "seq": [
+      "alt",
+      "anchor",
+      "language"
+    ]
+  },
+  "executions": 28,
+  "holdout": {
+    "base": {
+      "cpp-3d-styles-render": {
+        "cases": 11,
+        "missed": [
+          "vi/language",
+          "vi/anchor",
+          "vi/alt",
+          "vi/og_title",
+          "en/language",
+          "en/anchor",
+          "en/alt",
+          "en/og_title"
+        ],
+        "false_alarms": [],
+        "passed": 3
+      },
+      "explainer-video-threejs": {
+        "cases": 11,
+        "missed": [
+          "vi/language",
+          "vi/anchor",
+          "vi/alt",
+          "vi/og_title",
+          "en/language",
+          "en/anchor",
+          "en/alt",
+          "en/og_title"
+        ],
+        "false_alarms": [],
+        "passed": 3
+      },
+      "nb3-pixel-character-craft": {
+        "cases": 11,
+        "missed": [
+          "vi/language",
+          "vi/anchor",
+          "vi/alt",
+          "vi/og_title",
+          "en/language",
+          "en/anchor",
+          "en/alt",
+          "en/og_title"
+        ],
+        "false_alarms": [],
+        "passed": 3
+      }
+    },
+    "agg": {
+      "cpp-3d-styles-render": {
+        "cases": 11,
+        "missed": [
+          "vi/og_title",
+          "en/og_title"
+        ],
+        "false_alarms": [],
+        "passed": 9
+      },
+      "explainer-video-threejs": {
+        "cases": 11,
+        "missed": [
+          "vi/og_title",
+          "en/og_title"
+        ],
+        "false_alarms": [],
+        "passed": 9
+      },
+      "nb3-pixel-character-craft": {
+        "cases": 11,
+        "missed": [
+          "vi/og_title",
+          "en/og_title"
+        ],
+        "false_alarms": [],
+        "passed": 9
+      }
+    },
+    "seq": {
+      "cpp-3d-styles-render": {
+        "cases": 11,
+        "missed": [
+          "vi/og_title",
+          "en/og_title"
+        ],
+        "false_alarms": [],
+        "passed": 9
+      },
+      "explainer-video-threejs": {
+        "cases": 11,
+        "missed": [
+          "vi/og_title",
+          "en/og_title"
+        ],
+        "false_alarms": [],
+        "passed": 9
+      },
+      "nb3-pixel-character-craft": {
+        "cases": 11,
+        "missed": [
+          "vi/og_title",
+          "en/og_title"
+        ],
+        "false_alarms": [],
+        "passed": 9
+      }
+    }
+  },
+  "candidate_mode": "agg",
+  "harness2": "6868817518876de8fd170c6a8354daca273b6191",
+  "python": "3.12.16",
+  "checker_sha256": "dac7bc0eccb049841d85bd9503a413684d8085811324de47a6f6bc304ee727f3"
+}
