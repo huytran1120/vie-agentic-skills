@@ -740,7 +740,26 @@ def cmd_install(args):
 
     targets_to_install = []
 
-    if args.all:
+    pack_id = getattr(args, "pack", None)
+    if pack_id is not None:
+        if args.all or args.category or args.tag or args.skill_ids:
+            sys.exit("Choose --pack alone, without skill IDs, --category, --tag or --all.")
+        try:
+            packs = json.loads((REPO_ROOT / "docs" / "packs.json").read_text(encoding="utf-8"))
+            choices = {pack["id"]: pack["skills"] for pack in packs}
+            if len(choices) != len(packs) or not all(isinstance(k, str) for k in choices):
+                raise ValueError("Invalid pack IDs")
+            if pack_id not in choices:
+                sys.exit(f"Unknown pack '{pack_id}'. Available packs: {', '.join(sorted(choices))}")
+            members = choices[pack_id]
+            if (not isinstance(members, list) or not members or
+                    any(not isinstance(sid, str) or sid not in skills_by_id for sid in members)
+                    or len(set(members)) != len(members)):
+                raise ValueError(f"Invalid skills for pack '{pack_id}'")
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            sys.exit(f"Cannot load skill pack: {exc}")
+        targets_to_install.extend(members)
+    elif args.all:
         target_names = ", ".join(str(d) for d in dest_dirs)
         confirm = input(f"{Colors.RED}{Colors.BOLD}WARNING:{Colors.RESET} Installing all {len(skills)} skills into {target_names}? [y/N]: ")
         if confirm.lower() != 'y':
@@ -766,7 +785,7 @@ def cmd_install(args):
     elif args.skill_ids:
         targets_to_install.extend(args.skill_ids)
     else:
-        print(f"{Colors.RED}Error: Provide skill ID(s), --category, --tag, or --all.{Colors.RESET}")
+        print(f"{Colors.RED}Error: Provide skill ID(s), --pack, --category, --tag, or --all.{Colors.RESET}")
         sys.exit(1)
 
     total_installed = 0
@@ -1092,12 +1111,18 @@ def cmd_sync(args):
 
     min_file = REPO_ROOT / "docs" / "skills.min.json"
     if min_file.parent.exists():
-        try:
-            with open(min_file, "w", encoding="utf-8") as f:
-                json.dump(scanned, f, separators=(",", ":"), ensure_ascii=False)
-            print(f"{Colors.GREEN}✓ Successfully saved {min_file}{Colors.RESET}")
-        except Exception as e:
-            print(f"{Colors.YELLOW}Warning: Could not save minified index: {e}{Colors.RESET}")
+        summaries, metadata = [], {}
+        for skill in scanned:
+            summary = {key: skill[key] for key in ("id", "name", "category", "tags")}
+            text = skill["description"]
+            summary["description"] = text if len(text) <= 72 else (text[:72].rsplit(" ", 1)[0] + "…")
+            summaries.append(summary)
+            metadata[skill["id"]] = {key: value for key, value in skill.items()
+                                     if key not in summary or key == "description"}
+        for output, rows in ((min_file, summaries), (min_file.with_name("skills.meta.json"), metadata)):
+            with output.open("w", encoding="utf-8") as f:
+                json.dump(rows, f, separators=(",", ":"), ensure_ascii=False)
+            print(f"{Colors.GREEN}✓ Successfully saved {output}{Colors.RESET}")
 
     # Update CATALOG.md
     catalog_md = REPO_ROOT / "CATALOG.md"
@@ -1250,6 +1275,7 @@ def main():
     p_install.add_argument("--global", dest="is_global", action="store_true",
                            help="Install globally in user's home directory for the selected target")
     p_install.add_argument("--dest", help="Custom destination directory")
+    p_install.add_argument("--pack", help="Install a curated starter pack, e.g. frontend-ui")
     p_install.add_argument("--category", "-c", help="Install all skills in this category")
     p_install.add_argument("--tag", "-t", help="Install all skills with this tag")
     p_install.add_argument("--all", action="store_true", help="Install ALL catalog skills")

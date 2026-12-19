@@ -463,25 +463,34 @@
     }
   }
   async function copyInstallPrompt(skill, button) {
+    return copySkillBatch([skill], button);
+  }
+  function skillManifest(skill) {
+    if (!manifestCache.has(skill.id)) {
+      const base = skillBase === '..' ? '../_site' : '.';
+      manifestCache.set(skill.id, (async () => {
+        const response = await fetch(installManifestUrl(skill, base));
+        if (!response.ok) throw new Error(`Installation manifest: HTTP ${response.status}`);
+        return validateInstallManifest(await response.json(), skill);
+      })());
+    }
+    return manifestCache.get(skill.id);
+  }
+  async function copySkillBatch(skills, button) {
     const target = state.target, language = state.language;
     button.disabled = true; button.setAttribute('aria-busy', 'true');
     try {
-      if (!manifestCache.has(skill.id)) {
-        const base = skillBase === '..' ? '../_site' : '.';
-        manifestCache.set(skill.id, (async () => {
-          const response = await fetch(installManifestUrl(skill, base));
-          if (!response.ok) throw new Error(`Installation manifest: HTTP ${response.status}`);
-          return validateInstallManifest(await response.json(), skill);
-        })());
-      }
-      const text = manifestCache.get(skill.id).then(() => {
-        if (button.isConnected === false) throw new Error('Installation prompt selection changed');
-        return agentInstallPrompt(skill, target, language);
+      const prompts = skills.map(skill => {
+        return skillManifest(skill).then(() => {
+          if (button.isConnected === false) throw new Error('Installation prompt selection changed');
+          return agentInstallPrompt(skill, target, language);
+        });
       });
+      const text = Promise.all(prompts).then(parts => parts.join('\n\n'));
       await copy(text, button, i18n.translate('quick.copied', language));
     } catch (error) {
       if (button.isConnected === false) return;
-      manifestCache.delete(skill.id);
+      skills.forEach(skill => manifestCache.delete(skill.id));
       console.error('Cannot prepare the VAS installation prompt:', error);
       toast(i18n.translate(skillBase === '..' ? 'quick.localError' : 'quick.error', language));
     } finally { button.disabled = false; button.setAttribute('aria-busy', 'false'); }
@@ -525,7 +534,10 @@
     byId('quick-agent-select').innerHTML = agents.map(agent => `<option value="${agent[0]}">${agentLabel(agent)}</option>`).join('');
     byId('quick-agent-select').value = state.target;
     byId('category-navigation').innerHTML = groups.map(group => `<button type="button" data-group="${group.id}" aria-pressed="${state.group === group.id && state.category === 'all'}"><span>${escapeHtml(groupLabel(group))}</span><span>${count(state.skills.filter(skill => matchesGroup(skill, group.id)).length)}</span></button>`).join('');
-    document.querySelectorAll('[data-source-count]').forEach(node => { node.textContent = count(state.skills.filter(skill => matchesSource(skill, node.dataset.sourceCount)).length); });
+    renderSourceCounts();
+  }
+  function renderSourceCounts() {
+    document.querySelectorAll('[data-source-count]').forEach(node => { node.textContent = !metadataReady ? '…' : count(state.skills.filter(skill => matchesSource(skill, node.dataset.sourceCount)).length); });
   }
   function updateNavigation() {
     document.querySelectorAll('[data-group]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.group === state.group && state.category === 'all')));
@@ -597,15 +609,64 @@
         <div><h3>${t('install.uninstallTitle')}</h3><p class="field-help">${t('install.uninstallHelp')}</p><pre class="installation-code"><code id="install-uninstall"></code></pre><button class="button secondary" data-copy-element="install-uninstall">${t('install.copyUninstall')}</button></div>
       </div></details></details></section>
       <nav class="runbook-toc" aria-label="${t('runbook.toc')}"><h2>${t('runbook.toc')}</h2><div id="runbook-toc-links"><p>${t('runbook.structure')}</p></div></nav>
-      <p class="detail-source-note">${icon('shield')}${escapeHtml(t('install.risk', { risk: skill.risk || 'unknown' }))}</p></aside>`;
+      <p class="detail-source-note">${riskNote(skill)}</p></aside>`;
   }
   function quickCopyButton(skill) {
     const agent = agentLabel(agents.find(agent => agent[0] === state.target));
     return `<button class="button secondary skill-open" data-copy-agent-prompt="${escapeHtml(skill.id)}" aria-label="${escapeHtml(t('quick.copyLabel', { id: skill.id, agent }))}">${icon('copy')}<span data-agent-install-label>${escapeHtml(t('quick.copyFor', { agent }))}</span></button>`;
   }
+  let metadataReady = false, metadataRequest = null;
+  function hydrateCatalog() {
+    if (metadataReady) return Promise.resolve(true);
+    if (!state.loaded) return Promise.resolve(false);
+    if (metadataRequest) return metadataRequest;
+    metadataRequest = (async () => {
+      try {
+        const response = await fetch('./skills.meta.json');
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const metadata = await response.json();
+        state.skills = state.skills.map(skill => {
+          const row = metadata[skill.id];
+          if (row?.path !== `skills/${skill.id}` || typeof row.description !== 'string') {
+            throw new Error('Inconsistent skill metadata');
+          }
+          return { ...row, ...skill, description: row.description };
+        });
+        metadataReady = true;
+        renderSourceCounts();
+        if (byId('filters-dialog').open) renderMobileFilters();
+        if (state.selected) {
+          // Keep the running reader, keyboard focus and fragment position intact.
+          const skill = state.skills.find(row => row.id === state.selected);
+          const description = document.querySelector('.detail-description');
+          if (skill && description) {
+            description.textContent = skill.description;
+            document.querySelector('.detail-provenance').innerHTML = provenance(skill);
+            document.querySelector('.detail-source-note').innerHTML = riskNote(skill);
+          }
+        } else if (state.query || state.sources.length || state.group !== 'all' || state.category !== 'all') {
+          renderResults();
+        }
+        return true;
+      } catch (error) {
+        console.warn('Cannot load full search metadata:', error);
+        toast(state.language === 'vi' ? 'Chỉ có dữ liệu rút gọn. Hãy thử lại.' : 'Only brief summaries are available. Try again.');
+        return false;
+      } finally { metadataRequest = null; }
+    })();
+    return metadataRequest;
+  }
+  document.querySelector('.source-disclosure')?.addEventListener('toggle', event => {
+    if (event.target.open) hydrateCatalog();
+  });
+  const discovery = globalThis.VASDiscovery?.mount({
+    state, skillBase, escapeHtml, copy, copySkillBatch, toast, openSkill, hydrateCatalog, skillManifest, targetFolders
+  });
   function renderResults() {
     if (!state.loaded) return;
+    if (!metadataReady && (state.selected || state.query || state.sources.length || state.group !== 'all' || state.category !== 'all')) hydrateCatalog();
     byId('library-view').hidden = Boolean(state.selected); byId('detail-view').hidden = !state.selected;
+    discovery?.render();
     if (state.selected) { renderDetail(); return; }
     detailRendered = null; runbookRequest++;
     const filtered = filterSkills(state.skills, state), visible = filtered.slice(0, state.page * pageSize);
@@ -630,11 +691,18 @@
       retrySearch.textContent = t('results.tryQuery', { query: suggestion });
     }
     byId('skills-results').classList.toggle('is-grid', state.view === 'grid');
-    byId('skills-results').innerHTML = visible.map(skill => `<article class="skill-row" data-skill="${escapeHtml(skill.id)}"><div class="skill-symbol">${icon(skillIcon(skill))}</div><div class="skill-info"><h3><button class="skill-name" data-open-skill="${escapeHtml(skill.id)}">${escapeHtml(skill.id)}</button></h3><p class="skill-description">${escapeHtml(Object.hasOwn(i18n.messages, `summary.${skill.id}`) ? t(`summary.${skill.id}`) : skill.description)}</p><div class="skill-metadata"><div class="skill-tags">${[skill.category, ...(skill.tags || []).filter(tag => tag !== skill.category)].slice(0, 3).map(tag => `<span>${escapeHtml(tag)}</span>`).join('')}</div>${skill.author ? `<span class="skill-author">${escapeHtml(t('skill.source', { author: skill.author }))}${skill.license === 'MIT' ? ' · MIT' : ''}</span>` : ''}</div></div><div class="skill-actions">${quickCopyButton(skill)}<button class="button secondary skill-open" data-open-skill="${escapeHtml(skill.id)}" aria-label="${escapeHtml(t('skill.openLabel', { id: skill.id }))}"><span aria-hidden="true">↗</span>${t('skill.open')}</button></div></article>`).join('');
+    byId('skills-results').innerHTML = visible.map(skill => `<article class="skill-row" data-skill="${escapeHtml(skill.id)}"><div class="skill-symbol">${icon(skillIcon(skill))}</div><div class="skill-info"><h3><button class="skill-name" data-open-skill="${escapeHtml(skill.id)}">${escapeHtml(skill.id)}</button></h3><p class="skill-description">${escapeHtml(Object.hasOwn(i18n.messages, `summary.${skill.id}`) ? t(`summary.${skill.id}`) : skill.description)}</p><div class="skill-metadata"><div class="skill-tags">${[skill.category, ...(skill.tags || []).filter(tag => tag !== skill.category)].slice(0, 3).map(tag => `<span>${escapeHtml(tag)}</span>`).join('')}</div>${skill.author ? `<span class="skill-author">${escapeHtml(t('skill.source', { author: skill.author }))}${skill.license === 'MIT' ? ' · MIT' : ''}</span>` : ''}</div></div><div class="skill-actions">${discovery?.saveButton(skill.id) || ''}${quickCopyButton(skill)}<button class="button secondary skill-open" data-open-skill="${escapeHtml(skill.id)}" aria-label="${escapeHtml(t('skill.openLabel', { id: skill.id }))}"><span aria-hidden="true">↗</span>${t('skill.open')}</button></div></article>`).join('');
     byId('pagination-controls').hidden = !visible.length; byId('pagination-status').textContent = t('results.pagination', { visible: count(visible.length), total: count(filtered.length), noun: runbookNoun(filtered.length) });
     byId('load-more').hidden = visible.length >= filtered.length;
     document.querySelectorAll('[data-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === state.view)));
     byId('sort-select').value = state.sort; updateNavigation(); syncInstallation();
+  }
+  function provenance(skill) {
+    const source = sourceUrl(skill);
+    return `${skill.author ? `<span>${escapeHtml(skill.author)}</span>` : ''}<span>${escapeHtml(skill.license || t('detail.license'))}</span><span class="skill-tag">${escapeHtml(skill.category)}</span>${source ? `<a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(skill.source_repo)} ↗</a>` : ''}`;
+  }
+  function riskNote(skill) {
+    return `${icon('shield')}${escapeHtml(t('install.risk', { risk: skill.risk || 'unknown' }))}`;
   }
   function renderDetail() {
     const skill = state.skills.find(skill => skill.id === state.selected);
@@ -642,12 +710,31 @@
     const detailKey = `${skill.id}:${state.language}`;
     if (detailRendered === detailKey) { syncInstallation(); return; }
     detailRendered = detailKey;
-    const source = sourceUrl(skill);
     byId('skill-detail').innerHTML = `<nav class="breadcrumb" aria-label="${t('detail.breadcrumb')}"><button data-back-library>${t('library')}</button><span>›</span><code>${escapeHtml(skill.id)}</code></nav>
       <div class="detail-heading"><div class="detail-title-group"><div class="skill-symbol">${icon(skillIcon(skill))}</div><div><p class="eyebrow">Skill / Runbook</p><h1 tabindex="-1" id="detail-title">${escapeHtml(skill.id)}</h1></div></div><div class="detail-actions"><a class="button secondary" href="${escapeHtml(skillUrl(skill, skillBase))}" target="_blank" rel="noopener noreferrer">${icon('book')}${t('detail.read')}</a><button class="button secondary" data-share-skill="${escapeHtml(skill.id)}">${t('detail.share')}</button></div></div>
-      <p class="detail-description">${escapeHtml(skill.description)}</p><div class="detail-provenance">${skill.author ? `<span>${escapeHtml(skill.author)}</span>` : ''}<span>${escapeHtml(skill.license || t('detail.license'))}</span><span class="skill-tag">${escapeHtml(skill.category)}</span>${source ? `<a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(skill.source_repo)} ↗</a>` : ''}</div>
+      <p class="detail-description">${escapeHtml(skill.description)}</p><div class="detail-provenance">${provenance(skill)}</div>
       <div class="detail-layout"><div><section class="runbook-panel"><header>${icon('book')}<code>SKILL.md</code><span>${t('detail.reader')}</span></header><p class="runbook-language-note">${t('detail.original')}</p><div id="runbook-content" class="runbook-content" aria-busy="true"><p role="status">${t('runbook.loading')}</p></div></section><div class="next-skills"><div><h2>${t('detail.next')}</h2><p>${t('detail.nextDescription')}</p></div><button class="button secondary" data-back-library>${t('detail.back')}</button></div></div>${installation(skill)}</div>`;
     syncInstallation(); loadRunbook(skill);
+  }
+  let mediaMap;
+  async function resolveMedia(container) {
+    const mapUrl = document.documentElement?.dataset.mediaMap;
+    if (!mapUrl || !container.querySelector('a[href]')) return;
+    try {
+      mediaMap ||= fetch(mapUrl).then(response => {
+        if (!response.ok) throw Error('Media links unavailable');
+        return response.json();
+      });
+      const links = await mediaMap;
+      for (const anchor of container.querySelectorAll('a[href]')) {
+        const url = new URL(anchor.href);
+        if (url.origin !== location.origin) continue;
+        const target = links[decodeURIComponent(url.pathname.slice(1))];
+        if (typeof target === 'string' && /^https:\/\/raw\.githubusercontent\.com\/huytran1120\/vie-agentic-skills\/[a-f0-9]{40}\/skills\//.test(target)) {
+          anchor.href = target + url.search + url.hash;
+        }
+      }
+    } catch (error) { mediaMap = null; console.warn('Media lookup failed', error); }
   }
   async function loadRunbook(skill) {
     const request = ++runbookRequest;
@@ -657,6 +744,7 @@
       if (request !== runbookRequest || state.selected !== skill.id) return;
       const parsed = renderMarkdown(text, new URL(skillUrl(skill, skillBase), window.location.href).href, state.language);
       byId('runbook-content').innerHTML = parsed.html;
+      void resolveMedia(byId('runbook-content'));
       byId('runbook-toc-links').innerHTML = parsed.headings.slice(0, 8).map(heading => `<a href="#${heading.id}">${escapeHtml(heading.text)}</a>`).join('') || `<a href="#detail-title">${t('runbook.content')}</a>`;
       if (pendingReaderRestore?.id === skill.id) {
         const position = pendingReaderRestore;
@@ -700,6 +788,7 @@
     focusLibrarySkill(previous); syncUrl();
   }
   function focusLibrarySkill(id) {
+    if (discovery?.restoreFocus(id)) return;
     const button = [...byId('skills-results').querySelectorAll('[data-open-skill]')].find(node => node.dataset.openSkill === id);
     (button || byId('search-input')).focus({ preventScroll: true });
   }
@@ -750,10 +839,13 @@
         const response = await fetch('./skills.min.json'); if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data = await response.json();
         if (!Array.isArray(data) || !data.length || data.some(skill => !skill || typeof skill.id !== 'string' || !skill.id || typeof skill.category !== 'string' || (skill.tags && (!Array.isArray(skill.tags) || skill.tags.some(tag => typeof tag !== 'string'))))) throw new Error(t('catalog.invalid'));
-        data.forEach(skill => skillUrl(skill, skillBase)); state.skills = data; state.loaded = true;
+        data.forEach(skill => skillUrl(skill, skillBase));
+        metadataReady = data.every(skill => Object.hasOwn(skill, 'path'));
+        state.skills = data; state.loaded = true;
         i18n.applyCatalogCount(document, state.language, catalogTotal());
         renderNavigation(); renderCategories();
         if (byId('filters-dialog').open) renderMobileFilters();
+        if (byId('filters-dialog').open || document.querySelector('.source-disclosure')?.open) hydrateCatalog();
         validateState(); byId('search-input').value = state.query; renderResults(); revealLibraryFragment();
         return true;
       } catch (error) { console.error('Cannot load the VAS catalog:', error); byId('error-state').hidden = false; byId('results-status').textContent = t('catalog.error'); return false; }
@@ -763,10 +855,10 @@
   async function discover(id) { if (!state.loaded && !(await loadCatalog())) return; openSkill(id); }
   function renderMobileFilters() {
     const options = byId('category-select').innerHTML;
-    byId('mobile-filter-content').innerHTML = `<h3>${t('filters.specialty')}</h3><div class="category-navigation">${groups.map(group => `<button data-draft-group="${group.id}" aria-pressed="${filterDraft.group === group.id && filterDraft.category === 'all'}"><span>${escapeHtml(groupLabel(group))}</span><span>${count(state.skills.filter(skill => matchesGroup(skill, group.id)).length)}</span></button>`).join('')}</div><label for="mobile-category">${t('filters.category')}</label><select id="mobile-category">${options}</select><fieldset class="source-filters"><legend>${t('filters.source')}</legend>${Object.entries(sourceNames).map(([id, label]) => `<label><input type="checkbox" name="mobile-source" value="${id}"${filterDraft.sources.includes(id) ? ' checked' : ''}><span>${label}</span><span>${count(state.skills.filter(skill => matchesSource(skill, id)).length)}</span></label>`).join('')}</fieldset>`;
+    byId('mobile-filter-content').innerHTML = `<h3>${t('filters.specialty')}</h3><div class="category-navigation">${groups.map(group => `<button data-draft-group="${group.id}" aria-pressed="${filterDraft.group === group.id && filterDraft.category === 'all'}"><span>${escapeHtml(groupLabel(group))}</span><span>${count(state.skills.filter(skill => matchesGroup(skill, group.id)).length)}</span></button>`).join('')}</div><label for="mobile-category">${t('filters.category')}</label><select id="mobile-category">${options}</select><fieldset class="source-filters"><legend>${t('filters.source')}</legend>${Object.entries(sourceNames).map(([id, label]) => `<label><input type="checkbox" name="mobile-source" value="${id}"${filterDraft.sources.includes(id) ? ' checked' : ''}><span>${label}</span><span>${metadataReady ? count(state.skills.filter(skill => matchesSource(skill, id)).length) : '…'}</span></label>`).join('')}</fieldset>`;
     byId('mobile-category').value = filterDraft.category;
   }
-  byId('open-filters').addEventListener('click', () => { filterDraft = { group: state.group, category: state.category, sources: [...state.sources] }; renderMobileFilters(); byId('filters-dialog').showModal(); });
+  byId('open-filters').addEventListener('click', () => { filterDraft = { group: state.group, category: state.category, sources: [...state.sources] }; renderMobileFilters(); byId('filters-dialog').showModal(); hydrateCatalog(); });
   byId('apply-mobile-filters').addEventListener('click', () => { Object.assign(state, filterDraft); applyFilters(); byId('filters-dialog').close(); });
   byId('mobile-reset').addEventListener('click', () => { filterDraft = { group: 'all', category: 'all', sources: [] }; renderMobileFilters(); });
   byId('filters-dialog').addEventListener('click', event => { if (event.target === byId('filters-dialog')) byId('filters-dialog').close(); });
@@ -888,6 +980,14 @@
   });
   function syncDiscoveryLinks() {
     const context = `lang=${state.language}&agent=${state.target}`;
+    document.querySelectorAll('[data-pack-link]').forEach(link => {
+      link.href = (state.language === 'en' ? './en/packs/' : './packs/') + '?' + context;
+      link.textContent = state.language === 'en' ? 'Starter packs' : 'Bộ skill theo vai trò';
+    });
+    document.querySelectorAll('[data-highlight]').forEach(link => {
+      const route = link.getAttribute('href').split('?')[0].replace(/^\.\/(en\/)?blog\//, '');
+      link.href = (state.language === 'en' && skillBase === '.' ? './en/blog/' : './blog/') + route + '?' + context;
+    });
     document.querySelectorAll('[data-guide-link]').forEach(link => {
       const base = link.getAttribute('href').split('?')[0];
       link.setAttribute('href', `${base}?${context}`);

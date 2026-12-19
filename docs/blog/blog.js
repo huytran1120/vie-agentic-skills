@@ -27,6 +27,16 @@
   let language = singleLang || params.get('lang') || defaultLang || context?.language || saved;
   language = language === 'en' ? 'en' : 'vi';
   const agent = [params.get('agent'), context?.agent].find(value => agents.includes(value));
+  document.querySelectorAll('a[data-feedback]').forEach(link => {
+    const url = new URL(link.href);
+    url.searchParams.set('body', [
+      'skill_id: ' + link.dataset.feedback,
+      'target_agent: ' + (agent || 'antigravity'),
+      '', '## Expected behavior or proposed change', '', '## Steps and actual result',
+      '', '<!-- Remove secrets and personal data. Report security issues privately. -->'
+    ].join('\n'));
+    link.href = url.href;
+  });
   function rememberGuideContext(overrideLang) {
     if (!cleanGuide && !singleLang && !document.querySelector(cleanLink)) return;
     const current = { language: typeof overrideLang === 'string' ? overrideLang : language, agent };

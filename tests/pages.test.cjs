@@ -5,7 +5,31 @@ const path = require('node:path');
 const vm = require('node:vm');
 const catalog = require('../docs/catalog.js');
 const i18n = require('../docs/i18n.js');
-const skills = require('../docs/skills.min.json');
+const summaries = require('../docs/skills.min.json');
+const metadata = require('../docs/skills.meta.json');
+const skills = summaries.map(row => ({ ...row, ...metadata[row.id] }));
+
+test('initial index remains compact and search hydrates the full metadata only once', async () => {
+  assert.deepEqual(skills, require('../skills_index.json'));
+  assert.ok(require('node:zlib').gzipSync(JSON.stringify(summaries)).length < 310000);
+  for (const row of summaries) {
+    assert.deepEqual(Object.keys(row).sort(), ['category', 'description', 'id', 'name', 'tags']);
+    assert.ok(row.description.length <= 75);
+  }
+  const calls = [];
+  const runtime = browserRuntime(async url => {
+    calls.push(url);
+    return { ok: true, json: async () => url === './skills.min.json' ? summaries : metadata };
+  });
+  await new Promise(setImmediate);
+  assert.deepEqual(calls, ['./skills.min.json']);
+  const input = runtime.elements.get('search-input').listeners.get('input');
+  input({ target: { value: 'mattpocock/skills' } });
+  input({ target: { value: 'mattpocock/skills' } });
+  await new Promise(setImmediate);
+  assert.deepEqual(calls, ['./skills.min.json', './skills.meta.json']);
+  assert.ok(runtime.elements.get('results-status').textContent.includes('35'));
+});
 const root = path.resolve(__dirname, '..');
 
 test('agent installation prompts use the main Vercel website for manifests', () => {

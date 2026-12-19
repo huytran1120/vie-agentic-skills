@@ -36,6 +36,8 @@ class MetadataStatusTests(unittest.TestCase):
     def test_real_multiline_descriptions_are_searchable_in_both_indexes(self):
         index = VAS.load_index()
         website = json.loads((ROOT / "docs/skills.min.json").read_text())
+        metadata = json.loads((ROOT / "docs/skills.meta.json").read_text())
+        website = [row | metadata[row["id"]] for row in website]
         for data in (index, website):
             description = next(row["description"] for row in data if row["id"] == "bash-pro")
             self.assertIn("safe, portable, and testable shell", description)

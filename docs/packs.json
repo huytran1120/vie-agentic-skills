@@ -1,0 +1,142 @@
+[
+  {
+    "id": "frontend-ui",
+    "vi": "Thiết kế giao diện web",
+    "en": "Frontend UI",
+    "description_vi": "Phác bố cục, dựng giao diện Next.js với Tailwind rồi rà soát khả năng sử dụng.",
+    "description_en": "Sketch a wireframe, build a Next.js interface with Tailwind and review usability.",
+    "skills": [
+      "html-wireframe",
+      "frontend-design",
+      "nextjs-best-practices",
+      "tailwind-design-system",
+      "web-design-guidelines"
+    ]
+  },
+  {
+    "id": "indie-saas",
+    "vi": "Ra mắt SaaS cá nhân",
+    "en": "Indie SaaS",
+    "description_vi": "Chọn phạm vi bản đầu, thiết lập đăng nhập, thanh toán và theo dõi chỉ số sau ra mắt.",
+    "description_en": "Scope an MVP, add authentication and billing, then track launch metrics.",
+    "skills": [
+      "saas-mvp-launcher",
+      "nextjs-supabase-auth",
+      "stripe-integration",
+      "saas-pricing-strategist",
+      "startup-metrics-framework"
+    ]
+  },
+  {
+    "id": "seo-content",
+    "vi": "Viết nội dung SEO",
+    "en": "SEO content",
+    "description_vi": "Chọn từ khóa, nhóm chủ đề, viết bài và kết nối các trang liên quan.",
+    "description_en": "Find keywords, cluster topics, draft an article and link related pages.",
+    "skills": [
+      "seo",
+      "seo-aeo-keyword-research",
+      "seo-aeo-content-cluster",
+      "seo-aeo-blog-writer",
+      "seo-aeo-internal-linking"
+    ]
+  },
+  {
+    "id": "video-creator",
+    "vi": "Sản xuất video",
+    "en": "Video creation",
+    "description_vi": "Lên cảnh, xem tư liệu, cắt video, dựng bản nháp và làm phụ đề.",
+    "description_en": "Plan shots, review footage, trim clips, produce a rough cut and add captions.",
+    "skills": [
+      "video-shotcraft",
+      "watch",
+      "ffmpeg-skill",
+      "editonny",
+      "remotion-captions"
+    ]
+  },
+  {
+    "id": "devops-cloud",
+    "vi": "Triển khai và vận hành",
+    "en": "DevOps and cloud",
+    "description_vi": "Chuẩn bị máy chủ, đóng gói ứng dụng, tự động hóa triển khai và rà soát cấu hình.",
+    "description_en": "Prepare a server, package an app, automate deployment and review its configuration.",
+    "skills": [
+      "headless",
+      "docker-expert",
+      "terraform-infrastructure",
+      "github-actions",
+      "cloudflare-security-audit"
+    ]
+  },
+  {
+    "id": "security-audit",
+    "vi": "Rà soát bảo mật",
+    "en": "Security review",
+    "description_vi": "Lập mô hình mối đe dọa, xác định yêu cầu bảo mật và ưu tiên biện pháp phòng vệ.",
+    "description_en": "Model threats, derive security requirements and prioritize defensive changes.",
+    "skills": [
+      "threat-modeling",
+      "security-requirement-extraction",
+      "security-and-hardening",
+      "saas-security-posture",
+      "cloudflare-security-audit"
+    ]
+  },
+  {
+    "id": "backend-api",
+    "vi": "Xây dựng API Python",
+    "en": "Python backend APIs",
+    "description_vi": "Thiết kế API, triển khai với FastAPI và PostgreSQL rồi kiểm tra hợp đồng dữ liệu.",
+    "description_en": "Design an API, implement it with FastAPI and PostgreSQL and test its contract.",
+    "skills": [
+      "api-design-principles",
+      "fastapi-pro",
+      "postgres-schema-design",
+      "postgres-best-practices",
+      "api-contract-testing"
+    ]
+  },
+  {
+    "id": "mobile-ios",
+    "vi": "Ứng dụng iOS",
+    "en": "iOS development",
+    "description_vi": "Dựng màn hình SwiftUI, xử lý tác vụ đồng thời và kiểm tra hiệu năng.",
+    "description_en": "Build SwiftUI screens, handle concurrent tasks and audit performance.",
+    "skills": [
+      "ios-developer",
+      "apple-design",
+      "swiftui-ui-patterns",
+      "swift-concurrency-expert",
+      "swiftui-performance-audit"
+    ]
+  },
+  {
+    "id": "data-analytics",
+    "vi": "Phân tích dữ liệu",
+    "en": "Data analytics",
+    "description_vi": "Kiểm tra bảng tính, truy vấn dữ liệu và trình bày kết quả phân tích.",
+    "description_en": "Inspect spreadsheets, query data and present analytical findings.",
+    "skills": [
+      "xlsx",
+      "sql-pro",
+      "postgres-readonly-queries",
+      "data-analysis-global",
+      "research-slides"
+    ]
+  },
+  {
+    "id": "ai-research",
+    "vi": "Nghiên cứu AI",
+    "en": "AI research",
+    "description_vi": "Tìm bài báo trên arXiv, tổng hợp tài liệu, lập kế hoạch thí nghiệm và viết báo cáo.",
+    "description_en": "Search arXiv, review literature, plan experiments and write up results.",
+    "skills": [
+      "literature-search-arxiv",
+      "literature-review",
+      "ml-best-practices",
+      "ml-paper-writing",
+      "research-slides"
+    ]
+  }
+]

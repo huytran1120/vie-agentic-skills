@@ -86,6 +86,8 @@ class LocalProjectTests(unittest.TestCase):
         self.assertEqual(len({s["category"] for s in self.index}), 119)
         self.assertEqual(VAS.scan_skills_locally(), self.index)
         website = json.loads((ROOT / "docs/skills.min.json").read_text())
+        metadata = json.loads((ROOT / "docs/skills.meta.json").read_text())
+        website = [row | metadata[row["id"]] for row in website]
         self.assertEqual(website, self.index)
         for skill in self.index:
             with self.subTest(skill=skill["id"]):
@@ -182,7 +184,7 @@ class LocalProjectTests(unittest.TestCase):
                 contextlib.redirect_stdout(io.StringIO()),
             ):
                 VAS.cmd_sync(None)
-                paths = ("skills_index.json", "docs/skills.min.json", "CATALOG.md")
+                paths = ("skills_index.json", "docs/skills.min.json", "docs/skills.meta.json", "CATALOG.md")
                 before = {name: (root / name).read_bytes() for name in paths}
                 VAS.cmd_sync(None)
                 self.assertEqual(

@@ -55,3 +55,6 @@ env/
 !.agents/skills/.gitkeep
 !.agents/skills/vie-agentic-skill
 .vercel
+
+# Local release and marketing drafts
+/drafts/

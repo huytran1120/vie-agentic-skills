@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skill Showdown · Chọn skill Playwright cho kiểm thử đăng nhập — VAS</title>
+  <meta name="description" content="So sánh 3 runbook Playwright qua 5 dấu hiệu trong mã mẫu. Có script Python để kiểm tra từng dòng và chọn skill phù hợp cho bộ test đăng nhập.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/skill-showdown-playwright/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Skill Showdown · Chọn skill Playwright cho kiểm thử đăng nhập">
+  <meta property="og:description" content="So sánh 3 runbook Playwright qua 5 dấu hiệu trong mã mẫu. Có script Python để kiểm tra từng dòng và chọn skill phù hợp cho bộ test đăng nhập.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/skill-showdown-playwright/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/skill-showdown-playwright.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Skill Showdown · Chọn skill Playwright cho kiểm thử đăng nhập">
+  <meta name="twitter:description" content="So sánh 3 runbook Playwright qua 5 dấu hiệu trong mã mẫu. Có script Python để kiểm tra từng dòng và chọn skill phù hợp cho bộ test đăng nhập.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/skill-showdown-playwright.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Skill Showdown · Chọn skill Playwright cho kiểm thử đăng nhập", "description": "So sánh 3 runbook Playwright qua 5 dấu hiệu trong mã mẫu. Có script Python để kiểm tra từng dòng và chọn skill phù hợp cho bộ test đăng nhập.", "url": "https://vie-agentic-skills.vercel.app/blog/skill-showdown-playwright/", "mainEntityOfPage": "https://vie-agentic-skills.vercel.app/blog/skill-showdown-playwright/", "inLanguage": ["vi", "en"], "datePublished": "2026-12-19", "dateModified": "2026-12-19", "author": {"@type": "Person", "name": "Huy Tran", "url": "https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"}, "publisher": {"@type": "Organization", "name": "Vie Agentic Skill", "url": "https://vie-agentic-skills.vercel.app/"}, "image": "https://vie-agentic-skills.vercel.app/assets/blog/skill-showdown-playwright.png"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.783</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,783</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1" data-page-titles="{&quot;vi&quot;: &quot;Skill Showdown · Chọn skill Playwright cho kiểm thử đăng nhập — VAS&quot;, &quot;en&quot;: &quot;Skill Showdown · Which Playwright skill covers login tests? — VAS&quot;}" data-page-descriptions="{&quot;vi&quot;: &quot;So sánh 3 runbook Playwright qua 5 dấu hiệu trong mã mẫu. Có script Python để kiểm tra từng dòng và chọn skill phù hợp cho bộ test đăng nhập.&quot;, &quot;en&quot;: &quot;Compare three Playwright runbooks using five concrete code patterns. Reproduce the audit in Python and inspect the evidence for each login test example.&quot;}">
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Kiểm thử · Số 01</span><span data-language="en" hidden>Testing · Issue 01</span></p>
+    <h1><span data-language="vi">Skill Showdown · Chọn skill Playwright cho kiểm thử đăng nhập</span><span data-language="en" hidden>Skill Showdown · Which Playwright skill covers login tests?</span></h1>
+    <p class="guide-byline"><span data-language="vi">Tác giả <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật</span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated</span> <time datetime="2026-12-19">2026-12-19</time></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/skill-showdown-playwright.png" alt="Playwright" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
+      <p class="guide-lead"><span data-language="vi">Bạn vừa sửa màn hình đăng nhập. Đội phát triển cần lưu phiên cho lần kiểm thử sau, kiểm tra thanh điều hướng và xem lại diễn biến khi CI chạy lỗi. Trong ba hướng dẫn Playwright, bạn nên mở tài liệu nào trước?</span><span data-language="en" hidden>You changed the sign-in page. Your team wants to reuse a session, check that navigation appears and replay a failure in CI. Which of three Playwright guides should you open first?</span></p>
+      <h2><span data-language="vi">Kết quả trên cùng một đề bài</span><span data-language="en" hidden>Results for the same brief</span></h2>
+      <p><span data-language="vi"><a data-catalog-skill="playwright-e2e-builder" href="../../?lang=vi&amp;skill=playwright-e2e-builder&amp;agent=codex">playwright-e2e-builder</a> · 5/5. Mở dòng 167–168 để xem cách lưu trace khi chạy lại lần đầu và chụp ảnh khi thất bại. Dòng 182 dùng lại trạng thái đăng nhập. Dòng 228 và 232 tìm nút theo vai trò rồi kiểm tra thanh điều hướng.</span><span data-language="en" hidden><a data-catalog-skill="playwright-e2e-builder" href="../../?lang=vi&amp;skill=playwright-e2e-builder&amp;agent=codex">playwright-e2e-builder</a> · 5/5. Lines 167–168 save a trace on the first retry and a screenshot on failure. Line 182 reuses sign-in state. Lines 228 and 232 locate the button by role and check navigation visibility.</span></p>
+      <p><span data-language="vi"><a data-catalog-skill="playwright" href="../../?lang=vi&amp;skill=playwright&amp;agent=codex">playwright</a> · 1/5. Dòng 58 có lệnh chụp ảnh từ terminal. Mở hướng dẫn này nếu bạn cần quan sát một luồng ngắn bằng CLI.</span><span data-language="en" hidden><a data-catalog-skill="playwright" href="../../?lang=vi&amp;skill=playwright&amp;agent=codex">playwright</a> · 1/5. Line 58 takes a screenshot from the terminal. Start here for a short interactive browser walkthrough using the CLI.</span></p>
+      <p><span data-language="vi"><a data-catalog-skill="playwright-skill" href="../../?lang=vi&amp;skill=playwright-skill&amp;agent=codex">playwright-skill</a> · 1/5. Dòng 91 chụp toàn trang. Hướng dẫn này có ví dụ chụp nhiều kích thước màn hình. Hãy đọc kỹ script và dùng dữ liệu giả trước khi chạy vì trình thực thi có quyền của tài khoản hiện tại.</span><span data-language="en" hidden><a data-catalog-skill="playwright-skill" href="../../?lang=vi&amp;skill=playwright-skill&amp;agent=codex">playwright-skill</a> · 1/5. Line 91 captures a full page. This guide also demonstrates different viewport sizes. Review scripts and use synthetic data because the executor runs with your account privileges.</span></p>
+      <h2><span data-language="vi">Điểm số đo điều gì?</span><span data-language="en" hidden>What does a point mean?</span></h2>
+      <p><span data-language="vi">Mỗi mẫu xuất hiện trong khối mã của SKILL.md được một điểm, dù lặp lại bao nhiêu lần. Năm mẫu gồm getByRole, toBeVisible, cấu hình storageState, trace khi chạy lại hoặc lỗi và lệnh hoặc cấu hình screenshot. Các cách viết tương đương có thể bị bỏ sót.</span><span data-language="en" hidden>Each pattern in fenced SKILL.md code earns one point regardless of repetition. We look for getByRole, toBeVisible, a storageState setting, a retry or failure trace setting and a screenshot call, command or setting. Equivalent syntax may be missed.</span></p>
+      <p><span data-language="vi">Bảng điểm riêng của VAS áp dụng cách đọc tĩnh ở Tier 1 trong <a data-catalog-skill="skillevaluator" href="../../?lang=vi&amp;skill=skillevaluator&amp;agent=codex">skillevaluator</a>. Chưa chạy agent, chưa đo Skill Lift hay pass@k. Tiêu chí ưu tiên cấu hình bộ test nên điểm thấp vẫn có thể phù hợp cho công việc chụp ảnh.</span><span data-language="en" hidden>This VAS rubric follows the static review approach described in Tier 1 of <a data-catalog-skill="skillevaluator" href="../../?lang=vi&amp;skill=skillevaluator&amp;agent=codex">skillevaluator</a>. We ran no agents and measured neither Skill Lift nor pass@k. The rubric favors suite configuration, so a low score can still suit a screenshot task.</span></p>
+      <h2><span data-language="vi">Kiểm tra chất lượng tài liệu với NVIDIA SkillEvaluator</span><span data-language="en" hidden>Checking documentation with NVIDIA SkillEvaluator</span></h2>
+      <p><span data-language="vi">Ở phép đo riêng bằng <code>quality-check</code> phiên bản 1.5.0, ba runbook lần lượt đạt 81,2/100 (playwright), 84,2/100 (playwright-e2e-builder) và 91,5/100 (playwright-skill). Điểm cao nhất thuộc về tài liệu có một trong năm mẫu mã. Nếu cần cấu hình trace khi đăng nhập lỗi, hãy xem ví dụ cụ thể trước khi chọn.</span><span data-language="en" hidden>In a separate run of <code>quality-check</code> version 1.5.0, playwright scored 81.2/100, playwright-e2e-builder 84.2/100 and playwright-skill 91.5/100. The highest scoring guide covered only one of the five patterns. If you need a trace for a failed login, check the actual example before choosing.</span></p>
+      <p><span data-language="vi">Cả ba báo cáo chỉ chạy một phép kiểm tra và ghi <code>publication_status = incomplete</code>. Kết quả này chưa đủ để chứng nhận skill hay xếp hạng hiệu quả thực thi.</span><span data-language="en" hidden>Each report ran a single validator and recorded <code>publication_status = incomplete</code>. These results cannot establish publication readiness or agent performance.</span></p>
+<pre><code>for id in playwright playwright-e2e-builder playwright-skill
+do
+  skillevaluator quality-check "skills/$id" -r json -o "reports/$id"
+done</code></pre>
+      <h2><span data-language="vi">Chạy lại từ thư mục gốc VAS</span><span data-language="en" hidden>Reproduce from the VAS repository root</span></h2>
+      <p><span data-language="vi">Dữ liệu mẫu lấy từ <a href="https://github.com/huytran1120/vie-agentic-skills/tree/ba35c47f5d96fb16a54ce9cbacec0b1cb7b01d6c/skills">bản ba35c47f</a>. Script bên dưới in JSON kèm số dòng và đoạn mã khớp đầu tiên. Nếu kết quả đổi, đối chiếu phiên bản trước khi kết luận.</span><span data-language="en" hidden>The input files come from <a href="https://github.com/huytran1120/vie-agentic-skills/tree/ba35c47f5d96fb16a54ce9cbacec0b1cb7b01d6c/skills">revision ba35c47f</a>. The script prints JSON with the first matching line and snippet. If scores change, check the input revision first.</span></p>
+<pre><code>python3 scripts/showdown_playwright.py</code></pre>
+    </article>
+    <aside class="guide-companion"><h2><span data-language="vi">Mở skill</span><span data-language="en" hidden>Open a skill</span></h2>
+<p><a data-catalog-skill="playwright-e2e-builder" href="../../?lang=vi&amp;skill=playwright-e2e-builder&amp;agent=codex">playwright-e2e-builder</a></p>
+<p><a data-catalog-skill="playwright" href="../../?lang=vi&amp;skill=playwright&amp;agent=codex">playwright</a></p>
+<p><a data-catalog-skill="playwright-skill" href="../../?lang=vi&amp;skill=playwright-skill&amp;agent=codex">playwright-skill</a></p>
+<p><a data-catalog-skill="skillevaluator" href="../../?lang=vi&amp;skill=skillevaluator&amp;agent=codex">skillevaluator</a></p>
+    </aside>
+  </div>
+  <section class="guide-related" aria-labelledby="related-title">
+    <h2 id="related-title"><span data-language="vi">Đọc tiếp</span><span data-language="en" hidden>Read next</span></h2>
+    <div class="guide-related-links">
+<a href="../tu-prompt-den-landing-page-voi-codex-va-claude-code/" data-guide-link data-clean-guide-link><span data-language="vi">Từ prompt đến landing page</span><span data-language="en" hidden>From prompt to landing page</span></a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body>
+</html>

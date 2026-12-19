@@ -266,6 +266,7 @@ class PagesBuildTests(unittest.TestCase):
             self.fixture(root)
             (root / "vercel-budget.json").write_text(json.dumps({"warning_bytes": 500, "max_bytes": 1000}))
             (root / "scripts").mkdir()
+            shutil.copytree(ROOT / "scripts/site_builder", root / "scripts/site_builder")
             shutil.copy2(ROOT / "scripts/build_pages.py", root / "scripts/build_pages.py")
             for command in (
                 ["git", "-c", "init.defaultBranch=main", "init", "-q"],
@@ -612,6 +613,30 @@ class PagesBuildTests(unittest.TestCase):
     def test_seo_hubs_flagship_skills_llms_and_sitemap_are_generated_for_full_catalog(self):
         with patch.dict(os.environ, {"VERCEL": "1", "VERCEL_OBSERVABILITY_CLIENT_CONFIG": "{}"}):
             output = PAGES.build(ROOT, revision=REVISION)
+        # Verify the published registry, reader and media split against the full catalog.
+        registry = json.loads((output / "api/categories.json").read_text())
+        expected = json.loads((ROOT / "skills_index.json").read_text())
+        self.assertEqual(len(registry), len({r["category"] for r in expected}))
+        ids = []
+        for group in registry:
+            rows = json.loads((output / group["url"].lstrip("/")).read_text())
+            self.assertEqual(group["count"], len(rows))
+            ids.extend(row["id"] for row in rows)
+        self.assertCountEqual(ids, [row["id"] for row in expected])
+        self.assertEqual(set(ids), set(json.loads((output / "api/revisions.json").read_text())))
+        remote = json.loads((output / "media-links.json").read_text())
+        self.assertTrue(remote)
+        self.assertTrue((output / "skills/anatomy/examples/raptor-engine/raptor-engine-poster-a4.pdf").is_file())
+        for rel, url in remote.items():
+            self.assertTrue((ROOT / rel).is_file(), rel)
+            self.assertFalse((output / rel).exists(), rel)
+            self.assertTrue(url.startswith(f"https://raw.githubusercontent.com/{PAGES.REPOSITORY}/{REVISION}/skills/"))
+        for sid in ids:
+            self.assertTrue((output / "skills" / sid / "SKILL.md").is_file(), sid)
+        for page in (output / "skill").glob("*/index.html"):
+            self.assertIn(f'data-feedback="{page.parent.name}"', page.read_text())
+        self.assertIn("api/categories.json", (output / "llms.txt").read_text())
+        self.assertLess(sum(p.stat().st_size for p in output.rglob("*") if p.is_file()), 600_000_000)
         # 1. Homepage SEO schema upgrades
         home = (output / "index.html").read_text(encoding="utf-8")
         self.assertIn('hreflang="x-default"', home)
@@ -787,8 +812,8 @@ class PagesBuildTests(unittest.TestCase):
         # Verify every generated /blog/, /hub/, /en/blog/, /en/hub/ page is pure single-language HTML with native VI <-> EN link
         vi_pages = sorted((output / "blog").rglob("index.html")) + sorted((output / "hub").rglob("index.html"))
         en_pages = sorted((output / "en").rglob("index.html"))
-        self.assertGreaterEqual(len(vi_pages), 80)
-        self.assertGreaterEqual(len(en_pages), 80)
+        self.assertGreaterEqual(len(vi_pages), 82)
+        self.assertGreaterEqual(len(en_pages), 82)
         for vi_page in vi_pages:
             raw = vi_page.read_text(encoding="utf-8")
             self.assertIn('data-single-lang="vi"', raw, f"Missing single-lang VI marker in {vi_page}")
@@ -857,7 +882,7 @@ class PagesBuildTests(unittest.TestCase):
             "media": "http://search.yahoo.com/mrss/",
         }
         expected_articles = len(list((output / "blog").glob("*/index.html")))
-        self.assertEqual(expected_articles, 80)
+        self.assertEqual(expected_articles, 82)
         for feed_rel, expected_self, link_prefix in (
             ("feed.xml", "https://vie-agentic-skills.vercel.app/feed.xml", "https://vie-agentic-skills.vercel.app/blog/"),
             ("en/feed.xml", "https://vie-agentic-skills.vercel.app/en/feed.xml", "https://vie-agentic-skills.vercel.app/en/blog/"),

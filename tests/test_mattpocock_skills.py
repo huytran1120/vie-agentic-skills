@@ -117,6 +117,8 @@ class MattPocockCatalogTests(unittest.TestCase):
         website = json.loads(
             (ROOT / "docs/skills.min.json").read_text(encoding="utf-8")
         )
+        metadata = json.loads((ROOT / "docs/skills.meta.json").read_text())
+        website = [row | metadata[row["id"]] for row in website]
         self.assertEqual(website, self.index)
         self.assertGreaterEqual(len(website), 2921)
 
