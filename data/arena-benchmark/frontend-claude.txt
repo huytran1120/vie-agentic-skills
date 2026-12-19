@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forma Studio</title>
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            font-size: 3rem;
+            color: #343a40;
+        }
+        .header p {
+            font-size: 1.2rem;
+            color: #6c757d;
+        }
+        .canvas-studies {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .canvas-study {
+            width: calc(33.33% - 10px);
+            height: 300px;
+            background-color: #fff;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            color: #343a40;
+        }
+        .next-project-button {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        .next-project-button:hover {
+            background-color: #0056b3;
+        }
+        .studio-dialog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .studio-dialog-content {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            width: 80%;
+            max-width: 600px;
+        }
+        .studio-dialog-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Forma Studio</h1>
+            <p>Transforming the way you create.</p>
+        </div>
+        <div class="canvas-studies">
+            <div class="canvas-study">Canvas Study 1</div>
+            <div class="canvas-study">Canvas Study 2</div>
+            <div class="canvas-study">Canvas Study 3</div>
+        </div>
+        <button class="next-project-button" onclick="openStudioDialog()">Next Project</button>
+    </div>
+    <div class="studio-dialog" id="studioDialog">
+        <div class="studio-dialog-content">
+            <h2>Studio Dialog</h2>
+            <p>This is a studio dialog that closes with Escape.</p>
+            <button class="studio-dialog-close" onclick="closeStudioDialog()">Close</button>
+        </div>
+    </div>
+    <script>
+        function openStudioDialog() {
+            document.getElementById('studioDialog').style.display = 'flex';
+        }
+
+        function closeStudioDialog() {
+            document.getElementById('studioDialog').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

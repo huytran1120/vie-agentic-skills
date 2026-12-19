@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pitch Loop: A Fictional Neighborhood Lending Library</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        .slide {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .slide-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            font-size: 24px;
+        }
+        .slide-number {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 18px;
+        }
+        .controls {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            display: flex;
+            gap: 10px;
+        }
+        .controls button {
+            padding: 10px 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide" id="slide1">
+        <div class="slide-content">
+            <h1>Pitch Loop: A Fictional Neighborhood Lending Library</h1>
+            <p>Unlock the power of lending with Pitch Loop.</p>
+        </div>
+        <div class="slide-number">1/4</div>
+        <div class="controls">
+            <button onclick="prevSlide()">Previous</button>
+            <button onclick="nextSlide()">Next</button>
+        </div>
+    </div>
+    <div class="slide" id="slide2">
+        <div class="slide-content">
+            <h2>The Promise</h2>
+            <p>Pitch Loop offers a unique lending experience that empowers residents to borrow and lend money in their community.</p>
+        </div>
+        <div class="slide-number">2/4</div>
+        <div class="controls">
+            <button onclick="prevSlide()">Previous</button>
+            <button onclick="nextSlide()">Next</button>
+        </div>
+    </div>
+    <div class="slide" id="slide3">
+        <div class="slide-content">
+            <h2>Idle Drill</h2>
+            <p>With Pitch Loop, you can borrow money from your neighbors when you need it, and lend it back when you're done.</p>
+        </div>
+        <div class="slide-number">3/4</div>
+        <div class="controls">
+            <button onclick="prevSlide()">Previous</button>
+            <button onclick="nextSlide()">Next</button>
+        </div>
+    </div>
+    <div class="slide" id="slide4">
+        <div class="slide-content">
+            <h2>How Borrowing Works</h2>
+            <p>Simply sign up on Pitch Loop, and you can start borrowing money from your neighbors. You can also lend money back when you're done.</p>
+        </div>
+        <div class="slide-number">4/4</div>
+        <div class="controls">
+            <button onclick="prevSlide()">Previous</button>
+            <button onclick="nextSlide()">Next</button>
+        </div>
+    </div>
+    <script>
+        let currentSlide = 1;
+
+        function nextSlide() {
+            currentSlide++;
+            if (currentSlide > 4) {
+                currentSlide = 1;
+            }
+            updateSlide();
+        }
+
+        function prevSlide() {
+            currentSlide--;
+            if (currentSlide < 1) {
+                currentSlide = 4;
+            }
+            updateSlide();
+        }
+
+        function updateSlide() {
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach(slide => slide.style.display = 'none');
+            document.getElementById(`slide${currentSlide}`).style.display = 'block';
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth < 320) {
+                document.body.style.overflowX = 'auto';
+            } else {
+                document.body.style.overflowX = 'hidden';
+            }
+        });
+
+        window.addEventListener('load', () => {
+            updateSlide();
+            window.addEventListener('resize', () => {
+                if (window.innerWidth < 320) {
+                    document.body.style.overflowX = 'auto';
+                } else {
+                    document.body.style.overflowX = 'hidden';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

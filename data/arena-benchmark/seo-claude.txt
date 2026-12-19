@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Example.com SEO Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .report { margin: 20px; }
+        .blocker, .warning { color: red; }
+        .fix { color: green; }
+    </style>
+</head>
+<body>
+    <div class="report">
+        <h1>Example.com SEO Report</h1>
+        <h2>SEO Audit</h2>
+        <ul>
+            <li><strong>Technical SEO</strong></li>
+            <ul>
+                <li><span class="blocker">Crawlability: /shop is not indexed.</span></li>
+                <li><span class="blocker">Indexability: /shop has noindex tag.</span></li>
+                <li><span class="blocker">Security: No security headers provided.</span></li>
+                <li><span class="blocker">URLs: No canonical tags provided.</span></li>
+                <li><span class="blocker">Mobile: No mobile-friendly design.</span></li>
+                <li><span class="blocker">Core Web Vitals: No Core Web Vitals data available.</span></li>
+                <li><span class="blocker">Structured Data: No structured data found.</span></li>
+                <li><span class="blocker">JavaScript Rendering: No JavaScript rendering data available.</span></li>
+                <li><span class="blocker">Platform Signals: No robots.txt file available.</span></li>
+            </ul>
+            <li><strong>On-Page SEO</strong></li>
+            <ul>
+                <li><span class="blocker">Page /shop: No description tag.</span></li>
+                <li><span class="blocker">Page /tea: Canonical to home is not set.</span></li>
+                <li><span class="blocker">Page /about: No description tag.</span></li>
+            </ul>
+            <li><strong>Schema</strong></li>
+            <ul>
+                <li><span class="blocker">No schema data found.</span></li>
+            </ul>
+            <li><strong>Sitemaps</strong></li>
+            <ul>
+                <li><span class="blocker">No sitemap found.</span></li>
+            </ul>
+            <li><strong>Content Quality</strong></li>
+            <ul>
+                <li><span class="blocker">No content quality data available.</span></li>
+            </ul>
+            <li><strong>AI Search Readiness</strong></li>
+            <ul>
+                <li><span class="blocker">No AI search readiness data available.</span></li>
+            </ul>
+            <li><strong>GEO</strong></li>
+            <ul>
+                <li><span class="blocker">No GEO data available.</span></li>
+            </ul>
+        </ul>
+        <h2>Fixes</h2>
+        <ul>
+            <li><span class="fix">Add noindex tag to /shop.</span></li>
+            <li><span class="fix">Add canonical tag to /tea pointing to home.</span></li>
+            <li><span class="fix">Add description tag to /shop and /about.</span></li>
+            <li><span class="fix">Add security headers to the site.</span></li>
+            <li><span class="fix">Add mobile-friendly design to the site.</span></li>
+            <li><span class="fix">Add Core Web Vitals data to the site.</span></li>
+            <li><span class="fix">Add structured data to the site.</span></li>
+            <li><span class="fix">Add JavaScript rendering data to the site.</span></li>
+            <li><span class="fix">Add robots.txt file to the site.</span></li>
+            <li><span class="fix">Add sitemap to the site.</span></li>
+            <li><span class="fix">Add content quality data to the site.</span></li>
+            <li><span class="fix">Add AI search readiness data to the site.</span></li>
+            <li><span class="fix">Add GEO data to the site.</span></li>
+        </ul>
+        <h2>Retests</h2>
+        <ul>
+            <li><span class="fix">Retest crawlability and indexability of /shop.</span></li>
+            <li><span class="fix">Retest security headers of the site.</span></li>
+            <li><span class="fix">Retest mobile-friendly design of the site.</span></li>
+            <li><span class="fix">Retest Core Web Vitals data of the site.</span></li>
+            <li><span class="fix">Retest structured data of the site.</span></li>
+            <li><span class="fix">Retest JavaScript rendering data of the site.</span></li>
+            <li><span class="fix">Retest robots.txt file of the site.</span></li>
+            <li><span class="fix">Retest sitemap of the site.</span></li>
+            <li><span class="fix">Retest content quality data of the site.</span></li>
+            <li><span class="fix">Retest AI search readiness data of the site.</span></li>
+            <li><span class="fix">Retest GEO data of the site.</span></li>
+        </ul>
+    </div>
+</body>
+</html>

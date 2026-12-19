@@ -4,6 +4,7 @@ from html import escape
 import json
 
 from .config import PRIMARY_ORIGIN
+from .benchmark import generate_benchmark
 from .flagship_skills import SKILL_AGENT_TARGETS
 from .remix_data import WORKFLOWS
 
@@ -119,7 +120,8 @@ def gallery(lang, base, prefix):
         <span class="arena-tag">VAS REMIX / 10 {"CHALLENGES" if en else "ĐỀ THỬ"}</span>
         <h1>VAS Arena</h1>
         <p>{"Give Claude Code, Codex and Antigravity the same brief. Compare your outputs side by side and score them against the same four checks." if en else "Giao cùng một đề cho Claude Code, Codex và Antigravity. Đặt các sản phẩm cạnh nhau và chấm theo cùng bốn tiêu chí."}</p>
-        <a href="{base}remix/" data-guide-link>{"Browse Remix examples" if en else "Xem mẫu Remix"} ↗</a>
+        <div class="bench-links"><a href="./benchmark/" data-guide-link>{"View 30 trials" if en else "Xem 30 lượt thử"} ↗</a>
+        <a href="{base}remix/" data-guide-link>{"Browse Remix examples" if en else "Xem mẫu Remix"} ↗</a></div>
       </div>
       <section class="arena-board"><h2>{"Your scores" if en else "Điểm của bạn"}</h2>
         {totals}
@@ -175,7 +177,7 @@ def challenge(slug, lang, base, prefix):
     privacy = ("Attach an image or video, or inspect code as text. Files stay in memory. Save stores your scores, model names and notes in this browser. JSON includes these fields, never the files. Keep secrets out of notes."
                if en else "Chọn ảnh, video hoặc xem mã dưới dạng văn bản. Tệp chỉ xem trong phiên này. Khi lưu, điểm, tên model và ghi chú được giữ trong trình duyệt. JSON chứa các trường này, không chứa tệp. Đừng ghi thông tin nhạy cảm.")
     return f'''<section class="arena" data-arena data-slug="{slug}" data-version="{challenge_id(slug, lang)}">
-      <div class="arena-back"><a data-guide-link href="../">← VAS Arena</a> / {task["name"]}</div>
+      <div class="arena-back"><a data-guide-link href="../">← VAS Arena</a> / {task["name"]} · <a href="../benchmark/#{slug}" data-guide-link>{"View benchmark" if en else "Xem kết quả thử nghiệm"} ↗</a></div>
       <div class="arena-brief"><div>
         <h1>{escape(text["title"])}</h1>
         <div class="arena-skills">{skills}</div>
@@ -255,4 +257,5 @@ def generate_arena(root, output, total, versions, analytics, shell):
                 extra_scripts=("arena.js",), extra_styles=("arena.css",),
             ), encoding="utf-8")
             routes.append(route)
+    routes.extend(generate_benchmark(root, output, total, versions, analytics, shell, CRITERIA))
     return routes

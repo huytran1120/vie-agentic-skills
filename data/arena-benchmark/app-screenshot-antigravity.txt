@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focus — ASO Concept Posters (1080×1920)</title>
+<style>
+  :root {
+    --bg: #0c0e14;
+    --surface: #151923;
+    --border: #262c3d;
+    --text: #f3f5f9;
+    --muted: #939bb2;
+    --accent: #6ee7b7;
+    --accent-dark: #059669;
+    --warn: #fbbf24;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    gap: 16px;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+  }
+  .title-group h1 {
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #1c1300;
+    background: var(--warn);
+    padding: 3px 8px;
+    border-radius: 999px;
+    margin-top: 4px;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    flex: 1 1 auto;
+  }
+  button {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  button:hover { border-color: var(--accent); }
+  button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  button[aria-selected="true"] {
+    background: var(--accent);
+    color: #08120e;
+    border-color: var(--accent);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .btn-primary {
+    background: var(--accent-dark);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    align-items: start;
+    max-width: 980px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  @media (min-width: 720px) {
+    main { grid-template-columns: minmax(260px, 380px) 1fr; }
+    .controls { width: auto; }
+  }
+  .stage {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  canvas {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    border-radius: 8px;
+    display: block;
+    background: #10141f;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+  }
+  .meta {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .meta h2 { font-size: 1.05rem; }
+  .meta p, .meta li {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .meta ul { padding-left: 18px; display: grid; gap: 6px; }
+  .meta strong { color: var(--text); }
+  .kbd {
+    font-family: ui-monospace, monospace;
+    font-size: 0.78rem;
+    padding: 1px 6px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text);
+    background: var(--bg);
+  }
+  .notice {
+    border-left: 3px solid var(--warn);
+    padding-left: 10px;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .status {
+    font-size: 0.8rem;
+    color: var(--accent);
+    min-height: 1.2em;
+  }
+  @media (max-width: 360px) {
+    body { padding: 10px; }
+    button { flex: 1 1 auto; text-align: center; padding: 8px 9px; font-size: 0.8rem; }
+    .stage { padding: 8px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="title-group">
+    <h1>Focus — ASO Concept Poster Studio</h1>
+    <span class="badge" aria-label="Concept status">Fictional Concept — Not Store-Ready Asset</span>
+  </div>
+  <div class="controls">
+    <div class="tabs" role="tablist" aria-label="Concept posters">
+      <button role="tab" id="tab-0" aria-selected="true" aria-controls="poster-panel" data-idx="0">1. Timer</button>
+      <button role="tab" id="tab-1" aria-selected="false" aria-controls="poster-panel" data-idx="1">2. Calendar</button>
+      <button role="tab" id="tab-2" aria-selected="false" aria-controls="poster-panel" data-idx="2">3. Statistics</button>
+    </div>
+    <div class="actions">
+      <button type="button" id="export-one" class="btn-primary">Export 1080×1920 PNG</button>
+      <button type="button" id="export-all">Export All (3)</button>
+    </div>
+  </div>
+</header>
+
+<main id="poster-panel" role="tabpanel" aria-labelledby="tab-0">
+  <section class="stage">
+    <canvas id="poster" width="1080" height="1920" aria-label="Focus concept poster canvas, 1080 by 1920 pixels"></canvas>
+    <div id="status" class="status" role="status" aria-live="polite">Ready — 1080 × 1920 px canvas</div>
+  </section>
+
+  <aside class="meta">
+    <h2 id="concept-title">Concept 1: Deep-Work Timer</h2>
+    <p id="concept-desc"></p>
+    <ul>
+      <li><strong>Headline on poster:</strong> <span id="meta-headline"></span></li>
+      <li><strong>On-screen proof:</strong> <span id="meta-proof"></span></li>
+      <li><strong>ASO &amp; copy rules:</strong> Direct functional claim verified on screen; zero fabricated ratings, awards, or user counts.</li>
+      <li><strong>Keyboard shortcuts:</strong> <span class="kbd">←</span> / <span class="kbd">→</span> or <span class="kbd">1</span>–<span class="kbd">3</span> select concept, <span class="kbd">E</span> exports current PNG.</li>
+    </ul>
+    <p class="notice">
+      <strong>Concept Disclaimer:</strong> Screens depict fictional Focus UI prototypes for early ASO positioning exploration. Replace with unaltered captures from real production builds before App Store or Google Play submission.
+    </p>
+  </aside>
+</main>
+
+<script>
+(() => {
+  const W = 1080, H = 1920;
+  const canvas = document.getElementById('poster');
+  const ctx = canvas.getContext('2d');
+  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+  const panel = document.getElementById('poster-panel');
+  const statusEl = document.getElementById('status');
+
+  const concepts = [
+    {
+      slug: 'focus-concept-1-timer',
+      title: 'Concept 1: Deep-Work Timer',
+      tag: 'CONCEPT 01 · FICTIONAL UI',
+      eyebrow: 'SINGLE-TASK INTERVALS',
+      headline: ['Block noise.', 'Finish one block.'],
+      sub: 'Set a clear sprint target and lock distractions out until the bell.',
+      proof: '25:00 countdown ring, active "API Spec Draft" task pill, Pause & Complete controls.',
+      desc: 'Leads the store gallery with the core loop: pick one concrete task and run a distraction-free interval.',
+      bg: ['#0b1518', '#122b27', '#090e14'],
+      accent: '#5eead4',
+      accentSoft: 'rgba(94, 234, 212, 0.16)',
+      drawScreen: drawTimerScreen
+    },
+    {
+      slug: 'focus-concept-2-calendar',
+      title: 'Concept 2: Time-Blocked Calendar',
+      tag: 'CONCEPT 02 · FICTIONAL UI',
+      eyebrow: 'INTENTIONAL SCHEDULE',
+      headline: ['Guard deep work', 'on your calendar.'],
+      sub: 'Reserve high-energy hours before meetings claim your day.',
+      proof: 'Thu 14 timeline with 09:00 Deep Work block, 11:30 Review, 14:00 Architecture Sprint.',
+      desc: 'Shows how planned focus sessions coexist with real calendar commitments so blocks actually happen.',
+      bg: ['#111327', '#1d2247', '#0a0c16'],
+      accent: '#a5b4fc',
+      accentSoft: 'rgba(165, 180, 252, 0.16)',
+      drawScreen: drawCalendarScreen
+    },
+    {
+      slug: 'focus-concept-3-statistics',
+      title: 'Concept 3: Honest Focus Statistics',
+      tag: 'CONCEPT 03 · FICTIONAL UI',
+      eyebrow: 'WEEKLY RHYTHM',
+      headline: ['See when your', 'attention peaks.'],
+      sub: 'Review completed hours by day and tag—no vanity streaks.',
+      proof: '18.5h logged total, Mon–Sun bar chart, and topic split across Coding, Writing, Study.',
+      desc: 'Closes the 3-shot narrative with calm retrospective analytics tied strictly to visible logged hours.',
+      bg: ['#191322', '#2d1e3e', '#0c0a12'],
+      accent: '#f9a8d4',
+      accentSoft: 'rgba(249, 168, 212, 0.16)',
+      drawScreen: drawStatsScreen
+    }
+  ];
+
+  let active = 0;
+
+  function rr(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function fillRR(x, y, w, h, r, fill, stroke, lw = 2) {
+    rr(x, y, w, h, r);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+  }
+
+  function render(idx) {
+    const c = concepts[idx];
+    ctx.clearRect(0, 0, W, H);
+
+    // Scene background gradient
+    const g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, c.bg[0]);
+    g.addColorStop(0.5, c.bg[1]);
+    g.addColorStop(1, c.bg[2]);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    // Ambient glow
+    const glow = ctx.createRadialGradient(W * 0.5, 620, 60, W * 0.5, 620, 640);
+    glow.addColorStop(0, c.accentSoft);
+    glow.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    // Top concept watermark banner (marks non-store-ready status clearly)
+    fillRR(84, 68, W - 168, 56, 28, 'rgba(251, 191, 36, 0.14)', '#fbbf24', 2);
+    ctx.fillStyle = '#fde68a';
+    ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('CONCEPT POSTER · FICTIONAL UI · NOT STORE-READY', W / 2, 104);
+
+    // Eyebrow
+    ctx.textAlign = 'left';
+    ctx.fillStyle = c.accent;
+    ctx.font = '700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    ctx.fillText(c.eyebrow, 92, 210);
+
+    // Headline
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '800 84px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    ctx.fillText(c.headline[0], 88, 308);
+    ctx.fillText(c.headline[1], 88, 402);
+
+    // Subhead
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '400 34px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    wrapText(c.sub, 92, 466, W - 184, 46);
+
+    // Device frame (fictional phone screen container)
+    const dx = 110, dy = 585, dw = 860, dh = 1230;
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.55)';
+    ctx.shadowBlur = 60;
+    ctx.shadowOffsetY = 24;
+    fillRR(dx, dy, dw, dh, 72, '#0b0e17', '#2e364f', 6);
+    ctx.restore();
+
+    // Inner screen viewport
+    const sx = dx + 28, sy = dy + 28, sw = dw - 56, sh = dh - 56;
+    ctx.save();
+    rr(sx, sy, sw, sh, 50);
+    ctx.clip();
+    ctx.fillStyle = '#0f1320';
+    ctx.fillRect(sx, sy, sw, sh);
+
+    // Fictional status bar
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '600 24px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    ctx.fillText('09:41', sx + 44, sy + 52);
+    fillRR(sx + sw / 2 - 70, sy + 22, 140, 34, 17, '#05070c');
+    ctx.textAlign = 'right';
+    ctx.fillText('Focus', sx + sw - 44, sy + 52);
+    ctx.textAlign = 'left';
+
+    c.drawScreen(sx, sy + 80, sw, sh - 80, c.accent);
+    ctx.restore();
+
+    // Footer concept stamp
+    ctx.fillStyle = 'rgba(226,232,240,0.62)';
+    ctx.font = '600 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(c.tag + '  ·  1080 × 1920 PX', W / 2, 1872);
+    ctx.textAlign = 'left';
+  }
+
+  function drawTimerScreen(x, y, w, h, accent) {
+    // App header + active task pill
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '700 34px -apple-system, sans-serif';
+    ctx.fillText('Focus Session', x + 48, y + 54);
+
+    fillRR(x + 48, y + 84, w - 96, 74, 22, '#171d2e', '#28314a', 2);
+    ctx.fillStyle = accent;
+    ctx.beginPath();
+    ctx.arc(x + 86, y + 121, 10, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#f1f5f9';
+    ctx.font = '600 28px -apple-system, sans-serif';
+    ctx.fillText('Task: API Spec Draft', x + 114, y + 131);
+
+    // Progress ring
+    const cx = x + w / 2, cy = y + 470, rad = 230;
+    ctx.lineWidth = 26;
+    ctx.strokeStyle = '#1d2438';
+    ctx.beginPath();
+    ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.strokeStyle = accent;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(cx, cy, rad, -Math.PI / 2, Math.PI * 1.15);
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '600 26px -apple-system, sans-serif';
+    ctx.fillText('DEEP WORK · BLOCK 2 OF 4', cx, cy - 64);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '800 116px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.fillText('25:00', cx, cy + 36);
+    ctx.fillStyle = accent;
+    ctx.font = '600 26px -apple-system, sans-serif';
+    ctx.fillText('Notifications Silenced', cx, cy + 92);
+
+    // Preset chips
+    const chips = ['25m Sprint', '50m Deep', '5m Break'];
+    chips.forEach((label, i) => {
+      const cw = 216, gap = 20;
+      const startX = cx - (cw * 3 + gap * 2) / 2 + i * (cw + gap);
+      fillRR(startX, y + 760, cw, 64, 32, i === 0 ? 'rgba(94,234,212,0.18)' : '#161c2c', i === 0 ? accent : '#28314a', 2);
+      ctx.fillStyle = i === 0 ? accent : '#cbd5e1';
+      ctx.font = '600 25px -apple-system, sans-serif';
+      ctx.fillText(label, startX + cw / 2, y + 801);
+    });
+
+    // Controls
+    fillRR(x + 76, y + 880, 310, 96, 28, '#1b2236', '#2f3a56', 2);
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '700 30px -apple-system, sans-serif';
+    ctx.fillText('Pause', x + 76 + 155, y + 939);
+
+    fillRR(x + 416, y + 880, 312, 96, 28, accent);
+    ctx.fillStyle = '#062019';
+    ctx.fillText('Complete Block', x + 416 + 156, y + 939);
+    ctx.textAlign = 'left';
+  }
+
+  function drawCalendarScreen(x, y, w, h, accent) {
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '700 34px -apple-system, sans-serif';
+    ctx.fillText('Thursday, May 14', x + 48, y + 54);
+    ctx.fillStyle = accent;
+    ctx.font = '600 25px -apple-system, sans-serif';
+    ctx.fillText('4h 30m Focus Reserved', x + 48, y + 94);
+
+    // Day strip
+    const days = [['M','11'],['T','12'],['W','13'],['T','14'],['F','15']];
+    days.forEach((d, i) => {
+      const bx = x + 48 + i * 146, by = y + 126;
+      const sel = i === 3;
+      fillRR(bx, by, 126, 108, 24, sel ? accent : '#171d2f', sel ? accent : '#28314a', 2);
+      ctx.textAlign = 'center';
+      ctx.fillStyle = sel ? '#0e1024' : '#94a3b8';
+      ctx.font = '600 22px -apple-system, sans-serif';
+      ctx.fillText(d[0], bx + 63, by + 40);
+      ctx.fillStyle = sel ? '#0e1024' : '#f1f5f9';
+      ctx.font = '800 32px -apple-system, sans-serif';
+      ctx.fillText(d[1], bx + 63, by + 84);
+    });
+    ctx.textAlign = 'left';
+
+    // Schedule blocks
+    const blocks = [
+      { time: '09:00', dur: '2h 00m', title: 'Deep Work: Core Engine', tag: 'PROTECTED FOCUS', focus: true, h: 210 },
+      { time: '11:30', dur: '45m', title: 'Design Sync', tag: 'CALENDAR EVENT', focus: false, h: 145 },
+      { time: '14:00', dur: '2h 30m', title: 'Architecture Sprint', tag: 'PROTECTED FOCUS', focus: true, h: 225 },
+      { time: '17:00', dur: '30m', title: 'Inbox & Wrap-up', tag: 'ADMIN', focus: false, h: 130 }
+    ];
+
+    let cy = y + 278;
+    blocks.forEach((b) => {
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 24px ui-monospace, monospace';
+      ctx.fillText(b.time, x + 48, cy + 40);
+
+      const bx = x + 168, bw = w - 216;
+      fillRR(
+        bx, cy, bw, b.h, 26,
+        b.focus ? 'rgba(165, 180, 252, 0.16)' : '#161b2c',
+        b.focus ? accent : '#283048',
+        b.focus ? 3 : 2
+      );
+      ctx.fillStyle = b.focus ? accent : '#94a3b8';
+      ctx.font = '700 20px -apple-system, sans-serif';
+      ctx.fillText(b.tag + ' · ' + b.dur, bx + 28, cy + 44);
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '700 31px -apple-system, sans-serif';
+      ctx.fillText(b.title, bx + 28, cy + 92);
+
+      if (b.focus) {
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '500 24px -apple-system, sans-serif';
+        ctx.fillText('Auto-mute & busy status active', bx + 28, cy + 140);
+      }
+      cy += b.h + 24;
+    });
+  }
+
+  function drawStatsScreen(x, y, w, h, accent) {
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '700 34px -apple-system, sans-serif';
+    ctx.fillText('Weekly Summary', x + 48, y + 54);
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '500 25px -apple-system, sans-serif';
+    ctx.fillText('May 11 – May 17 · Logged Sessions', x + 48, y + 92);
+
+    // Metric cards
+    fillRR(x + 48, y + 128, (w - 116) / 2, 168, 26, '#181c2e', '#2c3350', 2);
+    fillRR(x + 68 + (w - 116) / 2, y + 128, (w - 116) / 2, 168, 26, '#181c2e', '#2c3350', 2);
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '600 22px -apple-system, sans-serif';
+    ctx.fillText('FOCUSED TIME', x + 76, y + 174);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '800 58px -apple-system, sans-serif';
+    ctx.fillText('18.5h', x + 76, y + 252);
+
+    const rx = x + 96 + (w - 116) / 2;
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '600 22px -apple-system, sans-serif';
+    ctx.fillText('PEAK WINDOW', rx, y + 174);
+    ctx.fillStyle = accent;
+    ctx.font = '800 46px -apple-system, sans-serif';
+    ctx.fillText('09am–11am', rx, y + 250);
+
+    // Bar chart card
+    fillRR(x + 48, y + 326, w - 96, 390, 28, '#151929', '#28304a', 2);
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '700 26px -apple-system, sans-serif';
+    ctx.fillText('Completed Hours by Day', x + 80, y + 376);
+
+    const vals = [3.2, 4.0, 2.5, 4.3, 3.0, 1.0, 0.5];
+    const lbls = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+    const baseY = y + 640, maxH = 210;
+    vals.forEach((v, i) => {
+      const bw = 58, gap = 36;
+      const bx = x + 96 + i * (bw + gap);
+      const bh = Math.round((v / 4.5) * maxH);
+      fillRR(bx, baseY - maxH, bw, maxH, 14, '#1e2438');
+      fillRR(bx, baseY - bh, bw, bh, 14, i === 3 ? accent : 'rgba(249, 168, 212, 0.55)');
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '600 22px -apple-system, sans-serif';
+      ctx.fillText(lbls[i], bx + bw / 2, baseY + 38);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 20px ui-monospace, monospace';
+      ctx.fillText(v.toFixed(1), bx + bw / 2, baseY - bh - 12);
+    });
+    ctx.textAlign = 'left';
+
+    // Tag distribution
+    fillRR(x + 48, y + 746, w - 96, 260, 28, '#151929', '#28304a', 2);
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '700 26px -apple-system, sans-serif';
+    ctx.fillText('Time by Tag', x + 80, y + 796);
+
+    const tags = [
+      ['Coding', '10.5h', 0.57, accent],
+      ['Writing', '5.0h', 0.27, '#c084fc'],
+      ['Study', '3.0h', 0.16, '#60a5fa']
+    ];
+    tags.forEach((t, i) => {
+      const ty = y + 838 + i * 54;
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '600 24px -apple-system, sans-serif';
+      ctx.fillText(t[0], x + 80, ty + 20);
+      fillRR(x + 230, ty, 380, 24, 12, '#20263b');
+      fillRR(x + 230, ty, Math.round(380 * t[2]), 24, 12, t[3]);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#f1f5f9';
+      ctx.font = '600 23px ui-monospace, monospace';
+      ctx.fillText(t[1], x + w - 80, ty + 20);
+      ctx.textAlign = 'left';
+    });
+  }
+
+  function wrapText(text, x, y, maxW, lineH) {
+    const words = text.split(' ');
+    let line = '', cy = y;
+    for (let i = 0; i < words.length; i++) {
+      const test = line + words[i] + ' ';
+      if (ctx.measureText(test).width > maxW && i > 0) {
+        ctx.fillText(line.trim(), x, cy);
+        line = words[i] + ' ';
+        cy += lineH;
+      } else {
+        line = test;
+      }
+    }
+    if (line) ctx.fillText(line.trim(), x, cy);
+  }
+
+  function selectConcept(idx, focusTab = false) {
+    active = (idx + concepts.length) % concepts.length;
+    tabs.forEach((btn, i) => {
+      const sel = i === active;
+      btn.setAttribute('aria-selected', String(sel));
+      btn.tabIndex = sel ? 0 : -1;
+      if (sel && focusTab) btn.focus();
+    });
+    panel.setAttribute('aria-labelledby', `tab-${active}`);
+    const c = concepts[active];
+    document.getElementById('concept-title').textContent = c.title;
+    document.getElementById('concept-desc').textContent = c.desc;
+    document.getElementById('meta-headline').textContent = c.headline.join(' ');
+    document.getElementById('meta-proof').textContent = c.proof;
+    render(active);
+    statusEl.textContent = `Selected ${c.title} (1080 × 1920 px)`;
+  }
+
+  function exportPNG(idx) {
+    render(idx);
+    const c = concepts[idx];
+    const filename = `${c.slug}-1080x1920.png`;
+    const trigger = (href, revoke) => {
+      const a = document.createElement('a');
+      a.href = href;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      if (revoke) setTimeout(() => URL.revokeObjectURL(href), 1000);
+      statusEl.textContent = `Exported ${filename} (1080 × 1920)`;
+    };
+    if (canvas.toBlob) {
+      canvas.toBlob((blob) => {
+        if (blob) trigger(URL.createObjectURL(blob), true);
+        else trigger(canvas.toDataURL('image/png'), false);
+      }, 'image/png');
+    } else {
+      trigger(canvas.toDataURL('image/png'), false);
+    }
+    render(active);
+  }
+
+  tabs.forEach((btn) => {
+    btn.addEventListener('click', () => selectConcept(Number(btn.dataset.idx)));
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); selectConcept(active + 1, true); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); selectConcept(active - 1, true); }
+      else if (e.key === 'Home') { e.preventDefault(); selectConcept(0, true); }
+      else if (e.key === 'End') { e.preventDefault(); selectConcept(concepts.length - 1, true); }
+    });
+  });
+
+  document.getElementById('export-one').addEventListener('click', () => exportPNG(active));
+  document.getElementById('export-all').addEventListener('click', () => {
+    concepts.forEach((_, i) => setTimeout(() => exportPNG(i), i * 180));
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === '1' || e.key === '2' || e.key === '3') {
+      selectConcept(Number(e.key) - 1);
+    } else if (e.key === 'ArrowRight' && document.activeElement?.getAttribute('role') !== 'tab') {
+      selectConcept(active + 1);
+    } else if (e.key === 'ArrowLeft' && document.activeElement?.getAttribute('role') !== 'tab') {
+      selectConcept(active - 1);
+    } else if (e.key.toLowerCase() === 'e') {
+      exportPNG(active);
+    }
+  });
+
+  selectConcept(0);
+})();
+</script>
+</body>
+</html>

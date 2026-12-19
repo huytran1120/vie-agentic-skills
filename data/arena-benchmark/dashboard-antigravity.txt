@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H1 Revenue Performance Dashboard</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #e2e8f0;
+    --accent: #0f766e;
+    --accent-soft: #ccfbf1;
+    --peak: #b45309;
+    --peak-bg: #fef3c7;
+    --focus: #2563eb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+    padding: 1rem;
+  }
+  main {
+    max-width: 52rem;
+    margin: 0 auto;
+    display: grid;
+    gap: 1rem;
+  }
+  header {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+  }
+  h1 { font-size: clamp(1.15rem, 4vw, 1.5rem); font-weight: 700; margin-top: 0.15rem; }
+  .narrative { font-size: 0.9rem; color: var(--muted); margin-top: 0.35rem; max-width: 44ch; }
+  .filters {
+    display: inline-flex;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    padding: 0.2rem;
+    gap: 0.2rem;
+  }
+  .filter-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.4rem 0.75rem;
+    border-radius: 0.35rem;
+    cursor: pointer;
+    min-width: 2.75rem;
+  }
+  .filter-btn[aria-pressed="true"] {
+    background: var(--accent);
+    color: #fff;
+  }
+  .filter-btn:focus-visible, .bar-col:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 0.75rem;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    padding: 0.85rem 1rem;
+  }
+  .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+  .kpi-val {
+    font-size: clamp(1.3rem, 5vw, 1.75rem);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    margin-top: 0.2rem;
+  }
+  .kpi-sub { font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
+  .badge-peak {
+    display: inline-block;
+    background: var(--peak-bg);
+    color: var(--peak);
+    font-weight: 700;
+    padding: 0.1rem 0.4rem;
+    border-radius: 0.25rem;
+    font-size: 0.72rem;
+  }
+  .chart-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    padding: 1rem;
+  }
+  .chart-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+  }
+  .chart-title { font-size: 0.95rem; font-weight: 700; }
+  .chart-scale-note { font-size: 0.75rem; color: var(--muted); }
+  .plot {
+    display: grid;
+    grid-template-columns: 2.1rem 1fr;
+    gap: 0.4rem;
+    align-items: stretch;
+  }
+  .y-axis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 13rem;
+    padding-bottom: 1.5rem;
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .stage {
+    position: relative;
+    height: 13rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .gridlines {
+    position: absolute;
+    inset: 0 0 1.5rem 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .gridlines span {
+    border-top: 1px dashed var(--line);
+    width: 100%;
+  }
+  .gridlines span:last-child { border-top-style: solid; }
+  .bars {
+    position: relative;
+    flex: 1;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: clamp(0.25rem, 2vw, 0.85rem);
+    align-items: end;
+    padding: 0 0.25rem;
+  }
+  .bar-col {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    background: none;
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+    padding: 0;
+  }
+  .track {
+    width: 100%;
+    max-width: 3rem;
+    height: calc(100% - 1.5rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  .val-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    margin-bottom: 0.2rem;
+  }
+  .bar {
+    width: 100%;
+    background: var(--accent);
+    border-radius: 0.3rem 0.3rem 0 0;
+    transition: height 0.2s ease, background-color 0.2s ease;
+  }
+  .bar-col[data-peak="true"] .bar { background: var(--peak); }
+  .x-label {
+    height: 1.5rem;
+    display: flex;
+    align-items: center;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .detail-strip {
+    margin-top: 0.75rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.82rem;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.4rem;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+  }
+  @media (max-width: 360px) {
+    body { padding: 0.6rem; }
+    header, .kpi, .chart-card { padding: 0.75rem; }
+    .kpis { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <p class="eyebrow">Fictional Revenue Report (USD)</p>
+      <h1>Jan–Jun Growth Acceleration</h1>
+      <p class="narrative" id="story-text">Revenue climbed 150% from Jan to Jun, with Q2 ($75k) outpacing Q1 ($45k) by 66.7%.</p>
+    </div>
+    <div class="filters" role="toolbar" aria-label="Period filter">
+      <button type="button" class="filter-btn" data-period="H1" aria-pressed="true">H1</button>
+      <button type="button" class="filter-btn" data-period="Q1" aria-pressed="false">Q1</button>
+      <button type="button" class="filter-btn" data-period="Q2" aria-pressed="false">Q2</button>
+    </div>
+  </header>
+
+  <section class="kpis" aria-label="Key performance indicators">
+    <article class="kpi">
+      <div class="kpi-label" id="total-label">Total Revenue (H1)</div>
+      <div class="kpi-val" id="kpi-total">$120k</div>
+      <div class="kpi-sub" id="kpi-total-sub">120 thousand USD</div>
+    </article>
+    <article class="kpi">
+      <div class="kpi-label">Peak Month</div>
+      <div class="kpi-val" id="kpi-peak">Jun ($30k)</div>
+      <div class="kpi-sub"><span class="badge-peak" id="kpi-peak-note">Period high · 30k USD</span></div>
+    </article>
+    <article class="kpi">
+      <div class="kpi-label">Monthly Average</div>
+      <div class="kpi-val" id="kpi-avg">$20.0k</div>
+      <div class="kpi-sub" id="kpi-range">Span: Jan–Jun (6 mos)</div>
+    </article>
+  </section>
+
+  <section class="chart-card" aria-labelledby="chart-heading">
+    <div class="chart-head">
+      <h2 class="chart-title" id="chart-heading">Monthly Revenue (Thousand USD)</h2>
+      <span class="chart-scale-note">Fixed scale: 0–30k USD</span>
+    </div>
+    <div class="plot">
+      <div class="y-axis" aria-hidden="true">
+        <span>30k</span>
+        <span>20k</span>
+        <span>10k</span>
+        <span>0</span>
+      </div>
+      <div class="stage">
+        <div class="gridlines" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="bars" id="bars" role="list" aria-label="Monthly revenue bars, scale 0 to 30 thousand USD"></div>
+      </div>
+    </div>
+    <div class="detail-strip">
+      <span id="inspect-text" aria-live="polite">Use Tab and Left/Right arrows to filter or inspect bars.</span>
+      <span>Peak bar highlighted in amber</span>
+    </div>
+    <table class="sr-only" aria-label="Revenue data table">
+      <thead><tr><th>Month</th><th>Quarter</th><th>Revenue (Thousand USD)</th></tr></thead>
+      <tbody id="sr-tbody"></tbody>
+    </table>
+  </section>
+</main>
+
+<script>
+  const SCALE_MAX = 30;
+  const DATA = [
+    { month: "Jan", full: "January", q: "Q1", val: 12 },
+    { month: "Feb", full: "February", q: "Q1", val: 18 },
+    { month: "Mar", full: "March", q: "Q1", val: 15 },
+    { month: "Apr", full: "April", q: "Q2", val: 21 },
+    { month: "May", full: "May", q: "Q2", val: 24 },
+    { month: "Jun", full: "June", q: "Q2", val: 30 }
+  ];
+  const STORIES = {
+    H1: "Revenue climbed 150% from Jan ($12k) to Jun ($30k), with Q2 ($75k) outpacing Q1 ($45k) by $30k.",
+    Q1: "Q1 totaled $45k: an early jump in Feb ($18k) softened slightly in Mar ($15k) before Q2's breakout.",
+    Q2: "Q2 delivered $75k across three straight monthly gains, culminating in the H1 peak of $30k in Jun."
+  };
+
+  const btns = Array.from(document.querySelectorAll(".filter-btn"));
+  const barsEl = document.getElementById("bars");
+  const tbodyEl = document.getElementById("sr-tbody");
+  const inspectEl = document.getElementById("inspect-text");
+
+  function render(period) {
+    const rows = period === "H1" ? DATA : DATA.filter(d => d.q === period);
+    const total = rows.reduce((s, d) => s + d.val, 0);
+    const peak = rows.reduce((m, d) => (d.val > m.val ? d : m), rows[0]);
+    const avg = (total / rows.length).toFixed(1).replace(/\.0$/, "");
+
+    btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.period === period)));
+
+    document.getElementById("story-text").textContent = STORIES[period];
+    document.getElementById("total-label").textContent = `Total Revenue (${period})`;
+    document.getElementById("kpi-total").textContent = `$${total}k`;
+    document.getElementById("kpi-total-sub").textContent = `${total} thousand USD`;
+    document.getElementById("kpi-peak").textContent = `${peak.month} ($${peak.val}k)`;
+    document.getElementById("kpi-peak-note").textContent = `${period} peak · ${peak.val}k USD`;
+    document.getElementById("kpi-avg").textContent = `$${avg}k`;
+    document.getElementById("kpi-range").textContent = `Span: ${rows[0].month}–${rows[rows.length - 1].month} (${rows.length} mos)`;
+
+    barsEl.innerHTML = "";
+    tbodyEl.innerHTML = "";
+
+    rows.forEach(d => {
+      const pct = Math.min(100, Math.max(0, (d.val / SCALE_MAX) * 100));
+      const isPeak = d.month === peak.month;
+      const share = Math.round((d.val / total) * 100);
+
+      const col = document.createElement("button");
+      col.type = "button";
+      col.className = "bar-col";
+      col.setAttribute("role", "listitem");
+      col.dataset.peak = String(isPeak);
+      col.setAttribute("aria-label", `${d.full} (${d.q}): ${d.val} thousand USD${isPeak ? ", peak month" : ""}, ${share}% of ${period} total`);
+      col.innerHTML = `
+        <span class="track">
+          <span class="val-tag">$${d.val}k</span>
+          <span class="bar" style="height:${pct.toFixed(2)}%"></span>
+        </span>
+        <span class="x-label">${d.month}</span>
+      `;
+      const showDetail = () => {
+        inspectEl.textContent = `${d.full} (${d.q}): $${d.val},000 (${share}% of ${period} $${total}k total)${isPeak ? " — Peak month" : ""}.`;
+      };
+      col.addEventListener("focus", showDetail);
+      col.addEventListener("click", showDetail);
+      barsEl.appendChild(col);
+
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${d.full}</td><td>${d.q}</td><td>${d.val}</td>`;
+      tbodyEl.appendChild(tr);
+    });
+  }
+
+  function bindArrowNav(container, selector, activateOnMove) {
+    container.addEventListener("keydown", e => {
+      const items = Array.from(container.querySelectorAll(selector));
+      const idx = items.indexOf(document.activeElement);
+      if (idx === -1) return;
+      let next = -1;
+      if (e.key === "ArrowRight") next = (idx + 1) % items.length;
+      else if (e.key === "ArrowLeft") next = (idx - 1 + items.length) % items.length;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = items.length - 1;
+      if (next !== -1) {
+        e.preventDefault();
+        items[next].focus();
+        if (activateOnMove) items[next].click();
+      }
+    });
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      render(btn.dataset.period);
+      inspectEl.textContent = `Showing ${btn.dataset.period} view.`;
+    });
+  });
+
+  bindArrowNav(document.querySelector(".filters"), ".filter-btn", true);
+  bindArrowNav(barsEl, ".bar-col", false);
+
+  render("H1");
+</script>
+</body>
+</html>

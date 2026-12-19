@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loop — Neighbourhood Lending Library</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-soft: rgba(56, 189, 248, 0.14);
+    --warm: #fbbf24;
+    --green: #34d399;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    overflow: hidden;
+  }
+  .deck {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: clamp(0.75rem, 3vw, 2rem);
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .brand {
+    font-weight: 800;
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .brand-dot {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+  }
+  .slide-counter {
+    font-variant-numeric: tabular-nums;
+    font-size: 0.875rem;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+  }
+  .stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: clamp(1rem, 3vh, 2.5rem) 0;
+    display: flex;
+    align-items: center;
+  }
+  .slide {
+    display: none;
+    width: 100%;
+    animation: fadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .slide.active { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  h1, h2 {
+    font-size: clamp(1.45rem, 4.5vw, 2.6rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.85rem;
+  }
+  .lead {
+    font-size: clamp(0.95rem, 2.2vw, 1.2rem);
+    color: var(--muted);
+    max-width: 62ch;
+    margin-bottom: 1.25rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    gap: 0.85rem;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 0.85rem;
+    padding: clamp(0.85rem, 2.5vw, 1.25rem);
+  }
+  .card h3 {
+    font-size: 1rem;
+    margin-bottom: 0.35rem;
+    color: var(--text);
+  }
+  .card p {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .drill-bar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 0.85rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+  .meter-label {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    font-size: 0.82rem;
+    margin-bottom: 0.5rem;
+    color: var(--muted);
+  }
+  .meter {
+    height: 1.1rem;
+    width: 100%;
+    background: #0b1120;
+    border-radius: 999px;
+    overflow: hidden;
+    display: flex;
+    border: 1px solid var(--border);
+  }
+  .meter-use {
+    width: 4%;
+    min-width: 6px;
+    background: var(--warm);
+  }
+  .meter-idle {
+    flex: 1;
+    background: repeating-linear-gradient(
+      45deg,
+      rgba(148,163,184,0.12),
+      rgba(148,163,184,0.12) 6px,
+      transparent 6px,
+      transparent 12px
+    );
+  }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.65rem;
+    height: 1.65rem;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+  }
+  .pilot-box {
+    background: linear-gradient(135deg, rgba(56,189,248,0.14), rgba(52,211,153,0.1));
+    border: 1px solid var(--accent);
+    border-radius: 1rem;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    margin-top: 0.5rem;
+  }
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.85rem;
+  }
+  .pill {
+    font-size: 0.8rem;
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid var(--border);
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    color: var(--text);
+  }
+  .note {
+    margin-top: 0.85rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .progress {
+    flex: 1;
+    height: 4px;
+    background: var(--card);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 0 0.5rem;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    transition: width 0.25s ease;
+  }
+  button.nav-btn {
+    appearance: none;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 0.55rem;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    min-width: 4.25rem;
+  }
+  button.nav-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: #26354d;
+  }
+  button.nav-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  button.nav-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  @media (max-width: 380px) {
+    button.nav-btn { padding: 0.45rem 0.65rem; min-width: 3.6rem; font-size: 0.8rem; }
+    .slide-counter { font-size: 0.78rem; padding: 0.15rem 0.5rem; }
+  }
+</style>
+</head>
+<body>
+<div class="deck" role="region" aria-roledescription="carousel" aria-label="Loop Pitch Presentation">
+  <header class="header">
+    <div class="brand"><span class="brand-dot" aria-hidden="true"></span><span>Loop</span></div>
+    <div class="slide-counter" id="slideCounter" aria-live="polite">Slide 1 / 4</div>
+  </header>
+
+  <main class="stage" id="stage">
+    <section class="slide active" data-index="0" aria-label="Slide 1 of 4: The Promise">
+      <div class="eyebrow">01 &middot; The Promise</div>
+      <h1>Access over ownership, right on your street.</h1>
+      <p class="lead">Loop is a fictional neighbourhood lending library turning rarely used household gear into shared local utility—without clutter, duplicate purchases, or strangers across town.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Spend Less, Store Less</h3>
+          <p>Borrow bulky tools, camp stoves, or folding tables only for the weekend you actually need them.</p>
+        </div>
+        <div class="card">
+          <h3>Hyper-Local Trust</h3>
+          <p>Every item stays within walking distance among verified neighbours on adjacent blocks.</p>
+        </div>
+        <div class="card">
+          <h3>Stewardship Built In</h3>
+          <p>Clear condition check-ins and simple care tags keep shared items dependable.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-index="1" aria-label="Slide 2 of 4: The Idle Drill Story">
+      <div class="eyebrow">02 &middot; The Idle Drill</div>
+      <h2>One block, dozens of identical sleeping drills.</h2>
+      <p class="lead">Walk down any residential street: almost every cupboard holds a power drill bought for two shelves and left in the dark for the rest of the year.</p>
+      <div class="drill-bar" aria-label="Illustrative tool lifecycle comparison">
+        <div class="meter-label">
+          <span><strong style="color:var(--warm)">Active task time:</strong> brief occasional jobs</span>
+          <span><strong>Cupboard idle time:</strong> almost its entire lifespan</span>
+        </div>
+        <div class="meter" role="img" aria-label="Bar showing tiny active usage sliver versus vast idle storage time">
+          <div class="meter-use"></div>
+          <div class="meter-idle"></div>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>The Status Quo</h3>
+          <p>Duplicate spending, dead batteries, and cramped closets repeated behind every front door.</p>
+        </div>
+        <div class="card">
+          <h3>The Loop Shift</h3>
+          <p>A handful of well-kept drills on the street serves everyone when a project pops up.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-index="2" aria-label="Slide 3 of 4: How Borrowing Works">
+      <div class="eyebrow">03 &middot; How Borrowing Works</div>
+      <h2>Four simple steps from shelf to project and back.</h2>
+      <p class="lead">Designed for low friction, clear expectations, and neighbourly respect.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>Browse Nearby</h3>
+          <p>Check the local catalogue for available tools, kitchen gear, or garden equipment.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>Reserve Window</h3>
+          <p>Pick a pickup slot and return day; the host confirms with one tap.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>Porch Pickup</h3>
+          <p>Scan or log condition on pickup—quick handover at the doorstep or lockbox.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">4</div>
+          <h3>Clean Return</h3>
+          <p>Wipe down, return on time, and log a quick condition note for the next neighbour.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-index="3" aria-label="Slide 4 of 4: Call for 20 Pilot Households">
+      <div class="eyebrow">04 &middot; Founding Pilot</div>
+      <h2>Join our first 20 pilot households.</h2>
+      <p class="lead">Before opening wider, we are running a small, grounded street trial to test real borrowing habits—no hype, no invented projections, just real neighbours learning what works.</p>
+      <div class="pilot-box">
+        <h3>What We Ask of the 20 Founding Homes</h3>
+        <div class="pill-row">
+          <span class="pill">List 2&ndash;3 idle items you own</span>
+          <span class="pill">Borrow at least once during the trial</span>
+          <span class="pill">Share candid feedback on handoffs &amp; rules</span>
+        </div>
+        <p class="note">Goal: validate pickup convenience, care agreements, and item demand with our founding 20 households.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="controls">
+    <button type="button" class="nav-btn" id="prevBtn" aria-label="Previous slide">&larr; Prev</button>
+    <div class="progress" aria-hidden="true">
+      <div class="progress-fill" id="progressFill" style="width: 25%"></div>
+    </div>
+    <button type="button" class="nav-btn" id="nextBtn" aria-label="Next slide">Next &rarr;</button>
+  </footer>
+</div>
+
+<script>
+(function () {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  const counter = document.getElementById('slideCounter');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const progressFill = document.getElementById('progressFill');
+  const stage = document.getElementById('stage');
+  let index = 0;
+
+  function render(newIndex) {
+    if (newIndex < 0 || newIndex >= total) return;
+    index = newIndex;
+    slides.forEach((s, i) => {
+      const active = i === index;
+      s.classList.toggle('active', active);
+      s.setAttribute('aria-hidden', active ? 'false' : 'true');
+    });
+    counter.textContent = 'Slide ' + (index + 1) + ' / ' + total;
+    prevBtn.disabled = index === 0;
+    nextBtn.disabled = index === total - 1;
+    progressFill.style.width = (((index + 1) / total) * 100) + '%';
+    stage.scrollTop = 0;
+  }
+
+  prevBtn.addEventListener('click', () => render(index - 1));
+  nextBtn.addEventListener('click', () => render(index + 1));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+      e.preventDefault();
+      render(index + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      render(index - 1);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      render(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      render(total - 1);
+    }
+  });
+
+  render(0);
+})();
+</script>
+</body>
+</html>

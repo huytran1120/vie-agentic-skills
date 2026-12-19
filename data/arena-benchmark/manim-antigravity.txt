@@ -1,0 +1,274 @@
+from manim import *
+import numpy as np
+
+
+class SineWave(Scene):
+    def construct(self):
+        # Color palette (distinct colors for curve, projection, circle, angle, dot)
+        CIRCLE_COLOR = BLUE_C
+        CURVE_COLOR = GREEN_C
+        PROJ_COLOR = YELLOW
+        HEIGHT_COLOR = RED_C
+        DOT_COLOR = WHITE
+        AXIS_COLOR = GREY_B
+
+        # Layout parameters: unit circle on left, sine graph on right (matching y-scale)
+        RADIUS = 1.6
+        CIRCLE_CENTER = np.array([-4.2, -0.3, 0.0])
+
+        # Title (Text only - no LaTeX dependency)
+        title = Text("Unit Circle to Sine Wave: y = sin(θ)", font_size=30, weight=BOLD)
+        title.to_edge(UP, buff=0.35)
+
+        # Unit circle & local axes
+        circle = Circle(radius=RADIUS, color=CIRCLE_COLOR, stroke_width=3).move_to(CIRCLE_CENTER)
+        c_h_axis = Line(
+            CIRCLE_CENTER + LEFT * (RADIUS + 0.35),
+            CIRCLE_CENTER + RIGHT * (RADIUS + 0.35),
+            color=AXIS_COLOR,
+            stroke_width=2,
+        )
+        c_v_axis = Line(
+            CIRCLE_CENTER + DOWN * (RADIUS + 0.35),
+            CIRCLE_CENTER + UP * (RADIUS + 0.35),
+            color=AXIS_COLOR,
+            stroke_width=2,
+        )
+        origin_label = Text("(0, 0)", font_size=16, color=GREY_B).next_to(
+            CIRCLE_CENTER, DL, buff=0.08
+        )
+
+        # Graph axes (avoiding Axes.get_axis_labels / add_coordinates to prevent MathTex usage)
+        X_START = -1.6
+        X_LEN = 7.2  # 2*pi spans 6.4 units
+        TWO_PI_LEN = 6.4
+
+        g_origin = np.array([X_START, CIRCLE_CENTER[1], 0.0])
+        g_x_axis = Arrow(
+            g_origin + LEFT * 0.3,
+            g_origin + RIGHT * (X_LEN + 0.3),
+            buff=0,
+            color=AXIS_COLOR,
+            stroke_width=2,
+            max_tip_length_to_length_ratio=0.03,
+        )
+        g_y_axis = Arrow(
+            g_origin + DOWN * (RADIUS + 0.45),
+            g_origin + UP * (RADIUS + 0.55),
+            buff=0,
+            color=AXIS_COLOR,
+            stroke_width=2,
+            max_tip_length_to_length_ratio=0.06,
+        )
+
+        theta_axis_label = Text("θ", font_size=22, color=AXIS_COLOR).next_to(g_x_axis.get_end(), RIGHT, buff=0.12)
+        y_axis_label = Text("y", font_size=22, color=AXIS_COLOR).next_to(g_y_axis.get_end(), UP, buff=0.1)
+
+        def theta_to_graph_point(t):
+            x = g_origin[0] + (t / TAU) * TWO_PI_LEN
+            y = g_origin[1] + RADIUS * np.sin(t)
+            return np.array([x, y, 0.0])
+
+        # Y-axis ticks (+1, -1)
+        y_ticks = VGroup()
+        for val, label_str in [(1, "1"), (-1, "-1")]:
+            pos = g_origin + UP * (val * RADIUS)
+            tick = Line(pos + LEFT * 0.08, pos + RIGHT * 0.08, color=AXIS_COLOR, stroke_width=2)
+            lbl = Text(label_str, font_size=18, color=AXIS_COLOR).next_to(tick, LEFT, buff=0.1)
+            y_ticks.add(tick, lbl)
+
+        # Quarter-turn X-axis ticks (0, π/2, π, 3π/2, 2π)
+        quarter_specs = [
+            (0.0, "0", "0"),
+            (PI / 2, "π/2", "1"),
+            (PI, "π", "0"),
+            (3 * PI / 2, "3π/2", "-1"),
+            (TAU, "2π", "0"),
+        ]
+        x_ticks = VGroup()
+        for ang, ang_txt, _ in quarter_specs:
+            gx = g_origin[0] + (ang / TAU) * TWO_PI_LEN
+            pos = np.array([gx, g_origin[1], 0.0])
+            tick = Line(pos + DOWN * 0.08, pos + UP * 0.08, color=AXIS_COLOR, stroke_width=2)
+            lbl = Text(ang_txt, font_size=18, color=AXIS_COLOR).next_to(
+                tick, DOWN, buff=0.14 if ang != 0 else 0.18
+            )
+            if ang == 0:
+                lbl.shift(RIGHT * 0.14)
+            x_ticks.add(tick, lbl)
+
+        # Dashed bounds at y = +1 and y = -1 for visual alignment
+        top_guide = DashedLine(
+            CIRCLE_CENTER + UP * RADIUS,
+            np.array([g_origin[0] + TWO_PI_LEN, g_origin[1] + RADIUS, 0.0]),
+            dash_length=0.1,
+            color=GREY_D,
+            stroke_width=1.5,
+        )
+        bot_guide = DashedLine(
+            CIRCLE_CENTER + DOWN * RADIUS,
+            np.array([g_origin[0] + TWO_PI_LEN, g_origin[1] - RADIUS, 0.0]),
+            dash_length=0.1,
+            color=GREY_D,
+            stroke_width=1.5,
+        )
+
+        # Intro setup animation
+        self.play(Write(title), run_time=0.8)
+        self.play(
+            Create(c_h_axis),
+            Create(c_v_axis),
+            Create(circle),
+            FadeIn(origin_label),
+            Create(g_x_axis),
+            Create(g_y_axis),
+            FadeIn(theta_axis_label),
+            FadeIn(y_axis_label),
+            FadeIn(y_ticks),
+            FadeIn(x_ticks),
+            Create(top_guide),
+            Create(bot_guide),
+            run_time=1.4,
+        )
+
+        # ValueTracker for angle theta (0 to 2*pi)
+        theta = ValueTracker(0.0)
+
+        def circle_point():
+            t = theta.get_value()
+            return CIRCLE_CENTER + RADIUS * np.array([np.cos(t), np.sin(t), 0.0])
+
+        def curve_tip():
+            return theta_to_graph_point(theta.get_value())
+
+        # Dynamic radius arm
+        radius_line = always_redraw(
+            lambda: Line(CIRCLE_CENTER, circle_point(), color=WHITE, stroke_width=3)
+        )
+
+        # Dynamic angle arc
+        angle_arc = always_redraw(
+            lambda: Arc(
+                radius=0.38,
+                start_angle=0,
+                angle=max(theta.get_value(), 0.001),
+                arc_center=CIRCLE_CENTER,
+                color=ORANGE,
+                stroke_width=2.5,
+            )
+        )
+
+        # Vertical sine height segment inside unit circle
+        circle_height_line = always_redraw(
+            lambda: Line(
+                np.array([circle_point()[0], CIRCLE_CENTER[1], 0.0]),
+                circle_point(),
+                color=HEIGHT_COLOR,
+                stroke_width=4,
+            )
+        )
+
+        # Vertical sine height segment at graph tip
+        graph_height_line = always_redraw(
+            lambda: Line(
+                np.array([curve_tip()[0], g_origin[1], 0.0]),
+                curve_tip(),
+                color=HEIGHT_COLOR,
+                stroke_width=3,
+            )
+        )
+
+        # Horizontal projection line connecting rotating circle point to emerging sine curve
+        projection_line = always_redraw(
+            lambda: DashedLine(
+                circle_point(),
+                curve_tip(),
+                dash_length=0.12,
+                color=PROJ_COLOR,
+                stroke_width=3,
+            )
+        )
+
+        # Emerging sine wave curve (distinct color from projection)
+        sine_curve = always_redraw(
+            lambda: ParametricFunction(
+                theta_to_graph_point,
+                t_range=[0.0, max(theta.get_value(), 0.001), 0.03],
+                color=CURVE_COLOR,
+                stroke_width=4.5,
+            )
+        )
+
+        # Dots at rotating point and graph tip
+        circle_dot = always_redraw(lambda: Dot(circle_point(), radius=0.08, color=DOT_COLOR))
+        graph_dot = always_redraw(lambda: Dot(curve_tip(), radius=0.08, color=CURVE_COLOR))
+
+        # Live readout using Text (no LaTeX)
+        readout = always_redraw(
+            lambda: VGroup(
+                Text(
+                    f"θ = {np.degrees(theta.get_value()):5.1f}°  ({theta.get_value() / PI:4.2f}π rad)",
+                    font_size=22,
+                    color=ORANGE,
+                ),
+                Text(
+                    f"sin(θ) = {np.sin(theta.get_value()):+5.2f}",
+                    font_size=22,
+                    color=CURVE_COLOR,
+                ),
+            )
+            .arrange(RIGHT, buff=0.6)
+            .to_edge(DOWN, buff=0.35)
+        )
+
+        # Legend distinguishing curve, projection, and vertical height
+        legend = (
+            VGroup(
+                VGroup(
+                    Line(ORIGIN, RIGHT * 0.4, color=CURVE_COLOR, stroke_width=4.5),
+                    Text("y = sin(θ) curve", font_size=18, color=CURVE_COLOR),
+                ).arrange(RIGHT, buff=0.15),
+                VGroup(
+                    DashedLine(ORIGIN, RIGHT * 0.4, dash_length=0.08, color=PROJ_COLOR, stroke_width=3),
+                    Text("Horizontal projection", font_size=18, color=PROJ_COLOR),
+                ).arrange(RIGHT, buff=0.15),
+                VGroup(
+                    Line(ORIGIN, RIGHT * 0.4, color=HEIGHT_COLOR, stroke_width=4),
+                    Text("Vertical height (y)", font_size=18, color=HEIGHT_COLOR),
+                ).arrange(RIGHT, buff=0.15),
+            )
+            .arrange(RIGHT, buff=0.5)
+            .next_to(title, DOWN, buff=0.2)
+        )
+
+        self.play(
+            FadeIn(legend),
+            FadeIn(radius_line),
+            FadeIn(angle_arc),
+            FadeIn(circle_height_line),
+            FadeIn(graph_height_line),
+            FadeIn(projection_line),
+            FadeIn(sine_curve),
+            FadeIn(circle_dot),
+            FadeIn(graph_dot),
+            FadeIn(readout),
+            run_time=0.6,
+        )
+
+        # Rotate point once around the unit circle in exactly 8 seconds at constant rate
+        self.play(theta.animate.set_value(TAU), run_time=8.0, rate_func=linear)
+
+        # Highlight the five quarter-turn milestone positions on the completed sine wave
+        milestone_markers = VGroup()
+        for ang, ang_txt, sin_txt in quarter_specs:
+            pt = theta_to_graph_point(ang)
+            marker = Dot(pt, radius=0.085, color=PROJ_COLOR)
+            coord_lbl = Text(f"({ang_txt}, {sin_txt})", font_size=16, color=WHITE)
+            direction = UP if np.sin(ang) >= 0 else DOWN
+            if ang in (0.0, PI, TAU):
+                direction = UP
+            coord_lbl.next_to(marker, direction, buff=0.15)
+            milestone_markers.add(VGroup(marker, coord_lbl))
+
+        self.play(LaggedStart(*[FadeIn(m, scale=1.2) for m in milestone_markers], lag_ratio=0.15), run_time=1.2)
+        self.wait(1.5)

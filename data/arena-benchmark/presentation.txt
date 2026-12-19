@@ -1,0 +1,8 @@
+VAS Arena. One-shot source generation. No tools, file access, network or follow-up.
+Shared skill descriptions (context only):
+- presentation-deck: Build an evidence-linked slide register after context-first intake. Use when an SME needs a presentation deck, speaker notes, or a structured business story.
+- data-storytelling: Transform raw data into compelling narratives that drive decisions and inspire action.
+- frontend-slides: Create stunning, animation-rich HTML presentations from scratch or by converting PowerPoint files.
+Remix brief:
+Use presentation-deck, data-storytelling, frontend-slides to build a standalone offline presentation.html. Pitch Loop, a fictional neighbourhood lending library. Cover the promise, an idle drill, how borrowing works and a call for 20 pilot households. Do not invent growth figures. Add buttons, arrow keys and slide numbers. Test keyboard controls and a 320 px viewport. Return the file and test results.
+Submission contract overrides delivery and testing instructions: Return a single complete self-contained HTML file with inline CSS and JS. The evaluator will run tests separately. No claims of testing. Respond with source only, no prose or markdown. Keep it concise (aim for under 1500 tokens).

@@ -157,6 +157,14 @@ Doctor chỉ đọc dữ liệu cục bộ. Lệnh nhận diện công nghệ qu
 
 </details>
 
+### VAS Arena Benchmark
+
+[Xem kết quả 30 lượt thử](https://vie-agentic-skills.vercel.app/arena/benchmark/) · [English](https://vie-agentic-skills.vercel.app/en/arena/benchmark/) · [Dữ liệu và mã nguồn](data/arena-benchmark/)
+
+Cả ba CLI nhận cùng 10 đề tiếng Anh từ Remix, mỗi đề kèm mô tả ba skill. Mỗi lượt có tối đa 240 giây để trả mã nguồn lần đầu. Người chấm kiểm tra sản phẩm riêng theo bốn tiêu chí. Tổng điểm và trung vị thời gian chỉ tính các đề có đủ ba câu trả lời. Xem [quy trình tái lập](docs/arena-benchmark.md) để biết cách chạy và diễn giải kết quả.
+
+Claude Code dùng Qwen2.5 Coder 3B cục bộ qua llama.cpp. Codex dùng phiên ChatGPT, Antigravity dùng hạn mức tài khoản với tùy chọn dùng thêm credit đã tắt. Mỗi cấu hình chỉ chạy một lần cho mỗi đề. Không dùng số liệu này để xếp hạng model Claude của Anthropic.
+
 ### VAS Arena
 
 [So sánh ba agent trên 10 đề Remix](https://vie-agentic-skills.vercel.app/arena/) · [English](https://vie-agentic-skills.vercel.app/en/arena/)

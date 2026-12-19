@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEO audit · example.com</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#192d29;font:16px/1.55 system-ui,sans-serif}
+main{max-width:940px;margin:auto;padding:32px clamp(14px,5vw,48px) 64px}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #cbd4cd;padding-bottom:20px}
+.brand{font-weight:800;letter-spacing:.08em;font-size:13px}
+.brand:before{content:"";display:inline-block;width:13px;height:13px;background:#16745b;margin-right:9px;border-radius:50%}
+small,footer{color:#50645e;font-size:14px}
+h1{font-size:clamp(32px,6vw,54px);letter-spacing:-.05em;line-height:1.1;margin:36px 0 10px}
+p{margin:0 0 20px}
+nav{margin:32px 0 16px}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:14px;font-weight:600;padding:11px 14px;border:1px solid #bdcac3;border-radius:24px;background:white;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#184b3e;color:white;border-color:#184b3e}
+button:hover{box-shadow:0 0 0 2px #91b6a7}
+button:focus-visible{outline:3px solid #245ac4;outline-offset:3px}
+article{background:white;border:1px solid #d8dfda;border-radius:16px;padding:clamp(16px,4vw,28px);margin-bottom:16px;overflow-wrap:anywhere}
+.row{justify-content:flex-start}
+.badge{background:#fce4df;color:#922e22;font-size:12px;font-weight:750;padding:4px 10px;border-radius:6px}
+.warning .badge{background:#fff0cf;color:#795000}
+.path{font:600 16px monospace}
+h2{font-size:21px;line-height:1.3;letter-spacing:-.025em;margin:15px 0 19px}
+dl{display:grid;grid-template-columns:90px 1fr;gap:13px;margin:0;border-top:1px solid #e4e9e5;padding-top:18px;font-size:15px}
+dt{font-weight:700;color:#326052}
+dd{margin:0;min-width:0}
+code{font-size:.93em;background:#f0f3f0;padding:2px 4px;border-radius:4px;white-space:normal}
+footer{margin-top:26px}
+@media(max-width:520px){dl{display:block}dt:not(:first-child){margin-top:14px}button{padding:11px 10px}main{padding-top:20px}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand">SEO AUDIT</span><small>Fictional data · Offline report</small></header>
+<h1>example.com</h1>
+<p>3 pages reviewed · 1 blocker · 2 warnings</p>
+<nav aria-label="Filter findings by severity">
+<div class="filters">
+<button data-filter="all" aria-pressed="true">All 3</button>
+<button data-filter="blocker" aria-pressed="false">Blockers 1</button>
+<button data-filter="warning" aria-pressed="false">Warnings 2</button>
+</div>
+<small role="status" id="count">Showing 3 of 3</small>
+</nav>
+<section aria-label="SEO findings">
+<article class="blocker">
+<div class="row"><span class="badge">Blocker</span><span class="path">/shop</span><small>Indexability</small></div>
+<h2>Noindex blocks the shop from search</h2>
+<dl>
+<dt>Evidence</dt><dd>The shop should be indexed. Its HTML contains <code>&lt;meta name="robots" content="noindex"&gt;</code>.</dd>
+<dt>Fix</dt><dd>Remove the noindex directive from the shop template. Check for a conflicting <code>X-Robots-Tag</code> response header.</dd>
+<dt>Retest</dt><dd>Fetch /shop again. Confirm HTTP 200, crawling allowed and no noindex in headers or rendered HTML. Request indexing and check URL Inspection after recrawling.</dd>
+</dl>
+</article>
+<article class="warning">
+<div class="row"><span class="badge">Warning</span><span class="path">/tea</span><small>Canonicalization</small></div>
+<h2>Tea page names the homepage as canonical</h2>
+<dl>
+<dt>Evidence</dt><dd>This distinct category page declares <code>&lt;link rel="canonical" href="https://example.com/"&gt;</code>. Search engines may consolidate its signals with the homepage.</dd>
+<dt>Fix</dt><dd>Set the canonical URL to <code>https://example.com/tea</code>. Use the same URL in internal links and the sitemap.</dd>
+<dt>Retest</dt><dd>Confirm one self-referencing canonical and a 200 response at its target. After recrawling, compare the declared and Google-selected canonicals in URL Inspection.</dd>
+</dl>
+</article>
+<article class="warning">
+<div class="row"><span class="badge">Warning</span><span class="path">/about</span><small>On-page SEO</small></div>
+<h2>Missing meta description</h2>
+<dl>
+<dt>Evidence</dt><dd>The rendered head contains no <code>meta[name="description"]</code>. Search engines may generate a snippet from page text.</dd>
+<dt>Fix</dt><dd>Add a unique description that reflects the page, such as “Meet the team behind Example Tea and learn how we select and source our teas.”</dd>
+<dt>Retest</dt><dd>Inspect the rendered head for exactly one nonempty description. Verify that it accurately summarizes the visible content.</dd>
+</dl>
+</article>
+</section>
+<footer>Illustrative findings only. No live crawl was performed. Retests are recommended checks.</footer>
+</main>
+<script>
+const buttons=document.querySelectorAll('button'),cards=document.querySelectorAll('article');
+buttons.forEach(b=>b.onclick=()=>{
+ buttons.forEach(x=>x.setAttribute('aria-pressed',x===b));
+ let n=0;
+ cards.forEach(c=>{
+  c.hidden=b.dataset.filter!=='all'&&!c.classList.contains(b.dataset.filter);
+  if(!c.hidden)n++;
+ });
+ document.getElementById('count').textContent=`Showing ${n} of ${cards.length}`;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linh — Graphic Design &amp; Brand Systems</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --surface: #ffffff;
+    --ink: #16181d;
+    --muted: #525866;
+    --border: #dad6cc;
+    --accent: #0f5c6e;
+    --accent-soft: #e3f0f3;
+    --focus: #d95d39;
+  }
+  [data-theme="peak"] {
+    --accent: #355e3b;
+    --accent-soft: #e6efe7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding: 1.25rem 1rem 3rem;
+  }
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0.5rem;
+    background: var(--ink);
+    color: #fff;
+    padding: 0.5rem 0.875rem;
+    border-radius: 0.375rem;
+    text-decoration: none;
+    font-weight: 600;
+    z-index: 100;
+  }
+  .skip-link:focus { left: 1rem; }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .wrap { max-width: 56rem; margin: 0 auto; }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem 1.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand { font-size: 1.125rem; font-weight: 750; letter-spacing: -0.02em; }
+  .tagline { color: var(--muted); font-size: 0.9375rem; }
+  .intro { margin: 1.5rem 0; max-width: 40rem; }
+  .intro h1 {
+    font-size: clamp(1.5rem, 4.5vw, 2.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+    margin-bottom: 0.625rem;
+  }
+  .intro p { color: var(--muted); font-size: 1rem; }
+  .switcher-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .tablist {
+    display: inline-flex;
+    gap: 0.375rem;
+    background: var(--surface);
+    padding: 0.25rem;
+    border: 1px solid var(--border);
+    border-radius: 0.625rem;
+  }
+  .tab-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 650;
+    font-size: 0.9375rem;
+    padding: 0.5rem 1.125rem;
+    min-height: 2.75rem;
+    border-radius: 0.4375rem;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+  .tab-btn[aria-selected="true"] {
+    background: var(--accent);
+    color: #ffffff;
+  }
+  .hint { font-size: 0.8125rem; color: var(--muted); }
+  .case-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.875rem;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 44rem) {
+    .case-card { grid-template-columns: minmax(0, 11fr) minmax(0, 13fr); }
+  }
+  .art-stage {
+    background: var(--accent-soft);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--border);
+  }
+  @media (min-width: 44rem) {
+    .art-stage { border-bottom: 0; border-right: 1px solid var(--border); padding: 1.75rem; }
+  }
+  .art-stage svg {
+    width: 100%;
+    max-width: 19rem;
+    height: auto;
+    display: block;
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 24px rgba(22, 24, 29, 0.12);
+  }
+  .art-caption {
+    margin-top: 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--muted);
+    text-align: center;
+  }
+  .case-body { padding: 1.25rem; display: flex; flex-direction: column; gap: 1.125rem; }
+  @media (min-width: 44rem) { .case-body { padding: 1.75rem; } }
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+  .case-title {
+    font-size: clamp(1.25rem, 3vw, 1.625rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-top: 0.25rem;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 0.75rem;
+    padding: 0.875rem;
+    background: var(--bg);
+    border-radius: 0.5rem;
+  }
+  .meta-item dt {
+    font-size: 0.75rem;
+    font-weight: 650;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .meta-item dd { font-size: 0.9375rem; font-weight: 600; margin-top: 0.125rem; }
+  .section-block h3 {
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    margin-bottom: 0.375rem;
+  }
+  .section-block p { font-size: 0.9375rem; color: var(--muted); }
+  .deliverables {
+    list-style: none;
+    display: grid;
+    gap: 0.375rem;
+  }
+  .deliverables li {
+    font-size: 0.9375rem;
+    color: var(--ink);
+    padding-left: 1.125rem;
+    position: relative;
+  }
+  .deliverables li::before {
+    content: "";
+    width: 0.4375rem;
+    height: 0.4375rem;
+    border-radius: 50%;
+    background: var(--accent);
+    position: absolute;
+    left: 0;
+    top: 0.55rem;
+  }
+  .scope-note {
+    font-size: 0.8125rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 0.875rem;
+  }
+  [hidden] { display: none !important; }
+  footer {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  footer a { color: var(--ink); font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) {
+    .tab-btn { transition: none; }
+  }
+</style>
+</head>
+<body data-theme="tide">
+<a class="skip-link" href="#main">Skip to case study</a>
+<div class="wrap">
+  <header>
+    <div class="brand">Linh Nguyễn</div>
+    <p class="tagline">Visual Designer — Print Posters &amp; Environmental Identity</p>
+  </header>
+
+  <main id="main">
+    <section class="intro" aria-labelledby="intro-heading">
+      <h1 id="intro-heading">Selected graphic &amp; identity studies built for physical spaces.</h1>
+      <p>Fictional studio archive exploring vector illustration, print production specs, and outdoor wayfinding systems.</p>
+    </section>
+
+    <div class="switcher-bar">
+      <div class="tablist" role="tablist" aria-label="Select project case study">
+        <button type="button" class="tab-btn" role="tab" id="tab-tide" aria-selected="true" aria-controls="panel-tide" tabindex="0">Tide</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-peak" aria-selected="false" aria-controls="panel-peak" tabindex="-1">Peak</button>
+      </div>
+      <p class="hint">Use Left/Right arrows or T / P keys to switch</p>
+    </div>
+
+    <article id="panel-tide" class="case-card" role="tabpanel" aria-labelledby="tab-tide" tabindex="0">
+      <figure class="art-stage">
+        <svg viewBox="0 0 300 400" role="img" aria-labelledby="svg-tide-title svg-tide-desc">
+          <title id="svg-tide-title">Tide Coastal Poster Artwork</title>
+          <desc id="svg-tide-desc">Screenprint-style coastal poster showing a warm sun over layered turquoise sea swells and a lighthouse silhouette.</desc>
+          <rect width="300" height="400" fill="#f5ead8"/>
+          <rect x="16" y="16" width="268" height="368" fill="#10374a" rx="4"/>
+          <circle cx="150" cy="148" r="62" fill="#f2a65a"/>
+          <circle cx="150" cy="148" r="44" fill="#f7c588"/>
+          <path d="M16 218 Q82 196 150 218 T284 218 L284 384 L16 384 Z" fill="#1c6478"/>
+          <path d="M16 254 Q90 232 156 254 T284 254 L284 384 L16 384 Z" fill="#2c8c99"/>
+          <path d="M16 292 Q80 272 148 292 T284 292 L284 384 L16 384 Z" fill="#76c1c4"/>
+          <path d="M16 330 Q84 314 152 330 T284 330 L284 384 L16 384 Z" fill="#d9efe9"/>
+          <polygon points="74,142 86,142 91,226 69,226" fill="#f5ead8"/>
+          <rect x="72" y="130" width="16" height="12" fill="#d95d39"/>
+          <polygon points="88,136 168,116 168,156" fill="#f7c588" opacity="0.32"/>
+          <text x="32" y="52" fill="#f5ead8" font-family="system-ui, sans-serif" font-size="18" font-weight="700" letter-spacing="3">QUY NHƠN</text>
+          <text x="32" y="72" fill="#76c1c4" font-family="system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="2">COASTAL SOUND &amp; TIDE SERIES</text>
+        </svg>
+        <figcaption class="art-caption">4-spot screenprint poster composition (500 &times; 700 mm)</figcaption>
+      </figure>
+
+      <div class="case-body">
+        <div>
+          <p class="eyebrow">Coastal Poster</p>
+          <h2 class="case-title">Tide — Shoreline Acoustic Evening Poster</h2>
+        </div>
+
+        <dl class="meta-grid">
+          <div class="meta-item">
+            <dt>Role</dt>
+            <dd>Sole Illustrator &amp; Print Designer</dd>
+          </div>
+          <div class="meta-item">
+            <dt>Format</dt>
+            <dd>Spot-Color Screenprint &amp; Web Flyer</dd>
+          </div>
+        </dl>
+
+        <div class="section-block">
+          <h3>Context &amp; Approach</h3>
+          <p>Designed a commemorative coastal poster concept built around limited ink registration. Restricted the palette to four opaque spot colors with generous trap tolerances so overlapping wave contours remain crisp on uncoated cotton stock.</p>
+        </div>
+
+        <div class="section-block">
+          <h3>Deliverables</h3>
+          <ul class="deliverables">
+            <li>B2 (500 &times; 700 mm) print-ready vector artwork with 4 separated spot-ink layers</li>
+            <li>A4 window handbill layout adapted for monochrome risograph duplication</li>
+            <li>Square and vertical social announcement crops using the core wave geometry</li>
+            <li>Ink drawdown and paper stock specification sheet for local print press handoff</li>
+          </ul>
+        </div>
+
+        <p class="scope-note">Self-initiated portfolio study documenting visual craft, role, and production files; no commercial attendance or sales metrics are claimed.</p>
+      </div>
+    </article>
+
+    <article id="panel-peak" class="case-card" role="tabpanel" aria-labelledby="tab-peak" tabindex="0" hidden>
+      <figure class="art-stage">
+        <svg viewBox="0 0 300 400" role="img" aria-labelledby="svg-peak-title svg-peak-desc">
+          <title id="svg-peak-title">Peak Trail Identity Artwork</title>
+          <desc id="svg-peak-desc">Trail identity badge and wayfinding emblem showing twin mountain ridges, contour lines, and a winding footpath marker.</desc>
+          <rect width="300" height="400" fill="#ebe7dc"/>
+          <rect x="20" y="20" width="260" height="360" rx="14" fill="#1f3528"/>
+          <path d="M20 110 Q95 85 170 115 T280 105" fill="none" stroke="#365743" stroke-width="1.5"/>
+          <path d="M20 140 Q105 112 180 142 T280 132" fill="none" stroke="#365743" stroke-width="1.5"/>
+          <circle cx="150" cy="186" r="96" fill="#f3efe4" stroke="#c89d54" stroke-width="4"/>
+          <clipPath id="badge-clip">
+            <circle cx="150" cy="186" r="90"/>
+          </clipPath>
+          <g clip-path="url(#badge-clip)">
+            <rect x="55" y="90" width="190" height="195" fill="#d9e5dc"/>
+            <polygon points="52,250 124,136 192,250" fill="#355e3b"/>
+            <polygon points="124,136 144,168 128,174 114,162" fill="#f3efe4"/>
+            <polygon points="118,255 186,154 252,255" fill="#213d29"/>
+            <rect x="55" y="242" width="190" height="45" fill="#c89d54"/>
+            <path d="M138 286 C140 264 170 258 156 242" fill="none" stroke="#f3efe4" stroke-width="7" stroke-linecap="round"/>
+          </g>
+          <rect x="78" y="306" width="144" height="28" rx="4" fill="#c89d54"/>
+          <text x="150" y="325" text-anchor="middle" fill="#1f3528" font-family="system-ui, sans-serif" font-size="13" font-weight="800" letter-spacing="2.5">PEAK RIDGE 14</text>
+          <text x="150" y="356" text-anchor="middle" fill="#d9e5dc" font-family="system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="2">HIGHLAND TRAIL IDENTITY</text>
+        </svg>
+        <figcaption class="art-caption">Trailhead emblem &amp; blaze marker system</figcaption>
+      </figure>
+
+      <div class="case-body">
+        <div>
+          <p class="eyebrow">Trail Identity</p>
+          <h2 class="case-title">Peak — Highland Ridge Wayfinding Identity</h2>
+        </div>
+
+        <dl class="meta-grid">
+          <div class="meta-item">
+            <dt>Role</dt>
+            <dd>Brand &amp; Wayfinding Designer</dd>
+          </div>
+          <div class="meta-item">
+            <dt>System</dt>
+            <dd>Badges, Blaze Stencils &amp; Trail Map</dd>
+          </div>
+        </dl>
+
+        <div class="section-block">
+          <h3>Context &amp; Approach</h3>
+          <p>Developed a modular trail identity engineered for legibility in mist, low light, and weathered outdoor timber. High-contrast geometric forms allow the primary ridge crest to scale cleanly from embroidered ranger patches to router-cut wooden post markers.</p>
+        </div>
+
+        <div class="section-block">
+          <h3>Deliverables</h3>
+          <ul class="deliverables">
+            <li>Primary crest emblem, monochrome stencil mark, and 3 difficulty-tier color codes</li>
+            <li>Directional arrow and distance-marker layout templates for aluminium signposts</li>
+            <li>Folded pocket elevation map grid and legend iconography set (24 vector symbols)</li>
+            <li>Identity guidelines covering minimum sign sizing, reflective ink, and clearspace</li>
+          </ul>
+        </div>
+
+        <p class="scope-note">Fictional design system study detailing identity architecture and production deliverables without fabricated visitor or revenue claims.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <span>Linh Nguyễn — Independent Graphic Designer</span>
+    <a href="mailto:linh.studio.example@example.com">linh.studio.example@example.com</a>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    const tabs = [
+      { id: 'tide', btn: document.getElementById('tab-tide'), panel: document.getElementById('panel-tide') },
+      { id: 'peak', btn: document.getElementById('tab-peak'), panel: document.getElementById('panel-peak') }
+    ];
+
+    function activate(index, moveFocus) {
+      tabs.forEach(function (t, i) {
+        const active = i === index;
+        t.btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        t.btn.tabIndex = active ? 0 : -1;
+        t.panel.hidden = !active;
+      });
+      document.body.setAttribute('data-theme', tabs[index].id);
+      if (moveFocus) tabs[index].btn.focus();
+    }
+
+    tabs.forEach(function (t, i) {
+      t.btn.addEventListener('click', function () {
+        activate(i, false);
+      });
+      t.btn.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          activate((i + 1) % tabs.length, true);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          activate((i - 1 + tabs.length) % tabs.length, true);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          activate(0, true);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          activate(tabs.length - 1, true);
+        }
+      });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      const tag = document.activeElement && document.activeElement.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (e.key === 't' || e.key === 'T') activate(0, false);
+      if (e.key === 'p' || e.key === 'P') activate(1, false);
+    });
+  })();
+</script>
+</body>
+</html>

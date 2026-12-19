@@ -1,0 +1,8 @@
+VAS Arena. One-shot source generation. No tools, file access, network or follow-up.
+Shared skill descriptions (context only):
+- seo: Run a broad SEO audit across technical SEO, on-page SEO, schema, sitemaps, content quality, AI search readiness, and GEO. Use as the umbrella skill when the user asks for a full SEO analysis or strategy.
+- seo-technical: Audit technical SEO across crawlability, indexability, security, URLs, mobile, Core Web Vitals, structured data, JavaScript rendering, and related platform signals like robots.txt and AI crawler access.
+- seo-page: Deep single-page SEO analysis covering on-page elements, content quality, technical meta tags, schema, images, and performance. Use when user says "analyze this page", "check page SEO", or provides a single URL for review.
+Remix brief:
+Use seo, seo-technical, seo-page to build a standalone offline seo.html. Build a fictional example.com report. /shop should be indexed but has noindex, /tea points its canonical to home, and /about lacks a description. Filter blockers and warnings. Include evidence, fixes and retests. Label the data as fictional. Test keyboard controls and a 320 px viewport. Return the file and test results.
+Submission contract overrides delivery and testing instructions: Return a single complete self-contained HTML file with inline CSS and JS. The evaluator will run tests separately. No claims of testing. Respond with source only, no prose or markdown. Keep it concise (aim for under 1500 tokens).

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbit — Motion Study</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#101114;color:#f5f5f5;font:14px system-ui,sans-serif}
+main{width:min(920px,94vw);padding:24px 0}
+header,footer,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{font:11px monospace;letter-spacing:1.6px;color:#989ca5}
+header{margin-bottom:16px}
+strong{color:#eee;font-weight:500}
+.stage{background:radial-gradient(ellipse at 50% 44%,#1c2034,#090a10 75%);border:1px solid #292b34;border-radius:18px;overflow:hidden}
+svg{display:block;width:100%;height:auto}
+.ring{transform-origin:400px 192px;will-change:transform,opacity}
+#word{will-change:opacity}
+.panel{padding:18px 20px;background:#191a20;border-top:1px solid #292b34}
+button{display:grid;place-items:center;width:42px;height:42px;flex:none;border:0;border-radius:50%;background:#303139;color:white;cursor:pointer;transition:transform .16s,opacity .16s}
+button:hover{transform:scale(1.07)}
+button:active{transform:scale(.94)}
+button:focus-visible,input:focus-visible{outline:2px solid #b7a4ff;outline-offset:4px}
+#play{background:#c2afff;color:#151222}
+button svg{width:19px;height:19px;fill:currentColor}
+input{min-width:0;width:100%;margin:0;accent-color:#c2afff;cursor:pointer;height:32px}
+output{white-space:nowrap;font:12px monospace;color:#d3d2db}
+footer{margin-top:16px;font-size:10px;letter-spacing:1px}
+@media(max-width:500px){.panel{padding:12px}.controls{gap:8px}button{width:36px;height:36px}output{font-size:10px}footer{font-size:9px}.stage>svg{aspect-ratio:1.15;object-fit:contain}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>ORBIT / 01</strong><span>MOTION STUDY</span></header>
+<div class="stage">
+<svg viewBox="0 0 800 450" role="img" aria-label="Orbit logo with three intersecting luminous elliptical paths">
+<defs>
+<linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
+<stop stop-color="#83eaff"/><stop offset=".5" stop-color="#e0d7ff"/><stop offset="1" stop-color="#9664ff"/>
+</linearGradient>
+<radialGradient id="core" cx=".32" cy=".25" r=".8">
+<stop stop-color="white"/><stop offset=".42" stop-color="#bcb1ff"/><stop offset="1" stop-color="#7250dc"/>
+</radialGradient>
+</defs>
+<g fill="none" stroke="url(#ink)" stroke-width="3.5">
+<g class="ring"><ellipse cx="400" cy="192" rx="126" ry="49"/><circle cx="526" cy="192" r="6" fill="#bdefff" stroke="none"/></g>
+<g class="ring"><ellipse cx="400" cy="192" rx="126" ry="49"/><circle cx="274" cy="192" r="6" fill="#cebaff" stroke="none"/></g>
+<g class="ring"><ellipse cx="400" cy="192" rx="126" ry="49"/><circle cx="526" cy="192" r="6" fill="#ebe6ff" stroke="none"/></g>
+</g>
+<circle cx="400" cy="192" r="17" fill="url(#core)"/>
+<text id="word" x="407" y="375" text-anchor="middle" fill="#f4f2ff" font-family="Arial,sans-serif" font-size="46" font-weight="600" letter-spacing="14">ORBIT</text>
+</svg>
+<div class="panel">
+<div class="controls">
+<button id="play" aria-label="Play" title="Play / Pause (Space)"><svg viewBox="0 0 24 24"><path id="icon" d="M6 3L21 12 6 21Z"/></svg></button>
+<button id="replay" aria-label="Replay" title="Replay (R)"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
+<input id="seek" type="range" min="0" max="3000" step="10" value="0" aria-label="Animation position">
+<output id="time">0.00 / 3.00</output>
+</div>
+</div>
+</div>
+<footer><span>SPACE · PLAY / PAUSE</span><span>R · REPLAY</span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),rings=document.querySelectorAll('.ring'),seek=$('seek');
+let t=0,start=0,frame=0,running=false;
+const clamp=x=>Math.max(0,Math.min(1,x));
+function draw(ms){
+ t=Math.max(0,Math.min(3000,ms));
+ rings.forEach((ring,i)=>{
+  const p=clamp((t-i*210)/2200),ease=1-(1-p)**4;
+  ring.style.transform=`rotate(${i*60-15+(ease-1)*(i===1?-280:280)}deg)`;
+  ring.style.opacity=.32+.68*clamp(p*4);
+ });
+ const f=clamp((t-1350)/1350);
+ $('word').style.opacity=f*f*(3-2*f);
+ seek.value=t;
+ $('time').textContent=(t/1000).toFixed(2)+' / 3.00';
+ seek.setAttribute('aria-valuetext',(t/1000).toFixed(2)+' seconds');
+}
+function tick(now){
+ draw(now-start);
+ if(t===3000)setPlaying(false);
+ else frame=requestAnimationFrame(tick);
+}
+function setPlaying(on){
+ cancelAnimationFrame(frame);
+ running=on;
+ $('play').setAttribute('aria-label',on?'Pause':'Play');
+ $('icon').setAttribute('d',on?'M5 4h5v16H5zM14 4h5v16h-5z':'M6 3L21 12 6 21Z');
+ if(on){
+  if(t===3000)draw(0);
+  start=performance.now()-t;
+  frame=requestAnimationFrame(tick);
+ }
+}
+$('play').onclick=()=>setPlaying(!running);
+$('replay').onclick=()=>{draw(0);setPlaying(true)};
+seek.oninput=()=>{setPlaying(false);draw(+seek.value)};
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
+ if(e.code==='Space'&&!e.target.closest('button')){
+  e.preventDefault();setPlaying(!running);
+ }else if(e.key.toLowerCase()==='r')$('replay').click();
+});
+draw(0);
+</script>
+</body>
+</html>

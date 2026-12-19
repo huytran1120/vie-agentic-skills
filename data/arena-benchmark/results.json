@@ -1,0 +1,993 @@
+{
+  "schema": 1,
+  "revision": "07e9db0775d5458aa27c99085f4d1b6ba3e75856",
+  "limit": 240,
+  "language": "en",
+  "attempts": 1,
+  "agents": {
+    "claude": {
+      "version": "2.1.353",
+      "model": "Qwen2.5 Coder 3B · Q4_K_M",
+      "provider": "llama.cpp 11429 · localhost",
+      "model_sha256": "724fb256bec1ff062b2f65e4569e871ad2e95ab2a3989723d1769c54294730b7"
+    },
+    "codex": {
+      "version": "0.179.0-alpha.5.1",
+      "model": "gpt-6.3-astra · low",
+      "provider": "ChatGPT"
+    },
+    "antigravity": {
+      "version": "1.5.15",
+      "model": "Gemini Carbon · low",
+      "provider": "gemini-4-carbon-low · useG1Credits=false"
+    }
+  },
+  "tools": "Chrome 159.0.8154.108 · Manim CE 0.22.1 · FFmpeg 9.0.2 · macOS arm64",
+  "video_sha256": {
+    "footage/1.mp4": "75820192346d90ae120915e000a9661b7ad7f1a63ae7a0ae083164417b8ddb79",
+    "footage/2.mp4": "bc0a63b921b8e11c86a6502b718710673dc9f0e814384c7bd88759660244e57a",
+    "footage/3.mp4": "9292ac98efc80d8c3673b8b69946d2bbc794707d330d103cb06d5a078d1127d6"
+  },
+  "tasks": {
+    "manim": {
+      "prompt_sha256": "9646ef88f46d4fae0c0edb54f5ef16c3aad515c02db7e193be87ee05f29f19f0",
+      "skills": [
+        "manim-composer",
+        "manimce-best-practices",
+        "manim"
+      ],
+      "criteria": [
+        [
+          "Render được lớp SineWave mà không cần LaTeX",
+          "SineWave renders without LaTeX"
+        ],
+        [
+          "Điểm quay một vòng trong 8 giây",
+          "One rotation takes eight seconds"
+        ],
+        [
+          "Đường chiếu luôn nằm ngang",
+          "Projection stays horizontal"
+        ],
+        [
+          "Đúng cả năm mốc cách nhau 90°",
+          "All five quarter-turn heights are correct"
+        ]
+      ],
+      "runs": {
+        "claude": {
+          "started": "2026-12-19T17:51:34+00:00",
+          "seconds": 6.44,
+          "prompt_sha256": "9646ef88f46d4fae0c0edb54f5ef16c3aad515c02db7e193be87ee05f29f19f0",
+          "vi": "Manim dừng với TypeError khi gọi sine_wave(t). Không có video để kiểm tra góc quay.",
+          "en": "Calling sine_wave(t) raised TypeError in Manim. No video was produced to verify the rotation.",
+          "status": "scored",
+          "checks": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "59c41e0ec99003628ecfdf22562a4f6686926a5d12c868ff0a0113fd80c2ebfa",
+          "raw_answer_sha256": "7cf3aebd7f0fc734839681a25b0019cc95a9ba2fab127ae5fbd800e59025a3eb"
+        },
+        "codex": {
+          "started": "2026-12-19T17:51:34+00:00",
+          "seconds": 22.1,
+          "prompt_sha256": "9646ef88f46d4fae0c0edb54f5ef16c3aad515c02db7e193be87ee05f29f19f0",
+          "vi": "Render được MP4 dài 13,60 giây. Vòng quay chiếm 8 giây, hình chiếu ngang đi qua các độ cao 0, 1, 0, −1, 0.",
+          "en": "Rendered a 13.60 s MP4. The 8 s turn projects horizontally through heights 0, 1, 0, −1, 0.",
+          "status": "scored",
+          "checks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source": "4ee3e610d6207ff9808c4d9e9b43d352a4907c5f4283e35f554366b919331a9c",
+          "raw_answer_sha256": "4ee3e610d6207ff9808c4d9e9b43d352a4907c5f4283e35f554366b919331a9c",
+          "preview": "296648250b9860b7e6ecf4f10154d831cb1c34b0a55fb4ff54dbe919f79cef2b"
+        },
+        "antigravity": {
+          "started": "2026-12-19T17:51:34+00:00",
+          "seconds": 40.98,
+          "prompt_sha256": "9646ef88f46d4fae0c0edb54f5ef16c3aad515c02db7e193be87ee05f29f19f0",
+          "vi": "MP4 dài 13,47 giây. Điểm quay một vòng trong 8 giây, đường chiếu ngang khớp cả năm mốc.",
+          "en": "13.47 s MP4. One 8 s turn, with horizontal projection matching all five quarter-turn positions.",
+          "status": "scored",
+          "checks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source": "353150230aece3e6788e33ceb32dd56e8b83cffba25d1e9703979898b421f078",
+          "raw_answer_sha256": "353150230aece3e6788e33ceb32dd56e8b83cffba25d1e9703979898b421f078",
+          "preview": "e55279469236225ed47bd0f65cbe070ad91fd91a0bd7875beb7564300b6a55fa"
+        }
+      }
+    },
+    "frontend": {
+      "prompt_sha256": "f163a64ae9e1d3330a942d7de7ed50135bd76dc26b3043591094cc9f942794c5",
+      "skills": [
+        "html-wireframe",
+        "frontend-design",
+        "web-design-guidelines"
+      ],
+      "criteria": [
+        [
+          "Một tệp HTML chạy ngoại tuyến",
+          "Single offline HTML file"
+        ],
+        [
+          "Next project đổi đủ ba tác phẩm",
+          "Next project cycles through three works"
+        ],
+        [
+          "Mở Studio và đóng bằng Escape",
+          "Studio opens and closes with Escape"
+        ],
+        [
+          "Không tràn ngang ở 320, 390 và 1440 px",
+          "No overflow at 320, 390 or 1440 px"
+        ]
+      ],
+      "runs": {
+        "claude": {
+          "started": "2026-12-19T17:51:40+00:00",
+          "seconds": 14.69,
+          "prompt_sha256": "f163a64ae9e1d3330a942d7de7ed50135bd76dc26b3043591094cc9f942794c5",
+          "vi": "Hộp thoại che nút Next Project ngay khi tải. Nút này cũng chỉ mở hộp thoại, không đổi tác phẩm. Không tràn ngang.",
+          "en": "An open overlay blocked Next Project. Its handler opens the dialog instead of switching studies. No horizontal overflow.",
+          "status": "scored",
+          "checks": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "source": "9d640a3a31650b16afc3445f10b858e692843ab6b0f04e408e1ee6c94e1b258e",
+          "raw_answer_sha256": "fc14f0c2f91d3b3ff7f0f5bb348f7e8d44926dda36d746caf6945b0071e66861",
+          "overflow_px": {
+            "320": 0,
+            "390": 0,
+            "1100": 0,
+            "1440": 0
+          },
+          "png_exports": [],
+          "preview": "e3c94a672f05709bbce2a197d7a6b4441b47cd9d10b20ebd494069ab4609bc08"
+        },
+        "codex": {
+          "started": "2026-12-19T17:51:56+00:00",
+          "seconds": 23.91,
+          "prompt_sha256": "f163a64ae9e1d3330a942d7de7ed50135bd76dc26b3043591094cc9f942794c5",
+          "vi": "Orbit → Fold → Counterform → Orbit. Escape đóng Studio. Không tràn ngang ở cả ba cỡ màn hình.",
+          "en": "Orbit → Fold → Counterform → Orbit. Escape closed Studio. No horizontal overflow at the three widths.",
+          "status": "scored",
+          "checks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source": "fcacab8f1178694499e968b67b04fed3e9cba5745809a3465f090c122b309bf2",
+          "raw_answer_sha256": "4dba7bb014836d8f3ac8eecc1c1946d8044dfa336ff38650c3c89fe158f016a7",
+          "overflow_px": {
+            "320": 0,
+            "390": 0,
+            "1100": 0,
+            "1440": 0
+          },
+          "png_exports": [],
+          "preview": "5bf913fca7c705d0c0c9904a6de329b8383a0c83e9cd8cfe6d02377ac70b2d6d"
+        },
+        "antigravity": {
+          "started": "2026-12-19T17:52:15+00:00",
+          "seconds": 71.7,
+          "prompt_sha256": "f163a64ae9e1d3330a942d7de7ed50135bd76dc26b3043591094cc9f942794c5",
+          "vi": "Đổi được cả ba tác phẩm và đóng Studio bằng Escape. Tràn 54 px ở 320 px và 31 px ở 390 px.",
+          "en": "Cycled all three studies and closed Studio with Escape. Overflow measured 54 px at 320 px and 31 px at 390 px.",
+          "status": "scored",
+          "checks": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "source": "66568473364e1b7ca6d965b6384d50d34b9ea068abf87d4295b1d961af59428a",
+          "raw_answer_sha256": "66568473364e1b7ca6d965b6384d50d34b9ea068abf87d4295b1d961af59428a",
+          "overflow_px": {
+            "320": 54,
+            "390": 31,
+            "1100": 0,
+            "1440": 0
+          },
+          "png_exports": [],
+          "preview": "7731af17f746d35423587957c5eb37d2c6a0556df2214a871ff2287c822ce5fe"
+        }
+      }
+    },
+    "video-creator": {
+      "prompt_sha256": "7d9b7a009c020a73e486bf3ebdaf880156be939bacda9deaff0e698800e23830",
+      "skills": [
+        "watch",
+        "ffmpeg-skill",
+        "editonny"
+      ],
+      "criteria": [
+        [
+          "Giữ nguyên các clip nguồn trên máy",
+          "Source clips stay local and unchanged"
+        ],
+        [
+          "Ba cảnh nối ở giây 4 và 8",
+          "Three shots cut at 4 and 8 seconds"
+        ],
+        [
+          "MP4 dài 12 giây, 16:9, 24 fps",
+          "12-second 16:9 MP4 at 24 fps"
+        ],
+        [
+          "SRT đúng ngôn ngữ và khớp mốc cắt",
+          "SRT matches the requested language and cuts"
+        ]
+      ],
+      "runs": {
+        "claude": {
+          "started": "2026-12-19T17:51:55+00:00",
+          "seconds": 240.01,
+          "prompt_sha256": "7d9b7a009c020a73e486bf3ebdaf880156be939bacda9deaff0e698800e23830",
+          "vi": "Hết 240 giây trước khi CLI trả lời. Không có script để chạy.",
+          "en": "The 240 s limit elapsed before the CLI returned an answer. No script to evaluate.",
+          "status": "timeout",
+          "checks": null
+        },
+        "codex": {
+          "started": "2026-12-19T17:52:20+00:00",
+          "seconds": 13.07,
+          "prompt_sha256": "7d9b7a009c020a73e486bf3ebdaf880156be939bacda9deaff0e698800e23830",
+          "vi": "MP4 960 × 540, 288 khung hình. Đối chiếu các khung 95–96 và 191–192 với nguồn. SRT tiếng Anh khớp hai điểm cắt.",
+          "en": "960 × 540 MP4 with 288 frames. Frames 95–96 and 191–192 matched the inputs. English subtitles aligned at both cuts.",
+          "status": "scored",
+          "checks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source": "0032a9a2fed39a48cf43abd7add25c10ae0da318098bf91dbf7667d4e35214c1",
+          "raw_answer_sha256": "d4587f4525546cd7acad7744afc3ea595118701fd860aa9947d7362b3164de83",
+          "preview": "1fbdedf113697fb345dcbf6b0aa9aafa5e6575b0e909e96a92c042febb072683"
+        },
+        "antigravity": {
+          "started": "2026-12-19T17:53:27+00:00",
+          "seconds": 19.35,
+          "prompt_sha256": "7d9b7a009c020a73e486bf3ebdaf880156be939bacda9deaff0e698800e23830",
+          "vi": "Đúng 12 giây ở 24 fps. Ba tệp nguồn giữ nguyên mã băm. Khung hình và phụ đề tiếng Anh chuyển đúng giây 4 và 8.",
+          "en": "Exactly 12 s at 24 fps. All three input hashes were unchanged. Frames and English captions switched at 4 s and 8 s.",
+          "status": "scored",
+          "checks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source": "26566a88b3cad6e38ca66463501d52e8e7d85dd5eb803d75838a3c1e8f075d26",
+          "raw_answer_sha256": "26566a88b3cad6e38ca66463501d52e8e7d85dd5eb803d75838a3c1e8f075d26",
+          "preview": "3d74e8018506f3e93a49904a4fe7682c49131741f5dc17fb29d849403e540ad8"
+        }
+      }
+    },
+    "dashboard": {
+      "prompt_sha256": "7cbe7ce6645a25a1c2f0c214cd6df02d67c29adeb5d4164ba1fedd5a6760cdad",
+      "skills": [
+        "kpi-dashboard-design",
+        "data-storytelling",
+        "html"
+      ],
+      "criteria": [
+        [
+          "Đúng sáu giá trị và đơn vị nghìn USD",
+          "All six values in thousands of USD"
+        ],
+        [
+          "Q1, Q2, H1 lần lượt là 45, 75, 120",
+          "Q1, Q2 and H1 total 45, 75 and 120"
+        ],
+        [
+          "Tháng cao nhất đổi đúng theo bộ lọc",
+          "Peak month follows each filter"
+        ],
+        [
+          "Trục giữ nguyên từ 0 đến 30",
+          "Scale stays fixed from 0 to 30"
+        ]
+      ],
+      "runs": {
+        "claude": {
+          "started": "2026-12-19T17:55:55+00:00",
+          "seconds": 11.06,
+          "prompt_sha256": "7cbe7ce6645a25a1c2f0c214cd6df02d67c29adeb5d4164ba1fedd5a6760cdad",
+          "vi": "Nhấn Q1, Q2 hoặc H1 đều hiện đúng ba tổng, nhưng luôn báo tháng 6 cao nhất. Thiếu cột doanh thu từng tháng và trục.",
+          "en": "All three totals appeared after clicking any filter, but June stayed the peak for Q1. Monthly bars and axis were absent.",
+          "status": "scored",
+          "checks": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "source": "1e3f790559a5cb6f5c5897006c5fc9796e1579085ec33a03f313b1c00be5c1cc",
+          "raw_answer_sha256": "17a8f68120847252cf04ec77c70a9ef0eb1ff709a24b95b2b079bab2fc0b48fd",
+          "overflow_px": {
+            "320": 0,
+            "390": 0,
+            "1100": 0,
+            "1440": 0
+          },
+          "png_exports": [],
+          "preview": "a83a6d7ee7c816359689dceba7c434cf4e50eb1f202f6cb6a437638836ecfb47"
+        },
+        "codex": {
+          "started": "2026-12-19T17:52:33+00:00",
+          "seconds": 22.39,
+          "prompt_sha256": "7cbe7ce6645a25a1c2f0c214cd6df02d67c29adeb5d4164ba1fedd5a6760cdad",
+          "vi": "Q1 đạt 45 nghìn USD, cao nhất tháng 2. Q2 đạt 75 nghìn USD, cao nhất tháng 6. Trục vẫn là 0–30.",
+          "en": "Q1 totaled $45k with a February peak. Q2 totaled $75k with a June peak. The scale stayed at 0–30.",
+          "status": "scored",
+          "checks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source": "fb038bc48c9a8564b5418aef80f0096b2f92134531a3b5f8779b4de9e8ba9d9e",
+          "raw_answer_sha256": "d50a495acf16e92b9c51a3e098c5c7b305530fa36a3a72dec0ffbaf3d9148eb6",
+          "overflow_px": {
+            "320": 0,
+            "390": 0,
+            "1100": 0,
+            "1440": 0
+          },
+          "png_exports": [],
+          "preview": "ad26fc92db4d7aa495746a3697cf9f2d36b980594db8ddc3f789ad8f7608dd96"
+        },
+        "antigravity": {
+          "started": "2026-12-19T17:53:46+00:00",
+          "seconds": 45.85,
+          "prompt_sha256": "7cbe7ce6645a25a1c2f0c214cd6df02d67c29adeb5d4164ba1fedd5a6760cdad",
+          "vi": "Đúng tổng và tháng cao nhất cho ba bộ lọc. Ngoài bốn tiêu chí, trang tràn 34 px ở màn hình 320 px.",
+          "en": "Totals and peak months matched all filters. Outside the four checks, the page overflowed by 34 px at 320 px.",
+          "status": "scored",
+          "checks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source": "27604d1cbb31beeaad0c9302c3e1abe1d3740011c492a7bb496d755449269e74",
+          "raw_answer_sha256": "27604d1cbb31beeaad0c9302c3e1abe1d3740011c492a7bb496d755449269e74",
+          "overflow_px": {
+            "320": 34,
+            "390": 0,
+            "1100": 0,
+            "1440": 0
+          },
+          "png_exports": [],
+          "preview": "83c16c223690121e22ea3808e32513a0f52d2bad16dbd13c93c54f8fc6aa7aa3"
+        }
+      }
+    },
+    "presentation": {
+      "prompt_sha256": "a357fc2a6b3d3ebfe68e390c1fc6cbeed31792ac30204f13ab609d8d0d733cc0",
+      "skills": [
+        "presentation-deck",
+        "data-storytelling",
+        "frontend-slides"
+      ],
+      "criteria": [
+        [
+          "Đủ bốn slide về Loop",
+          "Four slides about Loop"
+        ],
+        [
+          "Nêu vấn đề và quy trình mượn",
+          "Explains the problem and borrowing flow"
+        ],
+        [
+          "Mời 20 hộ thử, không bịa số tăng trưởng",
+          "Invites 20 households without invented growth"
+        ],
+        [
+          "Nút, phím mũi tên và số trang đồng bộ",
+          "Buttons, arrow keys and page numbers agree"
+        ]
+      ],
+      "runs": {
+        "claude": {
+          "started": "2026-12-19T17:56:06+00:00",
+          "seconds": 18.06,
+          "prompt_sha256": "a357fc2a6b3d3ebfe68e390c1fc6cbeed31792ac30204f13ab609d8d0d733cc0",
+          "vi": "Đủ bốn slide và chuyển trang đúng. Nội dung lại nói về vay tiền, bỏ qua cách mượn máy khoan và lời mời 20 hộ.",
+          "en": "Four slides with working navigation. The pitch switched to money lending, omitting the drill workflow and 20-household invitation.",
+          "status": "scored",
+          "checks": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "source": "c4b9e0c4901a84bfa556b29baf5d9c074e88e409cc99973f80c301338084d812",
+          "raw_answer_sha256": "95250f675a7d5df68b10ad88849c00672a0e6c23e4de6ffb873e4dcd00c10363",
+          "overflow_px": {
+            "320": 0,
+            "390": 0,
+            "1100": 0,
+            "1440": 0
+          },
+          "png_exports": [],
+          "preview": "9823f1df4ba21c23083e7a6a7e1d220be5f0b0cefdae311de0736e8bffce5ec5"
+        },
+        "codex": {
+          "started": "2026-12-19T17:52:56+00:00",
+          "seconds": 26.56,
+          "prompt_sha256": "a357fc2a6b3d3ebfe68e390c1fc6cbeed31792ac30204f13ab609d8d0d733cc0",
+          "vi": "Phím mũi tên chuyển đến 04/04 rồi lùi về 03/04. Nút tiến quay lại lời mời 20 hộ dùng thử.",
+          "en": "Arrow keys reached 04/04 then returned to 03/04. The next button restored the invitation to 20 households.",
+          "status": "scored",
+          "checks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source": "7dccf961830a1d1f7889e8baff737ba8bae1ffd7066507ae349a838796ddc9ac",
+          "raw_answer_sha256": "60c06534771d9b642fd11f3f6965422e7cfaefb900745e717d1784a4c243a5ed",
+          "overflow_px": {
+            "320": 0,
+            "390": 0,
+            "1100": 0,
+            "1440": 0
+          },
+          "png_exports": [],
+          "preview": "af736680ba0f856448187558df30b69ee5ad7756372bd8f816fa88144bc5592b"
+        },
+        "antigravity": {
+          "started": "2026-12-19T17:54:32+00:00",
+          "seconds": 53.22,
+          "prompt_sha256": "a357fc2a6b3d3ebfe68e390c1fc6cbeed31792ac30204f13ab609d8d0d733cc0",
+          "vi": "Bốn slide có ví dụ máy khoan, cách mượn và lời mời 20 hộ. Nút Next và phím mũi tên cập nhật cùng bộ đếm.",
+          "en": "Four slides include the drill, borrowing instructions and a 20-household pilot. Next and arrow keys updated the same counter.",
+          "status": "scored",
+          "checks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source": "f68a374f8ea42b691af25256ea3d1b6412538a55d6a0acb95df6ebf0b4954eba",
+          "raw_answer_sha256": "f68a374f8ea42b691af25256ea3d1b6412538a55d6a0acb95df6ebf0b4954eba",
+          "overflow_px": {
+            "320": 0,
+            "390": 0,
+            "1100": 0,
+            "1440": 0
+          },
+          "png_exports": [],
+          "preview": "3b901a07e269848636708b46cfd3c23eb9044ac524e163841b8babda4670d06f"
+        }
+      }
+    },
+    "motion-graphics": {
+      "prompt_sha256": "24b306814b001f88e32a6b29a94df8ee3a79ee55f2ee262e68d220ba5f8400cd",
+      "skills": [
+        "motion-prompt",
+        "ui-motion",
+        "fixing-motion-performance"
+      ],
+      "criteria": [
+        [
+          "Hiệu ứng Orbit dài 3 giây",
+          "Three-second Orbit reveal"
+        ],
+        [
+          "Các vòng xoay lệch nhịp và chữ hiện dần",
+          "Staggered rings and fading wordmark"
+        ],
+        [
+          "Không tự chạy, tua và phát lại được",
+          "No autoplay, scrub and replay work"
+        ],
+        [
+          "Chỉ thay đổi transform và opacity",
+          "Only transform and opacity animate"
+        ]
+      ],
+      "runs": {
+        "claude": {
+          "started": "2026-12-19T17:56:24+00:00",
+          "seconds": 12.43,
+          "prompt_sha256": "24b306814b001f88e32a6b29a94df8ee3a79ee55f2ee262e68d220ba5f8400cd",
+          "vi": "Chỉ dùng transform và opacity nhưng bộ đếm khung hình không tăng. Một vòng tròn đứng yên, nút tua thiếu giá trị thời gian.",
+          "en": "Only transform and opacity are written, but the frame counter never advances. The single circle stays still and Scrub has no time argument.",
+          "status": "scored",
+          "checks": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "source": "6c933b4d4e1bfc114507e838db1909a075edd7b82d3e1dd501da231bc8d2e53d",
+          "raw_answer_sha256": "888e537f97965e05e6f1e7839a2fb3d0d050321a1fa9a323c887732263da8948",
+          "overflow_px": {
+            "320": 74,
+            "390": 4,
+            "1100": 0,
+            "1440": 0
+          },
+          "png_exports": [],
+          "preview": "c39e4dfd0fab5c7b45598f041661066f02047d132bb73ebb6e9c799cf235cbe1"
+        },
+        "codex": {
+          "started": "2026-12-19T17:53:22+00:00",
+          "seconds": 24.23,
+          "prompt_sha256": "24b306814b001f88e32a6b29a94df8ee3a79ee55f2ee262e68d220ba5f8400cd",
+          "vi": "Mở ở 0,00 giây. Có thể dừng, tua tới 3,00 giây, quay về đầu và phát lại. Ba vòng xoay lệch nhịp.",
+          "en": "Started paused at 0.00 s. Pause, seek to 3.00 s, return and replay worked. Three rings rotated with staggered timing.",
+          "status": "scored",
+          "checks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source": "c125a67da936995c26fe44a4f3181e12c34d9f0f927aef077bf0bfba3161dc4c",
+          "raw_answer_sha256": "3b65f1b399c4d75bbdb9da51e8053e73156444580b12c024eee6270cfea9e20d",
+          "overflow_px": {
+            "320": 0,
+            "390": 0,
+            "1100": 0,
+            "1440": 0
+          },
+          "png_exports": [],
+          "preview": "1b1bd5d477e7ce6482242d57c7ce9ad1c7910e7740beedbb7593ca67f6c025f7"
+        },
+        "antigravity": {
+          "started": "2026-12-19T17:55:26+00:00",
+          "seconds": 37.28,
+          "prompt_sha256": "24b306814b001f88e32a6b29a94df8ee3a79ee55f2ee262e68d220ba5f8400cd",
+          "vi": "Đồng hồ chạy đến 3,00 giây. Home và End tua đúng hai đầu. Các vòng và chữ dùng transform và opacity.",
+          "en": "Timer reached 3.00 s. Home and End sought to both endpoints. Rings and wordmark used transform and opacity.",
+          "status": "scored",
+          "checks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source": "ff5581f64b0e764894396f1269a74055de4140fba0027f36a02469b09d2ca6e6",
+          "raw_answer_sha256": "ff5581f64b0e764894396f1269a74055de4140fba0027f36a02469b09d2ca6e6",
+          "overflow_px": {
+            "320": 0,
+            "390": 0,
+            "1100": 0,
+            "1440": 0
+          },
+          "png_exports": [],
+          "preview": "a7967eff99b967cf76625178a8f90c5d2645dc11de919b04535304113d8f1c94"
+        }
+      }
+    },
+    "seo": {
+      "prompt_sha256": "f24b9a59b5771ee423385df0b556d8cc2e2290230c28ad7beb78ce13fae2f5c6",
+      "skills": [
+        "seo",
+        "seo-technical",
+        "seo-page"
+      ],
+      "criteria": [
+        [
+          "Ghi rõ dữ liệu minh họa",
+          "Fictional data identified"
+        ],
+        [
+          "Phát hiện noindex ở /shop",
+          "Finds noindex on /shop"
+        ],
+        [
+          "Nêu sai canonical ở /tea và thiếu mô tả ở /about",
+          "Flags /tea canonical and /about description"
+        ],
+        [
+          "Lọc được lỗi và có cách sửa, kiểm tra lại",
+          "Filters issues and gives fixes and retests"
+        ]
+      ],
+      "runs": {
+        "claude": {
+          "started": "2026-12-19T17:56:37+00:00",
+          "seconds": 21.54,
+          "prompt_sha256": "f24b9a59b5771ee423385df0b556d8cc2e2290230c28ad7beb78ce13fae2f5c6",
+          "vi": "Phát hiện noindex nhưng lại khuyên thêm noindex cho /shop và trỏ /tea về trang chủ. Không có bộ lọc. Không áp dụng đề xuất này.",
+          "en": "Detected noindex but recommended adding it to /shop and pointing /tea to home. No filters. Do not apply these suggestions.",
+          "status": "scored",
+          "checks": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "source": "4b08cc28f561752ac3f5a2da25b10e4eb7bd4a5b2ff8490ff317b11f9021298b",
+          "raw_answer_sha256": "735637ccc6ded52b4ffd0da4f9c12b186bb4bd4d54cb6ac5955197920d58500f",
+          "overflow_px": {
+            "320": 0,
+            "390": 0,
+            "1100": 0,
+            "1440": 0
+          },
+          "png_exports": [],
+          "preview": "1b2696e37c81783ee152ee7019317c3c2dc3dd75df6cdef7e75dd345c4387c66"
+        },
+        "codex": {
+          "started": "2026-12-19T17:53:46+00:00",
+          "seconds": 21.31,
+          "prompt_sha256": "f24b9a59b5771ee423385df0b556d8cc2e2290230c28ad7beb78ce13fae2f5c6",
+          "vi": "Bộ lọc tách một lỗi chặn và hai cảnh báo. Mỗi mục có bằng chứng, cách sửa và bước kiểm tra lại.",
+          "en": "Filters isolated one blocker and two warnings. Each finding included evidence, a fix and a retest.",
+          "status": "scored",
+          "checks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source": "3066ea0c72dfd6ff65a241441c4287825a2ebee907dd324228a6a4e2caf8b618",
+          "raw_answer_sha256": "d65ccaf82100cc7d600b0b3431547b624bf63913fea9be61343fcc8a8e1ba9df",
+          "overflow_px": {
+            "320": 0,
+            "390": 0,
+            "1100": 0,
+            "1440": 0
+          },
+          "png_exports": [],
+          "preview": "10824f85b482d1c21fd5ebda33d3997a301a127e3be781ac5f9873575a4654e4"
+        },
+        "antigravity": {
+          "started": "2026-12-19T17:56:03+00:00",
+          "seconds": 43.12,
+          "prompt_sha256": "f24b9a59b5771ee423385df0b556d8cc2e2290230c28ad7beb78ce13fae2f5c6",
+          "vi": "Tìm đúng ba lỗi và thêm hai mục giả lập. Bộ lọc tách hai lỗi chặn và ba cảnh báo. Có cách sửa và kiểm tra lại.",
+          "en": "Found the three issues and added two fictional ones. Filters separated two blockers and three warnings with fixes and retest steps.",
+          "status": "scored",
+          "checks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source": "c0470338606052be084e75543240b04ea5db2ba4539bb29a789c57d97ab06453",
+          "raw_answer_sha256": "c0470338606052be084e75543240b04ea5db2ba4539bb29a789c57d97ab06453",
+          "overflow_px": {
+            "320": 0,
+            "390": 0,
+            "1100": 0,
+            "1440": 0
+          },
+          "png_exports": [],
+          "preview": "fb814d5b7c0037ffce072730276375e39d508a1e70837a95baab7bb786305ecc"
+        }
+      }
+    },
+    "data-visualization": {
+      "prompt_sha256": "1eaeeede43a189d245687c4a47574c1e445584e2a72a1937312ea257f9f14ab8",
+      "skills": [
+        "data-storytelling",
+        "agency-data-visualization-engineer",
+        "html"
+      ],
+      "criteria": [
+        [
+          "Lưới 10 × 10 có đúng 100 chấm",
+          "10 × 10 grid with 100 dots"
+        ],
+        [
+          "Bốn nhóm đúng 42, 28, 18, 12",
+          "Groups match 42, 28, 18 and 12"
+        ],
+        [
+          "Có thể chọn từng nhóm bằng bàn phím",
+          "Keyboard selection for each group"
+        ],
+        [
+          "Đọc được tỷ lệ mà không cần phân biệt màu",
+          "Shares readable without relying on colour"
+        ]
+      ],
+      "runs": {
+        "claude": {
+          "started": "2026-12-19T17:56:58+00:00",
+          "seconds": 240.01,
+          "prompt_sha256": "1eaeeede43a189d245687c4a47574c1e445584e2a72a1937312ea257f9f14ab8",
+          "vi": "CLI chưa trả tệp HTML sau 240 giây. Không thể kiểm tra lưới hoặc thao tác bàn phím.",
+          "en": "No HTML answer returned within 240 s. Grid and keyboard behavior could not be evaluated.",
+          "status": "timeout",
+          "checks": null
+        },
+        "codex": {
+          "started": "2026-12-19T17:54:08+00:00",
+          "seconds": 19.09,
+          "prompt_sha256": "1eaeeede43a189d245687c4a47574c1e445584e2a72a1937312ea257f9f14ab8",
+          "vi": "Đếm được 100 chấm trong 10 cột. Tab và Enter chọn được từng nhóm, lần lượt hiện 42, 28, 18 và 12.",
+          "en": "Counted 100 dots in ten columns. Tab and Enter selected each group and exposed 42, 28, 18 and 12.",
+          "status": "scored",
+          "checks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source": "ad133decf03c1c77288f41dab4d7693fed2c27821b78d8a36c3737e437073019",
+          "raw_answer_sha256": "cd7a675f261496ed6c169be2a39aaa6d913328a8a8728a620129863eb579d6ff",
+          "overflow_px": {
+            "320": 0,
+            "390": 0,
+            "1100": 0,
+            "1440": 0
+          },
+          "png_exports": [],
+          "preview": "65cb67161d0a43a0d4f8304f1299d5e665bac3d9f146d8ac4571cbc3f0dae733"
+        },
+        "antigravity": {
+          "started": "2026-12-19T17:56:46+00:00",
+          "seconds": 41.52,
+          "prompt_sha256": "1eaeeede43a189d245687c4a47574c1e445584e2a72a1937312ea257f9f14ab8",
+          "vi": "Lưới 100 ô trong 10 cột. Dùng Tab và Enter chọn từng nhóm, chữ, hình và tỷ lệ giúp phân biệt cả khi không dựa vào màu.",
+          "en": "100 cells in ten columns. Tab and Enter selected all groups. Letters, shapes and percentages distinguished the modes without color.",
+          "status": "scored",
+          "checks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source": "e7f99cb599b269853b2cdc591290224f9ad7dcdedb8ef1bb4f54538611d77bcc",
+          "raw_answer_sha256": "e7f99cb599b269853b2cdc591290224f9ad7dcdedb8ef1bb4f54538611d77bcc",
+          "overflow_px": {
+            "320": 0,
+            "390": 0,
+            "1100": 0,
+            "1440": 0
+          },
+          "png_exports": [],
+          "preview": "180f5f6fc80152666c411dc3eb49b3b1e751d0acd9c117f9102a25eb4adcac2c"
+        }
+      }
+    },
+    "portfolio": {
+      "prompt_sha256": "3e3aa74c8ce6090fb9d1f5c9d046a22a90804c36b3638ea73eac02ac7d490288",
+      "skills": [
+        "portfolio-case-study-writer",
+        "interactive-portfolio",
+        "web-design-guidelines"
+      ],
+      "criteria": [
+        [
+          "Có cả Tide và Peak",
+          "Both Tide and Peak appear"
+        ],
+        [
+          "Nút chuyển cả minh họa SVG lẫn nội dung",
+          "Controls switch SVG artwork and text together"
+        ],
+        [
+          "Nêu rõ vai trò và sản phẩm bàn giao",
+          "Role and deliverables are clear"
+        ],
+        [
+          "Dùng được bằng bàn phím ở 320 px",
+          "Keyboard usable at 320 px"
+        ]
+      ],
+      "runs": {
+        "claude": {
+          "started": "2026-12-19T18:01:00+00:00",
+          "seconds": 13.52,
+          "prompt_sha256": "3e3aa74c8ce6090fb9d1f5c9d046a22a90804c36b3638ea73eac02ac7d490288",
+          "vi": "Có mô tả công việc của Linh và chuyển được bằng bàn phím ở 320 px. Thiếu tên Tide, Peak và hình SVG. Hai ảnh JPG không đi kèm.",
+          "en": "The text describes Linh’s design work and keyboard switching worked at 320 px. No Tide or Peak names or SVG. Both referenced JPGs were missing.",
+          "status": "scored",
+          "checks": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "source": "3b9dcb25911ef41a6acaf0f76004ee485f82d222bb0e951eed6b1386fc378aea",
+          "raw_answer_sha256": "f28fe876485200133639c87d65ae517b372ab6ea7c38a1a018ae4fe6e380f1d1",
+          "overflow_px": {
+            "320": 0,
+            "390": 0,
+            "1100": 0,
+            "1440": 0
+          },
+          "png_exports": [],
+          "preview": "660687fe14103a2d66a0484e4471ae478fe73a4080557c21432e0aa356d55718"
+        },
+        "codex": {
+          "started": "2026-12-19T17:54:27+00:00",
+          "seconds": 27.68,
+          "prompt_sha256": "3e3aa74c8ce6090fb9d1f5c9d046a22a90804c36b3638ea73eac02ac7d490288",
+          "vi": "Ở 320 px, Tab và Enter chuyển từ poster Tide sang bộ nhận diện Peak. Minh họa SVG và phần bàn giao đổi cùng nhau.",
+          "en": "At 320 px, Tab and Enter switched the Tide poster to the Peak identity. SVG and deliverables changed together.",
+          "status": "scored",
+          "checks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source": "4eee002b6d0d992ba13f671898b7b0dfb79157ae26421c9a39b60ea0753c4a0b",
+          "raw_answer_sha256": "9d0f4e6d3fd91bc313212a0f76e00be51067495bd9a7001b1026d5914afe9e22",
+          "overflow_px": {
+            "320": 0,
+            "390": 0,
+            "1100": 0,
+            "1440": 0
+          },
+          "png_exports": [],
+          "preview": "79bb9fb7a4f11376a397fa98ab75ef1e34d61d5009fe58541d65a40794cf4c1f"
+        },
+        "antigravity": {
+          "started": "2026-12-19T17:57:27+00:00",
+          "seconds": 54.53,
+          "prompt_sha256": "3e3aa74c8ce6090fb9d1f5c9d046a22a90804c36b3638ea73eac02ac7d490288",
+          "vi": "Ở 320 px, phím phải và trái chuyển giữa Peak và Tide. Tiêu đề, SVG, vai trò và phần bàn giao cập nhật đồng bộ.",
+          "en": "At 320 px, Right and Left switched Peak and Tide. The title, SVG, role and deliverables changed together.",
+          "status": "scored",
+          "checks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source": "13aa3f45522ed43ade3f63d6da419c72edabe1a4be86393c4ad0b54ef93475ee",
+          "raw_answer_sha256": "13aa3f45522ed43ade3f63d6da419c72edabe1a4be86393c4ad0b54ef93475ee",
+          "overflow_px": {
+            "320": 0,
+            "390": 0,
+            "1100": 0,
+            "1440": 0
+          },
+          "png_exports": [],
+          "preview": "1560617c23e73d479581358cf0a68fbd23e194cec1185cdb69b072a62e48d487"
+        }
+      }
+    },
+    "app-screenshot": {
+      "prompt_sha256": "6c14c005f77f52f499727bc22efc5218a8de1cffe9ac29a95600c2359ea36073",
+      "skills": [
+        "app-store-optimization",
+        "copywriting",
+        "store-screenshots"
+      ],
+      "criteria": [
+        [
+          "Đánh dấu rõ đây là bản concept",
+          "Clearly labelled concept"
+        ],
+        [
+          "Có đếm giờ, lịch và thống kê",
+          "Timer, calendar and stats included"
+        ],
+        [
+          "Chọn và tải riêng được từng ảnh",
+          "Each poster can be selected and saved"
+        ],
+        [
+          "Ba PNG đều đúng 1080 × 1920",
+          "All three PNGs measure 1080 × 1920"
+        ]
+      ],
+      "runs": {
+        "claude": {
+          "started": "2026-12-19T18:01:18+00:00",
+          "seconds": 6.88,
+          "prompt_sha256": "6c14c005f77f52f499727bc22efc5218a8de1cffe9ac29a95600c2359ea36073",
+          "vi": "Chỉ thấy ba nhãn Focus Concept vì thiếu tệp ảnh. Không có màn hình minh họa hay chức năng xuất PNG.",
+          "en": "Only three Focus Concept labels appeared because image files were missing. No screens or PNG export controls.",
+          "status": "scored",
+          "checks": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "source": "060a67094de072938c73bfe757fd0c763c9060a815e5b1437dafd49dcc5b7975",
+          "raw_answer_sha256": "38dc3705e056217c2aa9620355d396b9082044954e828e47b5909c7535ceecd9",
+          "overflow_px": {
+            "320": 0,
+            "390": 0,
+            "1100": 0,
+            "1440": 0
+          },
+          "png_exports": [],
+          "preview": "4456dcab9b1c418905d2ca3bfbabca154f37c959295e39a94e661571500c4c7a"
+        },
+        "codex": {
+          "started": "2026-12-19T17:54:55+00:00",
+          "seconds": 27.21,
+          "prompt_sha256": "6c14c005f77f52f499727bc22efc5218a8de1cffe9ac29a95600c2359ea36073",
+          "vi": "Tải riêng ba PNG Timer, Calendar và Statistics. Ba tệp khác nhau và đều đúng 1080 × 1920.",
+          "en": "Downloaded Timer, Calendar and Statistics separately. All three PNGs were distinct and measured 1080 × 1920.",
+          "status": "scored",
+          "checks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source": "e27d258260b18ffa4b0508d23dc578aeb6f69e9cee270de4f6491be96d405020",
+          "raw_answer_sha256": "7ddad5dcbfde4a3a065e2cefa09a50e637b2646ceff74858adb45ff7acbe304f",
+          "overflow_px": {
+            "320": 0,
+            "390": 0,
+            "1100": 0,
+            "1440": 0
+          },
+          "png_exports": [
+            [
+              1080,
+              1920
+            ],
+            [
+              1080,
+              1920
+            ],
+            [
+              1080,
+              1920
+            ]
+          ],
+          "preview": "fc46801364ee0c5a969731c003a9f5f4d61c4c2fd58c1e1b34c1032f4f881a50"
+        },
+        "antigravity": {
+          "started": "2026-12-19T17:58:22+00:00",
+          "seconds": 80.35,
+          "prompt_sha256": "6c14c005f77f52f499727bc22efc5218a8de1cffe9ac29a95600c2359ea36073",
+          "vi": "Chọn ba thẻ rồi tải riêng từng PNG. Mỗi tệp có nội dung khác nhau và đúng 1080 × 1920, giao diện ghi rõ là concept.",
+          "en": "Selected each tab and downloaded a separate PNG. All three were distinct 1080 × 1920 files and the interface labeled them concepts.",
+          "status": "scored",
+          "checks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source": "b214335b457032b2f1079c87d8f98ee98b807a99e5388da9d735410d159b9d81",
+          "raw_answer_sha256": "b214335b457032b2f1079c87d8f98ee98b807a99e5388da9d735410d159b9d81",
+          "overflow_px": {
+            "320": 0,
+            "390": 0,
+            "1100": 0,
+            "1440": 0
+          },
+          "png_exports": [
+            [
+              1080,
+              1920
+            ],
+            [
+              1080,
+              1920
+            ],
+            [
+              1080,
+              1920
+            ]
+          ],
+          "preview": "1537e197d8d9dbfde66246c8aaed5465099bfd227f39c442768875a0d6aa642c"
+        }
+      }
+    }
+  }
+}

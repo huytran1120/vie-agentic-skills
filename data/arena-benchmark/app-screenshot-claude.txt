@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App-Screenshot.html</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+        }
+        .concept {
+            width: 1080px;
+            height: 1920px;
+            background-color: #fff;
+            margin: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .concept img {
+            max-width: 100%;
+            max-height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="concept">
+        <img src="concept1.png" alt="Focus Concept 1">
+    </div>
+    <div class="concept">
+        <img src="concept2.png" alt="Focus Concept 2">
+    </div>
+    <div class="concept">
+        <img src="concept3.png" alt="Focus Concept 3">
+    </div>
+    <script>
+        // Test keyboard controls
+        document.addEventListener('keydown', function(event) {
+            console.log('Key pressed:', event.key);
+        });
+
+        // Test 320px viewport
+        window.addEventListener('resize', function() {
+            if (window.innerWidth < 320) {
+                console.log('Viewport resized to 320px');
+            }
+        });
+    </script>
+</body>
+</html>

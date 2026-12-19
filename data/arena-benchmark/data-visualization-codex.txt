@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How we travel · 100 trips</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f3eb;color:#182e30;font:16px system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:clamp(18px,5vw,64px)}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid;padding-bottom:15px;font: bold 12px monospace;letter-spacing:1.5px}
+h1{font-size:clamp(40px,7vw,76px);letter-spacing:-.065em;line-height:1;margin:34px 0 14px}
+p{line-height:1.5;margin:0;color:#485b59}
+section{display:grid;grid-template-columns:1.15fr 1fr;gap:8%;align-items:center;margin:40px 0}
+#grid{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(4px,1vw,9px)}
+i{display:block;aspect-ratio:1;border-radius:50%;background:var(--c);position:relative}
+.bus:after,.walk:after,.car:after{content:"";position:absolute;background:white;inset:36%;border-radius:50%}
+.walk:after{inset:45% 24%;border-radius:2px}
+.car:after{inset:30%;border-radius:0;transform:rotate(45deg)}
+.dim{opacity:.15}
+nav{display:grid;gap:8px}
+button{font:inherit;color:inherit;cursor:pointer;background:transparent;border:1px solid #b9c3bb;border-radius:10px;padding:13px;display:flex;align-items:center;gap:12px;text-align:left}
+button:hover{background:#e8eae1}
+button[aria-pressed=true]{border-color:#182e30;box-shadow:inset 0 0 0 1px;background:white}
+button:focus-visible{outline:3px solid #8540b5;outline-offset:3px}
+button i{width:23px}
+b{font-size:22px;margin-left:auto;font-variant-numeric:tabular-nums}
+small{font:13px monospace;color:#526462}
+#all{border:0;box-shadow:none;background:none;justify-content:center;text-decoration:underline;font-size:14px}
+#all[aria-pressed=true]{font-weight:bold;text-decoration:none}
+footer{border-top:1px solid #aeb9b3;padding-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+#status{font-weight:650}
+@media(max-width:620px){section{grid-template-columns:1fr;gap:22px;margin:26px 0 12px}#grid{width:min(100%,360px);margin:auto}button{padding:10px 13px}header{font-size:10px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>MOBILITY STUDY</span><span>100 FICTIONAL TRIPS</span></header>
+<h1>How we travel</h1>
+<p>Bike and bus account for 70 of every 100 trips.<br>Each dot represents one trip. Select a mode to highlight it.</p>
+<section>
+<div id="grid" role="img" aria-label="100 trips arranged in ten rows of ten, read from left to right. 42 by bike, 28 by bus, 18 on foot and 12 by car."></div>
+<nav aria-label="Highlight trips by mode">
+<button id="all" aria-pressed="true">Show all trips</button>
+</nav>
+</section>
+<footer><span id="status" role="status">Showing all 100 trips</span><span id="total"></span></footer>
+</main>
+<script>
+const modes=[
+["Bike",42,"bike","#00766b"],
+["Bus",28,"bus","#355ba7"],
+["On foot",18,"walk","#b65c10"],
+["Car",12,"car","#913e66"]
+];
+const grid=document.querySelector("#grid"),all=document.querySelector("#all");
+let sum=0;
+for(const [name,count,key,color] of modes){
+ const dot=document.createElement("i");
+ dot.className=key;
+ dot.style.setProperty("--c",color);
+ dot.setAttribute("aria-hidden","true");
+ for(let n=0;n<count;n++)grid.append(dot.cloneNode());
+ sum+=count;
+ const button=document.createElement("button");
+ button.dataset.mode=key;
+ button.setAttribute("aria-pressed","false");
+ button.innerHTML=`${name}<b>${count}</b><small>${count}%</small>`;
+ button.prepend(dot);
+ all.before(button);
+ button.onclick=()=>select(button.getAttribute("aria-pressed")==="true"?all:button);
+}
+function select(button){
+ const key=button.dataset.mode;
+ for(const b of document.querySelectorAll("button"))b.setAttribute("aria-pressed",String(b===button));
+ for(const dot of grid.children)dot.classList.toggle("dim",!!key&&!dot.classList.contains(key));
+ const mode=modes.find(m=>m[2]===key);
+ document.querySelector("#status").textContent=mode?`${mode[0]} · ${mode[1]} of ${sum} trips`:`Showing all ${sum} trips`;
+}
+all.onclick=()=>select(all);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")select(all)});
+document.querySelector("#total").textContent=sum===100&&grid.childElementCount===100?"✓ Total verified · 100 trips":"Check trip counts · total mismatch";
+</script>
+</body>
+</html>

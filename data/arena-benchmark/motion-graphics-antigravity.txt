@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orbit Intro</title>
+<style>
+:root {
+  --bg: #090b10;
+  --panel: #131722;
+  --border: #242b3d;
+  --fg: #eef2ff;
+  --muted: #8b95b0;
+  --accent: #6366f1;
+  --cyan: #22d3ee;
+  --violet: #a855f7;
+  --silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --snap: cubic-bezier(0.2, 0, 0, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+.app {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 190px;
+  background: radial-gradient(circle at 50% 50%, #151b2e 0%, #090b10 75%);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.anim {
+  transform-box: view-box;
+  transform-origin: 200px 125px;
+  will-change: transform, opacity;
+}
+.controls {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.btns {
+  display: flex;
+  gap: 6px;
+}
+button {
+  appearance: none;
+  background: #1c2233;
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 11px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 160ms var(--snap), opacity 160ms var(--silk);
+}
+button:hover { transform: translateY(-1px); }
+button:active { transform: scale(0.95); }
+button:focus-visible, input[type="range"]:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+button[aria-pressed="true"], button.primary {
+  background: var(--accent);
+  border-color: #818cf8;
+}
+.scrub-wrap {
+  flex: 1 1 130px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+input[type="range"] {
+  flex: 1;
+  min-width: 70px;
+  accent-color: var(--cyan);
+  cursor: pointer;
+  height: 24px;
+}
+.time {
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.hint {
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+}
+@media (max-width: 360px) {
+  body { padding: 8px; }
+  .controls { padding: 8px; gap: 6px; }
+  button { padding: 6px 9px; font-size: 12px; }
+  .scrub-wrap { flex-basis: 100%; }
+}
+</style>
+</head>
+<body>
+<main class="app" aria-label="Orbit SVG Motion Graphic Player">
+  <div class="stage" id="stage" role="img" aria-label="Orbit animated logo intro">
+    <svg viewBox="0 0 400 250" aria-hidden="true">
+      <defs>
+        <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#22d3ee"/>
+          <stop offset="100%" stop-color="#6366f1"/>
+        </linearGradient>
+        <linearGradient id="g2" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#a855f7"/>
+          <stop offset="100%" stop-color="#22d3ee"/>
+        </linearGradient>
+      </defs>
+
+      <g id="core" class="anim" style="opacity:0">
+        <circle cx="200" cy="112" r="7" fill="#eef2ff"/>
+        <circle cx="200" cy="112" r="16" fill="none" stroke="#6366f1" stroke-opacity="0.35" stroke-width="1.5"/>
+      </g>
+
+      <g id="ring1" class="anim" style="opacity:0">
+        <ellipse cx="200" cy="112" rx="92" ry="30" fill="none" stroke="url(#g1)" stroke-width="2.2"/>
+        <circle cx="292" cy="112" r="4" fill="#22d3ee"/>
+      </g>
+
+      <g id="ring2" class="anim" style="opacity:0">
+        <ellipse cx="200" cy="112" rx="92" ry="30" fill="none" stroke="url(#g2)" stroke-width="2"/>
+        <circle cx="108" cy="112" r="3.5" fill="#a855f7"/>
+      </g>
+
+      <g id="ring3" class="anim" style="opacity:0">
+        <ellipse cx="200" cy="112" rx="92" ry="30" fill="none" stroke="#818cf8" stroke-opacity="0.8" stroke-width="1.6" stroke-dasharray="6 4"/>
+        <circle cx="200" cy="82" r="3" fill="#eef2ff"/>
+      </g>
+
+      <g id="wordmark" class="anim" style="opacity:0">
+        <text x="200" y="210" text-anchor="middle" fill="#eef2ff" font-size="24" font-weight="700" letter-spacing="9">ORBIT</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="controls" role="group" aria-label="Playback controls">
+    <div class="btns">
+      <button type="button" id="playBtn" class="primary" aria-label="Play">Play</button>
+      <button type="button" id="pauseBtn" aria-label="Pause" disabled>Pause</button>
+      <button type="button" id="replayBtn" aria-label="Replay">Replay</button>
+    </div>
+    <div class="scrub-wrap">
+      <input type="range" id="scrubber" min="0" max="3000" step="1" value="0" aria-label="Timeline scrubber (milliseconds)">
+      <span class="time" id="timeLabel" aria-live="off">0.00s / 3.00s</span>
+    </div>
+  </div>
+  <p class="hint">Keys: Space Play/Pause &middot; R Replay &middot; &larr;/&rarr; Scrub &middot; Home/End</p>
+</main>
+
+<script>
+(() => {
+  const DURATION = 3000;
+  const core = document.getElementById('core');
+  const rings = [
+    { el: document.getElementById('ring1'), delay: 0,   baseAngle: -28, spin: 210 },
+    { el: document.getElementById('ring2'), delay: 220, baseAngle: 32,  spin: -195 },
+    { el: document.getElementById('ring3'), delay: 440, baseAngle: 88,  spin: 180 }
+  ];
+  const wordmark = document.getElementById('wordmark');
+  const playBtn = document.getElementById('playBtn');
+  const pauseBtn = document.getElementById('pauseBtn');
+  const replayBtn = document.getElementById('replayBtn');
+  const scrubber = document.getElementById('scrubber');
+  const timeLabel = document.getElementById('timeLabel');
+
+  let currentMs = 0;
+  let playing = false;
+  let rafId = 0;
+  let lastTs = 0;
+
+  const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+  const easeSilk = (t) => 1 - Math.pow(1 - t, 3);
+  const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+  function render(ms) {
+    const t = Math.max(0, Math.min(DURATION, ms));
+    const outro = t > 2550 ? 1 - easeInOut(clamp01((t - 2550) / 450)) * 0.15 : 1;
+
+    // Core entrance (0 - 600ms) & gentle pulse via scale transform only
+    const coreIn = easeSilk(clamp01(t / 600));
+    const pulse = 1 + 0.05 * Math.sin((t / 1000) * Math.PI * 2);
+    core.style.opacity = (coreIn * outro).toFixed(4);
+    core.style.transform = `translate3d(0,0,0) scale(${(0.5 + 0.5 * coreIn) * pulse})`;
+
+    // Staggered ellipse rotation & scale-in (transforms + opacity only)
+    for (let i = 0; i < rings.length; i++) {
+      const r = rings[i];
+      const localIn = easeSilk(clamp01((t - r.delay) / 850));
+      const rotProgress = easeInOut(clamp01((t - r.delay) / (DURATION - r.delay)));
+      const angle = r.baseAngle + r.spin * rotProgress;
+      const scale = 0.68 + 0.32 * localIn;
+      r.el.style.opacity = (localIn * outro).toFixed(4);
+      r.el.style.transform = `rotate(${angle.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+    }
+
+    // Fading wordmark: fades in 950..1850ms, fades slightly at tail 2500..3000ms
+    const wmIn = easeSilk(clamp01((t - 950) / 900));
+    const wmFade = t > 2400 ? 1 - 0.75 * easeInOut(clamp01((t - 2400) / 600)) : 1;
+    const wmOp = wmIn * wmFade;
+    const wmY = (1 - wmIn) * 12;
+    wordmark.style.opacity = wmOp.toFixed(4);
+    wordmark.style.transform = `translate3d(0, ${wmY.toFixed(2)}px, 0)`;
+
+    scrubber.value = String(Math.round(t));
+    timeLabel.textContent = `${(t / 1000).toFixed(2)}s / 3.00s`;
+  }
+
+  function syncButtons() {
+    playBtn.disabled = playing;
+    pauseBtn.disabled = !playing;
+    playBtn.setAttribute('aria-pressed', String(playing));
+  }
+
+  function stopLoop() {
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = 0;
+    playing = false;
+    syncButtons();
+  }
+
+  function tick(ts) {
+    if (!playing) return;
+    if (!lastTs) lastTs = ts;
+    const dt = ts - lastTs;
+    lastTs = ts;
+    currentMs += dt;
+    if (currentMs >= DURATION) {
+      currentMs = DURATION;
+      render(currentMs);
+      stopLoop();
+      return;
+    }
+    render(currentMs);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function play() {
+    if (playing) return;
+    if (currentMs >= DURATION) currentMs = 0;
+    playing = true;
+    lastTs = 0;
+    syncButtons();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function pause() {
+    stopLoop();
+  }
+
+  function replay() {
+    stopLoop();
+    currentMs = 0;
+    render(0);
+    play();
+  }
+
+  function seek(ms) {
+    currentMs = Math.max(0, Math.min(DURATION, ms));
+    render(currentMs);
+  }
+
+  playBtn.addEventListener('click', play);
+  pauseBtn.addEventListener('click', pause);
+  replayBtn.addEventListener('click', replay);
+
+  scrubber.addEventListener('input', (e) => {
+    if (playing) pause();
+    seek(Number(e.target.value));
+  });
+
+  window.addEventListener('keydown', (e) => {
+    const tag = document.activeElement && document.activeElement.tagName;
+    if (e.code === 'Space' && tag !== 'BUTTON') {
+      e.preventDefault();
+      playing ? pause() : play();
+    } else if (e.key === 'r' || e.key === 'R') {
+      e.preventDefault();
+      replay();
+    } else if (tag !== 'INPUT') {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        pause();
+        seek(currentMs + (e.shiftKey ? 300 : 100));
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        pause();
+        seek(currentMs - (e.shiftKey ? 300 : 100));
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        pause();
+        seek(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        pause();
+        seek(DURATION);
+      }
+    }
+  });
+
+  // Initial static frame at t=0, no autoplay
+  render(0);
+  syncButtons();
+})();
+</script>
+</body>
+</html>

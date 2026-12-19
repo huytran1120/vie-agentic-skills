@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loop — A neighbourhood lending library</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f4e9;color:#183e32;font-family:Arial,sans-serif}
+main{max-width:1400px;margin:auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:clamp(18px,5vw,74px)}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{font-weight:bold;font-size:clamp(22px,3vw,38px);letter-spacing:-.07em}
+small,.tag,footer{font: bold 12px/1.4 monospace;letter-spacing:.08em;text-transform:uppercase}
+section{flex:1;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:5vw;padding:6vh 0;animation:enter .45s ease-out}
+[hidden]{display:none}
+h1{font-size:clamp(46px,7.4vw,112px);line-height:.96;letter-spacing:-.075em;margin:.25em 0}
+p,li{font-size:clamp(17px,1.7vw,25px);line-height:1.45;max-width:32em}
+ol{padding-left:1.3em}
+li{margin:.5em 0}
+.art{aspect-ratio:1;border-radius:50%;background:#d5ed74;display:grid;place-items:center;overflow:hidden}
+svg{width:87%;height:auto}
+section:nth-of-type(even) .art{background:#ffac83}
+.big{font-weight:900;font-size:clamp(90px,21vw,300px);letter-spacing:-.1em;padding-right:.1em}
+footer{border-top:1px solid;padding-top:18px}
+button{border:1px solid #183e32;background:transparent;color:inherit;border-radius:50%;width:48px;height:48px;font-size:25px;cursor:pointer}
+button:last-child{color:white;background:#183e32}
+button:disabled{opacity:.3;cursor:default}
+button:focus-visible{outline:3px solid #cd572e;outline-offset:4px}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}}
+@media(max-width:680px){
+section{grid-template-columns:1fr;gap:16px;padding:28px 0}
+.art{width:min(70vw,30vh);justify-self:center}
+small{font-size:10px;text-align:right;max-width:16em}
+.big{font-size:min(33vw,15vh)}
+}
+@media(prefers-reduced-motion:reduce){section{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<header>∞ Loop <small>Neighbourhood lending library</small></header>
+<section>
+<div><span class="tag">The promise</span><h1>Borrow it<br>next door.</h1><p>Loop helps neighbours share the things they only need occasionally. Get the job done and keep your cupboard space.</p></div>
+<div class="art"><svg viewBox="0 0 300 300" aria-hidden="true">
+<g fill="none" stroke="#183e32" stroke-width="30" transform="rotate(-35 150 150)">
+<rect x="24" y="94" width="157" height="112" rx="56"/>
+<rect x="119" y="94" width="157" height="112" rx="56"/>
+</g></svg></div>
+</section>
+<section hidden>
+<div><span class="tag">An idle drill</span><h1>One shelf.<br>Two holes.</h1><p>Your drill has sat in a cupboard since you hung that shelf. Across the street, someone needs a drill for Saturday afternoon.</p><p>What if they could borrow yours?</p></div>
+<div class="art"><svg viewBox="0 0 300 300" role="img" aria-label="A green cordless drill">
+<g transform="rotate(-14 150 150)" fill="#183e32">
+<rect x="33" y="64" width="153" height="82" rx="22"/>
+<path d="M179 77h31l24 13v30l-24 13h-31zM234 100h59v10h-59zM75 136h62l-15 89H65z"/>
+<rect x="47" y="213" width="108" height="34" rx="8"/>
+<path d="M137 145h25v18h-28z"/>
+<path stroke="#d5ed74" stroke-width="7" d="M57 87h39M57 103h39M57 119h39"/>
+</g></svg></div>
+</section>
+<section hidden>
+<div><span class="tag">How it works</span><h1>Round trip.</h1><ol>
+<li><b>Find it.</b> Browse items neighbours have listed in Loop.</li>
+<li><b>Arrange it.</b> Ask the owner and agree on pickup and return times.</li>
+<li><b>Bring it back.</b> Return it clean and tell the owner how it went.</li>
+</ol></div>
+<div class="art"><svg viewBox="0 0 300 300" aria-hidden="true">
+<g fill="none" stroke="#183e32" stroke-width="19" stroke-linejoin="round" stroke-linecap="round">
+<path id="arc" d="M52 137A100 100 0 0 1 239 104l-3-53m3 53-49-5"/>
+<use href="#arc" transform="rotate(180 150 150)"/>
+</g></svg></div>
+</section>
+<section hidden>
+<div><span class="tag">The pilot</span><h1>Be one<br>of 20.</h1><p>We’re looking for 20 households on nearby streets to try Loop together.</p><p><b>Join the pilot today.</b> Give the organiser your name, street and one thing you’d lend or like to borrow.</p></div>
+<div class="art"><div class="big">20</div></div>
+</section>
+<footer><span id="count" aria-live="polite">01 / 04</span>
+<nav aria-label="Slides"><button aria-label="Previous slide" disabled>←</button><button aria-label="Next slide">→</button></nav></footer>
+</main>
+<script>
+const slides=[...document.querySelectorAll('section')], [prev,next]=document.querySelectorAll('button');
+let i=0;
+function show(n){
+i=Math.max(0,Math.min(n,slides.length-1));
+slides.forEach((s,j)=>s.hidden=j!==i);
+document.getElementById('count').textContent=`0${i+1} / 0${slides.length}`;
+prev.disabled=i===0;
+next.disabled=i===slides.length-1;
+}
+prev.onclick=()=>show(i-1);
+next.onclick=()=>show(i+1);
+document.addEventListener('keydown',e=>{
+if(e.altKey||e.ctrlKey||e.metaKey)return;
+if(['ArrowLeft','ArrowRight'].includes(e.key)){
+e.preventDefault();
+show(i+(e.key==='ArrowRight'?1:-1));
+}
+});
+</script>
+</body>
+</html>

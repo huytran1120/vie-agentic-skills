@@ -16,7 +16,7 @@
     frame.height = '900';
     frame.src = '../_site/' + (language === 'en' ? 'en/' : '') + 'arena/' + route + '?agent=codex';
     document.body.append(frame);
-    const ready = route ? '#arena-verdict' : '#board-status';
+    const ready = route === 'benchmark/' ? '.bench-summary' : route ? '#arena-verdict' : '#board-status';
     for (let i = 0; i < 200 && (frame.contentDocument?.readyState !== 'complete' || !frame.contentDocument?.querySelector(ready)?.textContent); ++i) {
       await new Promise(resolve => setTimeout(resolve, 20));
     }
@@ -57,6 +57,14 @@
         check(boxes[2].querySelector('.arena-score').textContent === '0/4', task+' zero');
         doc.querySelector('#arena-save').click();
         check(JSON.parse(localStorage.getItem(key)).version === version,task+' save');
+      }
+      const report = await load('benchmark/', language);
+      check(report.querySelectorAll('.bench-task').length === 10, 'Public workflow count');
+      check(report.querySelectorAll('.bench-task article').length === 30, 'Public trial count');
+      check(report.querySelectorAll('.bench-task li').length === 120, 'Public checks');
+      check(!report.querySelector('#arena-form'), 'Public page has no private score inputs');
+      for (const {task} of tasks) {
+        check(report.querySelector('#' + task + ' [data-guide-link]').href.includes('/arena/' + task + '/'), task + ' scorecard link');
       }
       const board = await load('',language,false);
       check(board.querySelector('[data-total=claude]').textContent === '40 / 40','Saved total');

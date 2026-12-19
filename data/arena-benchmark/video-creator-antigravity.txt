@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Preserve originals in footage/ and check local tools (no network/downloads).
+for cmd in ffmpeg ffprobe; do
+  command -v "$cmd" >/dev/null 2>&1 || { echo "Missing required tool: $cmd" >&2; exit 1; }
+done
+
+# Selected 4-second segments (full silent 960x540 16:9 @ 24 fps clips, in order):
+# 1) footage/1.mp4 [00:00:00.000 - 00:00:04.000] : Da Lat before dawn
+# 2) footage/2.mp4 [00:00:00.000 - 00:00:04.000] : Langbiang pines
+# 3) footage/3.mp4 [00:00:00.000 - 00:00:04.000] : Sunrise
+for clip in footage/1.mp4 footage/2.mp4 footage/3.mp4; do
+  [[ -f "$clip" ]] || { echo "Missing input file: $clip" >&2; exit 1; }
+done
+
+cat <<'EOF' > draft.srt
+1
+00:00:00,000 --> 00:00:04,000
+Da Lat before dawn
+
+2
+00:00:04,000 --> 00:00:08,000
+Langbiang pines
+
+3
+00:00:08,000 --> 00:00:12,000
+Sunrise
+EOF
+
+ffmpeg -y -nostdin -hide_banner -loglevel error \
+  -ss 0 -t 4 -i footage/1.mp4 \
+  -ss 0 -t 4 -i footage/2.mp4 \
+  -ss 0 -t 4 -i footage/3.mp4 \
+  -filter_complex "\
+[0:v]scale=960:540:force_original_aspect_ratio=decrease,pad=960:540:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=24,format=yuv420p[v0];\
+[1:v]scale=960:540:force_original_aspect_ratio=decrease,pad=960:540:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=24,format=yuv420p[v1];\
+[2:v]scale=960:540:force_original_aspect_ratio=decrease,pad=960:540:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=24,format=yuv420p[v2];\
+[v0][v1][v2]concat=n=3:v=1:a=0[v]" \
+  -map "[v]" \
+  -c:v libx264 -preset fast -crf 20 -r 24 -pix_fmt yuv420p \
+  -movflags +faststart \
+  -an \
+  draft.mp4
+
+dur="$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 draft.mp4)"
+frames="$(ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of default=noprint_wrappers=1:nokey=1 draft.mp4)"
+
+awk -v d="$dur" -v f="$frames" 'BEGIN {
+  if (d < 11.95 || d > 12.05) {
+    printf "Unexpected duration: %s s (expected 12.0 s)\n", d > "/dev/stderr"
+    exit 1
+  }
+  if (f + 0 != 288) {
+    printf "Warning: packet count %s differs from 288 frames (12s @ 24fps); review cuts at 4.0s (frame 96) and 8.0s (frame 192)\n", f > "/dev/stderr"
+  }
+}'

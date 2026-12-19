@@ -1,0 +1,8 @@
+VAS Arena. One-shot source generation. No tools, file access, network or follow-up.
+Shared skill descriptions (context only):
+- portfolio-case-study-writer: Transform resume bullets into detailed portfolio case studies with context, action, and outcome. Use when the user mentions portfolio, case study, project write-up, or expanding a resume bullet into a longer narrative.
+- interactive-portfolio: Expert in building portfolios that actually land jobs and clients -
+- web-design-guidelines: Review files for compliance with Web Interface Guidelines.
+Remix brief:
+Use portfolio-case-study-writer, interactive-portfolio, web-design-guidelines to build a standalone offline portfolio.html. Build a fictional portfolio for Linh. Tide and Peak buttons switch between a coastal poster and a trail identity. Draw SVG artwork, describe the role and deliverables, and do not invent business outcomes. Test keyboard controls and a 320 px viewport. Return the file and test results.
+Submission contract overrides delivery and testing instructions: Return a single complete self-contained HTML file with inline CSS and JS. The evaluator will run tests separately. No claims of testing. Respond with source only, no prose or markdown. Keep it concise (aim for under 1500 tokens).

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forma Studio — Spatial & Material Architecture</title>
+<style>
+  :root {
+    --bg: #F6F1E7;
+    --surface: #EDE6D8;
+    --ink: #181615;
+    --muted: #615C56;
+    --line: #D4CCC0;
+    --accent: #9E3B24;
+    --focus: #181615;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--bg); color: var(--ink); font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; line-height: 1.45; }
+  .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+  .skip { position: absolute; left: -9999px; top: 0; background: var(--ink); color: var(--bg); padding: .6rem 1rem; z-index: 50; text-decoration: none; }
+  .skip:focus { left: 1rem; top: 1rem; }
+
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+
+  header {
+    display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+    padding: 1.1rem clamp(1rem, 4vw, 3rem); border-bottom: 1px solid var(--line);
+  }
+  .brand { font-size: 1.15rem; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; color: var(--ink); font-weight: 600; }
+  nav { display: flex; align-items: center; gap: .5rem; }
+  .nav-link, .btn {
+    min-height: 44px; padding: .5rem .9rem; border-radius: 2px;
+    font-size: .82rem; letter-spacing: .08em; text-transform: uppercase;
+    display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
+  }
+  .nav-link { color: var(--muted); border: 1px solid transparent; }
+  .nav-link:hover { color: var(--ink); }
+  .btn { background: transparent; border: 1px solid var(--ink); transition: background .15s ease, color .15s ease; }
+  .btn:hover { background: var(--ink); color: var(--bg); }
+  .btn-solid { background: var(--ink); color: var(--bg); }
+  .btn-solid:hover { background: var(--accent); border-color: var(--accent); }
+
+  main { flex: 1; width: 100%; max-width: 1360px; margin: 0 auto; padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem); }
+
+  .hero { border-bottom: 1px solid var(--line); padding-bottom: clamp(1.75rem, 4vw, 3.5rem); margin-bottom: clamp(1.75rem, 4vw, 3.5rem); }
+  .eyebrow { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 .9rem; }
+  h1 {
+    font-weight: 400; margin: 0; line-height: .96; letter-spacing: -.03em;
+    font-size: clamp(2.55rem, 9.2vw, 7.6rem); text-wrap: balance;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .hero-foot {
+    margin-top: clamp(1.25rem, 3vw, 2.5rem);
+    display: grid; gap: 1.25rem; grid-template-columns: 1fr;
+  }
+  .lead { margin: 0; max-width: 52ch; font-size: clamp(1.05rem, 1.6vw, 1.35rem); color: var(--muted); }
+  .meta-strip { display: flex; flex-wrap: wrap; gap: 1.25rem 2rem; font-size: .82rem; color: var(--muted); align-items: center; }
+  .meta-strip strong { color: var(--ink); font-weight: 600; display: block; font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; }
+
+  .showcase { display: grid; gap: clamp(1.25rem, 3vw, 2.5rem); grid-template-columns: 1fr; align-items: start; }
+  .canvas-frame {
+    position: relative; background: var(--surface); border: 1px solid var(--line);
+    aspect-ratio: 4 / 3; width: 100%; overflow: hidden;
+  }
+  canvas { display: block; width: 100%; height: 100%; }
+  .canvas-tag {
+    position: absolute; top: .75rem; left: .75rem; background: rgba(246,241,231,.9);
+    padding: .25rem .55rem; font-size: .74rem; letter-spacing: .1em; text-transform: uppercase;
+    border: 1px solid var(--line); font-variant-numeric: tabular-nums;
+  }
+
+  .study-panel { display: flex; flex-direction: column; gap: 1.25rem; }
+  .study-tabs { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .tab {
+    min-height: 40px; padding: .35rem .75rem; border: 1px solid var(--line);
+    background: transparent; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+  .tab[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+  .study-num { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0; font-variant-numeric: tabular-nums; }
+  .study-title { font-size: clamp(1.85rem, 4vw, 3.1rem); font-weight: 400; line-height: 1.05; letter-spacing: -.02em; margin: .2rem 0 .6rem; }
+  .study-desc { margin: 0; color: var(--muted); font-size: 1.02rem; max-width: 48ch; }
+  .specs {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem;
+    margin: .5rem 0; padding: 1rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .specs dt { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .specs dd { margin: .15rem 0 0; font-size: .95rem; font-variant-numeric: tabular-nums; }
+  .controls { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
+
+  .wireframe-notes {
+    margin-top: clamp(2.5rem, 5vw, 4.5rem); padding-top: 2rem; border-top: 1px solid var(--line);
+    display: grid; gap: 1.25rem; grid-template-columns: 1fr;
+  }
+  .wf-card { border: 1px dashed var(--line); padding: 1.1rem; background: rgba(237,230,216,.45); }
+  .wf-card h2 { margin: 0 0 .4rem; font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; }
+  .wf-card p { margin: 0; font-size: .92rem; color: var(--muted); }
+  .wf-sketch {
+    margin-top: .8rem; display: grid; gap: .35rem; font-size: .72rem; color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .wf-row { border: 1px solid var(--line); padding: .35rem .5rem; background: var(--bg); }
+  .wf-split { display: grid; grid-template-columns: 1.3fr 1fr; gap: .35rem; }
+
+  footer {
+    border-top: 1px solid var(--line); padding: 1.25rem clamp(1rem, 4vw, 3rem);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem;
+    font-size: .82rem; color: var(--muted);
+  }
+
+  dialog {
+    background: var(--bg); color: var(--ink); border: 1px solid var(--ink);
+    padding: clamp(1.25rem, 4vw, 2.25rem); width: min(92vw, 34rem);
+    box-shadow: 0 24px 60px rgba(24,22,21,.18);
+  }
+  dialog::backdrop { background: rgba(24,22,21,.48); }
+  .dlg-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-bottom: 1px solid var(--line); padding-bottom: .75rem; }
+  .dlg-head h2 { margin: 0; font-weight: 400; font-size: 1.75rem; letter-spacing: -.02em; }
+  .dlg-body { padding: 1rem 0; display: grid; gap: .9rem; color: var(--muted); }
+  .dlg-body p { margin: 0; }
+  .dlg-list { margin: 0; padding-left: 1.1rem; display: grid; gap: .35rem; color: var(--ink); }
+  .dlg-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; padding-top: .75rem; border-top: 1px solid var(--line); font-size: .82rem; color: var(--muted); }
+
+  @media (min-width: 860px) {
+    .hero-foot { grid-template-columns: 1.3fr 1fr; align-items: end; }
+    .showcase { grid-template-columns: 1.35fr 1fr; }
+    .wireframe-notes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 380px) {
+    header { padding: .85rem .85rem; }
+    .nav-link { padding: .45rem .55rem; font-size: .75rem; }
+    .btn { padding: .45rem .7rem; font-size: .75rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip sans" href="#main">Skip to content</a>
+
+<header>
+  <a class="brand sans" href="#main" aria-label="Forma Studio Home">Forma</a>
+  <nav class="sans" aria-label="Primary">
+    <a class="nav-link" href="#studies">Studies</a>
+    <a class="nav-link" href="#layout-spec">Structure</a>
+    <button type="button" class="btn" id="openStudio" aria-haspopup="dialog" aria-controls="studioDialog">Studio</button>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="heroHeading">
+    <p class="eyebrow sans">Architectural &amp; Material Practice — Milan / Zurich</p>
+    <h1 id="heroHeading">Quiet geometry built from <em>stone, light</em> &amp; timber.</h1>
+    <div class="hero-foot">
+      <p class="lead">Forma investigates proportion, acoustic calm, and tactile surfaces through physical monoliths and generative spatial studies.</p>
+      <div class="meta-strip sans">
+        <div><strong>Archive</strong>03 Canvas Studies</div>
+        <div><strong>Practice</strong>Civic &amp; Residential</div>
+        <div><strong>Inquiries</strong>studio@forma.example</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="studies" class="showcase" aria-labelledby="studyTitle">
+    <div class="canvas-frame">
+      <canvas id="studyCanvas" width="800" height="600" role="img" aria-label="Canvas architectural study"></canvas>
+      <span class="canvas-tag sans" id="canvasTag">Study 01 / 03</span>
+    </div>
+
+    <div class="study-panel" aria-live="polite">
+      <div class="study-tabs sans" role="group" aria-label="Select study">
+        <button type="button" class="tab" data-idx="0" aria-pressed="true">01 Monolith</button>
+        <button type="button" class="tab" data-idx="1" aria-pressed="false">02 Colonade</button>
+        <button type="button" class="tab" data-idx="2" aria-pressed="false">03 Courtyard</button>
+      </div>
+
+      <div>
+        <p class="study-num sans" id="studyNum">Study 01 — Travertine Massing</p>
+        <h2 class="study-title" id="studyTitle">Casa Solari</h2>
+        <p class="study-desc" id="studyDesc">Cantilevered Roman travertine volumes step across a sloped olive grove, filtering southern glare through deep limestone reveals.</p>
+      </div>
+
+      <dl class="specs sans">
+        <div><dt>Location</dt><dd id="specLoc">Lugano, CH</dd></div>
+        <div><dt>Year</dt><dd id="specYear">2025</dd></div>
+        <div><dt>Material</dt><dd id="specMat">Honed Travertine</dd></div>
+        <div><dt>Span</dt><dd id="specArea">420 m²</dd></div>
+      </dl>
+
+      <div class="controls sans">
+        <button type="button" class="btn btn-solid" id="nextProject">Next project &rarr;</button>
+        <button type="button" class="btn" id="openStudioSecondary" aria-haspopup="dialog" aria-controls="studioDialog">Studio dossier</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="layout-spec" class="wireframe-notes" aria-label="Responsive layout sketches">
+    <article class="wf-card">
+      <h2 class="sans">01 / Mobile Sketch (320–390 px)</h2>
+      <p>Single-column stack preserving thumb-reach controls, fluid display type, and 4:3 study viewport without horizontal overflow.</p>
+      <div class="wf-sketch" aria-hidden="true">
+        <div class="wf-row">[FORMA] &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[STUDIO]</div>
+        <div class="wf-row">[H1 DISPLAY TYPE STACK]</div>
+        <div class="wf-row">[4:3 CANVAS STUDY]</div>
+        <div class="wf-row">[SPECS] [NEXT PROJECT &rarr;]</div>
+      </div>
+    </article>
+    <article class="wf-card">
+      <h2 class="sans">02 / Desktop Sketch (1440 px)</h2>
+      <p>Asymmetric two-column split pairing the 1.35fr generative architectural plate beside specifications and keyboard cycling.</p>
+      <div class="wf-sketch" aria-hidden="true">
+        <div class="wf-row">[FORMA] &nbsp;&nbsp;&nbsp;&nbsp;[STUDIES / STRUCTURE / STUDIO]</div>
+        <div class="wf-split"><div class="wf-row">[CANVAS 1.35fr]</div><div class="wf-row">[META + NEXT 1fr]</div></div>
+      </div>
+    </article>
+    <article class="wf-card">
+      <h2 class="sans">03 / Practice Ethos</h2>
+      <p>Every commission begins as a monochrome proportional drawing—testing shadow angles and structural cadence before quarry selection.</p>
+    </article>
+  </section>
+</main>
+
+<footer class="sans">
+  <span>&copy; 2026 Forma Architectural Studio</span>
+  <span>Via Solferino 18, Milano &mdash; Keyboard: Tab / Enter / Esc</span>
+</footer>
+
+<dialog id="studioDialog" aria-labelledby="dlgTitle">
+  <div class="dlg-head">
+    <h2 id="dlgTitle">Forma Studio</h2>
+    <button type="button" class="btn sans" id="closeStudio" aria-label="Close Studio dialog">Close</button>
+  </div>
+  <div class="dlg-body">
+    <p>Founded by Elena Vance and Matteo Rinaldi, Forma crafts restrained architectural spaces anchored in raw mineral finishes, daylight calibration, and timber joinery.</p>
+    <ul class="dlg-list sans">
+      <li><strong>Principals:</strong> E. Vance, M. Rinaldi (SIA / RIBA)</li>
+      <li><strong>Current Availability:</strong> Q3 Commissions &amp; Cultural Pavilions</li>
+      <li><strong>Direct:</strong> +39 02 5550 1940 &middot; studio@forma.example</li>
+    </ul>
+  </div>
+  <div class="dlg-foot sans">
+    <span>Press Escape or Close to return</span>
+    <button type="button" class="btn btn-solid" id="closeStudioFoot">Done</button>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const studies = [
+    {
+      num: "Study 01 — Travertine Massing",
+      title: "Casa Solari",
+      desc: "Cantilevered Roman travertine volumes step across a sloped olive grove, filtering southern glare through deep limestone reveals.",
+      loc: "Lugano, CH", year: "2025", mat: "Honed Travertine", area: "420 m²",
+      draw(ctx, w, h) {
+        ctx.fillStyle = "#EAE2D3"; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = "#D8CEBC"; ctx.fillRect(0, h * 0.72, w, h * 0.28);
+        ctx.fillStyle = "#C4B7A1";
+        ctx.beginPath(); ctx.moveTo(w * 0.16, h * 0.72); ctx.lineTo(w * 0.05, h * 0.88);
+        ctx.lineTo(w * 0.68, h * 0.88); ctx.lineTo(w * 0.76, h * 0.72); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "#F7F3EB"; ctx.fillRect(w * 0.16, h * 0.36, w * 0.6, h * 0.36);
+        ctx.fillStyle = "#181615"; ctx.fillRect(w * 0.24, h * 0.48, w * 0.18, h * 0.24);
+        ctx.fillStyle = "#9E3B24"; ctx.fillRect(w * 0.52, h * 0.24, w * 0.32, h * 0.16);
+        ctx.strokeStyle = "#181615"; ctx.lineWidth = 1.5;
+        ctx.strokeRect(w * 0.16, h * 0.36, w * 0.6, h * 0.36);
+      }
+    },
+    {
+      num: "Study 02 — Timber Rhythm",
+      title: "Padiglione Lario",
+      desc: "Twelve laminated larch portals frame Lake Como's mist, creating a measured colonnade where light shifts every fifteen minutes.",
+      loc: "Como, IT", year: "2026", mat: " Alpine Larch & Lime", area: "680 m²",
+      draw(ctx, w, h) {
+        ctx.fillStyle = "#EFE8DA"; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = "#DED4C3"; ctx.fillRect(w * 0.08, h * 0.2, w * 0.84, h * 0.1);
+        const cols = 7, startX = w * 0.11, gap = (w * 0.78) / cols;
+        for (let i = 0; i < cols; i++) {
+          const x = startX + i * gap;
+          ctx.fillStyle = "#C9BEA9";
+          ctx.beginPath(); ctx.moveTo(x, h * 0.78); ctx.lineTo(x + gap * 0.7, h * 0.92);
+          ctx.lineTo(x + gap * 0.98, h * 0.92); ctx.lineTo(x + gap * 0.36, h * 0.78); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = i === 2 ? "#9E3B24" : "#181615";
+          ctx.fillRect(x, h * 0.3, gap * 0.36, h * 0.48);
+        }
+        ctx.strokeStyle = "#181615"; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(w * 0.08, h * 0.78); ctx.lineTo(w * 0.92, h * 0.78); ctx.stroke();
+      }
+    },
+    {
+      num: "Study 03 — Oculus & Void",
+      title: "Atrio Brera",
+      desc: "A sunken basalt courtyard carved beneath a historic Milanese printshop, centered on an elliptical rain oculus and acoustic plaster walls.",
+      loc: "Milano, IT", year: "2026", mat: "Basalt & Marmorino", area: "310 m²",
+      draw(ctx, w, h) {
+        ctx.fillStyle = "#E6DEC9"; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = "#181615"; ctx.fillRect(w * 0.18, h * 0.16, w * 0.64, h * 0.68);
+        ctx.fillStyle = "#F6F1E7";
+        ctx.beginPath(); ctx.arc(w * 0.5, h * 0.46, Math.min(w, h) * 0.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#9E3B24";
+        ctx.beginPath(); ctx.arc(w * 0.54, h * 0.5, Math.min(w, h) * 0.08, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#F6F1E7"; ctx.lineWidth = 1.2;
+        ctx.strokeRect(w * 0.23, h * 0.21, w * 0.54, h * 0.58);
+      }
+    }
+  ];
+
+  let index = 0;
+  const canvas = document.getElementById("studyCanvas");
+  const ctx = canvas.getContext("2d");
+  const elTag = document.getElementById("canvasTag");
+  const elNum = document.getElementById("studyNum");
+  const elTitle = document.getElementById("studyTitle");
+  const elDesc = document.getElementById("studyDesc");
+  const elLoc = document.getElementById("specLoc");
+  const elYear = document.getElementById("specYear");
+  const elMat = document.getElementById("specMat");
+  const elArea = document.getElementById("specArea");
+  const tabs = Array.from(document.querySelectorAll(".tab"));
+
+  function drawCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(300, Math.round((rect.width || 800) * dpr));
+    const h = Math.max(225, Math.round((rect.height || 600) * dpr));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w; canvas.height = h;
+    }
+    studies[index].draw(ctx, w, h);
+  }
+
+  function render(i) {
+    index = (i + studies.length) % studies.length;
+    const s = studies[index];
+    const numStr = `0${index + 1}`;
+    elTag.textContent = `Study ${numStr} / 0${studies.length}`;
+    elNum.textContent = s.num;
+    elTitle.textContent = s.title;
+    elDesc.textContent = s.desc;
+    elLoc.textContent = s.loc;
+    elYear.textContent = s.year;
+    elMat.textContent = s.mat;
+    elArea.textContent = s.area;
+    canvas.setAttribute("aria-label", `${s.title}: ${s.desc}`);
+    tabs.forEach((t, idx) => t.setAttribute("aria-pressed", String(idx === index)));
+    drawCanvas();
+  }
+
+  document.getElementById("nextProject").addEventListener("click", () => render(index + 1));
+  tabs.forEach((tab) => tab.addEventListener("click", () => render(Number(tab.dataset.idx))));
+  window.addEventListener("resize", drawCanvas, { passive: true });
+
+  const dlg = document.getElementById("studioDialog");
+  let lastTrigger = null;
+
+  function openDialog(trigger) {
+    lastTrigger = trigger;
+    if (typeof dlg.showModal === "function") {
+      if (!dlg.open) dlg.showModal();
+    } else {
+      dlg.setAttribute("open", "");
+    }
+    document.getElementById("closeStudio").focus();
+  }
+
+  function closeDialog() {
+    if (!dlg.open && !dlg.hasAttribute("open")) return;
+    if (typeof dlg.close === "function") dlg.close();
+    else dlg.removeAttribute("open");
+    if (lastTrigger) lastTrigger.focus();
+  }
+
+  document.getElementById("openStudio").addEventListener("click", (e) => openDialog(e.currentTarget));
+  document.getElementById("openStudioSecondary").addEventListener("click", (e) => openDialog(e.currentTarget));
+  document.getElementById("closeStudio").addEventListener("click", closeDialog);
+  document.getElementById("closeStudioFoot").addEventListener("click", closeDialog);
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) closeDialog(); });
+  dlg.addEventListener("close", () => { if (lastTrigger) lastTrigger.focus(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && (dlg.open || dlg.hasAttribute("open"))) {
+      e.preventDefault();
+      closeDialog();
+    }
+  });
+
+  render(0);
+})();
+</script>
+</body>
+</html>

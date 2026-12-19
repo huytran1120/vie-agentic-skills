@@ -63,8 +63,17 @@
       }
     }
   }
+  if (isNavToggle && document.querySelector('[data-arena-report]')) {
+    const syncTask = () => {
+      const alt = new URL(toggle.href);
+      alt.hash = location.hash;
+      toggle.href = alt.href;
+    };
+    syncTask();
+    window.addEventListener('hashchange', syncTask);
+  }
   function applyLanguage() {
-    if (isNavToggle && agent && document.querySelector('[data-remix], [data-arena]')) {
+    if (isNavToggle && agent && document.querySelector('[data-remix], [data-arena], [data-arena-report]')) {
       const alt = new URL(toggle.href);
       alt.searchParams.set('agent', agent);
       toggle.href = alt.href;

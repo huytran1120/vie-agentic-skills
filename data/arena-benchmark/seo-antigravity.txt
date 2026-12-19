@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEO Audit: example.com (Fictional Dataset)</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--border:#334155;--txt:#f8fafc;--muted:#94a3b8;--blk:#ef4444;--blk-bg:#450a0a;--wrn:#f59e0b;--wrn-bg:#451a03;--ok:#10b981;--ok-bg:#064e3b;--acc:#38bdf8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.5 system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);padding:12px;max-width:960px;margin:0 auto}
+header,section,article{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:12px}
+.banner{background:#312e81;border-color:#6366f1;color:#e0e7ff;font-size:12px;font-weight:600;display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center}
+h1{font-size:18px;margin-bottom:4px}
+h2{font-size:15px;margin-bottom:8px;color:var(--acc)}
+.meta{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
+.kpi{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:8px}
+.kpi b{display:block;font-size:18px}
+.kpi span{font-size:11px;color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+button,input{font:inherit;color:var(--txt);background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:6px 10px}
+button{cursor:pointer;min-height:36px}
+button[aria-pressed="true"]{background:var(--acc);color:#020617;border-color:var(--acc);font-weight:600}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input[type="search"]{flex:1 1 160px;min-width:0;min-height:36px}
+.badge{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;padding:2px 6px;border-radius:4px;border:1px solid transparent}
+.b-blocker{background:var(--blk-bg);color:#fca5a5;border-color:var(--blk)}
+.b-warning{background:var(--wrn-bg);color:#fcd34d;border-color:var(--wrn)}
+.b-skill{background:var(--bg);color:var(--muted);border-color:var(--border)}
+.b-pass{background:var(--ok-bg);color:#6ee7b7;border-color:var(--ok)}
+.issue-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.url{font-family:ui-monospace,monospace;font-weight:700;color:var(--acc);word-break:break-all}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:8px}
+.box{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:8px;font-size:13px;overflow-x:auto}
+.box h3{font-size:11px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+code,pre{font-family:ui-monospace,monospace;font-size:12px;white-space:pre-wrap;word-break:break-word}
+.retest-bar{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding-top:8px;border-top:1px solid var(--border)}
+.kbd{font-size:11px;color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:16px}
+@media (max-width:360px){body{padding:8px}header,section,article{padding:10px}.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="banner" role="note" aria-label="Dataset disclaimer">
+  <span>FICTIONAL DATA: Synthetic offline SEO audit for example.com. No live network requests.</span>
+  <span>Skills: seo · seo-technical · seo-page</span>
+</div>
+
+<header>
+  <h1>SEO Audit Report — example.com</h1>
+  <p class="meta">Fictional crawl snapshot: 2026-12-20 · Scope: Umbrella Strategy, Technical Indexability &amp; Single-Page Audits</p>
+  <div class="grid" aria-label="Audit summary metrics">
+    <div class="kpi"><b id="k-score">64 / 100</b><span>Health Score (Fictional)</span></div>
+    <div class="kpi"><b id="k-blk" style="color:#fca5a5">2</b><span>Blockers</span></div>
+    <div class="kpi"><b id="k-wrn" style="color:#fcd34d">3</b><span>Warnings</span></div>
+    <div class="kpi"><b id="k-fix" style="color:#6ee7b7">0 / 5</b><span>Simulated Retests Passed</span></div>
+  </div>
+</header>
+
+<section aria-labelledby="filter-heading">
+  <h2 id="filter-heading">Filter Issues &amp; Keyboard Controls</h2>
+  <div class="controls">
+    <div class="btns" role="toolbar" aria-label="Severity filter">
+      <button type="button" data-sev="all" aria-pressed="true">All (5)</button>
+      <button type="button" data-sev="blocker" aria-pressed="false">Blockers (2)</button>
+      <button type="button" data-sev="warning" aria-pressed="false">Warnings (3)</button>
+    </div>
+    <input type="search" id="q" placeholder="Filter URL or text (/ to focus)" aria-label="Search URL or issue text">
+  </div>
+  <p class="kbd" style="margin-top:6px">Shortcuts: <code>1</code> All · <code>2</code> Blockers · <code>3</code> Warnings · <code>/</code> Search · <code>Esc</code> Clear</p>
+</section>
+
+<main id="list" aria-live="polite"></main>
+
+<section aria-labelledby="checks-heading">
+  <h2 id="checks-heading">Additional Passing Signals (Fictional Baseline)</h2>
+  <div class="cols">
+    <div class="box"><h3>seo-technical · Crawl &amp; CWV</h3><p>HTTPS HSTS active; mobile viewport valid; LCP 1.9s, INP 110ms, CLS 0.03; robots.txt allows OAI-SearchBot &amp; Googlebot.</p></div>
+    <div class="box"><h3>seo · Sitemap &amp; Schema</h3><p><code>/sitemap.xml</code> lists 18 canonical URLs (note: includes <code>/shop</code> conflict flagged above); Organization JSON-LD valid on <code>/</code>.</p></div>
+  </div>
+</section>
+
+<script>
+const ISSUES = [
+  {
+    id: "shop-noindex",
+    sev: "blocker",
+    skill: "seo-technical",
+    url: "https://example.com/shop",
+    title: "Indexable revenue page blocked by meta noindex",
+    impact: "/shop is submitted in sitemap.xml and linked in primary nav, but excluded from search & AI citation indices.",
+    evidence: 'GET /shop HTTP/2 200\n<meta name="robots" content="noindex, follow">\nSitemap: https://example.com/sitemap.xml includes <loc>https://example.com/shop</loc>',
+    fix: 'Remove noindex on production /shop:\n<meta name="robots" content="index, follow">',
+    retest: 'Verify HTTP 200, X-Robots-Tag header absent/index, and DOM query meta[name="robots"] equals "index, follow"; request indexing.'
+  },
+  {
+    id: "tea-canonical",
+    sev: "blocker",
+    skill: "seo-page",
+    url: "https://example.com/tea",
+    title: "Incorrect canonical points category page to homepage",
+    impact: "/tea signals duplicate of /, causing de-indexing of distinct tea catalog content and ranking loss.",
+    evidence: 'URL: https://example.com/tea\n<link rel="canonical" href="https://example.com/">\n<h1>Organic Loose Leaf Tea</h1> (840 unique words)',
+    fix: 'Set self-referencing canonical tag on /tea:\n<link rel="canonical" href="https://example.com/tea">',
+    retest: 'Fetch /tea HTML, assert link[rel="canonical"].href === "https://example.com/tea" and confirm URL Inspection selects user canonical.'
+  },
+  {
+    id: "about-desc",
+    sev: "warning",
+    skill: "seo-page",
+    url: "https://example.com/about",
+    title: "Missing meta description tag",
+    impact: "/about lacks summary control for SERP snippets and GEO/AI entity summaries, lowering click-through rate.",
+    evidence: 'URL: https://example.com/about\n<head><title>About Us — Example Tea Co.</title>\n<!-- no meta[name="description"] found --></head>',
+    fix: 'Add unique 140–160 char description:\n<meta name="description" content="Learn how Example Tea Co. sources direct-trade organic loose leaf teas, our tasting lab standards, and sustainability pledges.">',
+    retest: 'Assert meta[name="description"] exists, trimmed length is 120–160 chars, and does not duplicate other pages.'
+  },
+  {
+    id: "tea-schema",
+    sev: "warning",
+    skill: "seo",
+    url: "https://example.com/tea",
+    title: "Missing CollectionPage / ItemList JSON-LD for GEO readiness",
+    impact: "Reduces structured entity clarity for rich results and generative AI product comparisons.",
+    evidence: 'URL: https://example.com/tea\nscript[type="application/ld+json"]: 0 nodes found',
+    fix: 'Embed ItemList JSON-LD listing top tea products with name, url, offers.price, and availability.',
+    retest: 'Validate JSON-LD parses cleanly and passes Schema.org CollectionPage + ItemList required property checks.'
+  },
+  {
+    id: "shop-js-links",
+    sev: "warning",
+    skill: "seo-technical",
+    url: "https://example.com/shop",
+    title: "Pagination relies on non-crawlable button click handlers",
+    impact: "Crawlers and non-JS AI fetchers cannot discover page 2+ product URLs.",
+    evidence: '<button onclick="loadPage(2)">Next</button>\nNo <a href="/shop?page=2"> anchor present in SSR HTML.',
+    fix: 'Render standard crawlable links:\n<a href="/shop?page=2">Next page</a> with progressive enhancement.',
+    retest: 'Disable JS, inspect /shop response HTML, and verify <a href="/shop?page=2"> resolves HTTP 200.'
+  }
+];
+
+const state = { sev: "all", q: "", fixed: new Set() };
+const listEl = document.getElementById("list");
+const qEl = document.getElementById("q");
+const sevBtns = [...document.querySelectorAll("[data-sev]")];
+
+function esc(s) {
+  return s.replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+}
+
+function updateKPIs() {
+  const fixedBlk = ISSUES.filter(i => i.sev === "blocker" && state.fixed.has(i.id)).length;
+  const fixedWrn = ISSUES.filter(i => i.sev === "warning" && state.fixed.has(i.id)).length;
+  const score = Math.min(100, 64 + fixedBlk * 12 + fixedWrn * 4);
+  document.getElementById("k-score").textContent = score + " / 100";
+  document.getElementById("k-blk").textContent = 2 - fixedBlk;
+  document.getElementById("k-wrn").textContent = 3 - fixedWrn;
+  document.getElementById("k-fix").textContent = state.fixed.size + " / " + ISSUES.length;
+}
+
+function render() {
+  const term = state.q.trim().toLowerCase();
+  const rows = ISSUES.filter(i =>
+    (state.sev === "all" || i.sev === state.sev) &&
+    (!term || (i.url + " " + i.title + " " + i.skill + " " + i.evidence).toLowerCase().includes(term))
+  );
+  if (!rows.length) {
+    listEl.innerHTML = '<article class="empty">No fictional audit issues match the active filter.</article>';
+    return;
+  }
+  listEl.innerHTML = rows.map(i => {
+    const done = state.fixed.has(i.id);
+    return `<article data-id="${i.id}" aria-labelledby="t-${i.id}">
+      <div class="issue-head">
+        <div>
+          <span class="badge b-${i.sev}">${i.sev}</span>
+          <span class="badge b-skill">${i.skill}</span>
+          ${done ? '<span class="badge b-pass">Retest Passed (Simulated)</span>' : ""}
+        </div>
+        <span class="url">${esc(i.url)}</span>
+      </div>
+      <h2 id="t-${i.id}">${esc(i.title)}</h2>
+      <p class="meta">${esc(i.impact)}</p>
+      <div class="cols">
+        <div class="box"><h3>Evidence (Fictional)</h3><pre>${esc(i.evidence)}</pre></div>
+        <div class="box"><h3>Recommended Fix</h3><pre>${esc(i.fix)}</pre></div>
+        <div class="box"><h3>Retest Procedure</h3><p>${esc(i.retest)}</p></div>
+      </div>
+      <div class="retest-bar">
+        <span class="meta">${done ? "Simulated verification check passed." : "Pending fix & retest."}</span>
+        <button type="button" data-retest="${i.id}" aria-pressed="${done}">${done ? "Reset Simulated Retest" : "Simulate Fix & Retest"}</button>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+function setSev(sev) {
+  state.sev = sev;
+  sevBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sev === sev)));
+  render();
+}
+
+sevBtns.forEach((btn, idx) => {
+  btn.addEventListener("click", () => setSev(btn.dataset.sev));
+  btn.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      const next = sevBtns[(idx + (e.key === "ArrowRight" ? 1 : sevBtns.length - 1)) % sevBtns.length];
+      next.focus();
+      setSev(next.dataset.sev);
+    }
+  });
+});
+
+qEl.addEventListener("input", e => { state.q = e.target.value; render(); });
+
+listEl.addEventListener("click", e => {
+  const btn = e.target.closest("[data-retest]");
+  if (!btn) return;
+  const id = btn.dataset.retest;
+  state.fixed.has(id) ? state.fixed.delete(id) : state.fixed.add(id);
+  updateKPIs();
+  render();
+  const restored = listEl.querySelector(`[data-retest="${id}"]`);
+  if (restored) restored.focus();
+});
+
+document.addEventListener("keydown", e => {
+  const inInput = ["INPUT", "TEXTAREA"].includes(document.activeElement.tagName);
+  if (e.key === "/" && !inInput) { e.preventDefault(); qEl.focus(); }
+  else if (e.key === "Escape" && (inInput || state.q)) { state.q = ""; qEl.value = ""; qEl.blur(); render(); }
+  else if (!inInput && e.key === "1") setSev("all");
+  else if (!inInput && e.key === "2") setSev("blocker");
+  else if (!inInput && e.key === "3") setSev("warning");
+});
+
+render();
+</script>
+</body>
+</html>

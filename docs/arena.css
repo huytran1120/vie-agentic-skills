@@ -108,3 +108,49 @@
   .arena-check select { max-width: 49%; width: 127px }
   .arena-grid .arena-card { padding: 10px; gap: 10px }
 }
+
+/* Public results are static and separate from the private scorecards. */
+.bench-links, .benchmark nav, .bench-meta, .bench-meta > div, .bench-task h3 {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px;
+}
+.benchmark .arena-tag { margin: 35px 0 12px }
+.benchmark h1 { margin-bottom: 18px }
+.benchmark > p, .benchmark .arena-method p { max-width: 78ch; line-height: 1.6 }
+.benchmark > p strong { color: var(--ink); font-weight: 550 }
+.bench-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px }
+.bench-grid > * { padding: 18px; border: 1px solid var(--line); background: var(--surface); border-radius: 16px }
+.bench-summary { margin: 28px 0 18px }
+.bench-summary h2, .bench-task h3 { font-size: 18px; margin: 0 0 10px; letter-spacing: -.025em }
+.bench-summary span, .bench-summary small, .bench-meta, .bench-task ul { font-size: 13px; color: var(--muted) }
+.bench-summary small { display: block }
+.bench-summary strong { display: block; font-size: clamp(28px, 3vw, 40px); letter-spacing: -.04em; margin-top: 15px }
+.benchmark .arena-method { margin: 0 0 10px }
+.benchmark nav { margin: 24px 0; font-size: 14px; gap: 10px 20px }
+.bench-task { scroll-margin-top: 88px; margin: 28px 0 50px; border-top: 1px solid var(--line); padding-top: 22px }
+.bench-meta, .bench-task h3 { justify-content: space-between }
+.bench-meta { margin-bottom: 14px }
+.bench-task h2 { margin: 0; font-size: clamp(22px, 2vw, 26px) }
+.bench-task h3 strong { color: var(--accent); font: 600 16px var(--mono) }
+.bench-task img, .bench-empty {
+  width: 100%; height: auto; aspect-ratio: 8/5; object-fit: contain; border-radius: 8px;
+  margin: 0 0 12px; background: var(--paper); display: block;
+}
+.bench-empty { display: grid; place-items: center; color: var(--muted); text-align: center; font-size: 14px }
+.bench-task p { font-size: 15px; color: var(--ink); line-height: 1.55 }
+.bench-task ul { list-style: none; padding: 0; margin: 14px 0 0 }
+.bench-task li { display: flex; gap: 10px; padding: 8px 0; line-height: 1.45; border-top: 1px solid var(--line) }
+.bench-task b { flex: none; min-width: 38px; color: var(--ink) }
+.bench-task .bench-0 { color: var(--accent) }
+@media (max-width: 920px) {
+  .bench-grid { gap: 10px }
+  .bench-grid > * { padding: 12px }
+}
+@media (max-width: 740px) {
+  .bench-grid { grid-template-columns: minmax(0,1fr) }
+  .bench-summary > div { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 10px; align-items: center }
+  .bench-summary h2, .bench-summary strong { margin: 0 }
+  .bench-summary strong { grid-column: 2; grid-row: 1; font-size: 22px; text-align: right }
+  .bench-summary small { text-align: right }
+  .bench-summary small:last-child { grid-column: 1 / -1; text-align: left }
+  .bench-task { margin-bottom: 32px }
+}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jan-Jun Revenue Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .dashboard {
+            width: 100%;
+            max-width: 800px;
+            margin: auto;
+        }
+        .chart {
+            width: 100%;
+            height: 400px;
+            margin-top: 20px;
+        }
+        .filters {
+            margin-top: 20px;
+        }
+        .filter {
+            margin-right: 10px;
+        }
+    </style>
+    <script>
+        function updateChart() {
+            const data = [12, 18, 15, 21, 24, 30];
+            const total = data.reduce((acc, val) => acc + val, 0);
+            const peakMonth = data.indexOf(Math.max(...data)) + 1;
+            const q1 = data.slice(0, 3).reduce((acc, val) => acc + val, 0);
+            const q2 = data.slice(3, 6).reduce((acc, val) => acc + val, 0);
+            const h1 = data.slice(0, 6).reduce((acc, val) => acc + val, 0);
+
+            const chart = document.querySelector('.chart');
+            chart.innerHTML = `
+                <h2>Jan-Jun Revenue Dashboard</h2>
+                <p>Total: ${total} thousand USD</p>
+                <p>Peak Month: ${peakMonth}th</p>
+                <p>Q1: ${q1} thousand USD</p>
+                <p>Q2: ${q2} thousand USD</p>
+                <p>H1: ${h1} thousand USD</p>
+            `;
+        }
+
+        function handleResize() {
+            const viewportWidth = window.innerWidth;
+            if (viewportWidth < 320) {
+                document.body.style.fontSize = '14px';
+            } else {
+                document.body.style.fontSize = '16px';
+            }
+        }
+
+        window.addEventListener('resize', handleResize);
+        handleResize();
+    </script>
+</head>
+<body>
+    <div class="dashboard">
+        <div class="chart" id="chart"></div>
+        <div class="filters">
+            <div class="filter" onclick="updateChart()">Total</div>
+            <div class="filter" onclick="updateChart()">Peak Month</div>
+            <div class="filter" onclick="updateChart()">Q1</div>
+            <div class="filter" onclick="updateChart()">Q2</div>
+            <div class="filter" onclick="updateChart()">H1</div>
+        </div>
+    </div>
+</body>
+</html>

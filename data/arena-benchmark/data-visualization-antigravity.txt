@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Urban Trips: Mode Share</title>
+<style>
+  :root {
+    --bg: #faf9f5;
+    --surface: #ffffff;
+    --ink: #1a1917;
+    --muted: #615e57;
+    --border: #dddad0;
+    --focus: #1d4ed8;
+    --c-bike: #0072B2;
+    --c-bus: #E69F00;
+    --c-foot: #009E73;
+    --c-car: #CC79A7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+    padding: 16px 12px 32px;
+  }
+  main {
+    max-width: 640px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  h1 {
+    font-size: clamp(1.2rem, 4.5vw, 1.65rem);
+    line-height: 1.2;
+    margin: 4px 0 8px;
+  }
+  .lead {
+    font-size: 0.92rem;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .lead strong { color: var(--ink); }
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .filter-btn {
+    appearance: none;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-height: 42px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .filter-btn:hover { border-color: var(--ink); }
+  .filter-btn:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .filter-btn[aria-pressed="true"] {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+  .btn-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+  .btn-count {
+    font-variant-numeric: tabular-nums;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 99px;
+    background: rgba(0,0,0,0.07);
+  }
+  .filter-btn[aria-pressed="true"] .btn-count {
+    background: rgba(255,255,255,0.22);
+  }
+  .glyph-swatch {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+  .status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    padding: 8px 10px;
+    background: var(--bg);
+    border-radius: 6px;
+    margin-bottom: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .integrity {
+    font-weight: 600;
+    color: #065f46;
+  }
+  .integrity.err { color: #b91c1c; }
+  .waffle-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .waffle {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: clamp(3px, 1.2vw, 7px);
+    width: 100%;
+    max-width: 380px;
+    aspect-ratio: 1 / 1;
+    list-style: none;
+    padding: 4px;
+  }
+  .cell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    transition: opacity 0.16s, transform 0.16s, border-color 0.16s;
+    cursor: pointer;
+  }
+  .cell:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 1px;
+    z-index: 2;
+  }
+  .cell svg {
+    width: 82%;
+    height: 82%;
+    display: block;
+  }
+  .cell .code {
+    position: absolute;
+    font-size: clamp(0.45rem, 1.6vw, 0.58rem);
+    font-weight: 800;
+    color: #fff;
+    pointer-events: none;
+    line-height: 1;
+  }
+  .cell[data-mode="bus"] .code { color: var(--ink); }
+  .waffle.filtered .cell:not(.active) {
+    opacity: 0.16;
+    transform: scale(0.88);
+  }
+  .waffle.filtered .cell.active {
+    border-color: var(--ink);
+    transform: scale(1.04);
+  }
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    font-size: 0.84rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .summary-table th, .summary-table td {
+    padding: 6px 4px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  .summary-table th:last-child, .summary-table td:last-child,
+  .summary-table th:nth-child(3), .summary-table td:nth-child(3) {
+    text-align: right;
+  }
+  .summary-table tr.row-active {
+    background: #eef2ff;
+    font-weight: 700;
+  }
+  .summary-table tfoot td {
+    font-weight: 700;
+    border-top: 2px solid var(--ink);
+    border-bottom: none;
+  }
+  .kbd-hint {
+    margin-top: 12px;
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Neighborhood Mobility Sample</p>
+  <h1>Active &amp; Shared Modes Power 88 of Every 100 Trips</h1>
+  <p class="lead">
+    In a 100-trip fictional sample, <strong>bikes (42)</strong>, <strong>buses (28)</strong> and <strong>walking (18)</strong> account for nearly nine in ten journeys, leaving <strong>12 by car</strong>. Each symbol represents 1 trip (shape + letter + colour).
+  </p>
+
+  <div class="controls" role="toolbar" aria-label="Filter trips by transport mode">
+    <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">
+      <span class="btn-label">All modes</span>
+      <span class="btn-count" id="count-all">100</span>
+    </button>
+  </div>
+
+  <div class="status-bar" aria-live="polite">
+    <span id="selection-readout">Showing all 100 trips (100%)</span>
+    <span id="total-check" class="integrity"></span>
+  </div>
+
+  <div class="waffle-wrap">
+    <ul class="waffle" id="grid" role="grid" aria-label="10 by 10 grid of 100 trips"></ul>
+  </div>
+
+  <table class="summary-table" aria-label="Trip counts by mode">
+    <thead>
+      <tr>
+        <th scope="col">Shape / Key</th>
+        <th scope="col">Mode</th>
+        <th scope="col">Trips</th>
+        <th scope="col">Share</th>
+      </tr>
+    </thead>
+    <tbody id="table-body"></tbody>
+    <tfoot>
+      <tr>
+        <td colspan="2">Verified Total</td>
+        <td id="tfoot-total">0</td>
+        <td id="tfoot-pct">0%</td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <p class="kbd-hint">Keyboard: Tab to mode buttons (Enter/Space to toggle, Esc for All) or use Arrow keys across the 10×10 grid.</p>
+</main>
+
+<script>
+(() => {
+  const MODES = [
+    { id: 'bike', label: 'Bike', code: 'K', shape: 'Circle', count: 42, color: 'var(--c-bike)' },
+    { id: 'bus',  label: 'Bus',  code: 'U', shape: 'Square', count: 28, color: 'var(--c-bus)' },
+    { id: 'foot', label: 'On foot', code: 'F', shape: 'Triangle', count: 18, color: 'var(--c-foot)' },
+    { id: 'car',  label: 'Car',  code: 'C', shape: 'Diamond', count: 12, color: 'var(--c-car)' }
+  ];
+
+  function shapeSVG(id, color, cls = '') {
+    let inner = '';
+    if (id === 'bike') inner = `<circle cx="12" cy="12" r="10" fill="${color}"/>`;
+    else if (id === 'bus') inner = `<rect x="2.5" y="2.5" width="19" height="19" rx="3" fill="${color}"/>`;
+    else if (id === 'foot') inner = `<polygon points="12,1.5 22.5,21.5 1.5,21.5" fill="${color}"/>`;
+    else inner = `<polygon points="12,1 23,12 12,23 1,12" fill="${color}"/>`;
+    return `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${inner}</svg>`;
+  }
+
+  const controls = document.querySelector('.controls');
+  const grid = document.getElementById('grid');
+  const tbody = document.getElementById('table-body');
+  const readout = document.getElementById('selection-readout');
+  const totalCheck = document.getElementById('total-check');
+
+  const total = MODES.reduce((sum, m) => sum + m.count, 0);
+  const isTotalValid = total === 100;
+  document.getElementById('count-all').textContent = total;
+  document.getElementById('tfoot-total').textContent = total;
+  document.getElementById('tfoot-pct').textContent = isTotalValid ? '100%' : `${total}%`;
+  totalCheck.textContent = isTotalValid ? `Total check: ${total}/100 ✓` : `Total mismatch: ${total}/100`;
+  totalCheck.classList.toggle('err', !isTotalValid);
+
+  const trips = [];
+  MODES.forEach(m => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'filter-btn';
+    btn.dataset.filter = m.id;
+    btn.setAttribute('aria-pressed', 'false');
+    btn.innerHTML = `
+      <span class="btn-label">${shapeSVG(m.id, m.color, 'glyph-swatch')}<span>${m.label} (${m.code})</span></span>
+      <span class="btn-count">${m.count}</span>
+    `;
+    controls.appendChild(btn);
+
+    const tr = document.createElement('tr');
+    tr.dataset.rowMode = m.id;
+    tr.innerHTML = `
+      <td>${m.shape} [${m.code}]</td>
+      <td>${m.label}</td>
+      <td>${m.count}</td>
+      <td>${m.count}%</td>
+    `;
+    tbody.appendChild(tr);
+
+    for (let i = 0; i < m.count; i++) trips.push(m);
+  });
+
+  trips.forEach((m, idx) => {
+    const li = document.createElement('li');
+    li.className = 'cell';
+    li.dataset.mode = m.id;
+    li.dataset.index = idx;
+    li.tabIndex = idx === 0 ? 0 : -1;
+    li.setAttribute('role', 'gridcell');
+    li.setAttribute('aria-label', `Trip ${idx + 1} of ${total}: ${m.label} (${m.count} of ${total})`);
+    li.innerHTML = `${shapeSVG(m.id, m.color)}<span class="code" aria-hidden="true">${m.code}</span>`;
+    grid.appendChild(li);
+  });
+
+  let activeMode = 'all';
+
+  function setFilter(modeId) {
+    activeMode = (modeId !== 'all' && activeMode === modeId) ? 'all' : modeId;
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      b.setAttribute('aria-pressed', String(b.dataset.filter === activeMode));
+    });
+    grid.classList.toggle('filtered', activeMode !== 'all');
+    document.querySelectorAll('.cell').forEach(c => {
+      c.classList.toggle('active', activeMode !== 'all' && c.dataset.mode === activeMode);
+    });
+    document.querySelectorAll('#table-body tr').forEach(r => {
+      r.classList.toggle('row-active', r.dataset.rowMode === activeMode);
+    });
+    if (activeMode === 'all') {
+      readout.textContent = `Showing all ${total} trips (100%)`;
+    } else {
+      const m = MODES.find(x => x.id === activeMode);
+      readout.textContent = `Highlighted: ${m.label} [${m.code}] — ${m.count} of ${total} trips (${m.count}%)`;
+    }
+  }
+
+  controls.addEventListener('click', e => {
+    const btn = e.target.closest('.filter-btn');
+    if (btn) setFilter(btn.dataset.filter);
+  });
+
+  grid.addEventListener('click', e => {
+    const cell = e.target.closest('.cell');
+    if (cell) setFilter(cell.dataset.mode);
+  });
+
+  grid.addEventListener('keydown', e => {
+    const cell = e.target.closest('.cell');
+    if (!cell) return;
+    const idx = Number(cell.dataset.index);
+    let next = null;
+    if (e.key === 'ArrowRight') next = Math.min(trips.length - 1, idx + 1);
+    else if (e.key === 'ArrowLeft') next = Math.max(0, idx - 1);
+    else if (e.key === 'ArrowDown') next = Math.min(trips.length - 1, idx + 10);
+    else if (e.key === 'ArrowUp') next = Math.max(0, idx - 10);
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = trips.length - 1;
+    else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      setFilter(cell.dataset.mode);
+      return;
+    }
+    if (next !== null) {
+      e.preventDefault();
+      const cells = grid.querySelectorAll('.cell');
+      cells[idx].tabIndex = -1;
+      cells[next].tabIndex = 0;
+      cells[next].focus();
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && activeMode !== 'all') setFilter('all');
+  });
+})();
+</script>
+</body>
+</html>

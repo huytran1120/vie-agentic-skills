@@ -1,0 +1,8 @@
+VAS Arena. One-shot source generation. No tools, file access, network or follow-up.
+Shared skill descriptions (context only):
+- kpi-dashboard-design: Comprehensive patterns for designing effective Key Performance Indicator (KPI) dashboards that drive business decisions.
+- data-storytelling: Transform raw data into compelling narratives that drive decisions and inspire action.
+- html: Create or redesign self-contained single-file HTML artifacts with a visual direction shaped by the user's brief, project, and subject. Use when HTML is the deliverable for a report, explainer, landing page, presentation, tool, mixed artifact, or broad request. Routes clear wireframe, prototype, mockup, plan, or diagram requests to the matching direct-invocation specialist.
+Remix brief:
+Use kpi-dashboard-design, data-storytelling, html to build a standalone offline dashboard.html. Plot fictional Jan–Jun revenue of 12, 18, 15, 21, 24 and 30 thousand USD as bars. Show the total, peak month and Q1, Q2, H1 filters. Keep a 0–30 scale. Verify totals of 45, 75 and 120. Test keyboard controls and a 320 px viewport. Return the file and test results.
+Submission contract overrides delivery and testing instructions: Return a single complete self-contained HTML file with inline CSS and JS. The evaluator will run tests separately. No claims of testing. Respond with source only, no prose or markdown. Keep it concise (aim for under 1500 tokens).

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orbit SVG Intro</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #000;
+        }
+        .orbit {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        .orbit svg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .orbit .ellipse {
+            fill: #fff;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .orbit .wordmark {
+            font-family: Arial, sans-serif;
+            font-size: 2em;
+            color: #fff;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .controls {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        .controls button {
+            padding: 10px 20px;
+            font-size: 1em;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="orbit">
+        <svg viewBox="0 0 100 100">
+            <circle class="ellipse" cx="50" cy="50" r="40" />
+            <text class="wordmark" x="50" y="70">Orbit</text>
+        </svg>
+    </div>
+    <div class="controls">
+        <button onclick="play()">Play</button>
+        <button onclick="pause()">Pause</button>
+        <button onclick="scrub()">Scrub</button>
+        <button onclick="replay()">Replay</button>
+    </div>
+    <script>
+        const orbit = document.querySelector('.orbit');
+        const ellipses = orbit.querySelectorAll('.ellipse');
+        const wordmark = orbit.querySelector('.wordmark');
+        let isPlaying = false;
+        let startTime = 0;
+        let currentFrame = 0;
+
+        function play() {
+            isPlaying = true;
+            startTime = Date.now();
+            animate();
+        }
+
+        function pause() {
+            isPlaying = false;
+        }
+
+        function scrub(time) {
+            currentFrame = Math.floor((time - startTime) / 1000 * 30);
+            update();
+        }
+
+        function replay() {
+            scrub(0);
+        }
+
+        function update() {
+            ellipses.forEach((ellipse, index) => {
+                const angle = (index * 360 / ellipses.length) * (currentFrame / 30);
+                ellipse.style.transform = `rotate(${angle}deg)`;
+            });
+            wordmark.style.opacity = currentFrame / 30;
+        }
+
+        function animate() {
+            if (isPlaying) {
+                requestAnimationFrame(animate);
+                update();
+            }
+        }
+    </script>
+</body>
+</html>

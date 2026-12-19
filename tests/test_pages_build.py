@@ -778,6 +778,17 @@ class PagesBuildTests(unittest.TestCase):
         for lang, prefix in (("vi", ""), ("en", "en/")):
             arena = (output / prefix / "arena/index.html").read_text()
             self.assertIn(PAGES.PRIMARY_ORIGIN + prefix + "arena/", locs)
+            self.assertIn('./benchmark/', arena)
+            self.assertIn(PAGES.PRIMARY_ORIGIN + prefix + "arena/benchmark/", locs)
+            bench = (output / prefix / "arena/benchmark/index.html").read_text()
+            self.assertIn(f'rel="canonical" href="{PAGES.PRIMARY_ORIGIN}{prefix}arena/benchmark/"', bench)
+            self.assertIn('hreflang="vi"', bench)
+            self.assertIn('hreflang="en"', bench)
+            self.assertEqual(bench.count('id="vas-web-analytics"'), 1)
+            self.assertNotIn('arena.js?v=', bench)
+            self.assertEqual(bench.count('class="bench-task"'), 10)
+            for url in re.findall(r'(?:href|src)="([^"]*benchmark/files/[^"]+)"', bench):
+                self.assertTrue((output / prefix / "arena/benchmark" / url).is_file(), url)
             self.assertEqual(arena.count('data-task="'), 10)
             self.assertIn('arena.js?v=', arena)
             for slug, workflow in WORKFLOWS.items():
@@ -789,6 +800,7 @@ class PagesBuildTests(unittest.TestCase):
                 self.assertIn('hreflang="en"', detail)
                 self.assertIn('hreflang="vi"', detail)
                 self.assertEqual(detail.count('id="vas-web-analytics"'), 1)
+                self.assertIn(f'../benchmark/#{slug}', detail)
                 self.assertIn(escape(workflow[lang]["prompt"]), detail)
                 self.assertIn(f'remix/{slug}/', detail)
                 self.assertIn(f'arena/{slug}/', (output / prefix / "remix" / slug / "index.html").read_text())

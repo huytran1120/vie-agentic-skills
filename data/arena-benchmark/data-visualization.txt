@@ -1,0 +1,8 @@
+VAS Arena. One-shot source generation. No tools, file access, network or follow-up.
+Shared skill descriptions (context only):
+- data-storytelling: Transform raw data into compelling narratives that drive decisions and inspire action.
+- agency-data-visualization-engineer: Expert data visualization engineer — chart-type selection by data and question, perceptually honest encodings, colorblind-safe data palettes, accessible and interactive charts, and rendering large datasets performantly with D3, Vega, and charting libraries.
+- html: Create or redesign self-contained single-file HTML artifacts with a visual direction shaped by the user's brief, project, and subject. Use when HTML is the deliverable for a report, explainer, landing page, presentation, tool, mixed artifact, or broad request. Routes clear wireframe, prototype, mockup, plan, or diagram requests to the matching direct-invocation specialist.
+Remix brief:
+Use data-storytelling, agency-data-visualization-engineer, html to build a standalone offline data-visualization.html. Plot 100 fictional trips as a 10 × 10 dot grid with 42 by bike, 28 by bus, 18 on foot and 12 by car. Highlight a mode on selection, show counts without relying on colour and check that the total is 100. Test keyboard controls and a 320 px viewport. Return the file and test results.
+Submission contract overrides delivery and testing instructions: Return a single complete self-contained HTML file with inline CSS and JS. The evaluator will run tests separately. No claims of testing. Respond with source only, no prose or markdown. Keep it concise (aim for under 1500 tokens).

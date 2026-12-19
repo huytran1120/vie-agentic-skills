@@ -101,7 +101,7 @@ class PagesLayoutTests(unittest.TestCase):
         self.check_layout(reduced_motion=True, fixture="blog-layout.html", page_count=count)
 
     def test_arena_workflows_and_scoring(self):
-        self.check_layout(reduced_motion=True, fixture="arena-layout.html", page_count=11)
+        self.check_layout(reduced_motion=True, fixture="arena-layout.html", page_count=12)
 
     def test_remix_workflows_and_copy_fallbacks(self):
         self.check_layout(reduced_motion=True, fixture="remix-layout.html", page_count=11)

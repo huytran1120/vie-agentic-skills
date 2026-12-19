@@ -1,0 +1,137 @@
+from manim import *
+import numpy as np
+
+
+class SineWave(Scene):
+    def construct(self):
+        # Storyboard:
+        # 1. Introduce sine as the vertical coordinate on a unit circle.
+        # 2. Project the rotating point's height onto a growing sine graph.
+        # 3. Highlight the five quarter-turn positions and summarize the cycle.
+
+        self.camera.background_color = "#0B1220"
+        curve_color = "#40E0D0"
+        projection_color = "#FFD166"
+        point_color = "#FF708D"
+        muted = "#94A3B8"
+        radius = 1.65
+        center = LEFT * 4.55 + DOWN * 0.3
+        origin = LEFT * 1.65 + DOWN * 0.3
+        width = 7.8
+        theta = ValueTracker(0)
+
+        def label(s, size=24, color=WHITE):
+            return Text(s, font_size=size, color=color)
+
+        def circle_point(t):
+            return center + radius * np.array([np.cos(t), np.sin(t), 0])
+
+        def graph_point(t):
+            return origin + RIGHT * width * t / TAU + UP * radius * np.sin(t)
+
+        title = label("y = sin(θ)", 42, curve_color).to_edge(UP, buff=0.28)
+        subtitle = label("Sine is the height of a point on the unit circle.", 25)
+        subtitle.next_to(title, DOWN, buff=0.18)
+
+        circle = Circle(radius=radius, color="#7186AB", stroke_width=3)
+        circle.move_to(center)
+        circle_axes = VGroup(
+            Line(center + LEFT * 1.95, center + RIGHT * 1.95),
+            Line(center + DOWN * 1.95, center + UP * 1.95),
+        ).set_stroke(muted, 1.5)
+        circle_caption = label("Unit circle", 23, muted).move_to(center + DOWN * 2.35)
+
+        axes = VGroup(
+            Arrow(origin + LEFT * 0.15, origin + RIGHT * (width + 0.42),
+                  buff=0, stroke_width=2, tip_length=0.15),
+            Arrow(origin + DOWN * 1.95, origin + UP * 2.08,
+                  buff=0, stroke_width=2, tip_length=0.15),
+        ).set_color(muted)
+        axis_labels = VGroup(
+            label("θ", 25).next_to(axes[0], RIGHT, buff=0.08),
+            label("y", 23).next_to(axes[1], UP, buff=0.06),
+        )
+
+        grid = VGroup()
+        for value in (-1, 1):
+            p = origin + UP * radius * value
+            grid.add(DashedLine(p, p + RIGHT * width, dash_length=0.1))
+            axis_labels.add(label(str(value), 21, muted).next_to(p, LEFT, buff=0.15))
+
+        angles = [0, PI / 2, PI, 3 * PI / 2, TAU]
+        names = ["0", "π/2", "π", "3π/2", "2π"]
+        heights = [0, 1, 0, -1, 0]
+        for t, name in zip(angles, names):
+            p = origin + RIGHT * width * t / TAU
+            if t > 0:
+                grid.add(DashedLine(p + DOWN * radius, p + UP * radius,
+                                    dash_length=0.1))
+            axis_labels.add(label(name, 21, muted).move_to(p + DOWN * 2.05))
+        grid.set_stroke("#34445E", 1.2)
+
+        self.play(Write(title), FadeIn(subtitle), run_time=1)
+        self.play(Create(circle_axes), Create(circle), Create(axes),
+                  FadeIn(grid), FadeIn(axis_labels), FadeIn(circle_caption),
+                  run_time=1.2)
+
+        spoke = always_redraw(lambda: Line(
+            center, circle_point(theta.get_value()), color=WHITE, stroke_width=3
+        ))
+        dot = always_redraw(lambda: Dot(
+            circle_point(theta.get_value()), radius=0.085, color=point_color
+        ))
+        height = always_redraw(lambda: Line(
+            center + RIGHT * radius * np.cos(theta.get_value()),
+            circle_point(theta.get_value()) + UP * 1e-6,
+            color=projection_color, stroke_width=5
+        ))
+        projection = always_redraw(lambda: DashedLine(
+            circle_point(theta.get_value()), graph_point(theta.get_value()),
+            color=projection_color, stroke_width=2.5, dash_length=0.105
+        ))
+        tip = always_redraw(lambda: Dot(
+            graph_point(theta.get_value()), color=curve_color, radius=0.075
+        ))
+
+        def growing_curve():
+            t = theta.get_value()
+            samples = np.linspace(0, t, max(2, int(160 * t / TAU) + 2))
+            return VMobject(color=curve_color, stroke_width=5).set_points_as_corners(
+                [graph_point(a) for a in samples]
+            )
+
+        curve = always_redraw(growing_curve)
+        readout = DecimalNumber(0, num_decimal_places=2, include_sign=True,
+                                font_size=28, color=projection_color,
+                                mob_class=Text)
+        readout.add_updater(lambda m: m.set_value(np.sin(theta.get_value())))
+        caption = label("Height  =  sin(θ)  =", 25, projection_color)
+        VGroup(caption, readout).arrange(RIGHT, buff=0.18).move_to(DOWN * 3.35)
+
+        self.add(spoke, height, projection, curve, dot, tip, caption, readout)
+        self.wait(0.6)
+
+        # One continuous revolution in eight seconds.
+        marks = VGroup()
+        for t in angles:
+            mark = Dot(graph_point(t), radius=0.065, color=curve_color)
+            mark.add_updater(
+                lambda m, a=t: m.set_opacity(float(theta.get_value() >= a - 1e-6))
+            )
+            marks.add(mark)
+        self.add(marks)
+        self.play(theta.animate.set_value(TAU), run_time=8, rate_func=linear)
+
+        # Quarter turns: (0, 0), (π/2, 1), (π, 0), (3π/2, -1), (2π, 0).
+        values = VGroup()
+        for t, value in zip(angles, heights):
+            direction = DOWN if value == -1 else UP
+            values.add(label(str(value), 22, projection_color).next_to(
+                graph_point(t), direction, buff=0.15
+            ))
+
+        summary = label("One full turn makes one complete sine wave.", 26, curve_color)
+        summary.move_to(DOWN * 3.35)
+        self.play(FadeOut(projection), FadeOut(caption), FadeOut(readout),
+                  FadeIn(values), FadeIn(summary), run_time=0.8)
+        self.wait(2)

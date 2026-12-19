@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linh Nguyen — Graphic Designer</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f4ed;color:#22271f;font:16px/1.5 Arial,sans-serif}
+main{width:min(1120px,90%);margin:auto}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{padding:22px 0}
+header{border-bottom:1px solid}
+strong{font-size:24px;letter-spacing:-1px}
+small,dt,footer{font:12px/1.5 monospace;text-transform:uppercase;letter-spacing:1px}
+h1{font:normal clamp(40px,7vw,92px)/1 Georgia,serif;letter-spacing:-.055em;margin:42px 0}
+nav{margin-bottom:16px}
+button{font:inherit;color:inherit;background:none;border:1px solid;border-radius:30px;padding:9px 24px;cursor:pointer}
+button[aria-pressed=true]{background:#22271f;color:white;border-color:#22271f}
+button:hover{box-shadow:0 0 0 2px #888}
+button:focus-visible{outline:3px solid #b44419;outline-offset:4px}
+article{display:grid;grid-template-columns:1.6fr 1fr;gap:6%;align-items:center}
+[hidden]{display:none}
+svg{display:block;width:100%;height:auto}
+h2{font:normal clamp(44px,6vw,80px)/1 Georgia,serif;letter-spacing:-.05em;margin:16px 0}
+p{max-width:36ch}
+dl{margin-top:32px}
+dt{border-top:1px solid #aaa99f;padding-top:12px}
+dd{margin:4px 0 18px}
+footer{border-top:1px solid;margin-top:44px}
+@media(max-width:700px){article{display:block}section{padding-top:24px}h1{margin:30px 0}button{padding:8px 18px}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>Linh Nguyen.</strong><small>Graphic designer</small></header>
+<h1>Selected work<span style="color:#bf492d">.</span></h1>
+<nav aria-label="Select a project">
+<div>
+<button aria-pressed="true" aria-controls="tide">Tide</button>
+<button aria-pressed="false" aria-controls="peak">Peak</button>
+</div>
+<small>Concept projects / 01–02</small>
+</nav>
+<div aria-live="polite">
+<article id="tide">
+<svg viewBox="0 0 600 660" role="img" aria-label="Tide poster with a vermilion sun sinking into layered cobalt waves">
+<rect width="600" height="660" fill="#eddfbd"/>
+<g fill="#153d80" font-family="Georgia,serif">
+<text x="26" y="190" font-size="230" textLength="540" lengthAdjust="spacingAndGlyphs">Tide</text>
+<text x="36" y="230" font-family="monospace" font-size="15" letter-spacing="4">A COASTAL STUDY</text>
+</g>
+<circle cx="377" cy="371" r="132" fill="#eb502e"/>
+<path fill="#153d80" d="M0 320Q110 270 250 366T600 337V660H0Z"/>
+<g fill="none" stroke="#eddfbd" stroke-width="4">
+<path id="wave" d="M-10 360Q110 306 250 402T610 370"/>
+<use href="#wave" y="28"/><use href="#wave" y="56"/><use href="#wave" y="84"/><use href="#wave" y="112"/><use href="#wave" y="140"/>
+</g>
+<text x="34" y="627" fill="#eddfbd" font-family="monospace" font-size="15" letter-spacing="3">PACIFIC SHORE · 01</text>
+</svg>
+<section><small>01 / Print</small><h2>Tide</h2>
+<p>A poster about the pause between waves. I repeated a single curve across the page and let it cut through the sun, bringing the rhythm of the shoreline into the composition.</p>
+<dl><dt>Role</dt><dd>Art direction and illustration</dd><dt>Deliverables</dt><dd>A2 coastal poster and digital edition</dd></dl></section>
+</article>
+<article id="peak" hidden>
+<svg viewBox="0 0 600 660" role="img" aria-label="Peak trail identity with an angular mountain emblem, bold lettering and a directional trail marker">
+<rect width="600" height="660" fill="#d9e3bb"/>
+<g fill="#163f32">
+<path id="mark" fill-rule="evenodd" d="M100 310 265 65 328 157 377 96 510 310H318L265 228 212 310ZM188 267H192L265 159 338 267H430L374 177 328 235 265 143Z"/>
+<text x="76" y="454" font-family="Arial,sans-serif" font-weight="900" font-size="151" textLength="448" lengthAdjust="spacingAndGlyphs">PEAK</text>
+<text x="300" y="493" text-anchor="middle" font-family="monospace" font-size="18" letter-spacing="8">TRAIL NETWORK</text>
+<path d="M0 540H600V660H0Z"/>
+</g>
+<g fill="#f9b848">
+<use href="#mark" transform="translate(10 547) scale(.27)"/>
+<text x="177" y="612" font-size="27" font-family="monospace">RIDGE LOOP</text>
+<path d="M465 593H530L508 571 519 560 559 600 519 640 508 629 530 607H465Z"/>
+</g>
+</svg>
+<section><small>02 / Identity</small><h2>Peak</h2>
+<p>A visual identity for a fictional trail network. I built the mountain mark from two intersecting slopes and paired it with wide lettering. On trail markers, amber arrows carry the directional information.</p>
+<dl><dt>Role</dt><dd>Brand and wayfinding designer</dd><dt>Deliverables</dt><dd>Mountain symbol, wordmark, color palette and trail marker</dd></dl></section>
+</article>
+</div>
+<footer><span>Linh Nguyen</span><span>Independent design practice</span></footer>
+</main>
+<script>
+const buttons=document.querySelectorAll('button');
+buttons.forEach(button=>button.addEventListener('click',()=>{
+ buttons.forEach(item=>{
+ const active=item===button;
+ item.setAttribute('aria-pressed',active);
+ document.getElementById(item.getAttribute('aria-controls')).hidden=!active;
+ });
+}));
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+VAS Arena. One-shot source generation. No tools, file access, network or follow-up.
+Shared skill descriptions (context only):
+- html-wireframe: Direct-invocation specialist for low-fidelity, self-contained HTML wireframes that test information hierarchy, content, navigation, task flow, and responsive structure before visual design. Use when the user explicitly invokes html-wireframe or the broad html skill routes a wireframe request here.
+- frontend-design: Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.
+- web-design-guidelines: Review files for compliance with Web Interface Guidelines.
+Remix brief:
+Use html-wireframe, frontend-design and web-design-guidelines to build a landing page for Forma studio. Sketch mobile and desktop layouts, then deliver one offline forma.html with inline CSS and JS. Use a cream background, large type and three Canvas studies with a Next project button. Add a Studio dialog that closes with Escape. Test at 320, 390 and 1440 px and try Tab and Enter. Return the HTML file and report which checks ran.
+Submission contract overrides delivery and testing instructions: Return a single complete self-contained HTML file with inline CSS and JS. The evaluator will run tests separately. No claims of testing. Respond with source only, no prose or markdown. Keep it concise (aim for under 1500 tokens).
