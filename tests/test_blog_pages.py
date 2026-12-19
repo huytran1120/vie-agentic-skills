@@ -114,6 +114,8 @@ SLUGS = (
     "so-sanh-claude-md-agents-md-cursorrules-va-progressive-disclosure",
     "edit-video-talking-head-bang-claude-code-va-bo-skill-video-creator",
     "bo-starter-pack-vas-frontend-nextjs-indie-saas-va-backend-api",
+    "20-repo-ai-audio-studio-cho-codex-va-claude-code",
+    "pipeline-voxcpm2-mmaudio-faster-whisper-ace-step-cho-video-ai",
 )
 LINKED_SKILLS = {
     "ai-agents-architect",

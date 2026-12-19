@@ -918,6 +918,162 @@ SKILL_DEEP_GUIDES = {
             ("How do I install text-to-cad and CadQuery skills without NPX?", "Run ./vas install cad cad-code-generation print3d fea pcb --target <agent> --mode link using the Python 3 VAS CLI, or use Copy Agent Prompt on VAS."),
         ),
     },
+    "ai-audio-studio": {
+        "title_en": "AI Audio Studio Skill — 20 Open-Source Audio Tools for Codex & Claude — VAS",
+        "h1_en": "AI Audio Studio: Orchestrate Voice, Music, SFX, Captions & Mastering Locally",
+        "desc_en": "Turn Codex, Claude Code, or Antigravity into a local audio studio with hardware checks, license matrix across 20 open-source repos, and zero-NPX VAS routing (MIT).",
+        "what_it_changes": (
+            "<p><strong>ai-audio-studio</strong> is an independently authored MIT orchestrator that maps the full <code>SCRIPT → VOICE → MUSIC → SFX → CAPTIONS → FINAL MIX</code> pipeline across 20 open-source audio repositories.</p>"
+            "<ul>"
+            "<li><strong>Hardware-first routing:</strong> Checks GPU VRAM, Apple Silicon MPS, disk space, and FFmpeg before recommending which stack to install.</li>"
+            "<li><strong>Start-with-4 default:</strong> Prioritizes <code>VoxCPM2</code>, <code>MMAudio</code>, <code>faster-whisper</code>, and <code>ACE-Step 1.5</code>, with <code>Kokoro-82M</code> CPU/Mac fallback and <code>Spotify Pedalboard</code> mastering.</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use ai-audio-studio to inspect my machine hardware and recommend the minimal local stack for voiceover, background music, captions, and mastering.",
+            "Plan a 60-second product demo audio pipeline separating dry voice, music bed, and foley SFX stems.",
+        ),
+        "related_skills": (
+            ("voxcpm-voice-design", "voxcpm-voice-design (VoxCPM2 & Kokoro-82M TTS/cloning)"),
+            ("faster-whisper", "faster-whisper (CTranslate2 speech-to-text & SRT/VTT)"),
+            ("mmaudio-video-sfx", "mmaudio-video-sfx (synchronized video-to-audio foley)"),
+        ),
+        "related_blog": ("20-repo-ai-audio-studio-cho-codex-va-claude-code", "20 Open-Source AI Audio Repos for Codex & Claude Code"),
+        "faqs": (
+            ("Which 4 tools should beginners start with?", "Start with VoxCPM2 for voiceover, ACE-Step 1.5 for music, MMAudio for video SFX, and faster-whisper for transcription/captions."),
+            ("How do I install ai-audio-studio without NPX?", "Run ./vas install ai-audio-studio --target <agent> --mode link using the Python 3 VAS CLI."),
+        ),
+    },
+    "voxcpm-voice-design": {
+        "title_en": "VoxCPM2 Voice Design Skill — Multilingual TTS & Cloning (Apache-2.0) — VAS",
+        "h1_en": "VoxCPM2 Voice Design & Kokoro-82M: Local Multilingual TTS and Cloning",
+        "desc_en": "Run VoxCPM2 (2B, 30 languages) for voice design and controllable cloning, with Kokoro-82M CPU/Apple Silicon fallback and sibling tool routing (MIT runbook).",
+        "what_it_changes": (
+            "<p><strong>voxcpm-voice-design</strong> provides verified Python setup for <code>OpenBMB/VoxCPM</code> (VoxCPM2, Apache-2.0) alongside lightweight <code>hexgrad/kokoro</code> (Kokoro-82M, Apache-2.0) when CUDA is unavailable.</p>"
+            "<ul>"
+            "<li><strong>Hardware-aware voice synthesis:</strong> Use VoxCPM2 on CUDA GPUs or Kokoro-82M with <code>PYTORCH_ENABLE_MPS_FALLBACK=1</code> on Apple Silicon Macs.</li>"
+            "<li><strong>License-safe selection:</strong> Includes quick triage across F5-TTS, CosyVoice, Dia, OpenVoice, ChatTTS, IndexTTS, and RVC.</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use voxcpm-voice-design to generate a clean 48 kHz voiceover stem for my narration script, choosing Kokoro-82M if no NVIDIA GPU is present.",
+            "Compare VoxCPM2, Dia, and F5-TTS for a two-speaker technical explainer.",
+        ),
+        "related_skills": (
+            ("ai-audio-studio", "ai-audio-studio (full local audio production orchestrator)"),
+            ("faster-whisper", "faster-whisper (generate SRT/VTT from dry voice stems)"),
+            ("pedalboard-audio-mastering", "pedalboard-audio-mastering (EQ, compression & reverb polish)"),
+        ),
+        "related_blog": ("pipeline-voxcpm2-mmaudio-faster-whisper-ace-step-cho-video-ai", "Local Audio Pipeline: VoxCPM2, MMAudio & ACE-Step 1.5"),
+        "faqs": (
+            ("Does VoxCPM2 run without a GPU?", "VoxCPM2 officially recommends Python 3.10–3.12, PyTorch >=2.5.0, and CUDA >=12.0; on CPU or Apple Silicon, this runbook routes to Kokoro-82M."),
+            ("How do I install voxcpm-voice-design without NPX?", "Run ./vas install voxcpm-voice-design --target <agent> --mode link using the Python 3 VAS CLI."),
+        ),
+    },
+    "faster-whisper": {
+        "title_en": "faster-whisper Skill — Fast Local Transcription & SRT/VTT Subtitles — VAS",
+        "h1_en": "faster-whisper: CTranslate2 Speech-to-Text, VAD & Automated Subtitles",
+        "desc_en": "Transcribe audio and video up to 4x faster than Whisper with CTranslate2, Silero VAD filtering, word-level timestamps, and SRT/VTT subtitle export.",
+        "what_it_changes": (
+            "<p>Powered by <code>SYSTRAN/faster-whisper</code> (MIT), this runbook configures fast local transcription via CTranslate2 and PyAV—no system FFmpeg installation required for decoding MP4, MOV, WAV, or MP3.</p>"
+            "<ul>"
+            "<li><strong>Prevent silence hallucinations:</strong> Enables Silero <code>vad_filter=True</code> and <code>word_timestamps=True</code> by default.</li>"
+            "<li><strong>CPU and GPU tuning:</strong> Recommends <code>compute_type=\"int8\"</code> for fast CPU/laptop transcription and pairs cleanly with <code>whisperx-captions</code> for diarization.</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use faster-whisper to transcribe interview.mp4 with Silero VAD enabled and export clean SRT and VTT subtitle files.",
+            "Choose the best faster-whisper model size and compute_type for a laptop without CUDA.",
+        ),
+        "related_skills": (
+            ("whisperx-captions", "whisperx-captions (forced phoneme alignment & speaker diarization)"),
+            ("remotion-captions", "remotion-captions (animated video captions in React)"),
+            ("ai-audio-studio", "ai-audio-studio (full local audio pipeline orchestrator)"),
+        ),
+        "related_blog": ("20-repo-ai-audio-studio-cho-codex-va-claude-code", "20 Open-Source AI Audio Repos for Codex & Claude Code"),
+        "faqs": (
+            ("Does faster-whisper require FFmpeg?", "No. faster-whisper decodes audio and video files directly through PyAV."),
+            ("When should I switch from faster-whisper to WhisperX?", "Switch to whisperx-captions when you need forced phoneme word alignment or multi-speaker diarization."),
+        ),
+    },
+    "mmaudio-video-sfx": {
+        "title_en": "MMAudio Video SFX Skill — Synchronized Foley & Sound Effects — VAS",
+        "h1_en": "MMAudio: Generate Synchronized Video-to-Audio Sound Effects Locally",
+        "desc_en": "Generate frame-synced foley and sound effects for silent video clips with MMAudio (MIT, large_44k_v2, ~6 GB VRAM in fp16), including prompt guardrails.",
+        "what_it_changes": (
+            "<p>Based on <code>hkchengrex/MMAudio</code> (MIT, Sony Research Inc.), this runbook covers setup and prompting for synchronized video-to-audio synthesis using CLIP (<code>8 FPS</code>) and Synchformer (<code>25 FPS</code>).</p>"
+            "<ul>"
+            "<li><strong>Honest failure-mode guardrails:</strong> Avoids speech and soundtrack prompts where MMAudio underperforms, routing dialogue to <code>voxcpm-voice-design</code> and music to <code>ace-step-music-gen</code>.</li>"
+            "<li><strong>Clean stem output:</strong> Produces standalone SFX clips sized to video duration for ducking and loudness control.</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use mmaudio-video-sfx to write an acoustic foley prompt and CLI command for an 8-second silent clip of rain on a glass window.",
+            "Review my video scene list and decide which clips should use MMAudio SFX versus ACE-Step 1.5 music.",
+        ),
+        "related_skills": (
+            ("ace-step-music-gen", "ace-step-music-gen (local music generation with ACE-Step 1.5)"),
+            ("pedalboard-audio-mastering", "pedalboard-audio-mastering (mix & master SFX with voiceover)"),
+            ("ffmpeg-skill", "ffmpeg-skill (mux stems & normalize loudness)"),
+        ),
+        "related_blog": ("pipeline-voxcpm2-mmaudio-faster-whisper-ace-step-cho-video-ai", "Local Audio Pipeline: VoxCPM2, MMAudio & ACE-Step 1.5"),
+        "faqs": (
+            ("How much GPU VRAM does MMAudio need?", "Per the upstream README, the default large_44k_v2 model uses around 6 GB of GPU memory in 16-bit inference mode."),
+            ("Should MMAudio generate background music?", "No. Upstream documents weak background music quality; use ace-step-music-gen for music tracks and keep MMAudio for foley/SFX."),
+        ),
+    },
+    "ace-step-music-gen": {
+        "title_en": "ACE-Step 1.5 Skill — Local Open-Source AI Music Generation — VAS",
+        "h1_en": "ACE-Step 1.5: Generate Full Songs & Backing Tracks Locally (MIT)",
+        "desc_en": "Run ACE-Step 1.5 locally with uv, choosing 2B or XL 4B DiT models by VRAM, launching the Gradio UI or API, and comparing YuE and Sonic Pi.",
+        "what_it_changes": (
+            "<p>Grounded in <code>ACE-Music/ACE-Step-1.5</code> (MIT), this runbook helps agents pick the right model tier for your GPU VRAM (2B DiT ~4.7 GB vs XL 4B DiT ~9 GB weights) and export clean instrumental beds for video production.</p>"
+            "<ul>"
+            "<li><strong>One-workflow launch:</strong> Uses <code>uv sync</code>, <code>uv run acestep</code>, and <code>uv run acestep-api</code> with persistent <code>.env</code> config.</li>"
+            "<li><strong>Sibling music routing:</strong> Summarizes when to switch to <code>YuE</code> (Apache-2.0) or live-coded <code>Sonic Pi</code>.</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use ace-step-music-gen to select the right ACE-Step 1.5 model tier for a 12 GB GPU and draft an instrumental backing-track prompt.",
+            "Compare ACE-Step 1.5, YuE, and Sonic Pi for repeatable tutorial background music.",
+        ),
+        "related_skills": (
+            ("mmaudio-video-sfx", "mmaudio-video-sfx (synchronized video sound effects)"),
+            ("pedalboard-audio-mastering", "pedalboard-audio-mastering (mastering & stem EQ)"),
+            ("ai-audio-studio", "ai-audio-studio (20-tool local audio studio orchestrator)"),
+        ),
+        "related_blog": ("pipeline-voxcpm2-mmaudio-faster-whisper-ace-step-cho-video-ai", "Local Audio Pipeline: VoxCPM2, MMAudio & ACE-Step 1.5"),
+        "faqs": (
+            ("What Python version does ACE-Step 1.5 require?", "Python 3.11–3.12 (ROCm on Windows requires Python 3.12)."),
+            ("How do I run ACE-Step 1.5 headless?", "Use uv run acestep-api after uv sync to expose the local REST API."),
+        ),
+    },
+    "pedalboard-audio-mastering": {
+        "title_en": "Spotify Pedalboard Skill — Python Audio Mastering & Stem Mixing — VAS",
+        "h1_en": "Spotify Pedalboard: Programmatic EQ, Compression, Reverb & FFmpeg Mastering",
+        "desc_en": "Process voice stems with O(1)-memory streaming in Spotify Pedalboard (Python), pairing UVR6 stem separation, Audacity cleanup, and FFmpeg -14 LUFS loudness normalization.",
+        "what_it_changes": (
+            "<p>This independently authored MIT runbook wraps <code>spotify/pedalboard</code> (GPLv3) into a clean chunk-streaming mastering chain (<code>HighpassFilter → Compressor → Gain → Reverb → Limiter</code>) that keeps state continuous across buffers.</p>"
+            "<ul>"
+            "<li><strong>Complete final-mix stack:</strong> Clarifies when to use UVR6 for stem separation, Audacity for manual edits, and FFmpeg for automated ducking and loudness checks.</li>"
+            "<li><strong>Platform loudness targets:</strong> Ready-to-run commands targeting <code>-14 LUFS</code> web video and <code>-16 LUFS</code> podcasts.</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use pedalboard-audio-mastering to write a streaming Python script that cleans and limits 01_voice.wav before FFmpeg ducking.",
+            "Mix 01_voice_master.wav, 02_music.wav, and 03_sfx.wav to -14 LUFS for YouTube and Reels.",
+        ),
+        "related_skills": (
+            ("ffmpeg-skill", "ffmpeg-skill (FFmpeg filtergraphs, muxing & loudnorm)"),
+            ("ai-audio-studio", "ai-audio-studio (full local audio pipeline orchestrator)"),
+            ("voxcpm-voice-design", "voxcpm-voice-design (generate dry narration stems)"),
+        ),
+        "related_blog": ("20-repo-ai-audio-studio-cho-codex-va-claude-code", "20 Open-Source AI Audio Repos for Codex & Claude Code"),
+        "faqs": (
+            ("Why pass reset=False inside the Pedalboard streaming loop?", "Keeping reset=False preserves compressor and reverb state across chunks so there are no audible clicks at buffer boundaries."),
+            ("What license applies to Spotify Pedalboard and Audacity?", "Both upstream projects are GPLv3, and UVR6 uses a custom license; review obligations before redistributing closed-source binaries."),
+        ),
+    },
 }
 
 
@@ -968,6 +1124,8 @@ FLAGSHIP_SKILL_IDS = (
     "postgres-schema-design", "system-prompt-defense-audit", "3d-games", "web-game-architecture",
     "tdd-workflows-tdd-refactor", "playwright-skill", "threads-growth", "hook-writer",
     "egm-review", "skillopt-sleep", "research-slides", "ncu-report-skill", "safe-package-add",
+    "ai-audio-studio", "voxcpm-voice-design", "faster-whisper",
+    "mmaudio-video-sfx", "ace-step-music-gen", "pedalboard-audio-mastering",
 )
 
 # Short editorial metadata for skills without a full deep guide.

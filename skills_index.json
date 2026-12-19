@@ -926,6 +926,28 @@
     "author": "WHOISABHISHEKADHIKARI"
   },
   {
+    "id": "ace-step-music-gen",
+    "canonical_id": "ace-step-music-gen",
+    "name": "ace-step-music-gen",
+    "path": "skills/ace-step-music-gen",
+    "description": "Generate local full-length music and instrumental backing tracks from prompts and lyrics using ACE-Step 1.5 (MIT). Covers uv setup, VRAM tiering (2B vs XL 4B DiT), Gradio UI/API launch, plus selection guidance for YuE (Apache-2.0) and Sonic Pi.",
+    "category": "media",
+    "tags": [
+      "ace-step",
+      "music-generation",
+      "ai-music",
+      "soundtrack",
+      "background-music",
+      "yue",
+      "sonic-pi",
+      "lora"
+    ],
+    "risk": "safe",
+    "source": "local-original",
+    "author": "Vie Agentic Skill contributors",
+    "license": "MIT"
+  },
+  {
     "id": "action-3d",
     "canonical_id": "action-3d",
     "name": "action-3d",
@@ -10229,6 +10251,30 @@
     ],
     "risk": "critical",
     "source": "community"
+  },
+  {
+    "id": "ai-audio-studio",
+    "canonical_id": "ai-audio-studio",
+    "name": "ai-audio-studio",
+    "path": "skills/ai-audio-studio",
+    "description": "Orchestrate a complete open-source local AI audio production studio (SCRIPT -> VOICE -> MUSIC -> SFX -> CAPTIONS -> FINAL MIX). Inspects hardware and VRAM first, then routes work to VoxCPM2, Kokoro-82M, faster-whisper, WhisperX, MMAudio, ACE-Step 1.5, Spotify Pedalboard, UVR6, Audacity, and FFmpeg using zero-NPX VAS installs.",
+    "category": "voice-agents",
+    "tags": [
+      "audio-studio",
+      "voiceover",
+      "tts",
+      "music-generation",
+      "sfx",
+      "transcription",
+      "mastering",
+      "open-source-audio",
+      "codex",
+      "claude-code"
+    ],
+    "risk": "safe",
+    "source": "local-original",
+    "author": "Vie Agentic Skill contributors",
+    "license": "MIT"
   },
   {
     "id": "ai-audiobook-narration",
@@ -66688,6 +66734,28 @@
     "source_revision": "f50704da7f6f3fd4018f0afbd9d158de7b7170f6"
   },
   {
+    "id": "mmaudio-video-sfx",
+    "canonical_id": "mmaudio-video-sfx",
+    "name": "mmaudio-video-sfx",
+    "path": "skills/mmaudio-video-sfx",
+    "description": "Generate synchronized foley and sound effects matched to silent video clips using MMAudio (MIT, Sony Research). Covers PyTorch 2.5.1+ setup, large_44k_v2 (~6 GB VRAM in fp16), CLI invocation, prompt phrasing, and upstream failure modes.",
+    "category": "media",
+    "tags": [
+      "mmaudio",
+      "sfx",
+      "sound-effects",
+      "foley",
+      "video-to-audio",
+      "ai-video",
+      "audio-sync",
+      "post-production"
+    ],
+    "risk": "safe",
+    "source": "local-original",
+    "author": "Vie Agentic Skill contributors",
+    "license": "MIT"
+  },
+  {
     "id": "mmx-cli",
     "canonical_id": "mmx-cli",
     "name": "mmx-cli",
@@ -72761,6 +72829,30 @@
     "source_repo": "https://github.com/SDF-01/GloriousAgentSkills",
     "has_scripts": true,
     "source_revision": "f50704da7f6f3fd4018f0afbd9d158de7b7170f6"
+  },
+  {
+    "id": "pedalboard-audio-mastering",
+    "canonical_id": "pedalboard-audio-mastering",
+    "name": "pedalboard-audio-mastering",
+    "path": "skills/pedalboard-audio-mastering",
+    "description": "Apply studio-grade audio effects, compression, reverb, VST3/AU plugins, and O(1)-memory resampling in Python with Spotify Pedalboard (GPLv3). Pairs with Ultimate Vocal Remover (UVR6), Audacity, and FFmpeg for stem separation, cleanup, ducking, and loudness mastering.",
+    "category": "media-processing",
+    "tags": [
+      "pedalboard",
+      "audio-mastering",
+      "mixing",
+      "stems",
+      "uvr",
+      "audacity",
+      "ffmpeg",
+      "compressor",
+      "reverb",
+      "loudnorm"
+    ],
+    "risk": "safe",
+    "source": "local-original",
+    "author": "Vie Agentic Skill contributors",
+    "license": "MIT"
   },
   {
     "id": "peer-review",
@@ -99956,6 +100048,30 @@
     "author": "beatra-ai"
   },
   {
+    "id": "voxcpm-voice-design",
+    "canonical_id": "voxcpm-voice-design",
+    "name": "voxcpm-voice-design",
+    "path": "skills/voxcpm-voice-design",
+    "description": "Design voices from text descriptions, generate 30-language multilingual speech, and run controllable voice cloning with VoxCPM2 (Apache-2.0). Includes lightweight Kokoro-82M fallback for CPU and Apple Silicon, plus routing for CosyVoice, Dia, F5-TTS, OpenVoice, ChatTTS, IndexTTS, and RVC.",
+    "category": "voice-agents",
+    "tags": [
+      "voxcpm2",
+      "kokoro",
+      "tts",
+      "voice-design",
+      "voice-cloning",
+      "multilingual-speech",
+      "f5-tts",
+      "cosyvoice",
+      "dia",
+      "voiceover"
+    ],
+    "risk": "safe",
+    "source": "local-original",
+    "author": "Vie Agentic Skill contributors",
+    "license": "MIT"
+  },
+  {
     "id": "vpn-setup",
     "canonical_id": "vpn-setup",
     "name": "vpn-setup",
@@ -101081,6 +101197,29 @@
     "source": "community",
     "author": "renat",
     "has_scripts": true
+  },
+  {
+    "id": "whisperx-captions",
+    "canonical_id": "whisperx-captions",
+    "name": "whisperx-captions",
+    "path": "skills/whisperx-captions",
+    "description": "Run word-level forced phoneme alignment and multi-speaker diarization using WhisperX (BSD-2-Clause, faster-whisper backend). Includes triage against faster-whisper, OpenAI Whisper, and Microsoft VibeVoice-ASR for accurate synced subtitles and long-form meeting transcripts.",
+    "category": "voice-agents",
+    "tags": [
+      "whisperx",
+      "diarization",
+      "word-timestamps",
+      "subtitles",
+      "captions",
+      "asr",
+      "transcription",
+      "faster-whisper",
+      "vibevoice"
+    ],
+    "risk": "safe",
+    "source": "local-original",
+    "author": "Vie Agentic Skill contributors",
+    "license": "MIT"
   },
   {
     "id": "why-did-this-post-flop",

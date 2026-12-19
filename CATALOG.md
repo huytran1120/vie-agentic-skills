@@ -1,6 +1,6 @@
 # Vie Agentic Skill (VAS) - Catalog
 
-Tổng hợp **5,811** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
+Tổng hợp **5,817** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
 
 | Danh mục | Số lượng | Lệnh cài đặt nhanh |
 | :--- | :---: | :--- |
@@ -78,8 +78,8 @@ Tổng hợp **5,811** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **lifestyle** | 1 skills | `./vas install --category lifestyle --target codex` |
 | **marketing** | 430 skills | `./vas install --category marketing --target codex` |
 | **mcp** | 8 skills | `./vas install --category mcp --target codex` |
-| **media** | 156 skills | `./vas install --category media --target codex` |
-| **media-processing** | 2 skills | `./vas install --category media-processing --target codex` |
+| **media** | 158 skills | `./vas install --category media --target codex` |
+| **media-processing** | 3 skills | `./vas install --category media-processing --target codex` |
 | **memory** | 7 skills | `./vas install --category memory --target codex` |
 | **meta** | 38 skills | `./vas install --category meta --target codex` |
 | **ml-ops** | 1 skills | `./vas install --category ml-ops --target codex` |
@@ -116,7 +116,7 @@ Tổng hợp **5,811** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **travel** | 1 skills | `./vas install --category travel --target codex` |
 | **uncategorized** | 9 skills | `./vas install --category uncategorized --target codex` |
 | **video** | 6 skills | `./vas install --category video --target codex` |
-| **voice-agents** | 7 skills | `./vas install --category voice-agents --target codex` |
+| **voice-agents** | 10 skills | `./vas install --category voice-agents --target codex` |
 | **web** | 3 skills | `./vas install --category web --target codex` |
 | **web-development** | 70 skills | `./vas install --category web-development --target codex` |
 | **workflow** | 525 skills | `./vas install --category workflow --target codex` |
@@ -4659,10 +4659,11 @@ Tổng hợp **5,811** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `protect-mcp-governance` | `critical` | Agent governance skill for MCP tool calls — Cedar policy authoring, shadow-to... |
 | `serply-search-mcp` | `safe` | Search Google, Bing, Google News and Google Scholar, and read public pages, w... |
 
-### MEDIA (156 skills)
+### MEDIA (158 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
+| `ace-step-music-gen` | `safe` | Generate local full-length music and instrumental backing tracks from prompts... |
 | `ai-audiobook-narration` | `critical` | Install and use the official AI Audiobook Generator package, pinned by digest... |
 | `ai-headshot-studio` | `critical` | Install and use the official AI Headshot Generator package, pinned by digest,... |
 | `ai-image-generation-studio` | `critical` | Install and use the official AI Image Generator package, pinned by digest, fo... |
@@ -4699,6 +4700,7 @@ Tổng hợp **5,811** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `manimce-best-practices` | `safe` | Trigger when: (1) User mentions 'manim' or 'Manim Community' or 'ManimCE', (2... |
 | `manimgl-best-practices` | `safe` | Trigger when: (1) User mentions 'manimgl' or 'ManimGL' or '3b1b manim', (2) C... |
 | `md2video-audio` | `critical` | Convert Markdown documents into narrated MP4 videos with synchronized visuals... |
+| `mmaudio-video-sfx` | `safe` | Generate synchronized foley and sound effects matched to silent video clips u... |
 | `motion-overlays` | `safe` | Brand motion graphics for creator videos - a Remotion component kit (key phra... |
 | `muapi-media` | `critical` | Generate images and videos with MuAPI's schema-driven asynchronous media API ... |
 | `music-and-sound` | `safe` | Scores a vlog with Epidemic Sound - one music cue per section edited to exact... |
@@ -4820,10 +4822,11 @@ Tổng hợp **5,811** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `youtube-export` | `safe` | DaVinci Resolve Deliver settings for great YouTube quality without 25 GB file... |
 | `zhongcao-cover-maker` | `critical` | Install and use the official Xiaohongshu Cover Maker package, pinned by diges... |
 
-### MEDIA-PROCESSING (2 skills)
+### MEDIA-PROCESSING (3 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
+| `pedalboard-audio-mastering` | `safe` | Apply studio-grade audio effects, compression, reverb, VST3/AU plugins, and O... |
 | `transcript-intelligence` | `safe` | Use when the user wants to summarize, analyze, or repurpose transcripts from ... |
 | `video-content-extractor` | `safe` | Extract key frames from MP4 videos at configurable intervals, run Tesseract O... |
 
@@ -5878,10 +5881,11 @@ Tổng hợp **5,811** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `youtube-notetaker` | `critical` | Turn YouTube talks into local study notes with slides, transcripts, editable ... |
 | `yt-tutor-video-edit` | `unknown` | Faiz's YouTube tutorial workflow, from a raw screen recording to an upload-re... |
 
-### VOICE-AGENTS (7 skills)
+### VOICE-AGENTS (10 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
+| `ai-audio-studio` | `safe` | Orchestrate a complete open-source local AI audio production studio (SCRIPT -... |
 | `audio-transcriber` | `critical` | Transform audio recordings into professional Markdown documentation with inte... |
 | `auri-core` | `critical` | Auri: assistente de voz inteligente (Alexa + modelo Claude configurado e veri... |
 | `chatterbox` | `safe` | Open-source neural voiceover and voice cloning synthesis by Resemble AI. Cove... |
@@ -5889,6 +5893,8 @@ Tổng hợp **5,811** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `faster-whisper` | `safe` | High-performance speech-to-text transcription and subtitle generation using f... |
 | `pipecat-friday-agent` | `critical` | Build a low-latency, Iron Man-inspired tactical voice assistant (F.R.I.D.A.Y.... |
 | `voice-ai-development` | `critical` | Expert in building voice AI applications - from real-time voice |
+| `voxcpm-voice-design` | `safe` | Design voices from text descriptions, generate 30-language multilingual speec... |
+| `whisperx-captions` | `safe` | Run word-level forced phoneme alignment and multi-speaker diarization using W... |
 
 ### WEB (3 skills)
 

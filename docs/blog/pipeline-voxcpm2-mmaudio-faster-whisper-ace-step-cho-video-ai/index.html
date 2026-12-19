@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pipeline VoxCPM2, MMAudio &amp; ACE-Step 1.5 Cho Video</title>
+  <meta name="description" content="Hướng dẫn dựng pipeline âm thanh video cục bộ với VoxCPM2, ACE-Step 1.5, MMAudio, faster-whisper và Pedalboard, cài Zero-NPX trên VAS.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/pipeline-voxcpm2-mmaudio-faster-whisper-ace-step-cho-video-ai/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Pipeline VoxCPM2, MMAudio &amp; ACE-Step 1.5 Cho Video">
+  <meta property="og:description" content="Hướng dẫn dựng pipeline âm thanh video cục bộ với VoxCPM2, ACE-Step 1.5, MMAudio, faster-whisper và Pedalboard, cài Zero-NPX trên VAS.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/pipeline-voxcpm2-mmaudio-faster-whisper-ace-step-cho-video-ai/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/voxcpm2-mmaudio-ace-step-pipeline.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pipeline VoxCPM2, MMAudio &amp; ACE-Step 1.5 Cho Video">
+  <meta name="twitter:description" content="Hướng dẫn dựng pipeline âm thanh video cục bộ với VoxCPM2, ACE-Step 1.5, MMAudio, faster-whisper và Pedalboard, cài Zero-NPX trên VAS.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/voxcpm2-mmaudio-ace-step-pipeline.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Pipeline VoxCPM2, MMAudio & ACE-Step 1.5 Cho Video","description":"Hướng dẫn dựng pipeline âm thanh video cục bộ với VoxCPM2, ACE-Step 1.5, MMAudio, faster-whisper và Pedalboard, cài Zero-NPX trên VAS.","url":"https://vie-agentic-skills.vercel.app/blog/pipeline-voxcpm2-mmaudio-faster-whisper-ace-step-cho-video-ai/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/pipeline-voxcpm2-mmaudio-faster-whisper-ace-step-cho-video-ai/","inLanguage":["vi","en"],"datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/voxcpm2-mmaudio-ace-step-pipeline.jpg"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.817</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,817</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
+  data-page-titles="{&quot;vi&quot;: &quot;Pipeline VoxCPM2, MMAudio &amp; ACE-Step 1.5 Cho Video&quot;, &quot;en&quot;: &quot;VoxCPM2, MMAudio &amp; ACE-Step 1.5 Local Audio Pipeline&quot;}"
+  data-page-descriptions="{&quot;vi&quot;: &quot;Hướng dẫn dựng pipeline âm thanh video cục bộ với VoxCPM2, ACE-Step 1.5, MMAudio, faster-whisper và Pedalboard, cài Zero-NPX trên VAS.&quot;, &quot;en&quot;: &quot;Build a local multi-stem video audio pipeline with VoxCPM2, ACE-Step 1.5, MMAudio, faster-whisper, and Pedalboard using zero-NPX VAS skills.&quot;}">
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">AI Audio Pipeline · Thực chiến sản xuất video</span><span data-language="en" hidden>AI Audio Pipeline · Hands-On Video Production</span></p>
+    <h1><span data-language="vi">Pipeline VoxCPM2, MMAudio, faster-whisper &amp; ACE-Step 1.5: Dựng Âm Thanh Video Hoàn Chỉnh Cục Bộ</span><span data-language="en" hidden>Local Video Audio Pipeline: VoxCPM2, ACE-Step 1.5, MMAudio, faster-whisper &amp; Pedalboard</span></h1>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-19">2026-12-19</time></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/voxcpm2-mmaudio-ace-step-pipeline.jpg" alt="Minh họa dòng thời gian đa track gồm 01 Voice VoxCPM2, 02 Music ACE-Step 1.5, 03 SFX MMAudio, 04 SRT faster-whisper và thanh Master -14 LUFS" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
+
+      <p class="guide-lead" data-language="vi">Sau khi xem bức tranh tổng thể trong <a href="../20-repo-ai-audio-studio-cho-codex-va-claude-code/" data-guide-link>20 repo AI Audio Studio mã nguồn mở</a>, bài viết này đi thẳng vào quy trình kỹ thuật 5 bước với nhóm <strong>Start-with-4</strong> cộng bước master tự động: tách từng lớp giọng đọc, nhạc nền, tiếng động và phụ đề thành tệp WAV riêng để tái tạo dễ dàng trong mọi dự án video AI trên <a href="https://github.com/huytran1120/vie-agentic-skills">Vie Agentic Skill (VAS)</a>.</p>
+      <p class="guide-lead" data-language="en" hidden>Building on our overview of <a href="../20-repo-ai-audio-studio-cho-codex-va-claude-code/" data-guide-link>20 open-source AI Audio Studio repos</a>, this walkthrough implements the concrete five-stage <strong>Start-with-4</strong> workflow plus automated mastering—keeping voice, music, foley, and captions in clean standalone stems inside your <a href="https://github.com/huytran1120/vie-agentic-skills">Vie Agentic Skill (VAS)</a> workspace.</p>
+
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#kien-truc-5-buoc"><span data-language="vi">1. Kiến trúc 5 bước tách stem rõ ràng</span><span data-language="en" hidden>1. Five-Stage Multi-Stem Architecture</span></a></li>
+          <li><a href="#giong-doc-va-nhac-nen"><span data-language="vi">2. Bước 1–2: Lời thoại VoxCPM2 / Kokoro-82M &amp; nhạc ACE-Step 1.5</span><span data-language="en" hidden>2. Stages 1–2: Voiceover &amp; ACE-Step 1.5 Music Bed</span></a></li>
+          <li><a href="#sfx-va-phu-de"><span data-language="vi">3. Bước 3–4: Foley MMAudio &amp; phụ đề faster-whisper / WhisperX</span><span data-language="en" hidden>3. Stages 3–4: MMAudio SFX &amp; Caption Alignment</span></a></li>
+          <li><a href="#mix-master-cuoi"><span data-language="vi">4. Bước 5: Mix &amp; Master tự động bằng Pedalboard + FFmpeg</span><span data-language="en" hidden>4. Stage 5: Streaming Mastering with Pedalboard &amp; FFmpeg</span></a></li>
+          <li><a href="#danh-doi-va-loi-thuong-gap"><span data-language="vi">5. Bảng đánh đổi VRAM &amp; lỗi thường gặp cần tránh</span><span data-language="en" hidden>5. VRAM Trade-Offs &amp; Common Pitfalls</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="kien-truc-5-buoc"><span data-language="vi">1. Kiến trúc 5 bước tách stem rõ ràng</span><span data-language="en" hidden>1. Five-Stage Multi-Stem Architecture</span></h2>
+      <div data-language="vi">
+        <p>Sai lầm phổ biến nhất là cố sinh cả lời thoại, nhạc và tiếng động bằng một mô hình duy nhất. Thay vào đó, hãy cố định cấu trúc thư mục <code>audio/</code> tách rời từng lớp:</p>
+        <pre><code>audio/
+├── 01_voice.wav          # Giọng đọc khô (VoxCPM2 hoặc Kokoro-82M)
+├── 02_music.wav          # Nhạc nền không lời (ACE-Step 1.5)
+├── 03_sfx.wav            # Tiếng động khớp khung hình (MMAudio)
+├── 04_captions.srt       # Phụ đề trích xuất từ 01_voice.wav
+└── final_mix.wav         # Bản master 48 kHz, -14 LUFS</code></pre>
+        <p>Khi mỗi lớp nằm trên một file độc lập, bạn có thể sửa một câu đọc lỗi mà không cần tạo lại nhạc nền hay căn chỉnh lại SFX.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>The biggest mistake in AI audio is asking one model to generate dialogue, music, and foley together. Keep a dedicated <code>audio/</code> directory with isolated stems:</p>
+        <pre><code>audio/
+├── 01_voice.wav          # Dry narration (VoxCPM2 or Kokoro-82M)
+├── 02_music.wav          # Instrumental bed (ACE-Step 1.5)
+├── 03_sfx.wav            # Frame-synced foley (MMAudio)
+├── 04_captions.srt       # Captions derived from 01_voice.wav
+└── final_mix.wav         # 48 kHz master normalized to -14 LUFS</code></pre>
+        <p>With isolated stems, revising a single sentence never forces you to regenerate music or resync sound effects.</p>
+      </div>
+
+      <h2 id="giong-doc-va-nhac-nen"><span data-language="vi">2. Bước 1–2: Lời thoại VoxCPM2 / Kokoro-82M &amp; nhạc ACE-Step 1.5</span><span data-language="en" hidden>2. Stages 1–2: Voiceover &amp; ACE-Step 1.5 Music Bed</span></h2>
+      <div data-language="vi">
+        <p>Ở bước lời thoại, skill <a data-catalog-skill="voxcpm-voice-design" href="../../?lang=vi&amp;skill=voxcpm-voice-design&amp;agent=codex">voxcpm-voice-design</a> dùng <strong>VoxCPM2</strong> (<code>OpenBMB/VoxCPM</code>, Apache-2.0, 2B tham số, 30 ngôn ngữ, khuyến nghị Python 3.10–3.12, PyTorch ≥ 2.5.0, CUDA ≥ 12.0). Nếu máy không có GPU NVIDIA (ví dụ Mac M1–M4 hoặc laptop CPU), runbook tự chuyển sang <strong>Kokoro-82M</strong> (<code>hexgrad/kokoro</code>, 82M tham số, kèm biến môi trường <code>PYTORCH_ENABLE_MPS_FALLBACK=1</code> trên Apple Silicon).</p>
+        <p>Ở bước nhạc nền, skill <a data-catalog-skill="ace-step-music-gen" href="../../?lang=vi&amp;skill=ace-step-music-gen&amp;agent=codex">ace-step-music-gen</a> hướng dẫn chạy <strong>ACE-Step 1.5</strong> qua <code>uv sync</code> và <code>uv run acestep</code> (hoặc <code>uv run acestep-api</code> cho chế độ REST API). Lưu ý chọn bản không lời (instrumental) để không đụng tần số với giọng thuyết minh ở bước mix cuối.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>For narration, <a data-catalog-skill="voxcpm-voice-design" href="../../?lang=en&amp;skill=voxcpm-voice-design&amp;agent=codex">voxcpm-voice-design</a> runs <strong>VoxCPM2</strong> (<code>OpenBMB/VoxCPM</code>, Apache-2.0, 2B parameters, 30 languages; Python 3.10–3.12, PyTorch ≥ 2.5.0, CUDA ≥ 12.0). On CPU-only laptops or Apple Silicon Macs, switch to <strong>Kokoro-82M</strong> (<code>hexgrad/kokoro</code>, 82M parameters, with <code>PYTORCH_ENABLE_MPS_FALLBACK=1</code> on macOS).</p>
+        <p>For backing music, <a data-catalog-skill="ace-step-music-gen" href="../../?lang=en&amp;skill=ace-step-music-gen&amp;agent=codex">ace-step-music-gen</a> launches <strong>ACE-Step 1.5</strong> via <code>uv sync</code> and <code>uv run acestep</code> (or <code>uv run acestep-api</code> for scripted workflows). Prompt for instrumental arrangements so lead vocals never clash with your narrator.</p>
+      </div>
+
+      <h2 id="sfx-va-phu-de"><span data-language="vi">3. Bước 3–4: Foley MMAudio &amp; phụ đề faster-whisper / WhisperX</span><span data-language="en" hidden>3. Stages 3–4: MMAudio SFX &amp; Caption Alignment</span></h2>
+      <div data-language="vi">
+        <p>Khi đã có clip hình câm (ví dụ render từ <a href="../tao-video-voi-claude-code-remotion/" data-guide-link>Remotion + Claude Code</a>), gọi <a data-catalog-skill="mmaudio-video-sfx" href="../../?lang=vi&amp;skill=mmaudio-video-sfx&amp;agent=codex">mmaudio-video-sfx</a> để sinh tiếng động khớp chuyển động qua CLIP (<code>384×384 @ 8 FPS</code>) và Synchformer (<code>25 FPS</code>):</p>
+        <pre><code>python demo.py --duration=8 --video=clips/scene_01.mp4 \
+  --prompt "crisp mechanical keyboard typing in a quiet studio room"</code></pre>
+        <p>Ở bước phụ đề, luôn chạy nhận diện trên tệp giọng khô <code>01_voice.wav</code> (chưa trộn nhạc nền):</p>
+        <ul>
+          <li>Video một người nói: dùng <a data-catalog-skill="faster-whisper" href="../../?lang=vi&amp;skill=faster-whisper&amp;agent=codex">faster-whisper</a> với <code>vad_filter=True</code> (không cần cài FFmpeg hệ thống, hỗ trợ <code>compute_type="int8"</code> trên CPU).</li>
+          <li>Podcast / phỏng vấn nhiều người nói: dùng <a data-catalog-skill="whisperx-captions" href="../../?lang=vi&amp;skill=whisperx-captions&amp;agent=codex">whisperx-captions</a> với token Hugging Face đọc qua biến môi trường <code>HF_TOKEN</code> để bật diarization và xuất timestamp chuẩn từng từ nạp vào <a data-catalog-skill="remotion-captions" href="../../?lang=vi&amp;skill=remotion-captions&amp;agent=codex">remotion-captions</a>.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <p>Once your silent video cuts are ready (for instance from <a href="../tao-video-voi-claude-code-remotion/" data-guide-link>Remotion + Claude Code</a>), run <a data-catalog-skill="mmaudio-video-sfx" href="../../?lang=en&amp;skill=mmaudio-video-sfx&amp;agent=codex">mmaudio-video-sfx</a> to synthesize motion-synced foley via CLIP (<code>384×384 @ 8 FPS</code>) and Synchformer (<code>25 FPS</code>):</p>
+        <pre><code>python demo.py --duration=8 --video=clips/scene_01.mp4 \
+  --prompt "crisp mechanical keyboard typing in a quiet studio room"</code></pre>
+        <p>Generate captions from the dry <code>01_voice.wav</code> stem before mixing music:</p>
+        <ul>
+          <li>Single narrator: <a data-catalog-skill="faster-whisper" href="../../?lang=en&amp;skill=faster-whisper&amp;agent=codex">faster-whisper</a> with <code>vad_filter=True</code> (PyAV decoding, no system FFmpeg needed, <code>compute_type="int8"</code> on CPU).</li>
+          <li>Multi-speaker interviews: <a data-catalog-skill="whisperx-captions" href="../../?lang=en&amp;skill=whisperx-captions&amp;agent=codex">whisperx-captions</a> with a read-scoped <code>HF_TOKEN</code> environment variable for diarization and word timings ready for <a data-catalog-skill="remotion-captions" href="../../?lang=en&amp;skill=remotion-captions&amp;agent=codex">remotion-captions</a>.</li>
+        </ul>
+      </div>
+
+      <h2 id="mix-master-cuoi"><span data-language="vi">4. Bước 5: Mix &amp; Master tự động bằng Pedalboard + FFmpeg</span><span data-language="en" hidden>4. Stage 5: Streaming Mastering with Pedalboard &amp; FFmpeg</span></h2>
+      <div data-language="vi">
+        <p>Cuối cùng, kết hợp <a data-catalog-skill="pedalboard-audio-mastering" href="../../?lang=vi&amp;skill=pedalboard-audio-mastering&amp;agent=codex">pedalboard-audio-mastering</a> (xử lý streaming bộ nhớ <code>O(1)</code> qua chuỗi <code>HighpassFilter → Compressor → Gain → Reverb → Limiter</code>) và <a data-catalog-skill="ffmpeg-skill" href="../../?lang=vi&amp;skill=ffmpeg-skill&amp;agent=codex">ffmpeg-skill</a> — xem thêm tại <a href="../xu-ly-video-va-am-thanh-tu-dong-voi-ffmpeg-va-ai/" data-guide-link>Xử lý video &amp; âm thanh tự động với FFmpeg</a> — để hạ âm lượng nhạc nền dưới lời thoại và chuẩn hóa <code>-14 LUFS</code> cho YouTube/Reels/TikTok (<code>-16 LUFS</code> cho podcast).</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Finish with <a data-catalog-skill="pedalboard-audio-mastering" href="../../?lang=en&amp;skill=pedalboard-audio-mastering&amp;agent=codex">pedalboard-audio-mastering</a> (<code>O(1)</code> memory streaming chain: <code>HighpassFilter → Compressor → Gain → Reverb → Limiter</code>) paired with <a data-catalog-skill="ffmpeg-skill" href="../../?lang=en&amp;skill=ffmpeg-skill&amp;agent=codex">ffmpeg-skill</a> (see <a href="../xu-ly-video-va-am-thanh-tu-dong-voi-ffmpeg-va-ai/" data-guide-link>automated FFmpeg video &amp; audio workflows</a>) to duck music under speech and normalize output to <code>-14 LUFS</code> for web video (<code>-16 LUFS</code> for podcasts).</p>
+      </div>
+
+      <h2 id="danh-doi-va-loi-thuong-gap"><span data-language="vi">5. Bảng đánh đổi VRAM &amp; lỗi thường gặp cần tránh</span><span data-language="en" hidden>5. VRAM Trade-Offs &amp; Common Pitfalls</span></h2>
+      <div class="guide-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span data-language="vi">Thành phần</span><span data-language="en" hidden>Component</span></th>
+              <th><span data-language="vi">Yêu cầu phần cứng tham khảo (README gốc)</span><span data-language="en" hidden>Hardware Reference (Upstream README)</span></th>
+              <th><span data-language="vi">Lỗi phổ biến cần tránh</span><span data-language="en" hidden>Pitfall to Avoid</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>VoxCPM2</strong></td><td>Python 3.10–3.12, PyTorch ≥ 2.5, CUDA ≥ 12.0</td><td><span data-language="vi">Chạy trên CPU/Mac thay vì chuyển sang Kokoro-82M</span><span data-language="en" hidden>Forcing CUDA setup on CPU/Mac instead of Kokoro-82M</span></td></tr>
+            <tr><td><strong>ACE-Step 1.5</strong></td><td>2B (~4.7 GB) · XL 4B (~9 GB, ≥ 12 GB offload / ≥ 24 GB)</td><td><span data-language="vi">Quên tắt vocal dẫn khi ghép dưới lời thoại</span><span data-language="en" hidden>Generating lead vocals under spoken narration</span></td></tr>
+            <tr><td><strong>MMAudio</strong></td><td><code>large_44k_v2</code> ~6 GB VRAM (16-bit)</td><td><span data-language="vi">Yêu cầu tạo lời thoại hoặc nhạc nền (dễ méo tiếng)</span><span data-language="en" hidden>Asking for dialogue or music beds (hallucinations)</span></td></tr>
+            <tr><td><strong>faster-whisper / WhisperX</strong></td><td>CPU <code>int8</code> hoặc GPU (<code>&lt;8 GB</code> VRAM cho <code>large-v2</code>)</td><td><span data-language="vi">Chép phụ đề từ bản đã trộn nhạc nền</span><span data-language="en" hidden>Transcribing the mixed track instead of dry voice</span></td></tr>
+            <tr><td><strong>Pedalboard</strong></td><td>Python 3.10–3.15 (macOS/Win/Linux)</td><td><span data-language="vi">Quên <code>reset=False</code> trong vòng lặp stream chunk</span><span data-language="en" hidden>Omitting <code>reset=False</code> inside chunked loops</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div data-language="vi">
+        <p><strong>Cài trọn bộ trong 1 lệnh Zero-NPX trên VAS</strong> (kết hợp cùng <a href="https://vie-agentic-skills.vercel.app/packs/video-creator/">Starter Pack <code>video-creator</code></a>):</p>
+      </div>
+      <div data-language="en" hidden>
+        <p><strong>Install the full pipeline in one zero-NPX VAS command</strong> (pairs cleanly with the <a href="https://vie-agentic-skills.vercel.app/en/packs/video-creator/"><code>video-creator</code> Starter Pack</a>):</p>
+      </div>
+      <pre><code>./vas install ai-audio-studio voxcpm-voice-design ace-step-music-gen \
+  mmaudio-video-sfx faster-whisper whisperx-captions \
+  pedalboard-audio-mastering ffmpeg-skill --target codex --mode link</code></pre>
+    </article>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body></html>
