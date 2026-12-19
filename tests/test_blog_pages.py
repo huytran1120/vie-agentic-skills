@@ -116,6 +116,8 @@ SLUGS = (
     "bo-starter-pack-vas-frontend-nextjs-indie-saas-va-backend-api",
     "20-repo-ai-audio-studio-cho-codex-va-claude-code",
     "pipeline-voxcpm2-mmaudio-faster-whisper-ace-step-cho-video-ai",
+    "20-repo-lam-video-stickman-va-hoat-hinh-2d-bang-ai",
+    "huong-dan-lam-video-stickman-faceless-bang-ai-tu-kich-ban-den-mp4",
 )
 LINKED_SKILLS = {
     "ai-agents-architect",

@@ -1074,6 +1074,110 @@ SKILL_DEEP_GUIDES = {
             ("What license applies to Spotify Pedalboard and Audacity?", "Both upstream projects are GPLv3, and UVR6 uses a custom license; review obligations before redistributing closed-source binaries."),
         ),
     },
+    "stickman-ai-video": {
+        "title_en": "Stickman AI Video Skill — 20 Open-Source Stickman & 2D Animation Tools — VAS",
+        "h1_en": "Stickman AI Video: Orchestrate Script, Storyboard, 2D Render, Voiceover & MP4",
+        "desc_en": "Build faceless stickman and 2D AI explainer videos using 20 open-source repos with license triage, Kokoro/VoxCPM2 voiceover, and zero-NPX VAS chaining (MIT).",
+        "what_it_changes": (
+            "<p><strong>stickman-ai-video</strong> maps the full <code>SCRIPT → STORYBOARD → 2D RENDER → VOICEOVER → CAPTIONS → MP4</code> pipeline across open-source stickman, code-motion, and 2D animation ecosystems.</p>"
+            "<ul>"
+            "<li><strong>Audio-first pacing:</strong> Cuts scenes to real local voiceover timing (<code>voxcpm-voice-design</code>) so narration never overflows visual beats.</li>"
+            "<li><strong>Verified license routing:</strong> Separates MIT/BSD tools from GPLv3 and proprietary desktop apps before commercial production.</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use stickman-ai-video to plan a 45-second faceless stickman explainer with a storyboard approval table and local Kokoro-82M voiceover.",
+            "Choose the right open-source stack from the 20-repo stickman & 2D animation map for daily YouTube Shorts.",
+        ),
+        "related_skills": (
+            ("stickman-video-director", "stickman-video-director (storyboard gate & script-to-MP4 pipeline)"),
+            ("stickman-2d-rigging", "stickman-2d-rigging (Stick, StykAnimate, Pencil2D, OpenToonz, Synfig)"),
+            ("2d-animation-engine-router", "2d-animation-engine-router (Motion Canvas, Remotion, GSAP, Anime.js, Manim)"),
+        ),
+        "related_blog": ("20-repo-lam-video-stickman-va-hoat-hinh-2d-bang-ai", "20 Open-Source Stickman & 2D AI Video GitHub Repos"),
+        "faqs": (
+            ("Does stickman-ai-video require paid cloud video SaaS?", "No. It chains local code rendering, open-source 2D animators, Kokoro/VoxCPM2 voiceover, faster-whisper captions, and FFmpeg."),
+            ("How do I install stickman-ai-video without NPX?", "Run ./vas install stickman-ai-video --target <agent> --mode link using the Python 3 VAS CLI."),
+        ),
+    },
+    "stickman-video-director": {
+        "title_en": "Stickman Video Director Skill — Faceless Script-to-MP4 AI Pipeline — VAS",
+        "h1_en": "Stickman Video Director: Automated Faceless Stickman Films From Code",
+        "desc_en": "Direct faceless stickman videos with storyboard approval gates, fixed-proportion rigs, planted-foot walk cycles, local voiceover sync, and FFmpeg MP4 export (MIT).",
+        "what_it_changes": (
+            "<p><strong>stickman-video-director</strong> turns a topic into an approved scene-by-scene storyboard, enforces consistent stick-figure proportions and planted-foot contact, and validates scene timing in Python before rendering.</p>"
+            "<ul>"
+            "<li><strong>Zero wasted renders:</strong> Locks narration beats and visual presets (Classic Ink, Dark Studio, Pop Explainer) before frame generation.</li>"
+            "<li><strong>Ready-to-ship FFmpeg assembly:</strong> Encodes crisp 30 FPS H.264 MP4 synced to your mastered audio stem.</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use stickman-video-director to draft 3 hook ideas and a scene-by-scene storyboard table for a 60-second explainer on how DNS works.",
+            "Validate storyboard.json scene durations against our 01_voice.wav runtime before rendering frames.",
+        ),
+        "related_skills": (
+            ("stickman-ai-video", "stickman-ai-video (master 20-tool stickman & 2D orchestrator)"),
+            ("voxcpm-voice-design", "voxcpm-voice-design (free Kokoro-82M & VoxCPM2 voiceover)"),
+            ("ffmpeg-skill", "ffmpeg-skill (FFmpeg muxing & -14 LUFS loudness normalization)"),
+        ),
+        "related_blog": ("huong-dan-lam-video-stickman-faceless-bang-ai-tu-kich-ban-den-mp4", "Build Faceless AI Stickman Videos From Script to MP4"),
+        "faqs": (
+            ("Why generate voiceover before rendering stickman scenes?", "Measuring spoken beat durations first prevents clipped narration and mismatched scene transitions."),
+            ("Can I run this on a laptop without an NVIDIA GPU?", "Yes. Programmatic SVG/Canvas frames, Kokoro-82M voiceover, faster-whisper CPU int8, and FFmpeg all run locally without CUDA."),
+        ),
+    },
+    "stickman-2d-rigging": {
+        "title_en": "Stickman 2D Rigging Skill — Stick, StykAnimate, Pencil2D, OpenToonz & Synfig — VAS",
+        "h1_en": "Stickman & 2D Character Rigging: IK Posing, Keyframes & Transparent Export",
+        "desc_en": "Choose and operate open-source 2D & stick-figure animators (Stick, StykAnimate .piv/.stk, Pencil2D, OpenToonz, Synfig) with alpha WebM/PNG export to FFmpeg (MIT).",
+        "what_it_changes": (
+            "<p><strong>stickman-2d-rigging</strong> guides hand-posed character animation when expressive acting or fight choreography outperforms pure code—covering fixed-length joints, IK limbs, onion-skinning, and transparent layer export.</p>"
+            "<ul>"
+            "<li><strong>Clear tool matrix:</strong> Compares Stick, StykAnimate, Pencil2D, OpenToonz, and Synfig by platform, license, and export formats.</li>"
+            "<li><strong>Clean compositing handoff:</strong> Exports alpha WebM or numbered PNG sequences ready for FFmpeg overlays.</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use stickman-2d-rigging to choose between StykAnimate, Pencil2D, OpenToonz, and Synfig for a 2D action short with transparent WebM overlays.",
+            "Give me an FFmpeg command to composite my transparent PNG stickman sequence over a 1080p background plate.",
+        ),
+        "related_skills": (
+            ("stickman-ai-video", "stickman-ai-video (master stickman & 2D AI video orchestrator)"),
+            ("2d-animation-engine-router", "2d-animation-engine-router (code-first vs GUI 2D animation router)"),
+            ("ffmpeg-skill", "ffmpeg-skill (compositing & final MP4 export)"),
+        ),
+        "related_blog": ("20-repo-lam-video-stickman-va-hoat-hinh-2d-bang-ai", "20 Open-Source Stickman & 2D AI Video GitHub Repos"),
+        "faqs": (
+            ("Which open-source stickman app supports Pivot (.piv/.stk) files?", "StykAnimate (GPLv3) opens Pivot .piv/.stk and Stick Nodes projects locally and exports MP4, alpha WebM, GIF, and PNG/SVG sequences."),
+            ("What export format is best for compositing 2D characters over code visuals?", "Export transparent WebM (VP9 yuva420p) or numbered PNG sequences so FFmpeg or Remotion can overlay them cleanly."),
+        ),
+    },
+    "2d-animation-engine-router": {
+        "title_en": "2D Animation Engine Router — Motion Canvas, Remotion, GSAP, Anime.js & Manim — VAS",
+        "h1_en": "2D Animation Engine Router: Pick the Right Open-Source Motion Stack",
+        "desc_en": "Select between Motion Canvas, Remotion, GSAP, Anime.js, Manim, Pencil2D, OpenToonz, and Synfig with license notes and zero-NPX VAS skill commands (MIT).",
+        "what_it_changes": (
+            "<p><strong>2d-animation-engine-router</strong> prevents agents from picking the wrong animation runtime—routing math explainers to Manim, React video to Remotion, TypeScript diagrams to Motion Canvas, web motion to GSAP/Anime.js, and cartoons to 2D studios.</p>"
+            "<ul>"
+            "<li><strong>Direct VAS skill mapping:</strong> Links immediately to existing VAS skills (<code>motion-canvas</code>, <code>remotion-create</code>, <code>manim-composer</code>, <code>gsap</code>, <code>animejs-animation</code>).</li>"
+            "<li><strong>License clarity upfront:</strong> Highlights MIT vs Remotion commercial tier vs GPLv3 tools before scaffolding starts.</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use 2d-animation-engine-router to pick between Motion Canvas, Remotion, and Manim for a 2-minute algorithm explainer video.",
+            "Compare GSAP vs Anime.js vs Remotion for an interactive landing-page SVG animation.",
+        ),
+        "related_skills": (
+            ("remotion-create", "remotion-create (React programmatic video creation)"),
+            ("manim-composer", "manim-composer (3Blue1Brown-style Python math explainers)"),
+            ("stickman-ai-video", "stickman-ai-video (faceless stickman AI video workflow)"),
+        ),
+        "related_blog": ("20-repo-lam-video-stickman-va-hoat-hinh-2d-bang-ai", "20 Open-Source Stickman & 2D AI Video GitHub Repos"),
+        "faqs": (
+            ("When should I choose Motion Canvas over Remotion?", "Choose Motion Canvas (MIT) for pure TypeScript procedural diagrams and clean licensing; choose Remotion when reusing React/Tailwind UI components."),
+            ("How do I install the code-first animation stack without NPX?", "Run ./vas install 2d-animation-engine-router motion-canvas remotion-create manim-composer ffmpeg-skill --target <agent> --mode link."),
+        ),
+    },
 }
 
 
@@ -1117,7 +1221,8 @@ FLAGSHIP_SKILL_IDS = (
     "3d-games", "web-game-architecture", "tdd-workflows-tdd-refactor", "playwright-skill", "threads-growth",
     "hook-writer", "egm-review", "skillopt-sleep", "research-slides", "ncu-report-skill",
     "safe-package-add", "ai-audio-studio", "voxcpm-voice-design", "faster-whisper", "mmaudio-video-sfx",
-    "ace-step-music-gen", "pedalboard-audio-mastering",
+    "ace-step-music-gen", "pedalboard-audio-mastering", "stickman-ai-video", "stickman-video-director", "stickman-2d-rigging",
+    "2d-animation-engine-router",
 )
 
 # Short editorial metadata for skills without a full deep guide.

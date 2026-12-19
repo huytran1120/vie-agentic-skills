@@ -83,6 +83,30 @@
     "license_source": "https://github.com/21st-dev/magic-mcp/blob/6b5299e8a83ceffa73d4fc4e148905bb3eeeeb55/LICENSE"
   },
   {
+    "id": "2d-animation-engine-router",
+    "canonical_id": "2d-animation-engine-router",
+    "name": "2d-animation-engine-router",
+    "path": "skills/2d-animation-engine-router",
+    "description": "Choose the right open-source 2D motion or video animation engine for an AI agent project: Motion Canvas, Remotion, GSAP, Anime.js, Manim, Pencil2D, OpenToonz, Synfig, or FFmpeg—with license notes and zero-NPX VAS skill mappings.",
+    "category": "video",
+    "tags": [
+      "2d-animation",
+      "motion-canvas",
+      "remotion",
+      "gsap",
+      "animejs",
+      "manim",
+      "opentoonz",
+      "synfig",
+      "pencil2d",
+      "video-router"
+    ],
+    "risk": "safe",
+    "source": "local-original",
+    "author": "Vie Agentic Skill contributors",
+    "license": "MIT"
+  },
+  {
     "id": "2d-games",
     "canonical_id": "2d-games",
     "name": "2d-games",
@@ -92049,6 +92073,74 @@
     "risk": "safe",
     "source": "community",
     "author": "renat"
+  },
+  {
+    "id": "stickman-2d-rigging",
+    "canonical_id": "stickman-2d-rigging",
+    "name": "stickman-2d-rigging",
+    "path": "skills/stickman-2d-rigging",
+    "description": "Guide stick-figure rigging, IK limb posing, onion-skinning, and traditional 2D frame animation workflows using open-source tools: Stick, StykAnimate (.piv/.stk), Pencil2D, OpenToonz, and Synfig Studio, with clean MP4/WebM/PNG-sequence export.",
+    "category": "media",
+    "tags": [
+      "stickman-rigging",
+      "stykanimate",
+      "stick",
+      "pencil2d",
+      "opentoonz",
+      "synfig",
+      "2d-animation",
+      "ik",
+      "keyframes"
+    ],
+    "risk": "safe",
+    "source": "local-original",
+    "author": "Vie Agentic Skill contributors",
+    "license": "MIT"
+  },
+  {
+    "id": "stickman-ai-video",
+    "canonical_id": "stickman-ai-video",
+    "name": "stickman-ai-video",
+    "path": "skills/stickman-ai-video",
+    "description": "Orchestrate an open-source Stickman and 2D AI video production workflow (SCRIPT -> STORYBOARD -> RIG/CODE RENDER -> VOICEOVER -> SFX -> FINAL MP4). Routes across 20 open-source stickman, motion-graphics, and 2D animation tools with verified license triage and zero-NPX VAS skill chaining.",
+    "category": "video",
+    "tags": [
+      "stickman",
+      "stickman-video",
+      "2d-animation",
+      "faceless-video",
+      "motion-canvas",
+      "remotion",
+      "manim",
+      "ffmpeg",
+      "ai-video"
+    ],
+    "risk": "safe",
+    "source": "local-original",
+    "author": "Vie Agentic Skill contributors",
+    "license": "MIT"
+  },
+  {
+    "id": "stickman-video-director",
+    "canonical_id": "stickman-video-director",
+    "name": "stickman-video-director",
+    "path": "skills/stickman-video-director",
+    "description": "Direct and produce faceless stickman explainer videos from script to MP4: story beats, storyboard approval table, consistent 2D stickman rig rules, planted-foot motion, Kokoro/VoxCPM2 voiceover timing, frame audit, and FFmpeg assembly.",
+    "category": "video",
+    "tags": [
+      "stickman-video-director",
+      "stickman",
+      "faceless-youtube",
+      "storyboard",
+      "kokoro",
+      "explainer-video",
+      "ffmpeg",
+      "2d-animation"
+    ],
+    "risk": "safe",
+    "source": "local-original",
+    "author": "Vie Agentic Skill contributors",
+    "license": "MIT"
   },
   {
     "id": "stitch-design-taste",

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Làm Video Stickman Faceless Bằng AI Từ A Đến Z</title>
+  <meta name="description" content="Quy trình làm video stickman faceless cục bộ từ kịch bản, storyboard, giọng đọc Kokoro/VoxCPM2 đến xuất MP4 bằng FFmpeg không dùng SaaS.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/huong-dan-lam-video-stickman-faceless-bang-ai-tu-kich-ban-den-mp4/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Làm Video Stickman Faceless Bằng AI Từ A Đến Z">
+  <meta property="og:description" content="Quy trình làm video stickman faceless cục bộ từ kịch bản, storyboard, giọng đọc Kokoro/VoxCPM2 đến xuất MP4 bằng FFmpeg không dùng SaaS.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/huong-dan-lam-video-stickman-faceless-bang-ai-tu-kich-ban-den-mp4/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/stickman-faceless-pipeline.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Làm Video Stickman Faceless Bằng AI Từ A Đến Z">
+  <meta name="twitter:description" content="Quy trình làm video stickman faceless cục bộ từ kịch bản, storyboard, giọng đọc Kokoro/VoxCPM2 đến xuất MP4 bằng FFmpeg không dùng SaaS.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/stickman-faceless-pipeline.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Làm Video Stickman Faceless Bằng AI Từ A Đến Z","description":"Quy trình làm video stickman faceless cục bộ từ kịch bản, storyboard, giọng đọc Kokoro/VoxCPM2 đến xuất MP4 bằng FFmpeg không dùng SaaS.","url":"https://vie-agentic-skills.vercel.app/blog/huong-dan-lam-video-stickman-faceless-bang-ai-tu-kich-ban-den-mp4/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/huong-dan-lam-video-stickman-faceless-bang-ai-tu-kich-ban-den-mp4/","inLanguage":["vi","en"],"datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/stickman-faceless-pipeline.jpg"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.821</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,821</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
+  data-page-titles="{&quot;vi&quot;: &quot;Làm Video Stickman Faceless Bằng AI Từ A Đến Z&quot;, &quot;en&quot;: &quot;Build Faceless AI Stickman Videos From Script to MP4&quot;}"
+  data-page-descriptions="{&quot;vi&quot;: &quot;Quy trình làm video stickman faceless cục bộ từ kịch bản, storyboard, giọng đọc Kokoro/VoxCPM2 đến xuất MP4 bằng FFmpeg không dùng SaaS.&quot;, &quot;en&quot;: &quot;Step-by-step local faceless stickman video workflow: storyboard gate, fixed-proportion 2D rigs, Kokoro/VoxCPM2 voiceover, and FFmpeg export.&quot;}">
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Thực chiến Stickman Video · Faceless YouTube &amp; Shorts</span><span data-language="en" hidden>Stickman Video Workflow · Faceless YouTube &amp; Shorts</span></p>
+    <h1><span data-language="vi">Làm Video Stickman Faceless Bằng AI Từ Kịch Bản Đến MP4: 5 Bước Chạy Cục Bộ Không Tốn Phí SaaS</span><span data-language="en" hidden>Build Faceless AI Stickman Videos From Script to MP4: A 5-Step Local Workflow</span></h1>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-19">2026-12-19</time></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/stickman-faceless-pipeline.jpg" alt="Minh họa 3 khung storyboard video stickman faceless từ kịch bản, chuyển động 2D đến bản xuất MP4 có phụ đề và -14 LUFS" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
+
+      <p class="guide-lead" data-language="vi">Nếu bài <a href="../20-repo-lam-video-stickman-va-hoat-hinh-2d-bang-ai/" data-guide-link>20 repo làm video stickman &amp; hoạt hình 2D</a> cho bạn bức tranh toàn cảnh, bài thực chiến này hướng dẫn cách dựng một clip stickman hoàn chỉnh 30–90 giây trên máy cá nhân bằng <a data-catalog-skill="stickman-video-director" href="../../?lang=vi&amp;skill=stickman-video-director&amp;agent=claude">stickman-video-director</a> kết hợp <a data-catalog-skill="voxcpm-voice-design" href="../../?lang=vi&amp;skill=voxcpm-voice-design&amp;agent=claude">voxcpm-voice-design</a>, <a data-catalog-skill="faster-whisper" href="../../?lang=vi&amp;skill=faster-whisper&amp;agent=claude">faster-whisper</a> và <a data-catalog-skill="ffmpeg-skill" href="../../?lang=vi&amp;skill=ffmpeg-skill&amp;agent=claude">ffmpeg-skill</a> trên <a href="https://github.com/huytran1120/vie-agentic-skills">Vie Agentic Skill (VAS)</a>.</p>
+      <p class="guide-lead" data-language="en" hidden>Following our map of <a href="../20-repo-lam-video-stickman-va-hoat-hinh-2d-bang-ai/" data-guide-link>20 open-source stickman &amp; 2D AI video repos</a>, this hands-on walkthrough builds a finished 30–90 second faceless stickman video locally using <a data-catalog-skill="stickman-video-director" href="../../?lang=en&amp;skill=stickman-video-director&amp;agent=claude">stickman-video-director</a>, <a data-catalog-skill="voxcpm-voice-design" href="../../?lang=en&amp;skill=voxcpm-voice-design&amp;agent=claude">voxcpm-voice-design</a>, <a data-catalog-skill="faster-whisper" href="../../?lang=en&amp;skill=faster-whisper&amp;agent=claude">faster-whisper</a>, and <a data-catalog-skill="ffmpeg-skill" href="../../?lang=en&amp;skill=ffmpeg-skill&amp;agent=claude">ffmpeg-skill</a> on <a href="https://github.com/huytran1120/vie-agentic-skills">Vie Agentic Skill (VAS)</a>.</p>
+
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#audio-first-storyboard"><span data-language="vi">1. Nguyên tắc Audio-First &amp; cổng duyệt Storyboard</span><span data-language="en" hidden>1. Audio-First Timing &amp; the Storyboard Gate</span></a></li>
+          <li><a href="#quy-tac-ve-stickman"><span data-language="vi">2. Quy tắc giữ tỷ lệ nhân vật &amp; bước chân không trượt</span><span data-language="en" hidden>2. Fixed Proportions &amp; Planted-Foot Motion</span></a></li>
+          <li><a href="#giong-doc-va-phu-de"><span data-language="vi">3. Tạo giọng đọc Kokoro-82M / VoxCPM2 &amp; phụ đề SRT</span><span data-language="en" hidden>3. Local Kokoro-82M / VoxCPM2 Voiceover &amp; SRT</span></a></li>
+          <li><a href="#xuat-mp4-ffmpeg"><span data-language="vi">4. Ghép khung hình, âm thanh &amp; chuẩn hóa -14 LUFS</span><span data-language="en" hidden>4. Assemble Frames, Audio &amp; -14 LUFS Loudnorm</span></a></li>
+          <li><a href="#cai-dat-va-prompt-mau"><span data-language="vi">5. Cài 1 lệnh Zero-NPX &amp; prompt chạy ngay</span><span data-language="en" hidden>5. One-Command Zero-NPX Install &amp; Ready Prompt</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="audio-first-storyboard"><span data-language="vi">1. Nguyên tắc Audio-First &amp; cổng duyệt Storyboard</span><span data-language="en" hidden>1. Audio-First Timing &amp; the Storyboard Gate</span></h2>
+      <div data-language="vi">
+        <p>Lỗi lớn nhất khi làm video stickman bằng AI là dựng hình trước rồi mới ghép tiếng, khiến câu nói bị cắt cụt hoặc nhân vật đứng im quá lâu. Skill <a data-catalog-skill="stickman-video-director" href="../../?lang=vi&amp;skill=stickman-video-director&amp;agent=claude">stickman-video-director</a> đảo ngược thứ tự: viết kịch bản ngắn (10–14 từ mỗi nhịp), sinh giọng đọc trước để đo thời lượng từng câu, rồi mới khóa bảng Storyboard gồm số cảnh, giây bắt đầu/kết thúc, hành động stickman và góc máy.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>The fastest way to ruin an AI stickman short is animating before recording audio—narration gets clipped or scenes hang awkwardly. <a data-catalog-skill="stickman-video-director" href="../../?lang=en&amp;skill=stickman-video-director&amp;agent=claude">stickman-video-director</a> flips the order: write crisp 10–14 word beats, generate voiceover first to measure real durations, and lock a scene-by-scene storyboard table before rendering.</p>
+      </div>
+
+      <h2 id="quy-tac-ve-stickman"><span data-language="vi">2. Quy tắc giữ tỷ lệ nhân vật &amp; bước chân không trượt</span><span data-language="en" hidden>2. Fixed Proportions &amp; Planted-Foot Motion</span></h2>
+      <div data-language="vi">
+        <ul>
+          <li><strong>Khóa tỷ lệ hình học:</strong> Cố định bán kính đầu <code>r</code>, thân <code>2.4r</code>, tay trên/dưới <code>1.1r</code> và chân trên/dưới <code>1.25r</code> để nhân vật không bị co giãn kỳ dị giữa các cảnh.</li>
+          <li><strong>Chân trụ bám sàn (planted-foot):</strong> Khi stickman bước đi, giữ nguyên tọa độ <code>(x, y)</code> của bàn chân chạm đất trong pha trụ thay vì kéo trượt toàn bộ hình qua màn hình.</li>
+          <li><strong>Bảng màu thống nhất:</strong> Khóa đúng 1 phong cách cho cả clip (Giấy mực cổ điển, Bảng tối studio hoặc Pop Explainer) và chừa vùng an toàn cho phụ đề nếu xuất dọc 9:16. Nếu cần cảnh chiến đấu phức tạp hơn, kết hợp thêm <a data-catalog-skill="stickman-2d-rigging" href="../../?lang=vi&amp;skill=stickman-2d-rigging&amp;agent=claude">stickman-2d-rigging</a> (StykAnimate / Stick).</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <ul>
+          <li><strong>Lock bone ratios:</strong> Keep head radius <code>r</code>, torso <code>2.4r</code>, arm segments <code>1.1r</code>, and leg segments <code>1.25r</code> constant across scenes so characters never warp.</li>
+          <li><strong>Planted-foot walking:</strong> Pin the stance foot on the ground plane during contact rather than sliding the whole character horizontally.</li>
+          <li><strong>Single locked palette:</strong> Pick one preset (Classic Ink, Dark Studio, or Pop Explainer) and reserve 9:16 caption-safe margins. For complex fight choreography, pair with <a data-catalog-skill="stickman-2d-rigging" href="../../?lang=en&amp;skill=stickman-2d-rigging&amp;agent=claude">stickman-2d-rigging</a> (StykAnimate / Stick).</li>
+        </ul>
+      </div>
+
+      <h2 id="giong-doc-va-phu-de"><span data-language="vi">3. Tạo giọng đọc Kokoro-82M / VoxCPM2 &amp; phụ đề SRT</span><span data-language="en" hidden>3. Local Kokoro-82M / VoxCPM2 Voiceover &amp; SRT</span></h2>
+      <div data-language="vi">
+        <p>Sử dụng <a data-catalog-skill="voxcpm-voice-design" href="../../?lang=vi&amp;skill=voxcpm-voice-design&amp;agent=claude">voxcpm-voice-design</a> để tạo file giọng khô <code>audio/01_voice.wav</code>: dùng <strong>Kokoro-82M</strong> ngay trên CPU hoặc Mac Apple Silicon (không cần GPU rời), hoặc <strong>VoxCPM2</strong> nếu có GPU CUDA. Sau đó chạy <a data-catalog-skill="faster-whisper" href="../../?lang=vi&amp;skill=faster-whisper&amp;agent=claude">faster-whisper</a> trên chính file giọng khô này để xuất phụ đề <code>04_captions.srt</code> chuẩn từng nhịp nói — xem thêm hướng dẫn sâu tại <a href="../pipeline-voxcpm2-mmaudio-faster-whisper-ace-step-cho-video-ai/" data-guide-link>Pipeline VoxCPM2, MMAudio &amp; ACE-Step 1.5</a>.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Generate a dry <code>audio/01_voice.wav</code> stem via <a data-catalog-skill="voxcpm-voice-design" href="../../?lang=en&amp;skill=voxcpm-voice-design&amp;agent=claude">voxcpm-voice-design</a>—using <strong>Kokoro-82M</strong> on CPU/Apple Silicon or <strong>VoxCPM2</strong> on CUDA GPUs. Then run <a data-catalog-skill="faster-whisper" href="../../?lang=en&amp;skill=faster-whisper&amp;agent=claude">faster-whisper</a> on that dry stem for clean <code>04_captions.srt</code> timings—see our deep dive in <a href="../pipeline-voxcpm2-mmaudio-faster-whisper-ace-step-cho-video-ai/" data-guide-link>VoxCPM2, MMAudio &amp; ACE-Step 1.5 Local Audio Pipeline</a>.</p>
+      </div>
+
+      <h2 id="xuat-mp4-ffmpeg"><span data-language="vi">4. Ghép khung hình, âm thanh &amp; chuẩn hóa -14 LUFS</span><span data-language="en" hidden>4. Assemble Frames, Audio &amp; -14 LUFS Loudnorm</span></h2>
+      <div data-language="vi">
+        <p>Sau khi kiểm tra các khung hình mẫu (frame audit) không bị chồng chữ hay lệch chân, dùng <a data-catalog-skill="ffmpeg-skill" href="../../?lang=vi&amp;skill=ffmpeg-skill&amp;agent=claude">ffmpeg-skill</a> và <a data-catalog-skill="pedalboard-audio-mastering" href="../../?lang=vi&amp;skill=pedalboard-audio-mastering&amp;agent=claude">pedalboard-audio-mastering</a> để nén nhẹ giọng đọc, chuẩn hóa <code>-14 LUFS</code> và xuất MP4 H.264:</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>After auditing keyframe snapshots for clipped text or floating feet, polish your voice stem with <a data-catalog-skill="pedalboard-audio-mastering" href="../../?lang=en&amp;skill=pedalboard-audio-mastering&amp;agent=claude">pedalboard-audio-mastering</a> and assemble the final <code>-14 LUFS</code> H.264 MP4 via <a data-catalog-skill="ffmpeg-skill" href="../../?lang=en&amp;skill=ffmpeg-skill&amp;agent=claude">ffmpeg-skill</a>:</p>
+      </div>
+      <pre><code>ffmpeg -y -framerate 30 -i frames/frame_%05d.png -i audio/final_mix.wav \
+  -c:v libx264 -pix_fmt yuv420p -crf 18 -c:a aac -b:a 192k \
+  -shortest output/stickman_final.mp4</code></pre>
+
+      <h2 id="cai-dat-va-prompt-mau"><span data-language="vi">5. Cài 1 lệnh Zero-NPX &amp; prompt chạy ngay</span><span data-language="en" hidden>5. One-Command Zero-NPX Install &amp; Ready Prompt</span></h2>
+      <div data-language="vi">
+        <p>Cài trọn bộ skill Stickman + Audio cục bộ (kết hợp tốt với <a href="https://vie-agentic-skills.vercel.app/packs/video-creator/">Starter Pack <code>video-creator</code></a>):</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Install the complete local Stickman + Audio stack (pairs seamlessly with the <a href="https://vie-agentic-skills.vercel.app/en/packs/video-creator/"><code>video-creator</code> Starter Pack</a>):</p>
+      </div>
+      <pre><code>./vas install stickman-ai-video stickman-video-director voxcpm-voice-design \
+  faster-whisper pedalboard-audio-mastering ffmpeg-skill --target claude --mode link</code></pre>
+      <div data-language="vi">
+        <p><strong>Prompt mẫu chạy ngay:</strong></p>
+        <blockquote>Dùng skill <code>stickman-video-director</code> lập 3 ý tưởng hook và bảng storyboard chi tiết cho video stickman dọc 9:16 dài 45 giây giải thích cách hoạt động của HTTPS. Dừng lại để tôi duyệt storyboard trước khi sinh giọng đọc Kokoro-82M và render khung hình MP4.</blockquote>
+      </div>
+      <div data-language="en" hidden>
+        <p><strong>Ready-to-run prompt:</strong></p>
+        <blockquote>Use <code>stickman-video-director</code> to propose 3 hooks and a scene-by-scene storyboard table for a 45-second 9:16 vertical stickman explainer on how HTTPS works. Pause for my storyboard approval before generating Kokoro-82M voiceover and rendering the MP4 frames.</blockquote>
+      </div>
+    </article>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body></html>

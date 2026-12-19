@@ -1,6 +1,6 @@
 # Vie Agentic Skill (VAS) - Catalog
 
-Tổng hợp **5,817** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
+Tổng hợp **5,821** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
 
 | Danh mục | Số lượng | Lệnh cài đặt nhanh |
 | :--- | :---: | :--- |
@@ -78,7 +78,7 @@ Tổng hợp **5,817** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **lifestyle** | 1 skills | `./vas install --category lifestyle --target codex` |
 | **marketing** | 430 skills | `./vas install --category marketing --target codex` |
 | **mcp** | 8 skills | `./vas install --category mcp --target codex` |
-| **media** | 158 skills | `./vas install --category media --target codex` |
+| **media** | 159 skills | `./vas install --category media --target codex` |
 | **media-processing** | 3 skills | `./vas install --category media-processing --target codex` |
 | **memory** | 7 skills | `./vas install --category memory --target codex` |
 | **meta** | 38 skills | `./vas install --category meta --target codex` |
@@ -115,7 +115,7 @@ Tổng hợp **5,817** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **tools** | 1 skills | `./vas install --category tools --target codex` |
 | **travel** | 1 skills | `./vas install --category travel --target codex` |
 | **uncategorized** | 9 skills | `./vas install --category uncategorized --target codex` |
-| **video** | 6 skills | `./vas install --category video --target codex` |
+| **video** | 9 skills | `./vas install --category video --target codex` |
 | **voice-agents** | 10 skills | `./vas install --category voice-agents --target codex` |
 | **web** | 3 skills | `./vas install --category web --target codex` |
 | **web-development** | 70 skills | `./vas install --category web-development --target codex` |
@@ -4659,7 +4659,7 @@ Tổng hợp **5,817** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `protect-mcp-governance` | `critical` | Agent governance skill for MCP tool calls — Cedar policy authoring, shadow-to... |
 | `serply-search-mcp` | `safe` | Search Google, Bing, Google News and Google Scholar, and read public pages, w... |
 
-### MEDIA (158 skills)
+### MEDIA (159 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -4802,6 +4802,7 @@ Tổng hợp **5,817** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `screenstudio-alt` | `critical` | Open-source headless Screen Studio alternative: auto speed-up of idle, auto-z... |
 | `slack-gif-creator` | `critical` | Knowledge and utilities for creating animated GIFs optimized for Slack. Provi... |
 | `stability-ai` | `critical` | Geracao de imagens via Stability AI (SD3.5, Ultra, Core). Text-to-image, img2... |
+| `stickman-2d-rigging` | `safe` | Guide stick-figure rigging, IK limb posing, onion-skinning, and traditional 2... |
 | `suno-lyrics-to-song` | `critical` | Install and use the official Lyrics to Song package, pinned by digest, for pa... |
 | `talking-avatar-video` | `critical` | Install and use the official Talking Avatar Video package, pinned by digest, ... |
 | `teardown` | `safe` | Build an interactive 3D simulator of a real machine or mechanism (an engine, ... |
@@ -5870,13 +5871,16 @@ Tổng hợp **5,817** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `sam-altman` | `safe` | Persona fictícia inspirada em temas públicos associados a Sam Altman; sem rep... |
 | `user-thoughts` | `critical` | Persist user decisions and project constraints to mdbase across sessions. Use... |
 
-### VIDEO (6 skills)
+### VIDEO (9 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
+| `2d-animation-engine-router` | `safe` | Choose the right open-source 2D motion or video animation engine for an AI ag... |
 | `faiz-editorial-film-edit` | `unknown` | Edit a talking-head or presenter video into a soft archival editorial film (b... |
 | `opencut` | `safe` | Open-source programmatic video editing and timeline composition with OpenCut.... |
 | `reverse-any-video` | `unknown` | Rebuild any video file as an editable HyperFrames project - motion graphics, ... |
+| `stickman-ai-video` | `safe` | Orchestrate an open-source Stickman and 2D AI video production workflow (SCRI... |
+| `stickman-video-director` | `safe` | Direct and produce faceless stickman explainer videos from script to MP4: sto... |
 | `style-sampling` | `unknown` | Make a new episode in a proven video style - Collage Explainer, Finance Expla... |
 | `youtube-notetaker` | `critical` | Turn YouTube talks into local study notes with slides, transcripts, editable ... |
 | `yt-tutor-video-edit` | `unknown` | Faiz's YouTube tutorial workflow, from a raw screen recording to an upload-re... |
