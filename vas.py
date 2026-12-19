@@ -731,6 +731,30 @@ def cmd_tags(args):
     print(f"\n{Colors.DIM}Filter with: ./vas list --tag <tag>{Colors.RESET}\n")
 
 
+def load_packs():
+    try:
+        packs = json.loads((REPO_ROOT / "docs" / "packs.json").read_text(encoding="utf-8"))
+        choices = {}
+        for pack in packs:
+            pack_id = pack["id"]
+            if not isinstance(pack_id, str) or not pack_id or pack_id in choices:
+                raise ValueError("Invalid pack IDs")
+            members = pack["skills"]
+            if (not isinstance(members, list) or not members or
+                    any(not isinstance(sid, str) for sid in members)
+                    or len(set(members)) != len(members)):
+                raise ValueError(f"Invalid skills for pack '{pack_id}'")
+            choices[pack_id] = pack
+        return choices
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        sys.exit(f"Cannot load skill pack: {exc}")
+
+
+def cmd_packs(args):
+    for pack_id, pack in load_packs().items():
+        print(f"{pack_id:<22} {pack.get('description_' + args.lang, '')}")
+
+
 def cmd_install(args):
     """Install skill(s) into workspace or global configuration across AI agents."""
     dest_dirs = resolve_target_dirs(args.target, args.dest, getattr(args, 'is_global', False))
@@ -744,20 +768,12 @@ def cmd_install(args):
     if pack_id is not None:
         if args.all or args.category or args.tag or args.skill_ids:
             sys.exit("Choose --pack alone, without skill IDs, --category, --tag or --all.")
-        try:
-            packs = json.loads((REPO_ROOT / "docs" / "packs.json").read_text(encoding="utf-8"))
-            choices = {pack["id"]: pack["skills"] for pack in packs}
-            if len(choices) != len(packs) or not all(isinstance(k, str) for k in choices):
-                raise ValueError("Invalid pack IDs")
-            if pack_id not in choices:
-                sys.exit(f"Unknown pack '{pack_id}'. Available packs: {', '.join(sorted(choices))}")
-            members = choices[pack_id]
-            if (not isinstance(members, list) or not members or
-                    any(not isinstance(sid, str) or sid not in skills_by_id for sid in members)
-                    or len(set(members)) != len(members)):
-                raise ValueError(f"Invalid skills for pack '{pack_id}'")
-        except (OSError, ValueError, KeyError, TypeError) as exc:
-            sys.exit(f"Cannot load skill pack: {exc}")
+        choices = load_packs()
+        if pack_id not in choices:
+            sys.exit(f"Unknown pack '{pack_id}'. Available packs: {', '.join(sorted(choices))}")
+        members = choices[pack_id]["skills"]
+        if any(sid not in skills_by_id for sid in members):
+            sys.exit(f"Invalid skills for pack '{pack_id}'")
         targets_to_install.extend(members)
     elif args.all:
         target_names = ", ".join(str(d) for d in dest_dirs)
@@ -1266,6 +1282,10 @@ def main():
     p_tags.set_defaults(func=cmd_tags)
 
     # install
+    p_packs = subparsers.add_parser("packs", help="List starter packs for install --pack")
+    p_packs.add_argument("--lang", choices=("en", "vi"), default="en")
+    p_packs.set_defaults(func=cmd_packs)
+
     p_install = subparsers.add_parser("install", help="Install skills for AI agents (Antigravity, Claude, Cursor, Codex, Windsurf, Cline, Copilot)")
     p_install.add_argument("skill_ids", nargs="*", help="Skill ID(s) to install")
     p_install.add_argument("--target", choices=TARGET_CHOICES, default="workspace",

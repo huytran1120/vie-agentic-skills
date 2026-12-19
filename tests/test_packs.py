@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 import unittest
@@ -9,6 +10,34 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class PackTests(unittest.TestCase):
+    def test_list_packs_in_both_languages(self):
+        packs = json.loads((ROOT / "docs/packs.json").read_text())
+        for lang, args in (("en", []), ("vi", ["--lang", "vi"])):
+            output = subprocess.check_output(["./vas", "packs", *args], cwd=ROOT, text=True)
+            self.assertEqual([line.split(None, 1) for line in output.splitlines()],
+                             [[p["id"], p["description_" + lang]] for p in packs])
+
+    def test_vercel_pack_redirect_and_api_cache(self):
+        routes = json.loads((ROOT / "vercel.json").read_text())["routes"]
+        marker = routes[0]
+        self.assertEqual(marker["has"], [{"type": "query", "key": "lang", "value": "en"}])
+        self.assertTrue(marker["continue"])
+        header = next(t for t in marker["transforms"] if t["type"] == "request.headers")
+        redirect = next(r for r in routes if r["src"] == "^/packs(?:/(.*))?$")
+        self.assertEqual(redirect["has"], [{"type": "header", "key": header["target"]["key"],
+                                            "value": header["args"]}])
+        self.assertEqual(redirect["status"], 308)
+        for path in ("/packs", "/packs/", "/packs/frontend-ui/"):
+            self.assertRegex(path, marker["src"])
+            suffix = re.fullmatch(redirect["src"], path).group(1) or ""
+            self.assertEqual(redirect["headers"]["Location"].replace("$1", suffix),
+                             "/en" + (path if path.endswith("/") else path + "/"))
+        self.assertNotRegex("/en/packs/", marker["src"])
+        cache = next(r for r in routes if re.fullmatch(r["src"], "/api/revisions.json"))
+        self.assertTrue(cache["continue"])
+        self.assertEqual(cache["headers"]["Cache-Control"],
+                         "public, max-age=300, stale-while-revalidate=3600")
+
     def test_packs_install_exact_canonical_links(self):
         index = {s["id"]: s["path"] for s in json.loads((ROOT / "skills_index.json").read_text())}
         packs = json.loads((ROOT / "docs/packs.json").read_text())

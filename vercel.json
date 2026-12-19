@@ -6,7 +6,7 @@
   "outputDirectory": "_site",
   "routes": [
     {
-      "src": "^/(?:blog|hub|tools)(?:/.*)?$",
+      "src": "^/(?:blog|hub|tools|packs)(?:/.*)?$",
       "has": [
         { "type": "query", "key": "lang", "value": "en" }
       ],
@@ -25,6 +25,16 @@
       "status": 308,
       "headers": {
         "Location": "/en/blog/$1"
+      }
+    },
+    {
+      "src": "^/packs(?:/(.*))?$",
+      "has": [
+        { "type": "header", "key": "x-vas-en-redirect", "value": "1" }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "/en/packs/$1"
       }
     },
     {
@@ -146,6 +156,13 @@
       "src": "^/.*\\.(?:css|js)$",
       "headers": {
         "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/api/(.*)$",
+      "headers": {
+        "Cache-Control": "public, max-age=300, stale-while-revalidate=3600"
       },
       "continue": true
     },

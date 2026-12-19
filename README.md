@@ -145,6 +145,7 @@ Chạy `python3 vas.py --help` hoặc `python3 vas.py install --help` để xem 
 Xem [10 bộ khởi đầu](https://vie-agentic-skills.vercel.app/packs/) hoặc đọc [danh sách thành viên](docs/packs.json). Mỗi bộ cài 5 skill qua cùng cơ chế kiểm tra xung đột và ghi biên nhận của CLI.
 
 ```bash
+./vas packs --lang vi
 ./vas install --pack frontend-ui --target codex
 ./vas install --pack video-creator --target claude
 ```
