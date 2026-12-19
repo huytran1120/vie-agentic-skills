@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Stageshow Skill: Dựng Faux Product UI &amp; Demo Tương tác React/CSS — VAS</title>
+  <meta name="description" content="Hướng dẫn dùng skill stageshow trên VAS để tạo ảnh minh họa sản phẩm và demo có con trỏ tương tác bằng React + CSS cho trang chủ, thẻ tính năng và tài liệu kỹ thuật.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/stageshow-thiet-ke-faux-product-ui-va-demo-tuong-tac-bang-react-css/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Stageshow Skill: Dựng Faux Product UI &amp; Demo Tương tác React/CSS">
+  <meta property="og:description" content="Hướng dẫn dùng skill stageshow trên VAS để tạo ảnh minh họa sản phẩm và demo có con trỏ tương tác bằng React + CSS cho trang chủ, thẻ tính năng và tài liệu kỹ thuật.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/stageshow-thiet-ke-faux-product-ui-va-demo-tuong-tac-bang-react-css/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/stageshow-faux-product-ui.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Stageshow Skill: Dựng Faux Product UI &amp; Demo Tương tác React/CSS">
+  <meta name="twitter:description" content="Tạo minh họa giao diện sản phẩm (faux UI) và demo tương tác con trỏ chuẩn landing page bằng React + CSS với skill stageshow.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/stageshow-faux-product-ui.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Stageshow Skill: Dựng Faux Product UI & Demo Tương tác React/CSS","description":"Hướng dẫn dùng skill stageshow trên VAS để tạo ảnh minh họa sản phẩm và demo có con trỏ tương tác bằng React + CSS cho trang chủ, thẻ tính năng và tài liệu kỹ thuật.","url":"https://vie-agentic-skills.vercel.app/blog/stageshow-thiet-ke-faux-product-ui-va-demo-tuong-tac-bang-react-css/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/stageshow-thiet-ke-faux-product-ui-va-demo-tuong-tac-bang-react-css/","inLanguage":["vi","en"],"datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/stageshow-faux-product-ui.jpg"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.784</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,784</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
+  data-page-titles='{"vi":"Stageshow Skill: Dựng Faux Product UI & Demo Tương tác React/CSS — VAS","en":"Stageshow Skill Guide: Build Faux Product UI & Animated Demos in React + CSS — VAS"}'
+  data-page-descriptions='{"vi":"Hướng dẫn dùng skill stageshow trên VAS để tạo ảnh minh họa sản phẩm và demo có con trỏ tương tác bằng React + CSS cho trang chủ, thẻ tính năng và tài liệu kỹ thuật.","en":"How to use the stageshow skill in VAS to craft believable miniature product UI illustrations and animated cursor demos in React and plain CSS for launch pages and feature cards."}'>
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Product UI Minh họa · React &amp; CSS</span><span data-language="en" hidden>Product Illustration · React &amp; Plain CSS</span></p>
+    <h1><span data-language="vi">Stageshow Skill: Cách Thiết kế Faux Product UI &amp; Demo Có Con Trỏ Chuẩn Trang Ra Mắt Bằng React + CSS</span><span data-language="en" hidden>Stageshow Skill: Building Believable Faux Product UI &amp; Animated Cursor Walkthroughs in React + CSS</span></h1>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-19">2026-12-19</time></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/stageshow-faux-product-ui.jpg" alt="Minh họa giao diện sản phẩm thu gọn có con trỏ tương tác và thẻ điện thoại vệ tinh theo phong cách stageshow" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
+
+      <p class="guide-lead" data-language="vi">Chụp màn hình ứng dụng thật rồi dán vào landing page thường rơi vào hai thái cực: quá nhiều chữ li ti không đọc nổi trên di động, hoặc quá sơ sài như hai khung xám wireframe vô hồn. Skill <a data-catalog-skill="stageshow" href="../../?lang=vi&amp;skill=stageshow&amp;agent=claude">stageshow</a> (MIT, tác giả Benji Taylor trên <a href="https://github.com/huytran1120/vie-agentic-skills">Vie Agentic Skill</a>) cung cấp trọn bộ <strong>kit React + CSS thuần, 40+ mẫu vàng (Gold examples) và quy trình quay tổng duyệt</strong> để AI coding agent dựng ra những khung hình <em>faux product UI</em> sắc nét, có chiều sâu và kể đúng một câu chuyện trong 10–16 giây.</p>
+      <p class="guide-lead" data-language="en" hidden>Pasting raw product screenshots into a launch page usually fails in one of two ways: unreadable micro-text on mobile, or lifeless gray wireframe boxes. The MIT-licensed <a data-catalog-skill="stageshow" href="../../?lang=en&amp;skill=stageshow&amp;agent=claude">stageshow</a> skill (by Benji Taylor, curated in <a href="https://github.com/huytran1120/vie-agentic-skills">Vie Agentic Skill</a>) equips your coding agent with a <strong>portable React + plain CSS kit, 40+ gold examples, and a contact-sheet rehearsal loop</strong> for crisp miniature product illustrations and animated cursor demos.</p>
+
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#nam-loi-kinh-dien"><span data-language="vi">1. Năm lỗi kinh điển khiến minh họa UI trông "giả" và cách Stageshow sửa</span><span data-language="en" hidden>1. Five Classic Mistakes That Ruin Mocked Product UI</span></a></li>
+          <li><a href="#bo-kit-react-css"><span data-language="vi">2. Kiến trúc Stage, Frames, Motion &amp; Act API trong React + CSS</span><span data-language="en" hidden>2. Inside the React + CSS Kit: Stage, Frames, Motion &amp; Act API</span></a></li>
+          <li><a href="#quy-trinh-7-buoc"><span data-language="vi">3. Quy trình 7 bước: Từ chọn Gold Example đến tổng duyệt 390px</span><span data-language="en" hidden>3. Seven-Step Workflow: Gold Examples, Restraint &amp; 390px Rehearsal</span></a></li>
+          <li><a href="#khi-nao-dung-stageshow"><span data-language="vi">4. Khi nào nên dùng Stageshow vs Reanimate vs ảnh chụp thật</span><span data-language="en" hidden>4. When to Use Stageshow vs. Reanimate vs. Real Screenshots</span></a></li>
+          <li><a href="#cai-dat-stageshow"><span data-language="vi">5. Cài đặt Zero-NPX &amp; prompt dựng hero demo ngay</span><span data-language="en" hidden>5. Zero-NPX Installation &amp; Hero Demo Prompt</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="nam-loi-kinh-dien"><span data-language="vi">1. Năm lỗi kinh điển khiến minh họa UI trông "giả" và cách Stageshow sửa</span><span data-language="en" hidden>1. Five Classic Mistakes That Ruin Mocked Product UI</span></h2>
+      <div data-language="vi">
+        <p>Triết lý cốt lõi của <code>stageshow</code> là: <em>"Đọc ra ngay một sản phẩm thật, lược giản đúng phần người xem cần thấy, cắt khung có chủ đích và mọi chuyển động đều có nguyên nhân."</em> Skill này khoanh vùng 5 lỗi lặp đi lặp lại khi AI tự vẽ mockup:</p>
+        <ul>
+          <li><strong>Quá tải (Too much):</strong> Nhồi chữ thật và con số vào mọi hàng khiến hình trông rối và đậm chất "sinh tự động". Giải pháp là <strong>kiềm chế ngôn từ</strong>: chỉ dùng <strong>3–7 chuỗi chữ thật</strong> cho đúng điểm nhấn của câu chuyện, toàn bộ phần nền chuyển thành thanh placeholder (<code>Bar</code>) yên tĩnh.</li>
+          <li><strong>Quá sơ sài (Wireframe):</strong> Chỉ vẽ vài khối xám làm mất đi nhận diện sản phẩm. Cần giữ nguyên chrome cửa sổ thật, biểu tượng của sản phẩm và phân cấp bề mặt rõ ràng.</li>
+          <li><strong>Đóng hộp (Boxed):</strong> Thu nhỏ cả cửa sổ đặt lọt thỏm giữa khung có lề đều 4 phía như ảnh dán vào. Stageshow yêu cầu cửa sổ chiếm tối thiểu 2/3 sân khấu và <strong>tràn ra một cạnh (bleed)</strong> hoặc mờ dần ở chân (<code>fade-crop</code>).</li>
+          <li><strong>Phẳng (Flat) &amp; Nhạt (Bland):</strong> Mọi thẻ cùng độ đậm khiến mắt không biết nhìn vào đâu, hoặc mặc định lạm dụng icon lấp lánh tím kiểu AI. Cần tạo độ sâu bằng lớp phủ, thẻ vệ tinh (<em>satellite card</em>) vắt qua mép hero và đúng ngôn ngữ màu của sản phẩm.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <p><code>stageshow</code> centers on one rule: <em>"It reads as a real product, simplified to what the viewer needs, framed with intent, and every motion has a cause."</em> It explicitly bans five common failure modes:</p>
+        <ul>
+          <li><strong>Too much:</strong> Stuffing real copy and metrics into every row screams generated art. Enforce a tight budget of <strong>3–7 real text strings</strong> on the focal story and turn surrounding lines into quiet <code>Bar</code> placeholders.</li>
+          <li><strong>Wireframe:</strong> Stripping away product chrome leaves generic gray boxes. Retain real window chrome, product icons, and recognizable layout density.</li>
+          <li><strong>Boxed:</strong> Shrinking an entire window with equal margins on four sides reads as a pasted screenshot. Let the primary window occupy at least two-thirds of the stage and <strong>bleed off an edge</strong> or fade cleanly at its foot.</li>
+          <li><strong>Flat &amp; Bland:</strong> Give the eye one unmistakable focal object—using surface depth, a satellite phone/receipt straddling the hero margin, and the product's actual visual energy instead of generic purple sparkle tropes.</li>
+        </ul>
+      </div>
+
+      <h2 id="bo-kit-react-css"><span data-language="vi">2. Kiến trúc Stage, Frames, Motion &amp; Act API trong React + CSS</span><span data-language="en" hidden>2. Inside the React + CSS Kit: Stage, Frames, Motion &amp; Act API</span></h2>
+      <div data-language="vi">
+        <p>Khác với công cụ quay trình duyệt tự động, <code>stageshow</code> là bộ minh họa được biên đạo bằng mã: <code>a.click()</code> vẽ động tác con trỏ nhấn, còn <code>a.set()</code> chuyển trạng thái cảnh. Bộ <code>kit/</code> đi kèm gồm 4 lớp độc lập (chỉ cần React 18+, <code>react-dom</code>, <code>lucide-react</code> và <code>stageshow.css</code>):</p>
+        <ul>
+          <li><strong>Sân khấu (<code>Stage</code> &amp; <code>Act</code>):</strong> Khai báo kích thước thiết kế thật 1:1 (<code>720×340</code> cạnh văn bản, <code>900–1100</code> cho hero rộng, <code>400×300</code> cho thẻ tính năng) kèm chế độ <code>compact</code> thiết kế lại cho cột di động <strong>358px</strong> (không bóp nhỏ). API <code>Act</code> điều khiển các nhịp <code>set</code>, <code>wait</code>, <code>move</code>, <code>click</code>, <code>type</code> đo tọa độ bằng <code>rect()</code> qua <code>data-target</code> chứ không điền pixel cứng.</li>
+          <li><strong>Khung thiết bị chuẩn hình học (Frames):</strong> <code>Window</code>, <code>Phone</code> (có sẵn status bar &amp; home indicator, không vẽ tay), <code>LockScreen</code>, <code>Notification</code>, <code>Keyboard</code>, <code>Thread</code> / <code>Bubble</code>, <code>Receipt</code>.</li>
+          <li><strong>Tổ hợp chuyển động (Motion):</strong> <code>Collapse</code>, <code>Roll</code>, <code>Swap</code>, <code>Count</code>, <code>Connector</code>, <code>Fly</code>, <code>Follow</code>, <code>Stream</code>, <code>Popover</code>, <code>Scroll</code>, <code>Camera</code>, <code>Expand</code> — giúp hàng mới tự đẩy các hàng phía dưới mà không giật khung hay kéo giãn chữ.</li>
+          <li><strong>Hơn 40 mẫu vàng (Gold Examples):</strong> Từ <code>static-card</code>, <code>dark-bento</code>, <code>hero-demo</code>, <code>ai-chat</code>, <code>chart-scrub</code>, <code>device-pair</code> đến các nghiên cứu tương tác như Figma, Linear, Slack, Raycast, Notion, Gmail để agent sao chép đúng kết cấu trước khi thay bằng thương hiệu của bạn.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <p>These are authored code illustrations, not brittle browser automation: <code>a.click()</code> renders the cursor press while <code>a.set()</code> transitions scene state. The portable <code>kit/</code> (requiring Node.js 20.19+, React 18+, and <code>lucide-react</code>) ships four composable layers:</p>
+        <ul>
+          <li><strong><code>Stage</code> &amp; <code>Act</code> API:</strong> Designs at 1:1 display size (<code>720×340</code> beside hero copy, <code>900–1100</code> full-width hero, <code>400×300</code> feature cards) plus a dedicated <strong>358px</strong> <code>compact</code> layout for mobile columns. <code>Act</code> orchestrates <code>set</code>, <code>wait</code>, <code>move</code>, <code>click</code>, and <code>type</code> against live DOM geometry via <code>data-target</code> and <code>rect()</code>—never hardcoded coordinates.</li>
+          <li><strong>True-Geometry Frames:</strong> <code>Window</code>, <code>Phone</code> (built-in status bar and home indicator), <code>LockScreen</code>, <code>Notification</code>, <code>Keyboard</code>, <code>Thread</code>/<code>Bubble</code>, and <code>Receipt</code>.</li>
+          <li><strong>Choreographed Motion Primitives:</strong> <code>Collapse</code>, <code>Roll</code>, <code>Swap</code>, <code>Count</code>, <code>Connector</code>, <code>Fly</code>, <code>Stream</code>, <code>Popover</code>, and <code>Camera</code>—animating layout relationships so inserted rows smoothly displace neighbors without text stretching.</li>
+          <li><strong>40+ Gold Examples &amp; Product Studies:</strong> Copy directly from proven patterns (<code>static-card</code>, <code>hero-demo</code>, <code>ai-chat</code>, <code>chart-scrub</code>, <code>device-pair</code>, <code>dark-bento</code>) and replace tokens, icons, and copy with your own product.</li>
+        </ul>
+      </div>
+
+      <h2 id="quy-trinh-7-buoc"><span data-language="vi">3. Quy trình 7 bước: Từ chọn Gold Example đến tổng duyệt 390px</span><span data-language="en" hidden>3. Seven-Step Workflow: Gold Examples, Restraint &amp; 390px Rehearsal</span></h2>
+      <div data-language="vi">
+        <p>Thay vì viết React từ trang trắng, <code>stageshow</code> quy định quy trình kỷ luật: chốt kích thước → ánh xạ design token sản phẩm → phác 3–5 nhịp kể chuyện dài 10–16 giây → sao chép Gold Example gần nhất → chỉnh khung cắt (framing) và duyệt ảnh tĩnh trước khi thêm chuyển động → đặt khung hình <code>poster</code> (khung hiển thị khi người dùng bật <em>reduced motion</em> hoặc xem thumbnail) → quay bảng tiếp xúc cả ở kích thước chuẩn lẫn <strong>390px di động</strong> bằng <code>film.mjs --gate</code> rồi bàn giao kèm biên bản <code>REHEARSAL.md</code>.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Instead of coding from scratch, <code>stageshow</code> enforces a disciplined rehearsal loop: choose display dimensions → map product tokens → script 3–5 beats (10–16 seconds) → fork the closest Gold Example → verify still-frame framing before animating → pick a self-explanatory <code>poster</code> frame (for thumbnails and <code>prefers-reduced-motion</code>) → film contact sheets at desktop width and <strong>390px mobile</strong> via <code>film.mjs --gate</code> → hand over with <code>REHEARSAL.md</code>.</p>
+      </div>
+
+      <h2 id="khi-nao-dung-stageshow"><span data-language="vi">4. Khi nào nên dùng Stageshow vs Reanimate vs ảnh chụp thật</span><span data-language="en" hidden>4. When to Use Stageshow vs. Reanimate vs. Real Screenshots</span></h2>
+      <div class="guide-table-wrap" data-language="vi">
+        <table>
+          <thead><tr><th>Tình huống</th><th>Lựa chọn tối ưu</th><th>Lý do</th></tr></thead>
+          <tbody>
+            <tr><td>Dựng hero minh họa tính năng SaaS, bento grid, demo con trỏ cho landing page</td><td><a data-catalog-skill="stageshow" href="../../?lang=vi&amp;skill=stageshow&amp;agent=claude">stageshow</a></td><td>Sắc nét ở mọi DPI, nhẹ hơn video MP4, dễ đổi copy theo từng chiến dịch và có bản <code>compact</code> 358px</td></tr>
+            <tr><td>Sao chép một chuyển động phức tạp có sẵn từ video, GIF hoặc WebGL</td><td><a data-catalog-skill="reanimate" href="../../?lang=vi&amp;skill=reanimate&amp;agent=claude">reanimate</a></td><td>Đo đạc timing ±80 ms và kiểm chứng pixelmatch từng khung hình</td></tr>
+            <tr><td>Tài liệu hướng dẫn bấm từng nút trong bảng quản trị thật</td><td>Ảnh chụp thật có chú thích</td><td>Người dùng cần thấy chính xác vị trí menu thật thay vì phiên bản tối giản</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="guide-table-wrap" data-language="en" hidden>
+        <table>
+          <thead><tr><th>Scenario</th><th>Best Choice</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>SaaS launch heroes, bento feature cards, docs cursor demos</td><td><a data-catalog-skill="stageshow" href="../../?lang=en&amp;skill=stageshow&amp;agent=claude">stageshow</a></td><td>Crisp at any DPI, lighter than MP4 embeds, trivial to localize, and ships a 358px compact layout</td></tr>
+            <tr><td>Replicating an existing website, GIF, or WebGL animation</td><td><a data-catalog-skill="reanimate" href="../../?lang=en&amp;skill=reanimate&amp;agent=claude">reanimate</a></td><td>Measures ±80 ms timing and verifies frames with pixelmatch</td></tr>
+            <tr><td>Step-by-step admin console troubleshooting docs</td><td>Annotated real screenshots</td><td>Users need exact button placement rather than simplified hero framing</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div data-language="vi">
+        <p>Đọc thêm liên quan: <a href="../reanimate-tai-tao-animation-web-tung-khung-hinh-voi-ai-agent/" data-guide-link data-clean-guide-link>Reanimate Skill — Tái tạo animation từng khung hình</a> · <a href="../bo-starter-pack-vas-frontend-nextjs-indie-saas-va-backend-api/" data-guide-link data-clean-guide-link>Bộ Starter Pack Frontend UI &amp; Indie SaaS trên VAS</a> · <a href="https://vie-agentic-skills.vercel.app/packs/frontend-ui/">Xem gói Frontend UI Pack</a>.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Related guides: <a href="../reanimate-tai-tao-animation-web-tung-khung-hinh-voi-ai-agent/" data-guide-link data-clean-guide-link>Reanimate Skill — Frame-by-Frame Motion Cloning</a> · <a href="../bo-starter-pack-vas-frontend-nextjs-indie-saas-va-backend-api/" data-guide-link data-clean-guide-link>VAS Starter Packs for Frontend UI &amp; Indie SaaS</a> · <a href="https://vie-agentic-skills.vercel.app/en/packs/frontend-ui/">Explore Frontend UI Pack</a>.</p>
+      </div>
+
+      <h2 id="cai-dat-stageshow"><span data-language="vi">5. Cài đặt Zero-NPX &amp; prompt dựng hero demo ngay</span><span data-language="en" hidden>5. Zero-NPX Installation &amp; Hero Demo Prompt</span></h2>
+      <pre><code class="language-bash">./vas install stageshow frontend-design html-wireframe --target claude --mode link
+# Hoặc cài nguyên bộ Frontend UI:
+./vas install --pack frontend-ui --target claude --mode link</code></pre>
+      <div data-language="vi">
+        <p>Skill kết hợp: <a data-catalog-skill="stageshow" href="../../?lang=vi&amp;skill=stageshow&amp;agent=claude">stageshow</a> · <a data-catalog-skill="frontend-design" href="../../?lang=vi&amp;skill=frontend-design&amp;agent=claude">frontend-design</a> · <a data-catalog-skill="html-wireframe" href="../../?lang=vi&amp;skill=html-wireframe&amp;agent=claude">html-wireframe</a>.</p>
+        <blockquote><em>"Dùng skill <a data-catalog-skill="stageshow" href="../../?lang=vi&amp;skill=stageshow&amp;agent=claude">stageshow</a> (xuất phát từ mẫu <code>hero-demo</code>) dựng một minh họa tương tác 720×340 (kèm bản <code>compact</code> 358px) cho tính năng tìm kiếm và cài skill bằng CLI của sản phẩm mình: tối đa 6 chuỗi chữ thật, 4 nhịp <code>Act</code> trong 12 giây, có <code>poster</code> rõ kết quả và kiểm tra khung hình qua <code>film.mjs --gate</code>."</em></blockquote>
+      </div>
+      <div data-language="en" hidden>
+        <p>Companion skills: <a data-catalog-skill="stageshow" href="../../?lang=en&amp;skill=stageshow&amp;agent=claude">stageshow</a> · <a data-catalog-skill="frontend-design" href="../../?lang=en&amp;skill=frontend-design&amp;agent=claude">frontend-design</a> · <a data-catalog-skill="html-wireframe" href="../../?lang=en&amp;skill=html-wireframe&amp;agent=claude">html-wireframe</a>.</p>
+        <blockquote><em>"Use <a data-catalog-skill="stageshow" href="../../?lang=en&amp;skill=stageshow&amp;agent=claude">stageshow</a> (starting from <code>hero-demo</code>) to build a 720×340 animated hero demo plus a 358px <code>compact</code> variant for our CLI search-and-install flow: keep to at most 6 real text strings, 4 <code>Act</code> beats over 12 seconds, a self-explanatory <code>poster</code> frame, and pass <code>film.mjs --gate</code>."</em></blockquote>
+      </div>
+    </article>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body>
+</html>

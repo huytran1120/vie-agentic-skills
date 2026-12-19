@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Edit Video Talking Head Bằng Claude Code &amp; Pack Video Creator — VAS</title>
+  <meta name="description" content="Quy trình quay và edit video talking head bằng Claude Code, Antigravity và bộ Starter Pack video-creator trên VAS: khung TAKES, chọn take bằng watch, cắt FFmpeg/editonny và phụ đề Remotion.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/edit-video-talking-head-bang-claude-code-va-bo-skill-video-creator/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Edit Video Talking Head Bằng Claude Code &amp; Pack Video Creator">
+  <meta property="og:description" content="Quy trình quay và edit video talking head bằng Claude Code, Antigravity và bộ Starter Pack video-creator trên VAS: khung TAKES, chọn take bằng watch, cắt FFmpeg/editonny và phụ đề Remotion.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/edit-video-talking-head-bang-claude-code-va-bo-skill-video-creator/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/talking-head-video-claude-code.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Edit Video Talking Head Bằng Claude Code &amp; Pack Video Creator">
+  <meta name="twitter:description" content="Quay theo khung TAKES và dựng video talking head có phụ đề tự động với Claude Code &amp; bộ video-creator trên VAS.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/talking-head-video-claude-code.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Edit Video Talking Head Bằng Claude Code & Pack Video Creator","description":"Quy trình quay và edit video talking head bằng Claude Code, Antigravity và bộ Starter Pack video-creator trên VAS: khung TAKES, chọn take bằng watch, cắt FFmpeg/editonny và phụ đề Remotion.","url":"https://vie-agentic-skills.vercel.app/blog/edit-video-talking-head-bang-claude-code-va-bo-skill-video-creator/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/edit-video-talking-head-bang-claude-code-va-bo-skill-video-creator/","inLanguage":["vi","en"],"datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/talking-head-video-claude-code.jpg"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.784</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,784</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
+  data-page-titles='{"vi":"Edit Video Talking Head Bằng Claude Code & Pack Video Creator — VAS","en":"Claude Code Talking Head Video Workflow & Antigravity Video Skills Pack — VAS"}'
+  data-page-descriptions='{"vi":"Quy trình quay và edit video talking head bằng Claude Code, Antigravity và bộ Starter Pack video-creator trên VAS: khung TAKES, chọn take bằng watch, cắt FFmpeg/editonny và phụ đề Remotion.","en":"End-to-end talking head video workflow with Claude Code, Antigravity, and the VAS video-creator Starter Pack: TAKES phone-first delivery, local editing with editonny and FFmpeg, and animated Remotion captions."}'>
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Sản xuất Video AI · Talking Head &amp; Starter Pack</span><span data-language="en" hidden>AI Video Production · Talking Head &amp; Starter Pack</span></p>
+    <h1><span data-language="vi">Edit Video Talking Head Bằng Claude Code &amp; Antigravity: Từ File Quay Điện Thoại Đến Bản Dựng Có Phụ Đề</span><span data-language="en" hidden>Claude Code Talking Head Video Editing: From Raw Phone Takes to a Captioned Vertical Cut with VAS</span></h1>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-19">2026-12-19</time></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/talking-head-video-claude-code.jpg" alt="Minh họa khung hình dọc 9:16 video talking head kết hợp sóng âm thanh cắt khoảng lặng và dòng thời gian phụ đề" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
+
+      <p class="guide-lead" data-language="vi">Dựng video <strong>talking head</strong> (nói chuyện trực tiếp trước ống kính cho Reels, Shorts, TikTok hay video chia sẻ kiến thức) thường ngốn hàng giờ cho những việc lặp lại: lọc 4–5 take quay lỗi, cắt khoảng lặng lấy hơi, căn khung dọc 9:16 an toàn cho chữ và gõ phụ đề khớp từng mili-giây. Với bộ <a href="https://vie-agentic-skills.vercel.app/packs/video-creator/">Starter Pack <code>video-creator</code></a> kết hợp skill <a data-catalog-skill="talking-head-and-piece-to-camera" href="../../?lang=vi&amp;skill=talking-head-and-piece-to-camera&amp;agent=claude">talking-head-and-piece-to-camera</a> trên <a href="https://github.com/huytran1120/vie-agentic-skills">Vie Agentic Skill (VAS)</a>, bạn biến Claude Code hoặc Google Antigravity thành trợ lý biên tập chạy cục bộ ngay trên máy.</p>
+      <p class="guide-lead" data-language="en" hidden>Editing <strong>talking-head videos</strong> for Reels, Shorts, TikTok, or founder updates burns hours on repetitive chores: sifting through retakes, trimming dead air, keeping 9:16 caption-safe margins, and syncing word-level captions. Pairing the VAS <a href="https://vie-agentic-skills.vercel.app/en/packs/video-creator/"><code>video-creator</code> Starter Pack</a> with <a data-catalog-skill="talking-head-and-piece-to-camera" href="../../?lang=en&amp;skill=talking-head-and-piece-to-camera&amp;agent=claude">talking-head-and-piece-to-camera</a> turns Claude Code or Google Antigravity into a local end-to-end production pipeline.</p>
+
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#khung-takes-truoc-khi-edit"><span data-language="vi">1. Chuẩn bị file quay sạch bằng khung TAKES (Phone-First)</span><span data-language="en" hidden>1. Capture Clean Footage First with the TAKES Framework</span></a></li>
+          <li><a href="#pipeline-5-skill-video-creator"><span data-language="vi">2. Chuỗi 5 skill trong Starter Pack video-creator (Từ thô đến bản xuất)</span><span data-language="en" hidden>2. The 5-Skill video-creator Pack Pipeline (Raw Footage to Export)</span></a></li>
+          <li><a href="#gioi-han-trung-thuc"><span data-language="vi">3. Giới hạn trung thực: AI làm gì và con người cần tự duyệt gì?</span><span data-language="en" hidden>3. Honest Scope: What the Agent Handles vs. What You Review</span></a></li>
+          <li><a href="#cai-dat-pack-video-creator"><span data-language="vi">4. Cài đặt 1 lệnh Zero-NPX &amp; prompt dựng video talking head</span><span data-language="en" hidden>4. One-Command Zero-NPX Setup &amp; Editing Prompt</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="khung-takes-truoc-khi-edit"><span data-language="vi">1. Chuẩn bị file quay sạch bằng khung TAKES (Phone-First)</span><span data-language="en" hidden>1. Capture Clean Footage First with the TAKES Framework</span></h2>
+      <div data-language="vi">
+        <p>File quay đầu vào sạch giúp AI cắt nhanh và chuẩn gấp nhiều lần. Skill <a data-catalog-skill="talking-head-and-piece-to-camera" href="../../?lang=vi&amp;skill=talking-head-and-piece-to-camera&amp;agent=claude">talking-head-and-piece-to-camera</a> áp dụng khung <strong>TAKES</strong> (ưu tiên điện thoại, không bắt mua thiết bị đắt tiền):</p>
+        <ul>
+          <li><strong>T — Tape the setup:</strong> Đặt điện thoại ngang tầm mắt, hướng mặt về cửa sổ lớn, micro gần ≤ 60 cm (người xem bỏ qua hình hơi mềm nhưng tắt ngay nếu âm thanh vang/nhiễu), khung dọc 9:16 để mắt ở 1/3 trên chừa vùng an toàn cho phụ đề.</li>
+          <li><strong>A — Anchor the map:</strong> Học thuộc 3–5 ý chính (beat map) cùng câu mở đầu và câu kết; tránh đọc từng chữ vì mắt liếc rất lộ.</li>
+          <li><strong>K — Kick the first 3 seconds:</strong> Vào thẳng câu hook ở mức năng lượng cao, bỏ phần lấy hơi hay câu chào dài dòng.</li>
+          <li><strong>E — Embrace retake rules:</strong> Giữ máy chạy liên tục, <strong>vỗ tay giữa các take</strong> để AI dễ nhận diện điểm cắt trên sóng âm thanh; áp dụng quy tắc 3 lần (nếu nói vấp 3 lần cùng một câu thì sửa kịch bản thay vì quay cố 20 lần).</li>
+          <li><strong>S — Stack the batch:</strong> Quay dồn 4–8 kịch bản trong một buổi ≤ 90 phút trước khi tụt năng lượng.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <p>Clean source footage cuts editing rounds in half. <a data-catalog-skill="talking-head-and-piece-to-camera" href="../../?lang=en&amp;skill=talking-head-and-piece-to-camera&amp;agent=claude">talking-head-and-piece-to-camera</a> coaches a phone-first <strong>TAKES</strong> framework:</p>
+        <ul>
+          <li><strong>T — Tape the setup:</strong> Eye-level phone facing a window, close mic ≤ 60 cm (audiences forgive soft video, never poor audio), 9:16 framing with eyes on the top third and clear caption-safe space below.</li>
+          <li><strong>A — Anchor the map:</strong> Memorize 3–5 beats plus the opening and closing line; avoid word-for-word teleprompter eyes.</li>
+          <li><strong>K — Kick the first 3 seconds:</strong> Open mid-energy directly on the hook—zero wind-up or throat clearing.</li>
+          <li><strong>E — Embrace retake rules:</strong> Keep rolling and <strong>clap between takes</strong> so waveform spikes mark clean edit points; cap retakes per beat at 3 (three strikes means rewrite the line).</li>
+          <li><strong>S — Stack the batch:</strong> Record 4–8 scripts in one 60–90 minute setup while energy stays high.</li>
+        </ul>
+      </div>
+
+      <h2 id="pipeline-5-skill-video-creator"><span data-language="vi">2. Chuỗi 5 skill trong Starter Pack video-creator (Từ thô đến bản xuất)</span><span data-language="en" hidden>2. The 5-Skill video-creator Pack Pipeline (Raw Footage to Export)</span></h2>
+      <div class="guide-table-wrap" data-language="vi">
+        <table>
+          <thead><tr><th>Bước</th><th>Skill VAS</th><th>Vai trò trong dựng talking head</th></tr></thead>
+          <tbody>
+            <tr><td>1. Lên cảnh</td><td><a data-catalog-skill="video-shotcraft" href="../../?lang=vi&amp;skill=video-shotcraft&amp;agent=claude">video-shotcraft</a></td><td>Lập nhịp hình, chèn B-roll và bố cục cảnh cho từng đoạn giải thích</td></tr>
+            <tr><td>2. Xem &amp; chọn take</td><td><a data-catalog-skill="watch" href="../../?lang=vi&amp;skill=watch&amp;agent=claude">watch</a></td><td>Trích khung hình và mốc thời gian để xác định chính xác take tốt nhất từ các file quay thô</td></tr>
+            <tr><td>3. Cắt ghép xác định</td><td><a data-catalog-skill="ffmpeg-skill" href="../../?lang=vi&amp;skill=ffmpeg-skill&amp;agent=claude">ffmpeg-skill</a></td><td>Cắt khoảng lặng, ghép các đoạn đã chọn theo timestamp và chuẩn hóa âm lượng (LUFS)</td></tr>
+            <tr><td>4. Dựng bản hoàn chỉnh</td><td><a data-catalog-skill="editonny" href="../../?lang=vi&amp;skill=editonny&amp;agent=claude">editonny</a></td><td>Điểm vào duy nhất cho dựng video cục bộ (Reels, bài giảng, gộp take, giữ nguyên ngôn ngữ giọng nói gốc, thêm cảnh minh họa)</td></tr>
+            <tr><td>5. Phụ đề động JSON</td><td><a data-catalog-skill="remotion-captions" href="../../?lang=vi&amp;skill=remotion-captions&amp;agent=claude">remotion-captions</a></td><td>Chuyển bản chép lời sang chuẩn JSON <code>Caption</code> (<code>startMs</code>, <code>endMs</code>, <code>text</code>) để dựng phụ đề chuyển động mượt khớp giọng nói</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="guide-table-wrap" data-language="en" hidden>
+        <table>
+          <thead><tr><th>Stage</th><th>VAS Skill</th><th>Role in Talking-Head Production</th></tr></thead>
+          <tbody>
+            <tr><td>1. Shot planning</td><td><a data-catalog-skill="video-shotcraft" href="../../?lang=en&amp;skill=video-shotcraft&amp;agent=claude">video-shotcraft</a></td><td>Structures visual pacing, B-roll callouts, and framing rhythm</td></tr>
+            <tr><td>2. Review &amp; pick takes</td><td><a data-catalog-skill="watch" href="../../?lang=en&amp;skill=watch&amp;agent=claude">watch</a></td><td>Inspects frames and timestamps to isolate the cleanest takes from raw clips</td></tr>
+            <tr><td>3. Deterministic trim</td><td><a data-catalog-skill="ffmpeg-skill" href="../../?lang=en&amp;skill=ffmpeg-skill&amp;agent=claude">ffmpeg-skill</a></td><td>Removes dead air, stitches selected spans by timestamp, and normalizes loudness</td></tr>
+            <tr><td>4. Local assembly</td><td><a data-catalog-skill="editonny" href="../../?lang=en&amp;skill=editonny&amp;agent=claude">editonny</a></td><td>Portable local video editing entry point for Reels, lessons, multi-take merges, preserving original spoken language</td></tr>
+            <tr><td>5. Animated captions</td><td><a data-catalog-skill="remotion-captions" href="../../?lang=en&amp;skill=remotion-captions&amp;agent=claude">remotion-captions</a></td><td>Converts transcripts to typed JSON <code>Caption</code> objects (<code>startMs</code>, <code>endMs</code>, <code>text</code>) for crisp synced captions</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="gioi-han-trung-thuc"><span data-language="vi">3. Giới hạn trung thực: AI làm gì và con người cần tự duyệt gì?</span><span data-language="en" hidden>3. Honest Scope: What the Agent Handles vs. What You Review</span></h2>
+      <div data-language="vi">
+        <ul>
+          <li><strong>Cần cài công cụ xử lý media cục bộ:</strong> <code>ffmpeg</code> (và bộ công cụ dựng của <code>editonny</code> nếu chạy render đầy đủ) phải có sẵn trên máy; lệnh <code>./vas install</code> chỉ liên kết tệp hướng dẫn và không tự tải nhị phân ngầm.</li>
+          <li><strong>Con người vẫn chốt cảm xúc khung hình:</strong> AI cắt khoảng lặng, ghép mốc thời gian và đồng bộ JSON phụ đề cực nhanh, nhưng chính bạn là người kiểm tra nhanh 3 giây đầu (hook có hút mắt khi tắt tiếng không, sắc mặt có tự nhiên không) trước khi xuất bản.</li>
+          <li><strong>Bảo toàn giọng nói gốc:</strong> Skill <code>editonny</code> tuân thủ nguyên tắc giữ nguyên ngôn ngữ lời thoại đã quay trừ khi bạn chủ động yêu cầu dịch phụ đề.</li>
+        </ul>
+        <p>Đọc thêm liên quan: <a href="../bo-skill-dung-video/" data-guide-link data-clean-guide-link>Bộ Dựng video với AI từ footage thô đến bản dựng nháp</a> · <a href="../xu-ly-video-va-am-thanh-tu-dong-voi-ffmpeg-va-ai/" data-guide-link data-clean-guide-link>Xử lý video &amp; âm thanh tự động với FFmpeg</a> · <a href="https://vie-agentic-skills.vercel.app/hub/antigravity/">Hub Antigravity Skills</a>.</p>
+      </div>
+      <div data-language="en" hidden>
+        <ul>
+          <li><strong>Local media prerequisites:</strong> Have <code>ffmpeg</code> (and <code>editonny</code>'s documented local renderer tools when rendering full timelines) installed; <code>./vas install</code> only links static runbooks and downloads no binaries.</li>
+          <li><strong>Human final sign-off on delivery:</strong> The agent excels at trimming silence, stitching timestamped spans, and syncing caption JSON, while you verify the 3-second mute hook and natural eye contact before publishing.</li>
+          <li><strong>Speech-language preservation:</strong> <code>editonny</code> explicitly preserves the recorded spoken language unless translation is requested.</li>
+        </ul>
+        <p>Related guides: <a href="../bo-skill-dung-video/" data-guide-link data-clean-guide-link>AI Video Editing Kit From Raw Footage to a Rough Cut</a> · <a href="../xu-ly-video-va-am-thanh-tu-dong-voi-ffmpeg-va-ai/" data-guide-link data-clean-guide-link>Automating Video &amp; Audio with FFmpeg and AI</a> · <a href="https://vie-agentic-skills.vercel.app/en/hub/antigravity/">Antigravity Skills Hub</a>.</p>
+      </div>
+
+      <h2 id="cai-dat-pack-video-creator"><span data-language="vi">4. Cài đặt 1 lệnh Zero-NPX &amp; prompt dựng video talking head</span><span data-language="en" hidden>4. One-Command Zero-NPX Setup &amp; Editing Prompt</span></h2>
+      <pre><code class="language-bash">./vas install --pack video-creator --target claude --mode link
+./vas install talking-head-and-piece-to-camera --target claude --mode link
+# Dùng với Google Antigravity chỉ cần đổi --target antigravity</code></pre>
+      <div data-language="vi">
+        <blockquote><em>"Dùng bộ skill trong gói <a href="https://vie-agentic-skills.vercel.app/packs/video-creator/">video-creator</a> (<a data-catalog-skill="watch" href="../../?lang=vi&amp;skill=watch&amp;agent=claude">watch</a>, <a data-catalog-skill="ffmpeg-skill" href="../../?lang=vi&amp;skill=ffmpeg-skill&amp;agent=claude">ffmpeg-skill</a>, <a data-catalog-skill="editonny" href="../../?lang=vi&amp;skill=editonny&amp;agent=claude">editonny</a>, <a data-catalog-skill="remotion-captions" href="../../?lang=vi&amp;skill=remotion-captions&amp;agent=claude">remotion-captions</a>): đọc 2 file quay dọc <code>./raw/take1.mp4</code> và <code>./raw/take2.mp4</code>, chọn các đoạn nói trôi chảy nhất (bỏ khoảng lặng &gt; 0,4 giây), cắt ghép thành bản nháp 9:16 giữ nguyên giọng tiếng Việt gốc và xuất kèm tệp phụ đề JSON <code>Caption</code>."</em></blockquote>
+      </div>
+      <div data-language="en" hidden>
+        <blockquote><em>"Using the <a href="https://vie-agentic-skills.vercel.app/en/packs/video-creator/">video-creator</a> skills (<a data-catalog-skill="watch" href="../../?lang=en&amp;skill=watch&amp;agent=claude">watch</a>, <a data-catalog-skill="ffmpeg-skill" href="../../?lang=en&amp;skill=ffmpeg-skill&amp;agent=claude">ffmpeg-skill</a>, <a data-catalog-skill="editonny" href="../../?lang=en&amp;skill=editonny&amp;agent=claude">editonny</a>, <a data-catalog-skill="remotion-captions" href="../../?lang=en&amp;skill=remotion-captions&amp;agent=claude">remotion-captions</a>): inspect <code>./raw/take1.mp4</code> and <code>./raw/take2.mp4</code>, pick the cleanest spoken spans, trim silences longer than 0.4s into a 9:16 rough cut preserving original speech, and generate synced <code>Caption</code> JSON."</em></blockquote>
+      </div>
+    </article>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body>
+</html>

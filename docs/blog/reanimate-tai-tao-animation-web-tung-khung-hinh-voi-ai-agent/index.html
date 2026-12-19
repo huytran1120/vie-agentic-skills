@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Reanimate Skill: Tái tạo Animation Web Từng Khung Hình bằng AI — VAS</title>
+  <meta name="description" content="Hướng dẫn dùng skill reanimate trên VAS để sao chép và kiểm chứng chuyển động CSS, React, Canvas/WebGL từ website, video hoặc GIF từng khung hình với Playwright và ffmpeg.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/reanimate-tai-tao-animation-web-tung-khung-hinh-voi-ai-agent/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Reanimate Skill: Tái tạo Animation Web Từng Khung Hình bằng AI">
+  <meta property="og:description" content="Hướng dẫn dùng skill reanimate trên VAS để sao chép và kiểm chứng chuyển động CSS, React, Canvas/WebGL từ website, video hoặc GIF từng khung hình với Playwright và ffmpeg.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/reanimate-tai-tao-animation-web-tung-khung-hinh-voi-ai-agent/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/reanimate-frame-by-frame-motion.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Reanimate Skill: Tái tạo Animation Web Từng Khung Hình bằng AI">
+  <meta name="twitter:description" content="Sao chép và kiểm chứng chuyển động web, video, GIF hoặc WebGL từng khung hình với skill reanimate trên Vie Agentic Skill.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/reanimate-frame-by-frame-motion.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Reanimate Skill: Tái tạo Animation Web Từng Khung Hình bằng AI","description":"Hướng dẫn dùng skill reanimate trên VAS để sao chép và kiểm chứng chuyển động CSS, React, Canvas/WebGL từ website, video hoặc GIF từng khung hình với Playwright và ffmpeg.","url":"https://vie-agentic-skills.vercel.app/blog/reanimate-tai-tao-animation-web-tung-khung-hinh-voi-ai-agent/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/reanimate-tai-tao-animation-web-tung-khung-hinh-voi-ai-agent/","inLanguage":["vi","en"],"datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/reanimate-frame-by-frame-motion.jpg"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.784</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,784</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
+  data-page-titles='{"vi":"Reanimate Skill: Tái tạo Animation Web Từng Khung Hình bằng AI — VAS","en":"Reanimate Skill Tutorial: Frame-by-Frame Web Animation Reverse-Engineering — VAS"}'
+  data-page-descriptions='{"vi":"Hướng dẫn dùng skill reanimate trên VAS để sao chép và kiểm chứng chuyển động CSS, React, Canvas/WebGL từ website, video hoặc GIF từng khung hình với Playwright và ffmpeg.","en":"How to use the reanimate skill in VAS to capture, spec, rebuild, and frame-by-frame verify CSS, React, Canvas, and WebGL animations from any website, video, or GIF."}'>
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Hoạt họa Web · Kiểm chứng Từng Khung Hình</span><span data-language="en" hidden>Web Motion · Frame-by-Frame Verification</span></p>
+    <h1><span data-language="vi">Reanimate Skill: Cách AI Agent Tái tạo &amp; Kiểm chứng Animation Web Từng Khung Hình Từ Video, GIF hoặc URL</span><span data-language="en" hidden>Reanimate Skill Tutorial: How AI Agents Reverse-Engineer &amp; Verify Web Animations Frame by Frame</span></h1>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-19">2026-12-19</time></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/reanimate-frame-by-frame-motion.jpg" alt="Minh họa dải khung hình đối chiếu từng frame, đường cong easing và kiểm định pixelmatch của skill reanimate" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
+
+      <p class="guide-lead" data-language="vi">Khi bạn gửi cho AI coding agent một đoạn GIF hoặc link trang web có hiệu ứng hero đẹp rồi bảo <em>"làm giống hệt hiệu ứng này"</em>, kết quả thông thường chỉ là các keyframe CSS đoán mò: lệch nhịp stagger, sai đường cong easing và không có bằng chứng kiểm chứng. Skill <a data-catalog-skill="reanimate" href="../../?lang=vi&amp;skill=reanimate&amp;agent=claude">reanimate</a> (giấy phép MIT trên <a href="https://github.com/huytran1120/vie-agentic-skills">Vie Agentic Skill</a>) thay toàn bộ sự phỏng đoán bằng một <strong>vòng lặp đo đạc xác định từng khung hình</strong>: quay mẫu tham chiếu, trích xuất <code>inspect.json</code> và <code>track.json</code>, viết hợp đồng chuyển động <code>spec.md</code>, dựng lại bằng đúng stack dự án rồi so sánh đối xứng đến khi đạt ngưỡng sai số.</p>
+      <p class="guide-lead" data-language="en" hidden>Handing a coding agent a GIF or live URL and asking it to "make it move like this" usually yields guessed CSS keyframes—wrong stagger offsets, generic easing curves, and zero visual proof. The MIT-licensed <a data-catalog-skill="reanimate" href="../../?lang=en&amp;skill=reanimate&amp;agent=claude">reanimate</a> skill in <a href="https://github.com/huytran1120/vie-agentic-skills">Vie Agentic Skill (VAS)</a> replaces guesswork with a <strong>deterministic frame-by-frame verification loop</strong>: capture the reference, extract <code>inspect.json</code> and <code>track.json</code>, write a motion contract in <code>spec.md</code>, rebuild inside your stack, and compare side by side until every row passes.</p>
+
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#ba-cap-do-trung-thuc"><span data-language="vi">1. Ba cấp độ trung thực: Motion-Faithful, Pixel-Faithful &amp; Mixed</span><span data-language="en" hidden>1. Three Fidelity Levels: Motion-Faithful, Pixel-Faithful &amp; Mixed</span></a></li>
+          <li><a href="#quy-trinh-6-buoc"><span data-language="vi">2. Quy trình 6 bước đo đạc &amp; kiểm chứng của reanimate</span><span data-language="en" hidden>2. The 6-Step Capture, Spec, Build &amp; Compare Loop</span></a></li>
+          <li><a href="#canvas-webgl-virtual-clock"><span data-language="vi">3. Xử lý Canvas, Three.js &amp; WebGL bằng Virtual Clock</span><span data-language="en" hidden>3. Rebuilding Canvas, Three.js &amp; WebGL with a Virtual Clock</span></a></li>
+          <li><a href="#khi-nao-nen-dung"><span data-language="vi">4. Yêu cầu môi trường, bẫy thường gặp &amp; khi nào không nên dùng</span><span data-language="en" hidden>4. Prerequisites, Common Pitfalls &amp; When Not to Use It</span></a></li>
+          <li><a href="#cai-dat-vas"><span data-language="vi">5. Cài đặt Zero-NPX &amp; prompt chạy ngay trên VAS</span><span data-language="en" hidden>5. Zero-NPX Installation &amp; Ready-to-Run Prompt</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="ba-cap-do-trung-thuc"><span data-language="vi">1. Ba cấp độ trung thực: Motion-Faithful, Pixel-Faithful &amp; Mixed</span><span data-language="en" hidden>1. Three Fidelity Levels: Motion-Faithful, Pixel-Faithful &amp; Mixed</span></h2>
+      <div data-language="vi">
+        <p>Ngay bước đầu tiên, <code>reanimate</code> buộc agent chốt rõ tiêu chí nghiệm thu vào 3 dòng đầu của <code>.reanimate/&lt;name&gt;/spec.md</code> (Target, Destination, Fidelity) để không lãng phí vòng lặp chỉnh sửa sai trọng tâm:</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Before running any capture, <code>reanimate</code> pins three scope lines at the top of <code>.reanimate/&lt;name&gt;/spec.md</code> (Target, Destination, Fidelity) so every comparison round checks the right contract:</p>
+      </div>
+      <div class="guide-table-wrap" data-language="vi">
+        <table>
+          <thead><tr><th>Cấp độ</th><th>Khi nào chọn</th><th>Bắt buộc khớp</th><th>Được phép khác</th></tr></thead>
+          <tbody>
+            <tr><td><strong>motion-faithful</strong> (mặc định)</td><td>"Làm chuyển động giống mẫu này nhưng dùng nội dung và màu thương hiệu của mình"</td><td>Trigger, thứ tự, stagger, timing mỗi bước (<strong>±80 ms</strong>), họ easing, hướng &amp; biên độ tương đối, tỷ lệ bố cục</td><td>Văn bản, màu sắc, phông chữ, hình ảnh thương hiệu</td></tr>
+            <tr><td><strong>pixel-faithful</strong></td><td>"Khớp 1:1 từng chi tiết hiển thị và chuyển động"</td><td>Mọi mục trên + font, kích thước, màu, bo góc, bóng đổ; sai lệch khung hình trung bình <strong>≤ 2%</strong></td><td>Không được tự ý đổi bất kỳ yếu tố nào ngoài yêu cầu</td></tr>
+            <tr><td><strong>mixed</strong></td><td>"Tái tạo khối hero này rồi thêm bảng giá hoặc CTA riêng"</td><td>Phần sao chép phải đạt chuẩn <em>motion-faithful</em> hoặc <em>pixel-faithful</em></td><td>Phần thêm mới được tách component riêng và chỉ kiểm tra không phá nhịp chuyển động gốc</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="guide-table-wrap" data-language="en" hidden>
+        <table>
+          <thead><tr><th>Fidelity Level</th><th>When to Choose</th><th>Must Match</th><th>May Differ</th></tr></thead>
+          <tbody>
+            <tr><td><strong>motion-faithful</strong> (default)</td><td>"Make our hero feel like this reference with our own copy and palette"</td><td>Trigger, sequence, stagger, step timing (<strong>±80 ms</strong>), easing family, relative travel distance, layout proportions</td><td>Copy, colors, fonts, brand images</td></tr>
+            <tr><td><strong>pixel-faithful</strong></td><td>"Match every visual and motion detail 1:1"</td><td>Everything above plus fonts, sizes, colors, radii, shadows; mean frame mismatch <strong>≤ 2%</strong></td><td>Nothing outside explicit user edits</td></tr>
+            <tr><td><strong>mixed</strong></td><td>"Clone this hero interaction and add our pricing toggle"</td><td>Cloned regions pass their target fidelity bar</td><td>Additions live in separate blocks and are verified not to break cloned motion</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="quy-trinh-6-buoc"><span data-language="vi">2. Quy trình 6 bước đo đạc &amp; kiểm chứng của reanimate</span><span data-language="en" hidden>2. The 6-Step Capture, Spec, Build &amp; Compare Loop</span></h2>
+      <div data-language="vi">
+        <p>Tất cả tệp chứng cứ nằm gọn trong thư mục <code>.reanimate/&lt;name&gt;/</code> (nên đưa vào <code>.gitignore</code>). Mọi script chạy qua Bun đều tuân thủ một quy tắc bất biến: <strong>quay mẫu gốc và bản dựng lại với cùng viewport, cùng vùng crop, cùng trigger, thời lượng và fps</strong>:</p>
+        <ol>
+          <li><strong>Quay mẫu tham chiếu:</strong> Với website trực tiếp, <code>capture.ts</code> ghi <code>video.webm</code>, thư mục <code>frames/</code>, tệp <code>inspect.json</code> (đọc trực tiếp CSS keyframes, WAAPI durations, delays, easings và font đang nạp) và <code>track.json</code> (tọa độ, kích thước, opacity, transform từng khung hình của các phần tử chuyển động). Với video/GIF, <code>frames.ts</code> tách khung hình theo khoảng thời gian và vùng cắt.</li>
+          <li><strong>Đọc filmstrip toàn bộ khung hình:</strong> Chạy <code>sheet.ts filmstrip</code> để dựng bảng tiếp xúc có đánh số mốc thời gian — ép agent xem khung hình giữa nơi đường cong easing thực sự diễn ra thay vì chỉ nhìn frame đầu và cuối.</li>
+          <li><strong>Lập hợp đồng <code>spec.md</code>:</strong> Mỗi phần tử × mỗi thuộc tính có một dòng rõ ràng (trigger, thời điểm bắt đầu, duration, stagger, từ → tới, easing) lấy theo thứ tự ưu tiên: <code>inspect.json</code> → <code>easing.ts</code> phân tích <code>track.json</code> → đọc trực tiếp filmstrip.</li>
+          <li><strong>Dựng lại đúng stack của dự án:</strong> Đọc <code>package.json</code> để viết bằng đúng thư viện dự án đang dùng (CSS, React, Framer Motion, GSAP hoặc Three.js) thay vì kéo thêm thư viện thừa, rồi mở một route dev cục bộ để quay đối chiếu.</li>
+          <li><strong>So sánh &amp; lặp 2–5 vòng có số liệu:</strong> Chạy <code>compare.ts</code>, <code>sheet.ts compare</code> (ghép song song mẫu gốc / bản dựng / diff) và <code>easing.ts --compare-track</code>. Mỗi vòng chỉ sửa đúng điểm lệch lớn nhất. Nếu sau 5 vòng một dòng vẫn chưa đạt (ví dụ thiếu font gốc hoặc shader bản quyền), agent phải dừng lại và báo rõ con số sai lệch thay vì tự ý hạ chuẩn.</li>
+        </ol>
+      </div>
+      <div data-language="en" hidden>
+        <p>All evidence stays under <code>.reanimate/&lt;name&gt;/</code> (typically gitignored). Every Bun script enforces one invariant: <strong>capture reference and clone with identical viewport, selector crop, trigger, duration, and fps</strong>:</p>
+        <ol>
+          <li><strong>Capture the reference:</strong> For live sites, <code>capture.ts</code> outputs <code>video.webm</code>, <code>frames/</code>, <code>inspect.json</code> (declared CSS/WAAPI keyframes, durations, easings, and loaded fonts), and <code>track.json</code> (per-frame position, opacity, and transform). For MP4/GIF recordings, <code>frames.ts</code> probes and slices the target time range.</li>
+          <li><strong>Inspect the full filmstrip:</strong> <code>sheet.ts filmstrip</code> renders timestamped contact sheets so the agent inspects the middle frames where easing actually lives.</li>
+          <li><strong>Write the motion contract (<code>spec.md</code>):</strong> One row per element per property—prioritizing exact values from <code>inspect.json</code>, then <code>easing.ts</code> fits over <code>track.json</code>, then frame inspection.</li>
+          <li><strong>Rebuild inside your existing stack:</strong> Matches your <code>package.json</code> libraries (plain CSS, React, Framer Motion, GSAP, Three.js) on a capturable local route.</li>
+          <li><strong>Verify and iterate (2–5 rounds):</strong> Runs <code>compare.ts</code>, <code>sheet.ts compare</code> (ref vs. clone vs. pixel diff), and <code>easing.ts --compare-track</code>. If any row still fails after 5 rounds, the agent reports the exact residual deviation and cause instead of quietly relaxing thresholds.</li>
+        </ol>
+      </div>
+
+      <h2 id="canvas-webgl-virtual-clock"><span data-language="vi">3. Xử lý Canvas, Three.js &amp; WebGL bằng Virtual Clock</span><span data-language="en" hidden>3. Rebuilding Canvas, Three.js &amp; WebGL with a Virtual Clock</span></h2>
+      <div data-language="vi">
+        <p>Điểm vượt trội của <code>reanimate</code> so với chụp màn hình thông thường là hỗ trợ trực tiếp <strong>Canvas 2D, WebGL, WebGPU và Three.js / Pixi / Spline</strong>. Khi thêm cờ <code>--clock virtual --gl --assets</code>, script thay đồng hồ thực bằng đồng hồ ảo có <code>--seed</code> cố định — loại bỏ hoàn toàn hiện tượng rớt khung hình hay lệch hạt ngẫu nhiên giữa các lần quay. Agent nhận đủ mã shader, uniform hằng số, đồ thị cảnh và kênh biến thiên trong <code>gl-track.json</code> để so sánh qua <code>gl.ts compare</code>.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Unlike screenshot-only workflows, <code>reanimate</code> handles <strong>Canvas 2D, WebGL, WebGPU, and Three.js/Pixi scenes</strong>. Passing <code>--clock virtual --gl --assets</code> freezes time behind a deterministic virtual clock and fixed <code>--seed</code>—eliminating software-GL frame drops and random particle drift while extracting shader sources, constant uniforms, and animated channels in <code>gl-track.json</code> for <code>gl.ts compare</code>.</p>
+      </div>
+
+      <h2 id="khi-nao-nen-dung"><span data-language="vi">4. Yêu cầu môi trường, bẫy thường gặp &amp; khi nào không nên dùng</span><span data-language="en" hidden>4. Prerequisites, Common Pitfalls &amp; When Not to Use It</span></h2>
+      <div data-language="vi">
+        <ul>
+          <li><strong>Yêu cầu trước khi chạy:</strong> Cần <strong>Bun</strong>; lần chạy <code>bash &lt;skill&gt;/scripts/setup.sh</code> đầu tiên sẽ tải Playwright Chromium và bản ffmpeg tĩnh (~250 MB). Bản thân lệnh <code>./vas install</code> chỉ gắn tệp tĩnh và không tự chạy script cài đặt ngầm.</li>
+          <li><strong>Bẫy hay làm tốn vòng lặp:</strong> Quay hiệu ứng cuộn trang theo giây thay vì theo <code>--scroll-steps</code> và <code>scrollY</code>; so sánh pixel khi chưa nạp đúng phông chữ nguồn; hoặc quay trang mẫu sau khi đã tải xong trong khi bản dựng lại chạy từ trạng thái nguội (cần dùng <code>--wait-before</code> hoặc <code>--trigger none</code>).</li>
+          <li><strong>Khi nào không nên dùng:</strong> Nếu nguồn đã là tệp <strong>Lottie hoặc Rive</strong>, hãy đọc trực tiếp đặc tả JSON/tệp gốc thay vì suy ngược từ pixel. Nếu bạn muốn thiết kế <strong>demo sản phẩm giả lập (faux product UI) từ con số 0</strong> cho trang giới thiệu thay vì sao chép mẫu có sẵn, hãy dùng <a data-catalog-skill="stageshow" href="../../?lang=vi&amp;skill=stageshow&amp;agent=claude">stageshow</a> hoặc xem thêm <a href="../stageshow-thiet-ke-faux-product-ui-va-demo-tuong-tac-bang-react-css/" data-guide-link data-clean-guide-link>hướng dẫn Stageshow</a> và <a href="../thu-vien-motion-prompt-192-hieu-ung-canvas-2d/" data-guide-link data-clean-guide-link>192 hiệu ứng Canvas 2D với motion-prompt</a>.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <ul>
+          <li><strong>Prerequisites:</strong> Requires <strong>Bun</strong>; running <code>bash &lt;skill&gt;/scripts/setup.sh</code> downloads Playwright Chromium and static ffmpeg (~250 MB). Running <code>./vas install</code> itself only links static files and executes nothing.</li>
+          <li><strong>Pitfalls that waste rounds:</strong> Comparing scroll-driven motion by seconds instead of <code>--scroll-steps</code> and <code>scrollY</code>; judging pixel diffs with mismatched fallback fonts; or comparing an already-settled reference against a cold-loaded clone (fix with <code>--wait-before</code>).</li>
+          <li><strong>When not to use it:</strong> If you already have a <strong>Lottie or Rive</strong> export, read the file directly instead of reverse-engineering pixels. If you are authoring a <strong>brand-new marketing product demo (faux UI)</strong> from scratch, use <a data-catalog-skill="stageshow" href="../../?lang=en&amp;skill=stageshow&amp;agent=claude">stageshow</a>—see our <a href="../stageshow-thiet-ke-faux-product-ui-va-demo-tuong-tac-bang-react-css/" data-guide-link data-clean-guide-link>Stageshow faux UI guide</a> or <a href="../thu-vien-motion-prompt-192-hieu-ung-canvas-2d/" data-guide-link data-clean-guide-link>192 Canvas 2D motion presets</a>.</li>
+        </ul>
+      </div>
+
+      <h2 id="cai-dat-vas"><span data-language="vi">5. Cài đặt Zero-NPX &amp; prompt chạy ngay trên VAS</span><span data-language="en" hidden>5. Zero-NPX Installation &amp; Ready-to-Run Prompt</span></h2>
+      <div data-language="vi">
+        <p>Cài <a data-catalog-skill="reanimate" href="../../?lang=vi&amp;skill=reanimate&amp;agent=claude">reanimate</a> kết hợp <a data-catalog-skill="motion-prompt" href="../../?lang=vi&amp;skill=motion-prompt&amp;agent=claude">motion-prompt</a> hoặc cài nguyên bộ <a href="https://vie-agentic-skills.vercel.app/packs/frontend-ui/">Starter Pack Frontend UI</a> không cần <code>npx</code>:</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Install <a data-catalog-skill="reanimate" href="../../?lang=en&amp;skill=reanimate&amp;agent=claude">reanimate</a> alongside <a data-catalog-skill="motion-prompt" href="../../?lang=en&amp;skill=motion-prompt&amp;agent=claude">motion-prompt</a>, or pair it with the <a href="https://vie-agentic-skills.vercel.app/en/packs/frontend-ui/">Frontend UI Starter Pack</a> without <code>npx</code>:</p>
+      </div>
+      <pre><code class="language-bash">./vas install reanimate motion-prompt --target claude --mode link
+# Hoặc cài thêm bộ Frontend UI:
+./vas install --pack frontend-ui --target claude --mode link</code></pre>
+      <div data-language="vi">
+        <blockquote><em>"Dùng skill <a data-catalog-skill="reanimate" href="../../?lang=vi&amp;skill=reanimate&amp;agent=claude">reanimate</a> ở mức <code>motion-faithful</code> để quay lại khối hero từ tệp <code>./ref-hero.mp4</code> (từ giây 0:00 đến 0:04), lập bảng <code>.reanimate/hero/spec.md</code> đo chính xác duration, stagger và easing, dựng lại bằng React + CSS trong <code>src/components/HeroMotion.tsx</code> rồi chạy <code>compare.ts</code> và <code>easing.ts</code> đến khi sai số thời gian ≤ 80 ms."</em></blockquote>
+      </div>
+      <div data-language="en" hidden>
+        <blockquote><em>"Use the <a data-catalog-skill="reanimate" href="../../?lang=en&amp;skill=reanimate&amp;agent=claude">reanimate</a> skill at <code>motion-faithful</code> fidelity to capture the hero motion from <code>./ref-hero.mp4</code> (0:00 to 0:04), write <code>.reanimate/hero/spec.md</code> with measured durations, staggers, and easing, rebuild it in React + CSS at <code>src/components/HeroMotion.tsx</code>, and iterate with <code>compare.ts</code> + <code>easing.ts</code> until timing error is within ±80 ms."</em></blockquote>
+      </div>
+    </article>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body>
+</html>

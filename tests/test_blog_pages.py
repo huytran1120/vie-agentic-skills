@@ -109,6 +109,11 @@ SLUGS = (
     "cpp-3d-styles-render",
     "opentv-storyboard-ai",
     "nb3-pixel-character-craft",
+    "reanimate-tai-tao-animation-web-tung-khung-hinh-voi-ai-agent",
+    "stageshow-thiet-ke-faux-product-ui-va-demo-tuong-tac-bang-react-css",
+    "so-sanh-claude-md-agents-md-cursorrules-va-progressive-disclosure",
+    "edit-video-talking-head-bang-claude-code-va-bo-skill-video-creator",
+    "bo-starter-pack-vas-frontend-nextjs-indie-saas-va-backend-api",
 )
 LINKED_SKILLS = {
     "ai-agents-architect",

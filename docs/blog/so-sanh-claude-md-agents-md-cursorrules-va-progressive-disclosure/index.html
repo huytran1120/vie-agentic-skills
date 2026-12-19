@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>So sánh CLAUDE.md, AGENTS.md và .cursorrules (2026) — VAS</title>
+  <meta name="description" content="Phân biệt chi tiết CLAUDE.md, AGENTS.md, .cursorrules và chuẩn SKILL.md Progressive Disclosure: giới hạn dung lượng (200 dòng / 32 KiB) và cách quản lý một nguồn chung cho 7 AI agent.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/so-sanh-claude-md-agents-md-cursorrules-va-progressive-disclosure/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="So sánh CLAUDE.md, AGENTS.md và .cursorrules (2026)">
+  <meta property="og:description" content="Phân biệt chi tiết CLAUDE.md, AGENTS.md, .cursorrules và chuẩn SKILL.md Progressive Disclosure: giới hạn dung lượng (200 dòng / 32 KiB) và cách quản lý một nguồn chung cho 7 AI agent.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/so-sanh-claude-md-agents-md-cursorrules-va-progressive-disclosure/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/claude-md-agents-md-cursorrules.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="So sánh CLAUDE.md, AGENTS.md và .cursorrules (2026)">
+  <meta name="twitter:description" content="Khi nào dùng CLAUDE.md, AGENTS.md, .cursorrules và khi nào tách sang SKILL.md để tránh tràn ngưỡng 200 dòng / 32 KiB.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/claude-md-agents-md-cursorrules.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"So sánh CLAUDE.md, AGENTS.md và .cursorrules (2026)","description":"Phân biệt chi tiết CLAUDE.md, AGENTS.md, .cursorrules và chuẩn SKILL.md Progressive Disclosure: giới hạn dung lượng (200 dòng / 32 KiB) và cách quản lý một nguồn chung cho 7 AI agent.","url":"https://vie-agentic-skills.vercel.app/blog/so-sanh-claude-md-agents-md-cursorrules-va-progressive-disclosure/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/so-sanh-claude-md-agents-md-cursorrules-va-progressive-disclosure/","inLanguage":["vi","en"],"datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/claude-md-agents-md-cursorrules.jpg"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.784</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,784</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
+  data-page-titles='{"vi":"So sánh CLAUDE.md, AGENTS.md và .cursorrules (2026) — VAS","en":"CLAUDE.md vs AGENTS.md vs .cursorrules vs SKILL.md (2026 Guide) — VAS"}'
+  data-page-descriptions='{"vi":"Phân biệt chi tiết CLAUDE.md, AGENTS.md, .cursorrules và chuẩn SKILL.md Progressive Disclosure: giới hạn dung lượng (200 dòng / 32 KiB) và cách quản lý một nguồn chung cho 7 AI agent.","en":"Compare CLAUDE.md, AGENTS.md, .cursorrules, and SKILL.md Progressive Disclosure: hard truncation limits (200 lines / 32 KiB), refactoring bloated configs, and syncing one source across 7 coding agents."}'>
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Chuẩn Cấu hình Đa-Agent · Progressive Disclosure</span><span data-language="en" hidden>Multi-Agent Config Standards · Progressive Disclosure</span></p>
+    <h1><span data-language="vi">CLAUDE.md vs AGENTS.md vs .cursorrules: Cách Tránh Cắt Ngầm 32 KiB và Tách Sang Chuẩn SKILL.md</span><span data-language="en" hidden>CLAUDE.md vs AGENTS.md vs .cursorrules: Avoiding 32 KiB Truncation with SKILL.md Progressive Disclosure</span></h1>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-19">2026-12-19</time></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/claude-md-agents-md-cursorrules.jpg" alt="Minh họa ba tệp cấu hình CLAUDE.md, AGENTS.md và .cursorrules hội tụ về tầng SKILL.md nạp theo nhu cầu" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
+
+      <p class="guide-lead" data-language="vi">Khi một đội ngũ kỹ thuật dùng đồng thời Claude Code, OpenAI Codex, Cursor, Windsurf và Google Antigravity trên cùng một repository, tệp quy tắc dự án rất nhanh biến thành "bãi rác Markdown" dài 1.000+ dòng bị nhân bản ở ba nơi và lệch pha nhau. Nguy hiểm hơn, <strong>Claude Code khuyến nghị giữ <code>CLAUDE.md</code> dưới 200 dòng (25KB) còn Codex cắt âm thầm phần vượt 32 KiB của <code>AGENTS.md</code></strong>. Bài viết đối chiếu rõ vai trò của từng định dạng và cách dùng <a data-catalog-skill="agent-md-refactor" href="../../?lang=vi&amp;skill=agent-md-refactor&amp;agent=antigravity">agent-md-refactor</a> cùng <a href="https://github.com/huytran1120/vie-agentic-skills">Vie Agentic Skill (VAS)</a> để tách quy trình nặng sang chuẩn <code>SKILL.md</code> nạp theo nhu cầu.</p>
+      <p class="guide-lead" data-language="en" hidden>When a team runs Claude Code, OpenAI Codex, Cursor, Windsurf, and Google Antigravity on the same repository, root instruction files rapidly balloon into 1,000-line Markdown monoliths duplicated across three formats. Worse, <strong>Claude Code caps auto-memory around 200 lines (25KB) while Codex silently truncates <code>AGENTS.md</code> past 32 KiB</strong>. This guide compares every format and shows how to split bloated configs with <a data-catalog-skill="agent-md-refactor" href="../../?lang=en&amp;skill=agent-md-refactor&amp;agent=antigravity">agent-md-refactor</a> and <a href="https://github.com/huytran1120/vie-agentic-skills">Vie Agentic Skill (VAS)</a>.</p>
+
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#bang-so-sanh-4-dinh-dang"><span data-language="vi">1. Bảng so sánh CLAUDE.md, AGENTS.md, .cursorrules và SKILL.md</span><span data-language="en" hidden>1. Side-by-Side Matrix: CLAUDE.md vs. AGENTS.md vs. .cursorrules vs. SKILL.md</span></a></li>
+          <li><a href="#tai-sao-file-goc-phinh-to-gay-hai"><span data-language="vi">2. Vì sao nhồi tất cả vào tệp gốc làm tụt chất lượng AI Agent?</span><span data-language="en" hidden>2. Why Monolithic Root Files Degrade Reasoning &amp; Burn Tokens</span></a></li>
+          <li><a href="#quy-tac-tach-lop"><span data-language="vi">3. Quy tắc tách 2 tầng: Tệp gốc mỏng + Thư viện SKILL.md</span><span data-language="en" hidden>3. The Two-Tier Rule: Thin Root Charter + On-Demand SKILL.md Playbooks</span></a></li>
+          <li><a href="#dong-bo-7-agent-vas"><span data-language="vi">4. Đồng bộ một nguồn chuẩn cho 7 AI Agent bằng VAS CLI</span><span data-language="en" hidden>4. Syncing One Source of Truth Across 7 Agents with VAS CLI</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="bang-so-sanh-4-dinh-dang"><span data-language="vi">1. Bảng so sánh CLAUDE.md, AGENTS.md, .cursorrules và SKILL.md</span><span data-language="en" hidden>1. Side-by-Side Matrix: CLAUDE.md vs. AGENTS.md vs. .cursorrules vs. SKILL.md</span></h2>
+      <div class="guide-table-wrap" data-language="vi">
+        <table>
+          <thead><tr><th>Định dạng</th><th>Agent đọc mặc định</th><th>Thời điểm nạp</th><th>Giới hạn thực tế &amp; Rủi ro</th><th>Nên đặt nội dung gì</th></tr></thead>
+          <tbody>
+            <tr><td><code>CLAUDE.md</code></td><td>Claude Code</td><td>Luôn nạp đầu phiên</td><td>Khuyến nghị &lt;200 dòng (25KB); quá dài sẽ loãng chú ý</td><td>Lệnh build/test ngắn, cấu trúc repo, cấm kỵ bắt buộc</td></tr>
+            <tr><td><code>AGENTS.md</code></td><td>OpenAI Codex, Antigravity, Copilot CLI, OpenCode</td><td>Luôn nạp đầu phiên</td><td>Codex cắt âm thầm phần vượt <strong>32 KiB</strong></td><td>Hiến chương repo dùng chung cho mọi agent (≤ 150–200 dòng)</td></tr>
+            <tr><td><code>.cursorrules</code> / <code>.cursor/rules/*.mdc</code></td><td>Cursor IDE</td><td>Luôn nạp hoặc theo glob đường dẫn</td><td>Độc quyền hệ Cursor; dễ lệch bản so với <code>AGENTS.md</code></td><td>Quy tắc glob theo thư mục UI/API hoặc trỏ về <code>AGENTS.md</code></td></tr>
+            <tr><td><code>SKILL.md</code> (<code>.agents/skills/</code>)</td><td>Antigravity, Claude, Codex, Cursor, Windsurf, Cline, Copilot</td><td><strong>Nạp theo nhu cầu</strong> (chỉ quét YAML frontmatter trước)</td><td>Không tốn ngữ cảnh nền nếu không gọi trúng tác vụ</td><td>Runbook chuyên sâu, script kiểm thử, ví dụ dài, checklist phát hành</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="guide-table-wrap" data-language="en" hidden>
+        <table>
+          <thead><tr><th>Format</th><th>Primary Readers</th><th>Loading Model</th><th>Practical Limits &amp; Risks</th><th>What Belongs Here</th></tr></thead>
+          <tbody>
+            <tr><td><code>CLAUDE.md</code></td><td>Claude Code</td><td>Always loaded at session start</td><td>Keep under ~200 lines (25KB); bloat dilutes instruction following</td><td>Build/test commands, repo boundaries, hard invariants</td></tr>
+            <tr><td><code>AGENTS.md</code></td><td>OpenAI Codex, Antigravity, Copilot CLI, OpenCode</td><td>Always loaded at session start</td><td>Codex silently truncates past <strong>32 KiB</strong></td><td>Cross-agent repository charter (≤ 150–200 lines)</td></tr>
+            <tr><td><code>.cursorrules</code> / <code>.cursor/rules/*.mdc</code></td><td>Cursor IDE</td><td>Always-on or glob-scoped</td><td>Cursor-specific; drifts easily from <code>AGENTS.md</code></td><td>Path-scoped rules or a thin pointer to <code>AGENTS.md</code></td></tr>
+            <tr><td><code>SKILL.md</code> (<code>.agents/skills/</code>)</td><td>Antigravity, Claude, Codex, Cursor, Windsurf, Cline, Copilot</td><td><strong>Progressive Disclosure</strong> (YAML frontmatter only until triggered)</td><td>Near-zero idle context overhead across dozens of capabilities</td><td>Deep playbooks, helper scripts, reference specs, release checklists</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="tai-sao-file-goc-phinh-to-gay-hai"><span data-language="vi">2. Vì sao nhồi tất cả vào tệp gốc làm tụt chất lượng AI Agent?</span><span data-language="en" hidden>2. Why Monolithic Root Files Degrade Reasoning &amp; Burn Tokens</span></h2>
+      <div data-language="vi">
+        <p>Mọi dòng viết trong <code>CLAUDE.md</code> hay <code>AGENTS.md</code> đều bị bơm vào <strong>100% lượt gọi LLM</strong> — kể cả khi bạn chỉ sửa một lỗi CSS nhỏ. Điều này kéo theo ba hệ quả trực tiếp đã được đo đạc trong bài <a href="../quan-ly-bo-nho-va-toi-uu-token-cho-tro-ly-ai-context-engineering/" data-guide-link data-clean-guide-link>Quản lý Bộ nhớ &amp; Tối ưu Token AI 2026</a>:</p>
+        <ul>
+          <li><strong>Cắt cụt âm thầm (Silent Truncation):</strong> Những quy tắc bảo mật hoặc quy tắc deploy quan trọng đặt ở cuối tệp <code>AGENTS.md</code> dài 40 KiB sẽ bị bỏ qua hoàn toàn mà không có cảnh báo.</li>
+          <li><strong>Pha loãng sự chú ý (Context Rot):</strong> Nhồi 800 dòng hướng dẫn triển khai Docker, viết SQL và dựng video vào phiên sửa lỗi frontend khiến mô hình quên mất ràng buộc cốt lõi.</li>
+          <li><strong>Xung đột khi bảo trì:</strong> Cập nhật một lệnh test mới nhưng quên sửa đồng thời ở <code>CLAUDE.md</code> và <code>.cursorrules</code> làm hai lập trình viên trong cùng đội nhận hai hành vi trái ngược từ AI.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <p>Every line in <code>CLAUDE.md</code> or <code>AGENTS.md</code> is injected into <strong>100% of agent turns</strong>—even during a trivial CSS tweak. As detailed in our <a href="../quan-ly-bo-nho-va-toi-uu-token-cho-tro-ly-ai-context-engineering/" data-guide-link data-clean-guide-link>2026 AI Memory &amp; Token Optimization guide</a>, this creates three silent failures:</p>
+        <ul>
+          <li><strong>Silent truncation:</strong> Security or release rules placed at the bottom of a 40 KiB <code>AGENTS.md</code> vanish without an error.</li>
+          <li><strong>Attention dilution (Context Rot):</strong> Loading 800 lines of Docker, SQL, and migration manuals during a UI bugfix crowds out the constraints that actually matter.</li>
+          <li><strong>Multi-agent drift:</strong> Updating a test command in <code>CLAUDE.md</code> while forgetting <code>.cursorrules</code> produces contradictory agent behavior across teammates.</li>
+        </ul>
+      </div>
+
+      <h2 id="quy-tac-tach-lop"><span data-language="vi">3. Quy tắc tách 2 tầng: Tệp gốc mỏng + Thư viện SKILL.md</span><span data-language="en" hidden>3. The Two-Tier Rule: Thin Root Charter + On-Demand SKILL.md Playbooks</span></h2>
+      <div data-language="vi">
+        <p>Mô hình sạch nhất cho năm 2026 là tách triệt để theo nguyên tắc <strong>Progressive Disclosure</strong>:</p>
+        <ol>
+          <li><strong>Tầng 1 — Tệp gốc siêu mỏng (<code>AGENTS.md</code> dưới 150 dòng):</strong> Chỉ giữ danh tính dự án, 3–5 lệnh build/test bắt buộc, quy ước nhánh Git và bản đồ trỏ tới thư mục tài liệu. Đặt <code>CLAUDE.md</code> và <code>.cursor/rules/</code> ngắn gọn tham chiếu về cùng <code>AGENTS.md</code> để không phải bảo trì 3 bản sao.</li>
+          <li><strong>Tầng 2 — Runbook chuyên sâu trong <code>SKILL.md</code>:</strong> Chuyển toàn bộ quy trình chi tiết (kiểm thử Playwright, tối ưu Postgres, audit bảo mật, viết blog) vào các thư mục skill chuẩn <code>agentskills.io</code>. Agent chỉ đọc vài dòng YAML (<code>name</code>, <code>description</code>) khi khởi động và chỉ mở toàn văn <code>SKILL.md</code> khi tác vụ thực sự khớp.</li>
+        </ol>
+        <p>Đọc thêm liên quan: <a href="../agent-skills-mcp-agents-md/" data-guide-link data-clean-guide-link>Phân biệt Agent Skills, MCP và AGENTS.md</a> · <a href="../kien-truc-bo-nho-da-tang-coala-va-so-sanh-mem0-zep-letta-pgvector/" data-guide-link data-clean-guide-link>Kiến trúc Bộ nhớ Đa tầng CoALA</a> · <a href="https://vie-agentic-skills.vercel.app/packs/">Khám phá 10 Starter Packs chính thức</a>.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>The cleanest 2026 setup splits agent instructions into two strict tiers via <strong>Progressive Disclosure</strong>:</p>
+        <ol>
+          <li><strong>Tier 1 — Thin Root Charter (<code>AGENTS.md</code> under 150 lines):</strong> Keep only project identity, essential build/test commands, Git rules, and links to deeper docs. Keep <code>CLAUDE.md</code> and <code>.cursor/rules/</code> minimal pointers referencing the same charter.</li>
+          <li><strong>Tier 2 — On-Demand <code>SKILL.md</code> Playbooks:</strong> Move specialized workflows (Playwright QA, Postgres tuning, security reviews, release guides) into <code>agentskills.io</code> skill folders so agents scan tiny YAML metadata at startup and load full runbooks strictly on demand.</li>
+        </ol>
+        <p>Related guides: <a href="../agent-skills-mcp-agents-md/" data-guide-link data-clean-guide-link>Agent Skills vs. MCP vs. AGENTS.md</a> · <a href="../kien-truc-bo-nho-da-tang-coala-va-so-sanh-mem0-zep-letta-pgvector/" data-guide-link data-clean-guide-link>CoALA 5-Layer Memory Architecture</a> · <a href="https://vie-agentic-skills.vercel.app/en/packs/">Explore VAS Starter Packs</a>.</p>
+      </div>
+
+      <h2 id="dong-bo-7-agent-vas"><span data-language="vi">4. Đồng bộ một nguồn chuẩn cho 7 AI Agent bằng VAS CLI</span><span data-language="en" hidden>4. Syncing One Source of Truth Across 7 Agents with VAS CLI</span></h2>
+      <div data-language="vi">
+        <p>Cài <a data-catalog-skill="agent-md-refactor" href="../../?lang=vi&amp;skill=agent-md-refactor&amp;agent=antigravity">agent-md-refactor</a> để tự động phân rã tệp <code>CLAUDE.md</code>/<code>AGENTS.md</code> quá khổ, kết hợp <a data-catalog-skill="skillshare" href="../../?lang=vi&amp;skill=skillshare&amp;agent=antigravity">skillshare</a> và gắn đồng bộ vào cả 7 agent bằng 1 lệnh Zero-NPX:</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Install <a data-catalog-skill="agent-md-refactor" href="../../?lang=en&amp;skill=agent-md-refactor&amp;agent=antigravity">agent-md-refactor</a> to split monolithic configs cleanly, pair with <a data-catalog-skill="skillshare" href="../../?lang=en&amp;skill=skillshare&amp;agent=antigravity">skillshare</a>, and link across all 7 coding agents with one zero-NPX command:</p>
+      </div>
+      <pre><code class="language-bash">./vas install agent-md-refactor skillshare --target all --mode link
+./vas status --target antigravity</code></pre>
+      <div data-language="vi">
+        <blockquote><em>"Dùng <a data-catalog-skill="agent-md-refactor" href="../../?lang=vi&amp;skill=agent-md-refactor&amp;agent=antigravity">agent-md-refactor</a> kiểm toán <code>AGENTS.md</code>, <code>CLAUDE.md</code> và <code>.cursorrules</code> của repo này: rút gọn tệp gốc xuống dưới 150 dòng (&lt; 10 KiB), tách mọi quy trình chuyên biệt sang thư mục skill có frontmatter rõ ràng và loại bỏ toàn bộ nội dung trùng lặp."</em></blockquote>
+      </div>
+      <div data-language="en" hidden>
+        <blockquote><em>"Use <a data-catalog-skill="agent-md-refactor" href="../../?lang=en&amp;skill=agent-md-refactor&amp;agent=antigravity">agent-md-refactor</a> to audit <code>AGENTS.md</code>, <code>CLAUDE.md</code>, and <code>.cursorrules</code> in this repo: trim the root charter below 150 lines (&lt; 10 KiB), extract specialized procedures into linked skills with crisp YAML frontmatter, and remove duplicate rules."</em></blockquote>
+      </div>
+    </article>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body>
+</html>
