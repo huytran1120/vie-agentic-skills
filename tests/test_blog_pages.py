@@ -59,6 +59,7 @@ SLUGS = (
     "tu-vibe-coder-den-agentic-engineer",
     "quy-trinh-motion-graphics-va-blender-5-bang-ai-agent",
     "thiet-ke-ui-voi-ai-10-repo-github",
+    "tu-prompt-den-landing-page-voi-codex-va-claude-code",
     "ra-soat-bao-mat-cloudflare-voi-ai-agent",
     "dong-goi-docker-chuan-production-voi-ai-agent",
     "toi-uu-truy-van-bigquery-sql-voi-ai-agent",

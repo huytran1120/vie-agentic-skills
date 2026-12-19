@@ -36,7 +36,7 @@ SEO_HUBS = (
         "desc_en": "Curated UI/UX and design-system agent skills for Claude Code, Cursor and Codex: Refactoring UI, Apple HIG, SVG logo craft, Stitch and micro-interactions.",
         "categories": {"design", "frontend", "web-development", "ui-ux", "mobile"},
         "featured_ids": ("refactoring-ui", "apple-design", "logo-design", "make-interfaces-feel-better", "diagram-design", "frontend-design", "senior-frontend", "ui-ux-pro-max", "impeccable", "generate-design", "shadcn-ui", "extract-design-md", "taste-design", "heydamir-unslop", "animate", "choreograph", "gestures", "hairline-create", "anatomy", "anatomy-reveal", "motion-design"),
-        "blogs": ("top-ai-agent-skills-cho-thiet-ke-ui-ux-chuyen-nghiep", "thiet-ke-ui-ux-chuan-apple-hig-voi-ai-agent", "thiet-ke-ui-tu-prompt-den-code-voi-google-stitch", "thiet-ke-ui-voi-ai-10-repo-github"),
+        "blogs": ("top-ai-agent-skills-cho-thiet-ke-ui-ux-chuyen-nghiep", "thiet-ke-ui-ux-chuan-apple-hig-voi-ai-agent", "thiet-ke-ui-tu-prompt-den-code-voi-google-stitch", "thiet-ke-ui-voi-ai-10-repo-github", "tu-prompt-den-landing-page-voi-codex-va-claude-code"),
     },
     {
         "slug": "video-motion-ai",
