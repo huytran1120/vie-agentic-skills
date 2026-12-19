@@ -157,6 +157,14 @@ Doctor chỉ đọc dữ liệu cục bộ. Lệnh nhận diện công nghệ qu
 
 </details>
 
+### VAS Remix
+
+[Thử 10 mẫu tiếng Việt](https://vie-agentic-skills.vercel.app/remix/) hoặc [xem bản tiếng Anh](https://vie-agentic-skills.vercel.app/en/remix/). Mỗi mẫu có demo, tệp tải về và ba skill. Chọn agent, chỉnh prompt rồi bấm **Remix mẫu này** để chép hướng dẫn cài đặt kèm yêu cầu vào một lần dán. Agent của bạn thực hiện công việc. Bạn cũng có thể chép từng phần hoặc cài bằng CLI.
+
+Các bản trước và sau là ví dụ minh họa do tác giả dựng sẵn. Nút đánh dấu lưu mã mẫu trong trình duyệt. Nút chia sẻ chỉ gửi tiêu đề và liên kết chuẩn, giữ riêng phần prompt đã sửa.
+
+Để xem thử trên máy, chạy `python3 scripts/build_pages.py` rồi `python3 -m http.server 8767 --bind 127.0.0.1 --directory _site` và mở [Remix local](http://127.0.0.1:8767/remix/).
+
 <a id="bo-suu-tap"></a>
 ### Bộ cài theo vai trò
 

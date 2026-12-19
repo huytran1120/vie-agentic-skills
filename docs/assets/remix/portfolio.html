@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Linh • Selected work · VAS Remix</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #f8ead9; color: #3a231d; font: 2.2vmin/1.25 -apple-system, BlinkMacSystemFont, Arial, sans-serif }
+button { color: inherit; background: none; border: 0; font: inherit; cursor: pointer; padding: .6em 1em }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 2px }
+h1, p, figure { margin: 0 }
+body { display: flex; min-height: 100svh }
+main { display: flex; flex-direction: column; width: 50%; justify-content: space-between; padding: 7vh 5vw }
+header { font-weight: 600; font-size: max(11px,3.7vmin); letter-spacing: -.045em }
+h1 { font: italic 13vw/.98 Georgia,serif; letter-spacing: -.085em }
+p { font-size: max(10px,3vmin); margin-top: 2vh }
+button { font-size: max(11px,3vmin); padding: .4em .65em; border-bottom: 1px solid }
+[aria-pressed=true] { color: #fff; background: #3a231d }
+svg { width: 50%; min-height: 100svh }
+@media (orientation:portrait) { body { flex-direction: column } main,svg { width: 100%; min-height: 50svh } main { padding: 4vh 8vw } }
+</style>
+</head>
+<body>
+<main><header>Linh / Selected work</header>
+<section aria-live="polite"><h1>Tide</h1><p>Art direction · Coastal poster</p></section>
+<nav><button aria-pressed="true">01 Tide</button><button aria-pressed="false">02 Peak</button></nav></main>
+<svg viewBox="0 0 480 540" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Tide">
+<g><path fill="#e96643" d="M0 0H480V540H0Z"/><circle cx="240" cy="226" r="149" fill="#ffcc70"/>
+<g fill="none" stroke="#29386b" stroke-width="26"></g></g>
+<g display="none"><path fill="#b4cec7" d="M0 0H480V540H0Z"/><circle cx="340" cy="120" r="62" fill="#ff643c"/>
+<path fill="#223c33" d="M0 335L178 69L480 470V540H0Z"/>
+<path fill="#567a50" d="M0 412L117 300L205 352L390 203L480 320V540H0Z"/>
+<path fill="#ebc15f" d="M0 530L240 378L480 510V540H0Z"/></g>
+</svg>
+<script>
+const svg = document.querySelector('svg'), buttons = document.querySelectorAll('button');
+svg.querySelector('g g').innerHTML = Array.from({length:10},(_,i)=>
+  '<path transform="translate(0 '+(i*37)+')" d="M-50 245Q90 165 240 258T530 224"/>').join('');
+buttons.forEach((b,i) => b.onclick = () => {
+  const name = i ? 'Peak' : 'Tide';
+  svg.setAttribute('aria-label',name);
+  buttons.forEach((item,j) => {
+    item.setAttribute('aria-pressed',i === j);
+    svg.children[j].setAttribute('display', i === j ? 'inline' : 'none');
+  });
+  document.querySelector('h1').textContent = name;
+  document.querySelector('p').textContent = i ? 'Brand design · Trail identity' : 'Art direction · Coastal poster';
+});
+</script>
+</body>
+</html>

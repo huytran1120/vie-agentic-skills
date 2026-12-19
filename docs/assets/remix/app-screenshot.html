@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Focus • Campaign studies · VAS Remix</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #212027; color: #fff; font: 2.2vmin/1.25 -apple-system, BlinkMacSystemFont, Arial, sans-serif }
+button { color: inherit; background: none; border: 0; font: inherit; cursor: pointer; padding: .6em 1em }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 2px }
+h1, p, figure { margin: 0 }
+body { display: flex; align-items: center; justify-content: center; gap: 3vw; min-height: 100svh }
+main { display: flex; align-items: center; gap: 1.3vw }
+button { position: relative; width: min(21vw,36vh); padding: 0; border-radius: 1.2vw }
+canvas { display: block; width: 100%; border-radius: inherit }
+[aria-pressed=true] { width: min(28vw,48vh); outline: 2px solid white; outline-offset: 3px }
+button:focus-visible { outline: 3px dashed white; outline-offset: 4px }
+header { max-width: 17vw }
+h1 { font-size: 5vw; letter-spacing: -.08em }
+p, output, a { font-size: max(10px,2.8vmin); display: block; margin-top: 2vh }
+p { color: #d5d0df }
+a[hidden] { display: none }
+a { color: white; text-underline-offset: .2em }
+@media (max-width: 440px), (orientation:portrait) {
+  body { flex-direction: column; gap: 3vh }
+  header { display: flex; max-width: 95vw; gap: 2vw; align-items: center }
+  p, output, a { margin: 0 }
+  button { width: min(27vw,31vh) }
+  [aria-pressed=true] { width: min(35vw,40vh) }
+}
+</style>
+</head>
+<body>
+<header><h1>Focus</h1><p>Concepts</p><output>Timer</output><a download>Save PNG ↓</a></header>
+<main aria-label="Choose a poster"></main>
+<script>
+const download = document.querySelector('a');
+if (self !== top) download.hidden = true;
+const studies = [
+  ['Timer', '#cebeff', 'Make room', 'for focus.'],
+  ['Calendar', '#ffac85', 'Plan your', 'week.'],
+  ['Stats', '#cdf089', 'See your', 'progress.']
+];
+studies.forEach(([name,accent,first,second],index) => {
+  const b = document.createElement('button');
+  b.setAttribute('aria-label',name);
+  b.setAttribute('aria-pressed',!index);
+  const canvas = document.createElement('canvas');
+  canvas.width=1080; canvas.height=1920;
+  const ctx=canvas.getContext('2d');
+  function box(x,y,w,h,r,c) {
+    ctx.fillStyle=c; ctx.beginPath(); ctx.roundRect(x,y,w,h,r); ctx.fill();
+  }
+  function text(label,y,size,c='#201e24') {
+    ctx.textAlign='center'; ctx.fillStyle=c; ctx.font='bold '+size+'px Arial'; ctx.fillText(label,540,y);
+  }
+  box(0,0,1080,1920,0,accent);
+  text('F O C U S     /     0'+(index+1),144,44);
+  text(first,340,154); text(second,494,154);
+  box(120,615,840,1510,125,'#201e24');
+  box(145,640,790,1510,110,'#fffdf7');
+  box(408,665,264,60,30,'#201e24');
+  text(name,875,74);
+  if (!index) {
+    ctx.strokeStyle=accent; ctx.lineWidth=47;
+    ctx.beginPath(); ctx.arc(540,1290,290,0,2*Math.PI); ctx.stroke();
+    text('25:00',1330,128);
+  } else if (index===1) {
+    text('April',1020,66);
+    for(let i=0;i<30;i++) {
+      const x=220+(i%6)*112,y=1090+Math.floor(i/6)*105;
+      box(x,y,88,88,44,i%4===0?accent:'#efede9');
+      ctx.fillStyle='#201e24'; ctx.font='bold 36px Arial'; ctx.fillText(i+1,x+44,y+57);
+    }
+  } else {
+    text('This week',1020,64);
+    [190,300,240,400,320,480,380].forEach((h,i)=>box(217+i*94,1590-h,76,h,34,accent));
+  }
+  box(248,1700,584,122,60,'#201e24');
+  text(['Start','Add session','View details'][index],1778,48,'white');
+  b.append(canvas); document.querySelector('main').append(b);
+  b.onclick=()=>{
+    document.querySelectorAll('button').forEach(item=>item.setAttribute('aria-pressed',b===item));
+    document.querySelector('output').textContent=name;
+    if (self===top) {
+      download.download='focus-'+name.toLowerCase()+'.png';
+      download.href=canvas.toDataURL('image/png');
+    }
+  };
+  if (!index) b.click();
+});
+</script>
+</body>
+</html>

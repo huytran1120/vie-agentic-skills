@@ -1029,7 +1029,7 @@ def build(root=ROOT, revision=None, report=False):
     for skill_id, manifest in manifests.items():
         destination = output / "install-manifests" / f"{skill_id}.json"
         destination.parent.mkdir(parents=True, exist_ok=True)
-        destination.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+        destination.write_text(json.dumps(manifest, ensure_ascii=False, separators=(",", ":")) + "\n")
     (output / ".nojekyll").touch()
     enforce_size_budget(output, budget, report=report)
     return output

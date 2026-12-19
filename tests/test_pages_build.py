@@ -776,7 +776,17 @@ class PagesBuildTests(unittest.TestCase):
         for lang, prefix in (("vi", ""), ("en", "en/")):
             gallery = (output / prefix / "remix/index.html").read_text()
             self.assertIn(PAGES.PRIMARY_ORIGIN + prefix + "remix/", locs)
+            self.assertEqual(gallery.count('class="remix-card"'), 10)
+            self.assertIn('id="remix-saved"', gallery)
+            self.assertIn('remix.js?v=', gallery)
             for slug, skills in {
+                "dashboard": ["kpi-dashboard-design", "data-storytelling", "html"],
+                "presentation": ["presentation-deck", "data-storytelling", "frontend-slides"],
+                "motion-graphics": ["motion-prompt", "ui-motion", "fixing-motion-performance"],
+                "seo": ["seo", "seo-technical", "seo-page"],
+                "data-visualization": ["data-storytelling", "agency-data-visualization-engineer", "html"],
+                "portfolio": ["portfolio-case-study-writer", "interactive-portfolio", "web-design-guidelines"],
+                "app-screenshot": ["app-store-optimization", "copywriting", "store-screenshots"],
                 "manim": ["manim-composer", "manimce-best-practices", "manim"],
                 "frontend": ["html-wireframe", "frontend-design", "web-design-guidelines"],
                 "video-creator": ["watch", "ffmpeg-skill", "editonny"],
@@ -794,6 +804,15 @@ class PagesBuildTests(unittest.TestCase):
                 self.assertEqual(re.findall(r'data-catalog-skill="([^"]+)"', detail), skills)
                 self.assertIn("remix.js?v=", detail)
                 self.assertIn("remix.css?v=", detail)
+                self.assertIn(f'property="og:image" content="{PAGES.PRIMARY_ORIGIN}assets/remix/{slug}.jpg"', detail)
+                for element in ("remix-combined", "remix-before", "remix-share", "remix-after"):
+                    self.assertIn(f'id="{element}"', detail)
+                self.assertIn(f'data-save="{slug}"', detail)
+                related = re.findall(r'data-related="([^"]+)"', detail)
+                self.assertEqual(len(set(related)), 2)
+                self.assertNotIn(slug, related)
+                for other in related:
+                    self.assertIn(PAGES.PRIMARY_ORIGIN + prefix + "remix/" + other + "/", locs)
                 self.assertIn("./vas install " + " ".join(skills), detail)
                 for src in re.findall(r'(?:src|href|poster)="([^"]*assets/remix/[^"]+)"', detail):
                     self.assertTrue((output / path / urlparse(src).path).is_file(), src)

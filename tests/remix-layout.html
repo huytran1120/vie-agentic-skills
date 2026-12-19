@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Remix browser regression</title></head>
+<body>
+<pre id="layout-result">Running</pre>
+<script>
+(async () => {
+  const errors = [], measurements = [];
+  const check = (ok, message) => { if (!ok) errors.push(message); };
+  let frame;
+  const key = 'vas-remix-saved-v1';
+  const preserved = [key, 'vas-guide-context', 'vas-language', 'vas-theme'].map(k => [k,localStorage.getItem(k)]);
+  const context = sessionStorage.getItem('vas-guide-context');
+  const load = async (route, language) => {
+    frame?.remove();
+    frame = document.createElement('iframe');
+    frame.height = '900';
+    frame.src = '../_site/' + (language === 'en' ? 'en/' : '') + 'remix/' + route + '?agent=codex';
+    document.body.append(frame);
+    // Headless virtual time may advance while the sandboxed example is still
+    // loading in another process. Wait for the host controls under test.
+    const ready = route ? '#remix-install:enabled' : '.remix-bar:not([hidden])';
+    for (let i = 0; i < 200 && !frame.contentDocument?.querySelector(ready); ++i) {
+      await new Promise(resolve => setTimeout(resolve, 20));
+    }
+    if (!frame.contentDocument?.querySelector(ready)) throw new Error('Timeout loading ' + route);
+    const doc = frame.contentDocument;
+    check(doc.documentElement.lang === language, route + ' language');
+    for (const width of [320,390,768,1024,1440]) {
+      frame.width = String(width);
+      const root = doc.documentElement;
+      measurements.push({ language, width, route });
+      check(root.scrollWidth <= root.clientWidth + 1, route + ' overflow ' + width);
+    }
+    return selector => doc.querySelector(selector);
+  };
+  const waitForCopy = async button => {
+    button.click();
+    for (let i=0; i<100 && button.disabled; i++) await new Promise(resolve => setTimeout(resolve,25));
+    check(!button.disabled, 'Copy did not finish');
+  };
+  try {
+    localStorage.removeItem(key);
+    for (const language of ['vi','en']) {
+      const gallery = await load('', language);
+      const cards = [...gallery('.remix-grid').querySelectorAll('[data-item]')];
+      check(cards.length === 10, 'Gallery size');
+      const mark = gallery('[data-save="dashboard"]');
+      mark.click();
+      gallery('#remix-saved').click();
+      check(cards.filter(c => !c.hidden).length === 1 && !gallery('[data-item="dashboard"]').hidden, 'Saved filter');
+      for (const card of cards) {
+        const slug = card.dataset.item;
+        const find = await load(slug+'/',language);
+        const win = frame.contentWindow;
+        const save = find('[data-save]');
+        if (slug==='dashboard') {
+          check(save.getAttribute('aria-pressed') === 'true','Saved detail');
+          save.click();
+          check(localStorage.getItem(key)==='[]','Remove bookmark');
+        }
+        find('[aria-controls="remix-before"]').click();
+        check(!find('#remix-before').hidden && find('#remix-after').hidden,slug+' draft');
+        find('[aria-controls="remix-after"]').click();
+        check(find('#remix-before').hidden && !find('#remix-after').hidden,slug+' demo');
+        check(find('#remix-agent').value==='codex' && find('[data-related]').href.includes('agent=codex'),slug+' agent');
+        const prompt = find('#remix-prompt');
+        const combined = find('#remix-combined');
+        prompt.value='  ';
+        prompt.dispatchEvent(new win.Event('input'));
+        check(combined.disabled,slug+' empty prompt');
+        prompt.value='My private task '+slug;
+        prompt.dispatchEvent(new win.Event('input'));
+        Object.defineProperty(win.navigator,'share',{value:undefined});
+        Object.defineProperty(win.navigator,'clipboard',{value:undefined});
+        find('#remix-share').click();
+        check(!find('#remix-url').hidden && find('#remix-url').value===find('link[rel="canonical"]').href,slug+' canonical');
+        await waitForCopy(combined);
+        const manual = find('#remix-manual');
+        check(!manual.hidden && manual.value.endsWith(prompt.value) && manual.value.includes('.codex/skills/') &&
+          manual.value.split('/install-manifests/').length===4,slug+' combined fallback');
+        if (slug==='dashboard') {
+          win.fetch = async () => ({ ok:true, json:async () => ({available:false}) });
+          await waitForCopy(combined);
+          check(manual.hidden && !!find('#remix-status').textContent, 'Invalid manifest must block setup');
+          Object.defineProperty(win,'localStorage',{get(){throw new Error('blocked')}});
+          save.click();
+          check(save.getAttribute('aria-pressed')==='false' && !!find('#remix-notice').textContent,'Blocked storage');
+        }
+      }
+    }
+  } catch (e) {
+    errors.push(String(e.stack || e));
+  } finally {
+    frame.remove();
+    for (const [k,v] of preserved) {
+      if (v===null) localStorage.removeItem(k);
+      else localStorage.setItem(k,v);
+    }
+    if (context===null) sessionStorage.removeItem('vas-guide-context');
+    else sessionStorage.setItem('vas-guide-context',context);
+  }
+  document.querySelector('#layout-result').textContent = JSON.stringify({errors,measurements});
+  document.documentElement.dataset.layoutComplete = 'true';
+})();
+</script>
+</body>
+</html>

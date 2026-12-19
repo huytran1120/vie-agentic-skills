@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>North • Revenue · VAS Remix</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #122c24; color: #f4fbe7; font: 2.2vmin/1.25 -apple-system, BlinkMacSystemFont, Arial, sans-serif }
+button { color: inherit; background: none; border: 0; font: inherit; cursor: pointer; padding: .6em 1em }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 2px }
+h1, p, figure { margin: 0 }
+main { max-width: 148vh; margin: auto; padding: 5vh 5vw }
+header, section, nav, figure { display: flex; align-items: center; justify-content: space-between }
+h1 { font-size: 4.4vmin; letter-spacing: -.05em }
+nav { background: #254237; border-radius: 3em; padding: .25em }
+button { border-radius: inherit; font-size: max(11px,2.7vmin) }
+[aria-pressed=true] { color: #173228; background: #ddfb8e }
+section { margin: 5vh 0 7vh; align-items: end }
+strong { display: block; font-size: 10vmin; letter-spacing: -.06em }
+p, aside { font-size: max(10px,2.5vmin); color: #ccdbce }
+aside { text-align: right; margin-bottom: .5em }
+figure { height: 47vh; gap: 2.4vw; align-items: flex-end; padding: 0 1vw 6vh;
+  background: repeating-linear-gradient(to top, #345143 0 1px, transparent 1px 13.6vh) top / 100% 41vh no-repeat }
+.bar { flex: 1; position: relative; background: #73c6a2; border-radius: 1.8vmin 1.8vmin 0 0; text-align: center; font-size: max(10px,2.7vmin) }
+.peak { background: repeating-linear-gradient(120deg,#dafa87 0 5px,#c3e76a 5px 7px) }
+span { position: absolute; left: 0; width: 100% }
+.value { bottom: 100%; padding-bottom: .3em; font-weight: 600 }
+.month { top: 100%; padding-top: .35em }
+</style>
+</head>
+<body>
+<main>
+<header><h1>↗ North / Revenue</h1><nav><button>Q1</button><button>Q2</button><button>H1</button></nav></header>
+<section aria-live="polite"><div><p>Net sales · Demo</p><strong></strong></div><aside></aside></section>
+<figure aria-label="Monthly revenue in thousands of USD"></figure>
+</main>
+<script>
+const series = [12,18,15,21,24,30], months = ['Jan','Feb','Mar','Apr','May','Jun'];
+const buttons = document.querySelectorAll('button');
+function plot(index) {
+  const start = index === 1 ? 3 : 0;
+  const data = series.slice(start, index === 0 ? 3 : 6);
+  const peak = Math.max(...data);
+  buttons.forEach((b,i) => b.setAttribute('aria-pressed', i === index));
+  document.querySelector('strong').textContent = '$' + data.reduce((a,b) => a+b) + ',000';
+  document.querySelector('aside').textContent = 'Peak · ' + months[start+data.indexOf(peak)] + ' / $' + peak + 'k';
+  document.querySelector('figure').replaceChildren(...data.map((v,i) => {
+    const bar = document.createElement('div');
+    bar.className = v === peak ? 'bar peak' : 'bar';
+    bar.style.height = (100*v/30) + '%';
+    bar.innerHTML = '<span class="month">'+months[start+i]+'</span><span class="value">'+v+'k</span>';
+    return bar;
+  }));
+}
+buttons.forEach((b,i) => b.onclick = () => plot(i));
+plot(2);
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Example.com • Audit · VAS Remix</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #f4f1e9; color: #1e2732; font: 2.2vmin/1.25 -apple-system, BlinkMacSystemFont, Arial, sans-serif }
+button { color: inherit; background: none; border: 0; font: inherit; cursor: pointer; padding: .6em 1em }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 2px }
+h1, p, figure { margin: 0 }
+main { max-width: 145vh; margin: auto; padding: 5vh 5vw }
+header, summary, nav { display: flex; align-items: center; justify-content: space-between; gap: 1vw }
+h1 { font-size: 6vmin; letter-spacing: -.055em }
+header span, code { font: max(10px,2.8vmin) monospace }
+nav { margin: 4vh 0 3vh; justify-content: start }
+button { border: 1px solid #cccac3; border-radius: 2em; font-size: max(10px,2.8vmin) }
+[aria-pressed=true] { background: #203530; color: white }
+details { border-top: 1px solid #c9c7bd }
+summary { min-height: 12vh; font-size: max(10px,3.1vmin); cursor: pointer; font-weight: 600 }
+summary::-webkit-details-marker { display: none }
+summary::after { content: '+' }
+[open] summary::after { content: '−' }
+code { width: 14%; margin-right: 3vw }
+b { width: 22%; color: #875100; font-size: .86em }
+[data-type="Blocker"] b { color: #b32c19 }
+strong { flex: 1; font-weight: 600 }
+p { padding: 0 0 3vh 0; font-size: max(11px,2.9vmin); max-width: 60ch; line-height: 1.4 }
+@media (max-width:440px) { main { padding: 4vh 4vw } summary { min-height: 12vh } }
+</style>
+</head>
+<body>
+<main>
+<header><h1>SEO audit</h1><span>example.com / DEMO</span></header>
+<nav><button aria-pressed="true">All · 3</button><button>Blocker</button><button>Warning</button></nav>
+<details data-type="Blocker" open>
+<summary><code>/shop</code><strong>Robots · noindex</strong><b>● Blocker</b></summary>
+<p>This public shop should be searchable. Remove the noindex directive. Retest the HTML and response headers.</p>
+</details>
+<details data-type="Warning">
+<summary><code>/tea</code><strong>Canonical → /</strong><b>▲ Warning</b></summary>
+<p>This distinct product points to home. Set its canonical to https://example.com/tea and check the rendered head.</p>
+</details>
+<details data-type="Warning">
+<summary><code>/about</code><strong>No description</strong><b>▲ Warning</b></summary>
+<p>The meta description is missing. Write a unique summary and verify the published HTML contains it once.</p>
+</details>
+</main>
+<script>
+const rows = document.querySelectorAll('details'), filters = document.querySelectorAll('button');
+filters.forEach((button,i) => button.onclick = () => {
+  filters.forEach(b => b.setAttribute('aria-pressed', b === button));
+  rows.forEach(r => { r.hidden = i > 0 && r.dataset.type !== button.textContent; });
+  [...rows].find(r => !r.hidden).open = true;
+});
+rows.forEach(row => row.ontoggle = () => {
+  if (row.open) rows.forEach(r => { if (r !== row) r.open = false; });
+});
+</script>
+</body>
+</html>

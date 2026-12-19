@@ -100,6 +100,9 @@ class PagesLayoutTests(unittest.TestCase):
         count = sum(Path(name).name == "index.html" for name in tracked if name)
         self.check_layout(reduced_motion=True, fixture="blog-layout.html", page_count=count)
 
+    def test_remix_workflows_and_copy_fallbacks(self):
+        self.check_layout(reduced_motion=True, fixture="remix-layout.html", page_count=11)
+
     def test_motion_layout_and_catalog_interactions(self):
         self.check_layout(reduced_motion=False)
 

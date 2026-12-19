@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Loop • Pilot pitch · VAS Remix</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #ff653d; color: #291718; font: 2.2vmin/1.25 -apple-system, BlinkMacSystemFont, Arial, sans-serif }
+button { color: inherit; background: none; border: 0; font: inherit; cursor: pointer; padding: .6em 1em }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 2px }
+h1, p, figure { margin: 0 }
+body { padding: 6vh 6vw; display: flex; flex-direction: column; min-height: 100svh }
+header, footer, main { display: flex; justify-content: space-between; align-items: center }
+header { font-weight: bold; font-size: max(13px,4.5vmin); letter-spacing: -.06em }
+small, output, button { font: max(11px,2.8vmin) monospace; letter-spacing: 0 }
+main { flex: 1 }
+h1 { font-size: 8.3vw; line-height: .95; max-width: 4.9em; letter-spacing: -.065em }
+p { font-size: max(10px,3.1vmin); margin-top: 4vh; width: 42vw }
+svg { width: 37vw; max-height: 62vh }
+button { font: 600 max(15px,4vmin) Arial; padding: 0 .55em .09em; border: 1px solid; border-radius: 4em; min-height: 1.8em }
+button:hover { color: white; background: #291718 }
+@media (orientation: portrait) { main { flex-direction: column; justify-content: center } h1 { font-size: 14vw } p { width: 80vw } svg { width: 55vw } }
+</style>
+</head>
+<body>
+<header>∞ Loop<small>NEIGHBOURHOOD PILOT</small></header>
+<main aria-live="polite"><div><h1></h1><p></p></div>
+<svg viewBox="-110 -110 220 220" aria-hidden="true"><g stroke="#fff4d4" stroke-width="12" fill="none"></g></svg></main>
+<footer><output></output><div><button aria-label="Previous slide">←</button> <button aria-label="Next slide">→</button></div></footer>
+<script>
+const pages = [
+  ['Borrow, locally.', 'One shared tool library for your block.'],
+  ['Idle tools.', 'A drill for one shelf. Then it lives in a box.'],
+  ['One shelf.', 'Reserve a tool. Pick it up nearby. Bring it back.'],
+  ['Join us.', 'Seeking 20 households for our first pilot.']
+];
+let page = 0;
+function turn(delta) {
+  page = (page + delta + pages.length) % pages.length;
+  document.querySelector('h1').textContent = pages[page][0];
+  document.querySelector('p').textContent = pages[page][1];
+  document.querySelector('output').textContent = '0' + (page+1) + ' / 04';
+  document.querySelector('g').innerHTML = Array.from({length: 7 + page}, (_,i) =>
+    '<ellipse rx="98" ry="'+(39+page*10)+'" transform="rotate('+i*180/(7+page)+')"/>').join('');
+}
+document.querySelectorAll('button').forEach((b,i) => b.onclick = () => turn(i ? 1 : -1));
+document.addEventListener('keydown', e => {
+  if (['ArrowLeft','ArrowRight'].includes(e.key)) { e.preventDefault(); turn(e.key === 'ArrowLeft' ? -1 : 1); }
+});
+turn(0);
+</script>
+</body>
+</html>

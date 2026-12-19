@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mode share • 100 journeys · VAS Remix</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #112e47; color: #fff9e8; font: 2.2vmin/1.25 -apple-system, BlinkMacSystemFont, Arial, sans-serif }
+button { color: inherit; background: none; border: 0; font: inherit; cursor: pointer; padding: .6em 1em }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 2px }
+h1, p, figure { margin: 0 }
+body { min-height: 100svh; display: flex; justify-content: center; align-items: center; gap: 7vw }
+figure { width: min(43vw,77vh); aspect-ratio: 1; display: grid; grid-template-columns: repeat(10,1fr); gap: 2% }
+i { border-radius: 50%; background: var(--dot); aspect-ratio: 1 }
+i.dim { opacity: .12 }
+section { width: min(38vw,63vh) }
+h1 { font-size: 7.2vmin; letter-spacing: -.06em; line-height: 1 }
+p,output { font: max(10px,2.35vmin) monospace; color: #caddf2; display: block }
+p { margin: 1.7vh 0 3vh }
+output { margin-top: 2vh }
+button { display: flex; gap: 1vw; align-items: center; width: 100%; padding: 1.5vh 1vw; border-top: 1px solid #4e677c; font-size: max(11px,3.6vmin) }
+button[aria-pressed=true] { background: #23506d }
+button i { width: 1em }
+strong { margin-left: auto }
+@media (orientation:portrait) { body { flex-direction: column-reverse } figure,section { width: min(80vw,46vh) } }
+</style>
+</head>
+<body>
+<figure aria-label="100 journeys, one dot per trip"></figure>
+<section><h1>100 trips</h1><p>1 DOT = 1 TRIP</p><nav></nav><output aria-live="polite">All modes · Demo</output></section>
+<script>
+const chart = document.querySelector('figure'), legend = document.querySelector('nav');
+let active = null;
+for (const [name,n,color] of [['Bike',42,'#ff8a5e'],['Bus',28,'#9de4ca'],['Walk',18,'#ffd65a'],['Car',12,'#ccbbff']]) {
+  const button = document.createElement('button');
+  button.style.setProperty('--dot',color);
+  button.setAttribute('aria-pressed','false');
+  button.innerHTML = '<i></i>'+name+' <strong>'+n+'%</strong>';
+  for (let i=0; i<n; i++) {
+    const dot = document.createElement('i');
+    dot.dataset.mode = name;
+    dot.style.setProperty('--dot',color);
+    chart.append(dot);
+  }
+  button.onclick = () => {
+    active = active === name ? null : name;
+    for (const dot of chart.children) dot.classList.toggle('dim', !!active && dot.dataset.mode !== active);
+    for (const item of legend.children) item.setAttribute('aria-pressed', !!active && item === button);
+    document.querySelector('output').textContent = active ? name+' · '+n+' / 100' : 'All modes · Demo';
+  };
+  legend.append(button);
+}
+</script>
+</body>
+</html>

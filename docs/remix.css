@@ -48,3 +48,72 @@
   .remix-panel :is(select,textarea) { font-size: 16px }
   .remix-workbench { margin-top: 22px }
 }
+
+/* Gallery controls stay outside the native project links. */
+.remix-tile { position: relative; min-width: 0; container-type: inline-size }
+.remix-tile .remix-card .remix-label { display: block; padding-right: 32px }
+.remix-card { height: 100% }
+.remix-bar, .remix-title, .remix-actions, .remix-separate {
+  display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between; align-items: center;
+}
+.remix-bar { margin-bottom: 22px }
+.remix-bar small, .remix-note { color: var(--muted); font-size: 13px }
+.remix-title h1 { flex: 1 1 60% }
+.remix-actions { gap: 8px }
+.remix-save, #remix-share, .remix-switch button {
+  border: 1px solid var(--line); border-radius: 10px; min-height: 44px;
+  font-weight: 600; font-size: 14px; background: var(--surface); color: var(--ink);
+}
+.remix-save { width: 44px; display: grid; place-items: center }
+.remix-tile .remix-save { position: absolute; right: 12px; top: 12px; border-radius: 50%; box-shadow: 0 1px 6px #0002 }
+.remix-save[aria-pressed=true] svg { fill: currentColor }
+.remix-save:hover, #remix-share:hover { border-color: var(--accent) }
+.remix-switch { display: inline-flex; padding: 3px; border-radius: 13px; background: var(--soft) }
+.remix-switch button, #remix-share { padding: 6px clamp(10px,1.3vw,18px) }
+.remix-switch button { background: transparent; border: 0 }
+.remix-switch button[aria-pressed=true], .remix-save[aria-pressed=true] { color: var(--on-accent); background: var(--accent) }
+.remix-switch button:focus-visible { position: relative }
+#remix-notice:not(:empty), #remix-empty { margin-block: 14px; color: var(--accent) }
+#remix-url { width: 100%; padding: 10px; border: 1px solid var(--line); background: var(--surface) }
+.remix-summary { max-width: 72ch; margin-top: 16px; color: var(--muted); font-size: 17px }
+.remix-note { margin: 12px 0 16px }
+.remix-draft {
+  background: var(--soft); border: 1px dashed var(--muted); border-radius: 14px;
+  display: grid; place-items: center; aspect-ratio: 16/9; width: 100%; padding: 12px;
+}
+.remix-draft { font-size: clamp(12px,1.4vw,19px); line-height: 1.6; container-type: inline-size }
+.remix-draft strong { font-size: 1.5em }
+.remix-draft table { border-collapse: collapse; font: clamp(10px,3cqw,17px) var(--mono) }
+.remix-draft td { padding: .6em .35em; border: 1px solid var(--muted) }
+.remix-draft .draft-logo { font-size: 12cqw }
+.draft-phones { display: flex; gap: 3cqw }
+.draft-phones span { width: 19cqw; aspect-ratio: 9/16; background: var(--surface); border-radius: 2cqw; border: 2px solid; text-align: center; padding-top: 11cqw; font-size: 3.3cqw }
+.remix-separate { gap: 6px 14px; justify-content: start }
+.remix-separate button {
+  border: 0; padding: 0; background: none; min-height: 44px; color: var(--accent);
+  font-weight: 600; font-size: 13px; text-decoration: underline; text-underline-offset: 3px;
+}
+.remix-related { margin-top: 42px; border-top: 1px solid var(--line); padding-top: 28px }
+.remix-related > div { margin-top: 18px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px }
+.remix-related a { display: flex; align-items: center; gap: 16px; text-decoration: none; font-weight: 600 }
+.remix-related a:hover { color: var(--accent) }
+.remix-related img { width: 33%; height: auto; border-radius: 10px }
+.remix-grid .remix-tile .remix-save { top: calc(56.25cqw + 7px) }
+@media (min-width: 941px) {
+  .remix-grid:not(.filtered) .remix-tile:first-child .remix-save { top: 12px }
+  .remix-grid:not(.filtered) .remix-tile:first-child { grid-column: 1/-1 }
+  .remix-grid:not(.filtered) .remix-tile:first-child .remix-card {
+    display: grid; grid-template-columns: 49% 1fr; grid-template-rows: 1fr auto; align-items: center;
+  }
+  .remix-grid:not(.filtered) .remix-tile:first-child img { grid-row: 1/3; height: 100%; border: none }
+  .remix-grid:not(.filtered) .remix-tile:first-child h2 { font-size: 32px }
+  .remix-grid:not(.filtered) .remix-tile:first-child .remix-card > div { padding: 24px 54px 20px 30px }
+}
+@media (max-width: 660px) {
+  .remix-related > div { grid-template-columns: 1fr }
+  .remix-title h1 { flex-basis: 100% }
+  .remix-switch button { font-size: 13px }
+  .remix-preview:not(.manim) iframe { min-height: 208px }
+  .remix-preview.dashboard iframe { min-height: 234px }
+  .remix-preview.seo iframe { min-height: 268px }
+}
