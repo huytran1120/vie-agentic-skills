@@ -14218,6 +14218,21 @@
     "author": "awss1i"
   },
   {
+    "id": "assembly-constraints",
+    "canonical_id": "assembly-constraints",
+    "name": "assembly-constraints",
+    "path": "skills/assembly-constraints",
+    "description": "Create and manage CadQuery assemblies with parts, sub-assemblies, and constraint-based positioning.",
+    "category": "engineering",
+    "tags": [],
+    "risk": "unknown",
+    "license": "MIT",
+    "author": "gAmUssA",
+    "source": "upstream",
+    "source_repo": "https://github.com/gAmUssA/cadquery-skills",
+    "source_revision": "c2f1fa7aace37356aab8be526650135784bf500c"
+  },
+  {
     "id": "asset-audit",
     "canonical_id": "asset-audit",
     "name": "asset-audit",
@@ -19074,6 +19089,22 @@
     "has_scripts": true
   },
   {
+    "id": "blender-camera-framing",
+    "canonical_id": "blender-camera-framing",
+    "name": "blender-camera-framing",
+    "path": "skills/blender-camera-framing",
+    "description": "Fit a new Blender camera or check shot framing across animation frames. Use for cropped subjects, safe areas, product coverage, copy space, portrait or orthographic layouts, lens shift and near/far clipping.",
+    "category": "graphics-processing",
+    "tags": [],
+    "risk": "unknown",
+    "license": "MIT",
+    "author": "EL4CTEO",
+    "source": "upstream",
+    "source_repo": "EL4CTEO/blender-skills",
+    "source_revision": "164b01d081a3a45920402b527c0dddb4b02a3b14",
+    "has_scripts": true
+  },
+  {
     "id": "blender-character-rigging",
     "canonical_id": "blender-character-rigging",
     "name": "blender-character-rigging",
@@ -19121,6 +19152,22 @@
     "license_source": "https://github.com/EL4CTEO/blender-skills/blob/9e7e04a603c125a0d17447ab97112fa70a865067/LICENSE",
     "source_revision": "9e7e04a603c125a0d17447ab97112fa70a865067",
     "source_path": "skills/blender-clothing",
+    "has_scripts": true
+  },
+  {
+    "id": "blender-compositing",
+    "canonical_id": "blender-compositing",
+    "name": "blender-compositing",
+    "path": "skills/blender-compositing",
+    "description": "Finish a Blender render in the compositor. Inspect scene effects, composite a still background plate with alpha, adjust scene-linear exposure and saturation, add bloom, and debug differences between Viewer and final renders.",
+    "category": "graphics-processing",
+    "tags": [],
+    "risk": "unknown",
+    "license": "MIT",
+    "author": "EL4CTEO",
+    "source": "upstream",
+    "source_repo": "EL4CTEO/blender-skills",
+    "source_revision": "164b01d081a3a45920402b527c0dddb4b02a3b14",
     "has_scripts": true
   },
   {
@@ -19262,6 +19309,22 @@
     "license_source": "https://github.com/EL4CTEO/blender-skills/blob/9e7e04a603c125a0d17447ab97112fa70a865067/LICENSE",
     "source_revision": "9e7e04a603c125a0d17447ab97112fa70a865067",
     "source_path": "skills/blender-game-optimization",
+    "has_scripts": true
+  },
+  {
+    "id": "blender-gaussian-splats",
+    "canonical_id": "blender-gaussian-splats",
+    "name": "blender-gaussian-splats",
+    "path": "skills/blender-gaussian-splats",
+    "description": "Inspect and import 3D Gaussian splat scans from PLY or SPZ in Blender. Check point budgets, opacity, rotation and spherical harmonics, then preview a local crop or create a filtered copy. Native editing needs Blender 5.3.",
+    "category": "graphics-processing",
+    "tags": [],
+    "risk": "unknown",
+    "license": "MIT",
+    "author": "EL4CTEO",
+    "source": "upstream",
+    "source_repo": "EL4CTEO/blender-skills",
+    "source_revision": "164b01d081a3a45920402b527c0dddb4b02a3b14",
     "has_scripts": true
   },
   {
@@ -24083,6 +24146,66 @@
     ],
     "risk": "none",
     "source": "community"
+  },
+  {
+    "id": "cad",
+    "canonical_id": "cad",
+    "name": "cad",
+    "path": "skills/cad",
+    "description": "Designs and edits 3D CAD - parametric parts, assemblies, mechanisms and 2D cut profiles, written as build123d Python and shown live in the text-to-cad viewer. Use for any request to model, change, measure, inspect, animate, export or convert a part or a CAD file (STEP, STL, 3MF, GLB, DXF, xbf), for references and Quick Edit prompts copied from the viewer, and to check whether a part can be machined, cut and bent, molded or printed. Not for robot descriptions, which the robot-simulation skill writes.",
+    "category": "engineering",
+    "tags": [],
+    "risk": "unknown",
+    "license": "MIT",
+    "author": "earthtojake",
+    "source": "upstream",
+    "source_repo": "https://github.com/earthtojake/text-to-cad",
+    "source_revision": "5ee29e3b846ac38c213a012f77926c92edc8de8a"
+  },
+  {
+    "id": "cad-code-generation",
+    "canonical_id": "cad-code-generation",
+    "name": "cad-code-generation",
+    "path": "skills/cad-code-generation",
+    "description": "Create or edit runnable parametric CadQuery Python models for parts and assemblies, including manufacturable details and existing-feature preservation.",
+    "category": "engineering",
+    "tags": [],
+    "risk": "unknown",
+    "license": "MIT",
+    "author": "gAmUssA",
+    "source": "upstream",
+    "source_repo": "https://github.com/gAmUssA/cadquery-skills",
+    "source_revision": "c2f1fa7aace37356aab8be526650135784bf500c"
+  },
+  {
+    "id": "cad-planner",
+    "canonical_id": "cad-planner",
+    "name": "cad-planner",
+    "path": "skills/cad-planner",
+    "description": "You are the Chief Engineer. You design machines by recursively subdividing them into assemblies and parts according to the filesystem architecture.",
+    "category": "engineering",
+    "tags": [],
+    "risk": "unknown",
+    "license": "MIT",
+    "author": "gAmUssA",
+    "source": "upstream",
+    "source_repo": "https://github.com/gAmUssA/cadquery-skills",
+    "source_revision": "c2f1fa7aace37356aab8be526650135784bf500c"
+  },
+  {
+    "id": "cadquery-export",
+    "canonical_id": "cadquery-export",
+    "name": "cadquery-export",
+    "path": "skills/cadquery-export",
+    "description": "Export CadQuery models to STL/STEP/AMF/3MF and other formats for manufacturing, 3D printing, and visualization.",
+    "category": "engineering",
+    "tags": [],
+    "risk": "unknown",
+    "license": "MIT",
+    "author": "gAmUssA",
+    "source": "upstream",
+    "source_repo": "https://github.com/gAmUssA/cadquery-skills",
+    "source_revision": "c2f1fa7aace37356aab8be526650135784bf500c"
   },
   {
     "id": "cal-com-automation",
@@ -34294,6 +34417,21 @@
     "author": "Conner K Ward"
   },
   {
+    "id": "design-versioning",
+    "canonical_id": "design-versioning",
+    "name": "design-versioning",
+    "path": "skills/design-versioning",
+    "description": "Track CAD design iterations with Git - commit changes, compare versions, maintain history like code.",
+    "category": "engineering",
+    "tags": [],
+    "risk": "unknown",
+    "license": "MIT",
+    "author": "gAmUssA",
+    "source": "upstream",
+    "source_repo": "https://github.com/gAmUssA/cadquery-skills",
+    "source_revision": "c2f1fa7aace37356aab8be526650135784bf500c"
+  },
+  {
     "id": "deslop",
     "canonical_id": "deslop",
     "name": "deslop",
@@ -35925,6 +36063,21 @@
     "author": "Vie Agentic Skill contributors",
     "license": "MIT",
     "source_path": "skills/docx/SKILL.md"
+  },
+  {
+    "id": "dogfood",
+    "canonical_id": "dogfood",
+    "name": "dogfood",
+    "path": "skills/dogfood",
+    "description": "Systematically explore and test a web application to find bugs, UX issues, and other problems. Use when asked to \"dogfood\", \"QA\", \"exploratory test\", \"find issues\", \"bug hunt\", \"test this app/site/platform\", or review the quality of a web application. Produces a structured report with full reproduction evidence -- step-by-step screenshots, repro videos, and detailed repro steps for every issue -- so findings can be handed directly to the responsible teams.",
+    "category": "testing",
+    "tags": [],
+    "risk": "unknown",
+    "license": "Apache-2.0",
+    "author": "Vercel Labs",
+    "source": "upstream",
+    "source_repo": "https://github.com/vercel-labs/agent-browser",
+    "source_revision": "e227defb7d5b8b8a5c75b13f39613701483190b0"
   },
   {
     "id": "domain",
@@ -37688,6 +37841,21 @@
     "source_revision": "f50704da7f6f3fd4018f0afbd9d158de7b7170f6"
   },
   {
+    "id": "engineering-drawing",
+    "canonical_id": "engineering-drawing",
+    "name": "engineering-drawing",
+    "path": "skills/engineering-drawing",
+    "description": "Makes an engineering drawing of a part as a PDF, projected from its 3D geometry so the drawing follows the model, with dimensioned orthographic views, hole callouts, notes and a title block. Use when the person asks for a drawing, a dimensioned sheet, shop or manufacturing drawings, a blueprint, or \"2D views of this part\". Not for DXF cut layouts or flat patterns, which the cad skill makes.",
+    "category": "engineering",
+    "tags": [],
+    "risk": "unknown",
+    "license": "MIT",
+    "author": "earthtojake",
+    "source": "upstream",
+    "source_repo": "https://github.com/earthtojake/text-to-cad",
+    "source_revision": "5ee29e3b846ac38c213a012f77926c92edc8de8a"
+  },
+  {
     "id": "enhance-prompt",
     "canonical_id": "enhance-prompt",
     "name": "enhance-prompt",
@@ -39403,6 +39571,21 @@
     ],
     "risk": "critical",
     "source": "community"
+  },
+  {
+    "id": "fea",
+    "canonical_id": "fea",
+    "name": "fea",
+    "path": "skills/fea",
+    "description": "Checks whether a part, or an assembly of bonded parts, is strong enough under its loads, as a linear static stress study (FEA). Use when the person asks whether a part will hold, break or bend too much, where it is most stressed, how much load it takes, how to make it stronger or lighter, or for FEA, a stress analysis or a strength simulation. Reports peak stress, safety factor against yield and deflection. Static loads only, not vibration, buckling, heat, fatigue or impact.",
+    "category": "engineering",
+    "tags": [],
+    "risk": "unknown",
+    "license": "MIT",
+    "author": "earthtojake",
+    "source": "upstream",
+    "source_repo": "https://github.com/earthtojake/text-to-cad",
+    "source_revision": "5ee29e3b846ac38c213a012f77926c92edc8de8a"
   },
   {
     "id": "feature-design-assistant",
@@ -58181,6 +58364,21 @@
     "source_path": "skills/engineering/implement-spec"
   },
   {
+    "id": "implicits",
+    "canonical_id": "implicits",
+    "name": "implicits",
+    "path": "skills/implicits",
+    "description": "Designs implicit models - shapes defined by a signed-distance field - and shows them live in the text-to-cad viewer, with sliders for their parameters. Use only when the person explicitly asks for an implicit, signed-distance or SDF model, or to change one they already have. Lattices, gyroids, organic shapes and every other part are the cad skill's unless the person asks for them as implicit models.",
+    "category": "engineering",
+    "tags": [],
+    "risk": "unknown",
+    "license": "MIT",
+    "author": "earthtojake",
+    "source": "upstream",
+    "source_repo": "https://github.com/earthtojake/text-to-cad",
+    "source_revision": "5ee29e3b846ac38c213a012f77926c92edc8de8a"
+  },
+  {
     "id": "import-and-optimize-cad-models",
     "canonical_id": "import-and-optimize-cad-models",
     "name": "import-and-optimize-cad-models",
@@ -72442,6 +72640,21 @@
     "source_revision": "f50704da7f6f3fd4018f0afbd9d158de7b7170f6"
   },
   {
+    "id": "pcb",
+    "canonical_id": "pcb",
+    "name": "pcb",
+    "path": "skills/pcb",
+    "description": "Designs, edits and reviews KiCad circuit boards and schematics (.kicad_pcb, .kicad_sch). Use for any request about a PCB, a schematic or a circuit - parts and nets, placement and routing, ERC and DRC, a review before ordering from JLCPCB, PCBWay or another fab, and fabrication files, a BOM, a netlist or a STEP of the board. Not for the enclosure or other mechanical parts, which the cad skill makes.",
+    "category": "engineering",
+    "tags": [],
+    "risk": "unknown",
+    "license": "MIT",
+    "author": "earthtojake",
+    "source": "upstream",
+    "source_repo": "https://github.com/earthtojake/text-to-cad",
+    "source_revision": "5ee29e3b846ac38c213a012f77926c92edc8de8a"
+  },
+  {
     "id": "pci-compliance",
     "canonical_id": "pci-compliance",
     "name": "pci-compliance",
@@ -75477,6 +75690,21 @@
     "license_source": "https://github.com/minhnv0807/ai-business-skills/blob/fe33cb1a47e6140d3693651acbb743e2b1b5b26f/LICENSE",
     "source_revision": "fe33cb1a47e6140d3693651acbb743e2b1b5b26f",
     "source_path": "skills/en/17-pricing-strategy-global/SKILL.md"
+  },
+  {
+    "id": "print3d",
+    "canonical_id": "print3d",
+    "name": "print3d",
+    "path": "skills/print3d",
+    "description": "Gets a part 3D printed - slices an .stl, .3mf or .obj into G-code with OrcaSlicer and, for a Bambu Lab printer, hands it to Bambu's own app. Use when the person wants a model sliced, printed or sent to their printer (Prusa, Bambu Lab, Creality, Voron and most FDM printers). Whether a part will print well is the cad skill's check.",
+    "category": "engineering",
+    "tags": [],
+    "risk": "unknown",
+    "license": "MIT",
+    "author": "earthtojake",
+    "source": "upstream",
+    "source_repo": "https://github.com/earthtojake/text-to-cad",
+    "source_revision": "5ee29e3b846ac38c213a012f77926c92edc8de8a"
   },
   {
     "id": "prisma-expert",
@@ -79439,6 +79667,21 @@
     "source_repo": "https://github.com/emilkowalski/skills"
   },
   {
+    "id": "render",
+    "canonical_id": "render",
+    "name": "render",
+    "path": "skills/render",
+    "description": "Renders photoreal images and videos of a text-to-cad model, a STEP or an xbf with Blender - a hero shot, a product or README picture, a turntable, or a film of a model's motion. Use when the person wants a picture or a video for people to look at. Not for checking geometry, which the cad skill's snapshot does.",
+    "category": "engineering",
+    "tags": [],
+    "risk": "unknown",
+    "license": "MIT",
+    "author": "earthtojake",
+    "source": "upstream",
+    "source_repo": "https://github.com/earthtojake/text-to-cad",
+    "source_revision": "5ee29e3b846ac38c213a012f77926c92edc8de8a"
+  },
+  {
     "id": "render-automation",
     "canonical_id": "render-automation",
     "name": "render-automation",
@@ -80090,6 +80333,21 @@
     "source_revision": "f50704da7f6f3fd4018f0afbd9d158de7b7170f6"
   },
   {
+    "id": "reverse-any-video",
+    "canonical_id": "reverse-any-video",
+    "name": "reverse-any-video",
+    "path": "skills/reverse-any-video",
+    "description": "Rebuild any video file as an editable HyperFrames project - motion graphics, talking heads, live action or AI-generated footage - checked against the original frame by frame. Use to reverse, recreate, remake, replicate or copy a video, or 「复刻这个视频」「照着这个视频做一个」.",
+    "category": "video",
+    "tags": [],
+    "risk": "unknown",
+    "license": "Apache-2.0",
+    "author": "HeyGen",
+    "source": "upstream",
+    "source_repo": "https://github.com/heygen-com/hyperframes",
+    "source_revision": "7c212236b8787d3b00bb9795b0a83f1ec45e1b52"
+  },
+  {
     "id": "reverse-browser-automation",
     "canonical_id": "reverse-browser-automation",
     "name": "reverse-browser-automation",
@@ -80729,6 +80987,21 @@
     "source_repo": "LambdaTest/agent-skills",
     "license": "MIT",
     "license_source": "https://github.com/LambdaTest/agent-skills/blob/main/LICENSE"
+  },
+  {
+    "id": "robot-simulation",
+    "canonical_id": "robot-simulation",
+    "name": "robot-simulation",
+    "path": "skills/robot-simulation",
+    "description": "Writes and reviews robot and world descriptions (URDF, SRDF, MJCF) for ROS, MoveIt and MuJoCo. Use to generate a robot description or a MuJoCo scene from a CAD model's joints, or to write, edit or check a .urdf, .srdf or MJCF .xml by hand. Not for the CAD part itself, which the cad skill makes, and it runs no simulation.",
+    "category": "engineering",
+    "tags": [],
+    "risk": "unknown",
+    "license": "MIT",
+    "author": "earthtojake",
+    "source": "upstream",
+    "source_repo": "https://github.com/earthtojake/text-to-cad",
+    "source_revision": "5ee29e3b846ac38c213a012f77926c92edc8de8a"
   },
   {
     "id": "robotics-actuators",
@@ -87303,6 +87576,21 @@
     "author": "AnthonyFirth"
   },
   {
+    "id": "sendcutsend",
+    "canonical_id": "sendcutsend",
+    "name": "sendcutsend",
+    "path": "skills/sendcutsend",
+    "description": "Checks DXF and STEP files against SendCutSend.com's ordering guide, catalog and specs before an order. Use when the person names SendCutSend or is preparing an order there, to say whether a file will upload, whether the chosen material, thickness and services are offered, and what laser cutting, CNC routing, bending, tapping, hardware or finishing require. Not for designing the part or its flat pattern, which the cad skill does.",
+    "category": "engineering",
+    "tags": [],
+    "risk": "unknown",
+    "license": "MIT",
+    "author": "earthtojake",
+    "source": "upstream",
+    "source_repo": "https://github.com/earthtojake/text-to-cad",
+    "source_revision": "5ee29e3b846ac38c213a012f77926c92edc8de8a"
+  },
+  {
     "id": "sendgrid-automation",
     "canonical_id": "sendgrid-automation",
     "name": "sendgrid-automation",
@@ -91973,6 +92261,21 @@
     "source": "upstream",
     "source_repo": "https://github.com/SDF-01/GloriousAgentSkills",
     "source_revision": "f50704da7f6f3fd4018f0afbd9d158de7b7170f6"
+  },
+  {
+    "id": "style-sampling",
+    "canonical_id": "style-sampling",
+    "name": "style-sampling",
+    "path": "skills/style-sampling",
+    "description": "Make a new episode in a proven video style - Collage Explainer, Finance Explainer, Animated Science Explainer, 3D Brand Explainer, 3D True Crime - on the person's topic. Use for \"an episode of\", \"in the style of\", \"sample this style\", 「用这个风格做一集」. One video to copy is reverse-any-video.",
+    "category": "video",
+    "tags": [],
+    "risk": "unknown",
+    "license": "Apache-2.0",
+    "author": "HeyGen",
+    "source": "upstream",
+    "source_repo": "https://github.com/heygen-com/hyperframes",
+    "source_revision": "7c212236b8787d3b00bb9795b0a83f1ec45e1b52"
   },
   {
     "id": "styleseed-design-review",
@@ -100610,6 +100913,21 @@
     "source": "upstream",
     "source_repo": "https://github.com/SDF-01/GloriousAgentSkills",
     "source_revision": "f50704da7f6f3fd4018f0afbd9d158de7b7170f6"
+  },
+  {
+    "id": "webmcp-gen",
+    "canonical_id": "webmcp-gen",
+    "name": "webmcp-gen",
+    "path": "skills/webmcp-gen",
+    "description": "Build and validate experimental WebMCP tools for an existing web page. Use when an agent needs to expose a site's real workflows as page tools, create webmcp.init.js, define deterministic checks, or compare WebMCP with accessibility-tree automation.",
+    "category": "developer-tools",
+    "tags": [],
+    "risk": "unknown",
+    "license": "Apache-2.0",
+    "author": "Vercel Labs",
+    "source": "upstream",
+    "source_repo": "https://github.com/vercel-labs/agent-browser",
+    "source_revision": "e227defb7d5b8b8a5c75b13f39613701483190b0"
   },
   {
     "id": "wechat-cover-maker",

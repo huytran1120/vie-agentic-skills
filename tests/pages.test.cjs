@@ -2059,7 +2059,7 @@ test('motion graphics and Blender 5.x batch retains exact source filtering, lice
     { source: 'huashuartmotion', repo: 'alchaincyf/huashu-art-motion', count: 1, sampleId: 'huashu-art-motion', license: 'MIT', category: 'media' },
     { source: 'anidoodle', repo: 'alexgreensh/anidoodle', count: 1, sampleId: 'anidoodle', license: 'Apache-2.0', category: 'media' },
     { source: 'cinetic', repo: 'Leonxlnx/cinetic', count: 1, sampleId: 'cinetic', license: 'MIT', category: 'media' },
-    { source: 'el4cteoblender', repo: 'EL4CTEO/blender-skills', count: 28, sampleId: 'blender-core', license: 'MIT', category: 'graphics-processing' },
+    { source: 'el4cteoblender', repo: 'EL4CTEO/blender-skills', count: 31, sampleId: 'blender-core', license: 'MIT', category: 'graphics-processing' },
   ];
 
   for (const item of checks) {

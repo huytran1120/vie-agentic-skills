@@ -892,6 +892,32 @@ SKILL_DEEP_GUIDES = {
             ("How do I install archify and archify-pr without NPX?", "Run ./vas install archify archify-pr --target <agent> --mode link with the Python 3 VAS CLI, or use Copy Agent Prompt on VAS for zero-clone SHA-256 verified installation."),
         ),
     },
+    "cad": {
+        "title_en": "Text-to-CAD Skill — Parametric 3D CAD Modeling in Python (build123d) — VAS",
+        "h1_en": "CAD Skill (Text-to-CAD): Parametric 3D Parts, Assemblies & STEP/STL Export with build123d",
+        "desc_en": "Design and edit parametric 3D CAD parts, assemblies, mechanisms, and 2D DXF cut profiles in build123d Python, with live inspection and STEP/STL/3MF/GLB export (MIT).",
+        "what_it_changes": (
+            "<p>From <code>earthtojake/text-to-cad</code> (MIT), the <strong>cad</strong> skill gives AI coding agents a complete parametric 3D modeling workflow built on <strong>build123d Python</strong>—supporting live viewer inspection, named <code>model.param(...)</code> controls, manufacturability checks, kinematics, and exports to STEP, STL, 3MF, GLB, and DXF.</p>"
+            "<ul>"
+            "<li><strong>Engineering suite included:</strong> Pair <code>cad</code> with companion skills <code>engineering-drawing</code>, <code>fea</code>, <code>pcb</code>, <code>print3d</code>, <code>robot-simulation</code>, and <code>sendcutsend</code>—or CadQuery workflows via <code>cad-code-generation</code>.</li>"
+            "<li><strong>Inspect before exporting:</strong> Built-in snapshot review, geometry validation, and joint range checks catch fit and tolerance errors before machining or 3D printing.</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use the cad skill to write a parametric build123d Python model for a ventilated Raspberry Pi 5 enclosure with named wall-thickness and screw-boss parameters, validate clearances, and export STEP and 3MF files.",
+            "Combine cad and print3d to inspect overhang angles and wall thickness on our bracket model before slicing.",
+        ),
+        "related_skills": (
+            ("cad-code-generation", "cad-code-generation (parametric CadQuery Python parts & assemblies)"),
+            ("print3d", "print3d (3D printing DFM & slicing preparation)"),
+            ("fea", "fea (finite element structural analysis)"),
+        ),
+        "related_blog": ("phat-trien-game-va-do-hoa-3d-threejs-webgl-voi-ai", "3D Graphics & Spatial Workflows with AI Agents"),
+        "faqs": (
+            ("What CAD formats can the cad skill export?", "It exports STEP, STL, 3MF, GLB, xbf, and 2D DXF cut profiles from parametric build123d Python scripts."),
+            ("How do I install text-to-cad and CadQuery skills without NPX?", "Run ./vas install cad cad-code-generation print3d fea pcb --target <agent> --mode link using the Python 3 VAS CLI, or use Copy Agent Prompt on VAS."),
+        ),
+    },
 }
 
 
@@ -910,6 +936,8 @@ def _render_skill_7agent_install_html(sid):
 
 
 FLAGSHIP_SKILL_IDS = (
+    "cad", "cad-code-generation", "pcb", "fea", "print3d", "robot-simulation",
+    "blender-gaussian-splats", "reverse-any-video", "dogfood",
     "archify", "archify-pr", "cinematic-shot-designer",
     "frontend-design", "taste-design", "unslop", "heydamir-unslop", "superpowers",
     "humanizer", "impeccable", "refactoring-ui", "webapp-testing", "code-review",

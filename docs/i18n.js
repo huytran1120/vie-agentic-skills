@@ -202,7 +202,7 @@
     'collections.huashuartmotion': ['1 skill · Huashu Art Motion →', '1 skill · Huashu Art Motion →'],
     'collections.anidoodle': ['1 skill · Anidoodle →', '1 skill · Anidoodle →'],
     'collections.cinetic': ['1 skill · Cinetic →', '1 skill · Cinetic →'],
-    'collections.el4cteoblender': ['28 skill · Blender 5.x (EL4CTEO) →', '28 skills · Blender 5.x (EL4CTEO) →'],
+    'collections.el4cteoblender': ['31 skill · Blender 5.x (EL4CTEO) →', '31 skills · Blender 5.x (EL4CTEO) →'],
     'blender.title': ['Blender: từ blockout đến export', 'Blender: from blockout to export'],
     'blender.description': ['94 runbook về modeling, materials, animation và game-ready assets. Cần Blender và kết nối Blender MCP được cấu hình riêng.', '94 runbooks for modeling, materials, animation and game-ready assets. Requires Blender and a separately configured Blender MCP connection.'],
     'blender.open': ['Xem bộ Blender →', 'Explore Blender skills →'],

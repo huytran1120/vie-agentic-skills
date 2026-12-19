@@ -1,6 +1,6 @@
 # Vie Agentic Skill (VAS) - Catalog
 
-Tổng hợp **5,790** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
+Tổng hợp **5,811** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
 
 | Danh mục | Số lượng | Lệnh cài đặt nhanh |
 | :--- | :---: | :--- |
@@ -51,7 +51,7 @@ Tổng hợp **5,790** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **debugging** | 4 skills | `./vas install --category debugging --target codex` |
 | **design** | 276 skills | `./vas install --category design --target codex` |
 | **design-it** | 48 skills | `./vas install --category design-it --target codex` |
-| **developer-tools** | 15 skills | `./vas install --category developer-tools --target codex` |
+| **developer-tools** | 16 skills | `./vas install --category developer-tools --target codex` |
 | **development** | 326 skills | `./vas install --category development --target codex` |
 | **development-and-testing** | 6 skills | `./vas install --category development-and-testing --target codex` |
 | **devops** | 216 skills | `./vas install --category devops --target codex` |
@@ -60,7 +60,7 @@ Tổng hợp **5,790** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **document-verification** | 7 skills | `./vas install --category document-verification --target codex` |
 | **ecommerce** | 4 skills | `./vas install --category ecommerce --target codex` |
 | **education** | 13 skills | `./vas install --category education --target codex` |
-| **engineering** | 107 skills | `./vas install --category engineering --target codex` |
+| **engineering** | 121 skills | `./vas install --category engineering --target codex` |
 | **finance** | 38 skills | `./vas install --category finance --target codex` |
 | **framework** | 13 skills | `./vas install --category framework --target codex` |
 | **front-end** | 16 skills | `./vas install --category front-end --target codex` |
@@ -69,7 +69,7 @@ Tổng hợp **5,790** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **game-development** | 748 skills | `./vas install --category game-development --target codex` |
 | **general** | 130 skills | `./vas install --category general --target codex` |
 | **granular-workflow-bundle** | 16 skills | `./vas install --category granular-workflow-bundle --target codex` |
-| **graphics-processing** | 38 skills | `./vas install --category graphics-processing --target codex` |
+| **graphics-processing** | 41 skills | `./vas install --category graphics-processing --target codex` |
 | **growth** | 3 skills | `./vas install --category growth --target codex` |
 | **health** | 21 skills | `./vas install --category health --target codex` |
 | **knowledge-management** | 2 skills | `./vas install --category knowledge-management --target codex` |
@@ -110,12 +110,12 @@ Tổng hợp **5,790** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **spreadsheet-processing** | 3 skills | `./vas install --category spreadsheet-processing --target codex` |
 | **super-code** | 17 skills | `./vas install --category super-code --target codex` |
 | **test-automation** | 9 skills | `./vas install --category test-automation --target codex` |
-| **testing** | 61 skills | `./vas install --category testing --target codex` |
+| **testing** | 62 skills | `./vas install --category testing --target codex` |
 | **tool-quality** | 1 skills | `./vas install --category tool-quality --target codex` |
 | **tools** | 1 skills | `./vas install --category tools --target codex` |
 | **travel** | 1 skills | `./vas install --category travel --target codex` |
 | **uncategorized** | 9 skills | `./vas install --category uncategorized --target codex` |
-| **video** | 4 skills | `./vas install --category video --target codex` |
+| **video** | 6 skills | `./vas install --category video --target codex` |
 | **voice-agents** | 7 skills | `./vas install --category voice-agents --target codex` |
 | **web** | 3 skills | `./vas install --category web --target codex` |
 | **web-development** | 70 skills | `./vas install --category web-development --target codex` |
@@ -2268,7 +2268,7 @@ Tổng hợp **5,790** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `design-it/widget-based-design` | `safe` | Web and App implementation guide for Widget-Based Design. Trigger when user w... |
 | `design-it/y2k-design` | `safe` | Web and App implementation guide for Y2K Design. Trigger when user wants chro... |
 
-### DEVELOPER-TOOLS (15 skills)
+### DEVELOPER-TOOLS (16 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -2287,6 +2287,7 @@ Tổng hợp **5,790** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `migrate-to-rust` | `safe` | Clones, analyzes, plans, and migrates legacy codebases (C++, Fortran, Java, P... |
 | `skill-porter` | `critical` | Preview conservative tool-name translations and copy complete local skill bun... |
 | `tokenwise` | `critical` | Measurement-driven model router for Claude Code. Routes Haiku/Sonnet/Opus per... |
+| `webmcp-gen` | `unknown` | Build and validate experimental WebMCP tools for an existing web page. Use wh... |
 
 ### DEVELOPMENT (326 skills)
 
@@ -2910,7 +2911,7 @@ Tổng hợp **5,790** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `socratic-tutor` | `safe` | Structured Socratic tutoring when the user explicitly asks to be taught, quiz... |
 | `teach` | `safe` | Teach the user a new skill or concept, within this workspace. |
 
-### ENGINEERING (107 skills)
+### ENGINEERING (121 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -2999,14 +3000,28 @@ Tổng hợp **5,790** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `ai-code-generation-guardrails` | `safe` | Use when reviewing AI-generated code before merge or execution: plan AST/secu... |
 | `ai-prompt-regression-testing` | `safe` | Use when comparing prompt changes against a fixed evaluation set: record actu... |
 | `arduino` | `unknown` | Arduino sketches and Wiring API. Use for Uno, Mega, Nano, and compatible boards. |
+| `assembly-constraints` | `unknown` | Create and manage CadQuery assemblies with parts, sub-assemblies, and constra... |
+| `cad` | `unknown` | Designs and edits 3D CAD - parametric parts, assemblies, mechanisms and 2D cu... |
+| `cad-code-generation` | `unknown` | Create or edit runnable parametric CadQuery Python models for parts and assem... |
+| `cad-planner` | `unknown` | You are the Chief Engineer. You design machines by recursively subdividing th... |
+| `cadquery-export` | `unknown` | Export CadQuery models to STL/STEP/AMF/3MF and other formats for manufacturin... |
 | `cross-chain-relayer-audit` | `safe` | Cross-chain relayer bridge audit register: message hash verifications, replay... |
 | `defi-yield-strategy-allocator` | `safe` | Multi-vault automated yield strategy allocation register: APY benchmarks, imp... |
+| `design-versioning` | `unknown` | Track CAD design iterations with Git - commit changes, compare versions, main... |
+| `engineering-drawing` | `unknown` | Makes an engineering drawing of a part as a PDF, projected from its 3D geomet... |
+| `fea` | `unknown` | Checks whether a part, or an assembly of bonded parts, is strong enough under... |
+| `implicits` | `unknown` | Designs implicit models - shapes defined by a signed-distance field - and sho... |
 | `observability-cloud-planning` | `safe` | Build a cloud, SLO, and incident-readiness register after intake. Use when an... |
+| `pcb` | `unknown` | Designs, edits and reviews KiCad circuit boards and schematics (.kicad_pcb, .... |
+| `print3d` | `unknown` | Gets a part 3D printed - slices an .stl, .3mf or .obj into G-code with OrcaSl... |
 | `raspberry-pi` | `unknown` | Raspberry Pi robotics: GPIO, cameras, HATs, Python/C on Linux. Use for Pi 3/4... |
+| `render` | `unknown` | Renders photoreal images and videos of a text-to-cad model, a STEP or an xbf ... |
+| `robot-simulation` | `unknown` | Writes and reviews robot and world descriptions (URDF, SRDF, MJCF) for ROS, M... |
 | `robotics-actuators` | `unknown` | Servos, DC motors, steppers, ESCs. Use when commanding motion hardware safely. |
 | `robotics-control-pid` | `unknown` | PID and cascaded control for robots. Use when tuning position, velocity, or h... |
 | `robotics-general` | `unknown` | General robotics architecture: sense-plan-act, safety, timing. Use for robot ... |
 | `robotics-sensors-buses` | `unknown` | Robot sensors on GPIO, I2C, SPI, UART. Use for IMU, encoders, ToF, cameras-as... |
+| `sendcutsend` | `unknown` | Checks DXF and STEP files against SendCutSend.com's ordering guide, catalog a... |
 | `smart-contract-formal-verification` | `safe` | Foundry and Soroban formal invariant verification register: state transition ... |
 | `smart-contract-upgrade-governance` | `safe` | Soroban WASM upgrade governance register: executable bytecode hash, timelocke... |
 | `soroban-contract-audit` | `safe` | Soroban smart contract security audit register: authorization checks, panic p... |
@@ -4078,7 +4093,7 @@ Tổng hợp **5,790** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `wordpress-theme-development` | `safe` | WordPress theme development workflow covering theme architecture, template hi... |
 | `wordpress-woocommerce-development` | `critical` | WooCommerce store development workflow covering store setup, payment integrat... |
 
-### GRAPHICS-PROCESSING (38 skills)
+### GRAPHICS-PROCESSING (41 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -4086,13 +4101,16 @@ Tổng hợp **5,790** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `blender-addon-development` | `safe` | Write Blender 5.3 add-ons as extensions - blender_manifest.toml, operators/pa... |
 | `blender-animation` | `safe` | Animation in Blender 5.3 - slotted/layered actions and the channelbag API, Py... |
 | `blender-asset-qa` | `safe` | Mandatory review gate for any mesh or asset created or edited in Blender. Det... |
+| `blender-camera-framing` | `unknown` | Fit a new Blender camera or check shot framing across animation frames. Use f... |
 | `blender-character-rigging` | `safe` | Character rigging in Blender 5.3 - Rigify metarig fit/generate, bone naming/r... |
 | `blender-clothing` | `safe` | Game clothing in Blender 5.3 - garments from body regions (ease offset, thick... |
+| `blender-compositing` | `unknown` | Finish a Blender render in the compositor. Inspect scene effects, composite a... |
 | `blender-core` | `safe` | Foundation for any Blender 5.2+ task an agent drives - running bpy via MCP (l... |
 | `blender-environment-kits` | `safe` | Game environments in Blender 5.3 - terrain from noise or heightmaps (erosion,... |
 | `blender-export-pipelines` | `safe` | Export from Blender 5.3 with verified presets - Roblox (FBX/glTF, cages, R15,... |
 | `blender-facial-shapekeys` | `safe` | Facial rigs and shape keys in Blender 5.3 - ARKit 52 blendshapes, visemes for... |
 | `blender-game-optimization` | `safe` | Optimize Blender assets for real-time engines - triangle/material/texture/bon... |
+| `blender-gaussian-splats` | `unknown` | Inspect and import 3D Gaussian splat scans from PLY or SPZ in Blender. Check ... |
 | `blender-geometry-nodes` | `safe` | Geometry Nodes in Blender 5.3 - fields, domains, attributes, instancing, zone... |
 | `blender-hair-grooming` | `safe` | Hair and fur in Blender 5.3 - hair curves on a surface, guides + interpolated... |
 | `blender-hardsurface-modeling` | `safe` | Hard-surface and prop modeling in Blender 5.3 - blockout-to-detail flow, non-... |
@@ -5750,7 +5768,7 @@ Tổng hợp **5,790** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `test-automator` | `critical` | Master AI-powered test automation with modern frameworks, self-healing tests,... |
 | `webapp-testing` | `critical` | Toolkit for interacting with and testing local web applications using Playwri... |
 
-### TESTING (61 skills)
+### TESTING (62 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -5777,6 +5795,7 @@ Tổng hợp **5,790** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `browser-testing-with-devtools` | `critical` | Tests in real browsers via Chrome DevTools MCP. Use when building or debuggin... |
 | `cucumber-skill` | `critical` | Generates Cucumber BDD tests with Gherkin feature files and step definitions ... |
 | `cypress-skill` | `critical` | Generates production-grade Cypress E2E and component tests in JavaScript or T... |
+| `dogfood` | `unknown` | Systematically explore and test a web application to find bugs, UX issues, an... |
 | `electron-drive-skill` | `critical` | Launch the project's Electron app on a scratch profile and drive it: click, t... |
 | `huggingface-community-evals` | `unknown` | Curated upstream guidance for Huggingface Community Evals; use when the workf... |
 | `hyperexecute-skill` | `critical` | Operates HyperExecute end-to-end for TestMu AI/LambdaTest cloud test executio... |
@@ -5848,12 +5867,14 @@ Tổng hợp **5,790** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `sam-altman` | `safe` | Persona fictícia inspirada em temas públicos associados a Sam Altman; sem rep... |
 | `user-thoughts` | `critical` | Persist user decisions and project constraints to mdbase across sessions. Use... |
 
-### VIDEO (4 skills)
+### VIDEO (6 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
 | `faiz-editorial-film-edit` | `unknown` | Edit a talking-head or presenter video into a soft archival editorial film (b... |
 | `opencut` | `safe` | Open-source programmatic video editing and timeline composition with OpenCut.... |
+| `reverse-any-video` | `unknown` | Rebuild any video file as an editable HyperFrames project - motion graphics, ... |
+| `style-sampling` | `unknown` | Make a new episode in a proven video style - Collage Explainer, Finance Expla... |
 | `youtube-notetaker` | `critical` | Turn YouTube talks into local study notes with slides, transcripts, editable ... |
 | `yt-tutor-video-edit` | `unknown` | Faiz's YouTube tutorial workflow, from a raw screen recording to an upload-re... |
 
