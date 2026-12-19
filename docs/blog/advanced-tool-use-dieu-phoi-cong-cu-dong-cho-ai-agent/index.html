@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Advanced Tool Use: Điều Phối Công Cụ Động Cho AI Agent</title>
+  <meta name="description" content="Tìm hiểu Advanced Tool Use: để AI Agent tự khám phá công cụ theo nhu cầu, xử lý rẽ nhánh bằng code thay vì gọi LLM lặp lại từng bước.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/advanced-tool-use-dieu-phoi-cong-cu-dong-cho-ai-agent/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Advanced Tool Use: Điều Phối Công Cụ Động Cho AI Agent">
+  <meta property="og:description" content="Tìm hiểu Advanced Tool Use: để AI Agent tự khám phá công cụ theo nhu cầu, xử lý rẽ nhánh bằng code thay vì gọi LLM lặp lại từng bước.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/advanced-tool-use-dieu-phoi-cong-cu-dong-cho-ai-agent/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/advanced-tool-use-agents.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Advanced Tool Use: Điều Phối Công Cụ Động Cho AI Agent">
+  <meta name="twitter:description" content="Tìm hiểu Advanced Tool Use: để AI Agent tự khám phá công cụ theo nhu cầu, xử lý rẽ nhánh bằng code thay vì gọi LLM lặp lại từng bước.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/advanced-tool-use-agents.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Advanced Tool Use: Điều Phối Công Cụ Động Cho AI Agent","description":"Tìm hiểu Advanced Tool Use: để AI Agent tự khám phá công cụ theo nhu cầu, xử lý rẽ nhánh bằng code thay vì gọi LLM lặp lại từng bước.","url":"https://vie-agentic-skills.vercel.app/blog/advanced-tool-use-dieu-phoi-cong-cu-dong-cho-ai-agent/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/advanced-tool-use-dieu-phoi-cong-cu-dong-cho-ai-agent/","inLanguage":["vi","en"],"datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/advanced-tool-use-agents.jpg"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.821</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,821</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
+  data-page-titles="{&quot;vi&quot;: &quot;Advanced Tool Use: Điều Phối Công Cụ Động Cho AI Agent&quot;, &quot;en&quot;: &quot;Advanced Tool Use: Dynamic Discovery &amp; Code Chaining&quot;}"
+  data-page-descriptions="{&quot;vi&quot;: &quot;Tìm hiểu Advanced Tool Use: để AI Agent tự khám phá công cụ theo nhu cầu, xử lý rẽ nhánh bằng code thay vì gọi LLM lặp lại từng bước.&quot;, &quot;en&quot;: &quot;How Advanced Tool Use lets AI agents discover tools dynamically and run loops, conditionals, and data transforms in code instead of extra LLM turns.&quot;}">
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Tools &amp; MCP · 02 · Điều phối Công cụ Động</span><span data-language="en" hidden>Tools &amp; MCP · 02 · Dynamic Tool Orchestration</span></p>
+    <h1><span data-language="vi">Advanced Tool Use: Khám Phá Công Cụ Động, Gọi Chuỗi Lập Trình &amp; Giảm Độ Trễ Suy Luận</span><span data-language="en" hidden>Advanced Tool Use: Dynamic Tool Discovery, Programmatic Chaining &amp; Lower Inference Latency</span></h1>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-19">2026-12-19</time></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/advanced-tool-use-agents.jpg" alt="Sơ đồ Advanced Tool Use với 4 bước Discover, Learn Schema, Code Chain và Verify Output cho AI Agent" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
+      <p class="guide-lead" data-language="vi">Khi hệ thống có hàng chục đến hàng trăm công cụ, việc nạp toàn bộ schema vào prompt đầu phiên và gọi LLM cho từng bước rẽ nhánh nhỏ sẽ làm độ trễ tăng vọt. <strong>Advanced Tool Use</strong> kết hợp khám phá công cụ động với thực thi mã lập trình để nén nhiều bước vào một lượt chạy gọn gàng.</p>
+      <p class="guide-lead" data-language="en" hidden>When an agent faces dozens or hundreds of tools, loading every schema upfront and spending an LLM turn on every tiny branch balloons latency. <strong>Advanced Tool Use</strong> pairs dynamic discovery with programmatic execution.</p>
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#bai-toan-cot-loi"><span data-language="vi">1. Giới hạn của vòng lặp gọi 1 tool / 1 lượt LLM</span><span data-language="en" hidden>1. Limits of the One-Tool-Per-Turn Inference Loop</span></a></li>
+          <li><a href="#nguyen-ly-trien-khai"><span data-language="vi">2. 3 kỹ thuật trọng tâm của Advanced Tool Use</span><span data-language="en" hidden>2. Three Core Techniques in Advanced Tool Use</span></a></li>
+          <li><a href="#ap-dung-va-gioi-han"><span data-language="vi">3. Đánh đổi cần kiểm soát</span><span data-language="en" hidden>3. Trade-Offs to Watch</span></a></li>
+          <li><a href="#cai-dat-vas"><span data-language="vi">4. Áp dụng ngay qua VAS (Zero-NPX)</span><span data-language="en" hidden>4. Apply Immediately via VAS (Zero-NPX)</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="bai-toan-cot-loi"><span data-language="vi">1. Giới hạn của vòng lặp gọi 1 tool / 1 lượt LLM</span><span data-language="en" hidden>1. Limits of the One-Tool-Per-Turn Inference Loop</span></h2>
+      <div data-language="vi"><p>Nếu agent cần kiểm tra 20 bản ghi rồi chỉ cập nhật 3 bản ghi đạt điều kiện, vòng lặp gọi tool tuần tự đòi hỏi hơn 20 lượt round-trip suy luận và đẩy toàn bộ 20 bản ghi vào lịch sử hội thoại.</p></div>
+      <div data-language="en" hidden><p>Checking 20 records and updating 3 matching rows via single-tool turns requires 20+ inference round-trips and pollutes the transcript with every intermediate payload.</p></div>
+
+      <h2 id="nguyen-ly-trien-khai"><span data-language="vi">2. 3 kỹ thuật trọng tâm của Advanced Tool Use</span><span data-language="en" hidden>2. Three Core Techniques in Advanced Tool Use</span></h2>
+      <div class="guide-table-wrap"><table><thead><tr><th><span data-language="vi">Thành phần / Kỹ thuật</span><span data-language="en" hidden>Component / Practice</span></th><th><span data-language="vi">Cách áp dụng chuẩn</span><span data-language="en" hidden>Production Practice</span></th><th><span data-language="vi">Tác động thực tế</span><span data-language="en" hidden>Measured / Practical Impact</span></th></tr></thead><tbody><tr><td><strong>Tool Search / Discovery</strong></td><td><span data-language="vi">Chỉ giữ chỉ mục công cụ nhẹ, nạp schema chi tiết khi tác vụ cần.</span><span data-language="en" hidden>Keep a lightweight index and load full schemas on demand.</span></td><td><span data-language="vi">Giữ cửa sổ ngữ cảnh sạch khi số tool lớn.</span><span data-language="en" hidden>Scales cleanly to hundreds of tools.</span></td></tr><tr><td><strong>Programmatic Tool Calling</strong></td><td><span data-language="vi">Viết vòng lặp, điều kiện và tổng hợp dữ liệu trực tiếp trong khối code.</span><span data-language="en" hidden>Express loops, branching, and aggregation in code.</span></td><td><span data-language="vi">Cắt mạnh số lượt gọi LLM và thời gian chờ.</span><span data-language="en" hidden>Slashes inference turns and wall-clock latency.</span></td></tr><tr><td><strong>Ví dụ gọi chuẩn (Examples)</strong></td><td><span data-language="vi">Đính kèm 1–2 ví dụ input/output mẫu cho các tham số phức tạp.</span><span data-language="en" hidden>Attach 1–2 canonical input examples for tricky schemas.</span></td><td><span data-language="vi">Giảm hẳn lỗi sai kiểu dữ liệu lồng nhau.</span><span data-language="en" hidden>Cuts nested JSON schema mistakes.</span></td></tr></tbody></table></div>
+
+      <h2 id="ap-dung-va-gioi-han"><span data-language="vi">3. Đánh đổi cần kiểm soát</span><span data-language="en" hidden>3. Trade-Offs to Watch</span></h2>
+      <div data-language="vi"><p>Thực thi mã lập trình đòi hỏi môi trường sandbox cô lập (xem bài <a href="../sandboxing-cap-he-dieu-hanh-cho-coding-agent-seatbelt-bubblewrap/" data-guide-link>Agent Sandboxing</a>) và giới hạn timeout rõ ràng để tránh vòng lặp vô hạn.</p><p>Đọc thêm: <a href="../20-tai-lieu-ky-thuat-xay-dung-ai-agent-tu-co-ban-den-scale/" data-guide-link>Lộ trình 20 tài liệu AI Agent</a> · <a href="../thiet-ke-tool-hieu-qua-cho-ai-agent-namespace-va-eval/" data-guide-link>Thiết kế Tool hiệu quả</a> · <a href="../thuc-thi-code-voi-mcp-giam-98-phan-tram-token-ai-agent/" data-guide-link>Code Execution với MCP</a>.</p></div>
+      <div data-language="en" hidden><p>Programmatic execution requires strict sandboxing (see <a href="../sandboxing-cap-he-dieu-hanh-cho-coding-agent-seatbelt-bubblewrap/" data-guide-link>Agent Sandboxing</a>) and explicit execution timeouts.</p><p>Related guides: <a href="../20-tai-lieu-ky-thuat-xay-dung-ai-agent-tu-co-ban-den-scale/" data-guide-link>20 AI Agent Deep Dives Roadmap</a> · <a href="../thiet-ke-tool-hieu-qua-cho-ai-agent-namespace-va-eval/" data-guide-link>Writing Effective Tools</a> · <a href="../thuc-thi-code-voi-mcp-giam-98-phan-tram-token-ai-agent/" data-guide-link>Code Execution with MCP</a>.</p></div>
+
+      <h2 id="cai-dat-vas"><span data-language="vi">4. Áp dụng ngay qua VAS (Zero-NPX)</span><span data-language="en" hidden>4. Apply Immediately via VAS (Zero-NPX)</span></h2>
+      <div data-language="vi"><p>Cài đặt nhanh <a data-catalog-skill="agency-workflow-architect" href="../../?lang=vi&amp;skill=agency-workflow-architect&amp;agent=claude">agency-workflow-architect</a>, <a data-catalog-skill="agency-tool-evaluator" href="../../?lang=vi&amp;skill=agency-tool-evaluator&amp;agent=claude">agency-tool-evaluator</a>, <a data-catalog-skill="ai-agents-architect" href="../../?lang=vi&amp;skill=ai-agents-architect&amp;agent=claude">ai-agents-architect</a> trên <a href="https://github.com/huytran1120/vie-agentic-skills">VAS</a> hoặc dùng <a href="https://vie-agentic-skills.vercel.app/packs/ai-research/">Starter Pack <code>ai-research</code></a>:</p></div>
+      <div data-language="en" hidden><p>Install <a data-catalog-skill="agency-workflow-architect" href="../../?lang=en&amp;skill=agency-workflow-architect&amp;agent=claude">agency-workflow-architect</a>, <a data-catalog-skill="agency-tool-evaluator" href="../../?lang=en&amp;skill=agency-tool-evaluator&amp;agent=claude">agency-tool-evaluator</a>, <a data-catalog-skill="ai-agents-architect" href="../../?lang=en&amp;skill=ai-agents-architect&amp;agent=claude">ai-agents-architect</a> on <a href="https://github.com/huytran1120/vie-agentic-skills">VAS</a> or use the <a href="https://vie-agentic-skills.vercel.app/en/packs/ai-research/"><code>ai-research</code> Starter Pack</a>:</p></div>
+      <pre><code>./vas install agency-workflow-architect agency-tool-evaluator ai-agents-architect --target claude --mode link</code></pre>
+    
+    </article>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body></html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Thiết Kế Harness Cho AI Agent Chạy Dài Hạn (Shift-Change)</title>
+  <meta name="description" content="Cách giữ AI Agent làm việc bền bỉ qua nhiều cửa sổ ngữ cảnh với mô hình Initializer + Coding Agent, feature_list.json, init.sh và Git commits.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/thiet-ke-harness-cho-ai-agent-chay-dai-han-shift-change/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Thiết Kế Harness Cho AI Agent Chạy Dài Hạn (Shift-Change)">
+  <meta property="og:description" content="Cách giữ AI Agent làm việc bền bỉ qua nhiều cửa sổ ngữ cảnh với mô hình Initializer + Coding Agent, feature_list.json, init.sh và Git commits.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/thiet-ke-harness-cho-ai-agent-chay-dai-han-shift-change/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/effective-harnesses-long-running.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Thiết Kế Harness Cho AI Agent Chạy Dài Hạn (Shift-Change)">
+  <meta name="twitter:description" content="Cách giữ AI Agent làm việc bền bỉ qua nhiều cửa sổ ngữ cảnh với mô hình Initializer + Coding Agent, feature_list.json, init.sh và Git commits.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/effective-harnesses-long-running.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Thiết Kế Harness Cho AI Agent Chạy Dài Hạn (Shift-Change)","description":"Cách giữ AI Agent làm việc bền bỉ qua nhiều cửa sổ ngữ cảnh với mô hình Initializer + Coding Agent, feature_list.json, init.sh và Git commits.","url":"https://vie-agentic-skills.vercel.app/blog/thiet-ke-harness-cho-ai-agent-chay-dai-han-shift-change/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/thiet-ke-harness-cho-ai-agent-chay-dai-han-shift-change/","inLanguage":["vi","en"],"datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/effective-harnesses-long-running.jpg"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.821</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,821</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
+  data-page-titles="{&quot;vi&quot;: &quot;Thiết Kế Harness Cho AI Agent Chạy Dài Hạn (Shift-Change)&quot;, &quot;en&quot;: &quot;Effective Harnesses for Long-Running AI Agents&quot;}"
+  data-page-descriptions="{&quot;vi&quot;: &quot;Cách giữ AI Agent làm việc bền bỉ qua nhiều cửa sổ ngữ cảnh với mô hình Initializer + Coding Agent, feature_list.json, init.sh và Git commits.&quot;, &quot;en&quot;: &quot;Keep AI agents productive across multi-hour sessions using Initializer + Coding Agent handoffs, feature_list.json, init.sh, and clean Git commits.&quot;}">
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Agent Harnesses · 01 · Chạy Dài Hạn</span><span data-language="en" hidden>Agent Harnesses · 01 · Long-Running Agents</span></p>
+    <h1><span data-language="vi">Thiết Kế Harness Cho AI Agent Chạy Dài Hạn: Giải Bài Toán &#x27;Chuyển Ca&#x27; Với Initializer &amp; Coding Agent</span><span data-language="en" hidden>Effective Harnesses for Long-Running AI Agents: Solving Shift-Change Memory Loss</span></h1>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-19">2026-12-19</time></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/effective-harnesses-long-running.jpg" alt="Sơ đồ Agent Harness chạy dài hạn gồm init.sh, feature_list.json, Git commits và nhật ký tiến độ khắc phục lỗi chuyển ca" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
+      <p class="guide-lead" data-language="vi">Khi một dự án kéo dài vượt quá một cửa sổ ngữ cảnh, mỗi phiên mới của AI Agent giống như một kỹ sư vào ca mới nhưng mất sạch trí nhớ ca trước. <strong>Agent Harness</strong> giải quyết bài toán "chuyển ca" (shift-change) bằng các tệp trạng thái bền vững thay vì phụ thuộc vào bộ nhớ hội thoại.</p>
+      <p class="guide-lead" data-language="en" hidden>When a build spans multiple context windows, every fresh agent session behaves like an engineer arriving on shift with zero memory of the prior shift. An <strong>Agent Harness</strong> bridges that gap with durable filesystem artifacts.</p>
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#bai-toan-cot-loi"><span data-language="vi">1. 2 lỗi kinh điển của Agent chạy dài hạn</span><span data-language="en" hidden>1. Two Classic Long-Running Agent Failure Modes</span></a></li>
+          <li><a href="#nguyen-ly-trien-khai"><span data-language="vi">2. Kiến trúc Initializer + Coding Agent</span><span data-language="en" hidden>2. Initializer + Coding Agent Harness Primitives</span></a></li>
+          <li><a href="#ap-dung-va-gioi-han"><span data-language="vi">3. Vì sao Compaction thôi là chưa đủ?</span><span data-language="en" hidden>3. Why Context Compaction Alone Is Not Enough</span></a></li>
+          <li><a href="#cai-dat-vas"><span data-language="vi">4. Áp dụng ngay qua VAS (Zero-NPX)</span><span data-language="en" hidden>4. Apply Immediately via VAS (Zero-NPX)</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="bai-toan-cot-loi"><span data-language="vi">1. 2 lỗi kinh điển của Agent chạy dài hạn</span><span data-language="en" hidden>1. Two Classic Long-Running Agent Failure Modes</span></h2>
+      <div data-language="vi"><p>Không có harness chuẩn, agent thường mắc một trong hai lỗi: (1) cố ôm làm quá nhiều tính năng một lúc rồi hết ngữ cảnh giữa chừng để lại mã gãy, hoặc (2) thấy ứng dụng đã có vài phần chạy được liền vội tuyên bố hoàn thành sớm.</p></div>
+      <div data-language="en" hidden><p>Without a disciplined harness, agents either attempt too much in one window and leave half-finished broken code, or see partial progress and prematurely declare victory.</p></div>
+
+      <h2 id="nguyen-ly-trien-khai"><span data-language="vi">2. Kiến trúc Initializer + Coding Agent</span><span data-language="en" hidden>2. Initializer + Coding Agent Harness Primitives</span></h2>
+      <div class="guide-table-wrap"><table><thead><tr><th><span data-language="vi">Thành phần / Kỹ thuật</span><span data-language="en" hidden>Component / Practice</span></th><th><span data-language="vi">Cách áp dụng chuẩn</span><span data-language="en" hidden>Production Practice</span></th><th><span data-language="vi">Tác động thực tế</span><span data-language="en" hidden>Measured / Practical Impact</span></th></tr></thead><tbody><tr><td><strong>Initializer Agent (Phiên 1)</strong></td><td><span data-language="vi">Khởi tạo repo Git, viết <code>init.sh</code> và lập <code>feature_list.json</code>.</span><span data-language="en" hidden>Initialize Git, write <code>init.sh</code>, and generate <code>feature_list.json</code>.</span></td><td><span data-language="vi">Tạo khung trạng thái chuẩn cho mọi phiên sau.</span><span data-language="en" hidden>Establishes durable state for all later shifts.</span></td></tr><tr><td><strong>JSON thay vì Markdown</strong></td><td><span data-language="vi">Lưu danh sách tính năng dạng JSON với trạng thái mặc định <code>false</code>.</span><span data-language="en" hidden>Store requirements in strict JSON defaulting to <code>false</code>.</span></td><td><span data-language="vi">LLM ít làm hỏng cấu trúc JSON hơn Markdown tự do.</span><span data-language="en" hidden>Reduces accidental schema corruption.</span></td></tr><tr><td><strong>Coding Agent (Mỗi phiên sau)</strong></td><td><span data-language="vi">Đọc Git log + progress log, làm đúng 1 tính năng, test rồi commit sạch.</span><span data-language="en" hidden>Read Git + progress log, ship 1 feature, verify, commit.</span></td><td><span data-language="vi">Mỗi phiên kết thúc ở trạng thái có thể chạy ngay.</span><span data-language="en" hidden>Every shift ends in a clean, runnable state.</span></td></tr></tbody></table></div>
+
+      <h2 id="ap-dung-va-gioi-han"><span data-language="vi">3. Vì sao Compaction thôi là chưa đủ?</span><span data-language="en" hidden>3. Why Context Compaction Alone Is Not Enough</span></h2>
+      <div data-language="vi"><p>Compaction giúp kéo dài một phiên đơn lẻ, nhưng không thay thế được lịch sử Git, danh sách kiểm chứng <code>feature_list.json</code> và kịch bản khởi động lại môi trường <code>init.sh</code>.</p><p>Đọc thêm: <a href="../20-tai-lieu-ky-thuat-xay-dung-ai-agent-tu-co-ban-den-scale/" data-guide-link>Lộ trình 20 tài liệu AI Agent</a> · <a href="../trang-bi-agent-skills-skill-md-cho-ai-agent-thuc-te/" data-guide-link>Trang bị Agent Skills</a> · <a href="../kien-truc-harness-planner-generator-evaluator-cho-ung-dung-ai/" data-guide-link>Harness Design cho Apps</a>.</p></div>
+      <div data-language="en" hidden><p>Compaction stretches a single session, but durable multi-day progress still requires Git history, structured <code>feature_list.json</code> contracts, and repeatable <code>init.sh</code> bootstrapping.</p><p>Related guides: <a href="../20-tai-lieu-ky-thuat-xay-dung-ai-agent-tu-co-ban-den-scale/" data-guide-link>20 AI Agent Deep Dives Roadmap</a> · <a href="../trang-bi-agent-skills-skill-md-cho-ai-agent-thuc-te/" data-guide-link>Equipping Agents with Skills</a> · <a href="../kien-truc-harness-planner-generator-evaluator-cho-ung-dung-ai/" data-guide-link>Harness Design for Apps</a>.</p></div>
+
+      <h2 id="cai-dat-vas"><span data-language="vi">4. Áp dụng ngay qua VAS (Zero-NPX)</span><span data-language="en" hidden>4. Apply Immediately via VAS (Zero-NPX)</span></h2>
+      <div data-language="vi"><p>Cài đặt nhanh <a data-catalog-skill="ai-agents-architect" href="../../?lang=vi&amp;skill=ai-agents-architect&amp;agent=claude">ai-agents-architect</a>, <a data-catalog-skill="agent-memory-systems" href="../../?lang=vi&amp;skill=agent-memory-systems&amp;agent=claude">agent-memory-systems</a>, <a data-catalog-skill="tdd-workflows-tdd-refactor" href="../../?lang=vi&amp;skill=tdd-workflows-tdd-refactor&amp;agent=claude">tdd-workflows-tdd-refactor</a> trên <a href="https://github.com/huytran1120/vie-agentic-skills">VAS</a> hoặc dùng <a href="https://vie-agentic-skills.vercel.app/packs/ai-research/">Starter Pack <code>ai-research</code></a>:</p></div>
+      <div data-language="en" hidden><p>Install <a data-catalog-skill="ai-agents-architect" href="../../?lang=en&amp;skill=ai-agents-architect&amp;agent=claude">ai-agents-architect</a>, <a data-catalog-skill="agent-memory-systems" href="../../?lang=en&amp;skill=agent-memory-systems&amp;agent=claude">agent-memory-systems</a>, <a data-catalog-skill="tdd-workflows-tdd-refactor" href="../../?lang=en&amp;skill=tdd-workflows-tdd-refactor&amp;agent=claude">tdd-workflows-tdd-refactor</a> on <a href="https://github.com/huytran1120/vie-agentic-skills">VAS</a> or use the <a href="https://vie-agentic-skills.vercel.app/en/packs/ai-research/"><code>ai-research</code> Starter Pack</a>:</p></div>
+      <pre><code>./vas install ai-agents-architect agent-memory-systems tdd-workflows-tdd-refactor --target claude --mode link</code></pre>
+    
+    </article>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body></html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Infrastructure Noise Trong Coding Evals: Lệch Tới 6 Điểm</title>
+  <meta name="description" content="Phân tích nghiên cứu Infrastructure Noise trên Terminal-Bench 2.0: cách giới hạn CPU/RAM và môi trường làm lệch kết quả eval hơn cả khác biệt model.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/nhieu-ha-tang-trong-agentic-coding-evals-infrastructure-noise/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Infrastructure Noise Trong Coding Evals: Lệch Tới 6 Điểm">
+  <meta property="og:description" content="Phân tích nghiên cứu Infrastructure Noise trên Terminal-Bench 2.0: cách giới hạn CPU/RAM và môi trường làm lệch kết quả eval hơn cả khác biệt model.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/nhieu-ha-tang-trong-agentic-coding-evals-infrastructure-noise/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/infrastructure-noise-in-evals.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Infrastructure Noise Trong Coding Evals: Lệch Tới 6 Điểm">
+  <meta name="twitter:description" content="Phân tích nghiên cứu Infrastructure Noise trên Terminal-Bench 2.0: cách giới hạn CPU/RAM và môi trường làm lệch kết quả eval hơn cả khác biệt model.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/infrastructure-noise-in-evals.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Infrastructure Noise Trong Coding Evals: Lệch Tới 6 Điểm","description":"Phân tích nghiên cứu Infrastructure Noise trên Terminal-Bench 2.0: cách giới hạn CPU/RAM và môi trường làm lệch kết quả eval hơn cả khác biệt model.","url":"https://vie-agentic-skills.vercel.app/blog/nhieu-ha-tang-trong-agentic-coding-evals-infrastructure-noise/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/nhieu-ha-tang-trong-agentic-coding-evals-infrastructure-noise/","inLanguage":["vi","en"],"datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/infrastructure-noise-in-evals.jpg"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.821</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,821</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
+  data-page-titles="{&quot;vi&quot;: &quot;Infrastructure Noise Trong Coding Evals: Lệch Tới 6 Điểm&quot;, &quot;en&quot;: &quot;Infrastructure Noise in Agentic Coding Evals (±6 Pts)&quot;}"
+  data-page-descriptions="{&quot;vi&quot;: &quot;Phân tích nghiên cứu Infrastructure Noise trên Terminal-Bench 2.0: cách giới hạn CPU/RAM và môi trường làm lệch kết quả eval hơn cả khác biệt model.&quot;, &quot;en&quot;: &quot;Why container CPU, RAM, and runtime variance can swing agentic coding evals by 6+ percentage points—and how to build reproducible eval infrastructure.&quot;}">
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Engineering at Scale · 01 · Độ Tin Cậy Eval</span><span data-language="en" hidden>Engineering at Scale · 01 · Eval Reliability</span></p>
+    <h1><span data-language="vi">Nhiễu Hạ Tầng Trong Agentic Coding Evals: Vì Sao Giới Hạn Container Làm Lệch Tới 6 Điểm Phần Trăm?</span><span data-language="en" hidden>Quantifying Infrastructure Noise in Agentic Coding Evals: Why Resource Limits Swing Scores by 6+ Points</span></h1>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-19">2026-12-19</time></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/infrastructure-noise-in-evals.jpg" alt="Sơ đồ nhiễu hạ tầng trong Agentic Coding Evals cho thấy biến động CPU và RAM có thể làm lệch 6 điểm phần trăm" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
+      <p class="guide-lead" data-language="vi">Khác với benchmark văn bản tĩnh, <strong>agentic coding evals</strong> (như Terminal-Bench 2.0) chạy biên dịch, subprocess và kiểm thử thật trong container. Nghiên cứu đo lường thực tế cho thấy chỉ riêng biến động hạ tầng (<strong>infrastructure noise</strong>) đã có thể làm lệch điểm tới <strong>6 điểm phần trăm trở lên</strong> — lớn hơn cả khoảng cách giữa hai phiên bản model.</p>
+      <p class="guide-lead" data-language="en" hidden>Unlike static text benchmarks, <strong>agentic coding evals</strong> (such as Terminal-Bench 2.0) execute real builds, subprocesses, and tests inside containers. Studies show <strong>infrastructure noise</strong> alone can swing scores by <strong>6+ percentage points</strong>—often overshadowing genuine model differences.</p>
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#bai-toan-cot-loi"><span data-language="vi">1. Nhiễu hạ tầng đến từ đâu?</span><span data-language="en" hidden>1. Where Infrastructure Noise Comes From</span></a></li>
+          <li><a href="#nguyen-ly-trien-khai"><span data-language="vi">2. Checklist loại bỏ nhiễu khi xây Eval</span><span data-language="en" hidden>2. Checklist for Reproducible Coding Evals</span></a></li>
+          <li><a href="#ap-dung-va-gioi-han"><span data-language="vi">3. Đọc song song với Demystifying Agent Evals</span><span data-language="en" hidden>3. Read Alongside Demystifying Agent Evals</span></a></li>
+          <li><a href="#cai-dat-vas"><span data-language="vi">4. Áp dụng ngay qua VAS (Zero-NPX)</span><span data-language="en" hidden>4. Apply Immediately via VAS (Zero-NPX)</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="bai-toan-cot-loi"><span data-language="vi">1. Nhiễu hạ tầng đến từ đâu?</span><span data-language="en" hidden>1. Where Infrastructure Noise Comes From</span></h2>
+      <div data-language="vi"><p>Khi container bị bóp CPU, thiếu RAM (gây OOM kill), tranh chấp I/O đĩa hoặc timeout không đồng đều giữa các lần chạy, lời giải đúng của agent vẫn bị đánh trượt oan.</p></div>
+      <div data-language="en" hidden><p>Throttled CPUs, tight memory caps causing OOM kills, disk I/O contention, and inconsistent timeouts cause valid agent solutions to fail unpredictably.</p></div>
+
+      <h2 id="nguyen-ly-trien-khai"><span data-language="vi">2. Checklist loại bỏ nhiễu khi xây Eval</span><span data-language="en" hidden>2. Checklist for Reproducible Coding Evals</span></h2>
+      <div class="guide-table-wrap"><table><thead><tr><th><span data-language="vi">Thành phần / Kỹ thuật</span><span data-language="en" hidden>Component / Practice</span></th><th><span data-language="vi">Cách áp dụng chuẩn</span><span data-language="en" hidden>Production Practice</span></th><th><span data-language="vi">Tác động thực tế</span><span data-language="en" hidden>Measured / Practical Impact</span></th></tr></thead><tbody><tr><td><strong>Cố định CPU & RAM</strong></td><td><span data-language="vi">Gán tài nguyên đồng nhất, tránh để nhiều container nặng tranh chấp trên 1 host.</span><span data-language="en" hidden>Pin identical CPU/RAM allocations and avoid noisy-neighbor contention.</span></td><td><span data-language="vi">Giảm mạnh phương sai giữa các lần chạy.</span><span data-language="en" hidden>Dramatically lowers run-to-run variance.</span></td></tr><tr><td><strong>Báo cáo khoảng tin cậy</strong></td><td><span data-language="vi">Chạy lặp nhiều lượt (pass@k / trung bình nhiều seed) thay vì chỉ tin 1 lần chạy.</span><span data-language="en" hidden>Run multiple trials and report confidence intervals instead of single runs.</span></td><td><span data-language="vi">Phân biệt cải tiến thật với may rủi ngẫu nhiên.</span><span data-language="en" hidden>Separates real gains from random luck.</span></td></tr><tr><td><strong>Tách lỗi hạ tầng khỏi lỗi model</strong></td><td><span data-language="vi">Gắn nhãn riêng lỗi OOM/timeout mạng để không làm méo điểm năng lực model.</span><span data-language="en" hidden>Tag OOM and network timeouts separately from reasoning failures.</span></td><td><span data-language="vi">Dữ liệu đánh giá sạch và đáng tin cậy.</span><span data-language="en" hidden>Keeps eval diagnostics accurate.</span></td></tr></tbody></table></div>
+
+      <h2 id="ap-dung-va-gioi-han"><span data-language="vi">3. Đọc song song với Demystifying Agent Evals</span><span data-language="en" hidden>3. Read Alongside Demystifying Agent Evals</span></h2>
+      <div data-language="vi"><p>Kết hợp cùng bài <a href="../giai-ma-agent-evals-kiem-thu-ai-agent-thuc-te/" data-guide-link>Giải mã Agent Evals</a> để thiết lập quy trình chấm điểm chuẩn cho đội kỹ thuật.</p><p>Đọc thêm: <a href="../20-tai-lieu-ky-thuat-xay-dung-ai-agent-tu-co-ban-den-scale/" data-guide-link>Lộ trình 20 tài liệu AI Agent</a> · <a href="../confidential-inference-va-trusted-vms-cho-ai-agent-doanh-nghiep/" data-guide-link>Confidential Inference</a> · <a href="../16-ai-agent-song-song-xay-dung-trinh-bien-dich-c-bang-rust/" data-guide-link>16 Agents xây C Compiler</a>.</p></div>
+      <div data-language="en" hidden><p>Pair this with <a href="../giai-ma-agent-evals-kiem-thu-ai-agent-thuc-te/" data-guide-link>Demystifying AI Agent Evals</a> for end-to-end eval discipline.</p><p>Related guides: <a href="../20-tai-lieu-ky-thuat-xay-dung-ai-agent-tu-co-ban-den-scale/" data-guide-link>20 AI Agent Deep Dives Roadmap</a> · <a href="../confidential-inference-va-trusted-vms-cho-ai-agent-doanh-nghiep/" data-guide-link>Confidential Inference</a> · <a href="../16-ai-agent-song-song-xay-dung-trinh-bien-dich-c-bang-rust/" data-guide-link>16 Agents Build C Compiler</a>.</p></div>
+
+      <h2 id="cai-dat-vas"><span data-language="vi">4. Áp dụng ngay qua VAS (Zero-NPX)</span><span data-language="en" hidden>4. Apply Immediately via VAS (Zero-NPX)</span></h2>
+      <div data-language="vi"><p>Cài đặt nhanh <a data-catalog-skill="agent-evals" href="../../?lang=vi&amp;skill=agent-evals&amp;agent=claude">agent-evals</a>, <a data-catalog-skill="skillevaluator" href="../../?lang=vi&amp;skill=skillevaluator&amp;agent=claude">skillevaluator</a>, <a data-catalog-skill="docker-expert" href="../../?lang=vi&amp;skill=docker-expert&amp;agent=claude">docker-expert</a> trên <a href="https://github.com/huytran1120/vie-agentic-skills">VAS</a> hoặc dùng <a href="https://vie-agentic-skills.vercel.app/packs/ai-research/">Starter Pack <code>ai-research</code></a>:</p></div>
+      <div data-language="en" hidden><p>Install <a data-catalog-skill="agent-evals" href="../../?lang=en&amp;skill=agent-evals&amp;agent=claude">agent-evals</a>, <a data-catalog-skill="skillevaluator" href="../../?lang=en&amp;skill=skillevaluator&amp;agent=claude">skillevaluator</a>, <a data-catalog-skill="docker-expert" href="../../?lang=en&amp;skill=docker-expert&amp;agent=claude">docker-expert</a> on <a href="https://github.com/huytran1120/vie-agentic-skills">VAS</a> or use the <a href="https://vie-agentic-skills.vercel.app/en/packs/ai-research/"><code>ai-research</code> Starter Pack</a>:</p></div>
+      <pre><code>./vas install agent-evals skillevaluator docker-expert --target claude --mode link</code></pre>
+    
+    </article>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body></html>

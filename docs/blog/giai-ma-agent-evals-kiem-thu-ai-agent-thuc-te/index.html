@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Giải Mã Agent Evals: Cách Kiểm Thử AI Agent Thực Tế</title>
+  <meta name="description" content="Hướng dẫn xây dựng hệ thống Agent Evals chuẩn: chấm đồng thời model và harness, kết hợp code grader, LLM-as-Judge và rà soát người thật.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/giai-ma-agent-evals-kiem-thu-ai-agent-thuc-te/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Giải Mã Agent Evals: Cách Kiểm Thử AI Agent Thực Tế">
+  <meta property="og:description" content="Hướng dẫn xây dựng hệ thống Agent Evals chuẩn: chấm đồng thời model và harness, kết hợp code grader, LLM-as-Judge và rà soát người thật.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/giai-ma-agent-evals-kiem-thu-ai-agent-thuc-te/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/demystifying-agent-evals.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Giải Mã Agent Evals: Cách Kiểm Thử AI Agent Thực Tế">
+  <meta name="twitter:description" content="Hướng dẫn xây dựng hệ thống Agent Evals chuẩn: chấm đồng thời model và harness, kết hợp code grader, LLM-as-Judge và rà soát người thật.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/demystifying-agent-evals.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Giải Mã Agent Evals: Cách Kiểm Thử AI Agent Thực Tế","description":"Hướng dẫn xây dựng hệ thống Agent Evals chuẩn: chấm đồng thời model và harness, kết hợp code grader, LLM-as-Judge và rà soát người thật.","url":"https://vie-agentic-skills.vercel.app/blog/giai-ma-agent-evals-kiem-thu-ai-agent-thuc-te/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/giai-ma-agent-evals-kiem-thu-ai-agent-thuc-te/","inLanguage":["vi","en"],"datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/demystifying-agent-evals.jpg"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.821</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,821</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
+  data-page-titles="{&quot;vi&quot;: &quot;Giải Mã Agent Evals: Cách Kiểm Thử AI Agent Thực Tế&quot;, &quot;en&quot;: &quot;Demystifying AI Agent Evals: End-to-End Testing&quot;}"
+  data-page-descriptions="{&quot;vi&quot;: &quot;Hướng dẫn xây dựng hệ thống Agent Evals chuẩn: chấm đồng thời model và harness, kết hợp code grader, LLM-as-Judge và rà soát người thật.&quot;, &quot;en&quot;: &quot;Build reliable AI agent evals: test the model and harness as one system using realistic tasks, code graders, LLM judges, and human spot checks.&quot;}">
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Agent Harnesses · 04 · Đánh Giá AI Agent</span><span data-language="en" hidden>Agent Harnesses · 04 · AI Agent Evaluations</span></p>
+    <h1><span data-language="vi">Giải Mã Agent Evals: Chấm Cả Model Lẫn Harness Trên Tác Vụ Thật Thay Vì Benchmark Đồ Chơi</span><span data-language="en" hidden>Demystifying AI Agent Evals: Evaluating Model + Harness Together on Real Tasks</span></h1>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-19">2026-12-19</time></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/demystifying-agent-evals.jpg" alt="Sơ đồ giải mã Agent Evals gồm 4 bước Real Tasks, Code Graders, LLM Judges và Human Review" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
+      <p class="guide-lead" data-language="vi">Không có eval, mọi thay đổi prompt hay công cụ chỉ là phỏng đoán. Tuy nhiên, chấm điểm một AI Agent khác hoàn toàn chấm một câu hỏi trắc nghiệm tĩnh: bạn phải đánh giá <strong>cả model lẫn harness như một hệ thống thống nhất</strong> trên điều kiện giống production.</p>
+      <p class="guide-lead" data-language="en" hidden>Without evals, every prompt or tool change is guesswork. Yet evaluating an AI agent is fundamentally different from static multiple-choice benchmarks: you must test <strong>the model and harness together as one system</strong> under production-like conditions.</p>
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#bai-toan-cot-loi"><span data-language="vi">1. Vì sao benchmark tĩnh không dự đoán được chất lượng Agent?</span><span data-language="en" hidden>1. Why Static Benchmarks Miss Agent Failures</span></a></li>
+          <li><a href="#nguyen-ly-trien-khai"><span data-language="vi">2. Kiến trúc 3 tầng chấm điểm Agent Evals</span><span data-language="en" hidden>2. Three-Layer Grading Stack for Agent Evals</span></a></li>
+          <li><a href="#ap-dung-va-gioi-han"><span data-language="vi">3. Cảnh giác với nhiễu hạ tầng</span><span data-language="en" hidden>3. Watch Out for Infrastructure Noise</span></a></li>
+          <li><a href="#cai-dat-vas"><span data-language="vi">4. Áp dụng ngay qua VAS (Zero-NPX)</span><span data-language="en" hidden>4. Apply Immediately via VAS (Zero-NPX)</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="bai-toan-cot-loi"><span data-language="vi">1. Vì sao benchmark tĩnh không dự đoán được chất lượng Agent?</span><span data-language="en" hidden>1. Why Static Benchmarks Miss Agent Failures</span></h2>
+      <div data-language="vi"><p>Agent tương tác đa bước với môi trường thực (shell, API, trình duyệt). Một thay đổi nhỏ ở thông báo lỗi hoặc thứ tự tool cũng có thể làm thay đổi hoàn toàn tỷ lệ thành công dù điểm benchmark tĩnh của model giữ nguyên.</p></div>
+      <div data-language="en" hidden><p>Agents act across multi-step real environments. Tiny tweaks to error messages or tool schemas can swing real task pass rates even when static model scores stay flat.</p></div>
+
+      <h2 id="nguyen-ly-trien-khai"><span data-language="vi">2. Kiến trúc 3 tầng chấm điểm Agent Evals</span><span data-language="en" hidden>2. Three-Layer Grading Stack for Agent Evals</span></h2>
+      <div class="guide-table-wrap"><table><thead><tr><th><span data-language="vi">Thành phần / Kỹ thuật</span><span data-language="en" hidden>Component / Practice</span></th><th><span data-language="vi">Cách áp dụng chuẩn</span><span data-language="en" hidden>Production Practice</span></th><th><span data-language="vi">Tác động thực tế</span><span data-language="en" hidden>Measured / Practical Impact</span></th></tr></thead><tbody><tr><td><strong>1. Code-Based Graders</strong></td><td><span data-language="vi">Chạy unit test, kiểm tra schema, mã thoát, trạng thái file/DB thực.</span><span data-language="en" hidden>Unit tests, schema checks, exit codes, and real file/DB assertions.</span></td><td><span data-language="vi">Nhanh, tất định, chi phí bằng 0.</span><span data-language="en" hidden>Fast, deterministic, zero LLM cost.</span></td></tr><tr><td><strong>2. Model-Based Judges</strong></td><td><span data-language="vi">Dùng LLM chấm theo rubric rõ ràng cho chất lượng lập luận và trích dẫn.</span><span data-language="en" hidden>Rubric-driven LLM judges for reasoning and citation fidelity.</span></td><td><span data-language="vi">Mở rộng được cho các tác vụ đầu ra mở.</span><span data-language="en" hidden>Scales to open-ended deliverables.</span></td></tr><tr><td><strong>3. Human Calibration</strong></td><td><span data-language="vi">Kỹ sư rà soát mẫu định kỳ để hiệu chỉnh lại bộ chấm tự động.</span><span data-language="en" hidden>Periodic human spot-checks to calibrate automated graders.</span></td><td><span data-language="vi">Ngăn hiện tượng tối ưu lệch mục tiêu.</span><span data-language="en" hidden>Prevents reward hacking and drift.</span></td></tr></tbody></table></div>
+
+      <h2 id="ap-dung-va-gioi-han"><span data-language="vi">3. Cảnh giác với nhiễu hạ tầng</span><span data-language="en" hidden>3. Watch Out for Infrastructure Noise</span></h2>
+      <div data-language="vi"><p>Khi chạy agentic coding evals, hãy cố định giới hạn CPU/RAM container — xem chi tiết ở bài <a href="../nhieu-ha-tang-trong-agentic-coding-evals-infrastructure-noise/" data-guide-link>Nhiễu hạ tầng trong Coding Evals</a>.</p><p>Đọc thêm: <a href="../20-tai-lieu-ky-thuat-xay-dung-ai-agent-tu-co-ban-den-scale/" data-guide-link>Lộ trình 20 tài liệu AI Agent</a> · <a href="../mo-rong-he-thong-managed-agents-toi-gian-scaffolding/" data-guide-link>Scaling Managed Agents</a> · <a href="../sandboxing-cap-he-dieu-hanh-cho-coding-agent-seatbelt-bubblewrap/" data-guide-link>Agent Sandboxing</a>.</p></div>
+      <div data-language="en" hidden><p>Always pin container CPU and memory limits when running coding evals—see <a href="../nhieu-ha-tang-trong-agentic-coding-evals-infrastructure-noise/" data-guide-link>Infrastructure Noise in Evals</a>.</p><p>Related guides: <a href="../20-tai-lieu-ky-thuat-xay-dung-ai-agent-tu-co-ban-den-scale/" data-guide-link>20 AI Agent Deep Dives Roadmap</a> · <a href="../mo-rong-he-thong-managed-agents-toi-gian-scaffolding/" data-guide-link>Scaling Managed Agents</a> · <a href="../sandboxing-cap-he-dieu-hanh-cho-coding-agent-seatbelt-bubblewrap/" data-guide-link>Agent Sandboxing</a>.</p></div>
+
+      <h2 id="cai-dat-vas"><span data-language="vi">4. Áp dụng ngay qua VAS (Zero-NPX)</span><span data-language="en" hidden>4. Apply Immediately via VAS (Zero-NPX)</span></h2>
+      <div data-language="vi"><p>Cài đặt nhanh <a data-catalog-skill="agent-evals" href="../../?lang=vi&amp;skill=agent-evals&amp;agent=claude">agent-evals</a>, <a data-catalog-skill="skillevaluator" href="../../?lang=vi&amp;skill=skillevaluator&amp;agent=claude">skillevaluator</a>, <a data-catalog-skill="agent-evaluation" href="../../?lang=vi&amp;skill=agent-evaluation&amp;agent=claude">agent-evaluation</a> trên <a href="https://github.com/huytran1120/vie-agentic-skills">VAS</a> hoặc dùng <a href="https://vie-agentic-skills.vercel.app/packs/ai-research/">Starter Pack <code>ai-research</code></a>:</p></div>
+      <div data-language="en" hidden><p>Install <a data-catalog-skill="agent-evals" href="../../?lang=en&amp;skill=agent-evals&amp;agent=claude">agent-evals</a>, <a data-catalog-skill="skillevaluator" href="../../?lang=en&amp;skill=skillevaluator&amp;agent=claude">skillevaluator</a>, <a data-catalog-skill="agent-evaluation" href="../../?lang=en&amp;skill=agent-evaluation&amp;agent=claude">agent-evaluation</a> on <a href="https://github.com/huytran1120/vie-agentic-skills">VAS</a> or use the <a href="https://vie-agentic-skills.vercel.app/en/packs/ai-research/"><code>ai-research</code> Starter Pack</a>:</p></div>
+      <pre><code>./vas install agent-evals skillevaluator agent-evaluation --target claude --mode link</code></pre>
+    
+    </article>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body></html>

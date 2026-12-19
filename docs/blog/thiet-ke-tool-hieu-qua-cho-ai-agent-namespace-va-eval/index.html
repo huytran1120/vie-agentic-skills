@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Thiết Kế Tool Hiệu Quả Cho AI Agent: Namespace &amp; Eval</title>
+  <meta name="description" content="Hướng dẫn thiết kế công cụ cho AI Agent: đặt namespace rõ ràng, trả lỗi có hướng dẫn tự sửa, tối ưu token phản hồi và đánh giá bằng eval.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/thiet-ke-tool-hieu-qua-cho-ai-agent-namespace-va-eval/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Thiết Kế Tool Hiệu Quả Cho AI Agent: Namespace &amp; Eval">
+  <meta property="og:description" content="Hướng dẫn thiết kế công cụ cho AI Agent: đặt namespace rõ ràng, trả lỗi có hướng dẫn tự sửa, tối ưu token phản hồi và đánh giá bằng eval.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/thiet-ke-tool-hieu-qua-cho-ai-agent-namespace-va-eval/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/writing-tools-for-agents.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Thiết Kế Tool Hiệu Quả Cho AI Agent: Namespace &amp; Eval">
+  <meta name="twitter:description" content="Hướng dẫn thiết kế công cụ cho AI Agent: đặt namespace rõ ràng, trả lỗi có hướng dẫn tự sửa, tối ưu token phản hồi và đánh giá bằng eval.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/writing-tools-for-agents.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Thiết Kế Tool Hiệu Quả Cho AI Agent: Namespace & Eval","description":"Hướng dẫn thiết kế công cụ cho AI Agent: đặt namespace rõ ràng, trả lỗi có hướng dẫn tự sửa, tối ưu token phản hồi và đánh giá bằng eval.","url":"https://vie-agentic-skills.vercel.app/blog/thiet-ke-tool-hieu-qua-cho-ai-agent-namespace-va-eval/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/thiet-ke-tool-hieu-qua-cho-ai-agent-namespace-va-eval/","inLanguage":["vi","en"],"datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/writing-tools-for-agents.jpg"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.821</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,821</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
+  data-page-titles="{&quot;vi&quot;: &quot;Thiết Kế Tool Hiệu Quả Cho AI Agent: Namespace &amp; Eval&quot;, &quot;en&quot;: &quot;Writing Effective Tools for AI Agents: Schema &amp; Evals&quot;}"
+  data-page-descriptions="{&quot;vi&quot;: &quot;Hướng dẫn thiết kế công cụ cho AI Agent: đặt namespace rõ ràng, trả lỗi có hướng dẫn tự sửa, tối ưu token phản hồi và đánh giá bằng eval.&quot;, &quot;en&quot;: &quot;Design reliable tools for AI agents with clear namespacing, defensive schemas, actionable error payloads, token budgets, and real-task evals.&quot;}">
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Tools &amp; MCP · 01 · Thiết kế Công cụ</span><span data-language="en" hidden>Tools &amp; MCP · 01 · Tool Engineering</span></p>
+    <h1><span data-language="vi">Thiết Kế Tool Hiệu Quả Cho AI Agent: Hợp Đồng Phi Tất Định, Namespacing &amp; Tối Ưu Token</span><span data-language="en" hidden>Writing Effective Tools for AI Agents: Non-Deterministic Contracts, Namespacing &amp; Token Efficiency</span></h1>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-19">2026-12-19</time></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/writing-tools-for-agents.jpg" alt="Sơ đồ thiết kế công cụ hiệu quả cho AI Agent gồm Namespace rõ ràng, Schema phòng thủ, Lỗi có ngữ cảnh và Eval lặp" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
+      <p class="guide-lead" data-language="vi">API truyền thống là hợp đồng giữa hai hệ thống tất định, nhưng <strong>tool cho AI Agent</strong> là hợp đồng giữa mã nguồn tất định và một mô hình phi tất định. Chỉ cần tên tham số mơ hồ hoặc JSON trả về quá dài, agent sẽ gọi sai tham số hoặc lặp vô hạn.</p>
+      <p class="guide-lead" data-language="en" hidden>Traditional APIs connect two deterministic systems, whereas <strong>agent tools</strong> bridge deterministic code and a non-deterministic model. Ambiguous parameter names or bloated payloads quickly trigger argument errors and retry loops.</p>
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#bai-toan-cot-loi"><span data-language="vi">1. Vì sao bọc nguyên REST API làm Tool thường thất bại?</span><span data-language="en" hidden>1. Why Wrapping Raw REST APIs as Agent Tools Fails</span></a></li>
+          <li><a href="#nguyen-ly-trien-khai"><span data-language="vi">2. 4 nguyên tắc cốt lõi khi viết Tool cho Agent</span><span data-language="en" hidden>2. Four Core Principles for Agent Tool Design</span></a></li>
+          <li><a href="#ap-dung-va-gioi-han"><span data-language="vi">3. Khi nào nên gộp nhiều bước vào 1 Tool?</span><span data-language="en" hidden>3. When to Consolidate Multi-Step Flows Into One Tool</span></a></li>
+          <li><a href="#cai-dat-vas"><span data-language="vi">4. Áp dụng ngay qua VAS (Zero-NPX)</span><span data-language="en" hidden>4. Apply Immediately via VAS (Zero-NPX)</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="bai-toan-cot-loi"><span data-language="vi">1. Vì sao bọc nguyên REST API làm Tool thường thất bại?</span><span data-language="en" hidden>1. Why Wrapping Raw REST APIs as Agent Tools Fails</span></h2>
+      <div data-language="vi"><p>Các endpoint REST nội bộ thường chia vụn thành hàng chục lệnh CRUD nhỏ và trả về hàng trăm trường ID/metadata thừa. Khi đưa thẳng cho LLM, agent phải gọi 5–6 lượt nối tiếp chỉ để hoàn thành 1 nghiệp vụ và đốt hàng nghìn token ngữ cảnh.</p></div>
+      <div data-language="en" hidden><p>Internal REST endpoints are often fragmented into dozens of low-level CRUD calls returning verbose metadata. Exposing them directly forces the model into 5–6 sequential hops and bloats the context window.</p></div>
+
+      <h2 id="nguyen-ly-trien-khai"><span data-language="vi">2. 4 nguyên tắc cốt lõi khi viết Tool cho Agent</span><span data-language="en" hidden>2. Four Core Principles for Agent Tool Design</span></h2>
+      <div class="guide-table-wrap"><table><thead><tr><th><span data-language="vi">Thành phần / Kỹ thuật</span><span data-language="en" hidden>Component / Practice</span></th><th><span data-language="vi">Cách áp dụng chuẩn</span><span data-language="en" hidden>Production Practice</span></th><th><span data-language="vi">Tác động thực tế</span><span data-language="en" hidden>Measured / Practical Impact</span></th></tr></thead><tbody><tr><td><strong>Namespacing rõ ràng</strong></td><td><span data-language="vi">Gắn tiền tố nhất quán theo dịch vụ/miền (vd. <code>github_list_prs</code>).</span><span data-language="en" hidden>Prefix tools consistently by service/domain (e.g. <code>github_list_prs</code>).</span></td><td><span data-language="vi">Tránh nhầm lẫn khi agent kết nối nhiều server.</span><span data-language="en" hidden>Eliminates cross-server tool collisions.</span></td></tr><tr><td><strong>Phản hồi tiết kiệm token</strong></td><td><span data-language="vi">Trả đúng trường cần thiết, hỗ trợ phân trang và cắt gọn nội dung dài.</span><span data-language="en" hidden>Return concise fields with pagination and truncation hints.</span></td><td><span data-language="vi">Giảm Context Rot và chi phí suy luận.</span><span data-language="en" hidden>Prevents Context Rot and lowers inference cost.</span></td></tr><tr><td><strong>Lỗi có hướng dẫn sửa</strong></td><td><span data-language="vi">Khi sai định dạng, trả rõ tham số hợp lệ thay vì mã lỗi 400 chung chung.</span><span data-language="en" hidden>Return actionable fix hints instead of generic 400 errors.</span></td><td><span data-language="vi">Giúp agent tự sửa trong 1 lượt gọi kế tiếp.</span><span data-language="en" hidden>Enables single-turn self-correction.</span></td></tr><tr><td><strong>Vòng lặp Eval thực tế</strong></td><td><span data-language="vi">Chấm hiệu năng tool trên bài toán đa bước thay vì chỉ test đơn vị.</span><span data-language="en" hidden>Benchmark tools on multi-step realistic tasks.</span></td><td><span data-language="vi">Phát hiện sớm mô tả tool gây hiểu nhầm.</span><span data-language="en" hidden>Catches confusing schemas before production.</span></td></tr></tbody></table></div>
+
+      <h2 id="ap-dung-va-gioi-han"><span data-language="vi">3. Khi nào nên gộp nhiều bước vào 1 Tool?</span><span data-language="en" hidden>3. When to Consolidate Multi-Step Flows Into One Tool</span></h2>
+      <div data-language="vi"><p>Nếu 90% tác vụ đều gọi <code>search → get_details → filter</code>, hãy gộp thành một tool cấp cao trả về kết quả đã lọc sẵn. Giữ số lượng tool nhỏ gọn để bảo vệ ngân sách chú ý.</p><p>Đọc thêm: <a href="../20-tai-lieu-ky-thuat-xay-dung-ai-agent-tu-co-ban-den-scale/" data-guide-link>Lộ trình 20 tài liệu AI Agent</a> · <a href="../xay-dung-ai-agent-hieu-qua-5-workflow-pattern-cot-loi/" data-guide-link>5 Workflow Patterns</a> · <a href="../advanced-tool-use-dieu-phoi-cong-cu-dong-cho-ai-agent/" data-guide-link>Advanced Tool Use</a>.</p></div>
+      <div data-language="en" hidden><p>When 90% of tasks chain <code>search → get_details → filter</code>, consolidate them into one high-signal tool that returns filtered results directly.</p><p>Related guides: <a href="../20-tai-lieu-ky-thuat-xay-dung-ai-agent-tu-co-ban-den-scale/" data-guide-link>20 AI Agent Deep Dives Roadmap</a> · <a href="../xay-dung-ai-agent-hieu-qua-5-workflow-pattern-cot-loi/" data-guide-link>5 Workflow Patterns</a> · <a href="../advanced-tool-use-dieu-phoi-cong-cu-dong-cho-ai-agent/" data-guide-link>Advanced Tool Use</a>.</p></div>
+
+      <h2 id="cai-dat-vas"><span data-language="vi">4. Áp dụng ngay qua VAS (Zero-NPX)</span><span data-language="en" hidden>4. Apply Immediately via VAS (Zero-NPX)</span></h2>
+      <div data-language="vi"><p>Cài đặt nhanh <a data-catalog-skill="agency-tool-evaluator" href="../../?lang=vi&amp;skill=agency-tool-evaluator&amp;agent=claude">agency-tool-evaluator</a>, <a data-catalog-skill="ai-agents-architect" href="../../?lang=vi&amp;skill=ai-agents-architect&amp;agent=claude">ai-agents-architect</a>, <a data-catalog-skill="agent-evals" href="../../?lang=vi&amp;skill=agent-evals&amp;agent=claude">agent-evals</a> trên <a href="https://github.com/huytran1120/vie-agentic-skills">VAS</a> hoặc dùng <a href="https://vie-agentic-skills.vercel.app/packs/ai-research/">Starter Pack <code>ai-research</code></a>:</p></div>
+      <div data-language="en" hidden><p>Install <a data-catalog-skill="agency-tool-evaluator" href="../../?lang=en&amp;skill=agency-tool-evaluator&amp;agent=claude">agency-tool-evaluator</a>, <a data-catalog-skill="ai-agents-architect" href="../../?lang=en&amp;skill=ai-agents-architect&amp;agent=claude">ai-agents-architect</a>, <a data-catalog-skill="agent-evals" href="../../?lang=en&amp;skill=agent-evals&amp;agent=claude">agent-evals</a> on <a href="https://github.com/huytran1120/vie-agentic-skills">VAS</a> or use the <a href="https://vie-agentic-skills.vercel.app/en/packs/ai-research/"><code>ai-research</code> Starter Pack</a>:</p></div>
+      <pre><code>./vas install agency-tool-evaluator ai-agents-architect agent-evals --target claude --mode link</code></pre>
+    
+    </article>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body></html>

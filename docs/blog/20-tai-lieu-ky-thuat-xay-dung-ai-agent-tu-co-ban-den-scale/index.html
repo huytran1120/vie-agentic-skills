@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>20 Tài Liệu Kỹ Thuật Xây Dựng AI Agent Thực Chiến</title>
+  <meta name="description" content="Tổng hợp lộ trình 20 chủ đề kỹ thuật xây dựng AI Agent: Agent Patterns, Tools &amp; MCP, Harnesses, AI Safety và Engineering at Scale trên VAS.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/20-tai-lieu-ky-thuat-xay-dung-ai-agent-tu-co-ban-den-scale/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="20 Tài Liệu Kỹ Thuật Xây Dựng AI Agent Thực Chiến">
+  <meta property="og:description" content="Tổng hợp lộ trình 20 chủ đề kỹ thuật xây dựng AI Agent: Agent Patterns, Tools &amp; MCP, Harnesses, AI Safety và Engineering at Scale trên VAS.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/20-tai-lieu-ky-thuat-xay-dung-ai-agent-tu-co-ban-den-scale/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/20-tai-lieu-ky-thuat-ai-agent-pillar.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="20 Tài Liệu Kỹ Thuật Xây Dựng AI Agent Thực Chiến">
+  <meta name="twitter:description" content="Tổng hợp lộ trình 20 chủ đề kỹ thuật xây dựng AI Agent: Agent Patterns, Tools &amp; MCP, Harnesses, AI Safety và Engineering at Scale trên VAS.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/20-tai-lieu-ky-thuat-ai-agent-pillar.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"20 Tài Liệu Kỹ Thuật Xây Dựng AI Agent Thực Chiến","description":"Tổng hợp lộ trình 20 chủ đề kỹ thuật xây dựng AI Agent: Agent Patterns, Tools & MCP, Harnesses, AI Safety và Engineering at Scale trên VAS.","url":"https://vie-agentic-skills.vercel.app/blog/20-tai-lieu-ky-thuat-xay-dung-ai-agent-tu-co-ban-den-scale/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/20-tai-lieu-ky-thuat-xay-dung-ai-agent-tu-co-ban-den-scale/","inLanguage":["vi","en"],"datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/20-tai-lieu-ky-thuat-ai-agent-pillar.jpg"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.821</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,821</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
+  data-page-titles="{&quot;vi&quot;: &quot;20 Tài Liệu Kỹ Thuật Xây Dựng AI Agent Thực Chiến&quot;, &quot;en&quot;: &quot;20 Free AI Agent Engineering Deep Dives Roadmap&quot;}"
+  data-page-descriptions="{&quot;vi&quot;: &quot;Tổng hợp lộ trình 20 chủ đề kỹ thuật xây dựng AI Agent: Agent Patterns, Tools &amp; MCP, Harnesses, AI Safety và Engineering at Scale trên VAS.&quot;, &quot;en&quot;: &quot;Complete 5-pillar roadmap across 20 AI agent engineering topics: Patterns, Tools &amp; MCP, Harnesses, AI Safety, and Scale with zero-NPX VAS.&quot;}">
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Pillar · 20 Tài liệu Kỹ thuật AI Agent</span><span data-language="en" hidden>Pillar · 20 AI Agent Engineering Deep Dives</span></p>
+    <h1><span data-language="vi">20 Tài Liệu Kỹ Thuật Xây Dựng AI Agent: Lộ Trình 5 Trụ Cột Từ Start-with-3 Đến Production Scale</span><span data-language="en" hidden>20 AI Agent Engineering Deep Dives: 5-Pillar Roadmap From Start-with-3 to Production Scale</span></h1>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-19">2026-12-19</time></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/20-tai-lieu-ky-thuat-ai-agent-pillar.jpg" alt="Lộ trình 20 tài liệu kỹ thuật xây dựng AI Agent gồm 5 trụ cột Patterns, Tools/MCP, Harnesses, AI Safety và Engineering at Scale" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
+      <p class="guide-lead" data-language="vi">Muốn xây dựng AI Agent chạy ổn định ngoài đời thực thay vì chỉ dừng ở bản demo, bạn cần nắm vững 5 trụ cột: <strong>Agent Patterns</strong>, <strong>Tools &amp; MCP</strong>, <strong>Agent Harnesses</strong>, <strong>AI Safety</strong> và <strong>Engineering at Scale</strong>. Bài trụ cột này hệ thống hóa toàn bộ 20 chuyên đề kỹ thuật thành chuỗi 20 bài hướng dẫn song ngữ trên <a href="https://github.com/huytran1120/vie-agentic-skills">Vie Agentic Skill (VAS)</a>, bắt đầu từ lộ trình <strong>Start-with-3</strong>.</p>
+      <p class="guide-lead" data-language="en" hidden>Shipping reliable production AI agents takes five engineering pillars: <strong>Agent Patterns</strong>, <strong>Tools &amp; MCP</strong>, <strong>Agent Harnesses</strong>, <strong>AI Safety</strong>, and <strong>Engineering at Scale</strong>. This pillar index maps all 20 deep-dive guides on <a href="https://github.com/huytran1120/vie-agentic-skills">Vie Agentic Skill (VAS)</a>, starting with the <strong>Start-with-3</strong> sequence.</p>
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#start-with-3"><span data-language="vi">1. Bắt đầu với 3 bài nền tảng (Start-with-3)</span><span data-language="en" hidden>1. Start With These 3 Foundational Guides</span></a></li>
+          <li><a href="#ban-do-5-tru-cot"><span data-language="vi">2. Bản đồ đầy đủ 5 trụ cột (20 chuyên đề)</span><span data-language="en" hidden>2. Complete 5-Pillar Map (20 Deep Dives)</span></a></li>
+          <li><a href="#cai-dat-bo-skill"><span data-language="vi">3. Cài đặt bộ skill AI Agent trên VAS (Zero-NPX)</span><span data-language="en" hidden>3. Install the AI Agent Stack via VAS (Zero-NPX)</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="start-with-3"><span data-language="vi">1. Bắt đầu với 3 bài nền tảng (Start-with-3)</span><span data-language="en" hidden>1. Start With These 3 Foundational Guides</span></h2>
+      <div data-language="vi">
+        <p>Nếu bạn mới bắt đầu thiết kế hệ thống agentic, hãy đọc đúng 3 bài theo thứ tự sau để tránh 80% lỗi kiến trúc phổ biến:</p>
+        <ol>
+          <li><a href="../xay-dung-ai-agent-hieu-qua-5-workflow-pattern-cot-loi/" data-guide-link>Xây dựng AI Agent hiệu quả (5 Workflow Patterns)</a> — biết khi nào chỉ cần workflow đơn giản thay vì autonomous agent.</li>
+          <li><a href="../ky-thuat-context-engineering-cho-ai-agent-chong-context-rot/" data-guide-link>Effective Context Engineering</a> — quản trị ngân sách chú ý, chống Context Rot bằng Progressive Disclosure và Compaction.</li>
+          <li><a href="../thuc-thi-code-voi-mcp-giam-98-phan-tram-token-ai-agent/" data-guide-link>Code Execution với MCP (Code Mode)</a> — gọi hàng trăm công cụ qua code và lọc dữ liệu cục bộ, tiết kiệm tới 98%+ token.</li>
+        </ol>
+      </div>
+      <div data-language="en" hidden>
+        <p>New to production agent design? Read these three guides first to avoid 80% of common architectural mistakes:</p>
+        <ol>
+          <li><a href="../xay-dung-ai-agent-hieu-qua-5-workflow-pattern-cot-loi/" data-guide-link>Building Effective Agents (5 Workflow Patterns)</a> — choose simple composable workflows before autonomous loops.</li>
+          <li><a href="../ky-thuat-context-engineering-cho-ai-agent-chong-context-rot/" data-guide-link>Effective Context Engineering</a> — budget attention and prevent Context Rot via Progressive Disclosure and Compaction.</li>
+          <li><a href="../thuc-thi-code-voi-mcp-giam-98-phan-tram-token-ai-agent/" data-guide-link>Code Execution with MCP</a> — filter large payloads in code and load tools on demand to save 98%+ tokens.</li>
+        </ol>
+      </div>
+
+      <h2 id="ban-do-5-tru-cot"><span data-language="vi">2. Bản đồ đầy đủ 5 trụ cột (20 chuyên đề)</span><span data-language="en" hidden>2. Complete 5-Pillar Map (20 Deep Dives)</span></h2>
+      <div class="guide-table-wrap"><table><thead><tr><th>Trụ cột</th><th>4 Chuyên đề trong chuỗi bài VAS</th></tr></thead><tbody>
+        <tr><td><strong>1. Agent Patterns</strong></td><td><a href="../xay-dung-ai-agent-hieu-qua-5-workflow-pattern-cot-loi/" data-guide-link>Building Effective Agents</a> · <a href="../kien-truc-he-thong-multi-agent-research-orchestrator-worker/" data-guide-link>Multi-Agent Research</a> · <a href="../ky-thuat-context-engineering-cho-ai-agent-chong-context-rot/" data-guide-link>Context Engineering</a> · <a href="../contextual-retrieval-nang-cap-rag-voi-bm25-va-reranking/" data-guide-link>Contextual Retrieval</a></td></tr>
+        <tr><td><strong>2. Tools &amp; MCP</strong></td><td><a href="../thiet-ke-tool-hieu-qua-cho-ai-agent-namespace-va-eval/" data-guide-link>Writing Tools</a> · <a href="../advanced-tool-use-dieu-phoi-cong-cu-dong-cho-ai-agent/" data-guide-link>Advanced Tool Use</a> · <a href="../thuc-thi-code-voi-mcp-giam-98-phan-tram-token-ai-agent/" data-guide-link>Code Execution with MCP</a> · <a href="../trang-bi-agent-skills-skill-md-cho-ai-agent-thuc-te/" data-guide-link>Agent Skills</a></td></tr>
+        <tr><td><strong>3. Agent Harnesses</strong></td><td><a href="../thiet-ke-harness-cho-ai-agent-chay-dai-han-shift-change/" data-guide-link>Long-Running Harnesses</a> · <a href="../kien-truc-harness-planner-generator-evaluator-cho-ung-dung-ai/" data-guide-link>Harness Design for Apps</a> · <a href="../mo-rong-he-thong-managed-agents-toi-gian-scaffolding/" data-guide-link>Scaling Managed Agents</a> · <a href="../giai-ma-agent-evals-kiem-thu-ai-agent-thuc-te/" data-guide-link>Demystifying Agent Evals</a></td></tr>
+        <tr><td><strong>4. AI Safety</strong></td><td><a href="../sandboxing-cap-he-dieu-hanh-cho-coding-agent-seatbelt-bubblewrap/" data-guide-link>Agent Sandboxing</a> · <a href="../auto-mode-va-bo-phan-loai-an-toan-cho-ai-coding-agent/" data-guide-link>Auto Mode &amp; Classifiers</a> · <a href="../co-che-co-lap-ai-agent-chong-prompt-injection-defense-in-depth/" data-guide-link>Agent Containment</a> · <a href="../confidential-inference-va-trusted-vms-cho-ai-agent-doanh-nghiep/" data-guide-link>Confidential Inference</a></td></tr>
+        <tr><td><strong>5. Engineering at Scale</strong></td><td><a href="../nhieu-ha-tang-trong-agentic-coding-evals-infrastructure-noise/" data-guide-link>Infrastructure Noise</a> · <a href="../16-ai-agent-song-song-xay-dung-trinh-bien-dich-c-bang-rust/" data-guide-link>16 Agents C Compiler</a> · <a href="../chuyen-doi-api-loi-tu-python-sang-rust-voi-ai-agent-shadowing/" data-guide-link>Migrating API to Rust</a> · <a href="../tai-thiet-ke-quan-ly-ma-nguon-source-control-thoi-ai-agent/" data-guide-link>Redesigning Source Control</a></td></tr>
+      </tbody></table></div>
+
+      <h2 id="cai-dat-bo-skill"><span data-language="vi">3. Cài đặt bộ skill AI Agent trên VAS (Zero-NPX)</span><span data-language="en" hidden>3. Install the AI Agent Stack via VAS (Zero-NPX)</span></h2>
+      <div data-language="vi"><p>Cài nhanh nhóm skill cốt lõi (<a data-catalog-skill="ai-agents-architect" href="../../?lang=vi&amp;skill=ai-agents-architect&amp;agent=claude">ai-agents-architect</a>, <a data-catalog-skill="agency-workflow-architect" href="../../?lang=vi&amp;skill=agency-workflow-architect&amp;agent=claude">agency-workflow-architect</a>, <a data-catalog-skill="agent-evals" href="../../?lang=vi&amp;skill=agent-evals&amp;agent=claude">agent-evals</a>, <a data-catalog-skill="skillevaluator" href="../../?lang=vi&amp;skill=skillevaluator&amp;agent=claude">skillevaluator</a>) hoặc <a href="https://vie-agentic-skills.vercel.app/packs/ai-research/">Starter Pack <code>ai-research</code></a>:</p></div>
+      <div data-language="en" hidden><p>Install the core runbooks (<a data-catalog-skill="ai-agents-architect" href="../../?lang=en&amp;skill=ai-agents-architect&amp;agent=claude">ai-agents-architect</a>, <a data-catalog-skill="agency-workflow-architect" href="../../?lang=en&amp;skill=agency-workflow-architect&amp;agent=claude">agency-workflow-architect</a>, <a data-catalog-skill="agent-evals" href="../../?lang=en&amp;skill=agent-evals&amp;agent=claude">agent-evals</a>, <a data-catalog-skill="skillevaluator" href="../../?lang=en&amp;skill=skillevaluator&amp;agent=claude">skillevaluator</a>) or the <a href="https://vie-agentic-skills.vercel.app/en/packs/ai-research/"><code>ai-research</code> Starter Pack</a>:</p></div>
+      <pre><code>./vas install ai-agents-architect agency-workflow-architect agent-evals skillevaluator --target claude --mode link</code></pre>
+        
+    </article>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body></html>
