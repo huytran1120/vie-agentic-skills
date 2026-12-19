@@ -100,6 +100,10 @@ SLUGS = (
     "tu-dong-hoa-noi-dung-da-nen-tang-mo-hinh-aitoearn-voi-ai-agent",
     "doc-va-trich-xuat-bai-dang-x-twitter-cho-ai-agent-khong-can-api-key",
     "theo-doi-xu-huong-x-da-ngon-ngu-mo-hinh-muse-xkit-cho-ai-agent",
+    "quan-ly-bo-nho-va-toi-uu-token-cho-tro-ly-ai-context-engineering",
+    "kien-truc-bo-nho-da-tang-coala-va-so-sanh-mem0-zep-letta-pgvector",
+    "kinh-te-hoc-prompt-caching-nen-ngu-canh-kv-cache-va-toi-uu-mcp-token",
+    "bao-mat-bo-nho-ai-agent-owasp-asi06-ghost-vectors-gdpr-va-da-tac-tu",
 )
 LINKED_SKILLS = {
     "ai-agents-architect",

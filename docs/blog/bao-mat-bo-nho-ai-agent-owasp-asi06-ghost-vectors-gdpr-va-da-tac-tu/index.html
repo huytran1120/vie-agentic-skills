@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bảo mật Bộ nhớ AI Agent: OWASP ASI06, Ghost Vectors HNSW &amp; GDPR Điều 17 — VAS</title>
+  <meta name="description" content="Hướng dẫn phòng thủ đầu độc bộ nhớ OWASP ASI06 (MINJA, AgentPoison), xóa sạch lỗ hổng Ghost Vectors trên chỉ mục HNSW theo GDPR Điều 17 bằng Crypto-Shredding và cô lập ngữ cảnh đa tác tử.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/bao-mat-bo-nho-ai-agent-owasp-asi06-ghost-vectors-gdpr-va-da-tac-tu/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Bảo mật Bộ nhớ AI Agent: OWASP ASI06, Ghost Vectors HNSW &amp; GDPR Điều 17">
+  <meta property="og:description" content="Hướng dẫn phòng thủ đầu độc bộ nhớ OWASP ASI06 (MINJA, AgentPoison), xóa sạch lỗ hổng Ghost Vectors trên chỉ mục HNSW theo GDPR Điều 17 bằng Crypto-Shredding và cô lập ngữ cảnh đa tác tử.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/bao-mat-bo-nho-ai-agent-owasp-asi06-ghost-vectors-gdpr-va-da-tac-tu/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/ai-memory-security-owasp-gdpr.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bảo mật Bộ nhớ AI Agent: OWASP ASI06, Ghost Vectors HNSW &amp; GDPR Điều 17">
+  <meta name="twitter:description" content="Phòng chống đầu độc bộ nhớ OWASP ASI06, xử lý Ghost Vectors HNSW bằng Crypto-Shredding đáp ứng GDPR Điều 17 và kiến trúc đa tác tử Blackboard.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/ai-memory-security-owasp-gdpr.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Bảo mật Bộ nhớ AI Agent: OWASP ASI06, Ghost Vectors HNSW & GDPR Điều 17","description":"Hướng dẫn phòng thủ đầu độc bộ nhớ OWASP ASI06 (MINJA, AgentPoison), xóa sạch lỗ hổng Ghost Vectors trên chỉ mục HNSW theo GDPR Điều 17 bằng Crypto-Shredding và cô lập ngữ cảnh đa tác tử.","url":"https://vie-agentic-skills.vercel.app/blog/bao-mat-bo-nho-ai-agent-owasp-asi06-ghost-vectors-gdpr-va-da-tac-tu/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/bao-mat-bo-nho-ai-agent-owasp-asi06-ghost-vectors-gdpr-va-da-tac-tu/","inLanguage":["vi","en"],"datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/ai-memory-security-owasp-gdpr.jpg"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.783</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,783</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
+  data-page-titles='{"vi":"Bảo mật Bộ nhớ AI Agent: OWASP ASI06, Ghost Vectors HNSW & GDPR Điều 17 — VAS","en":"AI Agent Memory Security: OWASP ASI06, HNSW Ghost Vectors & GDPR Article 17 — VAS"}'
+  data-page-descriptions='{"vi":"Hướng dẫn phòng thủ đầu độc bộ nhớ OWASP ASI06 (MINJA, AgentPoison), xóa sạch lỗ hổng Ghost Vectors trên chỉ mục HNSW theo GDPR Điều 17 bằng Crypto-Shredding và cô lập ngữ cảnh đa tác tử.","en":"Defend AI agents against OWASP ASI06 memory poisoning (MINJA, AgentPoison), eliminate HNSW Ghost Vectors for GDPR Article 17 via Crypto-Shredding, and isolate multi-agent context safely."}'>
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Bảo mật Bộ nhớ AI · Đa tác tử &amp; Tuân thủ GDPR</span><span data-language="en" hidden>AI Memory Security · Multi-Agent &amp; GDPR Compliance</span></p>
+    <h1><span data-language="vi">Bảo mật Bộ nhớ AI Agent &amp; Đa tác tử: Phòng chống OWASP ASI06, Ghost Vectors HNSW và GDPR Điều 17</span><span data-language="en" hidden>AI Agent Memory Security &amp; Multi-Agent Isolation: OWASP ASI06, HNSW Ghost Vectors &amp; GDPR Article 17</span></h1>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-19">2026-12-19</time></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/ai-memory-security-owasp-gdpr.jpg" alt="Minh họa lá chắn phòng thủ đầu độc bộ nhớ OWASP ASI06, cách ly đa khách hàng và hủy khóa mã hóa triệt tiêu Ghost Vectors" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
+
+      <p class="guide-lead" data-language="vi">Ngay khi trợ lý AI biết ghi nhớ xuyên phiên và phối hợp đa tác tử, lớp bộ nhớ lập tức trở thành <strong>bề mặt tấn công bền vững (OWASP ASI06)</strong> và <strong>rủi ro pháp lý trực tiếp theo GDPR Điều 17</strong>. Bài viết này tổng hợp cách cô lập ngữ cảnh đa tác tử (Blackboard, tránh bẫy ủy thác cưỡng bức +65% chi phí), phòng thủ đa lớp chống tấn công đầu độc bộ nhớ MINJA/AgentPoison, cơ chế quên chọn lọc Ebbinghaus và giải pháp <strong>Crypto-Shredding</strong> dập tắt lỗ hổng <em>Ghost Vectors</em> trên cơ sở dữ liệu vector HNSW.</p>
+      <p class="guide-lead" data-language="en" hidden>The moment an AI assistant persists memory across sessions or coordinates subagents, its memory layer becomes both a <strong>persistent attack surface (OWASP ASI06)</strong> and a <strong>direct GDPR Article 17 liability</strong>. This guide details multi-agent context isolation (Blackboard vs. the +65% Forced Delegation Penalty), defense-in-depth against MINJA/AgentPoison memory poisoning, Ebbinghaus selective forgetting, and <strong>Epoch Key Rotation Crypto-Shredding</strong> to eliminate HNSW <em>Ghost Vectors</em>.</p>
+
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#co-lap-da-tac-tu"><span data-language="vi">1. Cô lập ngữ cảnh đa tác tử: Blackboard, OCC &amp; bẫy ủy thác cưỡng bức</span><span data-language="en" hidden>1. Multi-Agent Context Isolation: Blackboard, OCC &amp; Forced Delegation Penalty</span></a></li>
+          <li><a href="#owasp-asi06"><span data-language="vi">2. Hiểm họa đầu độc bộ nhớ (OWASP ASI06) và phòng thủ 5 lớp</span><span data-language="en" hidden>2. OWASP ASI06 Memory Poisoning &amp; Five-Layer Defense</span></a></li>
+          <li><a href="#ghost-vectors-gdpr"><span data-language="vi">3. Quên chọn lọc Ebbinghaus &amp; lỗ hổng "Ghost Vectors" trong GDPR Điều 17</span><span data-language="en" hidden>3. Ebbinghaus Forgetting &amp; the HNSW "Ghost Vectors" GDPR Trap</span></a></li>
+          <li><a href="#nam-nguyen-tac-tuan-thu"><span data-language="vi">4. Năm nguyên tắc kiểm toán GDPR Điều 17 &amp; Crypto-Shredding 2,5 ms</span><span data-language="en" hidden>4. Five Mandatory GDPR Art. 17 Controls &amp; 2.5 ms Crypto-Shredding</span></a></li>
+          <li><a href="#cai-dat-skill-bao-mat"><span data-language="vi">5. Bộ skill bảo mật bộ nhớ &amp; đa tác tử trên VAS</span><span data-language="en" hidden>5. Security &amp; Multi-Agent Skills to Install from VAS</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="co-lap-da-tac-tu"><span data-language="vi">1. Cô lập ngữ cảnh đa tác tử: Blackboard, OCC &amp; bẫy ủy thác cưỡng bức</span><span data-language="en" hidden>1. Multi-Agent Context Isolation: Blackboard, OCC &amp; Forced Delegation Penalty</span></h2>
+      <div data-language="vi">
+        <p>Nguyên tắc vàng của hệ thống đa tác tử hiện đại là: <strong>"Chia sẻ bộ nhớ thông qua giao tiếp, không giao tiếp bằng cách chia sẻ toàn bộ bộ nhớ."</strong> Trong kiến trúc AWS Deep Insight, mỗi tác tử chuyên biệt (Planner, Supervisor, Coder, Validator, Auditor) giữ cửa sổ sạch riêng — ngay cả Coder nặng nhất luôn dưới <strong>25K token</strong> — và chỉ trả về tóm lược cốt lõi vào <code>shared_state</code>.</p>
+        <ul>
+          <li><strong>Kiến trúc Bảng đen (Blackboard Architecture):</strong> Khi tác vụ thăm dò mở không rõ trước chuyên môn từng tác tử, tác tử chính đăng bài toán lên bảng đen để các chuyên gia tự nguyện phản hồi. Thực nghiệm LbMAS (07/2025) đạt độ chính xác trung bình <strong>~81,7%</strong> với chi phí token thấp hơn đối thoại trực tiếp, còn trên hồ dữ liệu phân tán (09/2025) tăng <strong>13%–57%</strong> tỷ lệ hoàn thành đầu–cuối.</li>
+          <li><strong>Kiểm soát đồng tranh lạc quan (OCC) &amp; tách giao thức:</strong> Dùng kho trạng thái tập trung (Redis/DynamoDB) cập nhật có điều kiện kèm danh tính tác tử ghi; dùng <strong>MCP</strong> cho kết nối công cụ/dữ liệu và <strong>A2A</strong> (Agent-to-Agent) cho ủy thác ngang hàng.</li>
+          <li><strong>Tránh bẫy ủy thác cưỡng bức (Forced Delegation Penalty):</strong> Tách nhỏ vô tội vạ trên phiên ngắn 16 lượt làm vỡ kế thừa KV-cache, đẩy chi phí <strong>tăng +65% token có trọng số</strong> và <strong>gấp ~3 lần thời gian chạy</strong> mà không cải thiện kết quả. Chỉ thêm tác tử thứ hai khi tác tử đơn đã bão hòa ngữ cảnh hoặc cần chạy song song rõ ràng.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <p>The golden rule of multi-agent memory is: <strong>"Share memory by communicating; don't communicate by sharing raw memory."</strong> In AWS Deep Insight, specialized roles (Planner, Supervisor, Coder, Validator, Auditor) keep isolated windows—keeping even the heaviest Coder below <strong>25K tokens</strong>—and pass concise summaries through a minimal <code>shared_state</code>.</p>
+        <ul>
+          <li><strong>Blackboard Architecture:</strong> For open-ended discovery where specialist assignment is dynamic, posting tasks to a shared blackboard outperformed direct agent-to-agent chatter—reaching <strong>~81.7%</strong> average accuracy across six benchmarks (LbMAS, Jul 2025) and lifting distributed data-lake completion rates by <strong>13%–57%</strong> (Sep 2025).</li>
+          <li><strong>Optimistic Concurrency Control (OCC) &amp; Protocol Split:</strong> Back shared state with Redis or DynamoDB using conditional read-compute-CAS writes tagged with writer attribution; standardize on <strong>MCP</strong> for tools/data and <strong>A2A</strong> for peer agent delegation.</li>
+          <li><strong>Avoid the Forced Delegation Penalty:</strong> On short 16-turn tasks, forcing subagent delegation breaks KV-cache inheritance, raising weighted token spend by <strong>+65%</strong> and wall-clock latency by <strong>~3×</strong> with zero quality lift. Add a second agent only when context saturation or true parallelism is proven.</li>
+        </ul>
+      </div>
+
+      <h2 id="owasp-asi06"><span data-language="vi">2. Hiểm họa đầu độc bộ nhớ (OWASP ASI06) và phòng thủ 5 lớp</span><span data-language="en" hidden>2. OWASP ASI06 Memory Poisoning &amp; Five-Layer Defense</span></h2>
+      <div data-language="vi">
+        <p>Danh mục <em>OWASP Top 10 for Agentic Applications</em> xếp <strong>Đầu độc bộ nhớ và ngữ cảnh (ASI06)</strong> thành nhóm rủi ro riêng vì mã độc nằm phục kích xuyên phiên và <strong>dữ liệu đã "nhớ" thường mang thẩm quyền cao hơn tin nhắn người dùng gõ trực tiếp</strong> do được chèn gần system prompt.</p>
+        <ul>
+          <li><strong>Bằng chứng thực địa:</strong> Tấn công <strong>MINJA</strong> (NeurIPS 2025) chỉ dùng truy vấn thường nhưng đạt <strong>&gt;95% tỷ lệ tiêm</strong> và <strong>&gt;70% tấn công thành công</strong>; <strong>AgentPoison</strong> (NeurIPS 2024) vượt <strong>80%</strong>; <strong>MemoryGraft</strong> cấy trải nghiệm giả không cần từ kích hoạt; Microsoft Defender ghi nhận <strong>31 doanh nghiệp thuộc 14 ngành</strong> bị đầu độc bộ nhớ (<strong>MITRE AML.T0080</strong>). Đáng lo ngại nhất, khung <strong>A-MemGuard</strong> cho thấy bộ lọc LLM đơn lẻ vẫn <strong>bỏ sót 66% bản ghi độc hại</strong>.</li>
+          <li><strong>Kiến trúc phòng thủ 5 lớp bắt buộc:</strong> (1) Tách tuyệt đối quyền đọc nguồn không tin cậy (web, email, tài liệu ngoài) khỏi quyền ghi bộ nhớ dài hạn; (2) Ràng buộc lược đồ <em>"chỉ lưu sự kiện, cấm lưu chỉ thị"</em>; (3) Làm sạch tiền nạp xác định (xóa ký tự Unicode độ rộng bằng không, thẻ HTML/CSS ẩn) và đóng khung XML gắn nhãn nguồn gốc–độ tin cậy; (4) Phân tách đặc quyền tác tử đôi (<em>Dual-Agent Privilege Splitting</em>) kèm duyệt con người (HITL) cho hành động nhạy cảm; (5) Đánh trọng số truy xuất theo <em>provenance</em> + thời hạn tự hủy cho bản ghi chưa xác thực.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <p>The <em>OWASP Top 10 for Agentic Applications</em> elevates <strong>Memory &amp; Context Poisoning (ASI06)</strong> above standard prompt injection because payloads persist across unrelated sessions—and <strong>recalled memories often carry higher implicit authority than live user input</strong> because they sit adjacent to the system prompt.</p>
+        <ul>
+          <li><strong>Empirical &amp; real-world evidence:</strong> <strong>MINJA</strong> (NeurIPS 2025) achieved <strong>&gt;95% injection</strong> and <strong>&gt;70% attack success</strong> via ordinary user queries alone; <strong>AgentPoison</strong> exceeded <strong>80%</strong>; <strong>MemoryGraft</strong> planted fake successful experiences without trigger words; and Microsoft Defender observed active poisoning across <strong>31 enterprises in 14 industries</strong> (<strong>MITRE AML.T0080</strong>). Critically, <strong>A-MemGuard</strong> proved standalone LLM detectors miss <strong>66%</strong> of poisoned records.</li>
+          <li><strong>Mandatory 5-layer defense:</strong> (1) Strictly separate untrusted read channels (web, email, external docs) from long-term memory write privileges; (2) Enforce a <em>"facts only, zero instructions"</em> schema; (3) Strip zero-width Unicode/hidden HTML deterministically and wrap memories in provenance-tagged XML frames; (4) Apply <em>Dual-Agent Privilege Splitting</em> with human-in-the-loop approval for high-impact actions; (5) Score retrieval by provenance + human verification with TTL expiry for unverified entries.</li>
+        </ul>
+      </div>
+
+      <h2 id="ghost-vectors-gdpr"><span data-language="vi">3. Quên chọn lọc Ebbinghaus &amp; lỗ hổng "Ghost Vectors" trong GDPR Điều 17</span><span data-language="en" hidden>3. Ebbinghaus Forgetting &amp; the HNSW "Ghost Vectors" GDPR Trap</span></h2>
+      <div data-language="vi">
+        <p>Bộ nhớ phình vô hạn vừa làm nhiễu truy hồi vừa vi phạm nguyên tắc tối thiểu hóa dữ liệu (GDPR Điều 5). Khung <strong>quên chọn lọc FSFM</strong> (2026) kết hợp ba cơ chế: <strong>suy giảm thụ động theo đường cong quên Ebbinghaus</strong> (theo tốc độ suy giảm cấu hình riêng cho từng tầng bộ nhớ và thời gian từ lần củng cố gần nhất), <strong>xóa chủ động xác định</strong> phục vụ quyền được lãng quên, và <strong>củng cố thích nghi</strong> theo tần suất sử dụng thực tế.</p>
+        <p>Tuy nhiên, nghiên cứu <strong>Ghost Vectors</strong> (Đại học Trinity, 06/2026) vạch trần một lỗ hổng nghiêm trọng trên hầu hết CSDL vector dùng đồ thị <strong>HNSW</strong> (ChromaDB, Weaviate, Qdrant, Pinecone): lệnh <code>delete()</code> chỉ gắn cờ <strong>xóa mềm (soft delete / tombstone)</strong> ở siêu dữ liệu để giữ tốc độ truy vấn. Khi xóa mềm 10% trong 5.000 bản ghi, dung lượng đĩa không giảm (thậm chí phình từ 52,5 MB lên 55,4 MB) và toàn bộ 500 vector "đã xóa" vẫn khôi phục được từ đĩa với độ tương đồng cosine <strong>&gt;0,999</strong> — đủ để công cụ đảo ngược như Vec2Text dựng lại văn bản gốc chứa PII.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Unbounded memory both degrades retrieval precision and violates GDPR Article 5 data minimization. The <strong>FSFM selective forgetting framework</strong> (2026) pairs <strong>Ebbinghaus passive decay</strong> (per-layer decay rates over time since last reinforcement), <strong>deterministic active deletion</strong> for right-to-erasure requests, and <strong>adaptive reinforcement</strong> driven by real usage.</p>
+        <p>Yet Trinity College's <strong>Ghost Vectors</strong> study (Jun 2026) exposed a critical compliance gap across HNSW vector databases (ChromaDB, Weaviate, Qdrant, Pinecone): <code>delete()</code> typically writes only a metadata <strong>tombstone (soft delete)</strong>. Soft-deleting 10% of 5,000 vectors left disk usage unchanged—or larger (52.5 MB → 55.4 MB)—while all 500 "deleted" vectors remained directly recoverable from disk at <strong>&gt;0.999 cosine similarity</strong>, leaving them vulnerable to Vec2Text plaintext inversion.</p>
+      </div>
+
+      <h2 id="nam-nguyen-tac-tuan-thu"><span data-language="vi">4. Năm nguyên tắc kiểm toán GDPR Điều 17 &amp; Crypto-Shredding 2,5 ms</span><span data-language="en" hidden>4. Five Mandatory GDPR Art. 17 Controls &amp; 2.5 ms Crypto-Shredding</span></h2>
+      <div data-language="vi">
+        <ol>
+          <li><strong>Cấm tinh chỉnh trọng số trên PII thô:</strong> Giữ toàn bộ dữ liệu định danh ở lớp bộ nhớ ngoài có thể xóa và chạy bộ ẩn danh hóa PII (như Microsoft Presidio) trước khi lập chỉ mục hoặc ghi log.</li>
+          <li><strong>Gắn cứng <code>tenant_id</code> + <code>subject_id</code> &amp; cách ly đa khách hàng ở tầng truy vấn:</strong> Thực thi cách ly tại cổng API hoặc CSDL vector bằng mã JWT đã xác thực (Silo vật lý hoặc Pool phân vùng namespace + FGAC) và đồng bộ quyền ACL qua webhook.</li>
+          <li><strong>Xóa triệt để tầng lưu trữ vector bằng HNSW Vacuum hoặc Crypto-Shredding:</strong> Lập lịch nén cưỡng bức phân đoạn HNSW hoặc mã hóa theo khóa dữ liệu AES-256-GCM riêng biệt (<em>Epoch Key Rotation</em>). Nghiên cứu Đại học Trinity chứng minh <strong>Epoch Key Rotation</strong> đưa tỷ lệ khôi phục PII về <strong>0%</strong>, hoàn tất trong <strong>2,5 ms cho 500 vector</strong> (~0,005 ms/bản ghi) và xuất biên lai ký mật mã ECDSA phục vụ kiểm toán.</li>
+          <li><strong>Ký hợp đồng Zero Data Retention (ZDR) với nhà cung cấp LLM:</strong> Cam kết "không dùng để huấn luyện" không ngăn log kiểm duyệt lưu 30 ngày; chỉ ZDR mới khóa kín kẽ hở này.</li>
+          <li><strong>Kiểm chứng truy vấn rỗng (Zero-Match Probe):</strong> Trước khi đóng yêu cầu xóa trong hạn 30 ngày, chạy truy vấn xác nhận trả về 0 kết quả trên mọi kho phiên, đồ thị và chỉ mục vector, rồi lưu biên lai kiểm toán bất biến chỉ chứa mã băm yêu cầu.</li>
+        </ol>
+        <p>Đọc tiếp trong chuỗi bài: <a href="../quan-ly-bo-nho-va-toi-uu-token-cho-tro-ly-ai-context-engineering/" data-guide-link data-clean-guide-link>Bài trụ cột Quản lý Bộ nhớ &amp; Token AI 2026</a> · <a href="../kien-truc-bo-nho-da-tang-coala-va-so-sanh-mem0-zep-letta-pgvector/" data-guide-link data-clean-guide-link>Kiến trúc Bộ nhớ CoALA 5 tầng</a> · <a href="../kinh-te-hoc-prompt-caching-nen-ngu-canh-kv-cache-va-toi-uu-mcp-token/" data-guide-link data-clean-guide-link>Kinh tế học Prompt Caching &amp; Nén KV-Cache</a> · <a href="../kiem-thu-bao-mat-va-bo-nho-dai-han-cho-ai-agent/" data-guide-link data-clean-guide-link>Kiểm thử bảo mật &amp; bộ nhớ dài hạn cho AI Agent</a>.</p>
+      </div>
+      <div data-language="en" hidden>
+        <ol>
+          <li><strong>Never fine-tune model weights on raw PII:</strong> Keep personal identifiers strictly inside erasable external memory and run automated PII redaction (e.g., Microsoft Presidio) before indexing or logging.</li>
+          <li><strong>Enforce <code>tenant_id</code> + <code>subject_id</code> &amp; JWT query-layer isolation:</strong> Enforce multi-tenant boundaries at the API gateway or vector engine (physical Silo or namespace-partitioned Pool + FGAC) and mirror upstream ACL changes via webhooks.</li>
+          <li><strong>Guarantee physical or cryptographic vector erasure:</strong> Schedule forced HNSW segment vacuuming or deploy <strong>Epoch Key Rotation Crypto-Shredding</strong> (AES-256-GCM). Trinity College's benchmark confirmed <strong>0% PII recovery</strong> in <strong>2.5 ms for 500 vectors</strong> (~0.005 ms/record) with ECDSA-signed audit proofs.</li>
+          <li><strong>Enable Zero Data Retention (ZDR) with LLM providers:</strong> "No training on API data" still allows 30-day abuse logs unless ZDR is contractually enabled.</li>
+          <li><strong>Run Zero-Match Verification Probes:</strong> Before closing a 30-day GDPR Art. 12(3) request, verify zero hits across session stores, memory graphs, and vector indexes, then log an immutable hashed receipt without retaining the erased email.</li>
+        </ol>
+        <p>Continue the series: <a href="../quan-ly-bo-nho-va-toi-uu-token-cho-tro-ly-ai-context-engineering/" data-guide-link data-clean-guide-link>2026 AI Memory &amp; Token Optimization Pillar</a> · <a href="../kien-truc-bo-nho-da-tang-coala-va-so-sanh-mem0-zep-letta-pgvector/" data-guide-link data-clean-guide-link>CoALA 5-Layer Memory Architecture</a> · <a href="../kinh-te-hoc-prompt-caching-nen-ngu-canh-kv-cache-va-toi-uu-mcp-token/" data-guide-link data-clean-guide-link>Prompt Caching &amp; KV-Cache Economics</a> · <a href="../kiem-thu-bao-mat-va-bo-nho-dai-han-cho-ai-agent/" data-guide-link data-clean-guide-link>Security Testing &amp; Long-Term Memory for AI Agents</a>.</p>
+      </div>
+
+      <h2 id="cai-dat-skill-bao-mat"><span data-language="vi">5. Bộ skill bảo mật bộ nhớ &amp; đa tác tử trên VAS</span><span data-language="en" hidden>5. Security &amp; Multi-Agent Skills to Install from VAS</span></h2>
+      <pre><code class="language-bash">./vas install owasp-security gdpr-compliance gdpr-data-handling \
+  agency-multi-agent-systems-architect agent-memory-systems agent-observability \
+  --target antigravity --mode link --dest "/path/to/project/.agents/skills"</code></pre>
+      <div data-language="vi">
+        <p>Skill khuyên dùng: <a data-catalog-skill="owasp-security" href="../../?lang=vi&amp;skill=owasp-security&amp;agent=antigravity">owasp-security</a> · <a data-catalog-skill="gdpr-compliance" href="../../?lang=vi&amp;skill=gdpr-compliance&amp;agent=antigravity">gdpr-compliance</a> · <a data-catalog-skill="gdpr-data-handling" href="../../?lang=vi&amp;skill=gdpr-data-handling&amp;agent=antigravity">gdpr-data-handling</a> · <a data-catalog-skill="agency-multi-agent-systems-architect" href="../../?lang=vi&amp;skill=agency-multi-agent-systems-architect&amp;agent=antigravity">agency-multi-agent-systems-architect</a> · <a data-catalog-skill="agent-memory-systems" href="../../?lang=vi&amp;skill=agent-memory-systems&amp;agent=antigravity">agent-memory-systems</a> · <a data-catalog-skill="agent-observability" href="../../?lang=vi&amp;skill=agent-observability&amp;agent=antigravity">agent-observability</a>.</p>
+        <blockquote><em>"Dùng <a data-catalog-skill="owasp-security" href="../../?lang=vi&amp;skill=owasp-security&amp;agent=antigravity">owasp-security</a> và <a data-catalog-skill="gdpr-compliance" href="../../?lang=vi&amp;skill=gdpr-compliance&amp;agent=antigravity">gdpr-compliance</a> rà soát kho bộ nhớ AI của dự án theo tiêu chuẩn OWASP ASI06 và GDPR Điều 17: thêm khung XML gắn nhãn nguồn gốc, kiểm tra cách ly <code>tenant_id</code> và viết quy trình xóa triệt để chống Ghost Vectors kèm Zero-Match Probe."</em></blockquote>
+      </div>
+      <div data-language="en" hidden>
+        <p>Recommended VAS skills: <a data-catalog-skill="owasp-security" href="../../?lang=en&amp;skill=owasp-security&amp;agent=antigravity">owasp-security</a> · <a data-catalog-skill="gdpr-compliance" href="../../?lang=en&amp;skill=gdpr-compliance&amp;agent=antigravity">gdpr-compliance</a> · <a data-catalog-skill="gdpr-data-handling" href="../../?lang=en&amp;skill=gdpr-data-handling&amp;agent=antigravity">gdpr-data-handling</a> · <a data-catalog-skill="agency-multi-agent-systems-architect" href="../../?lang=en&amp;skill=agency-multi-agent-systems-architect&amp;agent=antigravity">agency-multi-agent-systems-architect</a> · <a data-catalog-skill="agent-memory-systems" href="../../?lang=en&amp;skill=agent-memory-systems&amp;agent=antigravity">agent-memory-systems</a> · <a data-catalog-skill="agent-observability" href="../../?lang=en&amp;skill=agent-observability&amp;agent=antigravity">agent-observability</a>.</p>
+        <blockquote><em>"Use <a data-catalog-skill="owasp-security" href="../../?lang=en&amp;skill=owasp-security&amp;agent=antigravity">owasp-security</a> and <a data-catalog-skill="gdpr-compliance" href="../../?lang=en&amp;skill=gdpr-compliance&amp;agent=antigravity">gdpr-compliance</a> to audit our AI memory pipeline against OWASP ASI06 and GDPR Article 17: enforce provenance-tagged XML framing, verify <code>tenant_id</code> isolation, and implement Ghost-Vector-safe erasure with Zero-Match Probes."</em></blockquote>
+      </div>
+    </article>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body>
+</html>

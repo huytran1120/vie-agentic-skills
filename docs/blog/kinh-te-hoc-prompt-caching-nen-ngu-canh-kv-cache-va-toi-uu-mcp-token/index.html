@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kinh tế học Prompt Caching, Nén KV-Cache &amp; Giảm 85% Token MCP — VAS</title>
+  <meta name="description" content="Cách bảo toàn KV-Cache hit rate >91% bằng quy tắc nén muộn theo khối, cắt 85% token công cụ MCP với defer_loading, so sánh giá Prompt Caching Claude/OpenAI/Gemini cuối 2026 và SGLang vs vLLM.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/kinh-te-hoc-prompt-caching-nen-ngu-canh-kv-cache-va-toi-uu-mcp-token/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Kinh tế học Prompt Caching, Nén KV-Cache &amp; Giảm 85% Token MCP">
+  <meta property="og:description" content="Cách bảo toàn KV-Cache hit rate >91% bằng quy tắc nén muộn theo khối, cắt 85% token công cụ MCP với defer_loading, so sánh giá Prompt Caching Claude/OpenAI/Gemini cuối 2026 và SGLang vs vLLM.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/kinh-te-hoc-prompt-caching-nen-ngu-canh-kv-cache-va-toi-uu-mcp-token/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/prompt-caching-kv-cache-mcp.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kinh tế học Prompt Caching, Nén KV-Cache &amp; Giảm 85% Token MCP">
+  <meta name="twitter:description" content="Quy tắc nén muộn theo khối bảo toàn KV-Cache, MCP defer_loading giảm 85% token, cảnh báo định dạng TOON và bảng giá Prompt Caching cuối 2026.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/prompt-caching-kv-cache-mcp.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Kinh tế học Prompt Caching, Nén KV-Cache & Giảm 85% Token MCP","description":"Cách bảo toàn KV-Cache hit rate >91% bằng quy tắc nén muộn theo khối, cắt 85% token công cụ MCP với defer_loading, so sánh giá Prompt Caching Claude/OpenAI/Gemini cuối 2026 và SGLang vs vLLM.","url":"https://vie-agentic-skills.vercel.app/blog/kinh-te-hoc-prompt-caching-nen-ngu-canh-kv-cache-va-toi-uu-mcp-token/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/kinh-te-hoc-prompt-caching-nen-ngu-canh-kv-cache-va-toi-uu-mcp-token/","inLanguage":["vi","en"],"datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/prompt-caching-kv-cache-mcp.jpg"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.783</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,783</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
+  data-page-titles='{"vi":"Kinh tế học Prompt Caching, Nén KV-Cache & Giảm 85% Token MCP — VAS","en":"Prompt Caching Economics, Cache-Aware Compaction & 85% MCP Token Savings — VAS"}'
+  data-page-descriptions='{"vi":"Cách bảo toàn KV-Cache hit rate >91% bằng quy tắc nén muộn theo khối, cắt 85% token công cụ MCP với defer_loading, so sánh giá Prompt Caching Claude/OpenAI/Gemini cuối 2026 và SGLang vs vLLM.","en":"Keep >91% KV-cache hit rates with block compaction, cut MCP tool bloat by 85% via deferred loading, avoid TOON tool-output cascades, compare late-2026 Prompt Caching economics, and evaluate SGLang vs vLLM."}'>
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Tối ưu Token · KV-Cache &amp; Giao thức MCP</span><span data-language="en" hidden>Token Optimization · KV-Cache &amp; MCP Protocol</span></p>
+    <h1><span data-language="vi">Kinh tế học Prompt Caching &amp; Nén Ngữ cảnh KV-Cache: Quy tắc "Nén muộn" và Giảm 85% Token MCP</span><span data-language="en" hidden>Prompt Caching Economics &amp; Cache-Aware Compaction: Stop Breaking KV-Cache and Cut MCP Tokens by 85%</span></h1>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-19">2026-12-19</time></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/prompt-caching-kv-cache-mcp.jpg" alt="Minh họa tiền tố bất biến khóa KV-Cache, cây phân nhánh RadixAttention và tiết kiệm token nhờ nén theo khối và tải trì hoãn MCP" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
+
+      <p class="guide-lead" data-language="vi">Một nghịch lý tài chính phổ biến ở trợ lý AI năm 2026: <strong>cắt tỉa lịch sử ở từng lượt giúp giảm nửa số token nhưng lại làm hóa đơn đắt hơn vì phá vỡ KV-Cache</strong>. Bài viết tổng hợp 6 quy tắc kỹ thuật ngữ cảnh cốt lõi, quy tắc <em>"Nén muộn, không nén liên tục"</em>, cách cắt <strong>85% token công cụ MCP</strong> bằng <code>defer_loading</code>, giới hạn thực tế của định dạng TOON, bảng so sánh kinh tế Prompt Caching cuối 2026 và hạ tầng tự triển khai SGLang / vLLM / LMCache.</p>
+      <p class="guide-lead" data-language="en" hidden>A counterintuitive production trap in 2026: <strong>trimming agent history on every turn can halve token counts yet multiply your bill by invalidating KV-cache prefixes</strong>. This deep dive covers six KV-cache context rules, <em>"Compact Late, Not Continuously"</em> block compaction, cutting MCP tool bloat by <strong>85%</strong> with <code>defer_loading</code>, why TOON breaks tool-call outputs, late-2026 Prompt Caching economics across Claude, OpenAI, and Gemini, and self-hosted SGLang vs. vLLM inference.</p>
+
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#sau-quy-tac-kv-cache"><span data-language="vi">1. Sáu quy tắc kỹ thuật ngữ cảnh bảo toàn KV-Cache</span><span data-language="en" hidden>1. Six Context Engineering Rules That Protect KV-Cache</span></a></li>
+          <li><a href="#quy-tac-nen-muon"><span data-language="vi">2. Nghịch lý nén ngữ cảnh: Quy tắc "Nén muộn, không nén liên tục"</span><span data-language="en" hidden>2. The Compaction Paradox: "Compact Late, Not Continuously"</span></a></li>
+          <li><a href="#toi-uu-mcp-va-toon"><span data-language="vi">3. Giảm 85% token MCP, khử trùng lặp 72% và cảnh báo định dạng TOON</span><span data-language="en" hidden>3. Cutting MCP Bloat by 85%, Byte-Exact Dedup &amp; TOON Limits</span></a></li>
+          <li><a href="#kinh-te-prompt-caching"><span data-language="vi">4. So sánh kinh tế Prompt Caching cuối 2026 (Claude, OpenAI, Gemini)</span><span data-language="en" hidden>4. Late-2026 Prompt Caching Economics (Claude vs. OpenAI vs. Gemini)</span></a></li>
+          <li><a href="#sglang-vllm-lmcache"><span data-language="vi">5. Hạ tầng tự triển khai: SGLang RadixAttention, vLLM APC, LMCache &amp; Mooncake</span><span data-language="en" hidden>5. Self-Hosted KV-Cache Engines: SGLang, vLLM APC, LMCache &amp; Mooncake</span></a></li>
+          <li><a href="#cai-dat-skill-toi-uu-token"><span data-language="vi">6. Bộ skill nén ngữ cảnh &amp; tối ưu MCP trên VAS</span><span data-language="en" hidden>6. Install Token-Compression &amp; MCP Skills from VAS</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="sau-quy-tac-kv-cache"><span data-language="vi">1. Sáu quy tắc kỹ thuật ngữ cảnh bảo toàn KV-Cache</span><span data-language="en" hidden>1. Six Context Engineering Rules That Protect KV-Cache</span></h2>
+      <div data-language="vi">
+        <p>Ở tỷ lệ đầu vào / đầu ra ~100:1 của vòng lặp tác tử, đọc token từ KV-cache chỉ tốn <strong>2,5%–10%</strong> giá gốc (rẻ hơn 10–40 lần). Muốn giữ tỷ lệ trúng cache trên 90%, mọi pipeline phải tuân thủ 6 nguyên tắc sau:</p>
+        <ul>
+          <li><strong>Tiền tố bất biến tuyệt đối (Stable Prefix):</strong> Tuyệt đối không chèn dấu thời gian chính xác tới từng giây hay UUID động vào đầu system prompt — chỉ một token lệch ở đầu sẽ vô hiệu hóa toàn bộ cache phía sau.</li>
+          <li><strong>Chỉ nối thêm &amp; tuần tự hóa xác định (Append-Only &amp; Deterministic JSON):</strong> Không sửa quan sát cũ giữa phiên và luôn sắp xếp cố định khóa JSON để chuỗi byte đầu vào không đổi âm thầm.</li>
+          <li><strong>Che logit thay vì thêm/xóa công cụ giữa phiên (Mask, Don't Remove):</strong> Thay đổi danh sách công cụ ở đầu prompt vừa phá cache vừa gây ảo giác lược đồ khi lịch sử vẫn nhắc công cụ cũ.</li>
+          <li><strong>Tách tải có thể khôi phục (Reversible Offloading):</strong> Lưu mã nguồn, trang web, log dài ra tệp trên đĩa và chỉ giữ đường dẫn trong ngữ cảnh trước khi buộc phải tóm tắt mất mát.</li>
+          <li><strong>Nhắc lại mục tiêu (Recitation):</strong> Sau ~50 lượt gọi công cụ, đọc/cập nhật tệp <code>task_plan.md</code> ở cuối ngữ cảnh để kéo mục tiêu về vùng chú ý gần nhất.</li>
+          <li><strong>Giữ dấu vết lỗi &amp; tránh đồng nhất cứng nhắc:</strong> Giữ thông báo lỗi cũ giúp mô hình tránh lặp lại ngõ cụt; bổ sung biến thiên có cấu trúc khi duyệt nhiều bản ghi giống nhau để tránh quán tính ảo giác.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <p>At a ~100:1 input-to-output ratio, cached input tokens cost just <strong>2.5%–10%</strong> of uncached reads (10×–40× cheaper). Holding cache hit rates above 90% requires six strict invariants:</p>
+        <ul>
+          <li><strong>Stable Prefix:</strong> Never inject second-level timestamps or dynamic UUIDs at the top of your system prompt—one changed token invalidates the entire downstream KV-cache.</li>
+          <li><strong>Append-Only &amp; Deterministic Serialization:</strong> Never mutate earlier turns mid-session, and sort JSON object keys deterministically so byte prefixes never drift silently.</li>
+          <li><strong>Mask, Don't Remove Tools:</strong> Adding or dropping tool definitions mid-session nukes the prefix cache and induces schema hallucinations; use logit masking or deferred loading instead.</li>
+          <li><strong>Reversible Offloading:</strong> Write large logs, files, or web fetches to disk and retain only paths/URLs before resorting to lossy summarization.</li>
+          <li><strong>Goal Recitation:</strong> After ~50 tool turns, append or refresh a concise <code>task_plan.md</code> at the end of context to pull the objective back into the high-attention recency zone.</li>
+          <li><strong>Keep Failures &amp; Break Repetitive Ruts:</strong> Retaining error traces prevents repeated dead ends, while light structural phrasing variety prevents few-shot inertia on repetitive loops.</li>
+        </ul>
+      </div>
+
+      <h2 id="quy-tac-nen-muon"><span data-language="vi">2. Nghịch lý nén ngữ cảnh: Quy tắc "Nén muộn, không nén liên tục"</span><span data-language="en" hidden>2. The Compaction Paradox: "Compact Late, Not Continuously"</span></h2>
+      <div data-language="vi">
+        <p>Nghiên cứu <em>The Complexity Trap</em> (JetBrains Research &amp; TUM, 08/2025) trên SWE-bench Verified chứng minh <strong>che quan sát đơn giản (Observation Masking)</strong> cắt hơn 50% chi phí so với tác tử thô và đạt độ chính xác ngang hoặc nhỉnh hơn tóm tắt bằng LLM (54,8% ở mức $0,61/tác vụ so với 53,8% và $0,64 trên Qwen3-Coder 480B).</p>
+        <p>Tuy nhiên, khi đưa cơ chế <strong>Prompt Caching</strong> vào mô phỏng vòng lặp 100 lượt (phân tích của Nadir, 11/2026), quy tắc <strong>"Nén muộn, không nén liên tục"</strong> bộc lộ sự chênh lệch chi phí gần 6 lần:</p>
+        <ul>
+          <li><strong>Bẫy cắt trượt từng lượt:</strong> Dù tổng token giảm một nửa (4,18M so với 11,98M), thay đổi đầu lịch sử ở mọi lượt phá vỡ KV-cache liên tục, ép trả phí ghi cache đắt gấp 25 lần phí đọc ($2,50 so với $0,10/MTok) và đẩy chi phí tăng vọt.</li>
+          <li><strong>Nén theo khối định kỳ (Block Compaction):</strong> Nén theo chu kỳ mỗi <strong>15 lượt</strong> (giữ nguyên 3–5 lượt cuối) bảo toàn tiền tố ổn định suốt 14 lượt giữa hai lần nén, giữ tỷ lệ trúng cache <strong>91,5%</strong>, giảm thêm <strong>25% chi phí</strong> ($1,54 so với $2,06 ở mốc 100 lượt) và kìm ngữ cảnh đỉnh ở 58,2K token.</li>
+          <li><strong>Ngưỡng hòa vốn truy hồi lại &amp; đóng băng nhớ xuyên phiên:</strong> Tỷ lệ gọi lại công cụ vừa che (<em>re-fetch rate</em>) phải giữ dưới <strong>13%</strong> (che thuần) hoặc <strong>24%</strong> (lai kèm tóm tắt nhỏ). Với ứng dụng nhiều phiên cách ngày, <strong>đóng băng khối bộ nhớ dài hạn (~4K token) nạp một lần ở đầu mỗi phiên</strong> giảm tới <strong>81,1% chi phí</strong> ($1,41 so với $7,47) mà vẫn giữ ngữ cảnh đỉnh ở 21,5K token.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <p>JetBrains Research &amp; TUM's <em>The Complexity Trap</em> (Aug 2025) showed on SWE-bench Verified that simple <strong>Observation Masking</strong> cuts raw agent spend by &gt;50% while matching or beating LLM summarization (54.8% at $0.61/task vs. 53.8% at $0.64 on Qwen3-Coder 480B).</p>
+        <p>Once <strong>Prompt Caching</strong> is priced into 100-turn agent loops (Nadir, Nov 2026), <strong>"Compact Late, Not Continuously"</strong> drives up to a 6× cost swing:</p>
+        <ul>
+          <li><strong>The per-turn sliding-window trap:</strong> Even though total input tokens drop by half (4.18M vs. 11.98M), mutating the history head every turn busts KV-cache immediately after the system prompt, forcing repeated 25× cache writes ($2.50 vs. $0.10/MTok).</li>
+          <li><strong>Periodic Block Compaction:</strong> Compacting every <strong>15 turns</strong> (keeping the final 3–5 turns verbatim) preserves an immutable prefix across 14 consecutive turns, sustaining a <strong>91.5% cache hit rate</strong>, cutting cost another <strong>25%</strong> ($1.54 vs. $2.06 at 100 turns), and capping peak context at 58.2K tokens.</li>
+          <li><strong>Re-fetch breakeven &amp; cross-session frozen blocks:</strong> Keep observation re-fetch rates below <strong>13%</strong> (pure masking) or <strong>24%</strong> (hybrid summary). Across multi-day sessions where caches expire, loading a <strong>frozen ~4K long-term memory block once at session start</strong> cuts spend by <strong>81.1%</strong> ($1.41 vs. $7.47) while keeping peak context at 21.5K tokens.</li>
+        </ul>
+      </div>
+
+      <h2 id="toi-uu-mcp-va-toon"><span data-language="vi">3. Giảm 85% token MCP, khử trùng lặp 72% và cảnh báo định dạng TOON</span><span data-language="en" hidden>3. Cutting MCP Bloat by 85%, Byte-Exact Dedup &amp; TOON Limits</span></h2>
+      <div data-language="vi">
+        <p>Chỉ cần gắn 5 máy chủ MCP phổ biến (GitHub 26K, Slack 21K, Sentry 3K, Grafana 3K, Splunk 2K) đã đốt <strong>55K token</strong> trước khi người dùng gõ câu đầu tiên; thêm Jira và công cụ nội bộ dễ vượt <strong>100K–134K token</strong>, đồng thời làm mô hình chọn nhầm hàm khi danh mục vượt 30–50 công cụ.</p>
+        <ul>
+          <li><strong>Tải trì hoãn MCP (<code>defer_loading: true</code>):</strong> Chỉ nạp sẵn 3–5 công cụ tần suất cao + một công cụ tìm kiếm (~500 token). Đánh giá nội bộ của Anthropic cho thấy cơ chế này giảm <strong>85% ngữ cảnh khởi đầu</strong> (từ ~77K xuống ~8,7K token), nâng độ chính xác MCP của Claude Opus 4 từ <strong>49% lên 74%</strong> (Opus 4.5 từ 79,5% lên 88,1%) mà không phá vỡ Prompt Caching.</li>
+          <li><strong>Gọi công cụ theo chương trình (Programmatic Tool Calling):</strong> Để mô hình viết đoạn mã điều phối trong sandbox thay vì đổ 20 kết quả trung gian vào prompt giúp giảm <strong>37% token trung bình</strong> (43.588 xuống 27.297) và nâng điểm chuẩn GIA từ 46,5% lên 51,2%. Kết hợp chuyển công cụ ít dùng (&lt;1 lần/phiên) sang CLI Bash, cắt bỏ văn quảng cáo trong mô tả và giới hạn <code>MAX_MCP_OUTPUT_TOKENS</code> ở mức ~4.000 token/lượt.</li>
+          <li><strong>Khử trùng lặp chính xác &amp; giới hạn của LLMLingua-2 / TOON:</strong> Khử trùng lặp từng đoạn chính xác ở mức byte (<em>byte-exact chunk deduplication</em>) loại bỏ tới <strong>71,98% dung lượng</strong> trên kho tài liệu doanh nghiệp mà sai lệch chất lượng &lt;5%. Ngược lại, nén đầu ra công cụ bằng LLMLingua-2 làm mất 8 điểm độ chính xác tác tử; còn định dạng <strong>TOON/TRON</strong> tuy giảm 42,6% token khi dùng làm <strong>đầu vào chỉ đọc dạng mảng phẳng</strong>, nhưng khi dùng cho <strong>đầu ra gọi công cụ</strong> lại gây sụt ≥4 điểm độ chính xác và lỗi phân tích cú pháp dây chuyền khiến tổng token <strong>tăng ngược +8–11% so với JSON</strong>.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <p>Connecting just five popular MCP servers (GitHub 26K, Slack 21K, Sentry 3K, Grafana 3K, Splunk 2K) burns <strong>55K tokens</strong> before the user types a single word—and adding Jira or internal servers easily reaches <strong>100K–134K tokens</strong> while degrading tool selection accuracy past 30–50 tools.</p>
+        <ul>
+          <li><strong>MCP Deferred Loading (<code>defer_loading: true</code>):</strong> Preload only 3–5 core tools plus a ~500-token search tool. Anthropic's internal benchmarks show an <strong>85% reduction</strong> in startup context (~77K → ~8.7K tokens) while boosting MCP accuracy on Claude Opus 4 from <strong>49% to 74%</strong> (Opus 4.5: 79.5% → 88.1%) without busting Prompt Caching.</li>
+          <li><strong>Programmatic Tool Calling (PTC) &amp; Schema Hygiene:</strong> Executing multi-step tool orchestration inside a sandbox cuts average token use by <strong>37%</strong> (43,588 → 27,297) and lifts GIA accuracy from 46.5% to 51.2%. Move tools used less than once per session to Bash CLI utilities, strip marketing copy from tool descriptions, and cap <code>MAX_MCP_OUTPUT_TOKENS</code> around 4,000 tokens.</li>
+          <li><strong>Byte-Exact Dedup vs. LLMLingua-2 &amp; TOON Traps:</strong> Byte-exact RAG chunk deduplication removes up to <strong>71.98%</strong> of redundant bytes on enterprise corpora with &lt;5% quality drift. Conversely, applying LLMLingua-2 to tool outputs drops agent accuracy by 8 points, and while <strong>TOON/TRON</strong> saves 42.6% tokens on <strong>read-only flat tabular inputs</strong>, using it for <strong>agent tool-call outputs</strong> drops accuracy ≥4 pts and triggers parsing cascades that <strong>increase net tokens by +8–11% over JSON</strong>.</li>
+        </ul>
+      </div>
+
+      <h2 id="kinh-te-prompt-caching"><span data-language="vi">4. So sánh kinh tế Prompt Caching cuối 2026 (Claude, OpenAI, Gemini)</span><span data-language="en" hidden>4. Late-2026 Prompt Caching Economics (Claude vs. OpenAI vs. Gemini)</span></h2>
+      <div class="guide-table-wrap" data-language="vi">
+        <table>
+          <thead><tr><th>Nhà cung cấp (Cuối 2026)</th><th>Giá gốc In / Out ($/MTok)</th><th>Phí ghi / Lưu trữ</th><th>Giá đọc cache</th><th>Ngưỡng &amp; Điểm hòa vốn</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Anthropic Claude</strong> (Sonnet 5.5 / Opus 5.5 / Fable 5.2)</td><td>$2/$10 · $4/$20 · $8/$40</td><td>1,25× (5 phút) / 2,0× (1 giờ)</td><td><strong>2,5%–5%</strong> (10% dòng khác)</td><td>≥512 token; hòa vốn từ lượt 2 (5p) / lượt 3 (1h); cộng dồn trực tiếp với Batch API giảm 50%</td></tr>
+            <tr><td><strong>OpenAI</strong> (GPT-6.2 Sol / 6.3 Astra / 5.5)</td><td>$2/$10 · $8/$40 · $5/$30</td><td>Miễn phí (≤5.5); 1,25× (30p) / 2,5× (12h) ở 6.x</td><td><strong>5%–10%</strong></td><td>≥1.024 token; tự động khớp tiền tố; chú ý vách đá &gt;272K token (2× in, 1,5× out)</td></tr>
+            <tr><td><strong>Google Gemini</strong> (G4 Hydrogen / 3.1 Pro / 3.8 Flash)</td><td>$1,5/$7,5 · $2/$12 · $0,75/$3,75</td><td>G4 Implicit miễn phí ghi đến 12/01/2027 (sau đó 1,25×); Explicit tính phí/giờ</td><td><strong>5%</strong> (G4) / <strong>10%</strong> (G3/2.5)</td><td>≥2.048–4.096 token; Explicit 3.1 Pro cần 2,50–3,61 lượt đọc/giờ để hòa vốn lưu trữ</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="guide-table-wrap" data-language="en" hidden>
+        <table>
+          <thead><tr><th>Provider (Late 2026)</th><th>Base In / Out ($/MTok)</th><th>Write / Storage Fee</th><th>Cache Read</th><th>Thresholds &amp; Breakeven</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Anthropic Claude</strong> (Sonnet 5.5 / Opus 5.5 / Fable 5.2)</td><td>$2/$10 · $4/$20 · $8/$40</td><td>1.25× (5m) / 2.0× (1h)</td><td><strong>2.5%–5%</strong> (10% other tiers)</td><td>≥512 tokens; breaks even on turn 2 (5m) / turn 3 (1h); stacks with 50% off Batch API</td></tr>
+            <tr><td><strong>OpenAI</strong> (GPT-6.2 Sol / 6.3 Astra / 5.5)</td><td>$2/$10 · $8/$40 · $5/$30</td><td>Free (≤5.5); 1.25× (30m) / 2.5× (12h) on 6.x</td><td><strong>5%–10%</strong></td><td>≥1,024 tokens; automatic prefix matching; note the &gt;272K cliff (2× in, 1.5× out)</td></tr>
+            <tr><td><strong>Google Gemini</strong> (G4 Hydrogen / 3.1 Pro / 3.8 Flash)</td><td>$1.5/$7.5 · $2/$12 · $0.75/$3.75</td><td>G4 Implicit free writes until Jan 2027 (1.25× after); Explicit hourly storage</td><td><strong>5%</strong> (G4) / <strong>10%</strong> (G3/2.5)</td><td>≥2,048–4,096 tokens; Explicit 3.1 Pro needs 2.50–3.61 reads/hour to break even</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="sglang-vllm-lmcache"><span data-language="vi">5. Hạ tầng tự triển khai: SGLang RadixAttention, vLLM APC, LMCache &amp; Mooncake</span><span data-language="en" hidden>5. Self-Hosted KV-Cache Engines: SGLang, vLLM APC, LMCache &amp; Mooncake</span></h2>
+      <div data-language="vi">
+        <ul>
+          <li><strong>SGLang RadixAttention vs vLLM APC:</strong> SGLang tổ chức KV-cache thành cây cơ số (Radix Tree) giải phóng nút lá trước nên giữ nút gốc chứa system prompt miễn nhiễm trước áp lực VRAM. Trên tác tử ReAct 12 lượt, SGLang đạt TTFT lượt 12 chỉ <strong>42 ms</strong> (hit rate <strong>94,8%</strong>) so với <strong>276 ms</strong> của vLLM APC (hit rate 71,4%); trên tải RAG 64 luồng, p99 TTFT đạt 162 ms so với 540 ms. Ngược lại, vLLM mạnh về độ phủ &gt;200 họ mô hình và đa phần cứng.</li>
+          <li><strong>Phân tầng KV 4 cấp (G1 HBM → G2 DRAM → G3 NVMe → G4 Object Store):</strong> Dưới tải 32 người dùng × ngữ cảnh 100K token, <strong>LMCache</strong> giảm TTFT trung bình <strong>3,0 lần</strong> (34,59 giây so với 102,17 giây chỉ dùng HBM), tăng 2,3× thông lượng và sống sót qua khởi động lại (lưu ý bắt buộc cố định <code>PYTHONHASHSEED=0</code> trên mọi tiến trình). Ở quy mô cụm đa nút, <strong>Mooncake</strong> tách rời nút Prefill–Decode qua RDMA RoCE (87–190 GB/s) giúp tăng 75% năng lực xử lý với &gt;95% tái sử dụng tiền tố.</li>
+        </ul>
+        <p>Đọc tiếp trong chuỗi bài: <a href="../quan-ly-bo-nho-va-toi-uu-token-cho-tro-ly-ai-context-engineering/" data-guide-link data-clean-guide-link>Bài trụ cột Quản lý Bộ nhớ &amp; Token AI 2026</a> · <a href="../kien-truc-bo-nho-da-tang-coala-va-so-sanh-mem0-zep-letta-pgvector/" data-guide-link data-clean-guide-link>Kiến trúc Bộ nhớ CoALA 5 tầng</a> · <a href="../bao-mat-bo-nho-ai-agent-owasp-asi06-ghost-vectors-gdpr-va-da-tac-tu/" data-guide-link data-clean-guide-link>Bảo mật Bộ nhớ OWASP ASI06 &amp; Ghost Vectors</a>.</p>
+      </div>
+      <div data-language="en" hidden>
+        <ul>
+          <li><strong>SGLang RadixAttention vs. vLLM APC:</strong> SGLang stores KV-cache in a Radix Tree with strict leaf-first eviction, shielding shared system prompts and tool schemas under VRAM pressure. On 12-turn ReAct loops, SGLang held turn-12 TTFT at <strong>42 ms</strong> (<strong>94.8%</strong> hit rate) vs. <strong>276 ms</strong> on vLLM APC (71.4%), and 162 ms vs. 540 ms p99 TTFT under 64-way RAG concurrency. vLLM remains unmatched in model breadth (&gt;200 families) and hardware backends.</li>
+          <li><strong>4-Tier KV-Cache Hierarchy (HBM → DRAM → NVMe → Object Store):</strong> Under 32 concurrent 100K-token agent traces, <strong>LMCache</strong> cuts mean TTFT <strong>3.0×</strong> (34.59s vs. 102.17s HBM-only), serves 2.3× more requests, and survives server restarts (always pin <code>PYTHONHASHSEED=0</code> across workers). At multi-node scale, <strong>Mooncake</strong> disaggregates Prefill–Decode over RDMA RoCE (87–190 GB/s), lifting serving capacity 75% with &gt;95% prefix reuse.</li>
+        </ul>
+        <p>Continue the series: <a href="../quan-ly-bo-nho-va-toi-uu-token-cho-tro-ly-ai-context-engineering/" data-guide-link data-clean-guide-link>2026 AI Memory &amp; Token Optimization Pillar</a> · <a href="../kien-truc-bo-nho-da-tang-coala-va-so-sanh-mem0-zep-letta-pgvector/" data-guide-link data-clean-guide-link>CoALA 5-Layer Memory Architecture</a> · <a href="../bao-mat-bo-nho-ai-agent-owasp-asi06-ghost-vectors-gdpr-va-da-tac-tu/" data-guide-link data-clean-guide-link>OWASP ASI06 &amp; GDPR Ghost Vectors Security</a>.</p>
+      </div>
+
+      <h2 id="cai-dat-skill-toi-uu-token"><span data-language="vi">6. Bộ skill nén ngữ cảnh &amp; tối ưu MCP trên VAS</span><span data-language="en" hidden>6. Install Token-Compression &amp; MCP Skills from VAS</span></h2>
+      <pre><code class="language-bash">./vas install context-compression recursive-context-pruning-token-budgeting \
+  agency-mcp-builder context-engineering agent-observability \
+  --target antigravity --mode link --dest "/path/to/project/.agents/skills"</code></pre>
+      <div data-language="vi">
+        <p>Skill khuyên dùng: <a data-catalog-skill="context-compression" href="../../?lang=vi&amp;skill=context-compression&amp;agent=antigravity">context-compression</a> · <a data-catalog-skill="recursive-context-pruning-token-budgeting" href="../../?lang=vi&amp;skill=recursive-context-pruning-token-budgeting&amp;agent=antigravity">recursive-context-pruning-token-budgeting</a> · <a data-catalog-skill="agency-mcp-builder" href="../../?lang=vi&amp;skill=agency-mcp-builder&amp;agent=antigravity">agency-mcp-builder</a> · <a data-catalog-skill="context-engineering" href="../../?lang=vi&amp;skill=context-engineering&amp;agent=antigravity">context-engineering</a> · <a data-catalog-skill="agent-observability" href="../../?lang=vi&amp;skill=agent-observability&amp;agent=antigravity">agent-observability</a>.</p>
+        <blockquote><em>"Dùng <a data-catalog-skill="context-compression" href="../../?lang=vi&amp;skill=context-compression&amp;agent=antigravity">context-compression</a> và <a data-catalog-skill="agency-mcp-builder" href="../../?lang=vi&amp;skill=agency-mcp-builder&amp;agent=antigravity">agency-mcp-builder</a> tái cấu trúc máy chủ MCP và vòng lặp agent của dự án này: bật <code>defer_loading</code> cho công cụ ít dùng, chuyển nén lịch sử sang Block Compaction 15 lượt và đặt cảnh báo nếu KV-cache hit rate tụt dưới 85%."</em></blockquote>
+      </div>
+      <div data-language="en" hidden>
+        <p>Recommended VAS skills: <a data-catalog-skill="context-compression" href="../../?lang=en&amp;skill=context-compression&amp;agent=antigravity">context-compression</a> · <a data-catalog-skill="recursive-context-pruning-token-budgeting" href="../../?lang=en&amp;skill=recursive-context-pruning-token-budgeting&amp;agent=antigravity">recursive-context-pruning-token-budgeting</a> · <a data-catalog-skill="agency-mcp-builder" href="../../?lang=en&amp;skill=agency-mcp-builder&amp;agent=antigravity">agency-mcp-builder</a> · <a data-catalog-skill="context-engineering" href="../../?lang=en&amp;skill=context-engineering&amp;agent=antigravity">context-engineering</a> · <a data-catalog-skill="agent-observability" href="../../?lang=en&amp;skill=agent-observability&amp;agent=antigravity">agent-observability</a>.</p>
+        <blockquote><em>"Use <a data-catalog-skill="context-compression" href="../../?lang=en&amp;skill=context-compression&amp;agent=antigravity">context-compression</a> and <a data-catalog-skill="agency-mcp-builder" href="../../?lang=en&amp;skill=agency-mcp-builder&amp;agent=antigravity">agency-mcp-builder</a> to refactor our MCP servers and agent loop: enable deferred loading for low-frequency tools, switch history pruning to 15-turn Block Compaction, and alert whenever KV-cache hit rate drops below 85%."</em></blockquote>
+      </div>
+    </article>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body>
+</html>

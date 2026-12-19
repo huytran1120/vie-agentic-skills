@@ -812,8 +812,8 @@ class PagesBuildTests(unittest.TestCase):
         # Verify every generated /blog/, /hub/, /en/blog/, /en/hub/ page is pure single-language HTML with native VI <-> EN link
         vi_pages = sorted((output / "blog").rglob("index.html")) + sorted((output / "hub").rglob("index.html"))
         en_pages = sorted((output / "en").rglob("index.html"))
-        self.assertGreaterEqual(len(vi_pages), 82)
-        self.assertGreaterEqual(len(en_pages), 82)
+        self.assertGreaterEqual(len(vi_pages), 86)
+        self.assertGreaterEqual(len(en_pages), 86)
         for vi_page in vi_pages:
             raw = vi_page.read_text(encoding="utf-8")
             self.assertIn('data-single-lang="vi"', raw, f"Missing single-lang VI marker in {vi_page}")
@@ -882,7 +882,7 @@ class PagesBuildTests(unittest.TestCase):
             "media": "http://search.yahoo.com/mrss/",
         }
         expected_articles = len(list((output / "blog").glob("*/index.html")))
-        self.assertEqual(expected_articles, 82)
+        self.assertEqual(expected_articles, 86)
         for feed_rel, expected_self, link_prefix in (
             ("feed.xml", "https://vie-agentic-skills.vercel.app/feed.xml", "https://vie-agentic-skills.vercel.app/blog/"),
             ("en/feed.xml", "https://vie-agentic-skills.vercel.app/en/feed.xml", "https://vie-agentic-skills.vercel.app/en/blog/"),
