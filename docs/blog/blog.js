@@ -26,7 +26,16 @@
   const defaultLang = singleLang || (main.dataset.defaultLang === 'en' ? 'en' : null);
   let language = singleLang || params.get('lang') || defaultLang || context?.language || saved;
   language = language === 'en' ? 'en' : 'vi';
-  const agent = [params.get('agent'), context?.agent].find(value => agents.includes(value));
+  const picker = document.getElementById('remix-agent');
+  let agent = [params.get('agent'), context?.agent].find(value => agents.includes(value));
+  if (picker) {
+    agent = agent || 'antigravity';
+    picker.value = agent;
+    picker.addEventListener('change', () => {
+      agent = picker.value;
+      applyLanguage();
+    });
+  }
   document.querySelectorAll('a[data-feedback]').forEach(link => {
     const url = new URL(link.href);
     url.searchParams.set('body', [
@@ -55,6 +64,11 @@
     }
   }
   function applyLanguage() {
+    if (isNavToggle && agent && document.querySelector('[data-remix]')) {
+      const alt = new URL(toggle.href);
+      alt.searchParams.set('agent', agent);
+      toggle.href = alt.href;
+    }
     document.documentElement.lang = language;
     document.querySelectorAll('[data-language]').forEach(node => { node.hidden = node.dataset.language !== language; });
     const titles = JSON.parse(main.dataset.pageTitles);

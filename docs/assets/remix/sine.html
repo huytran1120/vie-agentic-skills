@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>y = sin(θ) · VAS Remix</title>
+<style>
+body { margin: 0; background: #101d31; color: white }
+canvas { width: 100%; display: block }
+label { display: flex; align-items: center; gap: 12px; padding: 0 6%; font: 16px monospace }
+input { flex: 1; min-width: 0; accent-color: #62ebda; height: 30px }
+</style>
+</head>
+<body>
+<canvas width="1440" height="810" aria-label="y = sin(θ)"></canvas>
+<label>θ <input type="range" min="0" max="360" value="305"><output></output></label>
+<script>
+const g = document.querySelector('canvas').getContext('2d');
+const range = document.querySelector('input');
+const mint = '#61ecd5', gold = '#ffbf65', gray = '#a7b9ce', grid = '#273952';
+g.scale(1.5, 1.5);
+function line(points, color, width = 2) {
+  g.beginPath();
+  for (const [x,y] of points) g.lineTo(x,y);
+  g.strokeStyle = color;
+  g.lineWidth = width;
+  g.stroke();
+}
+function draw() {
+  const degrees = Number(range.value);
+  const radians = degrees * Math.PI / 180;
+  const y = 270 - 114 * Math.sin(radians);
+  const x = 175 + 114 * Math.cos(radians);
+  g.clearRect(0,0,960,540);
+  for (let i=0; i<960; i+=24) for (let j=6; j<540; j+=24) {
+    g.fillStyle = grid;
+    g.fillRect(i,j,2,2);
+  }
+  for (let i=0; i<=4; i++) line([[370+130*i,136],[370+130*i,406]],grid);
+  for (const level of [156,384]) line([[370,level],[890,level]],grid);
+  line([[37,270],[917,270]],gray);
+  line([[175,140],[175,400]],grid);
+  line([[370,136],[370,406]],gray);
+  g.beginPath();
+  g.arc(175,270,114,0,Math.PI*2);
+  g.strokeStyle = mint;
+  g.lineWidth = 4;
+  g.stroke();
+  line([[175,270],[x,y]],'white',4);
+  const trace = Array.from({length:361},(_,i)=>[370+i*520/360,270-114*Math.sin(i*Math.PI/180)]);
+  line(trace,'#38556b',4);
+  line(trace.slice(0,degrees+1),mint,6);
+  g.setLineDash([7,7]);
+  line([[x,y],trace[degrees]],gold,3);
+  g.setLineDash([]);
+  for (const px of [x,trace[degrees][0]]) {
+    g.fillStyle = gold;
+    g.beginPath();
+    g.arc(px,y,10,0,Math.PI*2);
+    g.fill();
+  }
+  g.textAlign = 'center';
+  g.fillStyle = gray;
+  g.font = '28px Georgia';
+  ['0','π/2','π','3π/2','2π'].forEach((s,i)=>g.fillText(s,370+i*130,446));
+  g.fillStyle = 'white';
+  g.font = 'italic 55px Georgia';
+  g.fillText('y = sin(θ)',480,92);
+  g.fillStyle = gold;
+  g.font = '26px monospace';
+  g.fillText('θ = '+degrees+'°',175,446);
+  document.querySelector('output').value = degrees+'°';
+}
+range.addEventListener('input',draw);
+draw();
+</script>
+</body>
+</html>

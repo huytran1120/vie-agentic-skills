@@ -278,6 +278,10 @@
   const api = { normalize, matchesGroup, filterSkills, installCommand, installationPlan, skillUrl, sourceUrl, groups, agents, targetFolders, globalFolders, readCatalogState, catalogParams, matchesSource, renderMarkdown, agentInstallPrompt, installManifestUrl, validateInstallManifest, primaryWebsiteUrl };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (typeof document === 'undefined') return;
+  if (document.querySelector('#remix-studio[data-remix]')) {
+    globalThis.VASCatalog = api;
+    return;
+  }
 
   const skillBase = document.documentElement?.dataset.skillBase || '..';
   const state = { skills: [], query: '', group: 'all', category: 'all', sort: 'recommended', sources: [], target: 'antigravity', view: 'list', page: 1, selected: null, loaded: false, scope: 'project', projectPath: '', mode: 'link', language: 'vi' };
@@ -862,6 +866,9 @@
   });
   function syncDiscoveryLinks() {
     const context = `lang=${state.language}&agent=${state.target}`;
+    document.querySelectorAll('[data-remix-link]').forEach(link => {
+      link.href = (state.language === 'en' ? './en/remix/' : './remix/') + '?' + context;
+    });
     document.querySelectorAll('[data-pack-link]').forEach(link => {
       link.href = (state.language === 'en' ? './en/packs/' : './packs/') + '?' + context;
       link.textContent = state.language === 'en' ? 'Starter packs' : 'Bộ skill theo vai trò';

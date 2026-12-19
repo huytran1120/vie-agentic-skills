@@ -20,6 +20,7 @@ if str(Path(__file__).resolve().parent) not in sys.path:
 
 from site_builder.skill_directory import directory_html, extend_directory
 from site_builder.packs import generate_packs
+from site_builder.remix import generate_remix
 from site_builder.catalog_data import publish_catalog_data
 from site_builder.assets import publish_skills, publish_registry
 from site_builder.config import (
@@ -162,7 +163,7 @@ def enforce_size_budget(output, budget, report=False):
 def _seo_page_shell(*, depth, route, title_vi, title_en, desc_vi, desc_en, og_path,
                     json_ld_list, body_html, total, versions, analytics,
                     lang="vi", hreflang_pair=None, alt_lang_href=None, alt_lang_nofollow=False,
-                    extra_scripts=()):
+                    extra_scripts=(), extra_styles=(), og_size=(1280, 640)):
     prefix = "../" * depth
     canonical = PRIMARY_ORIGIN + route
     og_url = PRIMARY_ORIGIN + og_path
@@ -197,6 +198,9 @@ def _seo_page_shell(*, depth, route, title_vi, title_en, desc_vi, desc_en, og_pa
         for src in extra_scripts
         if src in versions
     )
+    extra_style_tags = "".join(
+        f'\n<link rel="stylesheet" href="{prefix}{src}?v={versions[src]}">' for src in extra_styles
+    )
     html = f'''<!doctype html>
 <html lang="{lang}" data-theme="light">
 <head>
@@ -208,12 +212,12 @@ def _seo_page_shell(*, depth, route, title_vi, title_en, desc_vi, desc_en, og_pa
 {_rss_links_html(lang)}
 <link rel="icon" href="{prefix}assets/brand/vas-icon.png">
 <link rel="stylesheet" href="{prefix}catalog.css?v={versions["catalog.css"]}">
-<link rel="stylesheet" href="{prefix}blog/blog.css?v={versions["blog/blog.css"]}">
+<link rel="stylesheet" href="{prefix}blog/blog.css?v={versions["blog/blog.css"]}">{extra_style_tags}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Vie Agentic Skill">
 <meta property="og:title" content="{escape(active_title.replace(" — VAS", ""), quote=True)}">
 <meta property="og:description" content="{escape(active_desc, quote=True)}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{og_url}"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
+<meta property="og:image" content="{og_url}"><meta property="og:image:width" content="{og_size[0]}"><meta property="og:image:height" content="{og_size[1]}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{escape(active_title.replace(" — VAS", ""), quote=True)}">
 <meta name="twitter:description" content="{escape(active_desc, quote=True)}">
@@ -921,6 +925,12 @@ def generate_seo_pages(root, output, manifests, analytics):
         llms_lines.append(f"- [{info['title_en']}]({PRIMARY_ORIGIN}en/blog/{slug}/)")
     pack_routes = generate_packs(output, by_id, total, versions, analytics, _seo_page_shell)
     tool_routes.extend(pack_routes)
+    remix_routes = generate_remix(output, by_id, total, versions, analytics, _seo_page_shell)
+    tool_routes.extend(remix_routes)
+    if remix_routes:
+        llms_lines.extend(["", "## Remix", *(
+            f"- [{route}]({PRIMARY_ORIGIN}{route})" for route in remix_routes if route.startswith("en/")
+        )])
     llms_lines.extend(["", "## Starter packs", *(
         f"- [{route}]({PRIMARY_ORIGIN}{route})" for route in pack_routes if route.startswith("en/")
     )])
@@ -961,6 +971,9 @@ def build(root=ROOT, revision=None, report=False):
     if (root / "docs/packs.json").is_file():
         html = html.replace('<nav class="guide-highlights" aria-label="VAS">',
                             '<nav class="guide-highlights" aria-label="VAS"><a class="text-link" href="./packs/" data-pack-link>Starter packs</a>')
+    if (root / "docs/remix.js").is_file():
+        html = html.replace('<nav class="guide-highlights" aria-label="VAS">',
+                            '<nav class="guide-highlights" aria-label="VAS"><a class="text-link" href="./remix/" data-remix-link>VAS Remix ↗</a>')
     documents = ("README.md", "README_EN.md", "CATALOG.md", "LICENSE")
     for name in documents:
         html = html.replace(f'href="../{name}"', f'href="./{name}"')

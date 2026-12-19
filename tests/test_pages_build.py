@@ -772,6 +772,31 @@ class PagesBuildTests(unittest.TestCase):
         locs = [entry.findtext("sm:loc", namespaces=ns) for entry in url_entries]
         lastmods = {loc: entry.findtext("sm:lastmod", namespaces=ns) for loc, entry in zip(locs, url_entries)}
         self.assertEqual(len(locs), len(set(locs)), "Duplicate URLs in built sitemap.xml")
+        self.assertIn('href="./remix/" data-remix-link', (output / "index.html").read_text())
+        for lang, prefix in (("vi", ""), ("en", "en/")):
+            gallery = (output / prefix / "remix/index.html").read_text()
+            self.assertIn(PAGES.PRIMARY_ORIGIN + prefix + "remix/", locs)
+            for slug, skills in {
+                "manim": ["manim-composer", "manimce-best-practices", "manim"],
+                "frontend": ["html-wireframe", "frontend-design", "web-design-guidelines"],
+                "video-creator": ["watch", "ffmpeg-skill", "editonny"],
+            }.items():
+                self.assertIn(f'href="./{slug}/"', gallery)
+                path = f"{prefix}remix/{slug}/"
+                detail = (output / path / "index.html").read_text()
+                url = PAGES.PRIMARY_ORIGIN + path
+                self.assertIn(url, locs)
+                self.assertIn(f'rel="canonical" href="{url}"', detail)
+                self.assertIn(f'data-single-lang="{lang}"', detail)
+                self.assertIn('hreflang="en"', detail)
+                self.assertIn('hreflang="vi"', detail)
+                self.assertEqual(detail.count('id="vas-web-analytics"'), 1)
+                self.assertEqual(re.findall(r'data-catalog-skill="([^"]+)"', detail), skills)
+                self.assertIn("remix.js?v=", detail)
+                self.assertIn("remix.css?v=", detail)
+                self.assertIn("./vas install " + " ".join(skills), detail)
+                for src in re.findall(r'(?:src|href|poster)="([^"]*assets/remix/[^"]+)"', detail):
+                    self.assertTrue((output / path / urlparse(src).path).is_file(), src)
         for loc, lastmod in lastmods.items():
             if not re.fullmatch(r"/(?:en/)?blog/[^/]+/", urlparse(loc).path):
                 self.assertIsNone(lastmod, f"Unexpected modification date for generated route {loc}")
