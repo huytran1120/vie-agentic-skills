@@ -139,6 +139,7 @@ SLUGS = (
     "16-ai-agent-song-song-xay-dung-trinh-bien-dich-c-bang-rust",
     "chuyen-doi-api-loi-tu-python-sang-rust-voi-ai-agent-shadowing",
     "tai-thiet-ke-quan-ly-ma-nguon-source-control-thoi-ai-agent",
+    "anthropic-ra-mat-ngon-ngu-lap-trinh-rattle-rust-co-chet-khong",
 )
 LINKED_SKILLS = {
     "ai-agents-architect",
