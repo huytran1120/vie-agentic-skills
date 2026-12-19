@@ -157,6 +157,16 @@ Doctor chỉ đọc dữ liệu cục bộ. Lệnh nhận diện công nghệ qu
 
 </details>
 
+### VAS Arena
+
+[So sánh ba agent trên 10 đề Remix](https://vie-agentic-skills.vercel.app/arena/) · [English](https://vie-agentic-skills.vercel.app/en/arena/)
+
+1. Chọn một đề, ví dụ [Dashboard](https://vie-agentic-skills.vercel.app/arena/dashboard/). Mở ba bản sao sạch của VAS ở cùng commit. Trong từng bản, dùng lệnh cài tương ứng với Claude Code, Codex hoặc Antigravity.
+2. Mở phiên mới với từng agent và dán cùng prompt. Dùng chung dữ liệu đầu vào, thời gian và số lần thử. Bạn tự chạy agent trong môi trường của mình.
+3. Xem ảnh, video hoặc mã dạng văn bản, ghi model và bằng chứng rồi chấm bốn tiêu chí. Mỗi mục đạt được một điểm. Bảng tổng chỉ tính các đề đã lưu và chấm đủ cả ba agent trong cùng ngôn ngữ.
+
+Phiếu lưu trong trình duyệt. JSON xuất ra chứa ghi chú, model và điểm, không chứa tệp sản phẩm. Kiểm tra ghi chú trước khi chia sẻ. Chạy `python3 scripts/check_arena.py` để kiểm tra lại 30 lượt cài CLI trong thư mục tạm. Kết quả cài đặt không đánh giá chất lượng đầu ra của agent.
+
 ### VAS Remix
 
 [Thử 10 mẫu tiếng Việt](https://vie-agentic-skills.vercel.app/remix/) hoặc [xem bản tiếng Anh](https://vie-agentic-skills.vercel.app/en/remix/). Mỗi mẫu có demo, tệp tải về và ba skill. Chọn agent, chỉnh prompt rồi bấm **Remix mẫu này** để chép hướng dẫn cài đặt kèm yêu cầu vào một lần dán. Agent của bạn thực hiện công việc. Bạn cũng có thể chép từng phần hoặc cài bằng CLI.

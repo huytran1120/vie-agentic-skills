@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Arena browser regression</title></head>
+<body>
+<pre id="layout-result">Running</pre>
+<script>
+(async () => {
+  const errors = [], measurements = [];
+  const check = (ok, message) => { if (!ok) errors.push(message); };
+  const preserved = new Map(['vas-guide-context','vas-language','vas-theme'].map(k => [k,localStorage.getItem(k)]));
+  const context = sessionStorage.getItem('vas-guide-context');
+  let frame;
+  async function load(route, language, measure=true) {
+    frame?.remove();
+    frame = document.createElement('iframe');
+    frame.height = '900';
+    frame.src = '../_site/' + (language === 'en' ? 'en/' : '') + 'arena/' + route + '?agent=codex';
+    document.body.append(frame);
+    const ready = route ? '#arena-verdict' : '#board-status';
+    for (let i = 0; i < 200 && (frame.contentDocument?.readyState !== 'complete' || !frame.contentDocument?.querySelector(ready)?.textContent); ++i) {
+      await new Promise(resolve => setTimeout(resolve, 20));
+    }
+    const doc = frame.contentDocument;
+    const root = doc.documentElement;
+    check(root.lang === language && doc.querySelector(ready)?.textContent, route + ' initial state');
+    check(doc.querySelector('#blog-language').href.includes('agent=codex'), route + ' agent');
+    if (measure) for (const width of [320,390,768,1024,1440]) {
+      frame.width = String(width);
+      measurements.push({ language, width, route });
+      check(root.scrollWidth <= root.clientWidth + 1, route + ' overflow ' + width);
+    }
+    return doc;
+  }
+  try {
+    for (const language of ['vi','en']) {
+      const gallery = await load('',language);
+      const tasks = [...gallery.querySelectorAll('[data-task]')].map(e => e.dataset);
+      check(tasks.length === 10,'Gallery size');
+      for (const {task,version} of tasks) {
+        const key = 'vas-arena-v1:' + version;
+        preserved.set(key,localStorage.getItem(key));
+        localStorage.removeItem(key);
+        const doc = await load(task+'/',language);
+        const win = frame.contentWindow;
+        check(doc.querySelector('[data-arena]').dataset.version === version, task+' version');
+        doc.querySelector('[aria-controls=arena-prompt]').click();
+        check(!doc.querySelector('#arena-prompt').hidden, task+' show prompt');
+        const boxes = [...doc.querySelectorAll('.arena-agent')];
+        check(boxes.length === 3,task+' agents');
+        boxes.forEach((box,i) => {
+          box.querySelector('[data-model]').value = 'test';
+          box.querySelector('[data-proof]').value = 'fixture';
+          for (const select of box.querySelectorAll('select')) select.value = i===2 ? '0' : '1';
+          box.querySelector('[data-proof]').dispatchEvent(new win.Event('input',{bubbles:true}));
+          check(doc.querySelectorAll('.arena-top').length === (i===2 ? 2 : 0), task+' completeness');
+        });
+        check(boxes[2].querySelector('.arena-score').textContent === '0/4', task+' zero');
+        doc.querySelector('#arena-save').click();
+        check(JSON.parse(localStorage.getItem(key)).version === version,task+' save');
+      }
+      const board = await load('',language,false);
+      check(board.querySelector('[data-total=claude]').textContent === '40 / 40','Saved total');
+      check(board.querySelector('[data-total=antigravity]').textContent === '0 / 40','Zero total');
+    }
+  } catch (e) {
+    errors.push(String(e.stack || e));
+  } finally {
+    frame?.remove();
+    for (const [k,v] of preserved) {
+      if (v===null) localStorage.removeItem(k);
+      else localStorage.setItem(k,v);
+    }
+    if (context===null) sessionStorage.removeItem('vas-guide-context');
+    else sessionStorage.setItem('vas-guide-context',context);
+  }
+  document.querySelector('#layout-result').textContent = JSON.stringify({errors,measurements});
+  document.documentElement.dataset.layoutComplete = 'true';
+})();
+</script>
+</body>
+</html>

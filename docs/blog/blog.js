@@ -64,7 +64,7 @@
     }
   }
   function applyLanguage() {
-    if (isNavToggle && agent && document.querySelector('[data-remix]')) {
+    if (isNavToggle && agent && document.querySelector('[data-remix], [data-arena]')) {
       const alt = new URL(toggle.href);
       alt.searchParams.set('agent', agent);
       toggle.href = alt.href;

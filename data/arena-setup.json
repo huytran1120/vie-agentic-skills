@@ -1,0 +1,305 @@
+{
+  "mode": "link",
+  "checks": [
+    {
+      "workflow": "manim",
+      "target": "claude",
+      "folder": ".claude/skills",
+      "linked": [
+        "manim-composer",
+        "manimce-best-practices",
+        "manim"
+      ]
+    },
+    {
+      "workflow": "manim",
+      "target": "codex",
+      "folder": ".codex/skills",
+      "linked": [
+        "manim-composer",
+        "manimce-best-practices",
+        "manim"
+      ]
+    },
+    {
+      "workflow": "manim",
+      "target": "antigravity",
+      "folder": ".agents/skills",
+      "linked": [
+        "manim-composer",
+        "manimce-best-practices",
+        "manim"
+      ]
+    },
+    {
+      "workflow": "frontend",
+      "target": "claude",
+      "folder": ".claude/skills",
+      "linked": [
+        "html-wireframe",
+        "frontend-design",
+        "web-design-guidelines"
+      ]
+    },
+    {
+      "workflow": "frontend",
+      "target": "codex",
+      "folder": ".codex/skills",
+      "linked": [
+        "html-wireframe",
+        "frontend-design",
+        "web-design-guidelines"
+      ]
+    },
+    {
+      "workflow": "frontend",
+      "target": "antigravity",
+      "folder": ".agents/skills",
+      "linked": [
+        "html-wireframe",
+        "frontend-design",
+        "web-design-guidelines"
+      ]
+    },
+    {
+      "workflow": "video-creator",
+      "target": "claude",
+      "folder": ".claude/skills",
+      "linked": [
+        "watch",
+        "ffmpeg-skill",
+        "editonny"
+      ]
+    },
+    {
+      "workflow": "video-creator",
+      "target": "codex",
+      "folder": ".codex/skills",
+      "linked": [
+        "watch",
+        "ffmpeg-skill",
+        "editonny"
+      ]
+    },
+    {
+      "workflow": "video-creator",
+      "target": "antigravity",
+      "folder": ".agents/skills",
+      "linked": [
+        "watch",
+        "ffmpeg-skill",
+        "editonny"
+      ]
+    },
+    {
+      "workflow": "dashboard",
+      "target": "claude",
+      "folder": ".claude/skills",
+      "linked": [
+        "kpi-dashboard-design",
+        "data-storytelling",
+        "html"
+      ]
+    },
+    {
+      "workflow": "dashboard",
+      "target": "codex",
+      "folder": ".codex/skills",
+      "linked": [
+        "kpi-dashboard-design",
+        "data-storytelling",
+        "html"
+      ]
+    },
+    {
+      "workflow": "dashboard",
+      "target": "antigravity",
+      "folder": ".agents/skills",
+      "linked": [
+        "kpi-dashboard-design",
+        "data-storytelling",
+        "html"
+      ]
+    },
+    {
+      "workflow": "presentation",
+      "target": "claude",
+      "folder": ".claude/skills",
+      "linked": [
+        "presentation-deck",
+        "data-storytelling",
+        "frontend-slides"
+      ]
+    },
+    {
+      "workflow": "presentation",
+      "target": "codex",
+      "folder": ".codex/skills",
+      "linked": [
+        "presentation-deck",
+        "data-storytelling",
+        "frontend-slides"
+      ]
+    },
+    {
+      "workflow": "presentation",
+      "target": "antigravity",
+      "folder": ".agents/skills",
+      "linked": [
+        "presentation-deck",
+        "data-storytelling",
+        "frontend-slides"
+      ]
+    },
+    {
+      "workflow": "motion-graphics",
+      "target": "claude",
+      "folder": ".claude/skills",
+      "linked": [
+        "motion-prompt",
+        "ui-motion",
+        "fixing-motion-performance"
+      ]
+    },
+    {
+      "workflow": "motion-graphics",
+      "target": "codex",
+      "folder": ".codex/skills",
+      "linked": [
+        "motion-prompt",
+        "ui-motion",
+        "fixing-motion-performance"
+      ]
+    },
+    {
+      "workflow": "motion-graphics",
+      "target": "antigravity",
+      "folder": ".agents/skills",
+      "linked": [
+        "motion-prompt",
+        "ui-motion",
+        "fixing-motion-performance"
+      ]
+    },
+    {
+      "workflow": "seo",
+      "target": "claude",
+      "folder": ".claude/skills",
+      "linked": [
+        "seo",
+        "seo-technical",
+        "seo-page"
+      ]
+    },
+    {
+      "workflow": "seo",
+      "target": "codex",
+      "folder": ".codex/skills",
+      "linked": [
+        "seo",
+        "seo-technical",
+        "seo-page"
+      ]
+    },
+    {
+      "workflow": "seo",
+      "target": "antigravity",
+      "folder": ".agents/skills",
+      "linked": [
+        "seo",
+        "seo-technical",
+        "seo-page"
+      ]
+    },
+    {
+      "workflow": "data-visualization",
+      "target": "claude",
+      "folder": ".claude/skills",
+      "linked": [
+        "data-storytelling",
+        "agency-data-visualization-engineer",
+        "html"
+      ]
+    },
+    {
+      "workflow": "data-visualization",
+      "target": "codex",
+      "folder": ".codex/skills",
+      "linked": [
+        "data-storytelling",
+        "agency-data-visualization-engineer",
+        "html"
+      ]
+    },
+    {
+      "workflow": "data-visualization",
+      "target": "antigravity",
+      "folder": ".agents/skills",
+      "linked": [
+        "data-storytelling",
+        "agency-data-visualization-engineer",
+        "html"
+      ]
+    },
+    {
+      "workflow": "portfolio",
+      "target": "claude",
+      "folder": ".claude/skills",
+      "linked": [
+        "portfolio-case-study-writer",
+        "interactive-portfolio",
+        "web-design-guidelines"
+      ]
+    },
+    {
+      "workflow": "portfolio",
+      "target": "codex",
+      "folder": ".codex/skills",
+      "linked": [
+        "portfolio-case-study-writer",
+        "interactive-portfolio",
+        "web-design-guidelines"
+      ]
+    },
+    {
+      "workflow": "portfolio",
+      "target": "antigravity",
+      "folder": ".agents/skills",
+      "linked": [
+        "portfolio-case-study-writer",
+        "interactive-portfolio",
+        "web-design-guidelines"
+      ]
+    },
+    {
+      "workflow": "app-screenshot",
+      "target": "claude",
+      "folder": ".claude/skills",
+      "linked": [
+        "app-store-optimization",
+        "copywriting",
+        "store-screenshots"
+      ]
+    },
+    {
+      "workflow": "app-screenshot",
+      "target": "codex",
+      "folder": ".codex/skills",
+      "linked": [
+        "app-store-optimization",
+        "copywriting",
+        "store-screenshots"
+      ]
+    },
+    {
+      "workflow": "app-screenshot",
+      "target": "antigravity",
+      "folder": ".agents/skills",
+      "linked": [
+        "app-store-optimization",
+        "copywriting",
+        "store-screenshots"
+      ]
+    }
+  ]
+}

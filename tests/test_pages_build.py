@@ -772,6 +772,30 @@ class PagesBuildTests(unittest.TestCase):
         locs = [entry.findtext("sm:loc", namespaces=ns) for entry in url_entries]
         lastmods = {loc: entry.findtext("sm:lastmod", namespaces=ns) for loc, entry in zip(locs, url_entries)}
         self.assertEqual(len(locs), len(set(locs)), "Duplicate URLs in built sitemap.xml")
+        from site_builder.remix_data import WORKFLOWS
+        self.assertIn('href="./arena/" data-arena-link', (output / "index.html").read_text())
+        self.assertEqual(len(json.loads((output / "arena/setup.json").read_text())["checks"]), 30)
+        for lang, prefix in (("vi", ""), ("en", "en/")):
+            arena = (output / prefix / "arena/index.html").read_text()
+            self.assertIn(PAGES.PRIMARY_ORIGIN + prefix + "arena/", locs)
+            self.assertEqual(arena.count('data-task="'), 10)
+            self.assertIn('arena.js?v=', arena)
+            for slug, workflow in WORKFLOWS.items():
+                self.assertIn(f'data-task="{slug}"', arena)
+                path = f"{prefix}arena/{slug}/"
+                detail = (output / path / "index.html").read_text()
+                self.assertIn(PAGES.PRIMARY_ORIGIN + path, locs)
+                self.assertIn(f'rel="canonical" href="{PAGES.PRIMARY_ORIGIN}{path}"', detail)
+                self.assertIn('hreflang="en"', detail)
+                self.assertIn('hreflang="vi"', detail)
+                self.assertEqual(detail.count('id="vas-web-analytics"'), 1)
+                self.assertIn(escape(workflow[lang]["prompt"]), detail)
+                self.assertIn(f'remix/{slug}/', detail)
+                self.assertIn(f'arena/{slug}/', (output / prefix / "remix" / slug / "index.html").read_text())
+                self.assertEqual(detail.count("data-check="), 12)
+                for target in ("claude", "codex", "antigravity"):
+                    command = f"./vas install {' '.join(workflow['skills'])} --target {target} --mode link"
+                    self.assertIn(command, detail)
         self.assertIn('href="./remix/" data-remix-link', (output / "index.html").read_text())
         for lang, prefix in (("vi", ""), ("en", "en/")):
             gallery = (output / prefix / "remix/index.html").read_text()

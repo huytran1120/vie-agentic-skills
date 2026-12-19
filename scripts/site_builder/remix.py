@@ -45,6 +45,7 @@ def gallery(lang, assets):
           <button id="remix-all" aria-pressed="true">{"All" if en else "Tất cả"} · {len(cards)}</button>
           <button id="remix-saved" aria-pressed="false">{"Saved" if en else "Đã lưu"} · <span>0</span></button>
         </div>
+        <a href="../arena/" data-guide-link class="text-link">{"Compare agents" if en else "So sánh agent"} · VAS Arena ↗</a>
         <small>{"Saved in this browser" if en else "Lưu trên trình duyệt này"}</small>
       </div>
       <p id="remix-notice" role="status"></p>
@@ -117,7 +118,7 @@ def studio(slug, lang, prefix, assets):
     return f'''<section class="remix" data-remix id="remix-studio" data-root="{prefix}">
       <div class="remix-path"><a href="../" data-guide-link>← VAS Remix</a> / {workflow["name"]}</div>
       <div class="remix-title"><h1>{escape(text["title"])}</h1>
-        <div class="remix-actions">{save_button(slug, lang)}
+        <div class="remix-actions"><a class="text-link" data-guide-link href="../../arena/{slug}/">VAS Arena ↗</a>{save_button(slug, lang)}
           <button id="remix-share" hidden>{"Share" if en else "Chia sẻ"} ↗</button>
         </div>
       </div>

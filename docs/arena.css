@@ -1,0 +1,110 @@
+.arena { overflow-wrap: anywhere; padding-top: 16px }
+.arena h1 { font-size: clamp(34px, 4.2vw, 54px); line-height: 1.08; text-wrap: balance }
+.arena h2 { font-size: clamp(23px, 2.6vw, 30px); margin-bottom: 16px }
+.arena p, .arena-back, .arena small { color: var(--muted) }
+.arena p + p { margin-top: 8px }
+.arena-hero, .arena-brief {
+  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(310px, 1fr);
+  gap: 6%; align-items: center; margin-bottom: 42px;
+}
+.arena-hero h1 { margin: 14px 0; font-size: clamp(48px, 7vw, 88px); letter-spacing: -.065em }
+.arena-hero > div p { font-size: clamp(16px, 1.6vw, 20px); margin-bottom: 20px; max-width: 50ch }
+.arena a, .arena summary { color: var(--accent); font-weight: 600 }
+.arena-tag { font: 600 12px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent) }
+.arena-board, .arena-result, .arena-agent, .arena .arena-card {
+  padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+}
+.arena-board h2, .arena-result h2 { font-size: 19px; margin-bottom: 10px }
+.arena-board > div, .arena-agent h3, .arena-check {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.arena-board > div { border-bottom: 1px solid var(--line); padding-block: 10px }
+.arena-board output, .arena-score { color: var(--accent); font: 600 16px/1.4 var(--mono); white-space: nowrap }
+#board-status { font-size: 13px; margin-top: 16px }
+.agent-name { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: var(--ink) }
+.agent-mark { width: 25px; height: 25px; flex-shrink: 0; display: inline-grid; place-items: center }
+.agent-mark.claude {
+  background: repeating-conic-gradient(#cc6946 0deg 13deg, transparent 13deg 30deg); border-radius: 50%;
+}
+.agent-mark.codex { background: #245fc6; color: white; border-radius: 7px }
+.agent-mark.codex::after { content: '›_'; font: 600 16px/1 var(--mono); margin-top: -4px }
+.agent-mark.antigravity {
+  background: conic-gradient(from 225deg at 50% 0%, #6d57dd, #3275e5, #42b999, #cf6850, #6d57dd);
+  clip-path: polygon(50% 0, 100% 94%, 72% 94%, 50% 52%, 28% 94%, 0 94%);
+}
+.arena-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px }
+.arena .arena-card {
+  display: grid; grid-template-columns: 32% 1fr auto; align-items: center; gap: 18px;
+  text-decoration: none; padding: 14px; font-size: 17px;
+}
+.arena-card img, .arena-reference img { width: 100%; height: auto; border-radius: 9px; display: block }
+.arena-card h3 { font-size: 19px; margin: 6px 0 9px; color: var(--ink); letter-spacing: -.025em }
+.arena .arena-card:hover { border-color: var(--accent) }
+.arena-progress { display: block; font-size: 13px; color: var(--muted); font-weight: 500 }
+.arena-method { border-top: 1px solid var(--line); margin-top: 30px; padding-top: 8px; font-size: 14px }
+.arena summary { padding: 11px 0; min-height: 44px }
+.arena-method p { max-width: 75ch }
+.arena-back { font-size: 14px; margin-bottom: 24px }
+.arena-brief { margin-bottom: 16px }
+.arena-reference { font-size: 13px; text-decoration: none; text-align: center }
+.arena-reference img { margin-bottom: 10px }
+.arena-skills, .arena-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; align-items: center }
+.arena-skills { margin-bottom: 16px; font: 13px/1.6 var(--mono) }
+.arena-help { margin-bottom: 18px; max-width: 80ch }
+.arena-brief ~ h2 { margin: 32px 0 8px }
+.arena-columns { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px }
+.arena-agent { display: grid; grid-template-rows: subgrid; grid-row: span 10; padding: 18px; min-width: 0 }
+.arena-agent h3 { font-size: 19px; letter-spacing: -.03em }
+.arena-agent summary { font-size: 14px; border-block: 1px solid var(--line) }
+.arena-agent summary code { color: var(--muted); font-size: 12px; font-weight: 400 }
+.arena-cmd, #arena-prompt { display: block; font: 13px/1.65 var(--mono); background: var(--soft); padding: 12px; border-radius: 8px; white-space: pre-wrap; user-select: all; margin: 12px 0 }
+.arena-preview {
+  display: grid; place-items: center; overflow: hidden; background: var(--paper);
+  aspect-ratio: 16/9; border-radius: 10px; border: 1px dashed var(--line); color: var(--muted); font-size: 14px;
+  width: 100%; grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(0,1fr);
+}
+.arena-preview :is(img,video) { display: block; width: 100%; height: 100%; object-fit: contain }
+.arena-preview pre { padding: 10px; width: 100%; height: 100%; overflow: auto; color: var(--ink); font-size: 12px; margin: 0 }
+.arena-input { min-width: 0 }
+.arena-file, .arena-remove { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; padding: 0 8px 0 0; font-size: 14px; border: none; color: var(--accent); cursor: pointer; background: transparent }
+.arena .sr-only:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px }
+.arena-agent label { font-size: 14px }
+.arena-agent label:not(.arena-file) { min-width: 0 }
+.arena :is(input[data-model],textarea,select) { min-width: 0; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); padding: 9px; min-height: 44px; font-size: 14px }
+.arena textarea, .arena input[data-model] { margin-top: 5px; display: block; width: 100%; resize: vertical }
+.arena-check { border-top: 1px solid var(--line); padding-top: 14px; line-height: 1.4 }
+.arena-check select { width: 112px; flex-shrink: 0; padding-inline: 6px }
+.arena-top { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent) }
+.arena-status, .arena #copy-status, .arena #arena-status, .arena-error { font-size: 13px; font-weight: 600 }
+.arena-result { margin-top: 20px }
+#arena-verdict { color: var(--ink); font-weight: 600; font-size: 18px }
+.arena #arena-status:not(:empty), .arena #copy-status:not(:empty) { margin-top: 10px; color: var(--accent) }
+.arena label.button { cursor: pointer }
+@media (max-width: 1000px) {
+  .arena-columns { gap: 10px }
+  .arena-agent { padding: 12px }
+  .arena-check { align-items: stretch; flex-direction: column }
+  .arena-check select { width: 100% }
+  .arena .arena-card { grid-template-columns: 31% 1fr; gap: 14px }
+  .arena-card > span { display: none }
+}
+@media (max-width: 800px) {
+  .arena-hero, .arena-brief { grid-template-columns: minmax(0,1fr); gap: 20px }
+  .arena-reference { display: flex; align-items: center; gap: 14px; text-align: left }
+  .arena-reference img { width: 32%; max-width: 160px; margin: 0 }
+  .arena-grid { grid-template-columns: minmax(0,1fr) }
+  .arena-hero { margin-bottom: 24px }
+  .arena-agent h3 { font-size: 16px }
+  .arena :is(input[data-model],textarea,select) { font-size: 16px }
+}
+@media (max-width: 740px) {
+  .arena { padding-top: 0 }
+  .arena-columns { grid-template-columns: minmax(0,1fr); gap: 16px }
+  .arena-agent { grid-template-rows: none; grid-row: auto; padding: 16px; gap: 12px }
+  .arena-board, .arena-result { padding: 16px }
+  .arena-card h3 { font-size: 17px }
+  .arena-buttons .button { flex: 1 1 auto }
+  .arena-check { flex-direction: row; align-items: center }
+  .arena-check select { max-width: 49%; width: 127px }
+  .arena-grid .arena-card { padding: 10px; gap: 10px }
+}

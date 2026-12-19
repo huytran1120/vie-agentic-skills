@@ -866,6 +866,9 @@
   });
   function syncDiscoveryLinks() {
     const context = `lang=${state.language}&agent=${state.target}`;
+    document.querySelectorAll('[data-arena-link]').forEach(link => {
+      link.href = (state.language === 'en' ? './en/arena/' : './arena/') + '?' + context;
+    });
     document.querySelectorAll('[data-remix-link]').forEach(link => {
       link.href = (state.language === 'en' ? './en/remix/' : './remix/') + '?' + context;
     });

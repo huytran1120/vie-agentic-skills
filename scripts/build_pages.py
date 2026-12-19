@@ -21,6 +21,7 @@ if str(Path(__file__).resolve().parent) not in sys.path:
 from site_builder.skill_directory import directory_html, extend_directory
 from site_builder.packs import generate_packs
 from site_builder.remix import generate_remix
+from site_builder.arena import generate_arena
 from site_builder.catalog_data import publish_catalog_data
 from site_builder.assets import publish_skills, publish_registry
 from site_builder.config import (
@@ -927,6 +928,12 @@ def generate_seo_pages(root, output, manifests, analytics):
     tool_routes.extend(pack_routes)
     remix_routes = generate_remix(output, by_id, total, versions, analytics, _seo_page_shell)
     tool_routes.extend(remix_routes)
+    arena_routes = generate_arena(root, output, total, versions, analytics, _seo_page_shell)
+    tool_routes.extend(arena_routes)
+    if arena_routes:
+        llms_lines.extend(["", "## VAS Arena", *(
+            f"- [{route}]({PRIMARY_ORIGIN}{route})" for route in arena_routes if route.startswith("en/")
+        )])
     if remix_routes:
         llms_lines.extend(["", "## Remix", *(
             f"- [{route}]({PRIMARY_ORIGIN}{route})" for route in remix_routes if route.startswith("en/")
@@ -974,6 +981,9 @@ def build(root=ROOT, revision=None, report=False):
     if (root / "docs/remix.js").is_file():
         html = html.replace('<nav class="guide-highlights" aria-label="VAS">',
                             '<nav class="guide-highlights" aria-label="VAS"><a class="text-link" href="./remix/" data-remix-link>VAS Remix ↗</a>')
+    if (root / "docs/arena.js").is_file():
+        html = html.replace('<nav class="guide-highlights" aria-label="VAS">',
+                            '<nav class="guide-highlights" aria-label="VAS"><a class="text-link" href="./arena/" data-arena-link>VAS Arena ↗</a>')
     documents = ("README.md", "README_EN.md", "CATALOG.md", "LICENSE")
     for name in documents:
         html = html.replace(f'href="../{name}"', f'href="./{name}"')
