@@ -75,7 +75,7 @@
     const rect = field.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     width = rect.width; height = rect.height;
-    blockers = [...document.querySelectorAll('.release-badge, #intro-title > span, .intro-description, .hero-actions, .library-stats')].map(node => {
+    blockers = [...document.querySelectorAll('#intro-title > span, .intro-description, .composer')].map(node => {
       let left = 0, top = 0, parent = node;
       // Layout offsets stay stable during the entrance's translated keyframes.
       while (parent && parent !== field.offsetParent) { left += parent.offsetLeft; top += parent.offsetTop; parent = parent.offsetParent; }

@@ -341,7 +341,7 @@
     }
     return manifestCache.get(skill.id);
   }
-  async function copySkillBatch(skills, button) {
+  async function copySkillBatch(skills, button, task = '') {
     const target = state.target, language = state.language;
     button.disabled = true; button.setAttribute('aria-busy', 'true');
     try {
@@ -351,7 +351,7 @@
           return agentInstallPrompt(skill, target, language);
         });
       });
-      const text = Promise.all(prompts).then(parts => parts.join('\n\n'));
+      const text = Promise.all(prompts).then(parts => [...parts, task].filter(Boolean).join('\n\n'));
       await copy(text, button, i18n.translate('quick.copied', language));
     } catch (error) {
       if (button.isConnected === false) return;
@@ -545,6 +545,7 @@
     state, skillBase, escapeHtml, copy, copySkillBatch, toast, openSkill, hydrateCatalog, skillManifest, targetFolders
   });
   function renderResults() {
+    home?.updateLibrary();
     if (!state.loaded) return;
     if (state.selected) loadDetail(state.selected);
     else if (!metadataReady && (state.query || state.sources.length)) hydrateCatalog();
@@ -652,6 +653,7 @@
   function applyFilters() { state.page = 1; state.selected = null; renderResults(); syncUrl(); }
   function resetFilters() { state.query = ''; state.group = 'all'; state.category = 'all'; state.sources = []; byId('search-input').value = ''; applyFilters(); byId('search-input').focus({ preventScroll: true }); }
   function focusSearch() {
+    home?.openLibrary();
     if (state.selected) { state.selected = null; renderResults(); syncUrl(); }
     byId('search-input').focus({ preventScroll: true }); byId('catalog').scrollIntoView({ block: 'start', behavior: 'instant' });
   }
@@ -734,7 +736,7 @@
         if (byId('filters-dialog').open || document.querySelector('.source-disclosure')?.open) hydrateCatalog();
         validateState(); byId('search-input').value = state.query; renderResults(); revealLibraryFragment();
         return true;
-      } catch (error) { console.error('Cannot load the VAS catalog:', error); byId('error-state').hidden = false; byId('results-status').textContent = t('catalog.error'); return false; }
+      } catch (error) { console.error('Cannot load the VAS catalog:', error); home?.openLibrary(); byId('error-state').hidden = false; byId('results-status').textContent = t('catalog.error'); return false; }
       finally { byId('loading-state').hidden = true; byId('skills-results').setAttribute('aria-busy', 'false'); loadingPromise = null; }
     })(); return loadingPromise;
   }
@@ -757,7 +759,7 @@
   byId('category-select').addEventListener('change', event => { state.category = event.target.value; state.group = 'all'; applyFilters(); });
   document.addEventListener('change', event => {
     const target = event.target;
-    if (target.id === 'agent-select' || target.id === 'quick-agent-select') { state.target = target.value; syncHeroAgent(); syncInstallation(); if (!state.selected) renderResults(); syncUrl(); }
+    if (target.id === 'agent-select' || target.id === 'quick-agent-select' || target.id === 'workflow-agent') { state.target = target.value; syncHeroAgent(); syncInstallation(); if (!state.selected) renderResults(); syncUrl(false, true); }
     else if (target.id === 'install-scope') { state.scope = target.value; syncInstallation(); }
     else if (target.id === 'install-mode') { state.mode = target.value; syncInstallation(); }
     else if (target.matches('input[name="source"]')) { state.sources = [...document.querySelectorAll('input[name="source"]:checked')].map(input => input.value); applyFilters(); }
@@ -832,6 +834,7 @@
       event.preventDefault(); selectWorkflow(workflow); return;
     }
     const link = event.target.closest('[data-library-link]');
+    if (home && link?.getAttribute('href') === '#catalog' && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) home.openLibrary();
     if (link && state.selected && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && (event.button ?? 0) === 0) {
       event.preventDefault();
       syncUrl();
@@ -866,11 +869,12 @@
   });
   function syncDiscoveryLinks() {
     const context = `lang=${state.language}&agent=${state.target}`;
+    const generated = (skillBase === '..' ? '../_site/' : './') + (state.language === 'en' ? 'en/' : '');
     document.querySelectorAll('[data-arena-link]').forEach(link => {
-      link.href = (state.language === 'en' ? './en/arena/' : './arena/') + '?' + context;
+      link.href = generated + 'arena/?' + context;
     });
     document.querySelectorAll('[data-remix-link]').forEach(link => {
-      link.href = (state.language === 'en' ? './en/remix/' : './remix/') + '?' + context;
+      link.href = generated + 'remix/?' + context;
     });
     document.querySelectorAll('[data-pack-link]').forEach(link => {
       link.href = (state.language === 'en' ? './en/packs/' : './packs/') + '?' + context;
@@ -895,6 +899,7 @@
     try { id = decodeURIComponent(window.location.hash.slice(1)); } catch { return; }
     if (!id) return;
     const target = document.getElementById(id);
+    if (id === 'catalog' || id.startsWith('collection=') || target?.closest('#library-panel')) home?.openLibrary();
     if (!target) return;
     let detail = target.closest('details'), found = false;
     while (detail) { detail.open = true; found = true; detail = detail.parentElement?.closest('details'); }
@@ -909,7 +914,9 @@
     byId('search-input').value = '';
     syncUrl(true, false, '#catalog'); renderResults(); focusSearch(); syncUrl();
   }
+  const home = globalThis.VASHome?.mount({ state, agents, agentLabel, t, copy, copySkillBatch, focusSearch, skillBase });
   function syncHeroAgent() {
+    home?.sync();
     syncDiscoveryLinks();
     const agent = agents.find(agent => agent[0] === state.target);
     const label = agent ? agentLabel(agent) : 'Antigravity';
@@ -926,9 +933,9 @@
   byId('hero-agent').addEventListener('click', () => {
     const options = agents.filter(agent => agent[0] !== 'all');
     const index = options.findIndex(agent => agent[0] === state.target);
-    state.target = options[(index + 1) % options.length][0]; syncHeroAgent(); syncInstallation(); syncUrl();
+    state.target = options[(index + 1) % options.length][0]; syncHeroAgent(); syncInstallation(); syncUrl(false, true);
   });
-  byId('hero-explore').addEventListener('click', focusSearch);
+  byId('hero-explore').addEventListener('click', home?.generate || focusSearch);
   byId('language-toggle').addEventListener('click', changeLanguage);
   applyLanguage(); revealLibraryFragment();
   byId('search-input').value = state.query; loadCatalog();

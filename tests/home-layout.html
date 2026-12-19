@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>VAS homepage workflow regression</title>
+<pre id="layout-result">Running</pre>
+<script>
+(async () => {
+  const errors = [], measurements = [];
+  const check = (ok, message) => { if (!ok) errors.push(message); };
+  const waitFor = async (test, message) => {
+    for (let i = 0; i < 200 && !test(); i++) await new Promise(resolve => setTimeout(resolve, 25));
+    if (!test()) throw new Error(message);
+  };
+  const saved = localStorage.getItem('vas-language');
+  const frame = document.createElement('iframe');
+  frame.height = '890';
+  frame.src = '../_site/?lang=vi&agent=codex';
+  const ready = new Promise(resolve => { frame.onload = resolve; });
+  document.body.append(frame);
+  try {
+    await ready;
+    const doc = frame.contentDocument, win = frame.contentWindow;
+    const find = selector => doc.querySelector(selector);
+    win.addEventListener('error', event => errors.push(event.message));
+    await waitFor(() => find('[data-skill]'), 'Catalog did not load');
+    const brief = find('#workflow-brief'), result = find('#workflow-result');
+    const change = (node, value, type = 'change') => {
+      node.value = value;
+      node.dispatchEvent(new win.Event(type, { bubbles: true }));
+    };
+    const manual = find('#manual-copy-text');
+    Object.defineProperty(win.navigator, 'clipboard', { value: undefined });
+    const copy = async selector => {
+      const button = find(selector);
+      button.click();
+      await waitFor(() => !button.disabled, 'Copy timed out');
+      check(!find('#manual-copy').hidden, selector + ' manual fallback');
+      const value = manual.value;
+      find('#close-manual-copy').click();
+      return value;
+    };
+    check(find('#library-panel').hidden && result.hidden, 'Showcase should start directly below creation and search');
+    const request = 'Tao video giai thich toan hoc <img src=x> private-brief-739';
+    change(brief, request, 'input');
+    brief.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    for (const language of ['vi','en']) {
+      if (doc.documentElement.lang !== language) find('#language-toggle').click();
+      check(!result.hidden && brief.value === request && !result.querySelector('img'), language + ' safe brief');
+      check(result.querySelectorAll('ol a').length === 3, language + ' three skill links');
+      for (const width of [320,390,768,1024,1440]) {
+        frame.width = String(width);
+        measurements.push({language, width});
+        check(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth, language + ' overflow ' + width);
+        const box = find('.plan-actions button').getBoundingClientRect();
+        check(box.height >= 44 && box.right <= width, language + ' copy action ' + width);
+      }
+      for (const link of doc.querySelectorAll('[data-home-path], .plan-actions a, #workflow-body li a')) {
+        const url = new URL(link.href);
+        check(url.searchParams.get('lang') === language && url.searchParams.get('agent') === 'codex', link.href);
+        if (!url.searchParams.has('skill')) check(url.pathname.includes('/en/') === (language === 'en'), link.href);
+      }
+      const cli = await copy('.plan-command button');
+      check(cli === './vas install manim-composer manimce-best-practices manim --target codex --mode link', 'CLI copy');
+      const task = await copy('.plan-actions .secondary');
+      check(task.includes(request) && !task.includes('install-manifests'), 'Task-only prompt');
+      const setup = await copy('.plan-actions .primary');
+      check(setup.endsWith(task) && setup.includes('.codex/skills/') &&
+        setup.split('/install-manifests/').length === 4, 'Combined prompt with validated manifests');
+    }
+    change(find('#workflow-agent'), 'claude');
+    check(find('.plan-command').textContent.includes('--target claude') &&
+      find('#quick-agent-select').value === 'claude', 'Agent choice must propagate');
+    change(brief, 'unknown project private-brief-739', 'input');
+    check(result.hidden, 'Editing invalidates the old plan');
+    find('#hero-explore').click();
+    check(!result.hidden && !find('.plan-command') && result.querySelectorAll('button').length >= 10, 'Offer explicit choices for unknown input');
+    change(find('#workflow-templates'), 'seo');
+    check(find('.plan-command').textContent.includes('seo-technical') && brief.value.includes('private-brief-739'), 'Manual override preserves brief');
+    check(![win.location.href, JSON.stringify(win.localStorage), JSON.stringify(win.sessionStorage),
+      ...Array.from(doc.links, link => link.href)].some(s => s.includes('private-brief-739')), 'Private text must stay out of URLs and storage');
+    const original = win.fetch;
+    win.fetch = (url, options) => String(url).includes('install-manifests/') ?
+      Promise.resolve({ ok: true, json: async () => ({ available: false }) }) : original(url, options);
+    const combined = find('.plan-actions .primary');
+    combined.click();
+    await waitFor(() => !combined.disabled, 'Invalid manifests timed out');
+    check(find('#manual-copy').hidden && !find('#toast').hidden, 'Invalid manifests must block the setup prompt');
+    win.fetch = original;
+    find('#close-workflow').click();
+    check(result.hidden && doc.activeElement === brief, 'Close must restore focus');
+    change(brief, '', 'input');
+    find('[data-example="frontend"]').click();
+    check(brief.value && find('.plan-command').textContent.includes('html-wireframe'), 'Start with a sample');
+    find('#search-input').focus();
+    check(result.hidden && !find('#library-panel').hidden, 'Search should open the full catalog');
+    frame.width = '390';
+    change(find('#search-input'), 'manim', 'input');
+    check(!find('.search-suggestions').getClientRects().length && find('#skills-results [data-skill]'),
+      'On mobile prioritize matching skills over search examples');
+    find('#clear-search').click();
+    check(find('.search-suggestions').getClientRects().length, 'Clearing search restores examples');
+    find('#close-library').click();
+    win.location.hash = '#collection=manim,html';
+    await waitFor(() => find('#discovery').open && !find('#library-panel').hidden,
+      'Shared collections must reveal the library');
+  } catch (error) {
+    errors.push(String(error.stack || error));
+  } finally {
+    frame.remove();
+    if (saved === null) localStorage.removeItem('vas-language');
+    else localStorage.setItem('vas-language', saved);
+  }
+  document.querySelector('#layout-result').textContent = JSON.stringify({ errors, measurements });
+  document.documentElement.dataset.layoutComplete = 'true';
+})();
+</script>
+</html>
