@@ -783,6 +783,23 @@ def cmd_status(args):
         print()
 
 
+def cmd_doctor(args):
+    from vas_core.doctor import diagnose, display
+
+    root = Path(args.path).expanduser().resolve()
+    if not root.is_dir():
+        raise ValueError(f"Not a project directory: {root}")
+    targets = {key: path for key, (path, _, _) in AGENT_TARGET_MAP.items() if path}
+    catalog = {skill["id"]: REPO_ROOT / skill["path"] for skill in load_index()}
+    report = diagnose(root, targets, args.target, catalog, load_packs())
+    if args.json:
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+    else:
+        display(report, args.lang, args.explain)
+    if args.strict and report["issues"]:
+        sys.exit(1)
+
+
 def cmd_init(args):
     """Initialize the current working directory as an Antigravity workspace with .agents/skills."""
     target_dir = Path(".agents/skills").resolve()
@@ -920,6 +937,7 @@ def main():
         "install": cmd_install,
         "uninstall": cmd_uninstall,
         "status": cmd_status,
+        "doctor": cmd_doctor,
         "init": cmd_init,
         "sync": cmd_sync,
         "antigravity_guide": cmd_antigravity_guide,

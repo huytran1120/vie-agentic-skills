@@ -97,6 +97,22 @@ Chạy `python3 vas.py --help` hoặc `python3 vas.py install --help` để xem 
 
 **Trước khi cài**, dùng `./vas show <skill_id>` để xem nguồn và tình trạng rà soát. Nhãn rủi ro đến từ metadata. Khi thiếu dữ liệu, VAS hiển thị `unknown`. Hãy đọc script, quyền truy cập và giấy phép của từng skill. [Quy trình kiểm tra nguồn và ghi nhận rà soát](docs/skill-review-policy.md).
 
+### Kiểm tra dự án bằng VAS Doctor
+
+Chạy từ bản clone VAS. Bỏ đường dẫn để kiểm tra thư mục hiện tại. Với monorepo, trỏ thẳng đến thư mục ứng dụng cần xem.
+
+```bash
+./vas doctor --lang vi --explain
+./vas doctor "/path/to/my-app" --target codex --lang vi --explain
+python3 vas.py doctor "/path/to/my-app" --json --strict
+```
+
+Doctor chỉ đọc dữ liệu cục bộ. Lệnh nhận diện công nghệ qua các tệp ở gốc dự án, cấu hình phụ thuộc Python/Node, GitHub Actions và trang blog. Doctor kiểm tra các thư mục skill của agent trong dự án, báo liên kết hỏng, biên nhận cài đặt lỗi, thư mục thiếu và bản sao `SKILL.md` khác kho VAS hiện tại. Với `copy-differs`, hãy xem lại phần đã sửa trước khi cài cập nhật.
+
+- `--target` chọn thư mục để lọc gợi ý skill và pack. Mặc định là `workspace` (`.agents/skills`). Doctor kiểm tra lỗi ở tất cả thư mục agent trong dự án.
+- `--explain` hiện tệp hoặc dependency làm căn cứ và các skill còn thiếu trong từng pack. Dùng `./vas show <id>` để đọc kỹ trước khi cài.
+- `--json` xuất báo cáo đầy đủ ra stdout, gồm đường dẫn dự án và ID skill. `--strict` trả mã 1 khi có vấn đề chẩn đoán. Gợi ý cài thêm vẫn trả mã 0.
+
 <a id="chon-agent"></a>
 ## 4. Hỗ trợ đa Agent & Thư mục cài
 
@@ -134,10 +150,10 @@ Chạy `python3 vas.py --help` hoặc `python3 vas.py install --help` để xem 
 | --- | --- | ---: |
 | Phát triển phần mềm | `development` | 326 |
 | Bảo mật | `security` | 308 |
-| Vận hành và triển khai | `devops` | 216 |
-| Điện toán đám mây | `cloud` | 235 |
-| Kiểm thử | `testing` | 61 |
-| AI và học máy | `ai-ml` | 365 |
+| Vận hành và triển khai | `devops` | 232 |
+| Điện toán đám mây | `cloud` | 240 |
+| Kiểm thử | `testing` | 62 |
+| AI và học máy | `ai-ml` | 372 |
 
 </details>
 

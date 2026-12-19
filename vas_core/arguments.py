@@ -79,6 +79,17 @@ def build_parser(commands):
     p_status.add_argument("--dest", help="Custom destination directory")
     p_status.set_defaults(func=commands["status"])
 
+    doctor = subparsers.add_parser("doctor", help="Inspect a local project and recommend skills (read-only)")
+    doctor.add_argument("path", nargs="?", default=".", help="Project root (default: current directory)")
+    doctor.add_argument("--target", default="workspace",
+                        choices=[name for name in TARGET_CHOICES if name not in ("all", "global", "global-agents")],
+                        help="Workspace target for recommendations (default: workspace)")
+    doctor.add_argument("--lang", choices=("en", "vi"), default="en")
+    doctor.add_argument("--explain", action="store_true", help="Show evidence and missing skills per pack")
+    doctor.add_argument("--json", action="store_true", help="Print the full report as JSON")
+    doctor.add_argument("--strict", action="store_true", help="Exit 1 if diagnostics find problems")
+    doctor.set_defaults(func=commands["doctor"])
+
     # init
     p_init = subparsers.add_parser("init", help="Initialize workspace for AI agents")
     p_init.set_defaults(func=commands["init"])
