@@ -9,7 +9,7 @@ from harness2.core.spec import BenchPrompts, BenchSpec, ChannelSpec
 from harness2.demo import DemoAdapter
 from harness2.substrate.opencode import OpencodeSubstrate
 
-from cases import TRAIN, HOLDOUT, MUTATIONS, RULES, SKILL, prepare, score
+from cases import TRAIN, HOLDOUT, MUTATIONS, RULES, SKILL, benchmark, prepare, score
 
 FILE = "skills/vas-blog-writer/SKILL.md"
 BASE = (SKILL / "SKILL.md").read_text()
@@ -142,8 +142,10 @@ def run(root):
             selection = json.loads((run / "selection" / f"{mode}2/selection.json").read_text())
             if not selection["ok"] or selection["fallback"]:
                 raise RuntimeError(selection)
-            adopted = root / "library" / mode / "publication/harnesses" / task / "harness" / FILE
-            policies[mode] = sorted(rules(adopted))
+            chosen = observation(Path(selection["chosen_run_dir"]) / "answer.txt")
+            base = score(adapter.samples[task], [])
+            # A tie gives no evidence for expanding the writer checklist.
+            policies[mode] = sorted(chosen["rules"]) if rank(chosen) < rank(dict(base, rules=[])) else []
             report["training"][mode][task] = {
                 "base": score(adapter.samples[task], []),
                 "selected": score(adapter.samples[task], policies[mode]),
@@ -155,5 +157,6 @@ def run(root):
     tests = {slug: prepare(slug, repo, MUTATIONS) for slug, repo in HOLDOUT.items()}
     report["holdout"] = {name: {slug: score(samples, keys) for slug, samples in tests.items()}
                          for name, keys in {"base": [], **policies}.items()}
+    report["preview"] = benchmark()
     report["candidate_mode"] = "agg"
     return report, render(policies["agg"]) if policies["agg"] else BASE

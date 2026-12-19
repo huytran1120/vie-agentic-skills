@@ -4,7 +4,7 @@ from pathlib import Path
 from types import SimpleNamespace
 import unittest
 
-from cases import HOLDOUT, TRAIN, findings, mutate, score
+from cases import HOLDOUT, TRAIN, load_checker, findings, mutate, score
 from run import offline
 
 
@@ -42,14 +42,60 @@ class LabTests(unittest.TestCase):
 
 def verify(report, test):
     test.assertEqual(report["failed"], 0)
-    for mode in ("agg", "seq"):
-        test.assertEqual([t["library_entries_before"][mode] for t in report["tasks"]], [0, 1])
-        for name, expected in (("base", 9), (mode, 27)):
-            rows = report["holdout"][name]
-            test.assertEqual(set(rows), set(HOLDOUT))
-            test.assertEqual(sum(r["passed"] for r in rows.values()), expected)
-            for row in rows.values():
-                test.assertEqual(row["cases"], 11)
-                test.assertFalse(row["false_alarms"])
-                if name == mode:
-                    test.assertEqual(set(row["missed"]), {"vi/og_title", "en/og_title"})
+    preview = report["preview"]
+    test.assertEqual(len(set(preview["slugs"])), 30)
+    test.assertEqual(preview["clean"], 60)
+    test.assertFalse(preview["missed"])
+    test.assertFalse(preview["false_alarms"])
+    test.assertEqual(preview["detected"], dict.fromkeys(
+        ("language", "alt", "anchor", "og:title", "og:type", "og:description", "og:image", "og:url"), 60))
+    for name in ("base", "agg", "seq"):
+        rows = report["holdout"][name]
+        test.assertEqual(set(rows), set(HOLDOUT))
+        for row in rows.values():
+            test.assertEqual(row["cases"], 11)
+            test.assertEqual(row["passed"], 11)
+        if name != "base":
+            test.assertEqual(report["policies"][name], [])
+            for task in report["training"][name].values():
+                test.assertEqual(task["base"]["passed"], task["base"]["cases"])
+
+
+class PreviewTests(unittest.TestCase):
+    def setUp(self):
+        self.checker = load_checker()
+        self.url = "https://example.org/blog/a/"
+        self.tags = [("meta", {"property": key, "content": value}) for key, value in {
+            "og:title": "ABC", "og:description": "XYZ", "og:type": "article",
+            "og:url": self.url, "og:image": self.url + "a.jpg"}.items()]
+        self.doc = SimpleNamespace(title=["ABC"], metadata={"description": "XYZ"},
+            nodes=[("html", {"lang": "vi"}), ("a", {"href": "#%41"}),
+                   ("h2", {"id": "A"}), ("a", {"href": "/other/#B"}), *self.tags],
+            prose_covers=[{"images": [({"alt": "ABC", "src": "a.jpg?v=123"},)]}])
+
+    def check(self):
+        self.checker.check_preview(self.doc, "vi", self.url)
+
+    def test_fragments(self):
+        self.check()
+        self.doc.nodes.append(("a", {"href": self.url + "#missing"}))
+        with self.assertRaisesRegex(ValueError, "missing anchor"):
+            self.check()
+
+    def test_duplicate(self):
+        self.doc.nodes.append(self.tags[0])
+        with self.assertRaisesRegex(ValueError, "og:title"):
+            self.check()
+
+    def test_wrong_content(self):
+        for _, attrs in self.tags:
+            original = attrs["content"]
+            attrs["content"] = "wrong"
+            with self.assertRaisesRegex(ValueError, attrs["property"]):
+                self.check()
+            attrs["content"] = original
+
+    def test_blank_alt(self):
+        self.doc.prose_covers[0]["images"][0][0]["alt"] = "  "
+        with self.assertRaisesRegex(ValueError, "cover alt"):
+            self.check()

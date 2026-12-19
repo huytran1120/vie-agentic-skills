@@ -107,3 +107,38 @@ def score(cases, rules):
             missed.append(key)
     return dict(cases=len(cases), missed=missed, false_alarms=false_alarms,
                 passed=len(cases) - len(missed) - len(false_alarms))
+
+
+def benchmark():
+    """Exercise the production preview checks directly, including older article layouts."""
+    checker = load_checker()
+    slugs = [*TRAIN, *HOLDOUT, *Path(__file__).with_name("archive.txt").read_text().split()]
+    if len(set(slugs)) != len(slugs):
+        raise ValueError("Duplicate article in benchmark")
+    faults = {key: MUTATIONS[key] for key in ("language", "alt")}
+    faults["anchor"] = (r'href="#[^"]+"', 'href="#missing-section"')
+    for field in ("title", "description", "type", "url", "image"):
+        faults["og:" + field] = (f'property="og:{field}"', 'property="removed"')
+    report = dict(slugs=slugs, clean=0, detected=dict.fromkeys(faults, 0), missed=[], false_alarms=[])
+    for slug in slugs:
+        for lang, prefix in (("vi", ""), ("en", "en/")):
+            path = f"{prefix}blog/{slug}/"
+            source = (SITE / path / "index.html").read_text()
+            for fault in ["clean", *faults]:
+                html = source if fault == "clean" else re.sub(*faults[fault], source, count=1)
+                if fault != "clean" and html == source:
+                    raise ValueError(f"{path} cannot mutate {fault}")
+                doc = checker.GuideHTML(html)
+                try:
+                    checker.check_preview(doc, lang, checker.PRIMARY + path)
+                except ValueError as exc:
+                    if fault == "clean":
+                        report["false_alarms"].append([path, str(exc)])
+                    else:
+                        report["detected"][fault] += 1
+                else:
+                    if fault == "clean":
+                        report["clean"] += 1
+                    else:
+                        report["missed"].append([path, fault])
+    return report

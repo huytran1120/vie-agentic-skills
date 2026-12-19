@@ -17,8 +17,8 @@
       "task": "2-opentv-storyboard-ai",
       "status": "ok",
       "library_entries_before": {
-        "agg": 1,
-        "seq": 1
+        "agg": 0,
+        "seq": 0
       }
     }
   ],
@@ -27,67 +27,9 @@
       "1-popost-carousel-ai": {
         "base": {
           "cases": 7,
-          "missed": [
-            "vi/language",
-            "vi/anchor",
-            "en/language",
-            "en/anchor"
-          ],
-          "false_alarms": [],
-          "passed": 3
-        },
-        "selected": {
-          "cases": 7,
-          "missed": [
-            "vi/anchor",
-            "en/anchor"
-          ],
-          "false_alarms": [],
-          "passed": 5
-        },
-        "rules": [
-          "language"
-        ]
-      },
-      "2-opentv-storyboard-ai": {
-        "base": {
-          "cases": 9,
-          "missed": [
-            "vi/language",
-            "vi/anchor",
-            "vi/alt",
-            "en/language",
-            "en/anchor",
-            "en/alt"
-          ],
-          "false_alarms": [],
-          "passed": 3
-        },
-        "selected": {
-          "cases": 9,
           "missed": [],
           "false_alarms": [],
-          "passed": 9
-        },
-        "rules": [
-          "alt",
-          "anchor",
-          "language"
-        ]
-      }
-    },
-    "seq": {
-      "1-popost-carousel-ai": {
-        "base": {
-          "cases": 7,
-          "missed": [
-            "vi/language",
-            "vi/anchor",
-            "en/language",
-            "en/anchor"
-          ],
-          "false_alarms": [],
-          "passed": 3
+          "passed": 7
         },
         "selected": {
           "cases": 7,
@@ -95,25 +37,14 @@
           "false_alarms": [],
           "passed": 7
         },
-        "rules": [
-          "alt",
-          "anchor",
-          "language"
-        ]
+        "rules": []
       },
       "2-opentv-storyboard-ai": {
         "base": {
           "cases": 9,
-          "missed": [
-            "vi/language",
-            "vi/anchor",
-            "vi/alt",
-            "en/language",
-            "en/anchor",
-            "en/alt"
-          ],
+          "missed": [],
           "false_alarms": [],
-          "passed": 3
+          "passed": 9
         },
         "selected": {
           "cases": 9,
@@ -121,136 +52,158 @@
           "false_alarms": [],
           "passed": 9
         },
-        "rules": [
-          "alt",
-          "anchor",
-          "language"
-        ]
+        "rules": []
+      }
+    },
+    "seq": {
+      "1-popost-carousel-ai": {
+        "base": {
+          "cases": 7,
+          "missed": [],
+          "false_alarms": [],
+          "passed": 7
+        },
+        "selected": {
+          "cases": 7,
+          "missed": [],
+          "false_alarms": [],
+          "passed": 7
+        },
+        "rules": []
+      },
+      "2-opentv-storyboard-ai": {
+        "base": {
+          "cases": 9,
+          "missed": [],
+          "false_alarms": [],
+          "passed": 9
+        },
+        "selected": {
+          "cases": 9,
+          "missed": [],
+          "false_alarms": [],
+          "passed": 9
+        },
+        "rules": []
       }
     }
   },
   "policies": {
-    "agg": [
-      "alt",
-      "anchor",
-      "language"
-    ],
-    "seq": [
-      "alt",
-      "anchor",
-      "language"
-    ]
+    "agg": [],
+    "seq": []
   },
   "executions": 28,
   "holdout": {
     "base": {
       "cpp-3d-styles-render": {
         "cases": 11,
-        "missed": [
-          "vi/language",
-          "vi/anchor",
-          "vi/alt",
-          "vi/og_title",
-          "en/language",
-          "en/anchor",
-          "en/alt",
-          "en/og_title"
-        ],
+        "missed": [],
         "false_alarms": [],
-        "passed": 3
+        "passed": 11
       },
       "explainer-video-threejs": {
         "cases": 11,
-        "missed": [
-          "vi/language",
-          "vi/anchor",
-          "vi/alt",
-          "vi/og_title",
-          "en/language",
-          "en/anchor",
-          "en/alt",
-          "en/og_title"
-        ],
+        "missed": [],
         "false_alarms": [],
-        "passed": 3
+        "passed": 11
       },
       "nb3-pixel-character-craft": {
         "cases": 11,
-        "missed": [
-          "vi/language",
-          "vi/anchor",
-          "vi/alt",
-          "vi/og_title",
-          "en/language",
-          "en/anchor",
-          "en/alt",
-          "en/og_title"
-        ],
+        "missed": [],
         "false_alarms": [],
-        "passed": 3
+        "passed": 11
       }
     },
     "agg": {
       "cpp-3d-styles-render": {
         "cases": 11,
-        "missed": [
-          "vi/og_title",
-          "en/og_title"
-        ],
+        "missed": [],
         "false_alarms": [],
-        "passed": 9
+        "passed": 11
       },
       "explainer-video-threejs": {
         "cases": 11,
-        "missed": [
-          "vi/og_title",
-          "en/og_title"
-        ],
+        "missed": [],
         "false_alarms": [],
-        "passed": 9
+        "passed": 11
       },
       "nb3-pixel-character-craft": {
         "cases": 11,
-        "missed": [
-          "vi/og_title",
-          "en/og_title"
-        ],
+        "missed": [],
         "false_alarms": [],
-        "passed": 9
+        "passed": 11
       }
     },
     "seq": {
       "cpp-3d-styles-render": {
         "cases": 11,
-        "missed": [
-          "vi/og_title",
-          "en/og_title"
-        ],
+        "missed": [],
         "false_alarms": [],
-        "passed": 9
+        "passed": 11
       },
       "explainer-video-threejs": {
         "cases": 11,
-        "missed": [
-          "vi/og_title",
-          "en/og_title"
-        ],
+        "missed": [],
         "false_alarms": [],
-        "passed": 9
+        "passed": 11
       },
       "nb3-pixel-character-craft": {
         "cases": 11,
-        "missed": [
-          "vi/og_title",
-          "en/og_title"
-        ],
+        "missed": [],
         "false_alarms": [],
-        "passed": 9
+        "passed": 11
       }
     }
+  },
+  "preview": {
+    "slugs": [
+      "popost-carousel-ai",
+      "opentv-storyboard-ai",
+      "cpp-3d-styles-render",
+      "explainer-video-threejs",
+      "nb3-pixel-character-craft",
+      "agent-khong-nhan-skill",
+      "agent-skills-la-gi",
+      "cai-agent-skills-cho-codex",
+      "cat-giam-chi-phi-cloud-va-toi-uu-vercel",
+      "de-ai-agent-xem-video",
+      "dong-goi-docker-chuan-production-voi-ai-agent",
+      "fine-tuning-llm-unsloth-lora-voi-ai-agent",
+      "google-research-harness2-recursive-agent-harnessing",
+      "hoc-voi-ai-agent-luyen-sql-va-tu-kiem-tra",
+      "kiem-thu-web-voi-playwright",
+      "larpcity-neo-ban-thu-nghiem-cpp",
+      "manimce-vs-manimgl-nen-chon-ban-nao",
+      "opendesign-khong-gian-thiet-ke-ai-agent",
+      "ra-soat-bao-mat-cloudflare-voi-ai-agent",
+      "review-pull-request-bang-ai",
+      "skill-showdown-playwright",
+      "tao-video-khoa-hoc-manim-3b1b",
+      "tao-video-voi-claude-code-remotion",
+      "thiet-ke-anh-app-store",
+      "thiet-ke-ui-voi-ai-10-repo-github",
+      "thiet-lap-may-headless-qua-ssh-khong-lo-mat-khau",
+      "toi-uu-seo-va-ai-search",
+      "tu-readme-den-video-demo",
+      "van-hanh-google-cloud-an-toan-gcloud-cli",
+      "xu-ly-video-va-am-thanh-tu-dong-voi-ffmpeg-va-ai"
+    ],
+    "clean": 60,
+    "detected": {
+      "language": 60,
+      "alt": 60,
+      "anchor": 60,
+      "og:title": 60,
+      "og:description": 60,
+      "og:type": 60,
+      "og:url": 60,
+      "og:image": 60
+    },
+    "missed": [],
+    "false_alarms": []
   },
   "candidate_mode": "agg",
   "harness2": "6868817518876de8fd170c6a8354daca273b6191",
   "python": "3.12.16",
-  "checker_sha256": "dac7bc0eccb049841d85bd9503a413684d8085811324de47a6f6bc304ee727f3"
+  "checker_sha256": "5b0cde6b46aba2490a19a0b95b36c6f749827e46307532e86f94071b1ed6f8a2"
 }

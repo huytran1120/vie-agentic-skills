@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 import re
 import sys
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[4]
@@ -31,6 +31,29 @@ class Article(GuideHTML):
             require(any("guide-table-wrap" in c for c in self.class_stack),
                     "Unwrapped table")
         super().handle_starttag(tag, attrs)
+
+
+def check_preview(doc, lang, url):
+    """Shared checks for new articles and archived pages with older cover formats."""
+    require([a.get("lang") for t, a in doc.nodes if t == "html"] == [lang], f"{lang} html lang")
+    ids = {a["id"] for _, a in doc.nodes if a.get("id")}
+    for tag, attrs in doc.nodes:
+        if tag != "a":
+            continue
+        dest = urlsplit(urljoin(url, (attrs.get("href") or "").strip()))
+        if dest.fragment and dest._replace(fragment="", query="").geturl() == url:
+            require(unquote(dest.fragment) in ids, f"{lang} missing anchor #{dest.fragment}")
+
+    require(doc.prose_covers and doc.prose_covers[0]["images"], f"{lang} missing cover")
+    img = doc.prose_covers[0]["images"][0][0]
+    require((img.get("alt") or "").strip(), f"{lang} cover alt")
+    expected = {"og:type": "article", "og:title": "".join(doc.title).strip(),
+                "og:description": doc.metadata.get("description", "").strip(),
+                "og:url": url, "og:image": urlsplit(urljoin(url, img["src"]))._replace(query="").geturl()}
+    for key, value in expected.items():
+        values = [a.get("content") for t, a in doc.nodes
+                  if t == "meta" and a.get("property") == key]
+        require(value and values == [value], f"{lang} invalid or missing {key}")
 
 
 def check_links(doc, url, repo):
@@ -79,6 +102,7 @@ def audit(slug, repo):
     sitemap = ET.parse(SITE / "sitemap.xml")
     for lang, url in urls.items():
         doc = Article((SITE / urlsplit(url).path.lstrip("/") / "index.html").read_text())
+        check_preview(doc, lang, url)
         require(0 < len("".join(doc.title).strip()) <= 60, f"{lang} title")
         require(120 <= len(doc.metadata["description"].strip()) <= 155, f"{lang} description")
         require(any(t == "nav" and "guide-toc" in a.get("class", "").split()
