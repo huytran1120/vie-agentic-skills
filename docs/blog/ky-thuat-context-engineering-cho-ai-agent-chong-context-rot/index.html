@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Context Engineering Cho AI Agent: Chống Context Rot</title>
+  <meta name="description" content="Chuyển từ prompt tĩnh sang quản trị ngân sách chú ý (attention budget): chống Context Rot, nạp Just-in-Time, Compaction và ghi chú có cấu trúc.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/ky-thuat-context-engineering-cho-ai-agent-chong-context-rot/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Context Engineering Cho AI Agent: Chống Context Rot">
+  <meta property="og:description" content="Chuyển từ prompt tĩnh sang quản trị ngân sách chú ý (attention budget): chống Context Rot, nạp Just-in-Time, Compaction và ghi chú có cấu trúc.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/ky-thuat-context-engineering-cho-ai-agent-chong-context-rot/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/effective-context-engineering-agents.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Context Engineering Cho AI Agent: Chống Context Rot">
+  <meta name="twitter:description" content="Chuyển từ prompt tĩnh sang quản trị ngân sách chú ý (attention budget): chống Context Rot, nạp Just-in-Time, Compaction và ghi chú có cấu trúc.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/effective-context-engineering-agents.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Context Engineering Cho AI Agent: Chống Context Rot","description":"Chuyển từ prompt tĩnh sang quản trị ngân sách chú ý (attention budget): chống Context Rot, nạp Just-in-Time, Compaction và ghi chú có cấu trúc.","url":"https://vie-agentic-skills.vercel.app/blog/ky-thuat-context-engineering-cho-ai-agent-chong-context-rot/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/ky-thuat-context-engineering-cho-ai-agent-chong-context-rot/","inLanguage":["vi","en"],"datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/effective-context-engineering-agents.jpg"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.821</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,821</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
+  data-page-titles="{&quot;vi&quot;: &quot;Context Engineering Cho AI Agent: Chống Context Rot&quot;, &quot;en&quot;: &quot;Effective Context Engineering: Fighting Context Rot&quot;}"
+  data-page-descriptions="{&quot;vi&quot;: &quot;Chuyển từ prompt tĩnh sang quản trị ngân sách chú ý (attention budget): chống Context Rot, nạp Just-in-Time, Compaction và ghi chú có cấu trúc.&quot;, &quot;en&quot;: &quot;Manage your agent's attention budget to prevent Context Rot with just-in-time progressive disclosure, compaction, and structured note-taking.&quot;}">
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Agent Patterns · 03 · Quản trị Ngữ cảnh &amp; Token</span><span data-language="en" hidden>Agent Patterns · 03 · Context &amp; Attention Budget</span></p>
+    <h1><span data-language="vi">Effective Context Engineering Cho AI Agent: Chống Context Rot Bằng Progressive Disclosure &amp; Compaction</span><span data-language="en" hidden>Effective Context Engineering for AI Agents: Beating Context Rot with JIT Retrieval &amp; Compaction</span></h1>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-19">2026-12-19</time></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/effective-context-engineering-agents.jpg" alt="So sánh cửa sổ ngữ cảnh bị nhiễu Context Rot với thiết kế Context Engineering tối giản tín hiệu cao gồm Just-in-Time và Compaction" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
+
+      <p class="guide-lead" data-language="vi">Cửa sổ ngữ cảnh 200K hay 1M token không đồng nghĩa với việc bạn nên nhồi mọi tài liệu vào đó. Khi số token tăng lên, khả năng truy hồi và suy luận của LLM suy giảm rõ rệt — hiện tượng gọi là <strong>Context Rot</strong>. Bài 3 trong chuỗi <strong>Agent Patterns</strong> giải thích cách áp dụng <strong>Context Engineering</strong> để giữ tập token tín hiệu cao nhỏ gọn nhất có thể, cũng chính là triết lý cốt lõi của <a href="https://github.com/huytran1120/vie-agentic-skills">Vie Agentic Skill (VAS)</a>.</p>
+      <p class="guide-lead" data-language="en" hidden>A 200K or 1M token context window is not a free dumping ground. As token counts grow, recall and multi-step reasoning degrade well before hard limits—a phenomenon called <strong>Context Rot</strong>. Part 3 of our <strong>Agent Patterns</strong> series covers <strong>Context Engineering</strong>: curating the smallest set of high-signal tokens, the exact principle behind <a href="https://github.com/huytran1120/vie-agentic-skills">Vie Agentic Skill (VAS)</a>.</p>
+
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#context-rot-va-attention-budget"><span data-language="vi">1. Context Rot &amp; tư duy Ngân sách Chú ý (Attention Budget)</span><span data-language="en" hidden>1. Context Rot &amp; the Finite Attention Budget</span></a></li>
+          <li><a href="#system-prompt-va-tool-set"><span data-language="vi">2. System Prompt "đúng độ cao" &amp; bộ công cụ tối giản</span><span data-language="en" hidden>2. Right-Altitude System Prompts &amp; Minimal Tool Sets</span></a></li>
+          <li><a href="#just-in-time-va-compaction"><span data-language="vi">3. Just-in-Time (Progressive Disclosure), Compaction &amp; Notes</span><span data-language="en" hidden>3. Just-in-Time Retrieval, Compaction &amp; Structured Notes</span></a></li>
+          <li><a href="#ap-dung-tren-vas"><span data-language="vi">4. Áp dụng trực tiếp với VAS (Zero-NPX)</span><span data-language="en" hidden>4. Apply Context Engineering with VAS (Zero-NPX)</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="context-rot-va-attention-budget"><span data-language="vi">1. Context Rot &amp; tư duy Ngân sách Chú ý (Attention Budget)</span><span data-language="en" hidden>1. Context Rot &amp; the Finite Attention Budget</span></h2>
+      <div data-language="vi">
+        <p>Trong kiến trúc Transformer, mỗi token mới phải phân bổ sức chú ý tới toàn bộ token trước đó. Nhồi nhét log lỗi cũ, kết quả gọi tool thừa và 50 định nghĩa công cụ trùng lặp sẽ pha loãng tín hiệu quan trọng. Vì vậy, <strong>Context Engineering</strong> không chỉ sửa câu chữ trong một lượt hỏi, mà quản lý toàn bộ trạng thái sống trong cửa sổ ngữ cảnh qua từng lượt chạy agent.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Because transformers distribute attention across every token in the window, stale tool logs, raw file dumps, and dozens of overlapping schemas dilute critical instructions. <strong>Context Engineering</strong> moves beyond static wording to curate the entire active state across every agent turn.</p>
+      </div>
+
+      <h2 id="system-prompt-va-tool-set"><span data-language="vi">2. System Prompt "đúng độ cao" &amp; bộ công cụ tối giản</span><span data-language="en" hidden>2. Right-Altitude System Prompts &amp; Minimal Tool Sets</span></h2>
+      <div data-language="vi">
+        <ul>
+          <li><strong>Đúng độ cao (Right Altitude):</strong> Đừng viết chuỗi điều kiện if-else quá cứng nhắc (dễ vỡ khi gặp tình huống mới), nhưng cũng đừng chỉ viết lời khuyên chung chung. Hãy nêu nguyên tắc rõ ràng kèm 2–3 ví dụ chuẩn đại diện.</li>
+          <li><strong>Bộ công cụ sắc gọn:</strong> Nếu ngay cả kỹ sư con người cũng phân vân không biết nên chọn tool nào giữa 2 công cụ na ná nhau, AI agent chắc chắn sẽ gọi sai.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <ul>
+          <li><strong>Right altitude:</strong> Avoid brittle hardcoded if-else trees and vague platitudes alike; give crisp heuristics paired with a few canonical examples.</li>
+          <li><strong>Minimal, non-overlapping tools:</strong> If a human engineer cannot immediately tell which tool to call, an AI agent will misroute it too.</li>
+        </ul>
+      </div>
+
+      <h2 id="just-in-time-va-compaction"><span data-language="vi">3. Just-in-Time (Progressive Disclosure), Compaction &amp; Notes</span><span data-language="en" hidden>3. Just-in-Time Retrieval, Compaction &amp; Structured Notes</span></h2>
+      <div data-language="vi">
+        <p>Với tác vụ chạy dài (hàng chục lượt đọc file, sửa code, chạy test), hãy kết hợp 3 kỹ thuật trụ cột — bạn có thể xem thêm bài <a href="../context-mode-va-progressive-disclosure-giam-99-phan-tram-token-ai-agent/" data-guide-link>Progressive Disclosure giảm token</a> và <a href="../quan-ly-bo-nho-va-toi-uu-token-cho-tro-ly-ai-context-engineering/" data-guide-link>Quản lý bộ nhớ AI Agent</a>:</p>
+        <ol>
+          <li><strong>Nạp Just-in-Time (Progressive Disclosure):</strong> Chỉ giữ siêu dữ liệu nhẹ (tên file, tiêu đề, <code>SKILL.md</code> frontmatter) rồi để agent tự mở đúng phần cần dùng ngay lúc cần — đúng cơ chế cài skill theo nhu cầu của VAS.</li>
+          <li><strong>Compaction &amp; Tool-Result Clearing:</strong> Nén lịch sử hội thoại khi gần chạm ngưỡng và lược bỏ kết quả thô của các lượt gọi tool cũ đã xử lý xong.</li>
+          <li><strong>Structured Note-Taking &amp; Subagent:</strong> Ghi quyết định kiến trúc và danh sách việc còn lại ra file <code>NOTES.md</code>/checklist ngoài cửa sổ, đồng thời giao các nhánh khảo sát nặng cho subagent trả về bản tóm tắt 1.000–2.000 token (xem bài 2: <a href="../kien-truc-he-thong-multi-agent-research-orchestrator-worker/" data-guide-link>Multi-Agent Research</a>).</li>
+        </ol>
+      </div>
+      <div data-language="en" hidden>
+        <p>For long-horizon coding or research sessions, combine three durable techniques—also see <a href="../context-mode-va-progressive-disclosure-giam-99-phan-tram-token-ai-agent/" data-guide-link>Progressive Disclosure</a> and <a href="../quan-ly-bo-nho-va-toi-uu-token-cho-tro-ly-ai-context-engineering/" data-guide-link>AI Memory &amp; Token Optimization</a>:</p>
+        <ol>
+          <li><strong>Just-in-time retrieval (Progressive Disclosure):</strong> Keep lightweight pointers (paths, summaries, <code>SKILL.md</code> frontmatter) in context and load full instructions only on demand.</li>
+          <li><strong>Compaction &amp; tool-result clearing:</strong> Summarize older turns and drop bulky raw tool payloads once their conclusions are captured.</li>
+          <li><strong>Structured note-taking &amp; subagents:</strong> Persist state to external notes/checklists and isolate heavy exploration inside subagents that return concise 1,000–2,000 token summaries.</li>
+        </ol>
+      </div>
+
+      <h2 id="ap-dung-tren-vas"><span data-language="vi">4. Áp dụng trực tiếp với VAS (Zero-NPX)</span><span data-language="en" hidden>4. Apply Context Engineering with VAS (Zero-NPX)</span></h2>
+      <div data-language="vi">
+        <p>Cài các skill quản trị ngữ cảnh và bộ nhớ trên VAS (<a data-catalog-skill="agent-memory-systems" href="../../?lang=vi&amp;skill=agent-memory-systems&amp;agent=claude">agent-memory-systems</a>, <a data-catalog-skill="agent-md-refactor" href="../../?lang=vi&amp;skill=agent-md-refactor&amp;agent=claude">agent-md-refactor</a>, <a data-catalog-skill="prompt-engineering" href="../../?lang=vi&amp;skill=prompt-engineering&amp;agent=claude">prompt-engineering</a>) hoặc đọc tiếp bài 4: <a href="../contextual-retrieval-nang-cap-rag-voi-bm25-va-reranking/" data-guide-link>Contextual Retrieval giảm 67% lỗi RAG</a>:</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Install the context and memory skills on VAS (<a data-catalog-skill="agent-memory-systems" href="../../?lang=en&amp;skill=agent-memory-systems&amp;agent=claude">agent-memory-systems</a>, <a data-catalog-skill="agent-md-refactor" href="../../?lang=en&amp;skill=agent-md-refactor&amp;agent=claude">agent-md-refactor</a>, <a data-catalog-skill="prompt-engineering" href="../../?lang=en&amp;skill=prompt-engineering&amp;agent=claude">prompt-engineering</a>) or read Part 4: <a href="../contextual-retrieval-nang-cap-rag-voi-bm25-va-reranking/" data-guide-link>Contextual Retrieval for RAG</a>:</p>
+      </div>
+      <pre><code>./vas install agent-memory-systems agent-md-refactor prompt-engineering \
+  --target claude --mode link</code></pre>
+    </article>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body></html>

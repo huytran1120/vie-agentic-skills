@@ -118,6 +118,10 @@ SLUGS = (
     "pipeline-voxcpm2-mmaudio-faster-whisper-ace-step-cho-video-ai",
     "20-repo-lam-video-stickman-va-hoat-hinh-2d-bang-ai",
     "huong-dan-lam-video-stickman-faceless-bang-ai-tu-kich-ban-den-mp4",
+    "xay-dung-ai-agent-hieu-qua-5-workflow-pattern-cot-loi",
+    "kien-truc-he-thong-multi-agent-research-orchestrator-worker",
+    "ky-thuat-context-engineering-cho-ai-agent-chong-context-rot",
+    "contextual-retrieval-nang-cap-rag-voi-bm25-va-reranking",
 )
 LINKED_SKILLS = {
     "ai-agents-architect",

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contextual Retrieval: Giảm 67% Lỗi RAG Với BM25</title>
+  <meta name="description" content="Khắc phục điểm mù cắt chunk trong RAG bằng Contextual Embeddings (-35%), Hybrid Contextual BM25 (-49%) và Reranking (-67%) kèm Prompt Caching.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/contextual-retrieval-nang-cap-rag-voi-bm25-va-reranking/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Contextual Retrieval: Giảm 67% Lỗi RAG Với BM25">
+  <meta property="og:description" content="Khắc phục điểm mù cắt chunk trong RAG bằng Contextual Embeddings (-35%), Hybrid Contextual BM25 (-49%) và Reranking (-67%) kèm Prompt Caching.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/contextual-retrieval-nang-cap-rag-voi-bm25-va-reranking/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/contextual-retrieval-rag-bm25.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contextual Retrieval: Giảm 67% Lỗi RAG Với BM25">
+  <meta name="twitter:description" content="Khắc phục điểm mù cắt chunk trong RAG bằng Contextual Embeddings (-35%), Hybrid Contextual BM25 (-49%) và Reranking (-67%) kèm Prompt Caching.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/contextual-retrieval-rag-bm25.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Contextual Retrieval: Giảm 67% Lỗi RAG Với BM25","description":"Khắc phục điểm mù cắt chunk trong RAG bằng Contextual Embeddings (-35%), Hybrid Contextual BM25 (-49%) và Reranking (-67%) kèm Prompt Caching.","url":"https://vie-agentic-skills.vercel.app/blog/contextual-retrieval-nang-cap-rag-voi-bm25-va-reranking/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/contextual-retrieval-nang-cap-rag-voi-bm25-va-reranking/","inLanguage":["vi","en"],"datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/contextual-retrieval-rag-bm25.jpg"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.821</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,821</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
+  data-page-titles="{&quot;vi&quot;: &quot;Contextual Retrieval: Giảm 67% Lỗi RAG Với BM25&quot;, &quot;en&quot;: &quot;Contextual Retrieval: Cut RAG Failures 67% with BM25&quot;}"
+  data-page-descriptions="{&quot;vi&quot;: &quot;Khắc phục điểm mù cắt chunk trong RAG bằng Contextual Embeddings (-35%), Hybrid Contextual BM25 (-49%) và Reranking (-67%) kèm Prompt Caching.&quot;, &quot;en&quot;: &quot;Fix broken RAG chunk context using Contextual Embeddings (-35% failures), Contextual BM25 (-49%), and Reranking (-67%) with Prompt Caching.&quot;}">
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Agent Patterns · 04 · Truy xuất Tri thức RAG</span><span data-language="en" hidden>Agent Patterns · 04 · Production RAG Architecture</span></p>
+    <h1><span data-language="vi">Contextual Retrieval: Cách Giảm 67% Tỷ Lệ Truy Xuất Lỗi Trong RAG Bằng Contextual Embeddings, BM25 &amp; Reranking</span><span data-language="en" hidden>Contextual Retrieval for RAG: Slashing Retrieval Failures by 67% with Contextual Embeddings, BM25 &amp; Reranking</span></h1>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-19">2026-12-19</time></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/contextual-retrieval-rag-bm25.jpg" alt="Sơ đồ 3 bước Contextual Retrieval gồm bổ sung ngữ cảnh 50-100 token, tìm kiếm lai Contextual Embeddings kết hợp BM25 và Reranking giảm 67% lỗi" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
+
+      <p class="guide-lead" data-language="vi">Hệ thống RAG truyền thống thường thất bại ở khâu ít ngờ nhất: khi cắt tài liệu dài thành các đoạn nhỏ (chunk), đoạn văn bị mất sạch bối cảnh — ví dụ câu <em>"Doanh thu tăng 3% so với quý trước"</em> không còn ghi tên công ty hay mốc năm nào. Bài 4 khép lại chuỗi <strong>Agent Patterns</strong> giải thích kỹ thuật <strong>Contextual Retrieval</strong> giúp giảm tới <strong>67%</strong> lỗi truy xuất Top-20 và cách tích hợp cùng <a href="https://github.com/huytran1120/vie-agentic-skills">Vie Agentic Skill (VAS)</a>.</p>
+      <p class="guide-lead" data-language="en" hidden>Traditional RAG often breaks at chunking time: splitting long documents strips surrounding context, turning sentences like <em>"Revenue grew 3% over the prior quarter"</em> into orphan fragments without a company name or year. Part 4 of our <strong>Agent Patterns</strong> series breaks down <strong>Contextual Retrieval</strong>—cutting Top-20 retrieval failures by up to <strong>67%</strong>—and how to build it with <a href="https://github.com/huytran1120/vie-agentic-skills">Vie Agentic Skill (VAS)</a>.</p>
+
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#co-che-bo-sung-ngu-canh"><span data-language="vi">1. Bổ sung 50–100 token ngữ cảnh &amp; vai trò của Prompt Caching</span><span data-language="en" hidden>1. Prepending 50–100 Tokens of Context with Prompt Caching</span></a></li>
+          <li><a href="#so-lieu-thuc-nghiem"><span data-language="vi">2. Mức giảm lỗi thực nghiệm: -35% → -49% → -67%</span><span data-language="en" hidden>2. Measured Retrieval Gains: -35% → -49% → -67%</span></a></li>
+          <li><a href="#khi-nao-nen-dung"><span data-language="vi">3. Khi nào dùng Contextual Retrieval vs. nạp thẳng vào Context?</span><span data-language="en" hidden>3. When to Use Contextual Retrieval vs. Direct Context</span></a></li>
+          <li><a href="#cai-dat-skill-rag-vas"><span data-language="vi">4. Cài skill RAG &amp; đánh giá trên VAS (Zero-NPX)</span><span data-language="en" hidden>4. Install RAG &amp; Evaluation Skills on VAS (Zero-NPX)</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="co-che-bo-sung-ngu-canh"><span data-language="vi">1. Bổ sung 50–100 token ngữ cảnh &amp; vai trò của Prompt Caching</span><span data-language="en" hidden>1. Prepending 50–100 Tokens of Context with Prompt Caching</span></h2>
+      <div data-language="vi">
+        <p>Trước khi tạo vector embedding và đánh chỉ mục từ khóa BM25, bạn dùng LLM đọc toàn bộ tài liệu gốc kết hợp từng chunk để viết một đoạn tóm tắt định vị ngắn khoảng <strong>50–100 token</strong> rồi ghép thẳng lên đầu chunk đó. Nhờ <strong>Prompt Caching</strong> (xem phân tích chi phí tại <a href="../kinh-te-hoc-prompt-caching-nen-ngu-canh-kv-cache-va-toi-uu-mcp-token/" data-guide-link>Kinh tế học Prompt Caching &amp; KV-Cache</a>), tài liệu gốc chỉ cần nạp cache một lần và tái sử dụng cho hàng trăm chunk với chi phí cực thấp.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Before embedding or indexing into BM25, pass the full parent document alongside each chunk so an LLM generates a concise <strong>50–100 token</strong> situational prefix prepended to the chunk. With <strong>Prompt Caching</strong> (detailed in <a href="../kinh-te-hoc-prompt-caching-nen-ngu-canh-kv-cache-va-toi-uu-mcp-token/" data-guide-link>Prompt Caching &amp; KV-Cache Economics</a>), the parent document is cached once and reused across every chunk at a fraction of standard input cost.</p>
+      </div>
+
+      <h2 id="so-lieu-thuc-nghiem"><span data-language="vi">2. Mức giảm lỗi thực nghiệm: -35% → -49% → -67%</span><span data-language="en" hidden>2. Measured Retrieval Gains: -35% → -49% → -67%</span></h2>
+      <div class="guide-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span data-language="vi">Cấu hình truy xuất (Top-20 chunks)</span><span data-language="en" hidden>Retrieval Configuration (Top-20)</span></th>
+              <th><span data-language="vi">Tỷ lệ truy xuất lỗi</span><span data-language="en" hidden>Failure Rate</span></th>
+              <th><span data-language="vi">Mức giảm lỗi so với mốc gốc</span><span data-language="en" hidden>Failure Reduction</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>RAG truyền thống (Embeddings cơ bản)</td><td>5.7%</td><td><span data-language="vi">Mốc so sánh</span><span data-language="en" hidden>Baseline</span></td></tr>
+            <tr><td>Contextual Embeddings</td><td>3.7%</td><td><strong>-35%</strong></td></tr>
+            <tr><td>Contextual Embeddings + Contextual BM25 (Hybrid + RRF)</td><td>2.9%</td><td><strong>-49%</strong></td></tr>
+            <tr><td>Contextual Embeddings + Contextual BM25 + Reranking</td><td>~1.9%</td><td><strong>-67%</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div data-language="vi">
+        <p>Sự kết hợp <strong>Contextual BM25</strong> đặc biệt hiệu quả với mã lỗi, tên hàm, mã sản phẩm hoặc danh từ riêng mà vector ngữ nghĩa dễ bỏ sót; sau đó bộ <strong>Reranker (cross-encoder)</strong> chấm điểm lại các ứng viên hàng đầu trước khi đưa vào LLM sinh câu trả lời.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Adding <strong>Contextual BM25</strong> catches exact error codes, identifiers, and proper nouns that dense vectors can miss, while a post-retrieval <strong>cross-encoder reranker</strong> bubbles the highest-signal passages to the top before generation.</p>
+      </div>
+
+      <h2 id="khi-nao-nen-dung"><span data-language="vi">3. Khi nào dùng Contextual Retrieval vs. nạp thẳng vào Context?</span><span data-language="en" hidden>3. When to Use Contextual Retrieval vs. Direct Context</span></h2>
+      <div data-language="vi">
+        <ul>
+          <li><strong>Kho tri thức nhỏ (&lt; 200K token):</strong> Có thể nạp trực tiếp kết hợp Prompt Caching mà chưa cần dựng hệ thống RAG phức tạp.</li>
+          <li><strong>Kho tri thức lớn (&gt; 200K token hoặc hàng nghìn tài liệu):</strong> Dùng Contextual Embeddings + Contextual BM25 + Reranking, kết hợp kỷ luật cửa sổ ngữ cảnh trong bài 3 (<a href="../ky-thuat-context-engineering-cho-ai-agent-chong-context-rot/" data-guide-link>Effective Context Engineering</a>) và kiến trúc bộ nhớ đa tầng (<a href="../kien-truc-bo-nho-da-tang-coala-va-so-sanh-mem0-zep-letta-pgvector/" data-guide-link>CoALA &amp; Mem0/Zep/Letta/pgvector</a>).</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <ul>
+          <li><strong>Small knowledge bases (&lt; 200K tokens):</strong> Direct prompt caching often beats maintaining an indexing pipeline.</li>
+          <li><strong>Large corpora (&gt; 200K tokens or thousands of files):</strong> Deploy Contextual Embeddings + Contextual BM25 + Reranking alongside Part 3 (<a href="../ky-thuat-context-engineering-cho-ai-agent-chong-context-rot/" data-guide-link>Effective Context Engineering</a>) and multi-layer memory (<a href="../kien-truc-bo-nho-da-tang-coala-va-so-sanh-mem0-zep-letta-pgvector/" data-guide-link>CoALA &amp; Mem0/Zep/Letta/pgvector</a>).</li>
+        </ul>
+      </div>
+
+      <h2 id="cai-dat-skill-rag-vas"><span data-language="vi">4. Cài skill RAG &amp; đánh giá trên VAS (Zero-NPX)</span><span data-language="en" hidden>4. Install RAG &amp; Evaluation Skills on VAS (Zero-NPX)</span></h2>
+      <div data-language="vi">
+        <p>Cài nhanh <a data-catalog-skill="agency-rag-pipeline-engineer" href="../../?lang=vi&amp;skill=agency-rag-pipeline-engineer&amp;agent=claude">agency-rag-pipeline-engineer</a>, <a data-catalog-skill="agent-evals" href="../../?lang=vi&amp;skill=agent-evals&amp;agent=claude">agent-evals</a> và <a data-catalog-skill="ai-agents-architect" href="../../?lang=vi&amp;skill=ai-agents-architect&amp;agent=claude">ai-agents-architect</a> hoặc trọn bộ <a href="https://vie-agentic-skills.vercel.app/packs/ai-research/">Starter Pack <code>ai-research</code></a>:</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Install <a data-catalog-skill="agency-rag-pipeline-engineer" href="../../?lang=en&amp;skill=agency-rag-pipeline-engineer&amp;agent=claude">agency-rag-pipeline-engineer</a>, <a data-catalog-skill="agent-evals" href="../../?lang=en&amp;skill=agent-evals&amp;agent=claude">agent-evals</a>, and <a data-catalog-skill="ai-agents-architect" href="../../?lang=en&amp;skill=ai-agents-architect&amp;agent=claude">ai-agents-architect</a> or the <a href="https://vie-agentic-skills.vercel.app/en/packs/ai-research/"><code>ai-research</code> Starter Pack</a>:</p>
+      </div>
+      <pre><code>./vas install agency-rag-pipeline-engineer agent-evals ai-agents-architect \
+  --target claude --mode link</code></pre>
+    </article>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body></html>

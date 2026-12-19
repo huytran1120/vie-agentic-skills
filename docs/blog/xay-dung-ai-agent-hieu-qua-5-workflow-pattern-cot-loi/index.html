@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Xây Dựng AI Agent Hiệu Quả: 5 Workflow Pattern</title>
+  <meta name="description" content="Phân biệt Workflows và Autonomous Agents cùng 5 mẫu thiết kế cốt lõi: Prompt Chaining, Routing, Parallelization, Orchestrator và Evaluator.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/xay-dung-ai-agent-hieu-qua-5-workflow-pattern-cot-loi/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Xây Dựng AI Agent Hiệu Quả: 5 Workflow Pattern">
+  <meta property="og:description" content="Phân biệt Workflows và Autonomous Agents cùng 5 mẫu thiết kế cốt lõi: Prompt Chaining, Routing, Parallelization, Orchestrator và Evaluator.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/xay-dung-ai-agent-hieu-qua-5-workflow-pattern-cot-loi/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/building-effective-agents-patterns.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Xây Dựng AI Agent Hiệu Quả: 5 Workflow Pattern">
+  <meta name="twitter:description" content="Phân biệt Workflows và Autonomous Agents cùng 5 mẫu thiết kế cốt lõi: Prompt Chaining, Routing, Parallelization, Orchestrator và Evaluator.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/building-effective-agents-patterns.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Xây Dựng AI Agent Hiệu Quả: 5 Workflow Pattern","description":"Phân biệt Workflows và Autonomous Agents cùng 5 mẫu thiết kế cốt lõi: Prompt Chaining, Routing, Parallelization, Orchestrator và Evaluator.","url":"https://vie-agentic-skills.vercel.app/blog/xay-dung-ai-agent-hieu-qua-5-workflow-pattern-cot-loi/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/xay-dung-ai-agent-hieu-qua-5-workflow-pattern-cot-loi/","inLanguage":["vi","en"],"datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/building-effective-agents-patterns.jpg"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.821</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,821</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
+  data-page-titles="{&quot;vi&quot;: &quot;Xây Dựng AI Agent Hiệu Quả: 5 Workflow Pattern&quot;, &quot;en&quot;: &quot;Building Effective AI Agents: 5 Core Patterns Guide&quot;}"
+  data-page-descriptions="{&quot;vi&quot;: &quot;Phân biệt Workflows và Autonomous Agents cùng 5 mẫu thiết kế cốt lõi: Prompt Chaining, Routing, Parallelization, Orchestrator và Evaluator.&quot;, &quot;en&quot;: &quot;Workflows vs autonomous agents and 5 composable patterns: Prompt Chaining, Routing, Parallelization, Orchestrator-Workers, and Evaluator.&quot;}">
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Agent Patterns · 01 · Kiến trúc AI Production</span><span data-language="en" hidden>Agent Patterns · 01 · Production AI Architecture</span></p>
+    <h1><span data-language="vi">Xây Dựng AI Agent Hiệu Quả: Khi Nào Dùng 5 Workflow Pattern Thay Vì Autonomous Agent?</span><span data-language="en" hidden>Building Effective AI Agents: Workflows vs. Autonomous Agents &amp; 5 Composable Patterns</span></h1>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-19">2026-12-19</time></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/building-effective-agents-patterns.jpg" alt="Sơ đồ 5 mẫu kiến trúc AI Agent gồm Prompt Chaining, Routing, Parallelization, Orchestrator-Workers và Evaluator-Optimizer" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
+
+      <p class="guide-lead" data-language="vi">Sai lầm tốn kém nhất của các đội kỹ thuật khi triển khai AI là dựng ngay một khung multi-agent cồng kềnh cho bài toán chỉ cần một lời gọi LLM kèm kiểm tra dữ liệu. Bài viết mở đầu chuỗi <strong>Agent Patterns</strong> này phân tích nguyên tắc <em>bắt đầu tối giản</em>, ranh giới giữa <strong>Workflows</strong> và <strong>Autonomous Agents</strong>, cùng 5 mẫu thiết kế có thể lắp ghép trực tiếp qua <a href="https://github.com/huytran1120/vie-agentic-skills">Vie Agentic Skill (VAS)</a>.</p>
+      <p class="guide-lead" data-language="en" hidden>The costliest mistake in production AI engineering is deploying a sprawling autonomous framework when a single well-structured LLM call or deterministic pipeline would win. This first guide in our <strong>Agent Patterns</strong> series breaks down <strong>Workflows vs. Autonomous Agents</strong> and the five composable patterns you can apply immediately with <a href="https://github.com/huytran1120/vie-agentic-skills">Vie Agentic Skill (VAS)</a>.</p>
+
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#workflows-vs-agents"><span data-language="vi">1. Workflows vs. Autonomous Agents: Khác nhau ở đâu?</span><span data-language="en" hidden>1. Workflows vs. Autonomous Agents</span></a></li>
+          <li><a href="#nam-mau-thiet-ke"><span data-language="vi">2. 5 Workflow Pattern cốt lõi trong thực tế</span><span data-language="en" hidden>2. Five Composable Production Workflow Patterns</span></a></li>
+          <li><a href="#khi-nao-dung-autonomous"><span data-language="vi">3. Khi nào mới nên dùng Autonomous Agent?</span><span data-language="en" hidden>3. When Autonomous Agents Actually Pay Off</span></a></li>
+          <li><a href="#ap-dung-voi-vas"><span data-language="vi">4. Áp dụng nhanh bằng skill VAS (Zero-NPX)</span><span data-language="en" hidden>4. Apply These Patterns via VAS (Zero-NPX)</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="workflows-vs-agents"><span data-language="vi">1. Workflows vs. Autonomous Agents: Khác nhau ở đâu?</span><span data-language="en" hidden>1. Workflows vs. Autonomous Agents</span></h2>
+      <div data-language="vi">
+        <p>Mọi hệ thống agentic đều bắt đầu từ một khối cơ bản duy nhất: <strong>Augmented LLM</strong> (mô hình ngôn ngữ kết hợp truy xuất dữ liệu, gọi công cụ và bộ nhớ). Từ nền tảng đó, kiến trúc chia làm hai nhánh rõ rệt:</p>
+        <ul>
+          <li><strong>Workflows:</strong> Các bước gọi LLM và công cụ được điều phối bằng <em>luồng code định sẵn</em>. Ưu điểm là dễ đoán, kiểm soát độ trễ, chi phí thấp và dễ viết kiểm thử.</li>
+          <li><strong>Autonomous Agents:</strong> Chính LLM tự lập kế hoạch, chọn công cụ, đọc phản hồi từ môi trường (kết quả chạy test, lỗi biên dịch, dữ liệu trả về) và tự lặp cho tới khi đạt mục tiêu hoặc chạm ngưỡng dừng.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <p>Every agentic system builds on one foundation: the <strong>Augmented LLM</strong> (a model enhanced with retrieval, tools, and memory). From there, architectures split cleanly into two classes:</p>
+        <ul>
+          <li><strong>Workflows:</strong> LLMs and tools are orchestrated through <em>predefined code paths</em>—offering predictability, bounded latency, and straightforward unit tests.</li>
+          <li><strong>Autonomous Agents:</strong> The LLM dynamically directs its own steps and tool usage in a feedback loop, inspecting ground-truth signals (test runs, compiler output, API responses) until done or halted.</li>
+        </ul>
+      </div>
+
+      <h2 id="nam-mau-thiet-ke"><span data-language="vi">2. 5 Workflow Pattern cốt lõi trong thực tế</span><span data-language="en" hidden>2. Five Composable Production Workflow Patterns</span></h2>
+      <div class="guide-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span data-language="vi">Pattern</span><span data-language="en" hidden>Pattern</span></th>
+              <th><span data-language="vi">Cơ chế hoạt động</span><span data-language="en" hidden>How It Works</span></th>
+              <th><span data-language="vi">Khi nào nên dùng</span><span data-language="en" hidden>Best Fit</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1. Prompt Chaining</strong></td><td><span data-language="vi">Chia việc thành chuỗi bước tuần tự, có cổng kiểm tra (gate) bằng code giữa các bước.</span><span data-language="en" hidden>Sequential LLM steps with programmatic validation gates between stages.</span></td><td><span data-language="vi">Viết bản nháp → kiểm tra quy chuẩn → dịch song ngữ.</span><span data-language="en" hidden>Drafting → policy/schema check → localization.</span></td></tr>
+            <tr><td><strong>2. Routing</strong></td><td><span data-language="vi">Bước phân loại đầu vào định tuyến sang prompt hoặc model chuyên biệt.</span><span data-language="en" hidden>Classifier directs inputs to dedicated prompts, tools, or model tiers.</span></td><td><span data-language="vi">CSKH (thanh toán vs. kỹ thuật), định tuyến câu hỏi dễ sang model nhẹ.</span><span data-language="en" hidden>Support triage or routing simple queries to faster models.</span></td></tr>
+            <tr><td><strong>3. Parallelization</strong></td><td><span data-language="vi">Chạy đồng thời nhiều tác vụ theo kiểu <em>Sectioning</em> (chia nhỏ) hoặc <em>Voting</em> (biểu quyết).</span><span data-language="en" hidden>Concurrent calls via <em>Sectioning</em> (subtasks) or <em>Voting</em> (consensus).</span></td><td><span data-language="vi">Chạy kiểm duyệt nội dung song song với trả lời chính, chấm điểm nhiều góc nhìn.</span><span data-language="en" hidden>Guardrails alongside generation, multi-angle code audits.</span></td></tr>
+            <tr><td><strong>4. Orchestrator-Workers</strong></td><td><span data-language="vi">LLM điều phối tự tách nhiệm vụ động và giao cho các worker chuyên trách rồi tổng hợp.</span><span data-language="en" hidden>Central orchestrator dynamically splits work across specialist workers.</span></td><td><span data-language="vi">Sửa đổi nhiều file trong codebase hoặc nghiên cứu sâu nhiều nguồn mở.</span><span data-language="en" hidden>Multi-file refactors or open-ended research synthesis.</span></td></tr>
+            <tr><td><strong>5. Evaluator-Optimizer</strong></td><td><span data-language="vi">Một LLM tạo kết quả, LLM thứ hai chấm theo tiêu chí rõ ràng và gửi phản hồi để sửa lặp.</span><span data-language="en" hidden>Generator produces output; evaluator critiques against explicit rubrics in a loop.</span></td><td><span data-language="vi">Dịch thuật tinh chỉnh văn phong, sinh mã phức tạp cần vượt qua rubric.</span><span data-language="en" hidden>Literary translation, strict rubric-checked code or docs.</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="khi-nao-dung-autonomous"><span data-language="vi">3. Khi nào mới nên dùng Autonomous Agent?</span><span data-language="en" hidden>3. When Autonomous Agents Actually Pay Off</span></h2>
+      <div data-language="vi">
+        <p>Chỉ chuyển sang Autonomous Agent khi bài toán mở, không thể đoán trước số bước và có <strong>tín hiệu kiểm chứng khách quan</strong> từ môi trường (như chạy test, kiểm tra kiểu dữ liệu hay kết quả truy vấn). Đừng bỏ qua chất lượng giao diện công cụ (<strong>Agent-Computer Interface — ACI</strong>): đặt tên tham số rõ ràng, trả lỗi có hướng dẫn sửa và giới hạn số vòng lặp tối đa để tránh cháy token.</p>
+        <p>Xem tiếp bài 2 trong chuỗi này: <a href="../kien-truc-he-thong-multi-agent-research-orchestrator-worker/" data-guide-link>Hệ thống Multi-Agent Research (Orchestrator-Worker)</a> và bài 3: <a href="../ky-thuat-context-engineering-cho-ai-agent-chong-context-rot/" data-guide-link>Context Engineering chống Context Rot</a>.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Reach for autonomous agents only on open-ended tasks where step count cannot be hardcoded and the environment provides <strong>verifiable ground truth</strong> (unit tests, compilers, query results). Invest heavily in your <strong>Agent-Computer Interface (ACI)</strong>: crisp tool specs, actionable error messages, and hard max-iteration guards.</p>
+        <p>Continue with Part 2: <a href="../kien-truc-he-thong-multi-agent-research-orchestrator-worker/" data-guide-link>Multi-Agent Research Systems</a> and Part 3: <a href="../ky-thuat-context-engineering-cho-ai-agent-chong-context-rot/" data-guide-link>Effective Context Engineering</a>.</p>
+      </div>
+
+      <h2 id="ap-dung-voi-vas"><span data-language="vi">4. Áp dụng nhanh bằng skill VAS (Zero-NPX)</span><span data-language="en" hidden>4. Apply These Patterns via VAS (Zero-NPX)</span></h2>
+      <div data-language="vi">
+        <p>Cài ngay nhóm skill kiến trúc agent trên VAS — <a data-catalog-skill="ai-agents-architect" href="../../?lang=vi&amp;skill=ai-agents-architect&amp;agent=claude">ai-agents-architect</a>, <a data-catalog-skill="agency-workflow-architect" href="../../?lang=vi&amp;skill=agency-workflow-architect&amp;agent=claude">agency-workflow-architect</a>, <a data-catalog-skill="skillevaluator" href="../../?lang=vi&amp;skill=skillevaluator&amp;agent=claude">skillevaluator</a> — hoặc bộ <a href="https://vie-agentic-skills.vercel.app/packs/ai-research/">Starter Pack <code>ai-research</code></a>:</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Install the architecture runbooks on VAS—<a data-catalog-skill="ai-agents-architect" href="../../?lang=en&amp;skill=ai-agents-architect&amp;agent=claude">ai-agents-architect</a>, <a data-catalog-skill="agency-workflow-architect" href="../../?lang=en&amp;skill=agency-workflow-architect&amp;agent=claude">agency-workflow-architect</a>, and <a data-catalog-skill="skillevaluator" href="../../?lang=en&amp;skill=skillevaluator&amp;agent=claude">skillevaluator</a>—or the <a href="https://vie-agentic-skills.vercel.app/en/packs/ai-research/"><code>ai-research</code> Starter Pack</a>:</p>
+      </div>
+      <pre><code>./vas install ai-agents-architect agency-workflow-architect skillevaluator \
+  --target claude --mode link</code></pre>
+    </article>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body></html>
