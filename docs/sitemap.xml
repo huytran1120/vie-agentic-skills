@@ -17,7 +17,7 @@
   <url><loc>https://vie-agentic-skills.vercel.app/blog/debug-voi-ai-agent/</loc><lastmod>2026-11-06</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/kiem-thu-dang-nhap-playwright/</loc><lastmod>2026-11-06</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/trien-khai-n8n-docker-compose/</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://vie-agentic-skills.vercel.app/blog/tu-readme-den-video-demo/</loc><lastmod>2026-11-06</lastmod></url>
+  <url><loc>https://vie-agentic-skills.vercel.app/blog/tu-readme-den-video-demo/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/ghi-json-an-toan-nhieu-tien-trinh-python/</loc><lastmod>2026-11-06</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/tao-video-khoa-hoc-manim-3b1b/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/kien-truc-agentic-ai-agent-skills/</loc><lastmod>2026-11-07</lastmod></url>
@@ -28,7 +28,7 @@
   <url><loc>https://vie-agentic-skills.vercel.app/blog/ve-so-do-mang-homelab-bang-ai-agent-tu-yaml-den-svg/</loc><lastmod>2026-11-10</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/de-ai-agent-xem-video/</loc><lastmod>2026-11-11</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/danh-gia-kiem-thu-agent-skill-skillevaluator/</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://vie-agentic-skills.vercel.app/blog/lam-video-quang-cao-san-pham-remotion-video-shotcraft/</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://vie-agentic-skills.vercel.app/blog/lam-video-quang-cao-san-pham-remotion-video-shotcraft/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/lam-chu-claude-api-prompt-engineering-tool-use/</loc><lastmod>2026-11-13</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/thiet-ke-ui-tu-prompt-den-code-voi-google-stitch/</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/minh-hoa-isometric-animation-phan-cung-anatomy/</loc><lastmod>2026-11-15</lastmod></url>
@@ -41,12 +41,12 @@
   <url><loc>https://vie-agentic-skills.vercel.app/blog/xu-ly-video-va-am-thanh-tu-dong-voi-ffmpeg-va-ai/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/10-anthropic-agent-skills-quan-trong-nhat/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/thiet-ke-ui-ux-chuan-apple-hig-voi-ai-agent/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://vie-agentic-skills.vercel.app/blog/opendesign-khong-gian-thiet-ke-ai-agent/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://vie-agentic-skills.vercel.app/blog/opendesign-khong-gian-thiet-ke-ai-agent/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/fine-tuning-llm-unsloth-lora-voi-ai-agent/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/thi-giac-may-tinh-computer-vision-yolo-segment-anything-voi-ai/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/danh-gia-kien-truc-aws-well-architected-voi-ai-agent/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://vie-agentic-skills.vercel.app/blog/phat-trien-game-va-do-hoa-3d-threejs-webgl-voi-ai/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://vie-agentic-skills.vercel.app/blog/phat-trien-game-va-do-hoa-3d-threejs-webgl-voi-ai/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/ve-so-do-kien-truc-mermaid-va-c4-model-voi-ai-agent/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/dong-bo-va-chia-se-skill-agent-voi-skillshare/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/top-ai-agent-skills-cho-thiet-ke-ui-ux-chuyen-nghiep/</loc><lastmod>2026-12-19</lastmod></url>
@@ -88,4 +88,9 @@
   <url><loc>https://vie-agentic-skills.vercel.app/blog/kien-truc-bo-nho-da-tang-coala-va-so-sanh-mem0-zep-letta-pgvector/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/kinh-te-hoc-prompt-caching-nen-ngu-canh-kv-cache-va-toi-uu-mcp-token/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/bao-mat-bo-nho-ai-agent-owasp-asi06-ghost-vectors-gdpr-va-da-tac-tu/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://vie-agentic-skills.vercel.app/blog/popost-carousel-ai/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://vie-agentic-skills.vercel.app/blog/explainer-video-threejs/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://vie-agentic-skills.vercel.app/blog/cpp-3d-styles-render/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://vie-agentic-skills.vercel.app/blog/opentv-storyboard-ai/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://vie-agentic-skills.vercel.app/blog/nb3-pixel-character-craft/</loc><lastmod>2026-12-19</lastmod></url>
 </urlset>

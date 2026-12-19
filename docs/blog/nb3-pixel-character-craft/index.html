@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NB3 Pixel Character Craft: tạo sprite sheet hai hướng</title>
+  <meta name="description" content="Tạo sprite sheet đi bộ hai hướng bằng NB3 Pixel Character Craft. Tách bốn khung hình, kiểm tra lật trái phải và đọc metadata cho game 2D.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/nb3-pixel-character-craft/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="NB3 Pixel Character Craft: tạo sprite sheet hai hướng">
+  <meta property="og:description" content="Tạo sprite sheet đi bộ hai hướng bằng NB3 Pixel Character Craft. Tách bốn khung hình, kiểm tra lật trái phải và đọc metadata cho game 2D.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/nb3-pixel-character-craft/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/nb3-pixel-character-craft.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NB3 Pixel Character Craft: tạo sprite sheet hai hướng">
+  <meta name="twitter:description" content="Tạo sprite sheet đi bộ hai hướng bằng NB3 Pixel Character Craft. Tách bốn khung hình, kiểm tra lật trái phải và đọc metadata cho game 2D.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/nb3-pixel-character-craft.jpg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "NB3 Pixel Character Craft: tạo sprite sheet hai hướng", "description": "Tạo sprite sheet đi bộ hai hướng bằng NB3 Pixel Character Craft. Tách bốn khung hình, kiểm tra lật trái phải và đọc metadata cho game 2D.", "url": "https://vie-agentic-skills.vercel.app/blog/nb3-pixel-character-craft/", "mainEntityOfPage": "https://vie-agentic-skills.vercel.app/blog/nb3-pixel-character-craft/", "inLanguage": ["vi", "en"], "datePublished": "2026-12-19", "dateModified": "2026-12-19", "author": {"@type": "Person", "name": "Huy Tran", "url": "https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"}, "publisher": {"@type": "Organization", "name": "Vie Agentic Skill", "url": "https://vie-agentic-skills.vercel.app/"}, "image": "https://vie-agentic-skills.vercel.app/assets/blog/nb3-pixel-character-craft.jpg"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.784</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,784</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
+  data-page-titles='{"vi": "NB3 Pixel Character Craft: tạo sprite sheet hai hướng", "en": "NB3 Pixel Character Craft: Build a two-way sprite sheet"}'
+  data-page-descriptions='{"vi": "Tạo sprite sheet đi bộ hai hướng bằng NB3 Pixel Character Craft. Tách bốn khung hình, kiểm tra lật trái phải và đọc metadata cho game 2D.", "en": "Build a two-way walk sprite sheet with NB3 Pixel Character Craft. Extract four frames, inspect mirroring and use timing metadata in a 2D game."}'>
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow">GitHub · cayden970207/nb3-pixel-character-craft</p>
+    <h1><span data-language="vi">NB3 Pixel Character Craft: tạo sprite sheet hai hướng</span><span data-language="en" hidden>NB3 Pixel Character Craft: Build a two-way sprite sheet</span></h1>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-19">2026-12-19</time></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/nb3-pixel-character-craft.jpg" alt="nb3-pixel-character-craft · VAS" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
+<p class="guide-lead"><span data-language="vi">Nhân vật đứng yên nhưng đầu cứ nhảy lên một pixel mỗi bước. Trước khi sửa animation trong game, mở dải ảnh gốc và đặt một đường chuẩn dưới chân. NB3 Pixel Character Craft giúp tách lỗi căn ô khỏi lỗi phát lại.</span><span data-language="en" hidden>A character’s head jumps a pixel with every step. Before changing the game animation, inspect the source strip against a ground line. NB3 Pixel Character Craft helps separate cell alignment errors from playback errors.</span></p>
+<nav class="guide-toc" aria-label="Mục lục / Contents"><ol>
+<li><a href="#part-1"><span data-language="vi">Một hàng gốc tạo thành hai hướng</span><span data-language="en" hidden>How one strip becomes two directions</span></a></li>
+<li><a href="#part-2"><span data-language="vi">Tách dải và ghép sprite sheet</span><span data-language="en" hidden>Extract the strip and assemble the sheet</span></a></li>
+<li><a href="#part-3"><span data-language="vi">Thử cùng VAS</span><span data-language="en" hidden>Try it with VAS</span></a></li>
+<li><a href="#part-4"><span data-language="vi">Khi nào nên đổi bộ tư thế?</span><span data-language="en" hidden>When should you change presets?</span></a></li>
+</ol></nav>
+<h2 id="part-1"><span data-language="vi">Một hàng gốc tạo thành hai hướng</span><span data-language="en" hidden>How one strip becomes two directions</span></h2>
+<div data-language="vi"><p>Trong tools/assemble_sheet.py, cấu hình side2 lấy bốn khung từ hàng R. Hàng L là bản lật của R. Với mẫu side_chibi_64, mỗi ô rộng 64 pixel. Bốn cột và hai hàng cho kích thước dự kiến 256 × 128. Hãy kiểm tra lại thông số khi đổi mẫu.</p><p>Cách này tiết kiệm công vẽ với nhân vật đối xứng. Với người đưa thư mang túi ở một vai, lật toàn bộ ảnh cũng đổi vai đeo túi. Nếu đó là chi tiết nhận diện, hãy lên kế hoạch vẽ riêng hướng còn lại trước khi tạo thêm hành động.</p></div>
+<div data-language="en" hidden><p>In tools/assemble_sheet.py the side2 preset takes four frames from row R and mirrors them into row L. A side_chibi_64 cell is 64 pixels wide. Four columns and two rows give an expected 256 × 128 sheet. Recheck these assumptions when switching presets.</p><p>This saves drawing time for a symmetric character. Mirroring a messenger with a single shoulder bag also switches the shoulder. If the bag defines the character, budget for separately authored directions before producing more actions.</p></div>
+<h2 id="part-2"><span data-language="vi">Tách dải và ghép sprite sheet</span><span data-language="en" hidden>Extract the strip and assemble the sheet</span></h2>
+<div data-language="vi"><p>Chuẩn bị Python 3, uv, Pillow và NumPy. Từ repo NB3, dùng dải đi sang phải gồm bốn tư thế của bạn. Tạo thư mục my_char/strips và my_char/out trước. Giữ hậu tố _R và cùng tiền tố hero để bước ghép nhận ra hàng nguồn.</p><pre><code>uv run --with pillow --with numpy python3 tools/extract_nb3_strip.py --input my_char/raw/hero_side2_walk_R_1x4.jpg --archetype side_chibi_64 --output my_char/strips/hero_R.png
+uv run --with pillow --with numpy python3 tools/assemble_sheet.py --perspective side2 --archetype side_chibi_64 --input-dir my_char/strips --prefix hero --output my_char/out/hero_walk_side2.png --emit-meta</code></pre><p>Đọc metadata trước khi nhập vào engine. Với 180 mili giây mỗi khung, một vòng bốn khung kéo dài 720 mili giây. Nếu hình đứng yên đã lệch, kiểm tra lề khi tách. Nếu chỉ lệch lúc chạy, kiểm tra pivot và cách engine lấy từng ô. Xem vòng lặp ở tỷ lệ nguyên để thấy rõ biên pixel.</p></div>
+<div data-language="en" hidden><p>Prepare Python 3, uv, Pillow and NumPy. From the NB3 checkout use your own four-pose right-facing walk strip. Create my_char/strips and my_char/out first. Preserve the _R suffix and hero prefix so the assembler finds the input row.</p><pre><code>uv run --with pillow --with numpy python3 tools/extract_nb3_strip.py --input my_char/raw/hero_side2_walk_R_1x4.jpg --archetype side_chibi_64 --output my_char/strips/hero_R.png
+uv run --with pillow --with numpy python3 tools/assemble_sheet.py --perspective side2 --archetype side_chibi_64 --input-dir my_char/strips --prefix hero --output my_char/out/hero_walk_side2.png --emit-meta</code></pre><p>Inspect the metadata before import. At 180 milliseconds per frame, four frames take 720 milliseconds. If a static pose is offset, inspect extraction margins. If only playback shifts, check the pivot and engine slicing. View the loop at an integer zoom to inspect pixel edges.</p></div>
+<h2 id="part-3"><span data-language="vi">Thử cùng VAS</span><span data-language="en" hidden>Try it with VAS</span></h2>
+<div data-language="vi"><p>Trong thư mục VAS, kết hợp <a data-catalog-skill="pixel-art" href="../../?lang=vi&amp;skill=pixel-art&amp;agent=codex">pixel-art</a> với <a data-catalog-skill="game-development" href="../../?lang=vi&amp;skill=game-development&amp;agent=codex">game-development</a>. Hai lệnh này chỉ cài hướng dẫn cho Codex. Công cụ của repo cần được thiết lập riêng.</p><pre><code>./vas install pixel-art --target codex --mode link
+./vas install game-development --target codex --mode link</code></pre><blockquote><p>Kiểm tra hero_walk_side2.png và metadata. Báo kích thước ô, số khung, thời lượng một vòng, vị trí chân và phụ kiện bị đảo. Không sửa ảnh gốc. Đề xuất một phép thử trong engine.</p></blockquote></div>
+<div data-language="en" hidden><p>From the VAS checkout, combine <a data-catalog-skill="pixel-art" href="../../?lang=en&amp;skill=pixel-art&amp;agent=codex">pixel-art</a> with <a data-catalog-skill="game-development" href="../../?lang=en&amp;skill=game-development&amp;agent=codex">game-development</a>. These commands install Codex instructions only. Set up the upstream tools separately.</p><pre><code>./vas install pixel-art --target codex --mode link
+./vas install game-development --target codex --mode link</code></pre><blockquote><p>Inspect hero_walk_side2.png and its metadata. Report cell size, frame count, cycle length, foot contact and mirrored accessories. Leave the source untouched. Suggest one engine test.</p></blockquote></div>
+<h2 id="part-4"><span data-language="vi">Khi nào nên đổi bộ tư thế?</span><span data-language="en" hidden>When should you change presets?</span></h2>
+<div data-language="vi"><p>Game nhìn từ trên xuống cần thêm hướng lên và xuống. Hãy xem topdown4 thay vì kéo giãn side2. Với góc nhìn đẳng cự, xem iso8. Repo tách tài sản trong mannequins và samples theo CC0, còn công cụ và tài liệu theo MIT. Kiểm tra riêng quyền sử dụng hình đầu vào.</p><p><a href="../phat-trien-game-va-do-hoa-3d-threejs-webgl-voi-ai/" data-guide-link>Phát triển game với WebGL</a></p></div>
+<div data-language="en" hidden><p>A top-down game needs up and down poses too. Consider topdown4 rather than stretching side2. Look at iso8 for an isometric view. The repository separates CC0 mannequins and samples from MIT tools and documentation. Check rights to your own input art separately.</p><p><a href="../phat-trien-game-va-do-hoa-3d-threejs-webgl-voi-ai/" data-guide-link>Game development with WebGL</a></p></div>
+<p><span data-language="vi">Đối chiếu mã nguồn và tài liệu, chưa chạy ví dụ.</span><span data-language="en" hidden>Based on source and documentation. Examples have not been run.</span> <a href="https://github.com/cayden970207/nb3-pixel-character-craft" rel="noopener noreferrer">cayden970207/nb3-pixel-character-craft</a> · <code>519beae</code></p>
+    </article>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body>
+</html>

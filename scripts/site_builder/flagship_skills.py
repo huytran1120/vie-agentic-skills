@@ -13,6 +13,22 @@ SKILL_AGENT_TARGETS = (
 )
 
 SKILL_DEEP_GUIDES = {
+    "cinematic-shot-designer": {
+        "title_en": "Cinematic Shot Designer for OpenTV and Codex — VAS",
+        "h1_en": "Plan camera moves with Cinematic Shot Designer",
+        "desc_en": "Turn a story beat into shot sizes, motivated lighting and camera paths. Plan a sequence before spending any generation credits in OpenTV.",
+        "what_it_changes": "<p>Choose a still, a single moving shot or a short sequence. Specify the starting frame, light source, screen direction and one camera move. The skill plans shots without running generation nodes.</p>",
+        "prompts": (
+            "Plan three shots of a bicycle courier finding a lost key. Keep the courier moving left to right and state what motivates each cut.",
+            "Diagnose my conflicting orbit and push-in directions. Keep the dialogue and give one camera path for five seconds.",
+        ),
+        "related_skills": (("motion-prompt", "Motion vocabulary"), ("remotion-create", "Compose a sequence in React")),
+        "related_blog": ("opentv-storyboard-ai", "OpenTV storyboard planning"),
+        "faqs": (
+            ("Does this skill render a video?", "No. It returns camera directions and prompts without running an OpenTV workflow."),
+            ("How do I keep shots consistent?", "Specify the screen direction, light source and subject position before asking for a three-shot plan."),
+        ),
+    },
     "frontend-design": {
         "title_en": "Frontend Design Skill: Zero-NPX Install for AI Agents — VAS",
         "h1_en": "Frontend Design Skill: Distinctive Production UI Without AI Templates",
@@ -868,6 +884,7 @@ def _render_skill_7agent_install_html(sid):
 
 
 FLAGSHIP_SKILL_IDS = (
+    "cinematic-shot-designer",
     "frontend-design", "taste-design", "unslop", "heydamir-unslop", "superpowers",
     "humanizer", "impeccable", "refactoring-ui", "webapp-testing", "code-review",
     "skillevaluator", "motion-prompt", "remotion-create", "skillshare",

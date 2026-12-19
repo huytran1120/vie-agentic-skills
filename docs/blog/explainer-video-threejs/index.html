@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Explainer Video: dựng video Three.js ngang và dọc</title>
+  <meta name="description" content="Dựng một cảnh Three.js cho cả video ngang và Shorts bằng Explainer Video. Kiểm tra chữ, nhịp chuyển động và xuất MP4 bằng FFmpeg.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/explainer-video-threejs/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Explainer Video: dựng video Three.js ngang và dọc">
+  <meta property="og:description" content="Dựng một cảnh Three.js cho cả video ngang và Shorts bằng Explainer Video. Kiểm tra chữ, nhịp chuyển động và xuất MP4 bằng FFmpeg.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/explainer-video-threejs/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/explainer-video-threejs.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Explainer Video: dựng video Three.js ngang và dọc">
+  <meta name="twitter:description" content="Dựng một cảnh Three.js cho cả video ngang và Shorts bằng Explainer Video. Kiểm tra chữ, nhịp chuyển động và xuất MP4 bằng FFmpeg.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/explainer-video-threejs.jpg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Explainer Video: dựng video Three.js ngang và dọc", "description": "Dựng một cảnh Three.js cho cả video ngang và Shorts bằng Explainer Video. Kiểm tra chữ, nhịp chuyển động và xuất MP4 bằng FFmpeg.", "url": "https://vie-agentic-skills.vercel.app/blog/explainer-video-threejs/", "mainEntityOfPage": "https://vie-agentic-skills.vercel.app/blog/explainer-video-threejs/", "inLanguage": ["vi", "en"], "datePublished": "2026-12-19", "dateModified": "2026-12-19", "author": {"@type": "Person", "name": "Huy Tran", "url": "https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"}, "publisher": {"@type": "Organization", "name": "Vie Agentic Skill", "url": "https://vie-agentic-skills.vercel.app/"}, "image": "https://vie-agentic-skills.vercel.app/assets/blog/explainer-video-threejs.jpg"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.784</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,784</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
+  data-page-titles='{"vi": "Explainer Video: dựng video Three.js ngang và dọc", "en": "Explainer Video: Render Three.js in 16:9 and 9:16"}'
+  data-page-descriptions='{"vi": "Dựng một cảnh Three.js cho cả video ngang và Shorts bằng Explainer Video. Kiểm tra chữ, nhịp chuyển động và xuất MP4 bằng FFmpeg.", "en": "Render one Three.js scene for widescreen and vertical video with Explainer Video. Check label placement, timing and FFmpeg output."}'>
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow">GitHub · doorlessai/explainer-video</p>
+    <h1><span data-language="vi">Explainer Video: dựng video Three.js ngang và dọc</span><span data-language="en" hidden>Explainer Video: Render Three.js in 16:9 and 9:16</span></h1>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-19">2026-12-19</time></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/explainer-video-threejs.jpg" alt="explainer-video · VAS" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
+<p class="guide-lead"><span data-language="vi">Một đường nối giữa hai máy chủ trông rõ ở khung ngang nhưng biến mất khi cắt dọc. Hãy bố trí lại hai đầu mút theo tỷ lệ màn hình trước khi xuất video. Explainer Video cho phép kiểm tra hai phiên bản từ cùng một cảnh.</span><span data-language="en" hidden>A connection between two servers reads well in widescreen and vanishes in a vertical crop. Reposition the endpoints before encoding. Explainer Video lets you inspect both layouts from one scene.</span></p>
+<nav class="guide-toc" aria-label="Mục lục / Contents"><ol>
+<li><a href="#part-1"><span data-language="vi">Từ thời gian đến từng khung hình</span><span data-language="en" hidden>How a timestamp becomes a frame</span></a></li>
+<li><a href="#part-2"><span data-language="vi">Kiểm tra bố cục trước khi mã hóa</span><span data-language="en" hidden>Check both layouts before encoding</span></a></li>
+<li><a href="#part-3"><span data-language="vi">Thử cùng VAS</span><span data-language="en" hidden>Try it with VAS</span></a></li>
+<li><a href="#part-4"><span data-language="vi">Khi nào nên dùng cảnh viết bằng mã?</span><span data-language="en" hidden>When does a coded scene pay off?</span></a></li>
+</ol></nav>
+<h2 id="part-1"><span data-language="vi">Từ thời gian đến từng khung hình</span><span data-language="en" hidden>How a timestamp becomes a frame</span></h2>
+<div data-language="vi"><p>Trong core/render/render-video.mjs, trình dựng mở cảnh bằng trình duyệt chạy nền qua máy chủ tĩnh. Khung ảnh được đưa sang FFmpeg để mã hóa. Cảnh Three.js hoặc Canvas cần xác định trạng thái từ thời gian của cảnh. Nếu mỗi lần vẽ lại bốc thăm vị trí hạt, hai lần xuất có thể khác nhau.</p><p>Ví dụ minh họa là một gói tin rời máy A ở giây 1 và đến B ở giây 3. Tại giây 2, gói tin phải đi được nửa đường ở cả hai bản. Ở bản ngang đặt A và B cạnh nhau. Ở bản dọc xếp chúng trên dưới và đặt nhãn ở bên cạnh.</p></div>
+<div data-language="en" hidden><p>In core/render/render-video.mjs a background browser opens the scene through a static server. Frames flow into FFmpeg for encoding. Derive the Three.js or Canvas state from scene time. Picking fresh random particle positions on every draw can make two renders diverge.</p><p>Imagine a packet leaving A at second one and reaching B at second three. At second two it should be halfway along either path. Arrange hosts left to right in landscape. Stack them in portrait and move labels beside the path.</p></div>
+<h2 id="part-2"><span data-language="vi">Kiểm tra bố cục trước khi mã hóa</span><span data-language="en" hidden>Check both layouts before encoding</span></h2>
+<div data-language="vi"><p>Trong bản clone đã kiểm tra, cài phụ thuộc Node, chuẩn bị Python 3, trình duyệt tương thích và FFmpeg. Ví dụ giả định bạn đã dựng scene.html theo runtime của dự án. Thay tên này bằng đường dẫn cảnh thật. Lệnh đầu sau cài đặt kiểm tra cả hai tỷ lệ.</p><pre><code>npm install
+node core/render/readcheck.mjs scene.html --aspect both
+node core/render/render-video.mjs scene.html --aspect 16:9 --fps 30 --out wide.mp4
+node core/render/render-video.mjs scene.html --aspect 9:16 --fps 30 --out short.mp4</code></pre><p>Đối chiếu hai tệp ở khung 60 nếu đánh số từ 0 tại 30 fps. Nếu gói tin đúng vị trí nhưng nhãn bị cắt, sửa vùng chiếu hoặc bố cục chữ. Nếu gói tin đến sớm ở cả hai bản, sửa hàm thời gian. Chỉ tăng độ phân giải sẽ không giải quyết hai lỗi này.</p></div>
+<div data-language="en" hidden><p>In a reviewed checkout install the Node dependencies and make Python 3, a compatible browser and FFmpeg available. This example assumes a project-compatible scene.html. Substitute the actual scene path. The first command after installation checks both aspect ratios.</p><pre><code>npm install
+node core/render/readcheck.mjs scene.html --aspect both
+node core/render/render-video.mjs scene.html --aspect 16:9 --fps 30 --out wide.mp4
+node core/render/render-video.mjs scene.html --aspect 9:16 --fps 30 --out short.mp4</code></pre><p>Compare zero-based frame 60 at 30 fps. If the packet is in place but a label clips, adjust the projection or label layout. If the packet arrives early in both versions, fix the timing function. Increasing resolution solves neither problem.</p></div>
+<h2 id="part-3"><span data-language="vi">Thử cùng VAS</span><span data-language="en" hidden>Try it with VAS</span></h2>
+<div data-language="vi"><p>Trong thư mục VAS, kết hợp <a data-catalog-skill="motion-prompt" href="../../?lang=vi&amp;skill=motion-prompt&amp;agent=codex">motion-prompt</a> với <a data-catalog-skill="ffmpeg-skill" href="../../?lang=vi&amp;skill=ffmpeg-skill&amp;agent=codex">ffmpeg-skill</a>. Hai lệnh này chỉ cài hướng dẫn cho Codex. Công cụ của repo cần được thiết lập riêng.</p><pre><code>./vas install motion-prompt --target codex --mode link
+./vas install ffmpeg-skill --target codex --mode link</code></pre><blockquote><p>Viết kế hoạch cảnh 4 giây cho đường truyền A đến B. Cho tọa độ chuẩn hóa ở hai tỷ lệ, mốc 1, 2, 3 giây và tiêu chí kiểm tra nhãn. Dùng cùng một hàm tiến độ, không thêm âm thanh.</p></blockquote></div>
+<div data-language="en" hidden><p>From the VAS checkout, combine <a data-catalog-skill="motion-prompt" href="../../?lang=en&amp;skill=motion-prompt&amp;agent=codex">motion-prompt</a> with <a data-catalog-skill="ffmpeg-skill" href="../../?lang=en&amp;skill=ffmpeg-skill&amp;agent=codex">ffmpeg-skill</a>. These commands install Codex instructions only. Set up the upstream tools separately.</p><pre><code>./vas install motion-prompt --target codex --mode link
+./vas install ffmpeg-skill --target codex --mode link</code></pre><blockquote><p>Plan a four-second A-to-B transfer. Give normalized coordinates for both formats, checkpoints at seconds one, two and three, and a label visibility test. Share one progress function and omit audio.</p></blockquote></div>
+<h2 id="part-4"><span data-language="vi">Khi nào nên dùng cảnh viết bằng mã?</span><span data-language="en" hidden>When does a coded scene pay off?</span></h2>
+<div data-language="vi"><p>Chọn cách này cho sơ đồ hoặc demo cần xuất nhiều tỷ lệ mỗi khi đổi số liệu. Nếu chỉ cắt một cuộc phỏng vấn, phần thiết lập trình dựng thường không đáng. Giấy phép MIT của repo không cấp quyền dùng nhạc hoặc hình bên ngoài. Kiểm tra riêng lời thoại và âm thanh sau khi chốt hình.</p><p><a href="../tu-readme-den-video-demo/" data-guide-link>Từ README đến video demo</a></p></div>
+<div data-language="en" hidden><p>Use this workflow for diagrams or demos that need multiple exports after data changes. For a simple interview cut, setting up a scene renderer is rarely worthwhile. The MIT license does not cover third-party music or artwork. Check narration and sound separately after picture lock.</p><p><a href="../tu-readme-den-video-demo/" data-guide-link>Turn a README into a demo</a></p></div>
+<p><span data-language="vi">Đối chiếu mã nguồn và tài liệu, chưa chạy ví dụ.</span><span data-language="en" hidden>Based on source and documentation. Examples have not been run.</span> <a href="https://github.com/doorlessai/explainer-video" rel="noopener noreferrer">doorlessai/explainer-video</a> · <code>47369c4</code></p>
+    </article>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Đọc hướng dẫn. Chọn skill. Áp dụng vào dự án.</span><span data-language="en" hidden>Read a guide. Choose a skill. Apply it to your project.</span></p><div><a href="../../#catalog" data-home><span data-language="vi">Thư viện</span><span data-language="en" hidden>Library</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body>
+</html>

@@ -25050,6 +25050,23 @@
     "source_repo": "https://github.com/SDF-01/GloriousAgentSkills"
   },
   {
+    "id": "cinematic-shot-designer",
+    "canonical_id": "cinematic-shot-designer",
+    "name": "cinematic-shot-designer",
+    "path": "skills/cinematic-shot-designer",
+    "description": "Translate rough story beats, emotions, or weak drafts into camera-ready cinematography prompts (shot scale, lens, lighting motivation, camera trajectory, and OpenTV model tuning) without spending generation credits.",
+    "category": "media",
+    "tags": [
+      "cinematography",
+      "storyboard",
+      "opentv"
+    ],
+    "risk": "safe",
+    "license": "Apache-2.0",
+    "source_repo": "nexu-io/opentv",
+    "source_revision": "b5539c7c7b6b8adfe9d55402ddda035bff4585bc"
+  },
+  {
     "id": "cinematography",
     "canonical_id": "cinematography",
     "name": "cinematography",

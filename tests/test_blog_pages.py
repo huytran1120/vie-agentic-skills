@@ -104,6 +104,11 @@ SLUGS = (
     "kien-truc-bo-nho-da-tang-coala-va-so-sanh-mem0-zep-letta-pgvector",
     "kinh-te-hoc-prompt-caching-nen-ngu-canh-kv-cache-va-toi-uu-mcp-token",
     "bao-mat-bo-nho-ai-agent-owasp-asi06-ghost-vectors-gdpr-va-da-tac-tu",
+    "popost-carousel-ai",
+    "explainer-video-threejs",
+    "cpp-3d-styles-render",
+    "opentv-storyboard-ai",
+    "nb3-pixel-character-craft",
 )
 LINKED_SKILLS = {
     "ai-agents-architect",
