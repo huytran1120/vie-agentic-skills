@@ -1,6 +1,6 @@
 # Vie Agentic Skill (VAS) - Catalog
 
-Tổng hợp **5,784** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
+Tổng hợp **5,790** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
 
 | Danh mục | Số lượng | Lệnh cài đặt nhanh |
 | :--- | :---: | :--- |
@@ -20,7 +20,7 @@ Tổng hợp **5,784** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **antigravity** | 9 skills | `./vas install --category antigravity --target codex` |
 | **api-integration** | 45 skills | `./vas install --category api-integration --target codex` |
 | **app-builder** | 5 skills | `./vas install --category app-builder --target codex` |
-| **architecture** | 41 skills | `./vas install --category architecture --target codex` |
+| **architecture** | 43 skills | `./vas install --category architecture --target codex` |
 | **automation** | 67 skills | `./vas install --category automation --target codex` |
 | **backend** | 46 skills | `./vas install --category backend --target codex` |
 | **blender** | 94 skills | `./vas install --category blender --target codex` |
@@ -64,7 +64,7 @@ Tổng hợp **5,784** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **finance** | 38 skills | `./vas install --category finance --target codex` |
 | **framework** | 13 skills | `./vas install --category framework --target codex` |
 | **front-end** | 16 skills | `./vas install --category front-end --target codex` |
-| **frontend** | 51 skills | `./vas install --category frontend --target codex` |
+| **frontend** | 54 skills | `./vas install --category frontend --target codex` |
 | **fullstack** | 1 skills | `./vas install --category fullstack --target codex` |
 | **game-development** | 748 skills | `./vas install --category game-development --target codex` |
 | **general** | 130 skills | `./vas install --category general --target codex` |
@@ -76,7 +76,7 @@ Tổng hợp **5,784** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **legal** | 9 skills | `./vas install --category legal --target codex` |
 | **leiloeiro** | 6 skills | `./vas install --category leiloeiro --target codex` |
 | **lifestyle** | 1 skills | `./vas install --category lifestyle --target codex` |
-| **marketing** | 429 skills | `./vas install --category marketing --target codex` |
+| **marketing** | 430 skills | `./vas install --category marketing --target codex` |
 | **mcp** | 8 skills | `./vas install --category mcp --target codex` |
 | **media** | 156 skills | `./vas install --category media --target codex` |
 | **media-processing** | 2 skills | `./vas install --category media-processing --target codex` |
@@ -787,10 +787,12 @@ Tổng hợp **5,784** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `javascript-typescript-typescript-scaffold` | `critical` | Scaffold TypeScript projects with build tooling, type checking, testing, and ... |
 | `templates` | `critical` | Project scaffolding templates for new applications. Use when creating new pro... |
 
-### ARCHITECTURE (41 skills)
+### ARCHITECTURE (43 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
+| `archify` | `unknown` | Use when visualizing requirements, Mermaid or code as architecture, workflow,... |
+| `archify-pr` | `unknown` | Explain git branch changes, diffs, GitHub pull requests and GitLab merge requ... |
 | `architect-review` | `safe` | Master software architect specializing in modern architecture |
 | `architecture` | `safe` | Architectural decision-making framework. Requirements analysis, trade-off eva... |
 | `architecture-decision-records` | `critical` | Comprehensive patterns for creating, maintaining, and managing Architecture D... |
@@ -3102,10 +3104,11 @@ Tổng hợp **5,784** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `ui-ux-pro-max` | `critical` | UI/UX design intelligence for web, mobile, and desktop. This skill should be ... |
 | `web-performance-optimization` | `critical` | Optimize website and web application performance including loading speed, Cor... |
 
-### FRONTEND (51 skills)
+### FRONTEND (54 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
+| `ai-website-cloner` | `unknown` | Rebuild existing web pages as working local code, matching their real content... |
 | `anti-slop-design` | `critical` | Autonomous Principal Design Technologist. Cures vibe-coded software from AI f... |
 | `anti-ui-slop` | `safe` | Stop coding agents from shipping generic UI. Extend the product's design syst... |
 | `astro` | `safe` | Build content-focused websites with Astro — zero JS by default, islands archi... |
@@ -3125,6 +3128,7 @@ Tổng hợp **5,784** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `gpt-taste` | `safe` | Use when generating elite GSAP-heavy frontend pages with strict AIDA structur... |
 | `high-end-visual-design` | `safe` | Use when designing expensive agency-grade interfaces with premium fonts, spat... |
 | `industrial-brutalist-ui` | `safe` | Use when creating raw industrial or tactical telemetry UIs with rigid grids, ... |
+| `interrupt-ui` | `unknown` | Make every animation interruptible — interrupt each one halfway, find the one... |
 | `ios-screens` | `safe` | Build iPhone app screens that feel native: navigation, sheets, Dynamic Type, ... |
 | `markstream-angular` | `critical` | Integrate the alpha markstream-angular renderer into Angular 20+ applications... |
 | `markstream-custom-components` | `critical` | Override Markstream node renderers and add trusted custom tags across Vue, Re... |
@@ -3153,6 +3157,7 @@ Tổng hợp **5,784** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `tastegate` | `safe` | Build or fix a frontend so it looks designed, not AI-generated, then prove it... |
 | `tsparticles` | `safe` | Lightweight, highly customizable particle animations, interactive canvas back... |
 | `ui-from-screenshot` | `safe` | Turn a screenshot or mockup into matching UI with the project's own component... |
+| `ui-research` | `unknown` | Research a UI question before building — open the products, open-source compo... |
 | `ui-states` | `safe` | Design and build the UI states agents forget: first use, empty, loading, erro... |
 | `uxkin-research` | `safe` | Research how real products handle a screen, flow or visual style before desig... |
 | `write-design-md` | `safe` | Write or update a project's DESIGN.md from the colors, type, spacing and comp... |
@@ -4188,7 +4193,7 @@ Tổng hợp **5,784** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | :--- | :---: | :--- |
 | `party-planning` | `safe` | Estimate party food and drink quantities, select games, and draft hosting tim... |
 
-### MARKETING (429 skills)
+### MARKETING (430 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -4572,6 +4577,7 @@ Tổng hợp **5,784** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `taisly-social-media-posting` | `critical` | Use Taisly Agent Kit to prepare and publish approved short-form video posts a... |
 | `talivia-agent-kit` | `critical` | Set up and verify Talivia revenue analytics through MCP, with explicit confir... |
 | `talking-head-and-piece-to-camera` | `unknown` | The on-camera delivery craft — helping a real human film themselves talking t... |
+| `taste-copywriting` | `unknown` | Write or edit website and interface copy in ordinary language. Use for landin... |
 | `team-brief` | `safe` | Dùng khi cần GIAO VIEC cho tung nguoi trong team marketing hoac chuan bi hop ... |
 | `team-brief-global` | `safe` | Use when a leader assigns work to a marketing team member or runs a cross-fun... |
 | `team-performance-review` | `safe` | Dùng khi cần danh gia CON NGUOI trong team marketing dua tren du lieu — KPI s... |

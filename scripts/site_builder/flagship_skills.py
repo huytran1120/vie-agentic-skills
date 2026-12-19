@@ -835,7 +835,7 @@ SKILL_DEEP_GUIDES = {
             ("remotion-create", "remotion-create (programmatic React video creation)"),
             ("animate", "animate (purposeful web UI motion and transitions)"),
         ),
-        "related_blog": ("quy-trinh-motion-graphics-va-blender-5-bang-ai-agent", "Motion Graphics & Animation Workflow with AI Agents"),
+        "related_blog": ("reanimate-tai-tao-animation-web-tung-khung-hinh-voi-ai-agent", "Reanimate Skill Tutorial: Frame-by-Frame Web Animation Verification"),
         "faqs": (
             ("What does the reanimate skill do?", "It captures live web pages, videos, GIFs, or WebGL scenes frame by frame, extracts exact timing and easing curves, rebuilds the motion in code, and verifies fidelity side by side."),
             ("How do I install reanimate without NPX?", "Run ./vas install reanimate --target <agent> --mode link via the Python 3 VAS CLI, or use Copy Agent Prompt on VAS for zero-clone SHA-256 verified setup."),
@@ -866,6 +866,32 @@ SKILL_DEEP_GUIDES = {
             ("How do I install manimce-best-practices without NPX?", "Run ./vas install manimce-best-practices --target <agent> --mode link using the Python 3 VAS CLI, or copy the Agent Prompt on VAS."),
         ),
     },
+    "archify": {
+        "title_en": "Archify Skill — Interactive Architecture Diagrams & PR Walkthroughs — VAS",
+        "h1_en": "Archify Skill: Interactive Architecture Diagrams, Code Analysis & PR Walkthroughs",
+        "desc_en": "Turn requirements, Mermaid, or codebases into interactive standalone HTML diagrams (10 types), guided story videos, and PR walkthroughs with Archify (Apache-2.0) on VAS.",
+        "what_it_changes": (
+            "<p>Created by <code>tt-a1i/archify</code> (Apache-2.0), <strong>archify</strong> turns requirements, Mermaid drafts, or live repositories into interactive standalone HTML diagrams across 10 diagram types—architecture, workflow, sequence, data-flow, lifecycle/state, ERD, class, tree, timeline, and waterfall—with image/SVG/WebM export and evidence-backed Code Analysis.</p>"
+            "<ul>"
+            "<li><strong>Behavior-first canvas:</strong> Distinguishes roles with semantic types, highlights decisive guards and failure paths, and backs nodes with verified repository citations.</li>"
+            "<li><strong>PR walkthrough companion:</strong> Pair with <code>archify-pr</code> to explain git diffs, GitHub pull requests, and GitLab merge requests using dual-theme story or static diagrams.</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use archify to map the request lifecycle and failure paths of this repository into a standalone interactive HTML architecture diagram with verified file citations.",
+            "Combine archify and archify-pr to generate a dual-theme architecture diff diagram explaining the current branch changes.",
+        ),
+        "related_skills": (
+            ("archify-pr", "archify-pr (pull-request & branch-diff architecture diagrams)"),
+            ("diagram-design", "diagram-design (editorial flat HTML/SVG diagram system)"),
+            ("stack-diagram", "stack-diagram (YAML-to-SVG infrastructure & homelab diagrams)"),
+        ),
+        "related_blog": ("ve-so-do-kien-truc-flat-editorial-svg-diagram-design", "Flat Editorial SVG Architecture Diagrams Without Mermaid Slop"),
+        "faqs": (
+            ("What diagram types does the archify skill support?", "Archify supports 10 interactive diagram types—architecture, workflow, sequence, data-flow, lifecycle/state, ERD, class, tree, timeline, and waterfall—plus on-demand one-page explainers and PR walkthroughs via archify-pr."),
+            ("How do I install archify and archify-pr without NPX?", "Run ./vas install archify archify-pr --target <agent> --mode link with the Python 3 VAS CLI, or use Copy Agent Prompt on VAS for zero-clone SHA-256 verified installation."),
+        ),
+    },
 }
 
 
@@ -884,7 +910,7 @@ def _render_skill_7agent_install_html(sid):
 
 
 FLAGSHIP_SKILL_IDS = (
-    "cinematic-shot-designer",
+    "archify", "archify-pr", "cinematic-shot-designer",
     "frontend-design", "taste-design", "unslop", "heydamir-unslop", "superpowers",
     "humanizer", "impeccable", "refactoring-ui", "webapp-testing", "code-review",
     "skillevaluator", "motion-prompt", "remotion-create", "skillshare",

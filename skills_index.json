@@ -10953,6 +10953,21 @@
     "source_repo": "https://github.com/social-media-skills/skills"
   },
   {
+    "id": "ai-website-cloner",
+    "canonical_id": "ai-website-cloner",
+    "name": "ai-website-cloner",
+    "path": "skills/ai-website-cloner",
+    "description": "Rebuild existing web pages as working local code, matching their real content, assets, responsive layout, and interactions. Use for website cloning, replication, or reverse engineering, including Framer sites and animated pages.",
+    "category": "frontend",
+    "tags": [],
+    "risk": "unknown",
+    "license": "MIT",
+    "author": "JCodesMore",
+    "source": "upstream",
+    "source_repo": "https://github.com/JCodesMore/ai-website-cloner-template",
+    "source_revision": "d0aa509f43e6f73a06ec391f88f8ab4c2a8aa79c"
+  },
+  {
     "id": "ai-wrapper-product",
     "canonical_id": "ai-wrapper-product",
     "name": "ai-wrapper-product",
@@ -13700,6 +13715,36 @@
     "source_repo": "https://github.com/SDF-01/GloriousAgentSkills",
     "has_scripts": true,
     "source_revision": "f50704da7f6f3fd4018f0afbd9d158de7b7170f6"
+  },
+  {
+    "id": "archify",
+    "canonical_id": "archify",
+    "name": "archify",
+    "path": "skills/archify",
+    "description": "Use when visualizing requirements, Mermaid or code as architecture, workflow, sequence, data-flow, lifecycle/state, ERD, class, tree, timeline or waterfall diagrams. Show a complete behavior on canvas with distinct roles, the key guard or failure and the outcome. Use role sublabels and verified cards where helpful. Standalone HTML with image/SVG/WebM export and guided video. Code Analysis maps repos with repository evidence. Not for dashboards. By default, briefly offer Explainers. Generate only on request (做成一页, 用页面讲). [archify explainer: on-demand] [archify explainer: proactive].",
+    "category": "architecture",
+    "tags": [],
+    "risk": "unknown",
+    "license": "Apache-2.0",
+    "author": "tt-a1i",
+    "source": "upstream",
+    "source_repo": "https://github.com/tt-a1i/archify",
+    "source_revision": "7c60afd49a38c8b3475acd426df907494669e956"
+  },
+  {
+    "id": "archify-pr",
+    "canonical_id": "archify-pr",
+    "name": "archify-pr",
+    "path": "skills/archify-pr",
+    "description": "Explain git branch changes, diffs, GitHub pull requests and GitLab merge requests with architecture, workflow, sequence, ERD or lifecycle diagrams. Offer optional diagrams for material architecture, flow, schema or async-state changes. Build and attach Camo-safe dual-theme story or static diagrams when the user agrees or asks. Requires the core archify Skill.",
+    "category": "architecture",
+    "tags": [],
+    "risk": "unknown",
+    "license": "Apache-2.0",
+    "author": "tt-a1i",
+    "source": "upstream",
+    "source_repo": "https://github.com/tt-a1i/archify",
+    "source_revision": "7c60afd49a38c8b3475acd426df907494669e956"
   },
   {
     "id": "architect-review",
@@ -59063,6 +59108,21 @@
     "has_scripts": true
   },
   {
+    "id": "interrupt-ui",
+    "canonical_id": "interrupt-ui",
+    "name": "interrupt-ui",
+    "path": "skills/interrupt-ui",
+    "description": "Make every animation interruptible — interrupt each one halfway, find the ones that jump, restart, ignore clicks, or block the page, and fix the cause. Use when an animation jumps or restarts when triggered quickly, when a dialog, menu, or drawer can't be closed while it's opening, when clicks are ignored until an animation finishes, or when asked to check whether animations are interruptible. For building a drag or swipe from scratch use gestures; for reviewing easing and duration use review-animations.",
+    "category": "frontend",
+    "tags": [],
+    "risk": "unknown",
+    "license": "MIT",
+    "author": "Emil Kowalski",
+    "source": "upstream",
+    "source_repo": "https://github.com/emilkowalski/skills",
+    "source_revision": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
+  },
+  {
     "id": "interview-coach",
     "canonical_id": "interview-coach",
     "name": "interview-coach",
@@ -93024,6 +93084,21 @@
     "author": "renat"
   },
   {
+    "id": "taste-copywriting",
+    "canonical_id": "taste-copywriting",
+    "name": "taste-copywriting",
+    "path": "skills/taste-copywriting",
+    "description": "Write or edit website and interface copy in ordinary language. Use for landing pages, portfolios, product descriptions, navigation, buttons, forms, errors and dashboards. Keep facts precise and match the reader's language. Works independently of the design skill.",
+    "category": "marketing",
+    "tags": [],
+    "risk": "unknown",
+    "license": "MIT",
+    "author": "Leonxlnx",
+    "source": "upstream",
+    "source_repo": "https://github.com/Leonxlnx/taste-skill",
+    "source_revision": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb"
+  },
+  {
     "id": "taste-design",
     "canonical_id": "taste-design",
     "name": "taste-design",
@@ -96882,6 +96957,21 @@
     "category": "antigravity",
     "tags": [],
     "risk": "unknown"
+  },
+  {
+    "id": "ui-research",
+    "canonical_id": "ui-research",
+    "name": "ui-research",
+    "path": "skills/ui-research",
+    "description": "Research a UI question before building — open the products, open-source components, and docs that solve it best, measure what they do (states, keyboard, motion, copy), and turn it into one recommendation with exact values for this project. Can deliver the result as a handoff prompt for another agent. Use when the user asks to research a component, pattern, flow, or interaction, asks \"how do the best apps do this?\", wants references, prior art, or inspiration before designing, or asks for UI research to hand off. Not for research unrelated to interfaces. For building several versions to compare use prototype; for naming an effect use animation-vocabulary.",
+    "category": "frontend",
+    "tags": [],
+    "risk": "unknown",
+    "license": "MIT",
+    "author": "Emil Kowalski",
+    "source": "upstream",
+    "source_repo": "https://github.com/emilkowalski/skills",
+    "source_revision": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
   },
   {
     "id": "ui-review",
