@@ -169,7 +169,7 @@ def challenge(slug, lang, base, prefix):
     en = lang == "en"
     task = WORKFLOWS[slug]
     text = task[lang]
-    skills = "".join(f'<a data-catalog-skill="{sid}" rel="nofollow" href="{prefix}?lang={lang}&amp;skill={sid}">{sid}</a>'
+    skills = "".join(f'<a data-catalog-skill="{sid}" data-clean-guide-link href="{prefix}skill/{sid}/">{sid}</a>'
                      for sid in task["skills"])
     instructions = ("Use a separate clean VAS checkout per agent at the same commit. Run the setup command for that agent, "
                     "reload skills and paste this exact prompt with identical input files. Use the same time limit and number of attempts."
@@ -251,7 +251,7 @@ def generate_arena(root, output, total, versions, analytics, shell):
                 depth=route.count("/"), route=route, title_vi=titles[0], title_en=titles[1],
                 desc_vi=descriptions[0], desc_en=descriptions[1], lang=lang,
                 og_path=f"assets/remix/{slug}.jpg" if slug else "assets/social-preview.png",
-                og_size=(960, 540) if slug else (1280, 640),
+                og_size=(1200, 675) if slug else (1280, 640),
                 json_ld_list=[schema], body_html=body, total=total, versions=versions, analytics=analytics,
                 hreflang_pair=pair, alt_lang_href=prefix + ("" if index else "en/") + path,
                 extra_scripts=("arena.js",), extra_styles=("arena.css",),

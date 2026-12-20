@@ -23,16 +23,18 @@ class PackTests(unittest.TestCase):
         self.assertEqual(marker["has"], [{"type": "query", "key": "lang", "value": "en"}])
         self.assertTrue(marker["continue"])
         header = next(t for t in marker["transforms"] if t["type"] == "request.headers")
-        redirect = next(r for r in routes if r["src"] == "^/packs(?:/(.*))?$")
-        self.assertEqual(redirect["has"], [{"type": "header", "key": header["target"]["key"],
-                                            "value": header["args"]}])
-        self.assertEqual(redirect["status"], 308)
-        for path in ("/packs", "/packs/", "/packs/frontend-ui/"):
-            self.assertRegex(path, marker["src"])
-            suffix = re.fullmatch(redirect["src"], path).group(1) or ""
-            self.assertEqual(redirect["headers"]["Location"].replace("$1", suffix),
-                             "/en" + (path if path.endswith("/") else path + "/"))
-        self.assertNotRegex("/en/packs/", marker["src"])
+        for section in ("packs", "remix", "arena"):
+            redirect = next(r for r in routes if r["src"] == f"^/{section}(?:/(.*))?$")
+            self.assertEqual(redirect["has"], [{"type": "header", "key": header["target"]["key"],
+                                                "value": header["args"]}])
+            self.assertEqual(redirect["status"], 308)
+            sample = f"/{section}/manim/" if section != "packs" else "/packs/frontend-ui/"
+            for path in (f"/{section}", f"/{section}/", sample):
+                self.assertRegex(path, marker["src"])
+                suffix = re.fullmatch(redirect["src"], path).group(1) or ""
+                self.assertEqual(redirect["headers"]["Location"].replace("$1", suffix),
+                                 "/en" + (path if path.endswith("/") else path + "/"))
+            self.assertNotRegex(f"/en/{section}/", marker["src"])
         cache = next(r for r in routes if re.fullmatch(r["src"], "/api/revisions.json"))
         self.assertTrue(cache["continue"])
         self.assertEqual(cache["headers"]["Cache-Control"],

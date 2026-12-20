@@ -33,7 +33,7 @@ def gallery(lang, assets):
         loading = "lazy" if cards else "eager"
         cards.append(f'''<article class="remix-tile" data-item="{slug}">
         <a class="remix-card" href="./{slug}/" data-guide-link>
-        <img src="{assets}{slug}.jpg" alt="" loading="{loading}" width="960" height="540">
+        <img src="{assets}{slug}.jpg" alt="" loading="{loading}" width="1200" height="675">
         <div><span class="remix-label">{workflow["name"]}</span>
         <h2>{escape(text["title"])}</h2><p>{escape(text["intro"])}</p></div>
         <footer><span>{workflow["format"]}</span><b>{"Try it" if en else "Thử mẫu"} ↗</b></footer></a>
@@ -102,7 +102,7 @@ def studio(slug, lang, prefix, assets):
         for name, key, _ in SKILL_AGENT_TARGETS
     )
     steps = "".join(
-        f'<li><a data-catalog-skill="{sid}" href="{prefix}?lang={lang}&amp;skill={sid}">{sid}</a>'
+        f'<li><a data-catalog-skill="{sid}" data-clean-guide-link href="{prefix}skill/{sid}/">{sid}</a>'
         f'<p>{escape(step)}</p></li>' for sid, step in zip(workflow["skills"], text["steps"])
     )
     downloads = "".join(
@@ -209,13 +209,19 @@ def generate_remix(output, by_id, total, versions, analytics, shell):
                 schema["hasPart"] = [{"@type": "WebPage", "url": url + key + "/", "name": w[lang]["title"]}
                                      for key, w in WORKFLOWS.items()]
             suffix = " — VAS Remix" if slug else ""
+            desc_vi = item["vi"]["intro"]
+            desc_en = item["en"]["intro"]
+            if slug and len(desc_vi) < 115:
+                desc_vi = f"{desc_vi} Thử demo và chép 3 skill VAS cho AI agent."
+            if slug and len(desc_en) < 115:
+                desc_en = f"{desc_en} Try the demo and copy 3 VAS skills for your agent."
             page = output / route / "index.html"
             page.parent.mkdir(parents=True, exist_ok=True)
             page.write_text(shell(
                 depth=depth, route=route, title_vi=item["vi"]["title"] + suffix, title_en=item["en"]["title"] + suffix,
-                desc_vi=item["vi"]["intro"], desc_en=item["en"]["intro"],
+                desc_vi=desc_vi, desc_en=desc_en,
                 og_path=f"assets/remix/{slug}.jpg" if slug else "assets/social-preview.png",
-                og_size=(960, 540) if slug else (1280, 640),
+                og_size=(1200, 675) if slug else (1280, 640),
                 json_ld_list=[schema], body_html=body, total=total, versions=versions, analytics=analytics,
                 lang=lang, hreflang_pair=(PRIMARY_ORIGIN + path, PRIMARY_ORIGIN + "en/" + path),
                 alt_lang_href=prefix + ("" if lang == "en" else "en/") + path,

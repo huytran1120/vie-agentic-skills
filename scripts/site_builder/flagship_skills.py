@@ -32,7 +32,7 @@ SKILL_DEEP_GUIDES = {
     "frontend-design": {
         "title_en": "Frontend Design Skill: Zero-NPX Install for AI Agents — VAS",
         "h1_en": "Frontend Design Skill: Distinctive Production UI Without AI Templates",
-        "desc_en": "Install the frontend-design SKILL.md for Claude Code, Cursor, Codex, and Antigravity without NPX. Ground every UI in subject matter, deliberate typography, and two-pass design review.",
+        "desc_en": "Install frontend-design SKILL.md without NPX for Claude Code, Cursor, Codex & Antigravity. Ground UI in domain craft, typography, and two-pass review.",
         "what_it_changes": (
             "<p>The <strong>frontend-design</strong> skill pushes coding agents to act like a design-studio lead rather than emitting generic SaaS templates. Before writing code, the agent defines a compact design plan (4 to 6 named hex tokens, deliberate typeface roles, ASCII layout wireframes, and subject-specific principles), then audits that plan against common AI-generated tells before building.</p>"
             "<ul>"
@@ -70,7 +70,7 @@ SKILL_DEEP_GUIDES = {
     "taste-design": {
         "title_en": "Taste Design Skill: Anti-Generic DESIGN.md for AI UI — VAS",
         "h1_en": "Taste Design Skill: Semantic DESIGN.md Rules for Non-Generic Interfaces",
-        "desc_en": "Install the taste-design SKILL.md (Zero NPX) to generate strict DESIGN.md specifications with calibrated palettes, typography bans, asymmetric layouts, and spring motion rules.",
+        "desc_en": "Install taste-design SKILL.md (Zero NPX) to generate strict DESIGN.md specs with calibrated palettes, font bans, asymmetric grids, and spring motion.",
         "what_it_changes": (
             "<p><strong>taste-design</strong> translates anti-slop frontend engineering standards into a single source-of-truth <code>DESIGN.md</code> specification for Google Stitch and coding agents. Instead of vague adjectives, it encodes measurable atmosphere sliders (Density, Variance, Motion), explicit font bans, and component interaction rules.</p>"
             "<ul>"
@@ -106,9 +106,9 @@ SKILL_DEEP_GUIDES = {
         ),
     },
     "unslop": {
-        "title_en": "Unslop Skill: Strip AI Writing Patterns via CLI (Zero NPX) — VAS",
+        "title_en": "Unslop Skill: Strip AI Writing Patterns via CLI — VAS",
         "h1_en": "Unslop Skill: Deterministic CLI Cleanup for AI-Generated Text",
-        "desc_en": "Install the MIT-licensed unslop SKILL.md without NPX to pipe drafts, docs, and commit hooks through unslop --stdin --deterministic. Also compares UI unslopping with heydamir-unslop.",
+        "desc_en": "Install the MIT unslop SKILL.md without NPX to pipe drafts, docs, and commit hooks through unslop --stdin --deterministic for clean prose.",
         "what_it_changes": (
             "<p><strong>unslop</strong> (by MohamedAbdallah-14, MIT) runs as a deterministic command-line post-processing step that strips repetitive AI writing patterns before you publish docs, changelogs, or blog posts. Unlike prompt-only writing rules, piping text through <code>unslop --stdin --deterministic</code> produces reproducible output that works inside pre-commit hooks and CI checks.</p>"
             "<ul>"
@@ -146,7 +146,7 @@ SKILL_DEEP_GUIDES = {
     "heydamir-unslop": {
         "title_en": "Unslop UI Skill (heydamir-unslop): Fix AI-Looking UI — VAS",
         "h1_en": "Unslop UI Skill (heydamir-unslop): Turn Vibecoded Screens into Craft",
-        "desc_en": "Install Damir Sokolovsky's CC BY 4.0 unslop UI skill (heydamir-unslop) without NPX for Claude Code, Cursor, Codex, and Antigravity. Fixes spacing, color, icons, copy, type, and layout in 9 ordered passes.",
+        "desc_en": "Install Damir Sokolovsky's CC BY 4.0 heydamir-unslop UI skill without NPX. Fixes spacing, color, icons, copy, type, and layout in 9 ordered passes.",
         "what_it_changes": (
             "<p>Created by Damir Sokolovsky (<code>@heydamir</code>, CC BY 4.0), <strong>heydamir-unslop</strong> audits an existing React, Tailwind, HTML, or CSS screen for AI design tells (purple gradients, glowing chrome, emoji labels, uneven spacing, hype copy) and fixes them in nine ordered redline passes while preserving every real feature and section.</p>"
             "<ul>"
@@ -184,7 +184,7 @@ SKILL_DEEP_GUIDES = {
     "superpowers": {
         "title_en": "Superpowers Skill: TDD & Planning for AI Coding Agents — VAS",
         "h1_en": "Superpowers Skill: Disciplined Software Engineering for Coding Agents",
-        "desc_en": "Install Jesse Vincent's MIT-licensed Superpowers skill (obra/superpowers) without NPX for Claude Code, Cursor, Codex, and Antigravity. Chains brainstorming, planning, TDD, debugging, and verification.",
+        "desc_en": "Install Jesse Vincent's MIT Superpowers SKILL.md without NPX for Claude Code, Codex & Cursor. Chains brainstorming, planning, TDD, and verification.",
         "what_it_changes": (
             "<p><strong>Superpowers</strong> (by Jesse Vincent, <code>obra/superpowers</code>, MIT) shifts AI coding agents from impulsive vibe coding into a repeatable 7-stage engineering workflow by orchestrating 14 composable skills across intent design, implementation planning, test-driven development, systematic debugging, and evidence-based verification.</p>"
             "<ul>"
@@ -222,7 +222,7 @@ SKILL_DEEP_GUIDES = {
     "impeccable": {
         "title_en": "Impeccable Skill: Frontend UI Critique & Polish — VAS",
         "h1_en": "Impeccable Skill: Design, Critique, Polish, and Harden Product UI",
-        "desc_en": "Install the impeccable SKILL.md without NPX for Claude Code, Cursor, Codex, and Antigravity. Covers UX hierarchy, typography, color, motion, accessibility, responsive edge cases, and DESIGN.md.",
+        "desc_en": "Install impeccable SKILL.md without NPX for Claude Code, Cursor, Codex & Antigravity. Audits UX hierarchy, typography, color, motion, and DESIGN.md.",
         "what_it_changes": (
             "<p><strong>impeccable</strong> gives coding agents a structured design-engineering workflow for building, critiquing, simplifying, hardening, and animating web and mobile product interfaces—from landing pages and dashboards to forms, onboarding, and empty states.</p>"
             "<ul>"
@@ -260,7 +260,7 @@ SKILL_DEEP_GUIDES = {
     "refactoring-ui": {
         "title_en": "Refactoring UI Skill: Diagnostic Web UI Rulebook — VAS",
         "h1_en": "Refactoring UI Skill: Hierarchy, Spacing, and Color Diagnostics",
-        "desc_en": "Install the refactoring-ui SKILL.md without NPX for Claude Code, Cursor, Codex, and Antigravity. Applies the Twelve Laws and structured Tokens, Build, and Refine workflows to web UI.",
+        "desc_en": "Install refactoring-ui SKILL.md without NPX for Claude Code, Cursor, Codex & Antigravity. Applies Twelve UI Laws and Tokens/Build/Refine workflows.",
         "what_it_changes": (
             "<p>Distilled from <em>Refactoring UI</em> by Adam Wathan and Steve Schoger, <strong>refactoring-ui</strong> acts as a diagnostic rulebook that detects why a screen looks amateurish before changing a single CSS property, then routes work through Tokens, Build, or Refine workflows.</p>"
             "<ul>"
@@ -296,9 +296,9 @@ SKILL_DEEP_GUIDES = {
         ),
     },
     "webapp-testing": {
-        "title_en": "Webapp Testing Skill: Playwright Verification for Agents — VAS",
+        "title_en": "Webapp Testing Skill: Playwright QA for AI Agents — VAS",
         "h1_en": "Webapp Testing Skill: Local Playwright E2E and Visual Checks",
-        "desc_en": "Install the webapp-testing SKILL.md without NPX for Claude Code, Cursor, Codex, and Antigravity. Uses Playwright reconnaissance-then-action patterns, server lifecycle helpers, and screenshot verification.",
+        "desc_en": "Install webapp-testing SKILL.md without NPX for Claude Code, Codex & Cursor. Run Playwright reconnaissance, dev-server checks, and screenshot QA.",
         "what_it_changes": (
             "<p><strong>webapp-testing</strong> equips AI coding agents with a deterministic Playwright toolkit for testing local web apps, inspecting rendered DOM state, capturing screenshots, and surfacing browser console errors without flaky guessing.</p>"
             "<ul>"
@@ -334,9 +334,9 @@ SKILL_DEEP_GUIDES = {
         ),
     },
     "code-review": {
-        "title_en": "Code Review Skill: Standards & Spec PR Audits (Zero NPX) — VAS",
+        "title_en": "Code Review Skill: Standards & Spec PR Audits — VAS",
         "h1_en": "Code Review Skill: Two-Axis Diff Review by Matt Pocock",
-        "desc_en": "Install Matt Pocock's MIT-licensed code-review SKILL.md without NPX for Claude Code, Cursor, Codex, and Antigravity. Audits diffs along both repo standards and originating spec.",
+        "desc_en": "Install Matt Pocock's MIT code-review SKILL.md without NPX for Claude Code, Codex & Cursor. Audits PR diffs against repo standards and original specs.",
         "what_it_changes": (
             "<p>Authored by Matt Pocock (MIT), <strong>code-review</strong> structures pull-request and branch reviews along two explicit axes—<strong>Standards</strong> (does the code follow documented repository rules?) and <strong>Spec</strong> (does it actually satisfy the originating issue or specification?)—so agents catch real bugs instead of nitpicking style.</p>"
             "<ul>"
@@ -374,7 +374,7 @@ SKILL_DEEP_GUIDES = {
     "skillevaluator": {
         "title_en": "NVIDIA SkillEvaluator Skill: Benchmark AI Agent Skills — VAS",
         "h1_en": "NVIDIA SkillEvaluator Skill: Validate and Score SKILL.md Quality",
-        "desc_en": "Install the Apache-2.0 NVIDIA SkillEvaluator SKILL.md without NPX. Validate SKILL.md structure, author evals.json benchmarks, and interpret quality gates across 7 coding agents.",
+        "desc_en": "Install Apache-2.0 NVIDIA SkillEvaluator SKILL.md without NPX. Validate SKILL.md structure, write evals.json benchmarks, and score 7 coding agents.",
         "what_it_changes": (
             "<p>Built by NVIDIA (Apache-2.0), <strong>skillevaluator</strong> teaches coding agents how to run, configure, and interpret NVIDIA's multi-tier <code>SkillEvaluator</code> framework—measuring both static <code>SKILL.md</code> quality and real task-outcome lift before skills reach production.</p>"
             "<ul>"
@@ -412,7 +412,7 @@ SKILL_DEEP_GUIDES = {
     "motion-prompt": {
         "title_en": "Motion Prompt Skill: 192 Canvas 2D Visual Effects — VAS",
         "h1_en": "Motion Prompt Skill: 192 Named Canvas 2D Motion & UI Effects",
-        "desc_en": "Install the MIT-licensed motion-prompt SKILL.md (Zero NPX) by Shohei Ohtaki. Gives AI agents 192 named visual effects (#001-#192) with runnable dependency-free Canvas 2D references.",
+        "desc_en": "Install Shohei Ohtaki's MIT motion-prompt SKILL.md (Zero NPX). Equips AI agents with 192 named Canvas 2D visual effects (#001-#192) and code demos.",
         "what_it_changes": (
             "<p>Created by Shohei Ohtaki (MIT), <strong>motion-prompt</strong> gives coding and video agents a shared visual vocabulary of <strong>192 numbered effects (#001 to #192)</strong> spanning motion graphics, camera transitions, UI micro-interactions, landing-page effects, and lighting styles—each backed by a runnable, dependency-free Canvas 2D reference.</p>"
             "<ul>"
@@ -450,7 +450,7 @@ SKILL_DEEP_GUIDES = {
     "remotion-create": {
         "title_en": "Remotion Create Skill: Code-First React Videos — VAS",
         "h1_en": "Remotion Create Skill: Scaffold and Build React Videos with AI",
-        "desc_en": "Install the remotion-create SKILL.md without NPX for Claude Code, Cursor, Codex, and Antigravity. Guides project scaffolding, live preview, multi-scene timelines, and TailwindCSS styling.",
+        "desc_en": "Install remotion-create SKILL.md without NPX for Claude Code, Cursor, Codex & Antigravity. Scaffold multi-scene React video timelines with Tailwind.",
         "what_it_changes": (
             "<p><strong>remotion-create</strong> guides AI coding agents through scaffolding, previewing, and building programmatic React videos with Remotion—structuring multi-scene timelines, TailwindCSS styling, and interactive previews cleanly before final render.</p>"
             "<ul>"
@@ -488,7 +488,7 @@ SKILL_DEEP_GUIDES = {
     "humanizer": {
         "title_en": "Humanizer Skill: Remove AI Writing Tells (Zero NPX) — VAS",
         "h1_en": "Humanizer Skill: Natural Editing Based on Wikipedia AI Writing Signs",
-        "desc_en": "Install the MIT-licensed humanizer SKILL.md without NPX for Claude Code, Cursor, Codex, and Antigravity. Detects inflated hype, filler, hedging, and AI grammar patterns.",
+        "desc_en": "Install the MIT humanizer SKILL.md without NPX for Claude Code, Cursor, Codex & Antigravity. Strips inflated hype, filler, hedging, and AI clichés.",
         "what_it_changes": (
             "<p>Based on Wikipedia's comprehensive <em>Signs of AI writing</em> guide (MIT), <strong>humanizer</strong> systematically audits drafts across content, language, grammar, style, communication, and filler patterns—turning generic LLM prose into concrete, direct human writing.</p>"
             "<ul>"
@@ -526,7 +526,7 @@ SKILL_DEEP_GUIDES = {
     "skillshare": {
         "title_en": "Skillshare Skill: Sync Skills & MCP Across AI Agents — VAS",
         "h1_en": "Skillshare Skill: Manage and Sync Agent Skills, Hooks, and MCP",
-        "desc_en": "Install the MIT-licensed skillshare SKILL.md (by runkids) without NPX. Configure Skillshare CLI to install, audit, and sync skills, hooks, plugins, and MCP across coding agents.",
+        "desc_en": "Install the MIT skillshare SKILL.md (by runkids) without NPX. Audit, install, and sync skills, hooks, plugins, and MCP across 7 AI coding agents.",
         "what_it_changes": (
             "<p>Created by <code>runkids</code> (MIT), <strong>skillshare</strong> teaches coding agents how to run the Skillshare CLI safely—keeping skills, custom agents, hooks, plugins, and MCP configurations synchronized across Claude Code, Cursor, Codex, Antigravity, Windsurf, and Cline without manual folder drifting.</p>"
             "<ul>"
@@ -563,7 +563,7 @@ SKILL_DEEP_GUIDES = {
     "docker-expert": {
         "title_en": "Docker Expert Skill: Production Multi-Stage & Security — VAS",
         "h1_en": "Docker Expert Skill: Multi-Stage Builds and Container Hardening",
-        "desc_en": "Install the docker-expert SKILL.md without NPX for Claude Code, Cursor, Codex, and Antigravity. Covers multi-stage optimization, non-root security hardening, and production Compose.",
+        "desc_en": "Install docker-expert SKILL.md without NPX for Claude Code, Cursor, Codex & Antigravity. Multi-stage builds, non-root security, and production Compose.",
         "what_it_changes": (
             "<p><strong>docker-expert</strong> guides coding agents through production containerization: trimming bloated image layers with multi-stage builds, enforcing non-root runtime security, pinning base digests, and diagnosing container networking or healthcheck failures systematically.</p>"
             "<ul>"
@@ -601,7 +601,7 @@ SKILL_DEEP_GUIDES = {
     "apple-design": {
         "title_en": "Apple HIG Design Skill: iOS & macOS UI Review — VAS",
         "h1_en": "Apple Design Skill: Human Interface Guidelines Review for AI Agents",
-        "desc_en": "Install the MIT-licensed apple-design SKILL.md without NPX. Audits iOS, macOS, and cross-platform UI against Apple HIG: navigation, Dynamic Type, dark mode, Liquid Glass, and accessibility.",
+        "desc_en": "Install the MIT apple-design SKILL.md without NPX. Audits iOS and macOS UI against Apple HIG: navigation, Dynamic Type, dark mode, and Liquid Glass.",
         "what_it_changes": (
             "<p>Authored by <code>dickwu</code> (MIT), <strong>apple-design</strong> equips AI agents with structured Apple Human Interface Guidelines (HIG) checklists to review and improve iOS, macOS, and cross-platform apps—checking native navigation patterns, touch targets, typography scales, dark mode contrast, Liquid Glass surfaces, and VoiceOver accessibility.</p>"
             "<ul>"
@@ -639,7 +639,7 @@ SKILL_DEEP_GUIDES = {
     "ai-search": {
         "title_en": "AI Search (AEO/GEO) Skill: Audit ChatGPT & Perplexity — VAS",
         "h1_en": "AI Search Skill: Measure and Improve AEO / GEO Citations",
-        "desc_en": "Install the ai-search SKILL.md without NPX for Claude Code, Cursor, Codex, and Antigravity. Audits whether ChatGPT, Perplexity, Gemini, and Google AI answers cite your site.",
+        "desc_en": "Install ai-search SKILL.md without NPX for Claude Code, Cursor, Codex & Antigravity. Audits whether ChatGPT, Perplexity, and Gemini cite your site.",
         "what_it_changes": (
             "<p><strong>ai-search</strong> runs evidence-based Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) workflows across three modes—<strong>AUDIT</strong>, <strong>OPTIMIZE</strong>, and <strong>MONITOR</strong>—scoring how often ChatGPT, Perplexity, Gemini, and Google AI Overviews name and cite your pages for real buyer questions.</p>"
             "<ul>"
@@ -677,7 +677,7 @@ SKILL_DEEP_GUIDES = {
     "n8n-self-hosting": {
         "title_en": "n8n Self-Hosting Skill: Docker Compose & Caddy HTTPS — VAS",
         "h1_en": "n8n Self-Hosting Skill: Production Linux VM Setup via SSH",
-        "desc_en": "Install the MIT-licensed n8n-self-hosting SKILL.md without NPX. Deploys production n8n on Linux using Docker Compose, Caddy automatic HTTPS, and strict secret hygiene.",
+        "desc_en": "Install the MIT n8n-self-hosting SKILL.md without NPX. Deploy hardened Linux n8n via Docker Compose, Caddy automatic HTTPS, and strict secret hygiene.",
         "what_it_changes": (
             "<p>Authored by Romuald Czlonkowski (MIT), <strong>n8n-self-hosting</strong> walks coding agents through deploying a hardened, production self-hosted n8n instance on a fresh Linux VM over SSH using Docker Compose behind a Caddy reverse proxy with automatic TLS certificates.</p>"
             "<ul>"
@@ -712,7 +712,7 @@ SKILL_DEEP_GUIDES = {
         ),
     },
     "egm-review": {
-        "title_en": "EGM Review Skill (Google Elephant-Goldfish Model): Zero-NPX Install — VAS",
+        "title_en": "EGM Review Skill: Google Goldfish Design Review — VAS",
         "h1_en": "EGM Review Skill: Fresh-Context Goldfish Design Reviews for AI Agents",
         "desc_en": "Install Google's egm-review SKILL.md (Elephant-Goldfish Model, 26.8k stars, Apache-2.0) for Claude Code, Codex, Cursor, and Antigravity without NPX.",
         "what_it_changes": (
@@ -737,9 +737,9 @@ SKILL_DEEP_GUIDES = {
         ),
     },
     "skillopt-sleep": {
-        "title_en": "Microsoft SkillOpt (skillopt-sleep) Skill: Self-Optimizing SKILL.md — VAS",
+        "title_en": "Microsoft SkillOpt Skill: Self-Refining SKILL.md — VAS",
         "h1_en": "Microsoft SkillOpt (skillopt-sleep): Optimize SKILL.md via Offline Sleep Cycles",
-        "desc_en": "Install Microsoft's skillopt-sleep SKILL.md (19.8k stars, MIT) for Claude Code, Codex, Cursor, and Antigravity without NPX to auto-refine agent skills from past runs.",
+        "desc_en": "Install Microsoft's MIT skillopt-sleep SKILL.md without NPX for Claude Code, Codex, Cursor & Antigravity to refine agent skills from past sessions.",
         "what_it_changes": (
             "<p><strong>skillopt-sleep</strong> brings Microsoft's SkillOpt text-space optimization workflow (19.8k+ GitHub stars, MIT) directly to your coding agent. It reviews past session logs during an offline sleep cycle, identifies recurring user corrections or tool failures, and proposes minimal patches to your <code>SKILL.md</code> playbooks while keeping model weights frozen. Running a cycle requires the <a href=\"https://github.com/microsoft/SkillOpt/tree/7b32f4892cc4c8a0e6dc1ef46ff99087047f8027\">upstream SkillOpt-Sleep plugin</a> and its runner.</p>"
         ),
@@ -757,9 +757,9 @@ SKILL_DEEP_GUIDES = {
         ),
     },
     "research-slides": {
-        "title_en": "Research Slides Skill: Editable Academic PowerPoint Decks & OMML Math — VAS",
+        "title_en": "Research Slides Skill: Academic PPTX & OMML Math — VAS",
         "h1_en": "Research Slides Skill: Clean Academic PowerPoint Decks with Native Equations",
-        "desc_en": "Install research-slides SKILL.md (MIT) without NPX to build sparse journal-club and progress-talk PowerPoint (.pptx) decks with editable OMML equations and built-in visual QA.",
+        "desc_en": "Install research-slides SKILL.md (MIT) without NPX to build sparse academic PowerPoint (.pptx) decks with editable OMML equations and visual QA.",
         "what_it_changes": (
             "<p><strong>research-slides</strong> (MIT) replaces generic, cluttered AI slide templates with measured academic typography and a reproducible <code>pptxgenjs → OMML → LibreOffice</code> build pipeline. Output decks contain native editable PowerPoint equations and include density/visual QA scripts (<code>deck_metrics.py</code>, <code>contact_sheet.py</code>, <code>diff_decks.py</code>) for safely revising hand-edited presentations.</p>"
         ),
@@ -777,9 +777,9 @@ SKILL_DEEP_GUIDES = {
         ),
     },
     "ncu-report-skill": {
-        "title_en": "MIT HAN Lab ncu-report-skill: NVIDIA Nsight Compute CUDA Profiling — VAS",
+        "title_en": "MIT HAN Lab ncu-report-skill: CUDA Profiling — VAS",
         "h1_en": "ncu-report-skill: Automated NVIDIA Nsight Compute GPU Kernel Analysis",
-        "desc_en": "Install MIT HAN Lab's ncu-report-skill SKILL.md (MIT) without NPX to profile CUDA, Triton, and CUTLASS kernels with Nsight Compute and extract warp-stall hotspots.",
+        "desc_en": "Install MIT HAN Lab's ncu-report-skill SKILL.md (MIT) without NPX to profile CUDA, Triton, and CUTLASS kernels with Nsight Compute warp metrics.",
         "what_it_changes": (
             "<p><strong>ncu-report-skill</strong> from MIT HAN Lab (MIT) equips coding agents with Python analysis scripts (<code>analyze_reports.py</code>, <code>extract_stall_hotspots.py</code>, <code>plot_timeline.py</code>) and Blackwell CUDA references to collect Nsight Compute metrics, pinpoint memory/compute bottlenecks, and generate timeline visuals before optimizing kernels.</p>"
         ),
@@ -797,9 +797,9 @@ SKILL_DEEP_GUIDES = {
         ),
     },
     "safe-package-add": {
-        "title_en": "Safe Package Add Skill (Omni Line): Block Slopsquatting for AI Agents — VAS",
+        "title_en": "Safe Package Add Skill: Block AI Slopsquatting — VAS",
         "h1_en": "safe-package-add Skill: Stop AI Agents from Installing Hallucinated Packages",
-        "desc_en": "Install Omni Line's safe-package-add SKILL.md (MIT) without NPX so coding agents verify npm/PyPI package names, block typosquatting, and prevent supply-chain hijacking.",
+        "desc_en": "Install Omni Line's MIT safe-package-add SKILL.md without NPX to verify npm and PyPI packages, block typosquatting, and stop supply-chain attacks.",
         "what_it_changes": (
             "<p><strong>safe-package-add</strong> (MIT, Omni Line) inserts a supply-chain verification gate before your coding agent adds any dependency. It checks real registry existence, catches typosquatting and hijacked releases, and refuses hallucinated package names before editing lockfiles.</p>"
         ),
@@ -817,7 +817,7 @@ SKILL_DEEP_GUIDES = {
         ),
     },
     "reanimate": {
-        "title_en": "Reanimate Skill: Reverse-Engineer & Clone Web/Video Animations — VAS",
+        "title_en": "Reanimate Skill: Reverse-Engineer Web Animations — VAS",
         "h1_en": "Reanimate Skill: Frame-by-Frame Animation Cloning for AI Coding Agents",
         "desc_en": "Rebuild animations from websites, videos, or GIFs. Use reanimate to measure timing and easing, then compare the result frame by frame.",
         "what_it_changes": (
@@ -867,9 +867,9 @@ SKILL_DEEP_GUIDES = {
         ),
     },
     "archify": {
-        "title_en": "Archify Skill — Interactive Architecture Diagrams & PR Walkthroughs — VAS",
+        "title_en": "Archify Skill: Interactive HTML Diagrams & PRs — VAS",
         "h1_en": "Archify Skill: Interactive Architecture Diagrams, Code Analysis & PR Walkthroughs",
-        "desc_en": "Turn requirements, Mermaid, or codebases into interactive standalone HTML diagrams (10 types), guided story videos, and PR walkthroughs with Archify (Apache-2.0) on VAS.",
+        "desc_en": "Turn specs, Mermaid, or codebases into interactive standalone HTML diagrams, guided story videos, and PR walkthroughs with Archify (Apache-2.0).",
         "what_it_changes": (
             "<p>Created by <code>tt-a1i/archify</code> (Apache-2.0), <strong>archify</strong> turns requirements, Mermaid drafts, or live repositories into interactive standalone HTML diagrams across 10 diagram types—architecture, workflow, sequence, data-flow, lifecycle/state, ERD, class, tree, timeline, and waterfall—with image/SVG/WebM export and evidence-backed Code Analysis.</p>"
             "<ul>"
@@ -893,9 +893,9 @@ SKILL_DEEP_GUIDES = {
         ),
     },
     "cad": {
-        "title_en": "Text-to-CAD Skill — Parametric 3D CAD Modeling in Python (build123d) — VAS",
+        "title_en": "Text-to-CAD Skill: Python Parametric 3D CAD — VAS",
         "h1_en": "CAD Skill (Text-to-CAD): Parametric 3D Parts, Assemblies & STEP/STL Export with build123d",
-        "desc_en": "Design and edit parametric 3D CAD parts, assemblies, mechanisms, and 2D DXF cut profiles in build123d Python, with live inspection and STEP/STL/3MF/GLB export (MIT).",
+        "desc_en": "Design parametric 3D CAD parts, assemblies, mechanisms, and 2D DXF profiles in build123d Python with live preview and STEP/STL/3MF/GLB export (MIT).",
         "what_it_changes": (
             "<p>From <code>earthtojake/text-to-cad</code> (MIT), the <strong>cad</strong> skill gives AI coding agents a complete parametric 3D modeling workflow built on <strong>build123d Python</strong>—supporting live viewer inspection, named <code>model.param(...)</code> controls, manufacturability checks, kinematics, and exports to STEP, STL, 3MF, GLB, and DXF.</p>"
             "<ul>"
@@ -919,9 +919,9 @@ SKILL_DEEP_GUIDES = {
         ),
     },
     "ai-audio-studio": {
-        "title_en": "AI Audio Studio Skill — 20 Open-Source Audio Tools for Codex & Claude — VAS",
+        "title_en": "AI Audio Studio Skill: 20 Open-Source Audio Tools — VAS",
         "h1_en": "AI Audio Studio: Orchestrate Voice, Music, SFX, Captions & Mastering Locally",
-        "desc_en": "Turn Codex, Claude Code, or Antigravity into a local audio studio with hardware checks, license matrix across 20 open-source repos, and zero-NPX VAS routing (MIT).",
+        "desc_en": "Turn Codex, Claude Code, or Antigravity into a local audio studio with hardware checks, license matrix for 20 open-source repos, and zero-NPX VAS.",
         "what_it_changes": (
             "<p><strong>ai-audio-studio</strong> is an independently authored MIT orchestrator that maps the full <code>SCRIPT → VOICE → MUSIC → SFX → CAPTIONS → FINAL MIX</code> pipeline across 20 open-source audio repositories.</p>"
             "<ul>"
@@ -945,7 +945,7 @@ SKILL_DEEP_GUIDES = {
         ),
     },
     "voxcpm-voice-design": {
-        "title_en": "VoxCPM2 Voice Design Skill — Multilingual TTS & Cloning (Apache-2.0) — VAS",
+        "title_en": "VoxCPM2 Voice Design Skill: Multilingual TTS — VAS",
         "h1_en": "VoxCPM2 Voice Design & Kokoro-82M: Local Multilingual TTS and Cloning",
         "desc_en": "Run VoxCPM2 (2B, 30 languages) for voice design and controllable cloning, with Kokoro-82M CPU/Apple Silicon fallback and sibling tool routing (MIT runbook).",
         "what_it_changes": (
@@ -971,7 +971,7 @@ SKILL_DEEP_GUIDES = {
         ),
     },
     "faster-whisper": {
-        "title_en": "faster-whisper Skill — Fast Local Transcription & SRT/VTT Subtitles — VAS",
+        "title_en": "faster-whisper Skill: Fast Local SRT Subtitles — VAS",
         "h1_en": "faster-whisper: CTranslate2 Speech-to-Text, VAD & Automated Subtitles",
         "desc_en": "Transcribe audio and video up to 4x faster than Whisper with CTranslate2, Silero VAD filtering, word-level timestamps, and SRT/VTT subtitle export.",
         "what_it_changes": (
@@ -997,7 +997,7 @@ SKILL_DEEP_GUIDES = {
         ),
     },
     "mmaudio-video-sfx": {
-        "title_en": "MMAudio Video SFX Skill — Synchronized Foley & Sound Effects — VAS",
+        "title_en": "MMAudio Video SFX Skill: Synced Foley & Audio — VAS",
         "h1_en": "MMAudio: Generate Synchronized Video-to-Audio Sound Effects Locally",
         "desc_en": "Generate frame-synced foley and sound effects for silent video clips with MMAudio (MIT, large_44k_v2, ~6 GB VRAM in fp16), including prompt guardrails.",
         "what_it_changes": (
@@ -1023,7 +1023,7 @@ SKILL_DEEP_GUIDES = {
         ),
     },
     "ace-step-music-gen": {
-        "title_en": "ACE-Step 1.5 Skill — Local Open-Source AI Music Generation — VAS",
+        "title_en": "ACE-Step 1.5 Skill: Local Open-Source AI Music — VAS",
         "h1_en": "ACE-Step 1.5: Generate Full Songs & Backing Tracks Locally (MIT)",
         "desc_en": "Run ACE-Step 1.5 locally with uv, choosing 2B or XL 4B DiT models by VRAM, launching the Gradio UI or API, and comparing YuE and Sonic Pi.",
         "what_it_changes": (
@@ -1049,9 +1049,9 @@ SKILL_DEEP_GUIDES = {
         ),
     },
     "pedalboard-audio-mastering": {
-        "title_en": "Spotify Pedalboard Skill — Python Audio Mastering & Stem Mixing — VAS",
+        "title_en": "Spotify Pedalboard Skill: Python Audio Mastering — VAS",
         "h1_en": "Spotify Pedalboard: Programmatic EQ, Compression, Reverb & FFmpeg Mastering",
-        "desc_en": "Process voice stems with O(1)-memory streaming in Spotify Pedalboard (Python), pairing UVR6 stem separation, Audacity cleanup, and FFmpeg -14 LUFS loudness normalization.",
+        "desc_en": "Master voice stems with O(1)-memory streaming in Spotify Pedalboard (Python), pairing UVR6 separation, Audacity cleanup, and FFmpeg -14 LUFS audio.",
         "what_it_changes": (
             "<p>This independently authored MIT runbook wraps <code>spotify/pedalboard</code> (GPLv3) into a clean chunk-streaming mastering chain (<code>HighpassFilter → Compressor → Gain → Reverb → Limiter</code>) that keeps state continuous across buffers.</p>"
             "<ul>"
@@ -1075,7 +1075,7 @@ SKILL_DEEP_GUIDES = {
         ),
     },
     "stickman-ai-video": {
-        "title_en": "Stickman AI Video Skill — 20 Open-Source Stickman & 2D Animation Tools — VAS",
+        "title_en": "Stickman AI Video Skill: 20 2D Animation Tools — VAS",
         "h1_en": "Stickman AI Video: Orchestrate Script, Storyboard, 2D Render, Voiceover & MP4",
         "desc_en": "Build faceless stickman and 2D AI explainer videos using 20 open-source repos with license triage, Kokoro/VoxCPM2 voiceover, and zero-NPX VAS chaining (MIT).",
         "what_it_changes": (
@@ -1101,9 +1101,9 @@ SKILL_DEEP_GUIDES = {
         ),
     },
     "stickman-video-director": {
-        "title_en": "Stickman Video Director Skill — Faceless Script-to-MP4 AI Pipeline — VAS",
+        "title_en": "Stickman Video Director Skill: Script-to-MP4 AI — VAS",
         "h1_en": "Stickman Video Director: Automated Faceless Stickman Films From Code",
-        "desc_en": "Direct faceless stickman videos with storyboard approval gates, fixed-proportion rigs, planted-foot walk cycles, local voiceover sync, and FFmpeg MP4 export (MIT).",
+        "desc_en": "Direct faceless stickman videos with storyboard gates, fixed-proportion rigs, planted-foot walk cycles, local TTS sync, and FFmpeg MP4 export (MIT).",
         "what_it_changes": (
             "<p><strong>stickman-video-director</strong> turns a topic into an approved scene-by-scene storyboard, enforces consistent stick-figure proportions and planted-foot contact, and validates scene timing in Python before rendering.</p>"
             "<ul>"
@@ -1127,9 +1127,9 @@ SKILL_DEEP_GUIDES = {
         ),
     },
     "stickman-2d-rigging": {
-        "title_en": "Stickman 2D Rigging Skill — Stick, StykAnimate, Pencil2D, OpenToonz & Synfig — VAS",
+        "title_en": "Stickman 2D Rigging Skill: Open-Source 2D Tools — VAS",
         "h1_en": "Stickman & 2D Character Rigging: IK Posing, Keyframes & Transparent Export",
-        "desc_en": "Choose and operate open-source 2D & stick-figure animators (Stick, StykAnimate .piv/.stk, Pencil2D, OpenToonz, Synfig) with alpha WebM/PNG export to FFmpeg (MIT).",
+        "desc_en": "Operate open-source 2D & stick-figure animators (Stick, StykAnimate, Pencil2D, OpenToonz, Synfig) with transparent WebM/PNG export to FFmpeg (MIT).",
         "what_it_changes": (
             "<p><strong>stickman-2d-rigging</strong> guides hand-posed character animation when expressive acting or fight choreography outperforms pure code—covering fixed-length joints, IK limbs, onion-skinning, and transparent layer export.</p>"
             "<ul>"
@@ -1153,7 +1153,7 @@ SKILL_DEEP_GUIDES = {
         ),
     },
     "2d-animation-engine-router": {
-        "title_en": "2D Animation Engine Router — Motion Canvas, Remotion, GSAP, Anime.js & Manim — VAS",
+        "title_en": "2D Animation Engine Router: Manim & Remotion — VAS",
         "h1_en": "2D Animation Engine Router: Pick the Right Open-Source Motion Stack",
         "desc_en": "Select between Motion Canvas, Remotion, GSAP, Anime.js, Manim, Pencil2D, OpenToonz, and Synfig with license notes and zero-NPX VAS skill commands (MIT).",
         "what_it_changes": (

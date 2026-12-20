@@ -643,6 +643,7 @@ class PagesBuildTests(unittest.TestCase):
             self.assertIn('class="skill-review"', page.read_text())
             self.assertIn(f'data-feedback="{page.parent.name}"', page.read_text())
         self.assertIn("api/categories.json", (output / "llms.txt").read_text())
+        self.assertFalse((output / "plans").exists(), "Internal docs/plans must not be published in _site/")
         self.assertLess(sum(p.stat().st_size for p in output.rglob("*") if p.is_file()), 600_000_000)
         # 1. Homepage SEO schema upgrades
         home = (output / "index.html").read_text(encoding="utf-8")
@@ -785,6 +786,8 @@ class PagesBuildTests(unittest.TestCase):
             self.assertIn('hreflang="vi"', bench)
             self.assertIn('hreflang="en"', bench)
             self.assertEqual(bench.count('id="vas-web-analytics"'), 1)
+            self.assertIn('"@type": "Dataset"', bench)
+            self.assertIn('"@type": "FAQPage"', bench)
             self.assertNotIn('arena.js?v=', bench)
             self.assertEqual(bench.count('class="bench-task"'), 10)
             for url in re.findall(r'(?:href|src)="([^"]*benchmark/files/[^"]+)"', bench):
@@ -837,7 +840,11 @@ class PagesBuildTests(unittest.TestCase):
                 self.assertIn('hreflang="en"', detail)
                 self.assertIn('hreflang="vi"', detail)
                 self.assertEqual(detail.count('id="vas-web-analytics"'), 1)
+                self.assertIn('property="og:image:width" content="1200"', detail)
+                self.assertIn('property="og:image:height" content="675"', detail)
                 self.assertEqual(re.findall(r'data-catalog-skill="([^"]+)"', detail), skills)
+                for sid in skills:
+                    self.assertIn(f'skill/{sid}/"', detail)
                 self.assertIn("remix.js?v=", detail)
                 self.assertIn("remix.css?v=", detail)
                 self.assertIn(f'property="og:image" content="{PAGES.PRIMARY_ORIGIN}assets/remix/{slug}.jpg"', detail)

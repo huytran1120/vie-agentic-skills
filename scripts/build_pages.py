@@ -21,6 +21,7 @@ if str(Path(__file__).resolve().parent) not in sys.path:
 from site_builder.skill_directory import directory_html, extend_directory
 from site_builder.packs import generate_packs
 from site_builder.remix import generate_remix
+from site_builder.remix_data import WORKFLOWS
 from site_builder.arena import generate_arena
 from site_builder.catalog_data import publish_catalog_data
 from site_builder.assets import publish_skills, publish_registry
@@ -318,6 +319,11 @@ def generate_seo_pages(root, output, manifests, analytics):
             break
         idx_cat += 1
     extend_directory(root, flagship_ids, by_id, manifests, priority_cats)
+    # Publish all 26 Remix/Arena workflow skills without retiring any existing /skill/ URLs.
+    for wf in WORKFLOWS.values():
+        for sid in wf["skills"]:
+            if sid in by_id and sid in manifests and "/" not in sid and sid not in flagship_ids:
+                flagship_ids.append(sid)
     flagship_set = set(flagship_ids)
 
     # Map skill_id -> matching domain hubs & blogs for internal cross-linking
@@ -613,12 +619,18 @@ def generate_seo_pages(root, output, manifests, analytics):
         author = skill.get("author") or "VAS Community"
         lic = skill.get("license") or "License not specified"
         desc_raw = skill.get("description") or f"Agent skill {sid} runbook and workflow for AI coding agents."
-        desc_seo = deep_guide["desc_en"] if deep_guide else _clip(desc_raw, 152)
+        if deep_guide:
+            desc_seo = deep_guide["desc_en"]
+        else:
+            base_desc = desc_raw.rstrip(".")
+            if len(base_desc) < 115:
+                base_desc = f"{base_desc}. Install SKILL.md via VAS CLI (Zero NPX) for Claude Code, Codex, Cursor & Antigravity."
+            desc_seo = _clip(base_desc, 154)
         headings, intro = _skill_headings_and_intro(root / skill["path"] / "SKILL.md")
         file_count = len(manifest.get("files", []))
         matched_hubs = skill_to_hubs.get(sid) or []
         og_path = matched_hubs[0]["og"] if matched_hubs and (output / matched_hubs[0]["og"]).is_file() else default_og
-        title_en = deep_guide["title_en"] if deep_guide else _clip(f"{sid} — AI Agent Skill ({cat}) — VAS", 64)
+        title_en = deep_guide["title_en"] if deep_guide else _clip(f"{sid} — AI Agent Skill ({cat}) — VAS", 60)
         if sid in SKILL_SNIPPETS:
             title_en, desc_seo = SKILL_SNIPPETS[sid]
         title_vi = title_en
@@ -888,7 +900,7 @@ def generate_seo_pages(root, output, manifests, analytics):
                 title_vi="Kiểm tra SKILL.md Online & Tạo Lệnh 7 AI Agent — VAS",
                 title_en="SKILL.md Validator & 7-Agent Command Generator — VAS",
                 desc_vi="Kiểm tra chuẩn YAML frontmatter agentskills.io, ước tính token Progressive Disclosure và tạo lệnh cài Zero-NPX cho Claude Code, Cursor, Codex, Antigravity.",
-                desc_en="Free client-side SKILL.md validator: check agentskills.io YAML frontmatter, estimate Progressive Disclosure tokens, and generate zero-NPX install commands for 7 AI agents.",
+                desc_en="Free browser SKILL.md validator: check agentskills.io YAML frontmatter, estimate token budgets, and generate zero-NPX install commands for 7 AI agents.",
                 og_path=default_og, json_ld_list=val_json, body_html=val_body,
                 total=total, versions=versions, analytics=analytics, lang=lang_code,
                 hreflang_pair=val_hreflang, alt_lang_href=alt_href,
@@ -924,7 +936,7 @@ def generate_seo_pages(root, output, manifests, analytics):
     llms_lines.extend(["", "## Practical Guides (English)", ""])
     for slug, info in sorted(blog_meta.items()):
         llms_lines.append(f"- [{info['title_en']}]({PRIMARY_ORIGIN}en/blog/{slug}/)")
-    pack_routes = generate_packs(output, by_id, total, versions, analytics, _seo_page_shell)
+    pack_routes = generate_packs(output, by_id, total, versions, analytics, _seo_page_shell, flagship_set=flagship_set)
     tool_routes.extend(pack_routes)
     remix_routes = generate_remix(output, by_id, total, versions, analytics, _seo_page_shell)
     tool_routes.extend(remix_routes)
@@ -979,9 +991,11 @@ def build(root=ROOT, revision=None, report=False):
         html = html.replace('<nav class="guide-highlights" aria-label="VAS">',
                             '<nav class="guide-highlights" aria-label="VAS"><a class="text-link" href="./packs/" data-pack-link>Starter packs</a>')
     if (root / "docs/remix.js").is_file():
+        html = html.replace('href="/remix/', 'href="./remix/')
         html = html.replace('<nav class="guide-highlights" aria-label="VAS">',
                             '<nav class="guide-highlights" aria-label="VAS"><a class="text-link" href="./remix/" data-remix-link>VAS Remix ↗</a>')
     if (root / "docs/arena.js").is_file():
+        html = html.replace('href="/arena/', 'href="./arena/')
         html = html.replace('<nav class="guide-highlights" aria-label="VAS">',
                             '<nav class="guide-highlights" aria-label="VAS"><a class="text-link" href="./arena/" data-arena-link>VAS Arena ↗</a>')
     documents = ("README.md", "README_EN.md", "CATALOG.md", "LICENSE")
@@ -1001,7 +1015,7 @@ def build(root=ROOT, revision=None, report=False):
         raise ValueError(f"Refusing to replace a symlink: {output}")
     if output.exists():
         shutil.rmtree(output)
-    shutil.copytree(root / "docs", output)
+    shutil.copytree(root / "docs", output, ignore=shutil.ignore_patterns("plans"))
     publish_catalog_data(output)
     remote = publish_skills(root, output, manifests)
     if remote:

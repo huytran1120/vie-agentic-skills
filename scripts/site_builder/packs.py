@@ -32,10 +32,20 @@ EXAMPLES = {
 }
 
 
-def _detail(pack, prefix, en):
+def _clip_desc(text, limit=155):
+    text = " ".join(text.split())
+    if len(text) <= limit:
+        return text
+    cut = text[: limit - 1].rsplit(" ", 1)[0].rstrip(",;:")
+    return cut + "…"
+
+
+def _detail(pack, prefix, en, flagship_set=()):
     slug = pack["id"]
     lang = "en" if en else "vi"
     links = "".join(
+        f'<li><a data-catalog-skill="{sid}" data-clean-guide-link href="{prefix}skill/{sid}/">{sid}</a></li>'
+        if sid in flagship_set else
         f'<li><a data-catalog-skill="{sid}" href="{prefix}?lang={lang}&amp;skill={sid}">{sid}</a></li>'
         for sid in pack["skills"]
     )
@@ -58,7 +68,7 @@ def _detail(pack, prefix, en):
     <a data-guide-link data-clean-guide-link href="../">← {"All starter packs" if en else "Tất cả bộ skill"}</a>'''
 
 
-def generate_packs(output, by_id, total, versions, analytics, shell):
+def generate_packs(output, by_id, total, versions, analytics, shell, flagship_set=()):
     source = output / "packs.json"
     if not source.is_file():
         return []
@@ -76,11 +86,15 @@ def generate_packs(output, by_id, total, versions, analytics, shell):
         pair = (PRIMARY_ORIGIN + path, PRIMARY_ORIGIN + "en/" + path)
         titles = {
             "vi": f"5 skill cho {pack['vi']} — VAS" if pack else "10 bộ skill AI theo công việc — VAS",
-            "en": f"{pack['en']} — 5 skills for Claude Code, Codex & Cursor" if pack else "10 AI skill starter packs by role — VAS",
+            "en": f"{pack['en']} — 5 AI Agent Skills (Zero NPX) — VAS" if pack else "10 AI skill starter packs by role — VAS",
         }
         descriptions = {
-            "vi": pack["description_vi"] if pack else "Chọn bộ năm skill cho công việc của bạn. Xem prompt mẫu và cài cả bộ bằng một lệnh cho bảy AI agent.",
-            "en": pack["description_en"] if pack else "Pick a five-skill workflow for your role. Try a sample prompt and install the pack with one command for seven AI agents.",
+            "vi": pack["description_vi"] if pack else "Chọn bộ 5 skill AI theo công việc của bạn. Xem prompt mẫu thực tế và cài trọn bộ bằng một lệnh Zero-NPX cho 7 AI coding agent.",
+            "en": pack["description_en"] if pack else "Pick a five-skill workflow for your role. Try a sample prompt and install the pack with one Zero-NPX command for seven AI coding agents.",
+        }
+        seo_descriptions = {
+            "vi": _clip_desc(f"{pack['description_vi']} Cài bộ 5 skill ({', '.join(pack['skills'][:2])}…) bằng 1 lệnh Zero-NPX cho 7 AI agent.") if pack else descriptions["vi"],
+            "en": _clip_desc(f"{pack['description_en']} Install all 5 skills ({', '.join(pack['skills'][:2])}…) in one Zero-NPX command for 7 AI agents.") if pack else descriptions["en"],
         }
         for lang in ("vi", "en"):
             en = lang == "en"
@@ -92,7 +106,7 @@ def generate_packs(output, by_id, total, versions, analytics, shell):
             <h1>{escape(heading)}</h1></header><article class="guide-prose">
             <p class="guide-lead">{escape(descriptions[lang])}</p>'''
             if pack:
-                body += _detail(pack, prefix, en)
+                body += _detail(pack, prefix, en, flagship_set=flagship_set)
                 names = pack["skills"]
             else:
                 body += "".join(
@@ -107,7 +121,7 @@ def generate_packs(output, by_id, total, versions, analytics, shell):
             page.parent.mkdir(parents=True, exist_ok=True)
             page.write_text(shell(
                 depth=depth, route=route, title_vi=titles["vi"], title_en=titles["en"],
-                desc_vi=descriptions["vi"], desc_en=descriptions["en"], og_path="assets/social-preview.png",
+                desc_vi=seo_descriptions["vi"], desc_en=seo_descriptions["en"], og_path="assets/social-preview.png",
                 json_ld_list=[schema], body_html=body + "</article>", total=total, versions=versions,
                 analytics=analytics, lang=lang, hreflang_pair=pair,
                 alt_lang_href=prefix + ("" if en else "en/") + path,

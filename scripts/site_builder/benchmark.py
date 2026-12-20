@@ -168,10 +168,56 @@ def generate_benchmark(root, output, total, versions, analytics, shell, criteria
         page.parent.mkdir(parents=True, exist_ok=True)
         schema = {"@context": "https://schema.org", "@type": "WebPage", "name": TITLES[i],
                   "url": pair[i], "inLanguage": lang, "description": DESCS[i]}
+        dataset_schema = {
+            "@context": "https://schema.org",
+            "@type": "Dataset",
+            "name": TITLES[i],
+            "description": DESCS[i],
+            "url": pair[i],
+            "inLanguage": lang,
+            "isAccessibleForFree": True,
+            "datePublished": "2026-12-20",
+            "license": "https://opensource.org/licenses/MIT",
+            "creator": {
+                "@type": "Person",
+                "name": "Huy Tran",
+                "url": PRIMARY_ORIGIN + ("en/" if i else "") + "blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/",
+            },
+            "distribution": [
+                {
+                    "@type": "DataDownload",
+                    "encodingFormat": "application/json",
+                    "contentUrl": PRIMARY_ORIGIN + PATH + "files/results.json",
+                }
+            ],
+        }
+        faqs = (
+            (
+                ("Does the Claude Code column measure an Anthropic Claude model?",
+                 "No. In this zero-API-key benchmark run, Claude Code 2.1.353 connected to a local Qwen2.5 Coder 3B Instruct (Q4_K_M) server via llama.cpp on localhost. Do not use these scores to rank Anthropic Claude models."),
+                ("Why do the summary totals cover 8 of 10 tasks?",
+                 "Each trial had a 240-second deadline for a first source-only response. Totals and median times cover only the 8 tasks where all three setups returned an answer before timeout; all 30 trials remain inspectable below."),
+            )
+            if i else
+            (
+                ("Cột Claude Code trong thử nghiệm này có đo model Claude của Anthropic không?",
+                 "Không. Trong lần chạy không dùng API key trả phí này, Claude Code 2.1.353 kết nối với model Qwen2.5 Coder 3B Instruct (Q4_K_M) chạy cục bộ qua llama.cpp. Không dùng số liệu này để xếp hạng model Claude của Anthropic."),
+                ("Vì sao bảng tổng kết chỉ cộng điểm trên 8/10 đề?",
+                 "Mỗi lượt có tối đa 240 giây để trả mã nguồn lần đầu. Tổng điểm và trung vị thời gian chỉ tính 8 đề có đủ cả ba câu trả lời trước khi hết giờ; toàn bộ 30 lượt thử vẫn hiển thị đầy đủ bên dưới."),
+            )
+        )
+        faq_schema = {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                for q, a in faqs
+            ],
+        }
         page.write_text(shell(
             depth=route.count("/"), route=route, title_vi=TITLES[0], title_en=TITLES[1],
             desc_vi=DESCS[0], desc_en=DESCS[1], lang=lang, og_path="assets/social-preview.png",
-            og_size=(1280, 640), json_ld_list=[schema], body_html=render(report, lang, prefix),
+            og_size=(1280, 640), json_ld_list=[schema, dataset_schema, faq_schema], body_html=render(report, lang, prefix),
             total=total, versions=versions, analytics=analytics, hreflang_pair=pair,
             alt_lang_href=prefix + routes[1-i], extra_styles=("arena.css",),
         ), encoding="utf-8")
