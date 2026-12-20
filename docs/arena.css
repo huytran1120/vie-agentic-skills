@@ -22,16 +22,9 @@
 .arena-board output, .arena-score { color: var(--accent); font: 600 16px/1.4 var(--mono); white-space: nowrap }
 #board-status { font-size: 13px; margin-top: 16px }
 .agent-name { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: var(--ink) }
-.agent-mark { width: 25px; height: 25px; flex-shrink: 0; display: inline-grid; place-items: center }
-.agent-mark.claude {
-  background: repeating-conic-gradient(#cc6946 0deg 13deg, transparent 13deg 30deg); border-radius: 50%;
-}
-.agent-mark.codex { background: #245fc6; color: white; border-radius: 7px }
-.agent-mark.codex::after { content: '›_'; font: 600 16px/1 var(--mono); margin-top: -4px }
-.agent-mark.antigravity {
-  background: conic-gradient(from 225deg at 50% 0%, #6d57dd, #3275e5, #42b999, #cf6850, #6d57dd);
-  clip-path: polygon(50% 0, 100% 94%, 72% 94%, 50% 52%, 28% 94%, 0 94%);
-}
+.agent-mark { width: 25px; height: 25px; flex-shrink: 0; object-fit: contain; border-radius: 5px }
+/* Google's SVG includes transparent margins. Keep the text column aligned. */
+.agent-mark.antigravity { width: 33px; height: 33px; margin: -4px; border-radius: 0 }
 .arena-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px }
 .arena .arena-card {
   display: grid; grid-template-columns: 32% 1fr auto; align-items: center; gap: 18px;
@@ -153,4 +146,19 @@
   .bench-summary small { text-align: right }
   .bench-summary small:last-child { grid-column: 1 / -1; text-align: left }
   .bench-task { margin-bottom: 32px }
+}
+
+/* Small illustrated landmarks, with single-color glyphs for controls. */
+.arena-board h2 { display: flex; align-items: center; gap: 9px }
+.arena-action { width: 17px; height: 17px; flex-basis: 17px; stroke-width: 1.9 }
+.arena-file { gap: 6px }
+.arena a .arena-action { vertical-align: -.15em }
+#blog-theme {
+  background-image: url("./assets/icons/moon.svg");
+  background-size: 22px; background-repeat: no-repeat; background-position: center;
+  font-size: 0;
+}
+[data-theme="dark"] #blog-theme { background-image: url("./assets/icons/sun.svg") }
+@media (forced-colors: active) {
+  #blog-theme { background-image: none; font-size: 18px }
 }

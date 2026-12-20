@@ -40,6 +40,9 @@
       return value;
     };
     check(find('#library-panel').hidden && result.hidden, 'Showcase should start directly below creation and search');
+    const icons = [...doc.querySelectorAll('.examples img.tool-icon')];
+    check(icons.length === 6 && icons.every(i => i.complete && i.naturalWidth > 0 && i.alt === ''),
+      'Template and Workspace artwork should load without repeating button labels');
     const request = 'Tao video giai thich toan hoc <img src=x> private-brief-739';
     change(brief, request, 'input');
     brief.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));

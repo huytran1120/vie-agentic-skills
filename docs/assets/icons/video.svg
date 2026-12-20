@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -3 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="slate" x2="0" y2="1">
+      <stop stop-color="#596079"/><stop offset="1" stop-color="#1b1a30"/>
+    </linearGradient>
+    <linearGradient id="film" x1="0" y1="1" x2=".75" y2="0">
+      <stop stop-color="#562896"/><stop offset=".46" stop-color="#9b55e4"/><stop offset="1" stop-color="#ff9fa8"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="18" width="56" height="41" rx="7" fill="#171729"/>
+  <rect x="5" y="18" width="54" height="39" rx="6" fill="url(#film)"/>
+  <path d="M5 33h54v-7H5z" fill="#32214f" opacity=".32"/>
+  <path d="M4 20h56v10H4z" fill="url(#slate)"/>
+  <path d="M10 21h8l6 8h-8zm18 0h8l6 8h-8zm18 0h8l5 8h-7z" fill="#f3f3fe"/>
+  <g transform="rotate(-12 6 20)">
+    <rect x="4" y="10" width="56" height="10" rx="3" fill="url(#slate)" stroke="#131526"/>
+    <path d="M16 11h8l-6 8h-8zm18 0h8l-6 8h-8zm18 0h7l-5 8h-8z" fill="#fff"/>
+  </g>
+  <circle cx="9" cy="20" r="4" fill="#858797"/><circle cx="9" cy="20" r="1.8" fill="#252638"/>
+  <path d="M27 37q0-2 2-1l12 7q2 1 0 2l-12 7q-2 1-2-1Z" fill="white"/>
+</svg>

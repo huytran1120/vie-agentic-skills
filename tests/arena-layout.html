@@ -24,6 +24,17 @@
     const root = doc.documentElement;
     check(root.lang === language && doc.querySelector(ready)?.textContent, route + ' initial state');
     check(doc.querySelector('#blog-language').href.includes('agent=codex'), route + ' agent');
+    if (route !== 'benchmark/') {
+      const icons = doc.querySelectorAll('.agent-name img.agent-mark');
+      check(icons.length === 3, route+' agent icon count');
+      for (const node of icons) {
+        const agent = node.closest('[data-agent]')?.dataset.agent ||
+          node.closest('.agent-name').nextElementSibling.dataset.total;
+        check(node.complete && node.naturalWidth > 0 && node.alt === '', agent+' decorative image');
+        check(new URL(node.src).origin === location.origin && node.src.includes('/assets/brand/'+agent+'.'),
+          agent+' local brand asset');
+      }
+    }
     if (measure) for (const width of [320,390,768,1024,1440]) {
       frame.width = String(width);
       measurements.push({ language, width, route });
@@ -34,6 +45,7 @@
   try {
     for (const language of ['vi','en']) {
       const gallery = await load('',language);
+      check(gallery.querySelector('.arena-board h2 img')?.naturalWidth > 0, language+' trophy');
       const tasks = [...gallery.querySelectorAll('[data-task]')].map(e => e.dataset);
       check(tasks.length === 10,'Gallery size');
       for (const {task,version} of tasks) {
@@ -45,6 +57,7 @@
         check(doc.querySelector('[data-arena]').dataset.version === version, task+' version');
         doc.querySelector('[aria-controls=arena-prompt]').click();
         check(!doc.querySelector('#arena-prompt').hidden, task+' show prompt');
+        check(doc.querySelector('[aria-controls=arena-prompt] svg[aria-hidden=true]'), task+' keep icon after toggle');
         const boxes = [...doc.querySelectorAll('.arena-agent')];
         check(boxes.length === 3,task+' agents');
         boxes.forEach((box,i) => {

@@ -46,7 +46,11 @@
   min-height: 44px; padding: 6px 10px; font-size: 13px; font-weight: 500;
 }
 .examples button:hover, .examples .picker:hover, .composer-agent .picker:hover { background: var(--soft); border-radius: 9px; }
-.examples .icon { width: 17px; height: 17px; flex-basis: 17px; color: var(--accent); }
+.examples .tool-icon { flex: none; display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .examples .tool-icon { transition: transform .2s ease-out; }
+  .examples :is(button,.picker):is(:hover,:focus-visible,:focus-within) .tool-icon { transform: translateY(-2px); }
+}
 .home-tools .search-form { min-height: 40px; width: 225px; padding-inline: 12px; gap: 8px; margin: 0; }
 .home-tools .search-form input { height: 38px; font-size: 14px; }
 .home-tools .search-form .icon { flex-basis: 17px; }
@@ -107,7 +111,6 @@
   #hero-explore { font-size: 13px; padding-inline: 12px; gap: 6px; margin-left: auto; }
   .examples { gap: 0; }
   .examples button, .examples .picker { flex-direction: column; padding: 3px; gap: 2px; font-size: 12px; }
-  .examples .picker { flex-direction: column-reverse; }
   .home-tools .search-form input { font-size: 16px; }
   #library-panel { margin-top: 24px; }
   .catalog-heading h2 { font-size: 24px; }

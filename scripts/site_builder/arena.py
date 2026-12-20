@@ -86,8 +86,32 @@ def evidence_matches(report):
     ]}
 
 
-def nameplate(name, target):
-    return f'<span class="agent-name"><i class="agent-mark {target}" aria-hidden="true"></i>{name}</span>'
+# Original extension icons from the publishers and Google's full-color press icon.
+# https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code (2.1.353)
+# https://marketplace.visualstudio.com/items?itemName=openai.chatgpt (26.51215.41732)
+# https://antigravity.google/assets/image/brand/antigravity-icon__full-color.svg
+AGENT_ICONS = {"claude": "claude.png", "codex": "codex.png", "antigravity": "antigravity.svg"}
+
+
+ACTION_PATHS = {
+    "open": "M6 18 18 6M6 6h12v12",
+    "copy": "M9 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2ZM3 16V4a2 2 0 0 1 2-2h11",
+    "view": "M2 5h20v14H2zM6 10l2 2-2 2m6 0h5",
+    "save": "M5 4q0-2 2-2h10q2 0 2 2v18l-7-5-7 5Z",
+    "upload": "M12 16V3m-5 5 5-5 5 5M3 15v4q0 2 2 2h14q2 0 2-2v-4",
+    "download": "M12 3v13m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4",
+}
+
+
+def action_icon(name):
+    return (f'<svg class="icon arena-action" viewBox="0 0 24 24" aria-hidden="true">'
+            f'<path d="{ACTION_PATHS[name]}"/></svg>')
+
+
+def nameplate(name, target, prefix):
+    icon = f'{prefix}assets/brand/{AGENT_ICONS[target]}'
+    return (f'<span class="agent-name"><img class="agent-mark {target}" src="{icon}" '
+            f'width="25" height="25" alt="">{escape(name)}</span>')
 
 
 def setup_details(en, href):
@@ -99,7 +123,7 @@ def setup_details(en, href):
             "Cả 30 lượt đều đúng liên kết, tệp SKILL.md và biên nhận. Kết quả này chỉ kiểm tra VAS CLI. "
             "VAS chưa chạy ba agent để chấm chất lượng đầu ra.")
     return f'''<details class="arena-method"><summary>{summary}</summary>
-      <p>{note}</p><p><a href="{href}setup.json" download>{"Setup report" if en else "Tải báo cáo cài đặt"} ↓</a>
+      <p>{note}</p><p><a href="{href}setup.json" download>{"Setup report" if en else "Tải báo cáo cài đặt"} {action_icon("download")}</a>
       · <code>python3 scripts/check_arena.py</code></p></details>'''
 
 
@@ -112,18 +136,18 @@ def gallery(lang, base, prefix):
             <img src="{prefix}assets/remix/{slug}.jpg" alt="" width="192" height="108" loading="{"eager" if i < 5 else "lazy"}">
             <div><span class="arena-tag">{i:02} / {escape(item["name"])}</span>
             <h3>{escape(item[lang]["title"])}</h3><span class="arena-progress">{"Start comparison" if en else "Bắt đầu so sánh"}</span></div>
-            <span aria-hidden="true">↗</span></a>''')
-    totals = "".join(f'<div>{nameplate(name, key)}<output data-total="{key}">—</output></div>'
+            <span aria-hidden="true">{action_icon("open")}</span></a>''')
+    totals = "".join(f'<div>{nameplate(name, key, prefix)}<output data-total="{key}">—</output></div>'
                      for name, key, _ in AGENTS)
     return f'''<section class="arena" data-arena>
       <div class="arena-hero"><div>
         <span class="arena-tag">VAS REMIX / 10 {"CHALLENGES" if en else "ĐỀ THỬ"}</span>
         <h1>VAS Arena</h1>
         <p>{"Give Claude Code, Codex and Antigravity the same brief. Compare your outputs side by side and score them against the same four checks." if en else "Giao cùng một đề cho Claude Code, Codex và Antigravity. Đặt các sản phẩm cạnh nhau và chấm theo cùng bốn tiêu chí."}</p>
-        <div class="bench-links"><a href="./benchmark/" data-guide-link>{"View 30 trials" if en else "Xem 30 lượt thử"} ↗</a>
-        <a href="{base}remix/" data-guide-link>{"Browse Remix examples" if en else "Xem mẫu Remix"} ↗</a></div>
+        <div class="bench-links"><a href="./benchmark/" data-guide-link>{"View 30 trials" if en else "Xem 30 lượt thử"} {action_icon("open")}</a>
+        <a href="{base}remix/" data-guide-link>{"Browse Remix examples" if en else "Xem mẫu Remix"} {action_icon("open")}</a></div>
       </div>
-      <section class="arena-board"><h2>{"Your scores" if en else "Điểm của bạn"}</h2>
+      <section class="arena-board"><h2><img src="{prefix}assets/icons/trophy.svg" width="28" height="28" alt="">{"Your scores" if en else "Điểm của bạn"}</h2>
         {totals}
         <p id="board-status">{"Only saved tasks with all three agents count. No public scores." if en else "Chỉ tính đề đã lưu và chấm đủ ba agent. Chưa có điểm công khai."}</p>
       </section></div>
@@ -134,7 +158,7 @@ def gallery(lang, base, prefix):
     </section>'''
 
 
-def scorecard(slug, lang, agent):
+def scorecard(slug, lang, agent, prefix):
     en = lang == "en"
     name, key, folder = agent
     task = WORKFLOWS[slug]
@@ -145,15 +169,15 @@ def scorecard(slug, lang, agent):
           <select data-check="{idx}"><option value="">{"Unrated" if en else "Chưa chấm"}</option>
           <option value="1">{"Pass" if en else "Đạt"}</option><option value="0">{"Fail" if en else "Chưa đạt"}</option></select></label>''')
     return f'''<section class="arena-agent" data-agent="{key}" aria-label="{name}">
-      <h3>{nameplate(name, key)}<output class="arena-score">—</output></h3>
+      <h3>{nameplate(name, key, prefix)}<output class="arena-score">—</output></h3>
       <details><summary>{"Install skills" if en else "Cài skill"} · <code>{folder}/</code></summary>
         <code class="arena-cmd">{command}</code>
-        <button type="button" class="button secondary" data-copy="cli">{"Copy CLI command" if en else "Chép lệnh CLI"}</button>
+        <button type="button" class="button secondary" data-copy="cli">{action_icon("copy")}{"Copy CLI command" if en else "Chép lệnh CLI"}</button>
       </details>
       <div class="arena-input">
         <div class="arena-preview"><span>{"No local output" if en else "Chưa chọn sản phẩm"}</span></div>
         <input type="file" id="file-{key}" class="sr-only" accept=".jpg,.jpeg,.png,.webp,.mp4,.webm,.html,.txt,.py,.md,.srt" aria-label="{name} · {"Choose output" if en else "Chọn sản phẩm"}">
-        <label class="arena-file" for="file-{key}">＋ {"Choose file" if en else "Chọn tệp"}</label>
+        <label class="arena-file" for="file-{key}">{action_icon("upload")}{"Choose file" if en else "Chọn tệp"}</label>
         <button class="arena-remove" type="button" hidden>{"Remove" if en else "Gỡ tệp"}</button>
         <p class="arena-error" role="status"></p>
       </div>
@@ -177,17 +201,17 @@ def challenge(slug, lang, base, prefix):
     privacy = ("Attach an image or video, or inspect code as text. Files stay in memory. Save stores your scores, model names and notes in this browser. JSON includes these fields, never the files. Keep secrets out of notes."
                if en else "Chọn ảnh, video hoặc xem mã dưới dạng văn bản. Tệp chỉ xem trong phiên này. Khi lưu, điểm, tên model và ghi chú được giữ trong trình duyệt. JSON chứa các trường này, không chứa tệp. Đừng ghi thông tin nhạy cảm.")
     return f'''<section class="arena" data-arena data-slug="{slug}" data-version="{challenge_id(slug, lang)}">
-      <div class="arena-back"><a data-guide-link href="../">← VAS Arena</a> / {task["name"]} · <a href="../benchmark/#{slug}" data-guide-link>{"View benchmark" if en else "Xem kết quả thử nghiệm"} ↗</a></div>
+      <div class="arena-back"><a data-guide-link href="../">← VAS Arena</a> / {task["name"]} · <a href="../benchmark/#{slug}" data-guide-link>{"View benchmark" if en else "Xem kết quả thử nghiệm"} {action_icon("open")}</a></div>
       <div class="arena-brief"><div>
         <h1>{escape(text["title"])}</h1>
         <div class="arena-skills">{skills}</div>
         <p>{instructions}</p>
         <p>{escape(text["input"])}</p>
-        <div class="arena-buttons"><button class="button primary" type="button" data-copy="task">{"Copy shared prompt" if en else "Chép đề chung"}</button>
-        <button class="button secondary" type="button" aria-expanded="false" aria-controls="arena-prompt">{"View prompt" if en else "Xem đề"}</button></div>
+        <div class="arena-buttons"><button class="button primary" type="button" data-copy="task">{action_icon("copy")}{"Copy shared prompt" if en else "Chép đề chung"}</button>
+        <button class="button secondary" type="button" aria-expanded="false" aria-controls="arena-prompt">{action_icon("view")}<span>{"View prompt" if en else "Xem đề"}</span></button></div>
       </div><a class="arena-reference" data-guide-link href="{base}remix/{slug}/">
         <img src="{prefix}assets/remix/{slug}.jpg" width="320" height="180" alt="">
-        {"Remix reference · not an agent run" if en else "Mẫu Remix · không tính điểm"} ↗</a></div>
+        {"Remix reference · not an agent run" if en else "Mẫu Remix · không tính điểm"} {action_icon("open")}</a></div>
       <pre id="arena-prompt" hidden>{escape(text["prompt"])}</pre>
       <p id="copy-status" role="status"></p>
       <textarea id="arena-manual" readonly hidden rows="4" aria-label="{"Manual copy" if en else "Sao chép thủ công"}"></textarea>
@@ -195,15 +219,15 @@ def challenge(slug, lang, base, prefix):
       <p class="arena-help">{privacy}</p>
       <noscript>{"Enable JavaScript to compare results." if en else "Bật JavaScript để so sánh kết quả."}</noscript>
       <form id="arena-form" autocomplete="off">
-        <div class="arena-columns">{"".join(scorecard(slug, lang, agent) for agent in AGENTS)}</div>
+        <div class="arena-columns">{"".join(scorecard(slug, lang, agent, prefix) for agent in AGENTS)}</div>
         <section class="arena-result"><h2>{"Your verdict" if en else "Kết quả chấm"}</h2>
           <p id="arena-verdict" role="status"></p>
           <p>{"One point per pass. A score requires model, evidence and all four ratings. The comparison appears once all three are complete." if en else "Mỗi mục đạt được 1 điểm. Nhập model, bằng chứng và chấm cả bốn mục. Chỉ so sánh khi đủ ba kết quả."}</p>
           <div class="arena-buttons">
-            <button type="button" class="button primary" id="arena-save">{"Save locally" if en else "Lưu trên máy"}</button>
-            <button type="button" class="button secondary" id="arena-export">{"Export JSON" if en else "Xuất JSON"}</button>
+            <button type="button" class="button primary" id="arena-save">{action_icon("save")}{"Save locally" if en else "Lưu trên máy"}</button>
+            <button type="button" class="button secondary" id="arena-export">{action_icon("download")}{"Export JSON" if en else "Xuất JSON"}</button>
             <input class="sr-only" type="file" id="arena-import" accept=".json">
-            <label for="arena-import" class="button secondary">{"Import JSON" if en else "Nhập JSON"}</label>
+            <label for="arena-import" class="button secondary">{action_icon("upload")}{"Import JSON" if en else "Nhập JSON"}</label>
             <button type="button" class="text-button" id="arena-reset">{"Clear this card" if en else "Xóa phiếu này"}</button>
           </div>
           <p id="arena-status" role="status"></p>

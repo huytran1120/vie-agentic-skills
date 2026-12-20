@@ -84,7 +84,7 @@
     const panel = byId('arena-prompt');
     panel.hidden = !panel.hidden;
     toggle.setAttribute('aria-expanded', !panel.hidden);
-    toggle.textContent = panel.hidden ? t('Xem đề', 'View prompt') : t('Ẩn đề', 'Hide prompt');
+    toggle.querySelector('span').textContent = panel.hidden ? t('Xem đề', 'View prompt') : t('Ẩn đề', 'Hide prompt');
   };
   root.querySelectorAll('[data-copy]').forEach(button => {
     button.onclick = async () => {
