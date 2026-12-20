@@ -6,7 +6,7 @@ from urllib.parse import quote
 from .catalog import _skill_headings_and_intro
 
 
-def extend_directory(root, published, by_id, manifests, categories, limit=500):
+def extend_directory(root, published, by_id, manifests, categories, limit=501):
     """Prefer documented tasks with evidence of origin and distinct descriptions."""
     seen = {by_id[sid]["description"].casefold() for sid in published}
     groups = defaultdict(list)

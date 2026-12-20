@@ -271,8 +271,8 @@ def generate_seo_pages(root, output, manifests, analytics):
     default_og = "assets/social-preview.png"
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
-    # 1. Pick flagship single-segment skill pages (curated + hub & top-category expansion up to 350)
-    flagship_limit = 350
+    # 1. Pick flagship single-segment skill pages (curated + hub & top-category expansion up to 351)
+    flagship_limit = 351
     flagship_ids = []
     seen_flag = set()
 

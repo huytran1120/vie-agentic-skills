@@ -1178,6 +1178,34 @@ SKILL_DEEP_GUIDES = {
             ("How do I install the code-first animation stack without NPX?", "Run ./vas install 2d-animation-engine-router motion-canvas remotion-create manim-composer ffmpeg-skill --target <agent> --mode link."),
         ),
     },
+    "video-production-orchestrator": {
+        "title_en": "Video Production Orchestrator: Short-Form AI Video — VAS",
+        "h1_en": "Video Production Orchestrator: Multi-Stage Short-Form AI Video Pipeline",
+        "desc_en": "Orchestrate end-to-end short-form video jobs from brief, VDS style specs, voiceover, and semantic B-roll mapping to Remotion or FFmpeg rendering.",
+        "what_it_changes": (
+            "<p><strong>video-production-orchestrator</strong> (from <code>VagabondKingsman/video-automator-skills</code>, <code>PolyForm-Noncommercial-1.0.0</code>) coordinates a modular 14-skill pipeline for short-form Reels, Shorts, and TikTok production—separating isolated job artifacts in TOML from final rendering.</p>"
+            "<ul>"
+            "<li><strong>Stage-gated TOML artifacts:</strong> Chains <code>video-job-manager</code>, <code>video-design-spec-builder</code>, <code>video-creative-planner</code>, <code>asset-semantic-extractor</code>, <code>semantic-asset-mapper</code>, <code>shot-coverage-planner</code>, and <code>video-render-plan-builder</code>.</li>"
+            "<li><strong>Audio &amp; visual repair skills:</strong> Integrates <code>ausynclab-voice</code>, <code>audio-deduplicate</code>, <code>word-timestamps-extractor</code>, and <code>fal-image-generator</code> before handing off to <code>video-renderer</code>.</li>"
+            "<li><strong>License notice:</strong> Distributed under <code>PolyForm-Noncommercial-1.0.0</code> (Required Notice: Copyright (c) 2026 bachdyon) for personal, educational, research, and noncommercial projects.</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use video-production-orchestrator and video-job-manager to initialize a 30-second product explainer job, draft the creative plan, map local raw_assets, and output the TOML render plan.",
+            "Run video-design-spec-builder on my reference clip to extract a reusable Video Design Specification (VDS), then plan shot coverage and Remotion rendering.",
+        ),
+        "related_skills": (
+            ("remotion-create", "remotion-create (React programmatic video creation)"),
+            ("ffmpeg-skill", "ffmpeg-skill (local FFmpeg trimming, encoding, and filters)"),
+            ("editonny", "editonny (automated transcript-driven video rough cuts)"),
+            ("watch", "watch (local and multimodal video frame inspection)"),
+        ),
+        "related_blog": ("bo-skill-dung-video", "AI Video Editing Skill Stack for Coding Agents"),
+        "faqs": (
+            ("How do I install the full 14-skill video-automator suite without NPX?", "Run ./vas install video-production-orchestrator video-job-manager video-design-spec-builder video-creative-planner asset-semantic-extractor semantic-asset-mapper shot-coverage-planner video-render-plan-builder video-renderer audio-deduplicate word-timestamps-extractor ausynclab-voice fal-image-generator tiktok-video-downloader --target <agent> --mode link."),
+            ("What license applies to video-production-orchestrator?", "It is licensed under PolyForm Noncommercial License 1.0.0 (Copyright (c) 2026 bachdyon). Personal, educational, research, and noncommercial use are permitted; commercial use requires permission from the upstream author."),
+        ),
+    },
 }
 
 
@@ -1222,7 +1250,7 @@ FLAGSHIP_SKILL_IDS = (
     "hook-writer", "egm-review", "skillopt-sleep", "research-slides", "ncu-report-skill",
     "safe-package-add", "ai-audio-studio", "voxcpm-voice-design", "faster-whisper", "mmaudio-video-sfx",
     "ace-step-music-gen", "pedalboard-audio-mastering", "stickman-ai-video", "stickman-video-director", "stickman-2d-rigging",
-    "2d-animation-engine-router",
+    "2d-animation-engine-router", "video-production-orchestrator",
 )
 
 # Short editorial metadata for skills without a full deep guide.

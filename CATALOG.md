@@ -1,6 +1,6 @@
 # Vie Agentic Skill (VAS) - Catalog
 
-Tổng hợp **5,856** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
+Tổng hợp **5,870** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
 
 | Danh mục | Số lượng | Lệnh cài đặt nhanh |
 | :--- | :---: | :--- |
@@ -78,7 +78,7 @@ Tổng hợp **5,856** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **lifestyle** | 1 skills | `./vas install --category lifestyle --target codex` |
 | **marketing** | 432 skills | `./vas install --category marketing --target codex` |
 | **mcp** | 8 skills | `./vas install --category mcp --target codex` |
-| **media** | 159 skills | `./vas install --category media --target codex` |
+| **media** | 163 skills | `./vas install --category media --target codex` |
 | **media-processing** | 3 skills | `./vas install --category media-processing --target codex` |
 | **memory** | 7 skills | `./vas install --category memory --target codex` |
 | **meta** | 38 skills | `./vas install --category meta --target codex` |
@@ -115,7 +115,7 @@ Tổng hợp **5,856** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **tools** | 1 skills | `./vas install --category tools --target codex` |
 | **travel** | 1 skills | `./vas install --category travel --target codex` |
 | **uncategorized** | 9 skills | `./vas install --category uncategorized --target codex` |
-| **video** | 9 skills | `./vas install --category video --target codex` |
+| **video** | 19 skills | `./vas install --category video --target codex` |
 | **voice-agents** | 10 skills | `./vas install --category voice-agents --target codex` |
 | **web** | 3 skills | `./vas install --category web --target codex` |
 | **web-development** | 70 skills | `./vas install --category web-development --target codex` |
@@ -4694,7 +4694,7 @@ Tổng hợp **5,856** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `protect-mcp-governance` | `critical` | Agent governance skill for MCP tool calls — Cedar policy authoring, shadow-to... |
 | `serply-search-mcp` | `safe` | Search Google, Bing, Google News and Google Scholar, and read public pages, w... |
 
-### MEDIA (159 skills)
+### MEDIA (163 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -4710,6 +4710,8 @@ Tổng hợp **5,856** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `ai-storyboard-generator` | `critical` | Install and use the official AI Storyboard Generator package, pinned by diges... |
 | `anidoodle` | `safe` | Code-drawn stills, films, 3D motion graphics, explainers and web animations i... |
 | `atlas-cloud-media` | `critical` | Generate Atlas Cloud images and videos through its asynchronous media API wit... |
+| `audio-deduplicate` | `unknown` | Làm sạch bản ghi giọng nói WAV/MP3 theo workflow 2-phase semantic — AI viết l... |
+| `ausynclab-voice` | `unknown` | Làm việc với AusyncLab voice và Text-to-Speech API để liệt kê voice, gợi ý vo... |
 | `beatra` | `critical` | Install and use the official AI Media Generator package, pinned by digest, fo... |
 | `beatra-ai-video-studio` | `critical` | Install and use the official Beatra AI Video Studio package, pinned by digest... |
 | `broll` | `safe` | How to find, watch and cut B-roll in a vlog - clips with no speech placed by ... |
@@ -4720,6 +4722,7 @@ Tổng hợp **5,856** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `ecommerce-listing-image-set` | `critical` | Install and use the official Ecommerce Product Images package, pinned by dige... |
 | `edit-video` | `safe` | The one-command first-pass edit. Takes footage from raw video/, transcribes i... |
 | `editonny` | `safe` | Use when installing, preparing, diagnosing, or updating editonny, or editing ... |
+| `fal-image-generator` | `unknown` | Sinh ảnh AI bằng fal.ai (model nano-banana / flux) từ prompt, hỗ trợ multi-re... |
 | `ffmpeg-skill` | `safe` | Edit video and audio with local FFmpeg from natural-language requests: cut, t... |
 | `figma-roundtrip` | `safe` | Keeps a video motion-graphics kit and its editable Figma boards in sync - the... |
 | `film-crew` | `safe` | Turn a one-line AI video idea into a shot list and per-shot, model-ready prom... |
@@ -4855,6 +4858,7 @@ Tổng hợp **5,856** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `watch-igaming` | `safe` | Reviews a video link or local screen recording from transcript and scene-chan... |
 | `web-media-getter` | `safe` | One query across free image / video / GIF APIs (stock + historical/archival +... |
 | `wechat-cover-maker` | `critical` | Install and use the official WeChat Article Cover package, pinned by digest, ... |
+| `word-timestamps-extractor` | `unknown` | Trích xuất transcript narration có timestamp cấp câu và cấp từ; script hiện d... |
 | `youtube-export` | `safe` | DaVinci Resolve Deliver settings for great YouTube quality without 25 GB file... |
 | `zhongcao-cover-maker` | `critical` | Install and use the official Xiaohongshu Cover Maker package, pinned by diges... |
 
@@ -5906,17 +5910,27 @@ Tổng hợp **5,856** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `sam-altman` | `safe` | Persona fictícia inspirada em temas públicos associados a Sam Altman; sem rep... |
 | `user-thoughts` | `critical` | Persist user decisions and project constraints to mdbase across sessions. Use... |
 
-### VIDEO (9 skills)
+### VIDEO (19 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
 | `2d-animation-engine-router` | `safe` | Choose the right open-source 2D motion or video animation engine for an AI ag... |
+| `asset-semantic-extractor` | `unknown` | Sinh TOML semantic index cho ảnh/video raw để các skill phía sau map vào kịch... |
 | `faiz-editorial-film-edit` | `unknown` | Edit a talking-head or presenter video into a soft archival editorial film (b... |
 | `opencut` | `safe` | Open-source programmatic video editing and timeline composition with OpenCut.... |
 | `reverse-any-video` | `unknown` | Rebuild any video file as an editable HyperFrames project - motion graphics, ... |
+| `semantic-asset-mapper` | `unknown` | Khớp transcript hoặc scene intents với asset ảnh/video đã được index ngữ nghĩ... |
+| `shot-coverage-planner` | `unknown` | Giải quyết coverage shortage và lặp asset trong baseline semantic mapping bằn... |
 | `stickman-ai-video` | `safe` | Orchestrate an open-source Stickman and 2D AI video production workflow (SCRI... |
 | `stickman-video-director` | `safe` | Direct and produce faceless stickman explainer videos from script to MP4: sto... |
 | `style-sampling` | `unknown` | Make a new episode in a proven video style - Collage Explainer, Finance Expla... |
+| `tiktok-video-downloader` | `unknown` | Download TikTok videos or slide images through the TikWM form API and save th... |
+| `video-creative-planner` | `unknown` | Biến yêu cầu video mới (kèm Video Design Specification tùy chọn) thành creati... |
+| `video-design-spec-builder` | `unknown` | Xây dựng Video Design Specification (VDS) tái sử dụng được từ video gốc, giữ ... |
+| `video-job-manager` | `unknown` | Tạo và quản lý các video job sản xuất biệt lập, gồm metadata yêu cầu, asset đ... |
+| `video-production-orchestrator` | `unknown` | Điều phối toàn bộ pipeline video short-form dài hạn từ video mẫu, yêu cầu sán... |
+| `video-render-plan-builder` | `unknown` | Chuyển VDS, creative plan, transcript, và semantic asset mapping thành TOML e... |
+| `video-renderer` | `unknown` | Render video short-form cuối cùng từ TOML render plan, voice audio, source as... |
 | `youtube-notetaker` | `critical` | Turn YouTube talks into local study notes with slides, transcripts, editable ... |
 | `yt-tutor-video-edit` | `unknown` | Faiz's YouTube tutorial workflow, from a raw screen recording to an upload-re... |
 

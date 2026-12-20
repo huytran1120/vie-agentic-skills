@@ -14440,6 +14440,30 @@
     "source_path": "skills/en/50-asset-resize-global/SKILL.md"
   },
   {
+    "id": "asset-semantic-extractor",
+    "canonical_id": "asset-semantic-extractor",
+    "name": "asset-semantic-extractor",
+    "path": "skills/asset-semantic-extractor",
+    "description": "Sinh TOML semantic index cho ảnh/video raw để các skill phía sau map vào kịch bản. Ưu tiên đọc từ asset-index SQLite vector DB (mỗi file gọi Gemini đúng 1 lần trong toàn bộ project), chỉ fallback về probe + vision pass tươi khi không có index.",
+    "category": "video",
+    "tags": [
+      "video-automator-skills",
+      "semantic-index",
+      "gemini",
+      "b-roll",
+      "toml"
+    ],
+    "risk": "unknown",
+    "source": "https://github.com/VagabondKingsman/video-automator-skills/tree/feec5e62a220fa5e3e86de34c4912cc184bc7406/skills/asset_semantic_extractor",
+    "source_repo": "VagabondKingsman/video-automator-skills",
+    "author": "bachdyon (VagabondKingsman)",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "license_source": "https://github.com/VagabondKingsman/video-automator-skills/blob/feec5e62a220fa5e3e86de34c4912cc184bc7406/LICENSE",
+    "source_revision": "feec5e62a220fa5e3e86de34c4912cc184bc7406",
+    "source_path": "skills/asset_semantic_extractor",
+    "has_scripts": true
+  },
+  {
     "id": "asset-spec",
     "canonical_id": "asset-spec",
     "name": "asset-spec",
@@ -14787,6 +14811,30 @@
     "source_revision": "f50704da7f6f3fd4018f0afbd9d158de7b7170f6"
   },
   {
+    "id": "audio-deduplicate",
+    "canonical_id": "audio-deduplicate",
+    "name": "audio-deduplicate",
+    "path": "skills/audio-deduplicate",
+    "description": "Làm sạch bản ghi giọng nói WAV/MP3 theo workflow 2-phase semantic — AI viết lại nội dung không lặp vào TOML, sau đó căn keep flag từng token để render audio cuối.",
+    "category": "media",
+    "tags": [
+      "video-automator-skills",
+      "audio-cleanup",
+      "faster-whisper",
+      "deduplicate",
+      "voiceover"
+    ],
+    "risk": "unknown",
+    "source": "https://github.com/VagabondKingsman/video-automator-skills/tree/feec5e62a220fa5e3e86de34c4912cc184bc7406/skills/audio-deduplicate",
+    "source_repo": "VagabondKingsman/video-automator-skills",
+    "author": "bachdyon (VagabondKingsman)",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "license_source": "https://github.com/VagabondKingsman/video-automator-skills/blob/feec5e62a220fa5e3e86de34c4912cc184bc7406/LICENSE",
+    "source_revision": "feec5e62a220fa5e3e86de34c4912cc184bc7406",
+    "source_path": "skills/audio-deduplicate",
+    "has_scripts": true
+  },
+  {
     "id": "audio-design",
     "canonical_id": "audio-design",
     "name": "audio-design",
@@ -15024,6 +15072,31 @@
     "risk": "critical",
     "source": "community",
     "author": "renat"
+  },
+  {
+    "id": "ausynclab-voice",
+    "canonical_id": "ausynclab-voice",
+    "name": "ausynclab-voice",
+    "path": "skills/ausynclab-voice",
+    "description": "Làm việc với AusyncLab voice và Text-to-Speech API để liệt kê voice, gợi ý voice cho creative plan, lưu setting voice ưa thích, sinh audio narration mp3 hoặc wav, và (tùy chọn) hậu xử lý tăng/giảm tốc WAV sau TTS bằng pydub.",
+    "category": "media",
+    "tags": [
+      "video-automator-skills",
+      "tts",
+      "voiceover",
+      "narration",
+      "ausynclab",
+      "audio"
+    ],
+    "risk": "unknown",
+    "source": "https://github.com/VagabondKingsman/video-automator-skills/tree/feec5e62a220fa5e3e86de34c4912cc184bc7406/skills/ausynclab_voice",
+    "source_repo": "VagabondKingsman/video-automator-skills",
+    "author": "bachdyon (VagabondKingsman)",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "license_source": "https://github.com/VagabondKingsman/video-automator-skills/blob/feec5e62a220fa5e3e86de34c4912cc184bc7406/LICENSE",
+    "source_revision": "feec5e62a220fa5e3e86de34c4912cc184bc7406",
+    "source_path": "skills/ausynclab_voice",
+    "has_scripts": true
   },
   {
     "id": "auth-implementation-patterns",
@@ -39669,6 +39742,30 @@
     ],
     "risk": "critical",
     "source": "https://github.com/fal-ai-community/skills/blob/main/skills/claude.ai/fal-image-edit/SKILL.md"
+  },
+  {
+    "id": "fal-image-generator",
+    "canonical_id": "fal-image-generator",
+    "name": "fal-image-generator",
+    "path": "skills/fal-image-generator",
+    "description": "Sinh ảnh AI bằng fal.ai (model nano-banana / flux) từ prompt, hỗ trợ multi-reference image để cố định nhân vật. Lưu ảnh vào jobs/<id>/input/raw_assets/images/ai_generated/ để watcher asset-index tự pickup và pipeline tiếp tục như asset thật.",
+    "category": "media",
+    "tags": [
+      "video-automator-skills",
+      "fal-ai",
+      "flux",
+      "image-generation",
+      "character-consistency"
+    ],
+    "risk": "unknown",
+    "source": "https://github.com/VagabondKingsman/video-automator-skills/tree/feec5e62a220fa5e3e86de34c4912cc184bc7406/skills/fal_image_generator",
+    "source_repo": "VagabondKingsman/video-automator-skills",
+    "author": "bachdyon (VagabondKingsman)",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "license_source": "https://github.com/VagabondKingsman/video-automator-skills/blob/feec5e62a220fa5e3e86de34c4912cc184bc7406/LICENSE",
+    "source_revision": "feec5e62a220fa5e3e86de34c4912cc184bc7406",
+    "source_path": "skills/fal_image_generator",
+    "has_scripts": true
   },
   {
     "id": "fal-platform",
@@ -88242,6 +88339,30 @@
     "license_source": "https://github.com/LambdaTest/agent-skills/blob/main/LICENSE"
   },
   {
+    "id": "semantic-asset-mapper",
+    "canonical_id": "semantic-asset-mapper",
+    "name": "semantic-asset-mapper",
+    "path": "skills/semantic-asset-mapper",
+    "description": "Khớp transcript hoặc scene intents với asset ảnh/video đã được index ngữ nghĩa, sinh TOML timeline mapping với start, end, file_path, đoạn source được chọn và lý do.",
+    "category": "video",
+    "tags": [
+      "video-automator-skills",
+      "timeline-mapping",
+      "semantic-search",
+      "b-roll",
+      "toml"
+    ],
+    "risk": "unknown",
+    "source": "https://github.com/VagabondKingsman/video-automator-skills/tree/feec5e62a220fa5e3e86de34c4912cc184bc7406/skills/semantic_asset_mapper",
+    "source_repo": "VagabondKingsman/video-automator-skills",
+    "author": "bachdyon (VagabondKingsman)",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "license_source": "https://github.com/VagabondKingsman/video-automator-skills/blob/feec5e62a220fa5e3e86de34c4912cc184bc7406/LICENSE",
+    "source_revision": "feec5e62a220fa5e3e86de34c4912cc184bc7406",
+    "source_path": "skills/semantic_asset_mapper",
+    "has_scripts": true
+  },
+  {
     "id": "semantic-versioning",
     "canonical_id": "semantic-versioning",
     "name": "semantic-versioning",
@@ -89992,6 +90113,30 @@
     "license": "MIT",
     "source": "upstream",
     "source_repo": "https://github.com/social-media-skills/skills"
+  },
+  {
+    "id": "shot-coverage-planner",
+    "canonical_id": "shot-coverage-planner",
+    "name": "shot-coverage-planner",
+    "path": "skills/shot-coverage-planner",
+    "description": "Giải quyết coverage shortage và lặp asset trong baseline semantic mapping bằng cách ra quyết định kiểu editor sáng tạo (cutaway B-roll, hold + Ken Burns, slowdown). Thiết kế cho AI agent (không gọi LLM nội bộ) — agent đọc context, áp khung quyết định, và viết decisions JSON để 1 helper script nhỏ apply lên TOML.",
+    "category": "video",
+    "tags": [
+      "video-automator-skills",
+      "shot-coverage",
+      "b-roll",
+      "ken-burns",
+      "cutaway"
+    ],
+    "risk": "unknown",
+    "source": "https://github.com/VagabondKingsman/video-automator-skills/tree/feec5e62a220fa5e3e86de34c4912cc184bc7406/skills/shot_coverage_planner",
+    "source_repo": "VagabondKingsman/video-automator-skills",
+    "author": "bachdyon (VagabondKingsman)",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "license_source": "https://github.com/VagabondKingsman/video-automator-skills/blob/feec5e62a220fa5e3e86de34c4912cc184bc7406/LICENSE",
+    "source_revision": "feec5e62a220fa5e3e86de34c4912cc184bc7406",
+    "source_path": "skills/shot_coverage_planner",
+    "has_scripts": true
   },
   {
     "id": "sidebar-polish",
@@ -96702,6 +96847,30 @@
     "source_repo": "https://github.com/social-media-skills/skills"
   },
   {
+    "id": "tiktok-video-downloader",
+    "canonical_id": "tiktok-video-downloader",
+    "name": "tiktok-video-downloader",
+    "path": "skills/tiktok-video-downloader",
+    "description": "Download TikTok videos or slide images through the TikWM form API and save them into raw_assets/ or jobs/<id>/input/raw_assets/ for the video pipeline.",
+    "category": "video",
+    "tags": [
+      "video-automator-skills",
+      "tiktok",
+      "tikwm",
+      "asset-ingestion",
+      "short-form"
+    ],
+    "risk": "unknown",
+    "source": "https://github.com/VagabondKingsman/video-automator-skills/tree/feec5e62a220fa5e3e86de34c4912cc184bc7406/skills/video_downloader",
+    "source_repo": "VagabondKingsman/video-automator-skills",
+    "author": "bachdyon (VagabondKingsman)",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "license_source": "https://github.com/VagabondKingsman/video-automator-skills/blob/feec5e62a220fa5e3e86de34c4912cc184bc7406/LICENSE",
+    "source_revision": "feec5e62a220fa5e3e86de34c4912cc184bc7406",
+    "source_path": "skills/video_downloader",
+    "has_scripts": true
+  },
+  {
     "id": "tiktok-video-publishing",
     "canonical_id": "tiktok-video-publishing",
     "name": "tiktok-video-publishing",
@@ -100395,6 +100564,54 @@
     "author": "274326424"
   },
   {
+    "id": "video-creative-planner",
+    "canonical_id": "video-creative-planner",
+    "name": "video-creative-planner",
+    "path": "skills/video-creative-planner",
+    "description": "Biến yêu cầu video mới (kèm Video Design Specification tùy chọn) thành creative plan, kịch bản, scene intents, overlay text và asset requirements ở mức sẵn sàng đưa vào pipeline video short-form.",
+    "category": "video",
+    "tags": [
+      "video-automator-skills",
+      "creative-plan",
+      "scriptwriting",
+      "storyboard",
+      "short-form"
+    ],
+    "risk": "unknown",
+    "source": "https://github.com/VagabondKingsman/video-automator-skills/tree/feec5e62a220fa5e3e86de34c4912cc184bc7406/skills/video_creative_planner",
+    "source_repo": "VagabondKingsman/video-automator-skills",
+    "author": "bachdyon (VagabondKingsman)",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "license_source": "https://github.com/VagabondKingsman/video-automator-skills/blob/feec5e62a220fa5e3e86de34c4912cc184bc7406/LICENSE",
+    "source_revision": "feec5e62a220fa5e3e86de34c4912cc184bc7406",
+    "source_path": "skills/video_creative_planner"
+  },
+  {
+    "id": "video-design-spec-builder",
+    "canonical_id": "video-design-spec-builder",
+    "name": "video-design-spec-builder",
+    "path": "skills/video-design-spec-builder",
+    "description": "Xây dựng Video Design Specification (VDS) tái sử dụng được từ video gốc, giữ nguyên DNA phong cách và xóa thông tin nhận diện cá nhân. Dùng khi user yêu cầu tạo, chuyển đổi, chuẩn hóa, hoặc tái sử dụng phong cách video short-form cho TikTok/Reels/Shorts.",
+    "category": "video",
+    "tags": [
+      "video-automator-skills",
+      "design-spec",
+      "vds",
+      "gemini",
+      "tiktok",
+      "reels"
+    ],
+    "risk": "unknown",
+    "source": "https://github.com/VagabondKingsman/video-automator-skills/tree/feec5e62a220fa5e3e86de34c4912cc184bc7406/skills/video_design_spec_builder",
+    "source_repo": "VagabondKingsman/video-automator-skills",
+    "author": "bachdyon (VagabondKingsman)",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "license_source": "https://github.com/VagabondKingsman/video-automator-skills/blob/feec5e62a220fa5e3e86de34c4912cc184bc7406/LICENSE",
+    "source_revision": "feec5e62a220fa5e3e86de34c4912cc184bc7406",
+    "source_path": "skills/video_design_spec_builder",
+    "has_scripts": true
+  },
+  {
     "id": "video-downloader",
     "canonical_id": "video-downloader",
     "name": "video-downloader",
@@ -100455,6 +100672,100 @@
     "license_source": "https://github.com/appariciojunior/video-editor-skills/blob/6709678d7d5b169149e13480428e12b0f09a47f0/LICENSE",
     "source_revision": "6709678d7d5b169149e13480428e12b0f09a47f0",
     "source_path": "skills/video-editor-setup/SKILL.md"
+  },
+  {
+    "id": "video-job-manager",
+    "canonical_id": "video-job-manager",
+    "name": "video-job-manager",
+    "path": "skills/video-job-manager",
+    "description": "Tạo và quản lý các video job sản xuất biệt lập, gồm metadata yêu cầu, asset đầu vào, artifact theo stage, status, theo dõi stale, và path chuẩn cho pipeline video.",
+    "category": "video",
+    "tags": [
+      "video-automator-skills",
+      "job-manager",
+      "pipeline",
+      "toml",
+      "artifacts"
+    ],
+    "risk": "unknown",
+    "source": "https://github.com/VagabondKingsman/video-automator-skills/tree/feec5e62a220fa5e3e86de34c4912cc184bc7406/skills/video_job_manager",
+    "source_repo": "VagabondKingsman/video-automator-skills",
+    "author": "bachdyon (VagabondKingsman)",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "license_source": "https://github.com/VagabondKingsman/video-automator-skills/blob/feec5e62a220fa5e3e86de34c4912cc184bc7406/LICENSE",
+    "source_revision": "feec5e62a220fa5e3e86de34c4912cc184bc7406",
+    "source_path": "skills/video_job_manager",
+    "has_scripts": true
+  },
+  {
+    "id": "video-production-orchestrator",
+    "canonical_id": "video-production-orchestrator",
+    "name": "video-production-orchestrator",
+    "path": "skills/video-production-orchestrator",
+    "description": "Điều phối toàn bộ pipeline video short-form dài hạn từ video mẫu, yêu cầu sáng tạo mới, raw asset, sinh voice, transcribe, semantic mapping, render plan, đến render cuối cùng.",
+    "category": "video",
+    "tags": [
+      "video-automator-skills",
+      "short-form",
+      "orchestrator",
+      "remotion",
+      "ffmpeg"
+    ],
+    "risk": "unknown",
+    "source": "https://github.com/VagabondKingsman/video-automator-skills/tree/feec5e62a220fa5e3e86de34c4912cc184bc7406/skills/video_production_orchestrator",
+    "source_repo": "VagabondKingsman/video-automator-skills",
+    "author": "bachdyon (VagabondKingsman)",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "license_source": "https://github.com/VagabondKingsman/video-automator-skills/blob/feec5e62a220fa5e3e86de34c4912cc184bc7406/LICENSE",
+    "source_revision": "feec5e62a220fa5e3e86de34c4912cc184bc7406",
+    "source_path": "skills/video_production_orchestrator"
+  },
+  {
+    "id": "video-render-plan-builder",
+    "canonical_id": "video-render-plan-builder",
+    "name": "video-render-plan-builder",
+    "path": "skills/video-render-plan-builder",
+    "description": "Chuyển VDS, creative plan, transcript, và semantic asset mapping thành TOML edit decision list chi tiết với crop, timing, text overlay, subtitle, motion, audio, transition, và chỉ thị render.",
+    "category": "video",
+    "tags": [
+      "video-automator-skills",
+      "render-plan",
+      "edl",
+      "toml",
+      "subtitles"
+    ],
+    "risk": "unknown",
+    "source": "https://github.com/VagabondKingsman/video-automator-skills/tree/feec5e62a220fa5e3e86de34c4912cc184bc7406/skills/video_render_plan_builder",
+    "source_repo": "VagabondKingsman/video-automator-skills",
+    "author": "bachdyon (VagabondKingsman)",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "license_source": "https://github.com/VagabondKingsman/video-automator-skills/blob/feec5e62a220fa5e3e86de34c4912cc184bc7406/LICENSE",
+    "source_revision": "feec5e62a220fa5e3e86de34c4912cc184bc7406",
+    "source_path": "skills/video_render_plan_builder",
+    "has_scripts": true
+  },
+  {
+    "id": "video-renderer",
+    "canonical_id": "video-renderer",
+    "name": "video-renderer",
+    "path": "skills/video-renderer",
+    "description": "Render video short-form cuối cùng từ TOML render plan, voice audio, source asset, subtitle, overlay, và quy tắc style VDS bằng renderer của project (Remotion hoặc FFmpeg).",
+    "category": "video",
+    "tags": [
+      "video-automator-skills",
+      "remotion",
+      "ffmpeg",
+      "video-rendering",
+      "short-form"
+    ],
+    "risk": "unknown",
+    "source": "https://github.com/VagabondKingsman/video-automator-skills/tree/feec5e62a220fa5e3e86de34c4912cc184bc7406/skills/video_renderer",
+    "source_repo": "VagabondKingsman/video-automator-skills",
+    "author": "bachdyon (VagabondKingsman)",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "license_source": "https://github.com/VagabondKingsman/video-automator-skills/blob/feec5e62a220fa5e3e86de34c4912cc184bc7406/LICENSE",
+    "source_revision": "feec5e62a220fa5e3e86de34c4912cc184bc7406",
+    "source_path": "skills/video_renderer"
   },
   {
     "id": "video-router",
@@ -102453,6 +102764,30 @@
     "source": "upstream",
     "source_repo": "https://github.com/SDF-01/GloriousAgentSkills",
     "source_revision": "f50704da7f6f3fd4018f0afbd9d158de7b7170f6"
+  },
+  {
+    "id": "word-timestamps-extractor",
+    "canonical_id": "word-timestamps-extractor",
+    "name": "word-timestamps-extractor",
+    "path": "skills/word-timestamps-extractor",
+    "description": "Trích xuất transcript narration có timestamp cấp câu và cấp từ; script hiện dùng OpenAI Whisper hoặc API transcription tương thích.",
+    "category": "media",
+    "tags": [
+      "video-automator-skills",
+      "whisper",
+      "timestamps",
+      "transcription",
+      "captions"
+    ],
+    "risk": "unknown",
+    "source": "https://github.com/VagabondKingsman/video-automator-skills/tree/feec5e62a220fa5e3e86de34c4912cc184bc7406/skills/word_timestamps_extractor",
+    "source_repo": "VagabondKingsman/video-automator-skills",
+    "author": "bachdyon (VagabondKingsman)",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "license_source": "https://github.com/VagabondKingsman/video-automator-skills/blob/feec5e62a220fa5e3e86de34c4912cc184bc7406/LICENSE",
+    "source_revision": "feec5e62a220fa5e3e86de34c4912cc184bc7406",
+    "source_path": "skills/word_timestamps_extractor",
+    "has_scripts": true
   },
   {
     "id": "wordpress",

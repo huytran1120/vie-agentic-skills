@@ -1,0 +1,916 @@
+{
+  "source_repo": "VagabondKingsman/video-automator-skills",
+  "revision": "feec5e62a220fa5e3e86de34c4912cc184bc7406",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "required_notice": "Required Notice: Copyright (c) 2026 bachdyon (https://github.com/bachdyon)",
+  "skill_count": 14,
+  "skills": [
+    {
+      "id": "asset-semantic-extractor",
+      "canonical_id": "asset-semantic-extractor",
+      "name": "asset-semantic-extractor",
+      "description": "Sinh TOML semantic index cho ảnh/video raw để các skill phía sau map vào kịch bản. Ưu tiên đọc từ asset-index SQLite vector DB (mỗi file gọi Gemini đúng 1 lần trong toàn bộ project), chỉ fallback về probe + vision pass tươi khi không có index.",
+      "category": "video",
+      "risk": "unknown",
+      "tags": [
+        "video-automator-skills",
+        "semantic-index",
+        "gemini",
+        "b-roll",
+        "toml"
+      ],
+      "source": "https://github.com/VagabondKingsman/video-automator-skills/tree/feec5e62a220fa5e3e86de34c4912cc184bc7406/skills/asset_semantic_extractor",
+      "source_repo": "VagabondKingsman/video-automator-skills",
+      "source_revision": "feec5e62a220fa5e3e86de34c4912cc184bc7406",
+      "source_path": "skills/asset_semantic_extractor",
+      "author": "bachdyon (VagabondKingsman)",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "license_source": "https://github.com/VagabondKingsman/video-automator-skills/blob/feec5e62a220fa5e3e86de34c4912cc184bc7406/LICENSE",
+      "path": "skills/asset-semantic-extractor"
+    },
+    {
+      "id": "audio-deduplicate",
+      "canonical_id": "audio-deduplicate",
+      "name": "audio-deduplicate",
+      "description": "Làm sạch bản ghi giọng nói WAV/MP3 theo workflow 2-phase semantic — AI viết lại nội dung không lặp vào TOML, sau đó căn keep flag từng token để render audio cuối.",
+      "category": "media",
+      "risk": "unknown",
+      "tags": [
+        "video-automator-skills",
+        "audio-cleanup",
+        "faster-whisper",
+        "deduplicate",
+        "voiceover"
+      ],
+      "source": "https://github.com/VagabondKingsman/video-automator-skills/tree/feec5e62a220fa5e3e86de34c4912cc184bc7406/skills/audio-deduplicate",
+      "source_repo": "VagabondKingsman/video-automator-skills",
+      "source_revision": "feec5e62a220fa5e3e86de34c4912cc184bc7406",
+      "source_path": "skills/audio-deduplicate",
+      "author": "bachdyon (VagabondKingsman)",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "license_source": "https://github.com/VagabondKingsman/video-automator-skills/blob/feec5e62a220fa5e3e86de34c4912cc184bc7406/LICENSE",
+      "path": "skills/audio-deduplicate"
+    },
+    {
+      "id": "ausynclab-voice",
+      "canonical_id": "ausynclab-voice",
+      "name": "ausynclab-voice",
+      "description": "Làm việc với AusyncLab voice và Text-to-Speech API để liệt kê voice, gợi ý voice cho creative plan, lưu setting voice ưa thích, sinh audio narration mp3 hoặc wav, và (tùy chọn) hậu xử lý tăng/giảm tốc WAV sau TTS bằng pydub.",
+      "category": "media",
+      "risk": "unknown",
+      "tags": [
+        "video-automator-skills",
+        "tts",
+        "voiceover",
+        "narration",
+        "ausynclab",
+        "audio"
+      ],
+      "source": "https://github.com/VagabondKingsman/video-automator-skills/tree/feec5e62a220fa5e3e86de34c4912cc184bc7406/skills/ausynclab_voice",
+      "source_repo": "VagabondKingsman/video-automator-skills",
+      "source_revision": "feec5e62a220fa5e3e86de34c4912cc184bc7406",
+      "source_path": "skills/ausynclab_voice",
+      "author": "bachdyon (VagabondKingsman)",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "license_source": "https://github.com/VagabondKingsman/video-automator-skills/blob/feec5e62a220fa5e3e86de34c4912cc184bc7406/LICENSE",
+      "path": "skills/ausynclab-voice"
+    },
+    {
+      "id": "fal-image-generator",
+      "canonical_id": "fal-image-generator",
+      "name": "fal-image-generator",
+      "description": "Sinh ảnh AI bằng fal.ai (model nano-banana / flux) từ prompt, hỗ trợ multi-reference image để cố định nhân vật. Lưu ảnh vào jobs/<id>/input/raw_assets/images/ai_generated/ để watcher asset-index tự pickup và pipeline tiếp tục như asset thật.",
+      "category": "media",
+      "risk": "unknown",
+      "tags": [
+        "video-automator-skills",
+        "fal-ai",
+        "flux",
+        "image-generation",
+        "character-consistency"
+      ],
+      "source": "https://github.com/VagabondKingsman/video-automator-skills/tree/feec5e62a220fa5e3e86de34c4912cc184bc7406/skills/fal_image_generator",
+      "source_repo": "VagabondKingsman/video-automator-skills",
+      "source_revision": "feec5e62a220fa5e3e86de34c4912cc184bc7406",
+      "source_path": "skills/fal_image_generator",
+      "author": "bachdyon (VagabondKingsman)",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "license_source": "https://github.com/VagabondKingsman/video-automator-skills/blob/feec5e62a220fa5e3e86de34c4912cc184bc7406/LICENSE",
+      "path": "skills/fal-image-generator"
+    },
+    {
+      "id": "semantic-asset-mapper",
+      "canonical_id": "semantic-asset-mapper",
+      "name": "semantic-asset-mapper",
+      "description": "Khớp transcript hoặc scene intents với asset ảnh/video đã được index ngữ nghĩa, sinh TOML timeline mapping với start, end, file_path, đoạn source được chọn và lý do.",
+      "category": "video",
+      "risk": "unknown",
+      "tags": [
+        "video-automator-skills",
+        "timeline-mapping",
+        "semantic-search",
+        "b-roll",
+        "toml"
+      ],
+      "source": "https://github.com/VagabondKingsman/video-automator-skills/tree/feec5e62a220fa5e3e86de34c4912cc184bc7406/skills/semantic_asset_mapper",
+      "source_repo": "VagabondKingsman/video-automator-skills",
+      "source_revision": "feec5e62a220fa5e3e86de34c4912cc184bc7406",
+      "source_path": "skills/semantic_asset_mapper",
+      "author": "bachdyon (VagabondKingsman)",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "license_source": "https://github.com/VagabondKingsman/video-automator-skills/blob/feec5e62a220fa5e3e86de34c4912cc184bc7406/LICENSE",
+      "path": "skills/semantic-asset-mapper"
+    },
+    {
+      "id": "shot-coverage-planner",
+      "canonical_id": "shot-coverage-planner",
+      "name": "shot-coverage-planner",
+      "description": "Giải quyết coverage shortage và lặp asset trong baseline semantic mapping bằng cách ra quyết định kiểu editor sáng tạo (cutaway B-roll, hold + Ken Burns, slowdown). Thiết kế cho AI agent (không gọi LLM nội bộ) — agent đọc context, áp khung quyết định, và viết decisions JSON để 1 helper script nhỏ apply lên TOML.",
+      "category": "video",
+      "risk": "unknown",
+      "tags": [
+        "video-automator-skills",
+        "shot-coverage",
+        "b-roll",
+        "ken-burns",
+        "cutaway"
+      ],
+      "source": "https://github.com/VagabondKingsman/video-automator-skills/tree/feec5e62a220fa5e3e86de34c4912cc184bc7406/skills/shot_coverage_planner",
+      "source_repo": "VagabondKingsman/video-automator-skills",
+      "source_revision": "feec5e62a220fa5e3e86de34c4912cc184bc7406",
+      "source_path": "skills/shot_coverage_planner",
+      "author": "bachdyon (VagabondKingsman)",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "license_source": "https://github.com/VagabondKingsman/video-automator-skills/blob/feec5e62a220fa5e3e86de34c4912cc184bc7406/LICENSE",
+      "path": "skills/shot-coverage-planner"
+    },
+    {
+      "id": "tiktok-video-downloader",
+      "canonical_id": "tiktok-video-downloader",
+      "name": "tiktok-video-downloader",
+      "description": "Download TikTok videos or slide images through the TikWM form API and save them into raw_assets/ or jobs/<id>/input/raw_assets/ for the video pipeline.",
+      "category": "video",
+      "risk": "unknown",
+      "tags": [
+        "video-automator-skills",
+        "tiktok",
+        "tikwm",
+        "asset-ingestion",
+        "short-form"
+      ],
+      "source": "https://github.com/VagabondKingsman/video-automator-skills/tree/feec5e62a220fa5e3e86de34c4912cc184bc7406/skills/video_downloader",
+      "source_repo": "VagabondKingsman/video-automator-skills",
+      "source_revision": "feec5e62a220fa5e3e86de34c4912cc184bc7406",
+      "source_path": "skills/video_downloader",
+      "author": "bachdyon (VagabondKingsman)",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "license_source": "https://github.com/VagabondKingsman/video-automator-skills/blob/feec5e62a220fa5e3e86de34c4912cc184bc7406/LICENSE",
+      "path": "skills/tiktok-video-downloader"
+    },
+    {
+      "id": "video-creative-planner",
+      "canonical_id": "video-creative-planner",
+      "name": "video-creative-planner",
+      "description": "Biến yêu cầu video mới (kèm Video Design Specification tùy chọn) thành creative plan, kịch bản, scene intents, overlay text và asset requirements ở mức sẵn sàng đưa vào pipeline video short-form.",
+      "category": "video",
+      "risk": "unknown",
+      "tags": [
+        "video-automator-skills",
+        "creative-plan",
+        "scriptwriting",
+        "storyboard",
+        "short-form"
+      ],
+      "source": "https://github.com/VagabondKingsman/video-automator-skills/tree/feec5e62a220fa5e3e86de34c4912cc184bc7406/skills/video_creative_planner",
+      "source_repo": "VagabondKingsman/video-automator-skills",
+      "source_revision": "feec5e62a220fa5e3e86de34c4912cc184bc7406",
+      "source_path": "skills/video_creative_planner",
+      "author": "bachdyon (VagabondKingsman)",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "license_source": "https://github.com/VagabondKingsman/video-automator-skills/blob/feec5e62a220fa5e3e86de34c4912cc184bc7406/LICENSE",
+      "path": "skills/video-creative-planner"
+    },
+    {
+      "id": "video-design-spec-builder",
+      "canonical_id": "video-design-spec-builder",
+      "name": "video-design-spec-builder",
+      "description": "Xây dựng Video Design Specification (VDS) tái sử dụng được từ video gốc, giữ nguyên DNA phong cách và xóa thông tin nhận diện cá nhân. Dùng khi user yêu cầu tạo, chuyển đổi, chuẩn hóa, hoặc tái sử dụng phong cách video short-form cho TikTok/Reels/Shorts.",
+      "category": "video",
+      "risk": "unknown",
+      "tags": [
+        "video-automator-skills",
+        "design-spec",
+        "vds",
+        "gemini",
+        "tiktok",
+        "reels"
+      ],
+      "source": "https://github.com/VagabondKingsman/video-automator-skills/tree/feec5e62a220fa5e3e86de34c4912cc184bc7406/skills/video_design_spec_builder",
+      "source_repo": "VagabondKingsman/video-automator-skills",
+      "source_revision": "feec5e62a220fa5e3e86de34c4912cc184bc7406",
+      "source_path": "skills/video_design_spec_builder",
+      "author": "bachdyon (VagabondKingsman)",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "license_source": "https://github.com/VagabondKingsman/video-automator-skills/blob/feec5e62a220fa5e3e86de34c4912cc184bc7406/LICENSE",
+      "path": "skills/video-design-spec-builder"
+    },
+    {
+      "id": "video-job-manager",
+      "canonical_id": "video-job-manager",
+      "name": "video-job-manager",
+      "description": "Tạo và quản lý các video job sản xuất biệt lập, gồm metadata yêu cầu, asset đầu vào, artifact theo stage, status, theo dõi stale, và path chuẩn cho pipeline video.",
+      "category": "video",
+      "risk": "unknown",
+      "tags": [
+        "video-automator-skills",
+        "job-manager",
+        "pipeline",
+        "toml",
+        "artifacts"
+      ],
+      "source": "https://github.com/VagabondKingsman/video-automator-skills/tree/feec5e62a220fa5e3e86de34c4912cc184bc7406/skills/video_job_manager",
+      "source_repo": "VagabondKingsman/video-automator-skills",
+      "source_revision": "feec5e62a220fa5e3e86de34c4912cc184bc7406",
+      "source_path": "skills/video_job_manager",
+      "author": "bachdyon (VagabondKingsman)",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "license_source": "https://github.com/VagabondKingsman/video-automator-skills/blob/feec5e62a220fa5e3e86de34c4912cc184bc7406/LICENSE",
+      "path": "skills/video-job-manager"
+    },
+    {
+      "id": "video-production-orchestrator",
+      "canonical_id": "video-production-orchestrator",
+      "name": "video-production-orchestrator",
+      "description": "Điều phối toàn bộ pipeline video short-form dài hạn từ video mẫu, yêu cầu sáng tạo mới, raw asset, sinh voice, transcribe, semantic mapping, render plan, đến render cuối cùng.",
+      "category": "video",
+      "risk": "unknown",
+      "tags": [
+        "video-automator-skills",
+        "short-form",
+        "orchestrator",
+        "remotion",
+        "ffmpeg"
+      ],
+      "source": "https://github.com/VagabondKingsman/video-automator-skills/tree/feec5e62a220fa5e3e86de34c4912cc184bc7406/skills/video_production_orchestrator",
+      "source_repo": "VagabondKingsman/video-automator-skills",
+      "source_revision": "feec5e62a220fa5e3e86de34c4912cc184bc7406",
+      "source_path": "skills/video_production_orchestrator",
+      "author": "bachdyon (VagabondKingsman)",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "license_source": "https://github.com/VagabondKingsman/video-automator-skills/blob/feec5e62a220fa5e3e86de34c4912cc184bc7406/LICENSE",
+      "path": "skills/video-production-orchestrator"
+    },
+    {
+      "id": "video-render-plan-builder",
+      "canonical_id": "video-render-plan-builder",
+      "name": "video-render-plan-builder",
+      "description": "Chuyển VDS, creative plan, transcript, và semantic asset mapping thành TOML edit decision list chi tiết với crop, timing, text overlay, subtitle, motion, audio, transition, và chỉ thị render.",
+      "category": "video",
+      "risk": "unknown",
+      "tags": [
+        "video-automator-skills",
+        "render-plan",
+        "edl",
+        "toml",
+        "subtitles"
+      ],
+      "source": "https://github.com/VagabondKingsman/video-automator-skills/tree/feec5e62a220fa5e3e86de34c4912cc184bc7406/skills/video_render_plan_builder",
+      "source_repo": "VagabondKingsman/video-automator-skills",
+      "source_revision": "feec5e62a220fa5e3e86de34c4912cc184bc7406",
+      "source_path": "skills/video_render_plan_builder",
+      "author": "bachdyon (VagabondKingsman)",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "license_source": "https://github.com/VagabondKingsman/video-automator-skills/blob/feec5e62a220fa5e3e86de34c4912cc184bc7406/LICENSE",
+      "path": "skills/video-render-plan-builder"
+    },
+    {
+      "id": "video-renderer",
+      "canonical_id": "video-renderer",
+      "name": "video-renderer",
+      "description": "Render video short-form cuối cùng từ TOML render plan, voice audio, source asset, subtitle, overlay, và quy tắc style VDS bằng renderer của project (Remotion hoặc FFmpeg).",
+      "category": "video",
+      "risk": "unknown",
+      "tags": [
+        "video-automator-skills",
+        "remotion",
+        "ffmpeg",
+        "video-rendering",
+        "short-form"
+      ],
+      "source": "https://github.com/VagabondKingsman/video-automator-skills/tree/feec5e62a220fa5e3e86de34c4912cc184bc7406/skills/video_renderer",
+      "source_repo": "VagabondKingsman/video-automator-skills",
+      "source_revision": "feec5e62a220fa5e3e86de34c4912cc184bc7406",
+      "source_path": "skills/video_renderer",
+      "author": "bachdyon (VagabondKingsman)",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "license_source": "https://github.com/VagabondKingsman/video-automator-skills/blob/feec5e62a220fa5e3e86de34c4912cc184bc7406/LICENSE",
+      "path": "skills/video-renderer"
+    },
+    {
+      "id": "word-timestamps-extractor",
+      "canonical_id": "word-timestamps-extractor",
+      "name": "word-timestamps-extractor",
+      "description": "Trích xuất transcript narration có timestamp cấp câu và cấp từ; script hiện dùng OpenAI Whisper hoặc API transcription tương thích.",
+      "category": "media",
+      "risk": "unknown",
+      "tags": [
+        "video-automator-skills",
+        "whisper",
+        "timestamps",
+        "transcription",
+        "captions"
+      ],
+      "source": "https://github.com/VagabondKingsman/video-automator-skills/tree/feec5e62a220fa5e3e86de34c4912cc184bc7406/skills/word_timestamps_extractor",
+      "source_repo": "VagabondKingsman/video-automator-skills",
+      "source_revision": "feec5e62a220fa5e3e86de34c4912cc184bc7406",
+      "source_path": "skills/word_timestamps_extractor",
+      "author": "bachdyon (VagabondKingsman)",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "license_source": "https://github.com/VagabondKingsman/video-automator-skills/blob/feec5e62a220fa5e3e86de34c4912cc184bc7406/LICENSE",
+      "path": "skills/word-timestamps-extractor"
+    }
+  ],
+  "files": [
+    {
+      "source_path": "LICENSE",
+      "path": "skills/asset-semantic-extractor/LICENSE",
+      "source_sha256": "1680534195e2d30e31ab27f256aa1851ca65eb57d7fc48e128af008e07261d17",
+      "sha256": "1680534195e2d30e31ab27f256aa1851ca65eb57d7fc48e128af008e07261d17",
+      "executable": false
+    },
+    {
+      "source_path": "skills/asset_semantic_extractor (VAS NOTICE.md)",
+      "path": "skills/asset-semantic-extractor/NOTICE.md",
+      "sha256": "c28e4c23f5524070bc03095c916aff588ff3c68d98511423d527c2182bd3299a",
+      "executable": false
+    },
+    {
+      "source_path": "skills/asset_semantic_extractor/SKILL.md",
+      "path": "skills/asset-semantic-extractor/SKILL.md",
+      "source_sha256": "8e19df2b0abef0ea2b00f240c2a4cb965c7931d30827609cfe9dabf477d1a2e8",
+      "sha256": "bfe35a84968b0d9c0ecbbb9b27d3fac330089072182b4de81ddd61eb0fd29535",
+      "executable": false
+    },
+    {
+      "source_path": "skills/asset_semantic_extractor/agents/openai.yaml",
+      "path": "skills/asset-semantic-extractor/agents/openai.yaml",
+      "source_sha256": "c535469ad51a4936a2e72806cf3117193f81c4374d72ab5f09baefafd0922de1",
+      "sha256": "c535469ad51a4936a2e72806cf3117193f81c4374d72ab5f09baefafd0922de1",
+      "executable": false
+    },
+    {
+      "source_path": "skills/asset_semantic_extractor/scripts/analyze_with_gemini.py",
+      "path": "skills/asset-semantic-extractor/scripts/analyze_with_gemini.py",
+      "source_sha256": "507f8bba81d127352e09c880f682fb421fd320f6f4bd2c109864bea73c904b01",
+      "sha256": "f211a3b2ee025058eaa513c8c814e3eb82f13219588c3db45461842cc12eb382",
+      "executable": true
+    },
+    {
+      "source_path": "skills/_shared/pipeline_utils.py",
+      "path": "skills/asset-semantic-extractor/scripts/pipeline_utils.py",
+      "source_sha256": "9186195f37762e1174846c2ae7f85679af85c519802b32dfc634d6e6981b0408",
+      "sha256": "9186195f37762e1174846c2ae7f85679af85c519802b32dfc634d6e6981b0408",
+      "executable": false
+    },
+    {
+      "source_path": "skills/asset_semantic_extractor/scripts/probe_assets.py",
+      "path": "skills/asset-semantic-extractor/scripts/probe_assets.py",
+      "source_sha256": "7001186ad5b2e6110bfc431e5601b39f1d1cc3f9bf30e1544e9cbf68372c5746",
+      "sha256": "747aeabac96ab8ce0a9907cb31a6b80f4328efb45470d8cf54ad29387bb7b924",
+      "executable": true
+    },
+    {
+      "source_path": "LICENSE",
+      "path": "skills/audio-deduplicate/LICENSE",
+      "source_sha256": "1680534195e2d30e31ab27f256aa1851ca65eb57d7fc48e128af008e07261d17",
+      "sha256": "1680534195e2d30e31ab27f256aa1851ca65eb57d7fc48e128af008e07261d17",
+      "executable": false
+    },
+    {
+      "source_path": "skills/audio-deduplicate (VAS NOTICE.md)",
+      "path": "skills/audio-deduplicate/NOTICE.md",
+      "sha256": "02f9c36f095be890f42769ed7c81fefac1b73e194399c61f5a86e0a35519c79f",
+      "executable": false
+    },
+    {
+      "source_path": "skills/audio-deduplicate/SKILL.md",
+      "path": "skills/audio-deduplicate/SKILL.md",
+      "source_sha256": "a7eda36edab9fe45b6e024a4f772840451f6dc6c4009336ec56817c50eb425e6",
+      "sha256": "87fe0b8f4ebf56996f85d9343cdb442fa3afa18833ad210f063e69e4bdd9e6c5",
+      "executable": false
+    },
+    {
+      "source_path": "skills/audio-deduplicate/agents/openai.yaml",
+      "path": "skills/audio-deduplicate/agents/openai.yaml",
+      "source_sha256": "de9f6eb739d8e21250104ac5459b515aae1d307e5f6c98b27fe287fd51b8a15a",
+      "sha256": "de9f6eb739d8e21250104ac5459b515aae1d307e5f6c98b27fe287fd51b8a15a",
+      "executable": false
+    },
+    {
+      "source_path": "skills/audio-deduplicate/scripts/audio/extract_words_timestamps.py",
+      "path": "skills/audio-deduplicate/scripts/audio/extract_words_timestamps.py",
+      "source_sha256": "f445d7bcebb332e9a9b956cdf8f85cdee65cb31d874ace522acbe7051527095f",
+      "sha256": "f445d7bcebb332e9a9b956cdf8f85cdee65cb31d874ace522acbe7051527095f",
+      "executable": true
+    },
+    {
+      "source_path": "skills/audio-deduplicate/scripts/audio/render_from_keep_words.py",
+      "path": "skills/audio-deduplicate/scripts/audio/render_from_keep_words.py",
+      "source_sha256": "44b3efd0d6ec8f3a61ba823989d26fc083edc50fbef13523ffdfe261f12e618b",
+      "sha256": "44b3efd0d6ec8f3a61ba823989d26fc083edc50fbef13523ffdfe261f12e618b",
+      "executable": true
+    },
+    {
+      "source_path": "skills/_shared/pipeline_utils.py",
+      "path": "skills/audio-deduplicate/scripts/pipeline_utils.py",
+      "source_sha256": "9186195f37762e1174846c2ae7f85679af85c519802b32dfc634d6e6981b0408",
+      "sha256": "9186195f37762e1174846c2ae7f85679af85c519802b32dfc634d6e6981b0408",
+      "executable": false
+    },
+    {
+      "source_path": "skills/audio-deduplicate/scripts/setup/ensure_faster_whisper.py",
+      "path": "skills/audio-deduplicate/scripts/setup/ensure_faster_whisper.py",
+      "source_sha256": "cdf1d63927a5ba142ca86a0b248f88c733ff66131b4198f014ec5408b03bb046",
+      "sha256": "cdf1d63927a5ba142ca86a0b248f88c733ff66131b4198f014ec5408b03bb046",
+      "executable": true
+    },
+    {
+      "source_path": "skills/audio-deduplicate/scripts/words/apply_keep_flags.py",
+      "path": "skills/audio-deduplicate/scripts/words/apply_keep_flags.py",
+      "source_sha256": "f482cbc7c3188f32d11a273f5e0ee28bb8ba3efaede0e37fcc8abb74acd971b3",
+      "sha256": "542474f7ce968c3cebb51b025669fe4d6530b6c14520227d431c462bd97fb077",
+      "executable": true
+    },
+    {
+      "source_path": "skills/audio-deduplicate/scripts/words/build_words_timestamp.py",
+      "path": "skills/audio-deduplicate/scripts/words/build_words_timestamp.py",
+      "source_sha256": "095883de7da1b9892d2c0ed8f3cb39601263ecc5296e020ca17da91b965407dd",
+      "sha256": "6e2300924e3109fb50efb371e722e590ea7969f25ca5232efb78d2a5b650bcb7",
+      "executable": true
+    },
+    {
+      "source_path": "LICENSE",
+      "path": "skills/ausynclab-voice/LICENSE",
+      "source_sha256": "1680534195e2d30e31ab27f256aa1851ca65eb57d7fc48e128af008e07261d17",
+      "sha256": "1680534195e2d30e31ab27f256aa1851ca65eb57d7fc48e128af008e07261d17",
+      "executable": false
+    },
+    {
+      "source_path": "skills/ausynclab_voice (VAS NOTICE.md)",
+      "path": "skills/ausynclab-voice/NOTICE.md",
+      "sha256": "d5062fe7fca3e79be4ad03352c5debc4cb929f08f41386c0b16c7223df2f7d9a",
+      "executable": false
+    },
+    {
+      "source_path": "skills/ausynclab_voice/SKILL.md",
+      "path": "skills/ausynclab-voice/SKILL.md",
+      "source_sha256": "05fec84c2e92870102154fb2c365e6ccc8b9511a4d65209585b2b80de2e091fc",
+      "sha256": "0fd639f7daff6792fccb5721b6c6baa9b313fd7e959aa464279cad4afd565717",
+      "executable": false
+    },
+    {
+      "source_path": "skills/ausynclab_voice/agents/openai.yaml",
+      "path": "skills/ausynclab-voice/agents/openai.yaml",
+      "source_sha256": "933fc30a603bbd36681732970cc0c227e62022141128f35a5e6184c729dd5f04",
+      "sha256": "933fc30a603bbd36681732970cc0c227e62022141128f35a5e6184c729dd5f04",
+      "executable": false
+    },
+    {
+      "source_path": "skills/ausynclab_voice/scripts/ausynclab_voice.py",
+      "path": "skills/ausynclab-voice/scripts/ausynclab_voice.py",
+      "source_sha256": "6d64472d933c9c7725fc03642b519fcf5f872d829cd23f2bc3fe02ff3f0a6f20",
+      "sha256": "38dfbdb551fcb6defcd43e8b9c276a53daf42d47ab084e574209833da21ae348",
+      "executable": true
+    },
+    {
+      "source_path": "skills/_shared/pipeline_utils.py",
+      "path": "skills/ausynclab-voice/scripts/pipeline_utils.py",
+      "source_sha256": "9186195f37762e1174846c2ae7f85679af85c519802b32dfc634d6e6981b0408",
+      "sha256": "9186195f37762e1174846c2ae7f85679af85c519802b32dfc634d6e6981b0408",
+      "executable": false
+    },
+    {
+      "source_path": "skills/ausynclab_voice/scripts/requirements-voice-speed.txt",
+      "path": "skills/ausynclab-voice/scripts/requirements-voice-speed.txt",
+      "source_sha256": "65957851c0c56eedc11264e719962197c5c907dff41023b116b450235498a1eb",
+      "sha256": "65957851c0c56eedc11264e719962197c5c907dff41023b116b450235498a1eb",
+      "executable": false
+    },
+    {
+      "source_path": "skills/ausynclab_voice/scripts/voice_speed_pydub.py",
+      "path": "skills/ausynclab-voice/scripts/voice_speed_pydub.py",
+      "source_sha256": "d6ce4d2999b79c4286e44dff541dd6310a8b887e9ec71fbbbe969a4fe11d1867",
+      "sha256": "ad55580ff26a31e7292e823505b11fe0e5351e6b5b69b78b3544a0067373958e",
+      "executable": true
+    },
+    {
+      "source_path": "LICENSE",
+      "path": "skills/fal-image-generator/LICENSE",
+      "source_sha256": "1680534195e2d30e31ab27f256aa1851ca65eb57d7fc48e128af008e07261d17",
+      "sha256": "1680534195e2d30e31ab27f256aa1851ca65eb57d7fc48e128af008e07261d17",
+      "executable": false
+    },
+    {
+      "source_path": "skills/fal_image_generator (VAS NOTICE.md)",
+      "path": "skills/fal-image-generator/NOTICE.md",
+      "sha256": "80fd6719ac63af7123d3bb2722838956b77047f42d0fba58f6d453bb323fc101",
+      "executable": false
+    },
+    {
+      "source_path": "skills/fal_image_generator/SKILL.md",
+      "path": "skills/fal-image-generator/SKILL.md",
+      "source_sha256": "06daeee7bd6bf58bfad77c017912bde703c3c898df150e18dc35c3f4bbb5e606",
+      "sha256": "735e035ffaabcde199fa669f9f763e6261c033674b6864d07c3d1bcf386ac62c",
+      "executable": false
+    },
+    {
+      "source_path": "skills/fal_image_generator/scripts/fal_image_generator.py",
+      "path": "skills/fal-image-generator/scripts/fal_image_generator.py",
+      "source_sha256": "22d39e586da33f30ef2df1ff7683238aa61c8c5a042a294ad7f9a176cf4e1f5e",
+      "sha256": "47bb8372c673953342cd17009977fd3178622f7d81e5d6b643c97e66930edff1",
+      "executable": true
+    },
+    {
+      "source_path": "skills/_shared/pipeline_utils.py",
+      "path": "skills/fal-image-generator/scripts/pipeline_utils.py",
+      "source_sha256": "9186195f37762e1174846c2ae7f85679af85c519802b32dfc634d6e6981b0408",
+      "sha256": "9186195f37762e1174846c2ae7f85679af85c519802b32dfc634d6e6981b0408",
+      "executable": false
+    },
+    {
+      "source_path": "skills/fal_image_generator/scripts/requirements.txt",
+      "path": "skills/fal-image-generator/scripts/requirements.txt",
+      "source_sha256": "43a66d63c04ceb203c0914f6b8b02902398b23b39d234a333ccb63b91e2ce842",
+      "sha256": "43a66d63c04ceb203c0914f6b8b02902398b23b39d234a333ccb63b91e2ce842",
+      "executable": false
+    },
+    {
+      "source_path": "LICENSE",
+      "path": "skills/semantic-asset-mapper/LICENSE",
+      "source_sha256": "1680534195e2d30e31ab27f256aa1851ca65eb57d7fc48e128af008e07261d17",
+      "sha256": "1680534195e2d30e31ab27f256aa1851ca65eb57d7fc48e128af008e07261d17",
+      "executable": false
+    },
+    {
+      "source_path": "skills/semantic_asset_mapper (VAS NOTICE.md)",
+      "path": "skills/semantic-asset-mapper/NOTICE.md",
+      "sha256": "90beaa62ea4dcd6068521f7425d20c4a5ade8ee86cf78912e2d41351fc3f23ed",
+      "executable": false
+    },
+    {
+      "source_path": "skills/semantic_asset_mapper/SKILL.md",
+      "path": "skills/semantic-asset-mapper/SKILL.md",
+      "source_sha256": "a09b26a5e4c7a699a4d6ead000a45ac5a61fe1449c335bc1603cc88bc9613af6",
+      "sha256": "0a4f6a5429e81eb98b77cf84e1db355c58d79cd6bf5aba9207ba1684f125a418",
+      "executable": false
+    },
+    {
+      "source_path": "skills/semantic_asset_mapper/agents/openai.yaml",
+      "path": "skills/semantic-asset-mapper/agents/openai.yaml",
+      "source_sha256": "5f4dfa3fc85b2c1265f907fbde2c3282c290f25c0213735c6b841c1a9c6525d2",
+      "sha256": "5f4dfa3fc85b2c1265f907fbde2c3282c290f25c0213735c6b841c1a9c6525d2",
+      "executable": false
+    },
+    {
+      "source_path": "skills/semantic_asset_mapper/scripts/map_assets.py",
+      "path": "skills/semantic-asset-mapper/scripts/map_assets.py",
+      "source_sha256": "17e9ad1525e6c518bc59c31477ec733e43d8c3d5c8401485c429f4ab3561a209",
+      "sha256": "16353267554cc11b65737a2d58a25aa828b819990b3eb821132dbc57632a95cb",
+      "executable": true
+    },
+    {
+      "source_path": "skills/_shared/pipeline_utils.py",
+      "path": "skills/semantic-asset-mapper/scripts/pipeline_utils.py",
+      "source_sha256": "9186195f37762e1174846c2ae7f85679af85c519802b32dfc634d6e6981b0408",
+      "sha256": "9186195f37762e1174846c2ae7f85679af85c519802b32dfc634d6e6981b0408",
+      "executable": false
+    },
+    {
+      "source_path": "LICENSE",
+      "path": "skills/shot-coverage-planner/LICENSE",
+      "source_sha256": "1680534195e2d30e31ab27f256aa1851ca65eb57d7fc48e128af008e07261d17",
+      "sha256": "1680534195e2d30e31ab27f256aa1851ca65eb57d7fc48e128af008e07261d17",
+      "executable": false
+    },
+    {
+      "source_path": "skills/shot_coverage_planner (VAS NOTICE.md)",
+      "path": "skills/shot-coverage-planner/NOTICE.md",
+      "sha256": "011901fdd8712b820847050c335a3a3794e21ebe04ebafcb742e5c9a10b28c67",
+      "executable": false
+    },
+    {
+      "source_path": "skills/shot_coverage_planner/SKILL.md",
+      "path": "skills/shot-coverage-planner/SKILL.md",
+      "source_sha256": "c559766948e6869d7cec1a310038b3a9e48289dab8b4345ac6e9330f47a841e7",
+      "sha256": "bd47a11824f224e7d232e2eec90246614c349fc442ae2443ef6a07235e653e0e",
+      "executable": false
+    },
+    {
+      "source_path": "skills/shot_coverage_planner/scripts/apply_patch.py",
+      "path": "skills/shot-coverage-planner/scripts/apply_patch.py",
+      "source_sha256": "c5aa3c8e6558229b226910396cf07ec90fa71574981f3ff98d996a818a05ef8d",
+      "sha256": "39d70c5efaa139e75bdd0626bb80436ae9beca615f83914be39508ae962774f8",
+      "executable": true
+    },
+    {
+      "source_path": "skills/shot_coverage_planner/scripts/detect_gaps.py",
+      "path": "skills/shot-coverage-planner/scripts/detect_gaps.py",
+      "source_sha256": "1529a397825a4b459358f7cfddf5bccfaa75d004019d109a4b7beea893e44763",
+      "sha256": "94b0403a499759b89e12da44f017c98004e77a9a9ed5aadda4110ca8f7566ecf",
+      "executable": true
+    },
+    {
+      "source_path": "skills/_shared/pipeline_utils.py",
+      "path": "skills/shot-coverage-planner/scripts/pipeline_utils.py",
+      "source_sha256": "9186195f37762e1174846c2ae7f85679af85c519802b32dfc634d6e6981b0408",
+      "sha256": "9186195f37762e1174846c2ae7f85679af85c519802b32dfc634d6e6981b0408",
+      "executable": false
+    },
+    {
+      "source_path": "LICENSE",
+      "path": "skills/tiktok-video-downloader/LICENSE",
+      "source_sha256": "1680534195e2d30e31ab27f256aa1851ca65eb57d7fc48e128af008e07261d17",
+      "sha256": "1680534195e2d30e31ab27f256aa1851ca65eb57d7fc48e128af008e07261d17",
+      "executable": false
+    },
+    {
+      "source_path": "skills/video_downloader (VAS NOTICE.md)",
+      "path": "skills/tiktok-video-downloader/NOTICE.md",
+      "sha256": "7263ca0df32c4e09681da287db4acb0feeb2ef43b992e1ca53d2947019e8f912",
+      "executable": false
+    },
+    {
+      "source_path": "skills/video_downloader/SKILL.md",
+      "path": "skills/tiktok-video-downloader/SKILL.md",
+      "source_sha256": "a1f1965983955441f20e39445bad04c4fa3d28cff81353da3d127e64e5809ef2",
+      "sha256": "104cba71f715b19ca1c9b07da8686d5eb244f93cea7fcd43d90662a50dbc738f",
+      "executable": false
+    },
+    {
+      "source_path": "skills/video_downloader/scripts/download_video.py",
+      "path": "skills/tiktok-video-downloader/scripts/download_video.py",
+      "source_sha256": "260d1919a5ed266f2a56b032f5187b001331edd49e480458a6917fa8cc78b7e7",
+      "sha256": "7b5da8563d60a3135375b014028d61318cba1ab298d3d00dbdc32517786ae9ba",
+      "executable": true
+    },
+    {
+      "source_path": "skills/_shared/pipeline_utils.py",
+      "path": "skills/tiktok-video-downloader/scripts/pipeline_utils.py",
+      "source_sha256": "9186195f37762e1174846c2ae7f85679af85c519802b32dfc634d6e6981b0408",
+      "sha256": "9186195f37762e1174846c2ae7f85679af85c519802b32dfc634d6e6981b0408",
+      "executable": false
+    },
+    {
+      "source_path": "LICENSE",
+      "path": "skills/video-creative-planner/LICENSE",
+      "source_sha256": "1680534195e2d30e31ab27f256aa1851ca65eb57d7fc48e128af008e07261d17",
+      "sha256": "1680534195e2d30e31ab27f256aa1851ca65eb57d7fc48e128af008e07261d17",
+      "executable": false
+    },
+    {
+      "source_path": "skills/video_creative_planner (VAS NOTICE.md)",
+      "path": "skills/video-creative-planner/NOTICE.md",
+      "sha256": "93d3a97bb7b13bef96dc4cbd6d379f2571e06c0200e068e884a9e268a9421ba5",
+      "executable": false
+    },
+    {
+      "source_path": "skills/video_creative_planner/SKILL.md",
+      "path": "skills/video-creative-planner/SKILL.md",
+      "source_sha256": "536acc682f7c8bb379a9147e1a47cc612c265a190a2bae0b37cdc21a049f4c8c",
+      "sha256": "ceab86cedcf70f9fad39e2bd9f8d511b3a0f7dc4ae61b5355aa869a2a011aec2",
+      "executable": false
+    },
+    {
+      "source_path": "skills/video_creative_planner/agents/openai.yaml",
+      "path": "skills/video-creative-planner/agents/openai.yaml",
+      "source_sha256": "55ceda572cb290a9712c005b15fdc7f49569f17624c466046bbe027c9ff43b86",
+      "sha256": "55ceda572cb290a9712c005b15fdc7f49569f17624c466046bbe027c9ff43b86",
+      "executable": false
+    },
+    {
+      "source_path": "LICENSE",
+      "path": "skills/video-design-spec-builder/LICENSE",
+      "source_sha256": "1680534195e2d30e31ab27f256aa1851ca65eb57d7fc48e128af008e07261d17",
+      "sha256": "1680534195e2d30e31ab27f256aa1851ca65eb57d7fc48e128af008e07261d17",
+      "executable": false
+    },
+    {
+      "source_path": "skills/video_design_spec_builder (VAS NOTICE.md)",
+      "path": "skills/video-design-spec-builder/NOTICE.md",
+      "sha256": "660236a415971805dcb963c062b9bc8053cf70374baa6aa7599d607b6ef00855",
+      "executable": false
+    },
+    {
+      "source_path": "skills/video_design_spec_builder/SKILL.md",
+      "path": "skills/video-design-spec-builder/SKILL.md",
+      "source_sha256": "16492062ac950341bd4685631140179640f40b7a2d73342bb16c1e8ad52bf7e7",
+      "sha256": "83d1695520fecf7a981db13aa5ca2d14bbe5ec803bb985fc1f06ba8cc6ba2862",
+      "executable": false
+    },
+    {
+      "source_path": "skills/video_design_spec_builder/agents/openai.yaml",
+      "path": "skills/video-design-spec-builder/agents/openai.yaml",
+      "source_sha256": "9adab62bbbc61356fce687028ae89d9816933d860d9ed6243ca42b7d4196f55c",
+      "sha256": "9adab62bbbc61356fce687028ae89d9816933d860d9ed6243ca42b7d4196f55c",
+      "executable": false
+    },
+    {
+      "source_path": "skills/_shared/pipeline_utils.py",
+      "path": "skills/video-design-spec-builder/scripts/pipeline_utils.py",
+      "source_sha256": "9186195f37762e1174846c2ae7f85679af85c519802b32dfc634d6e6981b0408",
+      "sha256": "9186195f37762e1174846c2ae7f85679af85c519802b32dfc634d6e6981b0408",
+      "executable": false
+    },
+    {
+      "source_path": "skills/video_design_spec_builder/scripts/requirements.txt",
+      "path": "skills/video-design-spec-builder/scripts/requirements.txt",
+      "source_sha256": "d405c3d51576d811c8de1dac1ea30dfd9f4f0f1a5721d11112b926078e616db2",
+      "sha256": "d405c3d51576d811c8de1dac1ea30dfd9f4f0f1a5721d11112b926078e616db2",
+      "executable": false
+    },
+    {
+      "source_path": "skills/video_design_spec_builder/scripts/upload_video_to_gemini.py",
+      "path": "skills/video-design-spec-builder/scripts/upload_video_to_gemini.py",
+      "source_sha256": "c755d66708479fedae56732758f7641471db476c4c5394267b35a243163ceadd",
+      "sha256": "8055316f84d5eefa43662dcb92667edcd7e82275ea4fd45b8a7e1baabef75a2f",
+      "executable": true
+    },
+    {
+      "source_path": "LICENSE",
+      "path": "skills/video-job-manager/LICENSE",
+      "source_sha256": "1680534195e2d30e31ab27f256aa1851ca65eb57d7fc48e128af008e07261d17",
+      "sha256": "1680534195e2d30e31ab27f256aa1851ca65eb57d7fc48e128af008e07261d17",
+      "executable": false
+    },
+    {
+      "source_path": "skills/video_job_manager (VAS NOTICE.md)",
+      "path": "skills/video-job-manager/NOTICE.md",
+      "sha256": "3acc26e5cdf046204baa931955126539d2c41ab33b0c2303b8da2f768481033a",
+      "executable": false
+    },
+    {
+      "source_path": "skills/video_job_manager/SKILL.md",
+      "path": "skills/video-job-manager/SKILL.md",
+      "source_sha256": "f2d3d45f5e297824d08cdb31e78d3731a648ee3fbfb480acf40dc74b08440f72",
+      "sha256": "454f050dbcf28fad20e84109528296ee28e8a11280a3439c0ca10c4a4f2b24ae",
+      "executable": false
+    },
+    {
+      "source_path": "skills/video_job_manager/agents/openai.yaml",
+      "path": "skills/video-job-manager/agents/openai.yaml",
+      "source_sha256": "1187aefd22d2de04c7632c45947b4a8d52ab6a698ce19a7abcca0766a8aa7a53",
+      "sha256": "1187aefd22d2de04c7632c45947b4a8d52ab6a698ce19a7abcca0766a8aa7a53",
+      "executable": false
+    },
+    {
+      "source_path": "skills/video_job_manager/scripts/manage_job.py",
+      "path": "skills/video-job-manager/scripts/manage_job.py",
+      "source_sha256": "f5e88bff96a03b12f55983f7ce19c94833288bcda7de467d42bb3338e5bbdabe",
+      "sha256": "649642766ee25b174b1b39da962c42fa0a395fdf1f9981db2da4781bdf0f36cd",
+      "executable": true
+    },
+    {
+      "source_path": "skills/_shared/pipeline_utils.py",
+      "path": "skills/video-job-manager/scripts/pipeline_utils.py",
+      "source_sha256": "9186195f37762e1174846c2ae7f85679af85c519802b32dfc634d6e6981b0408",
+      "sha256": "9186195f37762e1174846c2ae7f85679af85c519802b32dfc634d6e6981b0408",
+      "executable": false
+    },
+    {
+      "source_path": "LICENSE",
+      "path": "skills/video-production-orchestrator/LICENSE",
+      "source_sha256": "1680534195e2d30e31ab27f256aa1851ca65eb57d7fc48e128af008e07261d17",
+      "sha256": "1680534195e2d30e31ab27f256aa1851ca65eb57d7fc48e128af008e07261d17",
+      "executable": false
+    },
+    {
+      "source_path": "skills/video_production_orchestrator (VAS NOTICE.md)",
+      "path": "skills/video-production-orchestrator/NOTICE.md",
+      "sha256": "7136cfe8a7606e947b0c4981bf181ba00dc9f0c07b7cfe3a01417da409f09d68",
+      "executable": false
+    },
+    {
+      "source_path": "skills/video_production_orchestrator/SKILL.md",
+      "path": "skills/video-production-orchestrator/SKILL.md",
+      "source_sha256": "e828b09b92de55732e015e215439e38d9d3dc3b96a286ddbdea378cbf94b3039",
+      "sha256": "36ede8d83e6cbc54e8dcd5650281f9b60ab789bb660ba7cd7d38d98d566f16c1",
+      "executable": false
+    },
+    {
+      "source_path": "skills/video_production_orchestrator/agents/openai.yaml",
+      "path": "skills/video-production-orchestrator/agents/openai.yaml",
+      "source_sha256": "b83918360fe3f353900a85518e1e3194ecbbfee9bca1efdbf22fc04906732bcd",
+      "sha256": "b83918360fe3f353900a85518e1e3194ecbbfee9bca1efdbf22fc04906732bcd",
+      "executable": false
+    },
+    {
+      "source_path": "LICENSE",
+      "path": "skills/video-render-plan-builder/LICENSE",
+      "source_sha256": "1680534195e2d30e31ab27f256aa1851ca65eb57d7fc48e128af008e07261d17",
+      "sha256": "1680534195e2d30e31ab27f256aa1851ca65eb57d7fc48e128af008e07261d17",
+      "executable": false
+    },
+    {
+      "source_path": "skills/video_render_plan_builder (VAS NOTICE.md)",
+      "path": "skills/video-render-plan-builder/NOTICE.md",
+      "sha256": "ed36150b35843d4b73c841c60ef76e9addffd6f0871b05cbb516f40d256caf6f",
+      "executable": false
+    },
+    {
+      "source_path": "skills/video_render_plan_builder/SKILL.md",
+      "path": "skills/video-render-plan-builder/SKILL.md",
+      "source_sha256": "ff02430689de48d71c1d4cf069b796a6bd65bfc8f621812d839f74e14ec68553",
+      "sha256": "e7c1d94b504ef049db24944bda7c67b3313d46faef2d2396e78dd1de38438e85",
+      "executable": false
+    },
+    {
+      "source_path": "skills/video_render_plan_builder/agents/openai.yaml",
+      "path": "skills/video-render-plan-builder/agents/openai.yaml",
+      "source_sha256": "6ec45a46845f20f2e543396c4dd1d9199551a384942eb02851bfb275f1ced023",
+      "sha256": "6ec45a46845f20f2e543396c4dd1d9199551a384942eb02851bfb275f1ced023",
+      "executable": false
+    },
+    {
+      "source_path": "skills/video_render_plan_builder/scripts/build_render_plan.py",
+      "path": "skills/video-render-plan-builder/scripts/build_render_plan.py",
+      "source_sha256": "da8516492cbede73caf6bc8a2220327aeee1468f622e5b2de8bd009570613a85",
+      "sha256": "bd0cfdc0439a9813c00dd09f53acce561d17f31fd28da8b5273807a364b3751a",
+      "executable": true
+    },
+    {
+      "source_path": "skills/_shared/pipeline_utils.py",
+      "path": "skills/video-render-plan-builder/scripts/pipeline_utils.py",
+      "source_sha256": "9186195f37762e1174846c2ae7f85679af85c519802b32dfc634d6e6981b0408",
+      "sha256": "9186195f37762e1174846c2ae7f85679af85c519802b32dfc634d6e6981b0408",
+      "executable": false
+    },
+    {
+      "source_path": "LICENSE",
+      "path": "skills/video-renderer/LICENSE",
+      "source_sha256": "1680534195e2d30e31ab27f256aa1851ca65eb57d7fc48e128af008e07261d17",
+      "sha256": "1680534195e2d30e31ab27f256aa1851ca65eb57d7fc48e128af008e07261d17",
+      "executable": false
+    },
+    {
+      "source_path": "skills/video_renderer (VAS NOTICE.md)",
+      "path": "skills/video-renderer/NOTICE.md",
+      "sha256": "47e34026dbb367dc57cb5402bb87e6bd9a936fa99023772ec1372493b2aa4e64",
+      "executable": false
+    },
+    {
+      "source_path": "skills/video_renderer/SKILL.md",
+      "path": "skills/video-renderer/SKILL.md",
+      "source_sha256": "c8a6377a8fd9c2ee9ffe2849c9295e13d62e988a13b92df13791070905f01f86",
+      "sha256": "d8aea7033c8847b68c2396d7e6d2965a5a9a5c50c78b66435104242b38541283",
+      "executable": false
+    },
+    {
+      "source_path": "skills/video_renderer/agents/openai.yaml",
+      "path": "skills/video-renderer/agents/openai.yaml",
+      "source_sha256": "ca090660444d9e24cdbd6ccc52d302fe37e7b221fb75cb64a74dbc222204634a",
+      "sha256": "ca090660444d9e24cdbd6ccc52d302fe37e7b221fb75cb64a74dbc222204634a",
+      "executable": false
+    },
+    {
+      "source_path": "LICENSE",
+      "path": "skills/word-timestamps-extractor/LICENSE",
+      "source_sha256": "1680534195e2d30e31ab27f256aa1851ca65eb57d7fc48e128af008e07261d17",
+      "sha256": "1680534195e2d30e31ab27f256aa1851ca65eb57d7fc48e128af008e07261d17",
+      "executable": false
+    },
+    {
+      "source_path": "skills/word_timestamps_extractor (VAS NOTICE.md)",
+      "path": "skills/word-timestamps-extractor/NOTICE.md",
+      "sha256": "5b4f6d2e0b0f1d39872c063106250ffa88855afe3de993fdadef7785a06a3652",
+      "executable": false
+    },
+    {
+      "source_path": "skills/word_timestamps_extractor/SKILL.md",
+      "path": "skills/word-timestamps-extractor/SKILL.md",
+      "source_sha256": "5b04b4fa58905df4f50160924bd6b69a5b31348e794f7d3997d5204a5bfe19a6",
+      "sha256": "a24323244e37fb8afd05875f662cfe700f9d3e7c59906b6b67f6510f80f7f072",
+      "executable": false
+    },
+    {
+      "source_path": "skills/word_timestamps_extractor/agents/openai.yaml",
+      "path": "skills/word-timestamps-extractor/agents/openai.yaml",
+      "source_sha256": "d7899d652f3afd73387962e4a9eeffbd53778b5e25506948d04df686aab13d02",
+      "sha256": "d7899d652f3afd73387962e4a9eeffbd53778b5e25506948d04df686aab13d02",
+      "executable": false
+    },
+    {
+      "source_path": "skills/_shared/pipeline_utils.py",
+      "path": "skills/word-timestamps-extractor/scripts/pipeline_utils.py",
+      "source_sha256": "9186195f37762e1174846c2ae7f85679af85c519802b32dfc634d6e6981b0408",
+      "sha256": "9186195f37762e1174846c2ae7f85679af85c519802b32dfc634d6e6981b0408",
+      "executable": false
+    },
+    {
+      "source_path": "skills/word_timestamps_extractor/scripts/transcribe_word_timestamps.py",
+      "path": "skills/word-timestamps-extractor/scripts/transcribe_word_timestamps.py",
+      "source_sha256": "1dcb022bc3de8b9249089ad97a1ed0f1cea0112990c9a09247b67c6267186f7c",
+      "sha256": "f798ecc721035e82b9301245556cd1449ee59d12e352973a412d9c00e33c7bc5",
+      "executable": true
+    }
+  ]
+}
