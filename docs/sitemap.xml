@@ -2,14 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://vie-agentic-skills.vercel.app/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://vie-agentic-skills.vercel.app/blog/agent-skills-la-gi/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://vie-agentic-skills.vercel.app/blog/agent-skills-la-gi/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/kiem-thu-web-voi-playwright/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/tao-video-voi-claude-code-remotion/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/thiet-ke-anh-app-store/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/quy-trinh-marketing-voi-ai/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/toi-uu-seo-va-ai-search/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/trang-so-sanh-va-landing-page-seo/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://vie-agentic-skills.vercel.app/blog/cai-agent-skills-cho-codex/</loc><lastmod>2026-11-06</lastmod></url>
+  <url><loc>https://vie-agentic-skills.vercel.app/blog/cai-agent-skills-cho-codex/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/cai-skill-cho-claude-code/</loc><lastmod>2026-11-06</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/agent-khong-nhan-skill/</loc><lastmod>2026-11-06</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/agent-skills-mcp-agents-md/</loc><lastmod>2026-11-06</lastmod></url>
@@ -124,4 +124,5 @@
   <url><loc>https://vie-agentic-skills.vercel.app/blog/chuyen-doi-api-loi-tu-python-sang-rust-voi-ai-agent-shadowing/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/tai-thiet-ke-quan-ly-ma-nguon-source-control-thoi-ai-agent/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/anthropic-ra-mat-ngon-ngu-lap-trinh-rattle-rust-co-chet-khong/</loc><lastmod>2026-12-19</lastmod></url>
+<url><loc>https://vie-agentic-skills.vercel.app/blog/5-skill-ai-moi-gemini-rag-skillspector-nuwa/</loc><lastmod>2026-12-20</lastmod></url>
 </urlset>
