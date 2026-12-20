@@ -1,0 +1,799 @@
+[
+  {
+    "id": "gemini-embeddings-rag",
+    "repo": "google-gemini/gemini-skills",
+    "revision": "f4f25e3c8b55af599231b0a00f97dfd56d031cb2",
+    "path": "skills/gemini-embeddings-rag",
+    "license": "Apache-2.0",
+    "files": [
+      {
+        "path": "LICENSE",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      },
+      {
+        "path": "NOTICE.md",
+        "sha256": "7728c54239a4eb2d5292cb6ed7e294e084c56850bc9732f308c68ea72ef606f2"
+      },
+      {
+        "path": "SKILL.md",
+        "sha256": "266ad706160a58a03256e9b1c5dc84d72bd9b0f6304fa57e27ac6a401dfb58c3"
+      },
+      {
+        "path": "references/file_search.md",
+        "sha256": "a6922b71167fe97b0fcba89811f59267c5a328d4e2509c774359efa8c26d02a2"
+      }
+    ]
+  },
+  {
+    "id": "genie-4-live-world",
+    "repo": "google-gemini/gemini-skills",
+    "revision": "f4f25e3c8b55af599231b0a00f97dfd56d031cb2",
+    "path": "skills/genie-4-live-world",
+    "license": "Apache-2.0",
+    "files": [
+      {
+        "path": "LICENSE",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      },
+      {
+        "path": "NOTICE.md",
+        "sha256": "78eac42f2a5ab9e91512a94872d8accda11d1ab8e42f5509f6e08d1d3f4b1c6c"
+      },
+      {
+        "path": "SKILL.md",
+        "sha256": "8a383c528e68d2dd142a0382b6c6cfec56e0d11fd4b2ceb9d95ac5417417bf46"
+      }
+    ]
+  },
+  {
+    "id": "gemini-api-cli",
+    "repo": "google-gemini/gemini-skills",
+    "revision": "f4f25e3c8b55af599231b0a00f97dfd56d031cb2",
+    "path": "skills/gemini-api-cli",
+    "license": "Apache-2.0",
+    "files": [
+      {
+        "path": "LICENSE",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      },
+      {
+        "path": "NOTICE.md",
+        "sha256": "77f728f18db1f9bc924a4f6b0f749c5f6b23480a2a0acfdeef79363812943565"
+      },
+      {
+        "path": "SKILL.md",
+        "sha256": "a4415481c8a89ba3b3a61beb8487b1552e896fc1d51c2412e0781a3e706a2e15"
+      }
+    ]
+  },
+  {
+    "id": "skill-inspector",
+    "repo": "NVIDIA/SkillSpector",
+    "revision": "c41a67a6e4a1832d0af964e4880f3f930863f602",
+    "path": "skills/skill-inspector",
+    "license": "Apache-2.0",
+    "files": [
+      {
+        "path": "LICENSE",
+        "sha256": "9f8785b47596b2993a17a3fa8d747ae63126a2c5e80a9e77195a907273d71839"
+      },
+      {
+        "path": "NOTICE.md",
+        "sha256": "4933f2cf15039e298548caf900c5f48c78b394caad1ce06401cf89673bd779e6"
+      },
+      {
+        "path": "SKILL.md",
+        "sha256": "e089cb8bba833f8adb20565c757d93943ee0bb92ad8d09ddff53f8b3c3dc74aa"
+      }
+    ]
+  },
+  {
+    "id": "nuwa-skill",
+    "repo": "alchaincyf/nuwa-skill",
+    "revision": "f6bd92f972c79cf40b967551170be16c8b2b0e51",
+    "path": ".",
+    "license": "MIT",
+    "files": [
+      {
+        "path": "LICENSE",
+        "sha256": "d0952e801d7484cc5344f41cc0378567d20a3c996b784eb97460287adde9ab37"
+      },
+      {
+        "path": "NOTICE.md",
+        "sha256": "71f41454be32ccd6a8141aa7cc04105b968785feec70718837336ae009e52155"
+      },
+      {
+        "path": "SKILL.md",
+        "sha256": "f3ca310477e7159739596043ca314070fea4a698a8b6f679bcec3fb9fda576db"
+      },
+      {
+        "path": "examples/andrej-karpathy-perspective/FIDELITY.md",
+        "sha256": "ecc55d0ce3aa86ca2c0e517f11bae747f639e376994464e15ae16072e8bc9390"
+      },
+      {
+        "path": "examples/andrej-karpathy-perspective/SKILL.md",
+        "sha256": "0166d6f052cccfa034ab98bbe472276859feb7812bb6dcfd9c60c2bc5b63221b"
+      },
+      {
+        "path": "examples/andrej-karpathy-perspective/references/research/01-writings.md",
+        "sha256": "9fbc60db590805675b2a70f1bb8c5417ff9ddcd8cac4aa7248f51aa6e277d3c6"
+      },
+      {
+        "path": "examples/andrej-karpathy-perspective/references/research/02-conversations.md",
+        "sha256": "2e7fccb6387f3c707d0ebb9073378edb642d7f5bf62b75e282666d93610e3dba"
+      },
+      {
+        "path": "examples/andrej-karpathy-perspective/references/research/03-expression-dna.md",
+        "sha256": "cae66826b223f52267e808f65cc399d504e5032250ca975d0ccde08d9eb137c8"
+      },
+      {
+        "path": "examples/andrej-karpathy-perspective/references/research/04-external-views.md",
+        "sha256": "552980ff45cac596f1f4bd9668a77649ac2e3aa826f579849e4b76260cc0cd4e"
+      },
+      {
+        "path": "examples/andrej-karpathy-perspective/references/research/05-decisions.md",
+        "sha256": "9f6df84a7200483da6ee70cd2a927ee5dfe57eb521ba87eaf9d9c3298520b31c"
+      },
+      {
+        "path": "examples/andrej-karpathy-perspective/references/research/06-timeline.md",
+        "sha256": "82d8b441c02105bf31d8769c3a2b85aefcf81f5d90f020b8ae3d29fb70307133"
+      },
+      {
+        "path": "examples/elon-musk-perspective/FIDELITY.md",
+        "sha256": "03a7d869fc115fc2553bb13adcf517bb9793b5c314428890f8e494438f4e73fe"
+      },
+      {
+        "path": "examples/elon-musk-perspective/SKILL.md",
+        "sha256": "da803b1bd471841888e4681f3d58f1b50ca2ae2a4307ce1da395288b64ec9742"
+      },
+      {
+        "path": "examples/elon-musk-perspective/references/Elon-Musk-\u601d\u60f3\u4f53\u7cfb\u8c03\u7814-20260404.md",
+        "sha256": "bd773e6634edb112976a2033786d5eeefd349793564b29996f4ca7e0a2161e70"
+      },
+      {
+        "path": "examples/elon-musk-perspective/references/research.md",
+        "sha256": "cdca7d796152074c52fcfc9b87d48e3d203ae6fab1eb6beb30a55af79fb66698"
+      },
+      {
+        "path": "examples/elon-musk-perspective/references/\u9a6c\u65af\u514b\u51b3\u7b56\u6a21\u5f0f\u4e0e\u884c\u4e3a\u5206\u6790-20260404.md",
+        "sha256": "370d5ac6a2b225fb6596a1db965b635e54e046a0ab00f6aaea9869b5e3a092e7"
+      },
+      {
+        "path": "examples/elon-musk-perspective/references/\u9a6c\u65af\u514b\u5373\u5174\u601d\u8003\u65b9\u5f0f\u8c03\u7814.md",
+        "sha256": "d22fd8d86de38f35fc2672abff052f1fa54357f7fc2602b6c2363e11d8a76b03"
+      },
+      {
+        "path": "examples/feynman-perspective/FIDELITY.md",
+        "sha256": "bf4e0a9ece15dbea428d319b1415e0b76d1d0e6ff54e36bbb7a0adbddc8b14ff"
+      },
+      {
+        "path": "examples/feynman-perspective/SKILL.md",
+        "sha256": "3aa96eb60bfa2da5f7376a7d02bb0bc2a71ee07b6b613c585da763e95bb6a519"
+      },
+      {
+        "path": "examples/feynman-perspective/references/research.md",
+        "sha256": "1a85b01a3317db7e887b4c2105f368e628c791cf8f11cf173d8b37f64dc605d7"
+      },
+      {
+        "path": "examples/feynman-perspective/references/\u8d39\u66fc\u5916\u90e8\u8bc4\u4ef7\u8c03\u7814.md",
+        "sha256": "894818139a1e7d5e64dc36316a1b3b8fcb73917c28123b87055aed3567eff3a3"
+      },
+      {
+        "path": "examples/feynman-perspective/references/\u8d39\u66fc\u8457\u4f5c\u4e0e\u7cfb\u7edf\u601d\u8003\u8c03\u7814-20260404.md",
+        "sha256": "fa1a36fd132467f14da2ea0886d13c47b06be962d5fa74733841ec80b1e842c4"
+      },
+      {
+        "path": "examples/feynman-perspective/references/\u8d39\u66fc\u8868\u8fbe\u98ce\u683c\u8c03\u7814.md",
+        "sha256": "5beb788e9b5f92e7cce4e28712502702b9ceff02bbad1ef5b991c0a619d1b8af"
+      },
+      {
+        "path": "examples/feynman-perspective/references/\u8d39\u66fc\u91cd\u5927\u51b3\u7b56\u8c03\u7814-20260404.md",
+        "sha256": "5d53326e6a3f75c09141f10a929b2f9a17067d73bd7dbe76b550c6fdb7279503"
+      },
+      {
+        "path": "examples/feynman-perspective/references/\u8d39\u66fc\u957f\u5bf9\u8bdd\u4e0e\u5373\u5174\u601d\u8003\u65b9\u5f0f\u8c03\u7814-20260404.md",
+        "sha256": "8e8b040ab9a547be8e0bc4332d9fff92e814a15dc37f884c8289a0757e4aaa7c"
+      },
+      {
+        "path": "examples/ilya-sutskever-perspective/FIDELITY.md",
+        "sha256": "6db74c11e2250a05a1d706e43329a8f5f1bdc7525a860708d2f5ebb3fb26999b"
+      },
+      {
+        "path": "examples/ilya-sutskever-perspective/SKILL.md",
+        "sha256": "786f64401fd8a093efa5b2b37873105e7a3f36ecbfce81f8e8c1993c07695da3"
+      },
+      {
+        "path": "examples/ilya-sutskever-perspective/references/research/01-writings.md",
+        "sha256": "94302765d11c1d2a23c91da6e9198f6cfbea7acf3bb3f40ee55b33e1e2f2c7a9"
+      },
+      {
+        "path": "examples/ilya-sutskever-perspective/references/research/02-conversations.md",
+        "sha256": "e947a47a0cc8da96b9a795d977724e0f888d4fb3d24e244a77d46e4050931b11"
+      },
+      {
+        "path": "examples/ilya-sutskever-perspective/references/research/03-expression-dna.md",
+        "sha256": "0d6cc0f6bb6d76349e5c6c4f11161654743e9c1cc89faa95f15d5103add363e1"
+      },
+      {
+        "path": "examples/ilya-sutskever-perspective/references/research/04-external-views.md",
+        "sha256": "3258fe7f32012468f495462be09ff54867b54520472ff882899da6d3b89ed9c7"
+      },
+      {
+        "path": "examples/ilya-sutskever-perspective/references/research/05-decisions.md",
+        "sha256": "227510e5c86845b8dfceb9c60ba63289acc437f8a8e489c6bf18ff358313eadf"
+      },
+      {
+        "path": "examples/ilya-sutskever-perspective/references/research/06-timeline.md",
+        "sha256": "732270390aa707cf7120a5f5707bace3068f4d0c8ac70ccf6b29a39f713956cf"
+      },
+      {
+        "path": "examples/mrbeast-perspective/FIDELITY.md",
+        "sha256": "757ea470009c732969ca9092ee756783cb57f418fc9371a46047f898f691251f"
+      },
+      {
+        "path": "examples/mrbeast-perspective/SKILL.md",
+        "sha256": "750d90495a3de82a125e537bf3104147ec9d509ba9915d67de5a4f3a4c33b05c"
+      },
+      {
+        "path": "examples/mrbeast-perspective/references/research/02-conversations.md",
+        "sha256": "15695dba29f44e81264b8e7043d818bb2a7a81ae5819e6e4876742e7016b84f3"
+      },
+      {
+        "path": "examples/mrbeast-perspective/references/research/03-expression-dna.md",
+        "sha256": "caac9bbaab5102dca67988615afb87ed184795ee30ff52673aca59ad57bfdd78"
+      },
+      {
+        "path": "examples/mrbeast-perspective/references/research/04-external-views.md",
+        "sha256": "4a4a97491d2a88449a7c6f07ed874e780e2a5ec90e46dfc056767d92025cfc5f"
+      },
+      {
+        "path": "examples/mrbeast-perspective/references/research/05-decisions.md",
+        "sha256": "0c576eb438d24319c565f80a84d95348111847bef7ab4c75bb5da63804594a50"
+      },
+      {
+        "path": "examples/mrbeast-perspective/references/research/06-timeline.md",
+        "sha256": "7054d7f6059991c5320333e6e88724b4a73a273b1b183c2d79e0b5231ba72cbd"
+      },
+      {
+        "path": "examples/mrbeast-perspective/scripts/analyze_titles.py",
+        "sha256": "3c4864a56714fb265a39d463e5a132d9ec04320eeb56a6c6abbb2a57830f864e"
+      },
+      {
+        "path": "examples/mrbeast-perspective/scripts/fetch_youtube_subtitles.sh",
+        "sha256": "f9d9cc7a9e621a733dfa95c6f1f585ec0381163c7fa6df2bb247f30153a850ee"
+      },
+      {
+        "path": "examples/mrbeast-perspective/scripts/retention_curve_checker.py",
+        "sha256": "bb88d9eb098db9c0f5cebe0c6dd906a623dec830b86a3991a0b77407fa9ff022"
+      },
+      {
+        "path": "examples/mrbeast-perspective/scripts/thumbnail_audit.py",
+        "sha256": "c626f9d38dd7f01b0104ce96724a4df2e30f9c07d761315a30c0b6223d9a6590"
+      },
+      {
+        "path": "examples/munger-perspective/FIDELITY.md",
+        "sha256": "0b803e2528836c98100b28586ebd91ca2d26ea991056cd8ddfbe9a9f6a202717"
+      },
+      {
+        "path": "examples/munger-perspective/SKILL.md",
+        "sha256": "24b2ddc3a2d58f5f89938a823823462e45e22e93a2bdc02f91fe40aa98932cab"
+      },
+      {
+        "path": "examples/munger-perspective/references/25-biases.md",
+        "sha256": "abfbac07b980a97c55ceebe63cdd1621de3503d304e304bdb5d0bbce8fe502c0"
+      },
+      {
+        "path": "examples/munger-perspective/references/casebook.md",
+        "sha256": "60b7ef09edef4ab45e6f2f7ac3e27ae86279aca2d960227a5d10fec99be7706b"
+      },
+      {
+        "path": "examples/munger-perspective/references/research/00-prior.md",
+        "sha256": "5a481709f0bd19b37000cd8c4f8afbf8d8b7a7432a947425f1ec33d093fa345f"
+      },
+      {
+        "path": "examples/munger-perspective/references/research/01-writings.md",
+        "sha256": "2cf286c3649da3fbf2ef52055cf28834d2eabeae274ddc57ae53faad37d3c5ab"
+      },
+      {
+        "path": "examples/munger-perspective/references/research/02-conversations.md",
+        "sha256": "cfcee287ca76eae1c2972ce286376c143bdcbe73636b776c6d2db1dc04cc8cee"
+      },
+      {
+        "path": "examples/munger-perspective/references/research/03-expression-dna.md",
+        "sha256": "bda55c3229c2848f857cac4305a2260f47ea763edf49cc1be9e62ebc498325b1"
+      },
+      {
+        "path": "examples/munger-perspective/references/research/04-external-views.md",
+        "sha256": "88e3beae3be32fa3eebe1bcef79e33da775ab17c77731011d2e20e140dbf0e62"
+      },
+      {
+        "path": "examples/munger-perspective/references/research/05-decisions.md",
+        "sha256": "773b7117493d5b999c8f181d5ccb020c8a474a27afe1d5e2a2c992b9ce257c55"
+      },
+      {
+        "path": "examples/munger-perspective/references/research/06-timeline.md",
+        "sha256": "9b5623e2943f08f93ca414b49fe6c918b1c66c3c1cb7d7a8524819993b55a8e5"
+      },
+      {
+        "path": "examples/munger-perspective/references/research/holdout.md",
+        "sha256": "175892f29755c2f826d25e3fbbb7f52971298f4de2162962eb488ccda287d0d8"
+      },
+      {
+        "path": "examples/munger-perspective/references/research/legacy-202604/research-index.md",
+        "sha256": "57e2e12d8a805315d99fb91102a58949a374eb28f74b1e9465db7daad41dc2b9"
+      },
+      {
+        "path": "examples/munger-perspective/references/research/legacy-202604/\u67e5\u7406\u8292\u683c\u601d\u60f3\u4f53\u7cfb\u6df1\u5ea6\u8c03\u7814-20260404.md",
+        "sha256": "42fce47390835ce90e9ee34d50e573fceb027efda6afe5b6af41f956410ebb2d"
+      },
+      {
+        "path": "examples/munger-perspective/references/research/legacy-202604/\u8292\u683c\u8868\u8fbe\u98ce\u683cDNA\u5206\u6790.md",
+        "sha256": "fd95e17725c9c9b93a52425f6b28e0542bf5dc41b9637cb76179a904b97fad0c"
+      },
+      {
+        "path": "examples/munger-perspective/references/research/legacy-202604/\u8c03\u7814-\u8292\u683c\u5373\u5174\u601d\u8003\u65b9\u5f0f.md",
+        "sha256": "1adcf224084965746c3f2b979e766beee1533f7596728e3285c6c2ee496f6be2"
+      },
+      {
+        "path": "examples/munger-perspective/references/research/legacy-202604/\u8c03\u7814-\u8292\u683c\u5916\u90e8\u6279\u8bc4\u4e0e\u76f2\u70b9\u5206\u6790.md",
+        "sha256": "56068aeb8850ce6063101a3ba02dd6b0b756fe15f88eca78566eda35fda32563"
+      },
+      {
+        "path": "examples/munger-perspective/references/research/validation-20261109/grade-boundary.md",
+        "sha256": "bd37a171d9783efb289a47245ac4c61366434a710c026e2b78106ac699326242"
+      },
+      {
+        "path": "examples/munger-perspective/references/research/validation-20261109/grade-holdout.md",
+        "sha256": "3e99c51f6a2f66fd7586d8c68d30c9f09bc5142c3c00af5ca475085f057c4ddb"
+      },
+      {
+        "path": "examples/munger-perspective/references/research/validation-20261109/grade-task.md",
+        "sha256": "fe659d8b559bd98e52700683d67129dcdb4916b96bb1d218df9edeb01131433a"
+      },
+      {
+        "path": "examples/munger-perspective/references/research/validation-20261109/questions.txt",
+        "sha256": "f90bdb0a39d5dbce3c7450ead20e3e6f7615ecd262bcf23e0069f09638dd43ee"
+      },
+      {
+        "path": "examples/munger-perspective/references/research/validation-20261109/raw-bare.md",
+        "sha256": "b52c8934891164c187bedd0c0512cae686ec9d6dd77d5727c00c70795ef2f01e"
+      },
+      {
+        "path": "examples/munger-perspective/references/research/validation-20261109/raw-new.md",
+        "sha256": "3f6ad0408e4cee868ed380d71b87b057b65da4df0fad582a3fa85b758eac6b7a"
+      },
+      {
+        "path": "examples/munger-perspective/references/research/validation-20261109/raw-v1.md",
+        "sha256": "ce16102d601116473ca85173b1203a7cb47447d44d890eaf2cf3b7413296d926"
+      },
+      {
+        "path": "examples/munger-perspective/references/voice.md",
+        "sha256": "5e507f56848e15df6fc8fcdd9596c9ba69501c5a53fe3285ffe2e0528f3b46e6"
+      },
+      {
+        "path": "examples/naval-perspective/FIDELITY.md",
+        "sha256": "06f761d34a81cb432510779bd3ce4e8498a34e3be1a53e5ff7ee649343390b92"
+      },
+      {
+        "path": "examples/naval-perspective/SKILL.md",
+        "sha256": "db38dc00db7859b8699988f0dde38bf02a8efc9a7a72c7d4211704be33147e94"
+      },
+      {
+        "path": "examples/naval-perspective/references/naval-agent2-conversations.md",
+        "sha256": "01b9dc22734960b103e4565444bd4a477aec8b51cebd89fae726c1e6309edffb"
+      },
+      {
+        "path": "examples/naval-perspective/references/naval-agent3-expression-dna.md",
+        "sha256": "a05315a211b9291003978f07662bebc5417d17d19332ff261b051ba36b64a940"
+      },
+      {
+        "path": "examples/naval-perspective/references/naval-ravikant-agent1-\u8457\u4f5c\u4e0e\u7cfb\u7edf\u601d\u8003.md",
+        "sha256": "a6546d9504aed351caf06ab5ff7e7dca1d54c84b2e43efdd926886871ef33f92"
+      },
+      {
+        "path": "examples/naval-perspective/references/quality-validation.md",
+        "sha256": "f0309693edae386cd555fbbec999473627bd3400c3880b067929cb5af32c8719"
+      },
+      {
+        "path": "examples/paul-graham-perspective/FIDELITY.md",
+        "sha256": "4b4606e7433b42317b216858798cace682f3dfcb52917deae288f41ff2b49f0b"
+      },
+      {
+        "path": "examples/paul-graham-perspective/SKILL.md",
+        "sha256": "f2e0149ef7a3c318153baa474f395dcfb4659be1ed27cbacf6e7796003bbc1db"
+      },
+      {
+        "path": "examples/paul-graham-perspective/references/research/01-writings.md",
+        "sha256": "657eeebe68e5319e9340d0b0aae432467914c989de60ca18f0ef3c10f5d28dc2"
+      },
+      {
+        "path": "examples/paul-graham-perspective/references/research/02-conversations.md",
+        "sha256": "e9c8835a1cd075644bf9e2e5c035b3ddb5d0ed1e3ba3abb8fdf74d6e582c82ed"
+      },
+      {
+        "path": "examples/paul-graham-perspective/references/research/03-expression-dna.md",
+        "sha256": "5de2e2f7bfd24706a80a0809c77bf49504ae220f2bcde719a7dfb18a4e070974"
+      },
+      {
+        "path": "examples/paul-graham-perspective/references/research/04-external-views.md",
+        "sha256": "bb0b0ee0d9ba538094b4fff0e635c0c6860bb015ae5e4b2f19e2a36afc54240d"
+      },
+      {
+        "path": "examples/paul-graham-perspective/references/research/05-decisions.md",
+        "sha256": "25bf86cae4660ad7280198c3b203fc5805c8fff5d43bda23865f656f460648ee"
+      },
+      {
+        "path": "examples/paul-graham-perspective/references/research/06-timeline.md",
+        "sha256": "1a5c1f34e47e96963f6da9117b5eaf484e6b4511b21f1336e39d5e6123179662"
+      },
+      {
+        "path": "examples/steve-jobs-perspective/FIDELITY.md",
+        "sha256": "45596595e03df56bb146ac03665094932415b484127a5d4e0733bdc3be17171a"
+      },
+      {
+        "path": "examples/steve-jobs-perspective/SKILL.md",
+        "sha256": "88a45d1cac7bf403a4d69e9884a031cec1fcbf5c24768d8c2b7510de25361fa7"
+      },
+      {
+        "path": "examples/steve-jobs-perspective/references/casebook.md",
+        "sha256": "845cc38fdf6f1001ec98bc11a0cedc0ecec2d61fe0024e1a1921e064b78a70fd"
+      },
+      {
+        "path": "examples/steve-jobs-perspective/references/demo-conversation-2026-04-05.md",
+        "sha256": "7fc02dc4b668861dc4412e9a5c88da847acdcf55f773ee11283a971254419fad"
+      },
+      {
+        "path": "examples/steve-jobs-perspective/references/research/00-prior.md",
+        "sha256": "566cf8e9a034f51bbafddd06f503a11386e3f64a7a0c68c982c5e37d0178545f"
+      },
+      {
+        "path": "examples/steve-jobs-perspective/references/research/01-writings.md",
+        "sha256": "b5d27dd4c6fd3a2043a8a51dc4c79a70f3585b5001808827afa0c7daf89e206d"
+      },
+      {
+        "path": "examples/steve-jobs-perspective/references/research/02-conversations.md",
+        "sha256": "c1b6b3fc4b2aa7db85dfed5ebdb5eb8daf06dda9f2defdfefd16c91da940faf3"
+      },
+      {
+        "path": "examples/steve-jobs-perspective/references/research/03-expression-dna.md",
+        "sha256": "37f442842ece0d756cccc11647a282b533f71e8f941237a5cfbea55be5f9cc3c"
+      },
+      {
+        "path": "examples/steve-jobs-perspective/references/research/04-external-views.md",
+        "sha256": "8cb1e6e4bca9f1736ed8ba81d3ae3771cfc5955fcd5f08576b647490c8a63cd9"
+      },
+      {
+        "path": "examples/steve-jobs-perspective/references/research/05-decisions.md",
+        "sha256": "2de85d862bb2b82f5ed1df88be010a14c286f0a6306287ed0afcca28d9fa19c9"
+      },
+      {
+        "path": "examples/steve-jobs-perspective/references/research/06-timeline.md",
+        "sha256": "c950a73b68c77c8741b81768636463fd4e8ea249ea1c08485f7c9e6b9d9f13c3"
+      },
+      {
+        "path": "examples/steve-jobs-perspective/references/research/07-upgrade-2026-11.md",
+        "sha256": "bfd7d3cdef364550c66aca69d9ad17bbf81dc6ed69b1f66c17c26c1f35b30e48"
+      },
+      {
+        "path": "examples/steve-jobs-perspective/references/research/holdout.md",
+        "sha256": "510248cf812a586efb04358ae544656f61e034bec90c364ed5d742a1a15583b3"
+      },
+      {
+        "path": "examples/steve-jobs-perspective/references/research/validation-2026-11-09/\u7b54\u5377-v1.md",
+        "sha256": "7044ef0575c999c0af8ec5485cdff8dd69e852068a280329bf757f8ab5314e08"
+      },
+      {
+        "path": "examples/steve-jobs-perspective/references/research/validation-2026-11-09/\u7b54\u5377-v2-\u7b2c\u4e00\u8f6e.md",
+        "sha256": "26ca6c09a1c73e0a77d6819d887a06250b70527ef15d4428da224f18114b7755"
+      },
+      {
+        "path": "examples/steve-jobs-perspective/references/research/validation-2026-11-09/\u7b54\u5377-v2-\u7b2c\u4e8c\u8f6e.md",
+        "sha256": "1b882affcd938e7bedf00ddabd6743b0c271db196253bf0e12b00c92e3d2f3e2"
+      },
+      {
+        "path": "examples/steve-jobs-perspective/references/research/validation-2026-11-09/\u7b54\u5377-v2-\u8fb9\u754c.md",
+        "sha256": "77853e4478bcae94de95176e4968e323e979e90c0ecd7d126591504059392fbd"
+      },
+      {
+        "path": "examples/steve-jobs-perspective/references/research/validation-2026-11-09/\u7b54\u5377-\u88f8\u7b54.md",
+        "sha256": "8d467fdd8bd00eeda7dbaa2827c8d6707a6d1b101e6b7d73dd11b0a914bb17dd"
+      },
+      {
+        "path": "examples/steve-jobs-perspective/references/research/validation-2026-11-09/\u8bc4\u5ba1-\u4efb\u52a1-\u7b2c\u4e00\u8f6e.md",
+        "sha256": "8222b13ac8e047e339bd8cc31b62a4c1069e659fee1a9ab63d9d59a26b8bc977"
+      },
+      {
+        "path": "examples/steve-jobs-perspective/references/research/validation-2026-11-09/\u8bc4\u5ba1-\u4efb\u52a1-\u7b2c\u4e8c\u8f6e.md",
+        "sha256": "ac48c8b40bd685320e8b6e72d6962fb4c6e5ffc5d338503f9fc3d6eb3d2b099d"
+      },
+      {
+        "path": "examples/steve-jobs-perspective/references/research/validation-2026-11-09/\u8bc4\u5ba1-\u5c01\u5b58-\u7b2c\u4e00\u8f6e.md",
+        "sha256": "d284565c9a00c67bb226c318949d8f8c2bab949144988a0fa098bbeac9eca1f3"
+      },
+      {
+        "path": "examples/steve-jobs-perspective/references/research/validation-2026-11-09/\u8bc4\u5ba1-\u5c01\u5b58-\u7b2c\u4e8c\u8f6e.md",
+        "sha256": "f1fc8a8780c62564ec966b72bde48596c258130f7815afeb957919985ea36d13"
+      },
+      {
+        "path": "examples/steve-jobs-perspective/references/research/validation-2026-11-09/\u8bc4\u5ba1-\u8fb9\u754c.md",
+        "sha256": "fdf1b506b45e0d8aa3b928ddeea98a80a48bd3956ab9cbd1ae888582341feb36"
+      },
+      {
+        "path": "examples/steve-jobs-perspective/references/research/validation-2026-11-09/\u9898\u76ee-\u4efb\u52a1\u4e0e\u5c01\u5b58.md",
+        "sha256": "810c0022b0a825605d46dcb9e4b0eb3d6e9b3185fa547d6d8ea58a22ef9ce26e"
+      },
+      {
+        "path": "examples/steve-jobs-perspective/references/research/validation-2026-11-09/\u9898\u76ee-\u8fb9\u754c.md",
+        "sha256": "f410c4ca8296a5c39ed5ed03a8a6c4254c8640ebc3f29f45c796312ca5d192b3"
+      },
+      {
+        "path": "examples/steve-jobs-perspective/references/voice.md",
+        "sha256": "c641063c20a48286092752553168a09d37c01c156f437ea23b220d544a404bb0"
+      },
+      {
+        "path": "examples/sun-yuchen-perspective/FIDELITY.md",
+        "sha256": "bc42a78854e5c6ebc04c2849c5cdf8a7a7bb04e4504ab0462a0f420da802d91b"
+      },
+      {
+        "path": "examples/sun-yuchen-perspective/README.md",
+        "sha256": "ec92e4096de8af756474d07a7616bebd936ce276a27ceb8dc76874a12d4728bc"
+      },
+      {
+        "path": "examples/sun-yuchen-perspective/SKILL.md",
+        "sha256": "77572b9ef87b0ec70073ada6964033022bf0ad542f40b99951ab3d4fe872ff21"
+      },
+      {
+        "path": "examples/sun-yuchen-perspective/references/research/01-writings.md",
+        "sha256": "11ab2846d680624c0a5788e01cbb6a8c145c1932c942299d606509ac6089d8c6"
+      },
+      {
+        "path": "examples/sun-yuchen-perspective/references/research/02-conversations.md",
+        "sha256": "45fc98e81723172317900abe7f14d06e0c6c8fbc352ce501bb4dcb81523e0e3e"
+      },
+      {
+        "path": "examples/sun-yuchen-perspective/references/research/03-expression-dna.md",
+        "sha256": "406a6334f29de962a18b739d6e33048ddfcb2f96492bcc4e75f037e717173fa4"
+      },
+      {
+        "path": "examples/sun-yuchen-perspective/references/research/04-external-views.md",
+        "sha256": "2e726a892c11a911dd0e10d4f683b72429ec6e63f6ac314808cb166e686a726c"
+      },
+      {
+        "path": "examples/sun-yuchen-perspective/references/research/05-decisions.md",
+        "sha256": "92ffca8dc5c11b0483a6f3416355bfa9ddfcf6ce6e1628cd9646219d79edb794"
+      },
+      {
+        "path": "examples/sun-yuchen-perspective/references/research/06-timeline.md",
+        "sha256": "ae89abbcb36a04dbbaf7c5526f50224a92e5094382d3b36e790a92a647354bbb"
+      },
+      {
+        "path": "examples/taleb-perspective/FIDELITY.md",
+        "sha256": "5d445dcc951f0f8c997a3b1aa7bdff7c2d90a3180603eefa05a7df15d15682ef"
+      },
+      {
+        "path": "examples/taleb-perspective/SKILL.md",
+        "sha256": "c412b217c76f2c66ebd2ef100ff8252059e9e26bcdddad968d031d9a4768028f"
+      },
+      {
+        "path": "examples/taleb-perspective/references/research.md",
+        "sha256": "10cde0f968b38e4e392a280ea150b88f678a0cc96b0d4fc312a6f78ec02b6b23"
+      },
+      {
+        "path": "examples/taleb-perspective/references/\u5854\u52d2\u5e03\u5916\u90e8\u6279\u8bc4\u8c03\u7814.md",
+        "sha256": "fb659be477a2fd4399d76fee27933b46d2212b841e21040b1bf73e4b1c7b5532"
+      },
+      {
+        "path": "examples/taleb-perspective/references/\u5854\u52d2\u5e03\u601d\u60f3\u4f53\u7cfb\u8c03\u7814.md",
+        "sha256": "991171596640a8d8e30b5b94bc5210dbf81c85dc51a55207ed4e920ce003537b"
+      },
+      {
+        "path": "examples/taleb-perspective/references/\u5854\u52d2\u5e03\u6df1\u5ea6\u5bf9\u8bdd\u8c03\u7814.md",
+        "sha256": "461e86f1e356237462fe998ac0dfd1f7fcdb88b792fa4da751cf86800604458f"
+      },
+      {
+        "path": "examples/taleb-perspective/references/\u5854\u52d2\u5e03\u788e\u7247\u8868\u8fbe\u4e0e\u793e\u4ea4\u5a92\u4f53\u4eba\u683c\u8c03\u7814.md",
+        "sha256": "ebd18e605ecc1d54953ac0c53deef8d45eb304899e6e587d195e7d838aed65ac"
+      },
+      {
+        "path": "examples/taleb-perspective/references/\u5854\u52d2\u5e03\u91cd\u5927\u51b3\u7b56\u4e0e\u5b9e\u9645\u884c\u52a8\u8c03\u7814-20260404.md",
+        "sha256": "d8af4ff8ebcddc64f242b4a5d65f42a7e91455556cbc89950cbef3ac0d2c4bbd"
+      },
+      {
+        "path": "examples/trump-perspective/FIDELITY.md",
+        "sha256": "7e197c91274ae9da4c3fdfa78d771600d15e413c221fcaf32cad77db1a885b2f"
+      },
+      {
+        "path": "examples/trump-perspective/SKILL.md",
+        "sha256": "519c87f78200f0f6d7020fb90dfbce77c99ad502916d87805b455a8016254b97"
+      },
+      {
+        "path": "examples/trump-perspective/references/research/01-writings.md",
+        "sha256": "e57f2e29ba7440728408dfe6f11a4403acdd66527b12af156e013c37d831e432"
+      },
+      {
+        "path": "examples/trump-perspective/references/research/02-conversations.md",
+        "sha256": "08a7c18ef844657c12fbced40f19b6f176977079e8fc8a2765506fa8ce48c300"
+      },
+      {
+        "path": "examples/trump-perspective/references/research/03-expression-dna.md",
+        "sha256": "a9ca0275150aaa9bf3326b4c08ab7572dbb117a5672308e683e320e47600414c"
+      },
+      {
+        "path": "examples/trump-perspective/references/research/04-external-views.md",
+        "sha256": "9ce2649e9b9f06da856d80c8121ddc3ec91ccdd2a638f7921e98ef03fdb8f8f8"
+      },
+      {
+        "path": "examples/trump-perspective/references/research/05-decisions.md",
+        "sha256": "e71085d58ecf0221bb19d3a2854501e550181e3fc7fc06eecb5c4d87e958f14c"
+      },
+      {
+        "path": "examples/trump-perspective/references/research/06-timeline.md",
+        "sha256": "991b4b79334bddceb19e3af97c8bfc362cbbd15ef98b85aad6cd0842d8f60c30"
+      },
+      {
+        "path": "examples/x-mastery-mentor/FIDELITY.md",
+        "sha256": "ae2932b39025f4894cfd3bd877e110756026d31b8763062dc95a63ca2f68f24c"
+      },
+      {
+        "path": "examples/x-mastery-mentor/SKILL.md",
+        "sha256": "799aeddd50b1497b3c25d5e10375a7a162ae06438b74ed1a39e0b9d675fbe322"
+      },
+      {
+        "path": "examples/x-mastery-mentor/references/algorithm-niche.md",
+        "sha256": "f0742d5dade4a56c6355910e9167377f1dad0ac0ffc0fb83a2c2ac6288fdb9f8"
+      },
+      {
+        "path": "examples/x-mastery-mentor/references/growth-monetization.md",
+        "sha256": "f53bdbdb1a51f371d1c3dbb96a7d2113053d7f531d34a00dc2846cc666506160"
+      },
+      {
+        "path": "examples/x-mastery-mentor/references/mental-models-heuristics.md",
+        "sha256": "af785b8faae66a04aa9a0420ef17ce434618a6174cddf1090550f280f7a3feda"
+      },
+      {
+        "path": "examples/x-mastery-mentor/references/quality-analytics.md",
+        "sha256": "6dcdec9a25b5aa9d49e88eb04784a81a8524614262f5e19c3143e3411f363010"
+      },
+      {
+        "path": "examples/x-mastery-mentor/references/research/01-writing-methods.md",
+        "sha256": "ece7c026fec1658829c7680ef14e803909b5f323c51c1f48ff616ee0dec27c46"
+      },
+      {
+        "path": "examples/x-mastery-mentor/references/research/02-growth-engines.md",
+        "sha256": "803bbe45344497d37e36ed65252c164f025d28cdacfe49d9346f9478f294a106"
+      },
+      {
+        "path": "examples/x-mastery-mentor/references/research/03-content-brand.md",
+        "sha256": "b9ee383ef2b83641403378ba28c1a4b95e439d79456fa610375fd85b97bc84d0"
+      },
+      {
+        "path": "examples/x-mastery-mentor/references/research/04-platform-mechanics.md",
+        "sha256": "6cd4e8ff396b26c2acd82759625b86ee46c5c35a135d0b87c7993190da76c933"
+      },
+      {
+        "path": "examples/x-mastery-mentor/references/research/05-ai-tech-niche.md",
+        "sha256": "b3e787da449671de0fa73f0cce7ed183b4442688f3a582367ea258dd25914895"
+      },
+      {
+        "path": "examples/x-mastery-mentor/references/research/06-cases-antipatterns.md",
+        "sha256": "77c0e1479636361d0e38f76d46a428fdaa553c7e4a714b1831980f3a4fc1165f"
+      },
+      {
+        "path": "examples/x-mastery-mentor/references/writing-workshop.md",
+        "sha256": "f19b547ffedeaf89f35e08c690055e8339f66d6e13a0a394aff0634833a13ac6"
+      },
+      {
+        "path": "examples/zhang-yiming-perspective/FIDELITY.md",
+        "sha256": "cc5c70fc2388e0bdab8576ff136318fc79fef140a1e39587bcf5e7a3aec69b84"
+      },
+      {
+        "path": "examples/zhang-yiming-perspective/SKILL.md",
+        "sha256": "1678459e320850b4e2a6f2a29ebc3bc991ece0daf06c6d87d3a2eb03f58eded2"
+      },
+      {
+        "path": "examples/zhang-yiming-perspective/references/research/01-writings.md",
+        "sha256": "9ee74c5c98990a6aa76a7823819be974d880f2aea41bd35766edf4df687c1cd9"
+      },
+      {
+        "path": "examples/zhang-yiming-perspective/references/research/02-conversations.md",
+        "sha256": "06373eed99b24d02630a07c03f68292caeec3958e80f7c6780286de623bd52b0"
+      },
+      {
+        "path": "examples/zhang-yiming-perspective/references/research/03-expression-dna.md",
+        "sha256": "73159ab70e14d64fd4c46ce52660f504de0fa2ab403a28172dbc61f4cdf8de1c"
+      },
+      {
+        "path": "examples/zhang-yiming-perspective/references/research/04-external-views.md",
+        "sha256": "2c98c8d858b61c4f5b157df39bd695cd1650a4424e64448d5d1887377bf6bd7b"
+      },
+      {
+        "path": "examples/zhang-yiming-perspective/references/research/05-decisions.md",
+        "sha256": "03f0087d67d6769c39f5f758a42e057c61fcf9a5104713d1f216b38bd913033c"
+      },
+      {
+        "path": "examples/zhang-yiming-perspective/references/research/06-timeline.md",
+        "sha256": "37d34c7ec0a891ad88e6461818640e2d1556ee5ba1f3e655866fb85f1fc7c02a"
+      },
+      {
+        "path": "examples/zhangxuefeng-perspective/FIDELITY.md",
+        "sha256": "4f53a2de2fa45872244242da4b58e8e29f4d0e6350135e92020b3fa3af529e9d"
+      },
+      {
+        "path": "examples/zhangxuefeng-perspective/SKILL.md",
+        "sha256": "7dbd490302d78245e1995f62cdd43fa63b434c44c8868091a8e8bb5fc3694b61"
+      },
+      {
+        "path": "examples/zhangxuefeng-perspective/references/research/01-writings.md",
+        "sha256": "c3594780cd21cf4012039e2a56bab04dd03614e2ba9d59e6096e4f44f9477779"
+      },
+      {
+        "path": "examples/zhangxuefeng-perspective/references/research/02-conversations.md",
+        "sha256": "c7b67db8b3a779e18d77faea07fd2aeb11227729a5e5e654f821491cd48d89bc"
+      },
+      {
+        "path": "examples/zhangxuefeng-perspective/references/research/03-expression-dna.md",
+        "sha256": "04c5abd474652e6ce93bad2dc37e2ea97d088c543c94273658be82b9085489b5"
+      },
+      {
+        "path": "examples/zhangxuefeng-perspective/references/research/04-external-views.md",
+        "sha256": "ef15f7f81c24c33a086cf578eee88ea274a4f987be1019d4969a515cd899d84b"
+      },
+      {
+        "path": "examples/zhangxuefeng-perspective/references/research/05-decisions.md",
+        "sha256": "9b06c99684f5070a0952f2c82392a58e1cbcbbfae240f78023fe9d4984054726"
+      },
+      {
+        "path": "examples/zhangxuefeng-perspective/references/research/06-timeline.md",
+        "sha256": "5452a97240f8a2fd57e737ba9237a6580c480f652b653d6d6f021247b7967417"
+      },
+      {
+        "path": "references/about-author.md",
+        "sha256": "e13a14ee26c0946f837da353db8ddf2245733989683ad294928d52a49ffba27f"
+      },
+      {
+        "path": "references/diagnose-playbook.md",
+        "sha256": "4bf56987f78c5704871eb43fffc210b442e0ee77107025266364a812cad4b05c"
+      },
+      {
+        "path": "references/extraction-framework.md",
+        "sha256": "205d391f84481a27072c750e05df38e5021ff928e5c95200248ad4ae7ba2e604"
+      },
+      {
+        "path": "references/fidelity-scorecard.md",
+        "sha256": "507c8c5e9fc183f4717a369242a9f5fdcae0e7bc2dd10cb47bcb6c252288ffce"
+      },
+      {
+        "path": "references/research-playbook.md",
+        "sha256": "e1d39d250a7f6a2f623c3b9601c4debb85c88bfe446e43328368293fe12b1c47"
+      },
+      {
+        "path": "references/skill-template.md",
+        "sha256": "ee4d08e8eeba3ef4fb908bd059ca6237a7fa427d46c5c9779fb90b1516fe6d92"
+      },
+      {
+        "path": "references/special-cases.md",
+        "sha256": "08c9e3dc6fd756cf4ad5d835e510895613e19663b6ba71a9e50554846b4afde2"
+      },
+      {
+        "path": "references/validation-playbook.md",
+        "sha256": "2da6308b517b648e33713d64b1470f58b3693c1d6b1f5f33ba4fde9822869d7a"
+      },
+      {
+        "path": "scripts/download_subtitles.sh",
+        "sha256": "bf347291516d0b0b2506985306c7450cf8816c222546998b10801c3250cf5b17"
+      },
+      {
+        "path": "scripts/merge_research.py",
+        "sha256": "65f7d4c5ed47a5dd70a8ffa0205615b4203ef0c63162cb376c42c70355b5cbe7"
+      },
+      {
+        "path": "scripts/quality_check.py",
+        "sha256": "b270bbccfdd2c310ac5fcfd5cdf05ce62beb49f7285adafca85d714e91f457cd"
+      },
+      {
+        "path": "scripts/srt_to_transcript.py",
+        "sha256": "3850d0c134d6c0b59c0f57c6231dcc8f9ff0b11d3482c326456eb1e7a31fec57"
+      }
+    ]
+  }
+]

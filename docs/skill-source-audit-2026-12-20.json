@@ -1,0 +1,130 @@
+[
+  {
+    "repo": "Leonxlnx/taste-skill",
+    "revision": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
+    "note": "Existing VAS taste-design entry preserved. New hook-driven package requires compatibility review; not imported.",
+    "existing_catalog_ids": [
+      "design-taste-frontend",
+      "full-output-enforcement",
+      "gpt-taste",
+      "high-end-visual-design",
+      "industrial-brutalist-ui",
+      "minimalist-ui",
+      "redesign-existing-projects",
+      "stitch-design-taste"
+    ]
+  },
+  {
+    "repo": "NVIDIA/SkillSpector",
+    "revision": "c41a67a6e4a1832d0af964e4880f3f930863f602",
+    "note": "New skills imported selectively. Existing catalog skills preserved. Repository tooling and test fixtures are not catalog skills.",
+    "existing_catalog_ids": [
+      "skill-inspector"
+    ]
+  },
+  {
+    "repo": "alchaincyf/nuwa-skill",
+    "revision": "f6bd92f972c79cf40b967551170be16c8b2b0e51",
+    "note": "New skills imported selectively. Existing catalog skills preserved. Repository tooling and test fixtures are not catalog skills.",
+    "existing_catalog_ids": [
+      "nuwa-skill"
+    ]
+  },
+  {
+    "repo": "anbeime/skill",
+    "revision": "60fa18127cb920bd747802815faa07a55b38600f",
+    "note": "Clone checkout incomplete; root license contains noncommercial restrictions. No files imported.",
+    "existing_catalog_ids": []
+  },
+  {
+    "repo": "anthropics/skills",
+    "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "note": "Existing skills preserved, including MIT replacement document runbooks. No restricted document assets imported.",
+    "existing_catalog_ids": [
+      "claude-api",
+      "internal-comms"
+    ]
+  },
+  {
+    "repo": "google-gemini/gemini-skills",
+    "revision": "f4f25e3c8b55af599231b0a00f97dfd56d031cb2",
+    "note": "New skills imported selectively. Existing catalog skills preserved. Repository tooling and test fixtures are not catalog skills.",
+    "existing_catalog_ids": [
+      "gemini-api-cli",
+      "gemini-api-dev",
+      "gemini-embeddings-rag",
+      "gemini-interactions-api",
+      "gemini-live-api-dev",
+      "gemini-omni-flash-api",
+      "genie-4-live-world"
+    ]
+  },
+  {
+    "repo": "mattpocock/skills",
+    "revision": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+    "note": "Existing stable catalog entries preserved. Unreleased in-progress skills not imported.",
+    "existing_catalog_ids": [
+      "ask-matt",
+      "code-review",
+      "codebase-design",
+      "diagnosing-bugs",
+      "domain-modeling",
+      "git-guardrails-claude-code",
+      "grill-me",
+      "grill-with-docs",
+      "grilling",
+      "handoff",
+      "implement",
+      "implement-spec",
+      "improve-codebase-architecture",
+      "migrate-to-shoehorn",
+      "pr",
+      "prototype",
+      "research",
+      "resolving-merge-conflicts",
+      "retro",
+      "scaffold-exercises",
+      "setup-matt-pocock-skills",
+      "setup-pre-commit",
+      "tdd",
+      "teach",
+      "to-issues",
+      "to-prd",
+      "to-questionnaire",
+      "to-spec",
+      "to-tickets",
+      "triage",
+      "wait-what",
+      "wayfinder",
+      "wizard",
+      "writing-for-agents",
+      "writing-great-skills"
+    ]
+  },
+  {
+    "repo": "microsoft/SkillOpt",
+    "revision": "9ff9f21f39368e90789057b4dbce057661867c4d",
+    "note": "Existing skillopt-sleep preserved. OpenClaw directory is explicitly reference-only and was not duplicated.",
+    "existing_catalog_ids": []
+  },
+  {
+    "repo": "multica-ai/andrej-karpathy-skills",
+    "revision": "2c606141936f1eeef17fa3043a72095b4765b9c2",
+    "note": "No root LICENSE found in inspected revision. No files imported.",
+    "existing_catalog_ids": [
+      "andrej-karpathy"
+    ]
+  },
+  {
+    "repo": "openclaw/clawhub",
+    "revision": "2319080afe11fc5e3ccacc98e01eeb1b5b806507",
+    "note": "Registry application inspected. Internal .agents skills and test fixtures not imported as public registry content.",
+    "existing_catalog_ids": []
+  },
+  {
+    "repo": "pinchbench/skill",
+    "revision": "819384ae830492365b8363fc26bc2602e73f216d",
+    "note": "Benchmark package requires separate review of bundled tasks and assets. Not imported in this batch.",
+    "existing_catalog_ids": []
+  }
+]

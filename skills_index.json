@@ -50084,6 +50084,23 @@
     "source_revision": "f50704da7f6f3fd4018f0afbd9d158de7b7170f6"
   },
   {
+    "id": "gemini-api-cli",
+    "canonical_id": "gemini-api-cli",
+    "name": "gemini-api-cli",
+    "path": "skills/gemini-api-cli",
+    "description": "Call the Gemini API from the shell with gemini-api. Use for media generation (images, TTS, music, video), file and YouTube analysis, audio/video transcription, Deep Research, and sandboxed agents.",
+    "category": "ai-ml",
+    "tags": [
+      "ai-ml",
+      "imported"
+    ],
+    "risk": "unknown",
+    "source_repo": "google-gemini/gemini-skills",
+    "source": "https://github.com/google-gemini/gemini-skills/tree/f4f25e3c8b55af599231b0a00f97dfd56d031cb2/skills/gemini-api-cli",
+    "license": "Apache-2.0",
+    "source_revision": "f4f25e3c8b55af599231b0a00f97dfd56d031cb2"
+  },
+  {
     "id": "gemini-api-dev",
     "canonical_id": "gemini-api-dev",
     "name": "gemini-api-dev",
@@ -50136,6 +50153,23 @@
     "license_source": "https://github.com/sanjay3290/ai-skills/blob/main/LICENSE",
     "author": "sanjay3290",
     "has_scripts": true
+  },
+  {
+    "id": "gemini-embeddings-rag",
+    "canonical_id": "gemini-embeddings-rag",
+    "name": "gemini-embeddings-rag",
+    "path": "skills/gemini-embeddings-rag",
+    "description": "Use this skill when building retrieval-augmented generation (RAG) with the Gemini API: generating and searching embeddings, choosing a vector database, or using the managed File Search tool. Covers gemini-embedding-2, gemini-embedding-001, chunking, similarity search, File Search stores, metadata filters, and citations in Python and TypeScript.",
+    "category": "ai-ml",
+    "tags": [
+      "ai-ml",
+      "imported"
+    ],
+    "risk": "unknown",
+    "source_repo": "google-gemini/gemini-skills",
+    "source": "https://github.com/google-gemini/gemini-skills/tree/f4f25e3c8b55af599231b0a00f97dfd56d031cb2/skills/gemini-embeddings-rag",
+    "license": "Apache-2.0",
+    "source_revision": "f4f25e3c8b55af599231b0a00f97dfd56d031cb2"
   },
   {
     "id": "gemini-interactions-api",
@@ -50372,6 +50406,23 @@
     "category": "antigravity",
     "tags": [],
     "risk": "unknown"
+  },
+  {
+    "id": "genie-4-live-world",
+    "canonical_id": "genie-4-live-world",
+    "name": "genie-4-live-world",
+    "path": "skills/genie-4-live-world",
+    "description": "Use this skill when building real-time interactive world generation and simulation apps with Genie 4 (models/genie-4) over the Live Interactions API (interactions.connect via WebRTC or WebSocket), or migrating early-access raw WebRTC/WebSocket world-model prototypes to the google-genai and @google/genai SDKs. Covers ephemeral auth tokens (interactions.auth_tokens / interactions.authTokens), world_setup initialization from text and/or reference images, keyboard and action controls (user_action), mid-session prompt steering, continuous 16:9 24 fps video + 48 kHz stereo audio streaming, and session lifecycle (complete vs detach). Don't use for clip-based video generation (use gemini-omni-flash-api) or conversational voice Live API (use gemini-live-api-dev).",
+    "category": "ai-ml",
+    "tags": [
+      "ai-ml",
+      "imported"
+    ],
+    "risk": "unknown",
+    "source_repo": "google-gemini/gemini-skills",
+    "source": "https://github.com/google-gemini/gemini-skills/tree/f4f25e3c8b55af599231b0a00f97dfd56d031cb2/skills/genie-4-live-world",
+    "license": "Apache-2.0",
+    "source_revision": "f4f25e3c8b55af599231b0a00f97dfd56d031cb2"
   },
   {
     "id": "geniml",
@@ -70644,6 +70695,24 @@
     "source": "community"
   },
   {
+    "id": "nuwa-skill",
+    "canonical_id": "nuwa-skill",
+    "name": "huashu-nuwa",
+    "path": "skills/nuwa-skill",
+    "description": "女娲造人：输入人名/主题/甚至只是模糊需求，自动深度调研→思维框架提炼→生成可运行的人物Skill。 两种入口：(1)明确人名→直接蒸馏 (2)模糊需求→诊断推荐→再蒸馏。 触发词：「造skill」「蒸馏XX」「女娲」「造人」「XX的思维方式」「做个XX视角」「更新XX的skill」「升级XX的skill」。 模糊需求也触发：「我想提升决策质量」「有没有一种思维方式能帮我...」「我需要一个思维顾问」。 English triggers: \"distill [person]\", \"nuwa\", \"create a [person] perspective skill\", \"how does [person] think\", \"I need a thinking advisor\".",
+    "category": "workflow",
+    "tags": [
+      "workflow",
+      "imported"
+    ],
+    "risk": "unknown",
+    "source_repo": "alchaincyf/nuwa-skill",
+    "source": "https://github.com/alchaincyf/nuwa-skill/tree/f6bd92f972c79cf40b967551170be16c8b2b0e51/.",
+    "license": "MIT",
+    "has_scripts": true,
+    "source_revision": "f6bd92f972c79cf40b967551170be16c8b2b0e51"
+  },
+  {
     "id": "nx-workspace-patterns",
     "canonical_id": "nx-workspace-patterns",
     "name": "nx-workspace-patterns",
@@ -90540,6 +90609,23 @@
     ],
     "risk": "critical",
     "source": "community"
+  },
+  {
+    "id": "skill-inspector",
+    "canonical_id": "skill-inspector",
+    "name": "skill-inspector",
+    "path": "skills/skill-inspector",
+    "description": "Review AI agent skills before installation using NVIDIA SkillSpector and source-aware semantic review. Use when asked whether a skill or downloaded skill folder is safe, trustworthy, installable, over-permissioned, or malicious.",
+    "category": "security",
+    "tags": [
+      "security",
+      "imported"
+    ],
+    "risk": "unknown",
+    "source_repo": "NVIDIA/SkillSpector",
+    "source": "https://github.com/NVIDIA/SkillSpector/tree/c41a67a6e4a1832d0af964e4880f3f930863f602/skills/skill-inspector",
+    "license": "Apache-2.0",
+    "source_revision": "c41a67a6e4a1832d0af964e4880f3f930863f602"
   },
   {
     "id": "skill-installer",
