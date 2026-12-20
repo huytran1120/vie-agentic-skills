@@ -97,6 +97,10 @@ Chạy `python3 vas.py --help` hoặc `python3 vas.py install --help` để xem 
 
 **Trước khi cài**, dùng `./vas show <skill_id>` để xem nguồn và tình trạng rà soát. Nhãn rủi ro đến từ metadata. Khi thiếu dữ liệu, VAS hiển thị `unknown`. Hãy đọc script, quyền truy cập và giấy phép của từng skill. [Quy trình kiểm tra nguồn và ghi nhận rà soát](docs/skill-review-policy.md).
 
+### Dùng VAS Memory giữa các agent
+
+Lưu quy tắc đã duyệt trên máy, chọn theo dự án hoặc workflow và xuất ngữ cảnh cho phiên làm việc. Xem lệnh và cách hoàn tác trong [hướng dẫn VAS Memory 3.4](docs/plans/vas-memory-3-4.md).
+
 ### Kiểm tra dự án bằng VAS Doctor
 
 Chạy từ bản clone VAS. Bỏ đường dẫn để kiểm tra thư mục hiện tại. Với monorepo, trỏ thẳng đến thư mục ứng dụng cần xem.

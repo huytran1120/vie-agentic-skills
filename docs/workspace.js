@@ -207,6 +207,9 @@
           await db.save([{flow:copy,brief:row.brief,folder:row.folder}]);
           await library(text('Đã nhân bản','Duplicated')+' · '+flow.title);
         });
+        const workflow = action(actions,'workflow-export',text('Xuất workflow','Export workflow'),
+          ()=>download(flow,'vas-workflow'));
+        workflow.disabled=!!missing.length;
         action(actions,'backup',text('Sao lưu','Back up'),()=>preview([row]));
         const share=action(actions,'share',text('Chia sẻ ID','Share IDs'),()=>download(storage.share(flow,catalog),'vas-skill-ids'));
         share.disabled=!!missing.length;
@@ -285,6 +288,38 @@
           bar.append(select);
         } else folder='';
         importButton(bar);
+        const contextFile=el('input');
+        contextFile.id='ws-memory-file';
+        contextFile.type='file';
+        contextFile.accept='.md,text/markdown';
+        contextFile.hidden=true;
+        action(bar,'memory-context',text('Mở ngữ cảnh Memory','Open Memory context'),()=>contextFile.click());
+        contextFile.onchange=async()=>{
+          const file=contextFile.files[0];
+          contextFile.value='';
+          if (!file || file.size>256000) {
+            status.textContent=text('Chọn tệp Markdown dưới 256 KB.','Choose a Markdown file under 256 KB.');
+            return;
+          }
+          try {
+            const markdown=await file.text();
+            if (token!==generation) return;
+            const heading=layout(text('Ngữ cảnh Memory tạm thời','Temporary Memory context'));
+            const area=el('textarea','ws-memory-context');
+            area.readOnly=true;
+            area.rows=10;
+            area.value=markdown;
+            area.setAttribute('aria-label',heading.textContent);
+            panel.append(area);
+            action(panel,'memory-copy',text('Chọn nội dung','Select context'),()=>{area.focus();area.select();});
+            action(panel,'memory-back',text('Quay lại Workspace','Back to Workspace'),()=>library());
+            focus(heading);
+          } catch {
+            status.textContent=text('Không đọc được tệp.','Could not read file.');
+          }
+        };
+        bar.append(contextFile);
+
         if (rows.length) action(bar,'backup-all',text('Sao lưu tất cả','Back up all'),()=>preview(rows),'button secondary');
         panel.append(bar,list);
         renderRows(list);

@@ -56,6 +56,20 @@
       }
     }
     store=await frame.contentWindow.VASWorkspaceStore.shared();
+    check(!find('[data-ws=workflow-export]').disabled,'portable workflow export');
+    const win=frame.contentWindow;
+    const memoryTransfer=new win.DataTransfer();
+    const privateContext='<script>untrusted text<\/script>';
+    memoryTransfer.items.add(new win.File([privateContext],'context.md',{type:'text/markdown'}));
+    const contextInput=find('#ws-memory-file');
+    contextInput.files=memoryTransfer.files;
+    contextInput.dispatchEvent(new win.Event('change'));
+    const contextArea=await wait('.ws-memory-context');
+    check(contextArea.value===privateContext && contextArea.readOnly,'context shown as plain text');
+    click('[data-ws=memory-back]');
+    await wait('[data-ws=open]');
+    check(!find('.ws-memory-context') && !(await store.list()).some(row=>JSON.stringify(row).includes(privateContext)),
+      'context is temporary and never saved with a workflow');
     click('[data-ws=duplicate]');
     await wait('.ws-row:nth-child(2)');
     check((await store.list()).length===2,'duplicate');

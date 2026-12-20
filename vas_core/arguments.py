@@ -1,6 +1,8 @@
 """Command-line syntax and argument validation."""
 import argparse
 
+from .memory import register as register_memory
+
 
 def build_parser(commands):
     TARGET_CHOICES = [
@@ -89,6 +91,8 @@ def build_parser(commands):
     doctor.add_argument("--json", action="store_true", help="Print the full report as JSON")
     doctor.add_argument("--strict", action="store_true", help="Exit 1 if diagnostics find problems")
     doctor.set_defaults(func=commands["doctor"])
+
+    register_memory(subparsers)
 
     # init
     p_init = subparsers.add_parser("init", help="Initialize workspace for AI agents")
