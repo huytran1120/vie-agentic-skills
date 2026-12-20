@@ -1,6 +1,6 @@
 # Vie Agentic Skill (VAS) - Catalog
 
-Tổng hợp **5,875** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
+Tổng hợp **5,876** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
 
 | Danh mục | Số lượng | Lệnh cài đặt nhanh |
 | :--- | :---: | :--- |
@@ -64,7 +64,7 @@ Tổng hợp **5,875** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **finance** | 38 skills | `./vas install --category finance --target codex` |
 | **framework** | 13 skills | `./vas install --category framework --target codex` |
 | **front-end** | 16 skills | `./vas install --category front-end --target codex` |
-| **frontend** | 54 skills | `./vas install --category frontend --target codex` |
+| **frontend** | 55 skills | `./vas install --category frontend --target codex` |
 | **fullstack** | 1 skills | `./vas install --category fullstack --target codex` |
 | **game-development** | 748 skills | `./vas install --category game-development --target codex` |
 | **general** | 130 skills | `./vas install --category general --target codex` |
@@ -3155,7 +3155,7 @@ Tổng hợp **5,875** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `ui-ux-pro-max` | `critical` | UI/UX design intelligence for web, mobile, and desktop. This skill should be ... |
 | `web-performance-optimization` | `critical` | Optimize website and web application performance including loading speed, Cor... |
 
-### FRONTEND (54 skills)
+### FRONTEND (55 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -3176,6 +3176,7 @@ Tổng hợp **5,875** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `frontend-optimistic-mutations` | `critical` | A portable, framework-agnostic discipline for the write path of any React or ... |
 | `frontend-skill` | `unknown` | Use when the task asks for a visually strong landing page, website, app, prot... |
 | `full-output-enforcement` | `safe` | Use when a task requires exhaustive unabridged output, complete files, or str... |
+| `gemini-frontend-design` | `safe` | Design and build polished websites and web apps tailored to the brief. Use wh... |
 | `gpt-taste` | `safe` | Use when generating elite GSAP-heavy frontend pages with strict AIDA structur... |
 | `high-end-visual-design` | `safe` | Use when designing expensive agency-grade interfaces with premium fonts, spat... |
 | `industrial-brutalist-ui` | `safe` | Use when creating raw industrial or tactical telemetry UIs with rigid grids, ... |

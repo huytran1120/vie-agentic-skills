@@ -13,6 +13,31 @@ SKILL_AGENT_TARGETS = (
 )
 
 SKILL_DEEP_GUIDES = {
+    "gemini-frontend-design": {
+        "title_en": "Gemini Frontend Design Skill and VAS Install Guide",
+        "h1_en": "Build web interfaces with Gemini Frontend Design",
+        "desc_en": "Install Google Gemini Frontend Design with VAS. Plan the opening screen, typography and motion, then review your interface on desktop and mobile.",
+        "what_it_changes": (
+            "<p>Choose the opening screen around the visitor’s first task. A searchable "
+            "library can show its search field and results immediately. A product launch "
+            "may benefit from a prominent headline, one action and a visual grounded in the brief.</p>"
+            "<p>Reuse the project’s design tokens. Check the rendered page at mobile and desktop "
+            "widths, including text contrast and reduced motion.</p>"
+        ),
+        "prompts": (
+            "Use gemini-frontend-design to redesign our searchable skill directory. Keep search, filters and the first results visible early. Reuse the existing theme tokens. Review screenshots at 390px and 1440px and check keyboard focus.",
+            "Build a landing page for a neighborhood ceramics studio. Use the supplied studio photos, choose a type scale and give booking one primary action. Check mobile wrapping and reduced motion.",
+        ),
+        "related_skills": (
+            ("frontend-design", "Explore interface art direction"),
+            ("web-design-guidelines", "Review web interface guidelines"),
+        ),
+        "related_blog": ("thiet-ke-ui-voi-ai-10-repo-github", "Design with AI agent skills"),
+        "faqs": (
+            ("What does the VAS command install?", "It links or copies the skill instructions into your selected agent’s skills directory."),
+            ("Is an image generator required?", "Use your own assets, CSS or Canvas visuals if your agent has no image generation tool."),
+        ),
+    },
     'nuwa-skill': {'title_en': 'nuwa-skill installation and workflow — VAS', 'h1_en': 'Use nuwa-skill with your coding agent', 'desc_en': 'Install nuwa-skill from VAS with your preferred coding agent. Review the upstream runbook, prerequisites and license before executing commands.', 'what_it_changes': '<p>Read the bundled nuwa-skill runbook for its workflow and prerequisites. Installation copies or links files without running upstream scripts.</p>', 'prompts': ('Read nuwa-skill. Explain prerequisites and propose a small local example before executing commands.',), 'related_skills': (('skillevaluator', 'Evaluate agent skills'),), 'related_blog': ('thiet-ke-ui-voi-ai-10-repo-github', 'Design skill selection'), 'faqs': (('Does installation execute scripts?', 'No. Review the runbook and dependencies before execution.'),)},
     'skill-inspector': {'title_en': 'skill-inspector installation and workflow — VAS', 'h1_en': 'Use skill-inspector with your coding agent', 'desc_en': 'Install skill-inspector from VAS with your preferred coding agent. Review the upstream runbook, prerequisites and license before executing commands.', 'what_it_changes': '<p>Read the bundled skill-inspector runbook for its workflow and prerequisites. Installation copies or links files without running upstream scripts.</p>', 'prompts': ('Read skill-inspector. Explain prerequisites and propose a small local example before executing commands.',), 'related_skills': (('skillevaluator', 'Evaluate agent skills'),), 'related_blog': ('thiet-ke-ui-voi-ai-10-repo-github', 'Design skill selection'), 'faqs': (('Does installation execute scripts?', 'No. Review the runbook and dependencies before execution.'),)},
     'gemini-api-cli': {'title_en': 'gemini-api-cli installation and workflow — VAS', 'h1_en': 'Use gemini-api-cli with your coding agent', 'desc_en': 'Install gemini-api-cli from VAS with your preferred coding agent. Review the upstream runbook, prerequisites and license before executing commands.', 'what_it_changes': '<p>Read the bundled gemini-api-cli runbook for its workflow and prerequisites. Installation copies or links files without running upstream scripts.</p>', 'prompts': ('Read gemini-api-cli. Explain prerequisites and propose a small local example before executing commands.',), 'related_skills': (('skillevaluator', 'Evaluate agent skills'),), 'related_blog': ('thiet-ke-ui-voi-ai-10-repo-github', 'Design skill selection'), 'faqs': (('Does installation execute scripts?', 'No. Review the runbook and dependencies before execution.'),)},
@@ -1229,6 +1254,7 @@ def _render_skill_7agent_install_html(sid):
 
 
 FLAGSHIP_SKILL_IDS = (
+    "gemini-frontend-design",
     'nuwa-skill',
     'skill-inspector',
     'gemini-api-cli',

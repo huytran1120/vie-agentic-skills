@@ -50172,6 +50172,25 @@
     "source_revision": "f4f25e3c8b55af599231b0a00f97dfd56d031cb2"
   },
   {
+    "id": "gemini-frontend-design",
+    "canonical_id": "gemini-frontend-design",
+    "name": "gemini-frontend-design",
+    "path": "skills/gemini-frontend-design",
+    "description": "Design and build polished websites and web apps tailored to the brief. Use when creating or redesigning web interfaces, covering layout, color, typography, custom imagery, and motion.",
+    "category": "frontend",
+    "tags": [
+      "frontend",
+      "design",
+      "typography",
+      "responsive"
+    ],
+    "risk": "safe",
+    "license": "Apache-2.0",
+    "source_repo": "google-gemini/demolab",
+    "source": "https://github.com/google-gemini/demolab/tree/482f4ef68d6faf4daca4443aca7a63d073f8f21d/skills/gemini-frontend-design",
+    "source_revision": "482f4ef68d6faf4daca4443aca7a63d073f8f21d"
+  },
+  {
     "id": "gemini-interactions-api",
     "canonical_id": "gemini-interactions-api",
     "name": "gemini-interactions-api",
