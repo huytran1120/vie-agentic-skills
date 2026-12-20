@@ -19,6 +19,8 @@ DOCS = ROOT / "docs"
 PRIMARY = "https://vie-agentic-skills.vercel.app/"
 SLUGS = (
     'viet-prompt-anh-chan-dung-ai-7-khoi-va-so-sanh-da-model',
+    '13-cong-cu-ma-nguon-mo-san-xuat-video-ai-tu-dong-cho-agent',
+    'tao-video-ugc-ai-nhat-quan-nhan-vat-5-buoc-character-sheet',
     '5-skill-ai-moi-gemini-rag-skillspector-nuwa',
     "agent-skills-la-gi",
     "kiem-thu-web-voi-playwright",
