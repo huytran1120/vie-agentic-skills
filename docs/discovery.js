@@ -51,11 +51,25 @@
     const row = id => '<div class="discover-row">' + item(id) + saveButton(id) + '</div>';
     const button = (id, title) => '<button class="button secondary" id="disc-' + id + '">' + title + '</button>';
     const heading = title => '<h3>' + title + '</h3>';
+    function readBookmarks() {
+      const ids = globalThis.VASWorkspaceStore.read('skills') || [];
+      saved.clear();
+      [...ids].filter(id => index.has(id)).slice(0,100).forEach(id => saved.add(id));
+    }
+    window.addEventListener('storage', event => {
+      if (!index || (event.key && event.key !== 'vas-saved')) return;
+      readBookmarks();
+      render(true);
+      for (const el of document.querySelectorAll('#skills-results [data-save-id]')) {
+        const active = saved.has(el.dataset.saveId);
+        el.setAttribute('aria-pressed',String(active));
+        el.textContent = active ? label('★ Đã lưu','★ Saved') : label('☆ Lưu','☆ Save');
+      }
+    });
     function render(force = false) {
       if (!index) {
         index = new Map(state.skills.map(skill => [skill.id, skill]));
-        const stored = read('vas-saved');
-        if (Array.isArray(stored)) stored.filter(id => index.has(id)).slice(0,100).forEach(id => saved.add(id));
+        readBookmarks();
         incoming = shared(location.hash, index);
         box.hidden = false;
         if (incoming.length) {
@@ -176,10 +190,11 @@
       if (!btn || !index) return;
       const id = btn.dataset.saveId;
       if (id && index.has(id)) {
-        if (saved.has(id)) { saved.delete(id); selected.delete(id); }
-        else if (saved.size < 100) saved.add(id);
-        else return toast(label('Đã lưu 100 skill.', '100 skills already saved.'));
-        write('vas-saved', [...saved]);
+        if (!saved.has(id) && saved.size >= 100) return toast(label('Đã lưu 100 skill.', '100 skills already saved.'));
+        try { globalThis.VASWorkspaceStore.mark('skills',id,!saved.has(id)); }
+        catch { return toast(label('Không thể lưu trên trình duyệt này.', 'Browser storage unavailable.')); }
+        readBookmarks();
+        if (!saved.has(id)) selected.delete(id);
         const inside = body.contains(btn);
         render(true);
         for (const el of document.querySelectorAll('#skills-results [data-save-id]')) {

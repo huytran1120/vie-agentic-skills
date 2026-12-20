@@ -919,7 +919,15 @@
     syncUrl(true, false, '#catalog'); renderResults(); focusSearch(); syncUrl();
   }
   const home = globalThis.VASHome?.mount({ state, agents, agentLabel, t, copy, copySkillBatch, focusSearch, skillBase,
-    catalog: api, openSkill, loadCatalog, loader });
+    catalog: api, openSkill, loadCatalog, loader,
+    restoreContext(language,target) {
+      state.language=language;
+      state.target=target;
+      applyLanguage();
+      syncInstallation();
+      syncUrl(false,true);
+    }
+  });
   function syncHeroAgent() {
     home?.sync();
     syncDiscoveryLinks();

@@ -1,0 +1,61 @@
+/* Same surface and type as the workflow editor. */
+.examples { gap: 2px; }
+.examples button, .examples .picker { padding-inline: 7px; gap: 5px; }
+#workspace-toggle[aria-expanded="true"] { background: var(--soft); color: var(--accent); }
+#workspace {
+  max-width: 792px; margin: 22px auto 0; padding: 12px 24px 18px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  font-size: 14px; line-height: 1.5; overflow-wrap: anywhere;
+}
+#ws-heading, #workflow-heading { min-width: 0; overflow-wrap: anywhere; }
+#workspace p { margin-block: 10px; }
+#workspace .ws-status:empty, #workspace .ws-actions:empty { display: none; }
+.ws-status, .ws-warning { color: var(--accent); font-weight: 600; }
+.ws-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+#workspace > .ws-actions { margin-block: 14px; }
+.ws-row {
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 1px solid var(--line); padding-block: 12px; gap: 12px;
+}
+.ws-open {
+  display: grid; text-align: start; gap: 4px; background: none; border: 0; min-width: 0;
+  padding: 4px 0; color: var(--ink); font-size: 16px; font-weight: 600; overflow-wrap: anywhere;
+}
+.ws-open:hover { color: var(--accent); text-decoration: underline; }
+.ws-open small, .ws-info { font-size: 13px; color: var(--muted); font-weight: 400; }
+.ws-row .ws-actions { flex-shrink: 0; }
+.ws-list { border-bottom: 1px solid var(--line); }
+.ws-empty { padding-block: 12px; }
+#workspace summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 8px 12px 8px 0; }
+#workspace details { max-width: 100%; }
+#workspace details :is(a,span) { display: inline-block; padding: 8px; }
+.ws-form { display: grid; gap: 14px; grid-template-columns: 3fr 2fr; margin-top: 14px; }
+.ws-form label { min-width: 0; font-weight: 500; }
+.ws-form input:not([type="checkbox"]), #workspace select {
+  width: 100%; padding: 9px 12px; min-height: 44px; background: var(--paper);
+  color: var(--ink); border: 1px solid var(--line); border-radius: 9px; margin-top: 4px;
+}
+#workspace select { width: auto; max-width: 100%; margin: 0 auto 0 0; }
+.ws-check,.ws-form .ws-actions,.ws-preview { grid-column: 1/-1; }
+.ws-check { display: flex; gap: 8px; align-items: center; cursor: pointer; min-height: 36px; }
+#ws-brief { width: 18px; height: 18px; accent-color: var(--accent); }
+.ws-preview { white-space: pre-wrap; max-height: 32vh; overflow: auto; padding: 12px; background: var(--paper); border-radius: 9px; }
+.ws-preview strong { display: block; margin-block: 6px; }
+@media (max-width: 860px) {
+  .home-tools { flex-wrap: wrap; justify-content: center; }
+  .home-tools .search-form { width: 100%; }
+}
+@media (max-width: 660px) {
+  #workspace { padding-inline: 14px; }
+  .examples button,.examples .picker { padding-inline: 2px; gap: 2px; }
+  .ws-row { align-items: stretch; flex-direction: column; gap: 4px; }
+  .ws-row .ws-actions { gap: 0; }
+  #workspace > .ws-actions select { width: 100%; }
+  #workspace > .ws-actions .button { flex: 1; padding-inline: 8px; }
+  #workspace .step-control { min-height: 42px; }
+  .ws-form { grid-template-columns: minmax(0,1fr); }
+  .ws-form input,#workspace select { font-size: 16px; }
+}
+@media (max-width: 374px) {
+  .examples { display: grid; grid-template-columns: repeat(3,1fr); }
+}

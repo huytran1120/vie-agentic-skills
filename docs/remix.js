@@ -11,11 +11,7 @@
   const storageKey = 'vas-remix-saved-v1';
 
   function readSaved() {
-    try {
-      const list = JSON.parse(localStorage.getItem(storageKey));
-      if (Array.isArray(list)) return new Set(list.filter(item => typeof item === 'string'));
-    } catch (_) { /* A write failure is reported when the user tries to save. */ }
-    return new Set();
+    return globalThis.VASWorkspaceStore.read('remix') || new Set();
   }
   function refresh() {
     const saved = readSaved();
@@ -39,10 +35,8 @@
     const saved = readSaved();
     const id = button.dataset.save;
     const remove = saved.has(id);
-    if (remove) saved.delete(id);
-    else saved.add(id);
     try {
-      localStorage.setItem(storageKey, JSON.stringify([...saved]));
+      globalThis.VASWorkspaceStore.mark('remix',id,!remove);
     } catch (_) {
       notice.textContent = label('Trình duyệt đang chặn lưu mẫu.', 'Browser storage is unavailable.');
       return;

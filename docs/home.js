@@ -1,7 +1,7 @@
 /* Wire the planner into the catalog's existing language, agent and clipboard state. */
 (function () {
   'use strict';
-  function mount({ state, agents, agentLabel, t, copy, copySkillBatch, focusSearch, skillBase, catalog, openSkill, loadCatalog, loader }) {
+  function mount({ state, agents, agentLabel, t, copy, copySkillBatch, focusSearch, skillBase, catalog, openSkill, loadCatalog, loader, restoreContext }) {
     const { workflows } = window.VASWorkflows;
     const byId = id => document.getElementById(id);
     const brief = byId('workflow-brief'), picker = byId('workflow-agent');
@@ -11,7 +11,7 @@
     const locale = () => Number(state.language === 'en');
     const context = () => '?lang=' + state.language + '&agent=' + state.target;
     const path = route => (skillBase === '..' ? '../_site/' : './') + (locale() ? 'en/' : '') + route + context();
-    let example = null;
+    let example = null, active = null;
 
     function hideResult() {
       returnSkill = null;
@@ -99,6 +99,7 @@
       return label('apply');
     }
     function edit(change, index, key = 'replace') {
+      workspace.close();
       change();
       failed = false;
       render();
@@ -178,7 +179,9 @@
         const provenance = [skill.source_repo || skill.source || 'VAS',skill.author,skill.license].filter(Boolean);
         source.textContent = label('source') + ' · ' + provenance.join(' · ') + '. ' + label('requirements');
       });
-      main.append(link, element('p','',spec.steps[index].task),detail);
+      const available = rows.has(id);
+      main.append(available ? link : element('strong','',id), element('p','',spec.steps[index].task));
+      if (available) main.append(detail);
       const tools = element('div','step-tools');
       const move = (delta,key) => edit(()=>editor.move(index,index+delta),index+delta,key);
       control(tools,'up',()=>move(-1,'up'),'↑',id).disabled = index === 0;
@@ -227,7 +230,7 @@
       body.replaceChildren();
       if (!editor) return;
       const {template,steps,needsPayment} = editor.value;
-      heading.textContent = template ? workflows[template].name[locale()] : label('custom');
+      heading.textContent = active?.flow.title || (template ? workflows[template].name[locale()] : label('custom'));
       if (!steps.length && !needsPayment && !editor.canUndo) {
         heading.textContent = t(brief.value.trim() ? 'home.nomatch' : 'home.choose');
         body.append(element('p','',t('home.help')));
@@ -237,7 +240,7 @@
         body.append(choices);
       }
       const spec = { schema:'vas-workflow',version:1,title:heading.textContent,language:state.language,target:state.target,
-        steps:steps.map(s=>({skill:s.id, task:task(s.id,s.origin)})) };
+        steps:steps.map(s=>({skill:s.id, task:s.task || task(s.id,s.origin)})) };
       if (steps.length && editor.value.unresolved) body.append(element('p','',label('partial')));
       if (steps.length) {
         const list = element('ol','step-list');
@@ -251,6 +254,12 @@
       if (editor.canUndo) control(bar,'undo',()=>edit(()=>editor.undo(),0));
       body.append(bar);
       if (!steps.length || needsPayment) return;
+      control(bar,'save',()=>workspace.save(spec,active,brief.value),locale()?'Save to Workspace':'Lưu vào Workspace');
+      if (steps.some(step=>!rows.has(step.id))) {
+        body.append(element('p','',locale()?'Draft only. Replace or remove unavailable skills before copying.':
+          'Bản nháp. Hãy thay hoặc xóa skill không còn trong thư viện trước khi sao chép.'));
+        return;
+      }
       if (!failed) control(bar,'export',()=>{
         const link = element('a');
         const blob = new Blob([JSON.stringify(spec,null,2)],{type:'application/json'});
@@ -262,6 +271,8 @@
       outputs(spec,template);
     }
     async function choose(id) {
+      workspace.close();
+      active = null;
       const token = ++request;
       if (!state.loaded) {
         result.hidden = false;
@@ -309,7 +320,8 @@
       return !!link;
     }
     brief.addEventListener('input', () => {
-      editor = example = null;
+      editor = example = active = null;
+      workspace.close();
       hideResult();
     });
     brief.addEventListener('keydown', event => {
@@ -325,7 +337,33 @@
       if (templates.value) choose(templates.value);
       templates.value = '';
     });
+    const workspace = window.VASWorkspace.mount({
+      state,targets,path,openSkill,element,button,loadCatalog,
+      saved(item) { active=item; render(); },
+      removed(item) {
+        if (active?.id===item.id) active=null;
+      },
+      restore(item) {
+        hideResult();
+        example = null;
+        failed = false;
+        active = item;
+        prepare();
+        const {flow} = item;
+        restoreContext(flow.language,flow.target);
+        brief.value = item.brief;
+        const steps = flow.steps.map(({skill,task})=>({id:skill,task,reason:'manual'}));
+        // Retired IDs are editable drafts. Only live catalog IDs reach outputs().
+        const allowed = new Set([...rows.keys(),...steps.map(step=>step.id)]);
+        editor = window.VASWorkflowBuilder.create({steps},allowed);
+        result.hidden = false;
+        render();
+        heading.focus();
+        result.scrollIntoView({block:'start'});
+      }
+    });
     function sync() {
+      workspace.sync();
       picker.replaceChildren(...agents.map(agent => new Option(agentLabel(agent), agent[0])));
       picker.value = state.target;
       templates.replaceChildren(new Option(t('home.choose'), ''),

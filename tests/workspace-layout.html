@@ -1,0 +1,109 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<title>Workspace regression</title><pre id="layout-result">Running</pre>
+<script>
+(async()=>{
+  // Hold load for --dump-dom until the real IndexedDB transactions finish.
+  const testing=location.search.includes('idb-test');
+  if(testing) new Image().src='/__workspace_wait';
+  const errors=[], measurements=[];
+  const check=(ok,msg)=>{if(!ok) throw Error(msg)};
+  const frame=document.createElement('iframe');
+  frame.height=900;
+  const find=sel=>frame.contentDocument.querySelector(sel);
+  const click=sel=>find(sel).click();
+  const wait=async sel=>{
+    for(let i=0;i<300;i++){
+      if(find(sel))return find(sel);
+      await new Promise(r=>setTimeout(r,25));
+    }
+    throw new Error('Missing '+sel);
+  };
+  const load=async lang=>{
+    frame.src='../_site/?agent=codex&lang='+lang;
+    await new Promise(r=>{frame.onload=r;document.body.append(frame)});
+    await wait('[data-skill]');
+  };
+  const previous=['vas-saved','vas-remix-saved-v1'].map(k=>[k,localStorage.getItem(k)]);
+  try {
+    const existing=await indexedDB.databases();
+    check(!existing.some(db=>db.name==='vas-workspace'),'Run in a fresh browser profile');
+    localStorage.setItem('vas-saved','["seo","seo"]');
+    localStorage.setItem('vas-remix-saved-v1','["dashboard"]');
+    await load('vi');
+    click('[data-example=frontend]');
+    const steps=()=>Array.from(frame.contentDocument.querySelectorAll('.step-main > a'),a=>a.textContent).join(',');
+    const original=steps();
+    await frame.contentWindow.VASWorkspaceStore.shared();
+    click('[data-edit=save]');
+    (await wait('#ws-title')).value='Workspace test';
+    check(!find('#ws-brief').checked,'description opt in');
+    click('#ws-commit');
+    await wait('[data-ws=open]');
+    let store=await frame.contentWindow.VASWorkspaceStore.shared();
+    const [row]=await store.list();
+    check(!row.brief&&!store.temporary,'private default and persistence');
+    check((await store.bookmarks('skills')).length===1,'bookmark migration');
+    check((await store.bookmarks('remix'))[0]==='dashboard','remix migration');
+    for(const language of ['en','vi']){
+      await load(language);
+      click('#workspace-toggle');
+      await wait('[data-ws=open]');
+      for(const width of [320,390,768,1024,1440]){
+        frame.width=width;
+        const doc=frame.contentDocument.documentElement;
+        check(doc.scrollWidth<=doc.clientWidth+1,'overflow '+width+' '+language);
+        measurements.push({language,width});
+      }
+    }
+    store=await frame.contentWindow.VASWorkspaceStore.shared();
+    click('[data-ws=duplicate]');
+    await wait('.ws-row:nth-child(2)');
+    check((await store.list()).length===2,'duplicate');
+    click('[data-ws=open]');
+    await wait('.plan-command');
+    check(steps()===original,'reopen steps');
+    const other=await frame.contentWindow.VASWorkspaceStore.connect();
+    await store.save([{...row,folder:'Site'}]);
+    let caught=false;
+    try{await other.save([row])}catch(e){caught=e.message==='conflict'}
+    check(caught,'stale tab');
+    click('#workspace-toggle');
+    await wait('#ws-file');
+    const upload=data=>{
+      const win=frame.contentWindow;
+      const transfer=new win.DataTransfer();
+      transfer.items.add(new win.File([JSON.stringify(data)],'workflow.json',{type:'application/json'}));
+      const input=find('#ws-file');
+      input.files=transfer.files;
+      input.dispatchEvent(new win.Event('change'));
+    };
+    upload({schema:'vas-workflow',version:99});
+    await wait('.ws-status:not(:empty)');
+    check((await store.list()).length===2,'invalid import must not overwrite');
+    upload(['retired-id','seo']);
+    await wait('.ws-row:nth-child(3)');
+    click('[data-ws=open]');
+    check(!find('.plan-command') && !find('.plan-actions'),'draft handoff blocked');
+    click('[data-edit=remove]');
+    check(find('.plan-command').textContent.includes('seo'),'draft repair');
+    const proto=frame.contentWindow.IDBObjectStore.prototype;
+    const put=proto.put;
+    proto.put=function(...args){
+      if(this.name==='flows') throw new DOMException('full','QuotaExceededError');
+      return put.apply(this,args);
+    };
+    click('[data-edit=save]');
+    (await wait('#ws-commit')).click();
+    await wait('[data-ws=download]');
+    proto.put=put;
+    check((await store.list())[0].flow.steps.length===2,'quota must roll back');
+    for(const item of await store.list()) await store.remove(item);
+  }catch(e){errors.push(String(e))}
+  finally{
+    for(const [key,value] of previous) if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);
+    document.getElementById('layout-result').textContent=JSON.stringify({errors,measurements});
+    document.documentElement.dataset.layoutComplete='true';
+    if(testing) await fetch('/__workspace_done');
+  }
+})();
+</script></html>

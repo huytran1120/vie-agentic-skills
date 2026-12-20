@@ -34,6 +34,17 @@ CHROME = next(
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
+    def do_GET(self):
+        if self.path in ("/__workspace_wait", "/__workspace_done"):
+            if self.path == "/__workspace_done":
+                self.server.workspace_done.set()
+            else:
+                self.server.workspace_done.wait(40)
+            self.send_response(204)
+            self.end_headers()
+            return
+        super().do_GET()
+
     def log_message(self, format, *args):
         pass
 
@@ -51,6 +62,7 @@ class PagesLayoutTests(unittest.TestCase):
         pages.build(ROOT)
         handler = functools.partial(QuietHandler, directory=str(ROOT))
         cls.server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        cls.server.workspace_done = threading.Event()
         cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
         cls.thread.start()
 
@@ -66,13 +78,19 @@ class PagesLayoutTests(unittest.TestCase):
                 CHROME, "--headless", "--no-first-run", "--no-default-browser-check",
                 "--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu",
                 f"--user-data-dir={temp}", "--dump-dom", "--window-size=1600,1100",
-                f"--virtual-time-budget={max(25000, page_count * 1500)}",
             ]
+            query = "?artifact" if reduced_motion else ""
+            if fixture == "workspace-layout.html":
+                # Virtual time can outrun asynchronous disk I/O in headless Chrome.
+                self.server.workspace_done.clear()
+                query = "?artifact&idb-test"
+            else:
+                command.append(f"--virtual-time-budget={max(25000, page_count * 1500)}")
             if reduced_motion:
                 command.append("--force-prefers-reduced-motion")
             command.append(
                 f"http://127.0.0.1:{self.server.server_port}/tests/{fixture}"
-                + ("?artifact" if reduced_motion else "")
+                + query
             )
             result = subprocess.run(
                 command, capture_output=True, text=True, timeout=120,
@@ -105,6 +123,9 @@ class PagesLayoutTests(unittest.TestCase):
 
     def test_remix_workflows_and_copy_fallbacks(self):
         self.check_layout(reduced_motion=True, fixture="remix-layout.html", page_count=11)
+
+    def test_workspace(self):
+        self.check_layout(reduced_motion=True, fixture="workspace-layout.html")
 
     def test_home_workflow_generator(self):
         self.check_layout(reduced_motion=True, fixture="home-layout.html")

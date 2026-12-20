@@ -167,7 +167,7 @@ def studio(slug, lang, prefix, assets):
 def generate_remix(output, by_id, total, versions, analytics, shell):
     if not (output / "remix.js").is_file():
         return []
-    scripts = ("i18n.js", "runbook.js", "catalog.js", "remix.js")
+    scripts = ("i18n.js", "runbook.js", "catalog.js", "workspace-store.js", "remix.js")
     versions = dict(versions)
     for asset in (*scripts, "remix.css"):
         versions[asset] = sha256((output / asset).read_bytes()).hexdigest()[:12]
@@ -225,7 +225,7 @@ def generate_remix(output, by_id, total, versions, analytics, shell):
                 json_ld_list=[schema], body_html=body, total=total, versions=versions, analytics=analytics,
                 lang=lang, hreflang_pair=(PRIMARY_ORIGIN + path, PRIMARY_ORIGIN + "en/" + path),
                 alt_lang_href=prefix + ("" if lang == "en" else "en/") + path,
-                extra_scripts=scripts if slug else ("remix.js",), extra_styles=("remix.css",),
+                extra_scripts=scripts if slug else ("workspace-store.js", "remix.js"), extra_styles=("remix.css",),
             ), encoding="utf-8")
             routes.append(route)
     return routes

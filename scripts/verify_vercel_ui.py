@@ -19,7 +19,7 @@ def main():
     commands = [
         [node, "--test", "tests/pages.test.cjs", "tests/ui-contract.test.cjs", "tests/analytics.test.cjs", "tests/arena.test.cjs",
          "tests/workflows.test.cjs", "tests/workflow-benchmark.test.cjs", "tests/workflow-ranking.test.cjs",
-         "tests/workflow-format.test.cjs", "tests/workflow-builder.test.cjs"],
+         "tests/workflow-format.test.cjs", "tests/workflow-builder.test.cjs", "tests/workspace.test.cjs"],
         *([
             sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests", "-p", pattern,
         ] for pattern in ("test_pages_build.py", "test_blog_pages.py", "test_pages_layout.py")),
