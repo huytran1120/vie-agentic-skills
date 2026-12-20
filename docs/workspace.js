@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const storage = window.VASWorkspaceStore;
-  function mount({state,targets,path,openSkill,element,button,loadCatalog,saved,restore,removed}) {
+  function mount({state,targets,path,studioPath,openSkill,element,button,loadCatalog,saved,restore,removed}) {
     const panel = document.getElementById('workspace');
     const toggle = document.getElementById('workspace-toggle');
     const text = (vi,en) => state.language==='en' ? en : vi;
@@ -289,7 +289,7 @@
         } else folder='';
         importButton(bar);
         const studioLink=el('a','text-link','VAS Studio →');
-        studioLink.href=path('studio/?lang='+language);
+        studioLink.href = studioPath ? studioPath() : path('studio/').replace('/en/studio/', '/studio/');
         bar.append(studioLink);
 
         const contextFile=el('input');

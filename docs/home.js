@@ -11,6 +11,7 @@
     const locale = () => Number(state.language === 'en');
     const context = () => '?lang=' + state.language + '&agent=' + state.target;
     const path = route => (skillBase === '..' ? '../_site/' : './') + (locale() ? 'en/' : '') + route + context();
+    const studioPath = () => (skillBase === '..' ? '../_site/' : './') + 'studio/' + context();
     let example = null, active = null;
 
     function hideResult() {
@@ -338,7 +339,7 @@
       templates.value = '';
     });
     const workspace = window.VASWorkspace.mount({
-      state,targets,path,openSkill,element,button,loadCatalog,
+      state,targets,path,studioPath,openSkill,element,button,loadCatalog,
       saved(item) { active=item; render(); },
       removed(item) {
         if (active?.id===item.id) active=null;
@@ -369,6 +370,7 @@
       templates.replaceChildren(new Option(t('home.choose'), ''),
         ...Object.entries(workflows).map(([id, flow]) => new Option(flow.name[locale()], id)));
       document.querySelectorAll('[data-home-path]').forEach(link => { link.href = path(link.dataset.homePath); });
+      document.querySelectorAll('[data-studio-link]').forEach(link => { link.href = studioPath(); });
       if (example) brief.value = workflows[example].example[locale()];
       if (!result.hidden) render();
     }
