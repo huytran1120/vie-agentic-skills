@@ -275,7 +275,7 @@
     return 'https://vie-agentic-skills.vercel.app/' + (location.search || '') + (location.hash || '');
   }
 
-  const api = { normalize, matchesGroup, filterSkills, installCommand, installationPlan, skillUrl, sourceUrl, groups, agents, targetFolders, globalFolders, readCatalogState, catalogParams, matchesSource, renderMarkdown, agentInstallPrompt, installManifestUrl, validateInstallManifest, primaryWebsiteUrl };
+  const api = { normalize, vietnameseTasks, matchesGroup, filterSkills, installCommand, installationPlan, skillUrl, sourceUrl, groups, agents, targetFolders, globalFolders, readCatalogState, catalogParams, matchesSource, renderMarkdown, agentInstallPrompt, installManifestUrl, validateInstallManifest, primaryWebsiteUrl };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (typeof document === 'undefined') return;
   if (document.querySelector('#remix-studio[data-remix]')) {

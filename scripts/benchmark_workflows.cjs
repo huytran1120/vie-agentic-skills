@@ -44,12 +44,43 @@ function evaluate(rows, recommend, verbose = false) {
   return { first, matched, total, abstained, ambiguous, p95ms: +times[Math.ceil(times.length*.95)-1].toFixed(2) };
 }
 
+// Keep the experimental index out of the production payload.
+function bm25(skills, normalize) {
+  const index = new Map(), lengths = new Map();
+  let mean = 0;
+  for (const skill of skills) {
+    const fields = [skill.id, skill.name, skill.category, ...(skill.tags || []), skill.description];
+    const words = normalize(fields.join(' ')).replace(/[^a-z0-9]+/g,' ').trim().split(' ');
+    mean += words.length;
+    lengths.set(skill, words.length);
+    for (const word of words) {
+      if (!index.has(word)) index.set(word, new Map());
+      const posting = index.get(word);
+      posting.set(skill, (posting.get(skill) || 0) + 1);
+    }
+  }
+  mean /= skills.length;
+  return terms => {
+    const scores = new Map();
+    for (const term of terms) {
+      const posting = index.get(term);
+      if (!posting) continue;
+      const weight = Math.log(1 + (skills.length - posting.size + .5) / (posting.size + .5));
+      for (const [s, count] of posting) {
+        const saturation = count * 2.2 / (count + 1.2 * (.25 + .75 * lengths.get(s) / mean));
+        scores.set(s, (scores.get(s) || 0) + weight * saturation);
+      }
+    }
+    return [...scores];
+  };
+}
+
 if (require.main === module) {
   const flags = process.argv.slice(2);
   const modes = flags.includes('--baseline') ? ['3.0'] : ['3.0', 'catalog', 'bm25'];
   for (const mode of modes) {
     const start = performance.now();
-    const engine = mode === '3.0' ? null : require('../docs/workflow-ranking.js').create(skills, catalog, templates, packs, mode);
+    const engine = mode === '3.0' ? null : require('../docs/workflow-ranking.js').create(skills, catalog, templates, packs, mode === 'bm25' ? bm25(skills, catalog.normalize) : null);
     const recommend = engine ? q => engine.suggest(q).steps.map(s => [s.id, ...s.alternatives]) : baseline;
     console.log(mode, 'init ms', (performance.now()-start).toFixed(1));
     for (const split of flags.includes('--dev') ? ['dev'] : ['dev','holdout','all']) {
