@@ -674,7 +674,15 @@ class PagesBuildTests(unittest.TestCase):
             self.assertIn('class="skill-review"', page.read_text())
             self.assertIn(f'data-feedback="{page.parent.name}"', page.read_text())
         self.assertIn("api/categories.json", (output / "llms.txt").read_text())
+        self.assertIn("https://vie-agentic-skills.vercel.app/en/trust/", (output / "llms.txt").read_text())
         self.assertFalse((output / "plans").exists(), "Internal docs/plans must not be published in _site/")
+        self.assertFalse((output / "skill-import-2026-12-20.json").exists())
+        self.assertFalse((output / "skill-source-audit-2026-12-20.json").exists())
+        for trust_rel in ("trust/index.html", "en/trust/index.html"):
+            trust_html = (output / trust_rel).read_text(encoding="utf-8")
+            self.assertIn('"@type": "WebPage"', trust_html)
+            self.assertIn('"@type": "Dataset"', trust_html)
+            self.assertIn("skill/manim/", trust_html)
         self.assertLess(sum(p.stat().st_size for p in output.rglob("*") if p.is_file()), 600_000_000)
         # 1. Homepage SEO schema upgrades
         home = (output / "index.html").read_text(encoding="utf-8")

@@ -23,7 +23,7 @@ def badge(sid, entries, prefix, en):
     return f'<a class="trust-badge" data-status="{row["status"]}" href="{href}">VAS Trust · {label}{score} ↗</a>'
 
 
-def row_html(sid, row, prefix, en):
+def row_html(sid, row, prefix, en, flagship_set=()):
     def t(vi, english):
         return english if en else vi
     label = LABELS[row["status"]][not en]
@@ -52,12 +52,16 @@ def row_html(sid, row, prefix, en):
                 if row[group]:
                     more += '<p>' + escape(" · ".join(row[group])) + '</p>'
             more += '</details>'
+    lang_code = "en" if en else "vi"
+    link = (f'<a data-catalog-skill="{name}" data-clean-guide-link href="{prefix}skill/{slug}/">{name}</a>'
+            if sid in flagship_set else
+            f'<a data-catalog-skill="{name}" href="{prefix}?lang={lang_code}&amp;skill={slug}">{name}</a>')
     return f"""<section id="skill-{slug}" class="trust-entry" data-status="{row["status"]}">
-    <h2><a data-catalog-skill="{name}" href="{prefix}?lang={'en' if en else 'vi'}&amp;skill={slug}">{name}</a></h2>
+    <h2>{link}</h2>
     <strong>{label}</strong>{more}</section>"""
 
 
-def publish(output, entries, total, versions, analytics, shell):
+def publish(output, entries, total, versions, analytics, shell, flagship_set=()):
     if not entries:
         return []
     folder = output / "api/trust"
@@ -87,15 +91,50 @@ def publish(output, entries, total, versions, analytics, shell):
         <label>{t("Tìm theo tên skill","Find a skill")}<input type="search" id="trust-search" autocomplete="off"></label>
         <label>{t("Kết quả","Status")}<select id="trust-filter"><option value="">{t("Tất cả","All statuses")}</option>{filters}</select></label></div>
         <p role="status" id="trust-count">{len(entries)} skills</p>"""
-        body += "".join(row_html(sid, row, prefix, en) for sid, row in sorted(entries.items()))
+        body += "".join(row_html(sid, row, prefix, en, flagship_set=flagship_set) for sid, row in sorted(entries.items()))
         page = output / route / "index.html"
         page.parent.mkdir(parents=True, exist_ok=True)
+        title_vi = "VAS Trust — Báo cáo quét rủi ro skill"
+        title_en = "VAS Trust — Static skill risk reports"
+        desc_vi = "Xem báo cáo quét tĩnh SkillSpector, mức độ cảnh báo và giới hạn phân tích của từng skill trong VAS trước khi cài vào agent."
+        desc_en = "Explore static SkillSpector reports for VAS skills, including risk scores, severity, limitations and installation file fingerprints."
+        active_title = title_en if en else title_vi
+        active_desc = desc_en if en else desc_vi
+        canonical_url = PRIMARY_ORIGIN + route
+        web_schema = {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": active_title,
+            "url": canonical_url,
+            "inLanguage": t("vi", "en"),
+            "description": active_desc,
+        }
+        dataset_schema = {
+            "@context": "https://schema.org",
+            "@type": "Dataset",
+            "name": active_title,
+            "description": active_desc,
+            "url": canonical_url,
+            "inLanguage": t("vi", "en"),
+            "isAccessibleForFree": True,
+            "license": "https://opensource.org/licenses/MIT",
+            "creator": {
+                "@type": "Person",
+                "name": "Huy Tran",
+                "url": PRIMARY_ORIGIN + ("en/" if en else "") + "blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/",
+            },
+            "distribution": [
+                {
+                    "@type": "DataDownload",
+                    "encodingFormat": "application/json",
+                    "contentUrl": PRIMARY_ORIGIN + "api/trust.json",
+                }
+            ],
+        }
         page.write_text(shell(
-            depth=route.count("/"), route=route, title_vi="VAS Trust — Báo cáo quét rủi ro skill",
-            title_en="VAS Trust — Static skill risk reports",
-            desc_vi="Xem báo cáo quét tĩnh SkillSpector, mức độ cảnh báo và giới hạn phân tích của từng skill trong VAS trước khi cài vào agent.",
-            desc_en="Explore static SkillSpector reports for VAS skills, including risk scores, severity, limitations and installation file fingerprints.",
-            og_path="assets/social-preview.png", json_ld_list=[], body_html=body + "</article>",
+            depth=route.count("/"), route=route, title_vi=title_vi,
+            title_en=title_en, desc_vi=desc_vi, desc_en=desc_en,
+            og_path="assets/social-preview.png", json_ld_list=[web_schema, dataset_schema], body_html=body + "</article>",
             total=total, versions=versions, analytics=analytics, lang=t("vi","en"),
             hreflang_pair=tuple(PRIMARY_ORIGIN + p for p in paths), alt_lang_href=prefix + paths[1-en],
         ), encoding="utf-8")

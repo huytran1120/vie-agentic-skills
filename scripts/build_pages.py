@@ -941,7 +941,8 @@ def generate_seo_pages(root, output, manifests, analytics):
     llms_lines.extend(["", "## Practical Guides (English)", ""])
     for slug, info in sorted(blog_meta.items()):
         llms_lines.append(f"- [{info['title_en']}]({PRIMARY_ORIGIN}en/blog/{slug}/)")
-    tool_routes.extend(trust.publish(output, scans, total, versions, analytics, _seo_page_shell))
+    trust_routes = trust.publish(output, scans, total, versions, analytics, _seo_page_shell, flagship_set=flagship_set)
+    tool_routes.extend(trust_routes)
     pack_routes = generate_packs(output, by_id, total, versions, analytics, _seo_page_shell,
                                 flagship_set=flagship_set, scans=scans)
     tool_routes.extend(pack_routes)
@@ -949,6 +950,10 @@ def generate_seo_pages(root, output, manifests, analytics):
     tool_routes.extend(remix_routes)
     arena_routes = generate_arena(root, output, total, versions, analytics, _seo_page_shell)
     tool_routes.extend(arena_routes)
+    if trust_routes:
+        llms_lines.extend(["", "## VAS Trust", *(
+            f"- [{route}]({PRIMARY_ORIGIN}{route})" for route in trust_routes if route.startswith("en/")
+        ), f"- [Trust summary JSON]({PRIMARY_ORIGIN}api/trust.json) — static SkillSpector risk scores and coverage."])
     if arena_routes:
         llms_lines.extend(["", "## VAS Arena", *(
             f"- [{route}]({PRIMARY_ORIGIN}{route})" for route in arena_routes if route.startswith("en/")
