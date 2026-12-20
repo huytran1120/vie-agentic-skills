@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Prompt ảnh chân dung AI 7 khối &amp; cách benchmark đa model</title>
+  <meta name="description" content="Phân tích kiến trúc prompt ảnh chân dung AI 7 khối (ánh sáng, ống kính, color grade) và 4 bộ prompt mẫu tự biên soạn kèm skill VAS không cần NPX.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/viet-prompt-anh-chan-dung-ai-7-khoi-va-so-sanh-da-model/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Prompt ảnh chân dung AI 7 khối &amp; cách benchmark đa model">
+  <meta property="og:description" content="Phân tích kiến trúc prompt ảnh chân dung AI 7 khối (ánh sáng, ống kính, color grade) và 4 bộ prompt mẫu tự biên soạn kèm skill VAS không cần NPX.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/viet-prompt-anh-chan-dung-ai-7-khoi-va-so-sanh-da-model/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/viet-prompt-anh-chan-dung-ai-7-khoi-va-so-sanh-da-model.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Prompt ảnh chân dung AI 7 khối &amp; cách benchmark đa model">
+  <meta name="twitter:description" content="Phân tích kiến trúc prompt ảnh chân dung AI 7 khối (ánh sáng, ống kính, color grade) và 4 bộ prompt mẫu tự biên soạn kèm skill VAS không cần NPX.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/viet-prompt-anh-chan-dung-ai-7-khoi-va-so-sanh-da-model.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Prompt ảnh chân dung AI 7 khối & cách benchmark đa model","description":"Phân tích kiến trúc prompt ảnh chân dung AI 7 khối (ánh sáng, ống kính, color grade) và 4 bộ prompt mẫu tự biên soạn kèm skill VAS không cần NPX.","url":"https://vie-agentic-skills.vercel.app/blog/viet-prompt-anh-chan-dung-ai-7-khoi-va-so-sanh-da-model/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/viet-prompt-anh-chan-dung-ai-7-khoi-va-so-sanh-da-model/","inLanguage":["vi","en"],"datePublished":"2026-12-20","dateModified":"2026-12-20","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/viet-prompt-anh-chan-dung-ai-7-khoi-va-so-sanh-da-model.jpg"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.875</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,875</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
+  data-page-titles="{&quot;vi&quot;: &quot;Prompt ảnh chân dung AI 7 khối &amp; cách benchmark đa model&quot;, &quot;en&quot;: &quot;7-Block AI Portrait Prompts &amp; Multi-Model Benchmarking&quot;}"
+  data-page-descriptions="{&quot;vi&quot;: &quot;Phân tích kiến trúc prompt ảnh chân dung AI 7 khối (ánh sáng, ống kính, color grade) và 4 bộ prompt mẫu tự biên soạn kèm skill VAS không cần NPX.&quot;, &quot;en&quot;: &quot;Master the 7-block photorealistic AI portrait prompt architecture—lighting, optics, and color grading—with 4 original templates and zero-NPX VAS skills.&quot;}">
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Kỹ thuật Prompt Ảnh AI · Benchmark Đa Model</span><span data-language="en" hidden>AI Image Prompt Engineering · Multi-Model Benchmarking</span></p>
+    <h1><span data-language="vi">Kiến trúc Prompt ảnh chân dung AI 7 khối &amp; cách benchmark đa model</span><span data-language="en" hidden>7-Block Photorealistic AI Portrait Prompts &amp; Multi-Model Benchmarking</span></h1>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-20">2026-12-20</time></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/viet-prompt-anh-chan-dung-ai-7-khoi-va-so-sanh-da-model.jpg" alt="Minh họa thấu kính 85mm tách ánh sáng studio và lưới bố cục 1/3 cho kiến trúc prompt ảnh chân dung AI 7 khối" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
+
+      <p class="guide-lead" data-language="vi">Phần lớn ảnh chân dung tạo bằng AI rơi vào cảm giác "da nhựa", bàn tay lơ lửng bất tự nhiên và màu sắc quá rực không phải do model yếu — mà vì prompt trộn lẫn tính từ cảm tính (<em>"ultra realistic, 8k, masterpiece"</em>) thay vì mô tả vật lý ánh sáng, chất liệu và quang học. Khi tách yêu cầu thành <strong>7 khối đặc tả độc lập</strong>, bạn không chỉ tạo được ảnh đồng nhất hơn mà còn có thể benchmark công bằng giữa nhiều model tạo ảnh hiện đại.</p>
+      <p class="guide-lead" data-language="en" hidden>Most AI portraits look overly smooth, plastic, or inconsistently lit not because modern image models lack fidelity, but because prompts rely on vague quality buzzwords (<em>"ultra realistic, 8k, masterpiece"</em>) instead of physical lighting, material, and optical constraints. Structuring a brief into <strong>seven explicit specification blocks</strong> lifts consistency and lets you benchmark multiple image models fairly on the exact same test case.</p>
+
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#van-de-prompt-anh"><span data-language="vi">1. Vấn đề thực tế: Vì sao prompt ngắn dễ vỡ ánh sáng &amp; tỷ lệ?</span><span data-language="en" hidden>1. The Real Problem: Why Short Prompts Drift in Lighting and Framing</span></a></li>
+          <li><a href="#kien-truc-7-khoi"><span data-language="vi">2. Giải phẫu kiến trúc Prompt ảnh chân dung 7 khối</span><span data-language="en" hidden>2. Anatomy of the 7-Block Photorealistic Prompt Architecture</span></a></li>
+          <li><a href="#bon-bo-prompt-mau"><span data-language="vi">3. 4 bộ Prompt mẫu nguyên bản (Editorial, Studio, Key-Value, Benchmark)</span><span data-language="en" hidden>3. Four Original Prompt Templates (Editorial, Studio, Key-Value, Benchmark)</span></a></li>
+          <li><a href="#ap-dung-voi-vas"><span data-language="vi">4. Áp dụng nhanh cùng VAS (Zero-NPX) để chuẩn hóa &amp; sinh hàng loạt</span><span data-language="en" hidden>4. Zero-NPX Workflow with VAS Skills for Consistent Asset Generation</span></a></li>
+          <li><a href="#khi-nao-nen-dung"><span data-language="vi">5. Khi nào nên dùng prompt 7 khối — khi nào không nên?</span><span data-language="en" hidden>5. When to Use 7-Block Specs vs. Concise Prompts</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="van-de-prompt-anh"><span data-language="vi">1. Vấn đề thực tế: Vì sao prompt ngắn dễ vỡ ánh sáng &amp; tỷ lệ?</span><span data-language="en" hidden>1. The Real Problem: Why Short Prompts Drift in Lighting and Framing</span></h2>
+      <div data-language="vi">
+        <p>Khi bạn chỉ viết một câu kiểu <em>"portrait of a woman by a window, cinematic lighting, 85mm"</em>, mỗi model tạo ảnh sẽ tự điền hàng chục biến số bị bỏ trống: độ cao cằm, hướng đặt bàn tay, độ phản xạ của vải, vị trí chủ thể trong khung 1/3 hay nhiệt độ màu vùng tối. Hậu quả là cùng một ý tưởng nhưng đổi sang model khác hoặc đổi tỷ lệ từ <code>4:5</code> sang <code>16:9</code> là toàn bộ phong cách thị giác bị lệch hoàn toàn.</p>
+        <p>Các phòng thí nghiệm prompt ảnh chân dung theo hướng biên tập (editorial) giải quyết bài toán này bằng cách biến prompt thành một <strong>bản đặc tả kỹ thuật chụp ảnh (photography shot spec)</strong>: khóa từng biến độc lập để chỉ thay đúng 1 yếu tố khi thử nghiệm (ví dụ giữ nguyên 6 khối, chỉ đổi tỷ lệ khung hình hoặc chỉ đổi tên model).</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>When a prompt only says <em>"portrait of a woman by a window, cinematic lighting, 85mm"</em>, every image model invents dozens of missing variables on its own: chin angle, hand anchoring, fabric reflectance, subject placement on the rule-of-thirds grid, and shadow color temperature. Switching models or changing aspect ratios from <code>4:5</code> to <code>16:9</code> completely alters the visual identity.</p>
+        <p>Editorial AI portrait workflows fix this by treating the prompt as a <strong>repeatable photography shot specification</strong>: locking each variable independently so single-variable experiments (comparing aspect ratios or comparing models side by side) actually measure model differences rather than prompt ambiguity.</p>
+      </div>
+
+      <h2 id="kien-truc-7-khoi"><span data-language="vi">2. Giải phẫu kiến trúc Prompt ảnh chân dung 7 khối</span><span data-language="en" hidden>2. Anatomy of the 7-Block Photorealistic Prompt Architecture</span></h2>
+      <div data-language="vi">
+        <div class="guide-table-wrap"><table>
+          <thead><tr><th>Khối</th><th>Biến số cần khóa</th><th>Ví dụ từ khóa kỹ thuật cụ thể</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. Chủ thể &amp; Tóc</strong></td><td>Độ tuổi, đường nét, vật lý sợi tóc, góc nghiêng cằm</td><td>Đường rẽ ngôi lệch 7:3, chân tóc phồng tự nhiên, đuôi tóc tỉa mỏng, cằm hơi nâng 15°</td></tr>
+            <tr><td><strong>2. Trang phục &amp; Chất liệu</strong></td><td>Bề mặt vải, độ rũ, nếp gấp, phụ kiện neo tỷ lệ</td><td>Áo sơ mi lụa mờ (matte silk) có nếp gấp tự nhiên, tai nghe chụp tai bằng nhôm xước</td></tr>
+            <tr><td><strong>3. Bối cảnh &amp; Bề mặt</strong></td><td>Vật liệu nền cụ thể hoặc phông studio không đường chân trời</td><td>Góc phòng tường vữa nhám có khung cửa gỗ, hoặc phông cyclorama chuyển sắc không đường chân trời</td></tr>
+            <tr><td><strong>4. Dáng đứng &amp; Neo tay</strong></td><td>Vị trí cụ thể của cả hai bàn tay (chống lỗi giải phẫu)</td><td>Tay trái đỡ nhẹ khuỷu tay phải, tay phải chạm nhẹ vành tai nghe hoặc đặt lên khung cửa</td></tr>
+            <tr><td><strong>5. Thiết lập ánh sáng</strong></td><td>Tên kiểu sáng, độ cứng/mềm, hướng chiếu chính</td><td>Ánh sáng cửa sổ tạo vệt khung (window-frame pattern light), key light mềm 45°, rim light lạnh tách tóc</td></tr>
+            <tr><td><strong>6. Máy ảnh &amp; Quang học</strong></td><td>Cỡ cảnh, góc máy, vị trí khung hình, tiêu cự &amp; khẩu độ</td><td>Cận bán thân ngang đùi (cowboy shot), ngang tầm mắt, đặt lệch 1/3 trái, ống kính 85mm f/2.8</td></tr>
+            <tr><td><strong>7. Color Grade tách riêng</strong></td><td>Độ tương phản, vùng sáng (highlights), tông da, vùng tối</td><td>Tông film Nhật trong trẻo: contrast nhẹ, highlights trắng sữa, giữ tông da đào ấm, shadow ánh lục lam nhẹ</td></tr>
+          </tbody>
+        </table></div>
+        <p>Điểm đắt giá nhất nằm ở <strong>Khối 4 (Neo bàn tay)</strong> và <strong>Khối 7 (Color Grade riêng)</strong>: khi bàn tay có điểm tựa vật lý rõ ràng, tỷ lệ lỗi ngón tay giảm mạnh; khi tách công thức màu sang khối cuối cùng, model không bị nhầm giữa màu áo và màu ánh sáng môi trường.</p>
+      </div>
+      <div data-language="en" hidden>
+        <div class="guide-table-wrap"><table>
+          <thead><tr><th>Block</th><th>Locked Variables</th><th>Concrete Technical Cues</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. Subject &amp; Hair Physics</strong></td><td>Framing identity, facial geometry, hair volume &amp; strand flow, head tilt</td><td>Off-center 7:3 part, natural root lift, tapered ends, chin tilted 15° toward key light</td></tr>
+            <tr><td><strong>2. Wardrobe &amp; Material</strong></td><td>Fabric weave, sheen vs. matte finish, tension folds, scale props</td><td>Matte-washed linen overshirt with soft drape, brushed aluminum over-ear headphones</td></tr>
+            <tr><td><strong>3. Setting &amp; Surface</strong></td><td>Concrete architectural texture or seamless studio plane</td><td>Textured plaster corner by a timber window frame, or horizonless gradient studio cyclorama</td></tr>
+            <tr><td><strong>4. Pose &amp; Hand Anchoring</strong></td><td>Explicit resting point for both hands to prevent anatomy drift</td><td>Left hand resting on opposite forearm, right fingertips lightly holding the headphone earcup</td></tr>
+            <tr><td><strong>5. Lighting Setup</strong></td><td>Named light quality, hardness, direction, and separation</td><td>Window-frame pattern light across shoulder, soft 45° key light, subtle cool rim light on hair</td></tr>
+            <tr><td><strong>6. Camera &amp; Optics</strong></td><td>Shot size, camera height, frame placement, focal length &amp; aperture</td><td>Knee-up cowboy shot at eye level, subject on the left third, 85mm lens at f/2.8 shallow DOF</td></tr>
+            <tr><td><strong>7. Dedicated Color Grade</strong></td><td>Contrast curve, highlight roll-off, skin-tone protection, shadow tint</td><td>Airy editorial film grade: low contrast, milky highlights, warm peach skin protection, muted cyan shadows</td></tr>
+          </tbody>
+        </table></div>
+        <p>The two highest-leverage blocks are <strong>Block 4 (Hand Anchoring)</strong> and <strong>Block 7 (Dedicated Color Grade)</strong>: giving both hands a concrete physical contact point sharply cuts anatomy artifacts, while isolating color grading at the end prevents wardrobe colors from bleeding into ambient light.</p>
+      </div>
+
+      <h2 id="bon-bo-prompt-mau"><span data-language="vi">3. 4 bộ Prompt mẫu nguyên bản (Editorial, Studio, Key-Value, Benchmark)</span><span data-language="en" hidden>3. Four Original Prompt Templates (Editorial, Studio, Key-Value, Benchmark)</span></h2>
+      <div data-language="vi">
+        <p>Tất cả 4 mẫu dưới đây được biên soạn mới theo kiến trúc 7 khối và dạng key-value để bạn sao chép, thay chủ thể/bối cảnh và chạy thử ngay trên các model ảnh phổ biến:</p>
+
+        <h3>Mẫu 1 — Chân dung biên tập ánh sáng cửa sổ (Editorial Daylight 7 khối)</h3>
+        <pre><code>Editorial portrait of a young East Asian creative director in her mid-20s, natural facial symmetry, loose dark chestnut hair with an off-center part, airy root lift and fine strands catching light, calm gaze with chin raised slightly. Wearing an oversized matte oat-linen shirt over a ribbed white tank, subtle silver ring on her right hand. Seated in a quiet sunlit studio corner with weathered plaster wall and warm timber window sash. Posture relaxed at a three-quarter angle, left hand resting on her knee, right fingers lightly brushing the window sill. Soft afternoon window-frame pattern light casting diagonal shafts across the wall and shoulder, gentle natural fill from a white wall. Medium close-up at eye level, subject placed along the right third, 85mm prime lens, f/2.8 shallow depth of field, crisp iris focus with subtle optical falloff. Transparent Japanese editorial color grade: airy low contrast, creamy highlight roll-off, protected warm peach skin tones, pale neutral shadows.</code></pre>
+
+        <h3>Mẫu 2 — Chân dung Studio Gradient &amp; Phụ kiện (kiểm tra vật liệu kim loại + da)</h3>
+        <pre><code>Studio editorial portrait of a young Vietnamese music producer, shoulder-length layered black hair with natural sheen and tapered ends, relaxed half-smile looking directly into the lens. Wearing a structured charcoal wool blazer over a clean crewneck tee and matte black studio headphones resting around the ears. Horizonless seamless studio cyclorama transitioning smoothly from warm slate-blue to soft mist gray. Standing upright in a three-quarter torso turn, right hand lightly cupping the right headphone earcup, left arm relaxed at side. High-key softbox key light positioned 35 degrees front-left, subtle cool rim light separating hair edges from the backdrop. Waist-up framing at eye level, centered composition with generous headroom, 85mm lens at f/2.8, sharp fabric weave and natural skin pores without airbrushed smoothing. Glossy magazine color grade: lifted midtones, clean ivory highlights, balanced skin warmth, subtle cyan-gray shadows.</code></pre>
+
+        <h3>Mẫu 3 — Cấu trúc Key-Value để thử nghiệm biến tỷ lệ khung hình (Aspect Ratio Test)</h3>
+        <pre><code>subject: side profile of an artisan in a dark indigo hand-dyed linen jacket standing inside a quiet courtyard
+setting: rain-dampened slate tiles, weathered cedar doorway, soft mist drifting behind garden bamboo
+camera: medium-wide cinematic frame, eye-level perspective, 50mm anamorphic lens, shallow depth of field, subtle film grain
+lighting: diffused overcast skylight from above with a warm paper-lantern bounce lighting the cheek and collar
+atmosphere: calm editorial stillness, restrained saturation, deep charcoal shadows, natural highlight roll-off, fine 35mm film texture
+--ar 4:5 (so sánh đối chiếu trực tiếp với --ar 16:9 và --ar 7:3 trên cùng seed/prompt)</code></pre>
+
+        <h3>Mẫu 4 — Khung kiểm thử đa model (Controlled Multi-Model Benchmark)</h3>
+        <pre><code>Quy trình benchmark công bằng 4 bước:
+1. Khóa nguyên văn 1 prompt 7 khối (không thêm từ khóa riêng của từng model vào bản gốc).
+2. Cố định cùng tỷ lệ khung hình (ví dụ 4:5) và số lần sinh (first-answer hoặc best-of-2).
+3. Chấm 4 tiêu chí đạt/trượt giống nhau:
+   - [1] Giải phẫu &amp; neo tay đúng mô tả (không thừa ngón, phụ kiện khớp vật lý).
+   - [2] Đúng hướng sáng và bóng đổ theo Khối 5.
+   - [3] Giữ đúng chất liệu bề mặt &amp; kết cấu da tự nhiên (không mịn nhựa).
+   - [4] Đúng tông màu color grade theo Khối 7.
+4. Ghi lại tên model, phiên bản, tỷ lệ khung hình và lỗi quan sát được để so sánh lặp lại.</code></pre>
+      </div>
+
+      <div data-language="en" hidden>
+        <p>All four templates below are freshly authored around the 7-block spec and key-value patterns so you can swap subjects, wardrobes, or lighting cues and run repeatable tests across image models:</p>
+
+        <h3>Template 1 — Editorial Window-Light Portrait (7-Block Spec)</h3>
+        <pre><code>Editorial portrait of a young East Asian creative director in her mid-20s, natural facial symmetry, loose dark chestnut hair with an off-center part, airy root lift and fine strands catching light, calm gaze with chin raised slightly. Wearing an oversized matte oat-linen shirt over a ribbed white tank, subtle silver ring on her right hand. Seated in a quiet sunlit studio corner with weathered plaster wall and warm timber window sash. Posture relaxed at a three-quarter angle, left hand resting on her knee, right fingers lightly brushing the window sill. Soft afternoon window-frame pattern light casting diagonal shafts across the wall and shoulder, gentle natural fill from a white wall. Medium close-up at eye level, subject placed along the right third, 85mm prime lens, f/2.8 shallow depth of field, crisp iris focus with subtle optical falloff. Transparent Japanese editorial color grade: airy low contrast, creamy highlight roll-off, protected warm peach skin tones, pale neutral shadows.</code></pre>
+
+        <h3>Template 2 — Seamless Studio Gradient &amp; Material Contrast Portrait</h3>
+        <pre><code>Studio editorial portrait of a young Vietnamese music producer, shoulder-length layered black hair with natural sheen and tapered ends, relaxed half-smile looking directly into the lens. Wearing a structured charcoal wool blazer over a clean crewneck tee and matte black studio headphones resting around the ears. Horizonless seamless studio cyclorama transitioning smoothly from warm slate-blue to soft mist gray. Standing upright in a three-quarter torso turn, right hand lightly cupping the right headphone earcup, left arm relaxed at side. High-key softbox key light positioned 35 degrees front-left, subtle cool rim light separating hair edges from the backdrop. Waist-up framing at eye level, centered composition with generous headroom, 85mm lens at f/2.8, sharp fabric weave and natural skin pores without airbrushed smoothing. Glossy magazine color grade: lifted midtones, clean ivory highlights, balanced skin warmth, subtle cyan-gray shadows.</code></pre>
+
+        <h3>Template 3 — Key-Value Shot Spec for Aspect-Ratio Experiments</h3>
+        <pre><code>subject: side profile of an artisan in a dark indigo hand-dyed linen jacket standing inside a quiet courtyard
+setting: rain-dampened slate tiles, weathered cedar doorway, soft mist drifting behind garden bamboo
+camera: medium-wide cinematic frame, eye-level perspective, 50mm anamorphic lens, shallow depth of field, subtle film grain
+lighting: diffused overcast skylight from above with a warm paper-lantern bounce lighting the cheek and collar
+atmosphere: calm editorial stillness, restrained saturation, deep charcoal shadows, natural highlight roll-off, fine 35mm film texture
+--ar 4:5 (run side-by-side against --ar 16:9 and --ar 7:3 without editing the text)</code></pre>
+
+        <h3>Template 4 — Controlled Multi-Model Benchmark Checklist</h3>
+        <pre><code>Four-step repeatable benchmark protocol:
+1. Freeze one 7-block prompt verbatim (avoid model-specific hacks in the baseline).
+2. Lock the aspect ratio (e.g., 4:5) and attempt count (first-answer or best-of-2).
+3. Score four binary pass/fail checks:
+   - [1] Anatomy and hand anchoring match Block 4 with physically coherent props.
+   - [2] Key/rim lighting direction and shadows obey Block 5.
+   - [3] Fabric weave and natural skin texture remain intact (no plastic smoothing).
+   - [4] Color grade matches Block 7 highlight roll-off and shadow tint.
+4. Log model name, version, aspect ratio, and observed failures alongside each image.</code></pre>
+      </div>
+
+      <h2 id="ap-dung-voi-vas"><span data-language="vi">4. Áp dụng nhanh cùng VAS (Zero-NPX) để chuẩn hóa &amp; sinh hàng loạt</span><span data-language="en" hidden>4. Zero-NPX Workflow with VAS Skills for Consistent Asset Generation</span></h2>
+      <div data-language="vi">
+        <p>Thay vì viết tay từng biến thể prompt, bạn có thể cài trực tiếp 3 skill bổ trợ trên <strong>Vie Agentic Skill</strong> (hoàn toàn không dùng <code>npx</code>) để AI coding agent tự chuyển hóa brief sản phẩm thành đặc tả 7 khối, khóa nhân vật qua ảnh tham chiếu và lưu log kiểm thử:</p>
+        <pre><code># Cài nhanh 3 skill cho Codex, Claude Code, Cursor hoặc Antigravity (Zero NPX)
+./vas install prompt-engineering cinematic-shot-designer fal-image-generator --target antigravity --mode link</code></pre>
+        <p><strong>Prompt mẫu chạy ngay với agent sau khi cài skill:</strong></p>
+        <blockquote><p>Dùng <a data-catalog-skill="prompt-engineering" href="../../?lang=vi&amp;skill=prompt-engineering&amp;agent=antigravity"><code>prompt-engineering</code></a> và <a data-catalog-skill="cinematic-shot-designer" href="../../?lang=vi&amp;skill=cinematic-shot-designer&amp;agent=antigravity"><code>cinematic-shot-designer</code></a> để chuyển brief chiến dịch sản phẩm sau thành 3 bản đặc tả prompt 7 khối (ánh sáng cửa sổ tự nhiên, studio gradient và ngoài trời chiều muộn). Giữ nguyên góc máy 85mm f/2.8 và khóa vị trí bàn tay cho từng bản. Nếu tôi cung cấp ảnh tham chiếu nhân vật, chuẩn bị lệnh gọi <a data-catalog-skill="fal-image-generator" href="../../?lang=vi&amp;skill=fal-image-generator&amp;agent=antigravity"><code>fal-image-generator</code></a> ở chế độ khô (dry-run) trước khi tốn credit.</p></blockquote>
+        <p>Bạn có thể tham khảo kho mã nguồn đầy đủ tại <a href="https://github.com/huytran1120/vie-agentic-skills">GitHub Vie Agentic Skill ↗</a>.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Instead of hand-editing prompt variants in scattered notes, install three complementary VAS skills (zero <code>npx</code>) so your coding agent turns a creative brief into structured 7-block specs, enforces shot continuity, and prepares reference-locked image generation runs:</p>
+        <pre><code># Install three complementary VAS skills (Zero NPX)
+./vas install prompt-engineering cinematic-shot-designer fal-image-generator --target antigravity --mode link</code></pre>
+        <p><strong>Ready-to-run agent prompt:</strong></p>
+        <blockquote><p>Use <a data-catalog-skill="prompt-engineering" href="../../?lang=en&amp;skill=prompt-engineering&amp;agent=antigravity"><code>prompt-engineering</code></a> and <a data-catalog-skill="cinematic-shot-designer" href="../../?lang=en&amp;skill=cinematic-shot-designer&amp;agent=antigravity"><code>cinematic-shot-designer</code></a> to convert this campaign brief into three 7-block portrait specs (daylight window, studio gradient, and overcast courtyard). Keep an 85mm f/2.8 optical spec and explicit hand anchoring in all three. If I supply a reference portrait, prepare a dry-run invocation for <a data-catalog-skill="fal-image-generator" href="../../?lang=en&amp;skill=fal-image-generator&amp;agent=antigravity"><code>fal-image-generator</code></a> before spending generation credits.</p></blockquote>
+        <p>Inspect the full open-source repository at <a href="https://github.com/huytran1120/vie-agentic-skills">Vie Agentic Skill on GitHub ↗</a>.</p>
+      </div>
+
+      <h2 id="khi-nao-nen-dung"><span data-language="vi">5. Khi nào nên dùng prompt 7 khối — khi nào không nên?</span><span data-language="en" hidden>5. When to Use 7-Block Specs vs. Concise Prompts</span></h2>
+      <div data-language="vi">
+        <ul>
+          <li><strong>Nên dùng prompt 7 khối khi:</strong> Cần bộ ảnh chiến dịch đồng nhất ánh sáng và color grade; cần benchmark công bằng giữa nhiều model ảnh; hoặc cần khóa tư thế tay và phụ kiện sản phẩm chính xác.</li>
+          <li><strong>Không nên lạm dụng khi:</strong> Bạn đang ở giai đoạn tìm ý tưởng (moodboard / exploration) và muốn model tự đề xuất bố cục bất ngờ — lúc đó prompt quá chi tiết có thể làm mất tính đột phá hoặc khiến các model nhỏ bỏ qua phần cuối prompt do vượt giới hạn token encoder.</li>
+          <li><strong>Lưu ý kỹ thuật &amp; bản quyền:</strong> Tránh dùng tên người thật không có sự đồng ý khi tạo ảnh chân dung thương mại; kiểm tra điều khoản giấy phép riêng của từng skill và model API trước khi xuất bản.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <ul>
+          <li><strong>Use 7-block specs when:</strong> You need consistent lighting and color grading across a campaign set, fair side-by-side multi-model benchmarks, or reliable hand and prop placement.</li>
+          <li><strong>Avoid over-specifying when:</strong> You are still exploring moodboards or want surprising compositions—overly rigid prompts can suppress creative variation or get truncated by shorter text encoders on lightweight models.</li>
+          <li><strong>Technical &amp; rights trade-offs:</strong> Never generate commercial likenesses of real people without consent, and verify each upstream skill license and image API terms before shipping client assets.</li>
+        </ul>
+      </div>
+
+      <section class="guide-related">
+        <h2><span data-language="vi">Bài viết &amp; Skill liên quan trên VAS</span><span data-language="en" hidden>Related Guides &amp; Skills on VAS</span></h2>
+        <div class="guide-related-links">
+          <a href="../5-skill-ai-moi-gemini-rag-skillspector-nuwa/" data-guide-link><span data-language="vi">5 skill AI mới: Gemini RAG, SkillSpector &amp; Nuwa →</span><span data-language="en" hidden>5 New VAS AI Skills: Gemini RAG, SkillSpector &amp; Nuwa →</span></a>
+          <a href="../thiet-ke-ui-voi-ai-10-repo-github/" data-guide-link><span data-language="vi">Thiết kế UI với AI: 10 kho GitHub chuẩn thẩm mỹ →</span><span data-language="en" hidden>AI UI Design: 10 Curated GitHub Repositories →</span></a>
+          <a href="../tao-video-khoa-hoc-manim-3b1b/" data-guide-link><span data-language="vi">Tạo video khoa học kiểu 3Blue1Brown với Manim →</span><span data-language="en" hidden>3Blue1Brown-Style Math Videos with Manim &amp; Python →</span></a>
+        </div>
+      </section>
+    </article>
+
+    <aside class="guide-companion" aria-label="Skill liên quan">
+      <p class="guide-eyebrow"><span data-language="vi">Bộ skill gợi ý</span><span data-language="en" hidden>Recommended skills</span></p>
+      <h2><span data-language="vi">Bộ skill prompt &amp; ảnh AI</span><span data-language="en" hidden>AI Portrait Prompt Stack</span></h2>
+      <p><span data-language="vi">Chuẩn hóa cấu trúc prompt đa khối, kiểm soát biến thử nghiệm và tái lập kết quả trên nhiều AI agent.</span><span data-language="en" hidden>Structure multi-block prompts, isolate test variables, and reproduce outputs across AI coding agents.</span></p>
+      <a class="button primary" data-catalog-skill="prompt-engineering" href="../../?lang=vi&amp;skill=prompt-engineering&amp;agent=antigravity"><span data-language="vi">Mở prompt-engineering →</span><span data-language="en" hidden>Open prompt-engineering →</span></a>
+      <a class="text-link" data-catalog-skill="cinematic-shot-designer" href="../../?lang=vi&amp;skill=cinematic-shot-designer&amp;agent=antigravity">cinematic-shot-designer ↗</a>
+      <a class="text-link" data-catalog-skill="creative" href="../../?lang=vi&amp;skill=creative&amp;agent=antigravity">creative ↗</a>
+      <a class="text-link" data-catalog-skill="fal-image-generator" href="../../?lang=vi&amp;skill=fal-image-generator&amp;agent=antigravity">fal-image-generator ↗</a>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Thư viện skill AI mã nguồn mở. Quy trình rõ ràng, không cần NPX.</span><span data-language="en" hidden>Open-source AI agent skills. Clear playbooks, zero NPX.</span></p><div><a href="../../" data-home><span data-language="vi">Thư viện skill</span><span data-language="en" hidden>Skill library</span></a><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body>
+</html>
