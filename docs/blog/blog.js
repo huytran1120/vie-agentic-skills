@@ -1,6 +1,7 @@
 (function () {
   'use strict';
   const main = document.getElementById('guide-main');
+  const normalize = value => (value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
   const search = document.getElementById('trust-search');
   if (search) {
     const rows = Array.from(main.querySelectorAll('.trust-entry'));
@@ -89,6 +90,107 @@
     syncTask();
     window.addEventListener('hashchange', syncTask);
   }
+  const blogSearch = document.getElementById('blog-search');
+  const blogTopics = document.getElementById('blog-topics');
+  const blogCount = document.getElementById('blog-count');
+  const blogEmpty = document.getElementById('blog-empty');
+  let activeTopic = 'all';
+  const topicRules = {
+    setup: /\b(cai-|bat-dau|agent-skills-la-gi|khong-nhan-skill|gioi-thieu|skillshare|claude-md|agents-md|cursorrules|bat dau|cai dat)\b/,
+    ui: /\b(ui|ux|design|css|frontend|react|apple|hig|figma|svg|diagram|slide|tailwind|hallmark|impeccable|giao dien|thiet ke|so do|canvas)\b/,
+    video: /\b(video|manim|remotion|blender|3d|threejs|audio|stickman|motion|hyperframes|ugc|chan dung|prompt anh|reanimate|anidoodle|cinetic|ffmpeg|voxcpm|whisper|hoat hinh|long tieng)\b/,
+    security: /\b(bao mat|security|hardening|sandbox|playwright|debug|eval|skillevaluator|review|audit|trust|owasp|prompt-injection|kiem thu|supply chain|co lap)\b/,
+    agent: /\b(agent|mcp|harness|context|memory|rag|coala|rattle|token|multi-agent|tool|workflow|docker|aws|vercel|n8n|unsloth|lora|rust|source control|compiler)\b/
+  };
+  const blogItems = blogSearch ? Array.from(main.querySelectorAll('.guide-list-item')).map(item => {
+    const href = Array.from(item.querySelectorAll('a[href]')).map(a => a.getAttribute('href') || '').join(' ');
+    const text = normalize(item.textContent + ' ' + href.replace(/[./_-]+/g, ' '));
+    const slugText = normalize(href);
+    const matched = {};
+    for (const key of Object.keys(topicRules)) {
+      matched[key] = topicRules[key].test(text) || topicRules[key].test(slugText);
+    }
+    return { item, text, matched };
+  }) : [];
+  function filterBlog() {
+    if (!blogSearch) return;
+    const tokens = normalize(blogSearch.value.trim()).split(/\s+/).filter(Boolean);
+    let visible = 0;
+    for (const entry of blogItems) {
+      const topicMatch = activeTopic === 'all' || entry.matched[activeTopic];
+      const textMatch = !tokens.length || tokens.every(token => entry.text.includes(token));
+      const show = topicMatch && textMatch;
+      entry.item.hidden = !show;
+      if (show) visible++;
+    }
+    if (blogCount) {
+      blogCount.textContent = language === 'en'
+        ? (visible + ' / ' + blogItems.length + ' guides')
+        : (visible + ' / ' + blogItems.length + ' bài');
+    }
+    if (blogEmpty) blogEmpty.hidden = visible > 0;
+  }
+  const copyButtons = [];
+  function fallbackCopy(text) {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    try { document.execCommand('copy'); } finally { area.remove(); }
+  }
+  function attachCopyButtons() {
+    main.querySelectorAll('.guide-prose pre').forEach(pre => {
+      if (pre.dataset.copyAttached) return;
+      const source = pre.querySelector('code') || pre;
+      const text = source.textContent || '';
+      if (!text.trim()) return;
+      pre.dataset.copyAttached = '1';
+      pre.classList.add('has-copy');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'guide-copy-btn';
+      btn.addEventListener('click', async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            fallbackCopy(text);
+          }
+        } catch (_) {
+          fallbackCopy(text);
+        }
+        clearTimeout(Number(btn.dataset.resetTimer || 0));
+        btn.classList.add('is-copied');
+        btn.textContent = language === 'en' ? 'Copied ✓' : 'Đã sao chép ✓';
+        btn.setAttribute('aria-label', btn.textContent);
+        btn.dataset.resetTimer = String(setTimeout(() => {
+          btn.classList.remove('is-copied');
+          btn.textContent = language === 'en' ? 'Copy' : 'Sao chép';
+          btn.setAttribute('aria-label', language === 'en' ? 'Copy code' : 'Sao chép mã');
+        }, 1800));
+      });
+      pre.appendChild(btn);
+      copyButtons.push(btn);
+    });
+  }
+  if (blogSearch) {
+    blogSearch.addEventListener('input', filterBlog);
+  }
+  if (blogTopics) {
+    blogTopics.querySelectorAll('.blog-topic').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTopic = btn.dataset.topic || 'all';
+        blogTopics.querySelectorAll('.blog-topic').forEach(other => {
+          other.setAttribute('aria-pressed', String(other === btn));
+        });
+        filterBlog();
+      });
+    });
+  }
+  attachCopyButtons();
   function applyLanguage() {
     if (isNavToggle && agent && document.querySelector('[data-remix], [data-arena], [data-arena-report]')) {
       const alt = new URL(toggle.href);
@@ -106,6 +208,20 @@
     toggle.lang = language === 'vi' ? 'en' : 'vi';
     toggle.setAttribute('aria-label', language === 'vi' ? 'Switch to English' : 'Chuyển sang tiếng Việt');
     document.querySelector('.guide-nav').setAttribute('aria-label', language === 'vi' ? 'Điều hướng' : 'Navigation');
+    if (blogSearch) {
+      blogSearch.placeholder = language === 'vi'
+        ? 'Tìm trong các bài hướng dẫn (vd: manim, ui, codex, mcp)…'
+        : 'Search guides (e.g., manim, ui, codex, mcp)…';
+    }
+    if (blogTopics) {
+      blogTopics.setAttribute('aria-label', language === 'vi' ? 'Lọc theo chủ đề' : 'Filter by topic');
+    }
+    filterBlog();
+    for (const btn of copyButtons) {
+      if (btn.classList.contains('is-copied')) continue;
+      btn.textContent = language === 'en' ? 'Copy' : 'Sao chép';
+      btn.setAttribute('aria-label', language === 'en' ? 'Copy code' : 'Sao chép mã');
+    }
     const companion = document.querySelector('.guide-companion');
     if (companion) companion.setAttribute('aria-label', language === 'vi' ? 'Skill liên quan' : 'Related skill');
     theme.setAttribute('aria-label', language === 'vi' ? (document.documentElement.dataset.theme === 'dark' ? 'Bật giao diện sáng' : 'Bật giao diện tối') : (document.documentElement.dataset.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'));
