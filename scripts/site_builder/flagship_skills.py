@@ -871,6 +871,81 @@ SKILL_DEEP_GUIDES = {
             ("How do I install reanimate without NPX?", "Run ./vas install reanimate --target <agent> --mode link via the Python 3 VAS CLI, or use Copy Agent Prompt on VAS for zero-clone SHA-256 verified setup."),
         ),
     },
+    "ai-security-hardening": {
+        "title_en": "AI Agent Hardening Skill: Prompt Injection & LLM Audit",
+        "h1_en": "AI Security Hardening: Protect LLM & Agent Deployments",
+        "desc_en": "Harden AI agents and LLM deployments against prompt injection, data exfiltration, and supply-chain attacks. Zero-NPX install for Claude & Codex.",
+        "what_it_changes": (
+            "<p>The <strong>ai-security-hardening</strong> skill (MIT, docs-only) guides AI coding agents through defensive security hardening for LLM and agentic systems—covering prompt injection, jailbreaks, data exfiltration, model theft, and supply-chain threats in production environments.</p>"
+            "<ul>"
+            "<li><strong>Authorized defensive scope:</strong> Focuses on hardening controls, threat checks, and secure deployment boundaries rather than offensive exploitation.</li>"
+            "<li><strong>Pairs with static &amp; prompt audits:</strong> Combines cleanly with <code>system-prompt-defense-audit</code> and <code>cloudflare-security-audit</code>.</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use ai-security-hardening to review this LLM agent architecture for prompt injection, data exfiltration, and supply-chain risks. Return prioritized hardening steps and verification checks.",
+        ),
+        "related_skills": (
+            ("system-prompt-defense-audit", "system-prompt-defense-audit (prompt injection defense checklist)"),
+            ("cloudflare-security-audit", "cloudflare-security-audit (edge & API security hardening)"),
+            ("skillevaluator", "skillevaluator (static quality and security evaluation for SKILL.md)"),
+        ),
+        "related_blog": ("co-che-co-lap-ai-agent-chong-prompt-injection-defense-in-depth", "Defense-in-Depth Isolation Against Prompt Injection"),
+        "faqs": (
+            ("Does ai-security-hardening bundle scripts or scanners?", "No. It is a docs-only MIT runbook that requires your own authorized scope and security scanners/vault CLIs for active checks."),
+            ("How do I install ai-security-hardening without NPX?", "Run ./vas install ai-security-hardening --target <agent> --mode link via the Python 3 VAS CLI, or use Copy Agent Prompt on VAS."),
+        ),
+    },
+    "anatomy-reveal": {
+        "title_en": "Anatomy Reveal Skill: Isometric Exploded 3D & Product",
+        "h1_en": "Anatomy Reveal: Isometric Dissections & Product Reveal Films",
+        "desc_en": "Build isometric exploded-view product dissections and 30fps MP4 reveal films from a photo or product name with anatomy-reveal. Zero-NPX VAS install.",
+        "what_it_changes": (
+            "<p>The <strong>anatomy-reveal</strong> skill (MIT) turns a physical object name or photo into real convex-solid isometric geometry, producing both an interactive drag-and-turn dissection page and a 30 fps product-reveal MP4 film (9:16, 4:5, 1:1, or 16:9, 3–60 seconds).</p>"
+            "<ul>"
+            "<li><strong>Real geometric parts:</strong> Ships a working 82-part dual-boiler espresso machine reference template using four-tone lighting and separating-plane paint ordering.</li>"
+            "<li><strong>Local rendering pipeline:</strong> Requires Node.js 20+, Chrome/Chromium/Edge, ffmpeg, and ImageMagick 7 (<code>magick</code>).</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use anatomy-reveal to model a mechanical camera lens from its name as an exploded isometric anatomy figure, exporting both the interactive dissection page and a 10-second 16:9 reveal MP4.",
+        ),
+        "related_skills": (
+            ("anatomy", "anatomy (isometric interactive technical anatomy figures)"),
+            ("reanimate", "reanimate (frame-by-frame motion reconstruction and QA)"),
+            ("ffmpeg-skill", "ffmpeg-skill (video encoding, scaling, and loudness checks)"),
+        ),
+        "related_blog": ("reanimate-tai-tao-animation-web-tung-khung-hinh-voi-ai-agent", "Reanimate Skill Tutorial: Frame-by-Frame Motion Verification"),
+        "faqs": (
+            ("What local tools does anatomy-reveal require?", "Node.js 20+, Google Chrome/Chromium/Edge (set CHROME_PATH if needed), ffmpeg, and ImageMagick 7 (magick)."),
+            ("How do I install anatomy-reveal without NPX?", "Run ./vas install anatomy-reveal --target <agent> --mode link via the Python 3 VAS CLI, or use Copy Agent Prompt on VAS."),
+        ),
+    },
+    "browser-testing-with-devtools": {
+        "title_en": "Browser Testing with DevTools MCP Skill for AI Agents",
+        "h1_en": "Browser Testing with Chrome DevTools MCP for AI Agents",
+        "desc_en": "Give Claude Code, Codex, or Cursor live Chrome DevTools MCP eyes to inspect DOM, console errors, network requests, and layout. Zero-NPX VAS install.",
+        "what_it_changes": (
+            "<p>The <strong>browser-testing-with-devtools</strong> skill (MIT, Addy Osmani) equips AI coding agents to verify real runtime browser behavior through the <code>chrome-devtools</code> MCP server instead of guessing from static code.</p>"
+            "<ul>"
+            "<li><strong>Runtime evidence:</strong> Guides DOM inspection, console error capture, network request inspection, performance profiling, and visual verification.</li>"
+            "<li><strong>Requires MCP configuration:</strong> Confirm the <code>chrome-devtools</code> MCP server is connected in your coding agent before running browser tasks.</li>"
+            "</ul>"
+        ),
+        "prompts": (
+            "Use browser-testing-with-devtools to open the running app via Chrome DevTools MCP, verify key UI flows, capture console errors and failed network requests, and summarize fixes with evidence.",
+        ),
+        "related_skills": (
+            ("webapp-testing", "webapp-testing (Playwright end-to-end UI verification)"),
+            ("playwright-skill", "playwright-skill (browser automation and screenshot checks)"),
+            ("systematic-debugging", "systematic-debugging (reproduce, isolate, and verify bugs)"),
+        ),
+        "related_blog": ("kiem-thu-web-voi-playwright", "Web Application Testing with AI Agents and Playwright"),
+        "faqs": (
+            ("What prerequisite does browser-testing-with-devtools need?", "You need the chrome-devtools MCP server configured and reachable inside your coding agent session."),
+            ("How do I install browser-testing-with-devtools without NPX?", "Run ./vas install browser-testing-with-devtools --target <agent> --mode link via the Python 3 VAS CLI, or use Copy Agent Prompt on VAS."),
+        ),
+    },
     "manimce-best-practices": {
         "title_en": "ManimCE Best Practices for 3b1b Style Math Videos — VAS",
         "h1_en": "ManimCE Best Practices Skill: Build 3Blue1Brown (3b1b) Style Math Animations",
