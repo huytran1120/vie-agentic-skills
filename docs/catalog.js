@@ -341,7 +341,7 @@
     }
     return manifestCache.get(skill.id);
   }
-  async function copySkillBatch(skills, button, task = '') {
+  async function copySkillBatch(skills, button, task = '', options = {}) {
     const target = state.target, language = state.language;
     button.disabled = true; button.setAttribute('aria-busy', 'true');
     try {
@@ -351,10 +351,14 @@
           return agentInstallPrompt(skill, target, language);
         });
       });
-      const text = Promise.all(prompts).then(parts => [...parts, task].filter(Boolean).join('\n\n'));
-      await copy(text, button, i18n.translate('quick.copied', language));
+      const text = Promise.all(prompts).then(parts => {
+        if (button.isConnected === false) throw new Error('Installation prompt selection changed');
+        return options.command || [...parts, task].filter(Boolean).join('\n\n');
+      });
+      await copy(text, button, i18n.translate(options.command ? 'copy.command' : 'quick.copied', language));
     } catch (error) {
       if (button.isConnected === false) return;
+      options.onFailure?.();
       skills.forEach(skill => manifestCache.delete(skill.id));
       console.error('Cannot prepare the VAS installation prompt:', error);
       toast(i18n.translate(skillBase === '..' ? 'quick.localError' : 'quick.error', language));
@@ -676,7 +680,7 @@
     focusLibrarySkill(previous); syncUrl();
   }
   function focusLibrarySkill(id) {
-    if (discovery?.restoreFocus(id)) return;
+    if (home?.restoreFocus(id) || discovery?.restoreFocus(id)) return;
     const button = [...byId('skills-results').querySelectorAll('[data-open-skill]')].find(node => node.dataset.openSkill === id);
     (button || byId('search-input')).focus({ preventScroll: true });
   }
@@ -914,7 +918,8 @@
     byId('search-input').value = '';
     syncUrl(true, false, '#catalog'); renderResults(); focusSearch(); syncUrl();
   }
-  const home = globalThis.VASHome?.mount({ state, agents, agentLabel, t, copy, copySkillBatch, focusSearch, skillBase });
+  const home = globalThis.VASHome?.mount({ state, agents, agentLabel, t, copy, copySkillBatch, focusSearch, skillBase,
+    catalog: api, openSkill, loadCatalog, loader });
   function syncHeroAgent() {
     home?.sync();
     syncDiscoveryLinks();

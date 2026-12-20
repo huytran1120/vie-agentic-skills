@@ -125,16 +125,11 @@
     if (!Object.hasOwn(workflows, id) || !/^[a-z]+$/.test(target)) throw new Error('Invalid workflow or target');
     const flow = workflows[id], en = language === 'en', locale = Number(en);
     const steps = flow.steps.map(([id, vi, english]) => ({ id, text: en ? english : vi }));
-    const prompt = [
-      brief.trim() || flow.example[locale],
-      en ? 'Ask for missing inputs before starting. Use these skills in order.' :
-        'Hỏi lại nếu thiếu đầu vào. Dùng lần lượt các skill sau.',
-      ...steps.map((step, i) => (i + 1) + '. ' + step.id + ' — ' + step.text),
-      en ? 'Report the output files, checks performed and any unresolved issues.' :
-        'Báo lại tệp đầu ra, các kiểm tra đã chạy và vấn đề còn lại.'
-    ].join('\n');
-    const command = './vas install ' + steps.map(step => step.id).join(' ') + ' --target ' + target + ' --mode link';
-    return { name: flow.name[locale], steps, prompt, command };
+    const format = typeof module !== 'undefined' && module.exports ? require('./workflow-format.js') : window.VASWorkflowFormat;
+    const data = { schema:'vas-workflow', version:1, title:flow.name[locale], language, target,
+      steps:steps.map(s => ({skill:s.id, task:s.text})) };
+    const compiled = format.compile(data, brief.trim() || flow.example[locale], new Set(steps.map(s => s.id)), [target]);
+    return { name: data.title, steps, ...compiled };
   }
 
   const api = { match, plan, workflows };

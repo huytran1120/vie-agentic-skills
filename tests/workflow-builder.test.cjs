@@ -1,0 +1,30 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const {create} = require('../docs/workflow-builder.js');
+const ids = new Set(['watch','ffmpeg-skill','editonny','pdf','html']);
+const recipe = {template:'video-creator',steps:['watch','ffmpeg-skill','editonny'].map(id=>({id}))};
+test('editing preserves order, detaches demo, supports undo and rejects unknown IDs',()=>{
+  const editor=create(recipe,ids);
+  assert.equal(editor.undo(),false);
+  editor.add('pdf');
+  assert.ok(!editor.value.template);
+  editor.replace(3,'html');
+  editor.move(3,2);
+  editor.remove(1);
+  assert.deepEqual(editor.value.steps.map(s=>s.id),['watch','html','editonny']);
+  assert.throws(()=>editor.add('watch'));
+  assert.throws(()=>editor.replace(0,'typo'));
+  assert.throws(()=>editor.move(0,-1));
+  for (let i=0;i<4;i++) assert.ok(editor.undo());
+  assert.deepEqual(editor.value,recipe);
+});
+test('payment choice can be deferred or inserted before verification',()=>{
+  const editor=create({needsPayment:true,steps:[{id:'watch'},{id:'html'}]},ids);
+  editor.payment('pdf',1);
+  assert.deepEqual(editor.value.steps.map(s=>s.id),['watch','pdf','html']);
+  assert.ok(!editor.value.needsPayment);
+  editor.undo();
+  assert.ok(editor.value.needsPayment);
+  editor.payment(null);
+  assert.equal(editor.value.steps.length,2);
+});

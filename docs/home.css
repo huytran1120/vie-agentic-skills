@@ -133,3 +133,46 @@
   #hero-explore { padding-inline: 7px; font-size: 12px; gap: 4px; }
   .featured-title h2 { font-size: 19px; }
 }
+
+/* Keep the ordered runbook list readable while editing. */
+#workflow-body .step-list { padding: 0; margin: 8px 0 0; counter-reset: step; }
+#workflow-body .step-list li {
+  counter-increment: step; display: grid; grid-template-columns: auto minmax(0,1fr) auto;
+  gap: 6px 14px; margin: 0; padding: 14px 0; border-top: 1px solid var(--line);
+}
+.step-list li::before { content: counter(step,decimal-leading-zero); color: var(--muted); font: 12px/24px var(--mono); }
+.step-main { overflow-wrap: anywhere; }
+.step-main p { margin: 4px 0; }
+.step-detail { font-size: 12px; color: var(--accent); }
+.step-detail summary { width: fit-content; padding-block: 3px; }
+#workflow-body .step-detail p { font-size: 13px; }
+.step-tools, .edit-bar { display: flex; align-items: center; gap: 3px; align-self: start; }
+.edit-bar { border-top: 1px solid var(--line); padding-block: 9px; margin-bottom: 6px; flex-wrap: wrap; }
+.step-control {
+  color: var(--accent); background: transparent; border: 0; border-radius: 8px;
+  font-size: 13px; font-weight: 550; min-height: 40px; min-width: 38px; padding-inline: 8px;
+}
+.step-tools .step-control:not([data-edit="replace"]) { font-size: 18px; }
+.step-control:hover:enabled, .pick-skill:hover { background: var(--soft); }
+[data-edit="export"] { margin-left: auto; }
+.step-picker {
+  grid-column: 2 / -1; display: grid; grid-template-columns: minmax(0,1fr) auto;
+  gap: 8px 14px; margin-bottom: 14px;
+}
+#step-search { width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); padding-inline: 12px; }
+.step-matches { grid-column: 1 / -1; max-height: 245px; overflow: auto; padding: 6px; }
+.pick-skill {
+  display: block; width: 100%; min-height: 44px; padding: 8px; background: transparent;
+  border: 0; text-align: left; overflow-wrap: anywhere; font: 600 13px var(--mono); color: var(--accent);
+}
+.pick-skill small { display: block; font: 13px/1.5 var(--font); color: var(--muted); }
+.payment-choice { padding-top: 12px; border-top: 1px solid var(--line); }
+#workflow-body .payment-choice p { color: var(--ink); font-weight: 600; }
+#workflow-body .text-button { margin-inline-start: 8px; }
+@media (max-width: 660px) {
+  #workflow-body .step-list li { grid-template-columns: auto minmax(0,1fr); column-gap: 8px; }
+  .step-tools { grid-column: 2; }
+  .step-control { min-height: 44px; min-width: 44px; padding-inline: 6px; }
+  .step-picker { grid-column: 1 / -1; }
+  #step-search { font-size: 16px; }
+}

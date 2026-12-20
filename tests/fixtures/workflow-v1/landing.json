@@ -1,0 +1,8 @@
+{
+  "schema":"vas-workflow","version":1,"title":"Landing page","language":"vi","target":"codex",
+  "steps":[
+    {"skill":"html-wireframe","task":"Phác bố cục trên điện thoại."},
+    {"skill":"frontend-design","task":"Dựng giao diện responsive."},
+    {"skill":"web-design-guidelines","task":"Kiểm tra bàn phím và độ tương phản."}
+  ]
+}

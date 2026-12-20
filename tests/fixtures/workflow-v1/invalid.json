@@ -1,0 +1,1 @@
+{"schema":"vas-workflow","version":1,"title":"Bad","language":"vi","target":"codex","steps":[{"skill":"../fake","task":"Review"}]}

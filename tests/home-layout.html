@@ -85,6 +85,72 @@
     combined.click();
     await waitFor(() => !combined.disabled, 'Invalid manifests timed out');
     check(find('#manual-copy').hidden && !find('#toast').hidden, 'Invalid manifests must block the setup prompt');
+    check(find('.plan-command button').disabled && !find('.plan-actions .secondary').disabled,
+      'Unsafe setup must leave only the task prompt available');
+    win.fetch = original;
+    change(brief, 'Build a Next.js website, integrate Stripe and audit SEO', 'input');
+    find('#hero-explore').click();
+    const order = () => [...doc.querySelectorAll('#workflow-body ol a')].map(link => link.textContent);
+    check(order().includes('stripe-integration') && order().includes('seo') &&
+      !find('.plan-actions a'), 'Compose multiple intents without claiming a demo');
+    const initial = order();
+    find('[data-edit="down"]').click();
+    check(order()[0] === initial[1] && doc.activeElement.dataset.edit === 'down','Move step and keep keyboard focus');
+    find('[data-edit="remove"]').click();
+    check(order().length === initial.length-1, 'Remove a step');
+    find('[data-edit="undo"]').click();
+    check(order().length === initial.length, 'Restore deleted step');
+    find('[data-edit="replace"]').click();
+    change(find('#step-search'), 'pdf', 'input');
+    find('[data-pick="pdf"]').click();
+    find('[data-edit="add"]').click();
+    change(find('#step-search'), 'docx', 'input');
+    find('[data-pick="docx"]').click();
+    check(order()[0] === 'pdf' && order().at(-1) === 'docx', 'Replace and add canonical skills');
+    const edited = order().join(' ');
+    find('#language-toggle').click();
+    change(find('#workflow-agent'),'cursor');
+    check(find('.plan-command code').textContent === './vas install '+edited+' --target cursor --mode link',
+      'Edits survive language and target switches');
+    for (const width of [320,390,768,1024,1440]) {
+      frame.width = String(width);
+      check(doc.documentElement.scrollWidth <= width, 'Builder overflow '+width);
+    }
+    find('#workflow-body ol a').click();
+    await waitFor(()=>!find('#detail-view').hidden, 'Open workflow skill');
+    win.history.back();
+    await waitFor(()=>!find('#library-view').hidden && !result.hidden, 'Back to edited workflow');
+    check(order().join(' ')===edited, 'Keep custom order across Back');
+    change(brief, 'Làm trang bán hàng, tích hợp thanh toán và kiểm tra SEO', 'input');
+    find('#hero-explore').click();
+    check(!find('.plan-command'), 'Ask before selecting a provider');
+    find('[data-payment="stripe-integration"]').click();
+    check(order().includes('stripe-integration'), 'Use selected payment provider');
+    win.fetch = async () => { throw new Error('offline'); };
+    const offline = find('.plan-command button');
+    offline.click();
+    await waitFor(()=>offline.getAttribute('aria-busy')!=='true', 'Offline manifest validation');
+    check(find('.plan-command button').disabled && find('.plan-actions .primary').disabled &&
+      !find('.plan-actions .secondary').disabled, 'Offline task prompt remains available');
+    check((await copy('.plan-actions .secondary')).includes('stripe-integration'), 'Offline task text');
+    win.fetch = original;
+    change(brief, 'Dựng video du lịch', 'input');
+    find('#hero-explore').click();
+    const firstTask = find('.step-main > p').textContent;
+    check(find('.plan-actions a'), 'Original demo');
+    find('[data-edit="down"]').click();
+    check(!find('.plan-actions a') && doc.querySelectorAll('.step-main > p')[1].textContent === firstTask,
+      'Edited plans retain task descriptions but detach the original demo');
+    let release;
+    const pending = new Promise(resolve => { release = resolve; });
+    win.fetch = async (url, options) => { await pending; return original(url, options); };
+    const inflight = find('.plan-actions .primary');
+    inflight.click();
+    change(find('#workflow-agent'),'codex');
+    release();
+    await waitFor(()=>!inflight.disabled, 'Settling cancelled copy');
+    check(find('#manual-copy').hidden && find('.plan-command code').textContent.includes('--target codex'),
+      'Do not copy previous agent setup after selection changes');
     win.fetch = original;
     find('#close-workflow').click();
     check(result.hidden && doc.activeElement === brief, 'Close must restore focus');

@@ -95,7 +95,7 @@
       const text = normalize(input).trim().slice(0,1200);
       const steps = [], used = new Set();
       const needsPayment = /\b(thanh toan|payments?|checkout)\b/.test(text) && !/\b(stripe|paypal|payment-integration)\b/.test(text);
-      const result = {steps, needsPayment};
+      const result = {steps, needsPayment, unresolved:false};
       function add(id, reason, alternatives = []) {
         if (!byId.has(id) || used.has(id)) return;
         used.add(id);
@@ -108,6 +108,7 @@
       }
       if (!plain || /\b(or|hoac)\b/.test(text) || /^(website|web|video) (va|and) (website|web|video)$/.test(plain)) return result;
       const parts = text.split(/[,;\n+]|\b(?:va|roi|sau do|tiep theo|and|then|followed by)\b/).filter(p => p.trim());
+      result.unresolved = parts.length > 12;
       for (const raw of parts.slice(0,12)) {
         const part = raw.split(/\b(?:khong dung|khong can|khong su dung|without|exclude|excluding)\b/)[0];
         const clause = clean(part);
@@ -137,14 +138,15 @@
         }
         goals.sort((a,b) => clause.indexOf(a.phrase)-clause.indexOf(b.phrase));
         for (const {id} of goals) add(id, 'intent');
-        if (recipe || goals.length || needsPayment || part.includes('/')) continue;
+        if (recipe || goals.length || (needsPayment && /thanh toan|payment|checkout/.test(part))) continue;
+        if (part.includes('/')) { result.unresolved = true; continue; }
         const ranked = rank(part);
         const best = ranked[0];
-        if (!best || best.score === ranked[1]?.score) continue;
+        if (!best || best.score === ranked[1]?.score) { result.unresolved = true; continue; }
         // A lone generic description hit should never choose an install target.
         const tokens = clean(best.id).split(' ');
         const relevant = tokens.some(w => w.length >= 3 && contains(clause,w) && !ignored.has(w));
-        if (!relevant || (best.score < 100 && best.score < 6)) continue;
+        if (!relevant || best.score < 6) { result.unresolved = true; continue; }
         add(best.id,'catalog',ranked.slice(1,3).filter(s => clean(s.id).split(' ').some(w => tokens.includes(w))).map(s => s.id));
       }
       return result;

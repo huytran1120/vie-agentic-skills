@@ -43,3 +43,9 @@ test('keep the store brief actionable while clarifying payment and competing pro
   assert.ok(engine.search('tóm tắt video')[0].id==='watch');
   assert.deepEqual(ids('triển khai Docker và CI/CD'),['docker-expert','github-actions']);
 });
+test('partial and long briefs are marked for review rather than silently truncated', () => {
+  assert.ok(engine.suggest('Tạo website rồi xyznotatask').unresolved);
+  assert.equal(engine.suggest('SEO cho website').unresolved,false);
+  assert.ok(engine.suggest('website, '.repeat(18)).unresolved);
+  assert.deepEqual(ids('docker-expert và code-review'),['docker-expert','code-review']);
+});

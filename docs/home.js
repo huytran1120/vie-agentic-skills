@@ -1,8 +1,8 @@
 /* Wire the planner into the catalog's existing language, agent and clipboard state. */
 (function () {
   'use strict';
-  function mount({ state, agents, agentLabel, t, copy, copySkillBatch, focusSearch, skillBase }) {
-    const { workflows, match, plan } = window.VASWorkflows;
+  function mount({ state, agents, agentLabel, t, copy, copySkillBatch, focusSearch, skillBase, catalog, openSkill, loadCatalog, loader }) {
+    const { workflows } = window.VASWorkflows;
     const byId = id => document.getElementById(id);
     const brief = byId('workflow-brief'), picker = byId('workflow-agent');
     const templates = byId('workflow-templates'), panel = byId('library-panel');
@@ -11,10 +11,11 @@
     const locale = () => Number(state.language === 'en');
     const context = () => '?lang=' + state.language + '&agent=' + state.target;
     const path = route => (skillBase === '..' ? '../_site/' : './') + (locale() ? 'en/' : '') + route + context();
-    let active = null;
     let example = null;
 
     function hideResult() {
+      returnSkill = null;
+      request++;
       result.hidden = true;
       body.replaceChildren();
     }
@@ -29,7 +30,7 @@
       const next = JSON.stringify([state.query, state.category, state.group, state.sources, state.page, state.sort]);
       const filtered = state.query || state.category !== 'all' || state.group !== 'all' ||
         state.sources.length || state.page > 1 || state.sort !== 'recommended';
-      if (state.selected || (filters !== next && filtered) || location.hash.startsWith('#collection=')) {
+      if ((state.selected && !returnSkill) || (filters !== next && filtered) || location.hash.startsWith('#collection=')) {
         panel.hidden = false;
       }
       filters = next;
@@ -46,79 +47,269 @@
       brief.focus();
     });
 
-    function button(parent, label, action, primary = false) {
-      const node = document.createElement('button');
+    const label = (key, values) => t('builder.' + key, values);
+    const format = window.VASWorkflowFormat;
+    const targets = agents.map(([id]) => id);
+    let editor, engine, rows, packs = [], failed = false, returnSkill, request = 0;
+    function prepare() {
+      if (rows) return;
+      rows = new Map(state.skills.map(skill => [skill.id, skill]));
+      engine = window.VASRanking.create(state.skills, catalog, window.VASWorkflows);
+      // Optional pack hints must never block a local plan or the first page.
+      fetch('./packs.json').then(response => response.ok ? response.json() : []).then(data => {
+        if (!Array.isArray(data)) return;
+        packs = data;
+        engine = window.VASRanking.create(state.skills, catalog, window.VASWorkflows, packs);
+      }).catch(() => { /* The compact catalog is sufficient offline. */ });
+    }
+    function element(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+    function button(parent, text, action, style = 'button secondary') {
+      const node = element('button', style, text);
       node.type = 'button';
-      node.className = primary ? 'button primary' : 'button secondary';
-      node.textContent = label;
       node.addEventListener('click', () => action(node));
       parent.append(node);
+      return node;
+    }
+    function control(parent, key, action, text, id) {
+      const node = button(parent, text || label(key), action, 'step-control');
+      node.dataset.edit = key;
+      if (id) {
+        node.title = label(key) + ' · ' + id;
+        node.setAttribute('aria-label', node.title);
+      }
+      return node;
+    }
+    const taskKeys = {
+      'nextjs-best-practices':'next', 'stripe-integration':'checkout', 'paypal-integration':'checkout',
+      'payment-integration':'checkout', 'postgres-schema-design':'db', 'fastapi-pro':'api',
+      playwright:'test', 'webapp-testing':'test', 'docker-expert':'container', 'github-actions':'ci'
+    };
+    const instructions = new Map(Object.values(workflows).flatMap(flow => flow.steps.map(row => [row[0], row])));
+    function task(id, template) {
+      const entry = workflows[template]?.steps.find(row => row[0] === id);
+      if (entry) return entry[locale()+1];
+      if (taskKeys[id]) return label(taskKeys[id]);
+      // Some skills (e.g. HTML) belong to several unrelated templates.
+      if (id !== 'html' && instructions.has(id)) return instructions.get(id)[locale()+1];
+      return label('apply');
+    }
+    function edit(change, index, key = 'replace') {
+      change();
+      failed = false;
+      render();
+      const item = body.querySelectorAll('li')[index];
+      const focus = item?.querySelector('[data-edit="'+key+'"]:enabled') || item?.querySelector('a') ||
+        body.querySelector('[data-edit="add"]') || heading;
+      focus.focus();
+    }
+    function openSearch(trigger, at) {
+      body.querySelector('.step-picker')?.remove();
+      const box = element('div','step-picker');
+      const input = element('input');
+      input.id = 'step-search';
+      input.type = 'search';
+      input.autocomplete = 'off';
+      input.maxLength = 120;
+      input.placeholder = label('search');
+      input.setAttribute('aria-label', label('search'));
+      const matches = element('div','step-matches');
+      const close = () => { box.remove(); trigger.focus(); };
+      box.append(input);
+      button(box,label('cancel'),close,'text-button');
+      box.append(matches);
+      const { steps } = editor.value;
+      const selected = new Set(steps.map(s=>s.id));
+      const current = steps[at];
+      const suggested = new Set(current?.alternatives || []);
+      const related = packs.filter(p => current ? p.skills.includes(current.id) : p.skills.some(id => selected.has(id)));
+      for (const pack of related) for (const id of pack.skills) suggested.add(id);
+      if (current) {
+        for (const skill of engine.search(current.id.split('-')[0])) suggested.add(skill.id);
+      }
+      for (const id of ['webapp-testing','code-review','seo','frontend-design','docker-expert']) suggested.add(id);
+      function show() {
+        const options = input.value.trim() ? engine.search(input.value) : [...suggested].map(id => rows.get(id));
+        matches.replaceChildren();
+        for (const s of options.filter(s=>s && !selected.has(s.id)).slice(0,6)) {
+          const pick = button(matches, s.id, () => edit(() => current ?
+            editor.replace(at,s.id) : editor.add(s.id),at), 'pick-skill');
+          pick.dataset.pick = s.id;
+          pick.append(element('small','',s.description));
+        }
+        if (!matches.childElementCount) matches.append(element('p','',label('empty')));
+      }
+      input.addEventListener('input',show);
+      box.addEventListener('keydown', event => {
+        if (event.key === 'Escape') { event.preventDefault(); close(); }
+        if (event.key === 'Enter' && event.target === input && !event.isComposing) {
+          event.preventDefault(); matches.querySelector('button')?.click();
+        }
+      });
+      if (current) trigger.closest('li').append(box);
+      else trigger.parentElement.after(box);
+      show();
+      input.focus();
+    }
+    function stepItem(step, index, spec) {
+      const {id,reason} = step;
+      const item = element('li'), main = element('div','step-main');
+      const link = element('a','',id);
+      link.href = './' + context() + '&skill=' + encodeURIComponent(id);
+      link.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+        event.preventDefault();
+        returnSkill = id;
+        openSkill(id);
+      });
+      const detail = element('details','step-detail');
+      detail.append(element('summary','',label('why')));
+      const source = element('p','',label('requirements'));
+      detail.append(element('p','',label(reason)),source);
+      detail.addEventListener('toggle',async () => {
+        if (!detail.open) return;
+        let skill = rows.get(id);
+        try { skill = await loader.detail(state.skills,id) || state.skills.find(s=>s.id===id) || skill; }
+        catch { /* Retain the catalog summary and link to the local runbook. */ }
+        const provenance = [skill.source_repo || skill.source || 'VAS',skill.author,skill.license].filter(Boolean);
+        source.textContent = label('source') + ' · ' + provenance.join(' · ') + '. ' + label('requirements');
+      });
+      main.append(link, element('p','',spec.steps[index].task),detail);
+      const tools = element('div','step-tools');
+      const move = (delta,key) => edit(()=>editor.move(index,index+delta),index+delta,key);
+      control(tools,'up',()=>move(-1,'up'),'↑',id).disabled = index === 0;
+      control(tools,'down',()=>move(1,'down'),'↓',id).disabled = index === spec.steps.length-1;
+      control(tools,'replace',node=>openSearch(node,index),null,id);
+      control(tools,'remove',()=>edit(()=>editor.remove(index),index),'×',id);
+      item.append(main, tools);
+      return item;
+    }
+    function payment(steps) {
+      const box = element('div','payment-choice');
+      box.append(element('p','',label('payment')));
+      const actions = element('div','plan-actions');
+      const position = steps.findIndex(step => ['seo','webapp-testing','playwright'].includes(step.id));
+      for (const [id,text] of [['stripe-integration','Stripe'],['paypal-integration','PayPal'],['payment-integration',label('other')],['',label('later')]]) {
+        if (id && (steps.length >= format.limit || !rows.has(id) || steps.some(s=>s.id===id))) continue;
+        const at = position < 0 ? steps.length : position;
+        button(actions,text,()=>edit(()=>editor.payment(id,at),at)).dataset.payment = id;
+      }
+      box.append(actions); body.append(box);
+    }
+    function outputs(spec, template) {
+      const { command, prompt } = format.compile(spec,brief.value,rows,targets);
+      const selected = spec.steps.map(s=>rows.get(s.skill));
+      const onFailure = () => { failed = true; render(); };
+      const cli = element('div','plan-command');
+      cli.append(element('code','',command));
+      button(cli,t('home.install'),node=>copySkillBatch(selected,node,'',{command,onFailure})).disabled = failed;
+      const actions = element('div','plan-actions');
+      const agent = agentLabel(agents.find(([id]) => id === state.target));
+      button(actions,t('home.combined',{agent}),node=>copySkillBatch(selected,node,prompt,{onFailure}),'button primary').disabled = failed;
+      button(actions,t('home.task'),node=>copy(prompt,node,t('copy.prompt')));
+      if (template) {
+        const demo = element('a','text-link',t('home.demo'));
+        demo.href = path('remix/' + template + '/');
+        actions.append(demo);
+      }
+      const note = element('p','',failed ? label('blocked') : label('prompt',{count:selected.length}));
+      if (failed) {
+        note.setAttribute('role','alert');
+        button(note,label('retry'),()=>{ failed=false; render(); body.querySelector('.plan-actions .primary').focus(); },'text-button');
+      }
+      body.append(cli,actions,note);
     }
     function render() {
-      // Replace pending copy buttons too, so the manifest check can reject stale selections.
       body.replaceChildren();
-      if (!active) {
+      if (!editor) return;
+      const {template,steps,needsPayment} = editor.value;
+      heading.textContent = template ? workflows[template].name[locale()] : label('custom');
+      if (!steps.length && !needsPayment && !editor.canUndo) {
         heading.textContent = t(brief.value.trim() ? 'home.nomatch' : 'home.choose');
-        const help = document.createElement('p');
-        help.textContent = t('home.help');
-        body.append(help);
-        const choices = document.createElement('div');
-        choices.className = 'plan-actions';
-        for (const [id, flow] of Object.entries(workflows)) {
-          button(choices, flow.name[locale()], () => choose(id));
-        }
+        body.append(element('p','',t('home.help')));
+        const choices = element('div','plan-actions');
+        for (const [id, flow] of Object.entries(workflows)) button(choices, flow.name[locale()], () => choose(id));
         button(choices, t('search.action'), focusSearch);
         body.append(choices);
-        return;
       }
-
-      const { name, steps, prompt, command } = plan(active, brief.value, state.target, state.language);
-      heading.textContent = name;
-      const list = document.createElement('ol');
-      for (const { id, text } of steps) {
-        const item = document.createElement('li'), link = document.createElement('a');
-        link.href = './' + context() + '&skill=' + encodeURIComponent(id);
-        link.textContent = id;
-        const description = document.createElement('p');
-        description.textContent = text;
-        item.append(link, description);
-        list.append(item);
+      const spec = { schema:'vas-workflow',version:1,title:heading.textContent,language:state.language,target:state.target,
+        steps:steps.map(s=>({skill:s.id, task:task(s.id,s.origin)})) };
+      if (steps.length && editor.value.unresolved) body.append(element('p','',label('partial')));
+      if (steps.length) {
+        const list = element('ol','step-list');
+        steps.forEach((step,index)=>list.append(stepItem(step,index,spec)));
+        body.append(list);
       }
-      const cli = document.createElement('div'), code = document.createElement('code');
-      cli.className = 'plan-command';
-      code.textContent = command;
-      cli.append(code);
-      button(cli, t('home.install'), node => copy(command, node));
-      const actions = document.createElement('div'), demo = document.createElement('a');
-      actions.className = 'plan-actions';
-      const agent = agentLabel(agents.find(([id]) => id === state.target));
-      button(actions, t('home.combined', { agent }), node => copySkillBatch(steps, node, prompt), true);
-      button(actions, t('home.task'), node => copy(prompt, node, t('copy.prompt')));
-      demo.href = path('remix/' + active + '/');
-      demo.textContent = t('home.demo');
-      demo.className = 'text-link';
-      actions.append(demo);
-      const note = document.createElement('p');
-      note.textContent = t('home.note');
-      body.append(list, cli, actions, note);
+      if (needsPayment) payment(steps);
+      const bar = element('div','edit-bar');
+      control(bar,'add',node=>openSearch(node,steps.length),'+ ' + label('add')).disabled =
+        steps.length >= format.limit || needsPayment;
+      if (editor.canUndo) control(bar,'undo',()=>edit(()=>editor.undo(),0));
+      body.append(bar);
+      if (!steps.length || needsPayment) return;
+      if (!failed) control(bar,'export',()=>{
+        const link = element('a');
+        const blob = new Blob([JSON.stringify(spec,null,2)],{type:'application/json'});
+        link.href = URL.createObjectURL(blob);
+        link.download = 'vas-workflow.json';
+        link.click();
+        setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+      });
+      outputs(spec,template);
     }
-    function choose(id) {
-      active = id;
+    async function choose(id) {
+      const token = ++request;
+      if (!state.loaded) {
+        result.hidden = false;
+        heading.textContent = label('loading');
+        body.replaceChildren();
+        const ready = await loadCatalog();
+        if (token !== request || !ready) return;
+      }
+      prepare();
       if (id && (example || !brief.value.trim())) {
         example = id;
         brief.value = workflows[id].example[locale()];
       }
+      const plan = id ? {template:id,steps:workflows[id].steps.map(([id])=>({id,reason:'template'}))} : engine.suggest(brief.value);
+      if (plan.steps.length > format.limit || plan.steps.some(s=>!rows.has(s.id))) {
+        editor = null;
+        result.hidden = false;
+        heading.textContent = t('home.nomatch');
+        body.replaceChildren(element('p','',label('limit')));
+        button(body,t('search.action'),focusSearch);
+        return;
+      }
+      failed = false;
+      if (plan.template) {
+        plan.steps = plan.steps.map(step => ({...step, origin:plan.template}));
+      }
+      editor = window.VASWorkflowBuilder.create(plan,rows);
       render();
       result.hidden = false;
       heading.focus({ preventScroll: true });
-      result.scrollIntoView({ block: 'nearest' });
+      result.scrollIntoView({block:result.offsetHeight > window.innerHeight - 100 ? 'start' : 'nearest'});
     }
     function generate() {
       if (!brief.value.trim() && state.query) return focusSearch();
-      choose(active || match(brief.value));
+      if (editor) {
+        result.hidden = false;
+        render();
+        heading.focus();
+      } else choose(null);
+    }
+    function restoreFocus(id) {
+      if (returnSkill !== id || result.hidden) return false;
+      const link = [...body.querySelectorAll('li a')].find(item=>item.textContent===id);
+      link?.focus({preventScroll:true});
+      return !!link;
     }
     brief.addEventListener('input', () => {
-      active = example = null;
+      editor = example = null;
       hideResult();
     });
     brief.addEventListener('keydown', event => {
@@ -144,7 +335,7 @@
       if (!result.hidden) render();
     }
     updateLibrary();
-    return { sync, openLibrary, updateLibrary, generate };
+    return { sync, openLibrary, updateLibrary, generate, restoreFocus };
   }
   window.VASHome = { mount };
 })();
