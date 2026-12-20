@@ -3,6 +3,7 @@
   'use strict';
   const node = typeof module !== 'undefined' && module.exports;
   const format = node ? require('../workflow-format.js') : globalThis.VASWorkflowFormat;
+  const verification = node ? require('./verification.js') : globalThis.VASVerification;
   const targets = ['codex','claude','antigravity','cursor','windsurf','cline','copilot','all'];
   const prefix = 'vas-studio-project-v1:';
   const validText = (value, limit) => typeof value === 'string' && value.length <= limit && !value.includes('\0');
@@ -11,6 +12,8 @@
     if (!project || project.schema !== 'vas-studio' || project.version !== 1 || !validId(project.id)
         || !validText(project.goal, 4000) || !Array.isArray(project.progress)) throw Error('Invalid Studio project');
     format.validate(project.flow, catalog, targets);
+    if (Object.hasOwn(project,'review')) verification.validate(project.review);
+    if (Object.hasOwn(project,'overflow')) verification.measurements(project.overflow,false);
     if (project.progress.length !== project.flow.steps.length || project.progress.some(step =>
       !step || typeof step.done !== 'boolean' || !validText(step.note, 2000) || !validText(step.result, 1000))) {
       throw Error('Invalid Studio progress');
@@ -26,6 +29,8 @@
     if (!validText(text, 256000)) throw Error('Invalid backup');
     const source = validate(JSON.parse(text), catalog);
     return { ...create(source.flow,id,catalog), goal:source.goal,
+      ...(source.review ? {review:source.review} : {}),
+      ...(source.overflow ? {overflow:source.overflow} : {}),
       progress:source.progress.map(({done,note,result})=>({done,note,result})) };
   }
   function readMemory(text) {
@@ -44,13 +49,22 @@
     const today = [now.getFullYear(),now.getMonth()+1,now.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
     return data.rules.filter(r=>r.active && (!r.expires || r.expires >= today));
   }
-  function handoff(project, selected, catalog) {
+  function handoff(project, selected, catalog, rubric) {
     validate(project,catalog);
     const result = format.compile(project.flow,project.goal,catalog,targets);
     const en = project.flow.language === 'en';
     const progress = project.progress.flatMap(({done,note,result},i)=>
       done || note || result ? [String(i+1)+'. '+[done?(en?'Done':'Đã xong'):(en?'Pending':'Chưa xong'),note,result].filter(Boolean).join(' | ')] : []);
     if (progress.length) result.prompt += '\n\n'+(en?'Project progress':'Tiến độ dự án')+'\n'+progress.join('\n');
+    if (project.overflow) result.prompt += '\n\n'+verification.measurements(project.overflow,en);
+    if (rubric && project.review?.some(item=>item.state!=='pending'||item.note.trim())) {
+      result.prompt += '\n\n'+(en?'Verification':'Kiểm tra kết quả')+' · '+project.flow.target+'\n'+
+        verification.feedback(project.review,rubric.criteria,en);
+      if (project.review.some(item=>item.state==='fail')) {
+        result.prompt = (en?'Update the existing output. Ask for the file if it is missing. Follow the verification notes below.':
+          'Sửa trên sản phẩm hiện có. Nếu thiếu tệp, hãy hỏi tôi. Ưu tiên các lỗi trong phần kiểm tra bên dưới.')+'\n\n'+result.prompt;
+      }
+    }
     if (selected.length) result.prompt += '\n\n'+(en?'Selected context':'Ngữ cảnh đã chọn')+'\n'+selected.map(item=>'- '+item).join('\n');
     return result;
   }

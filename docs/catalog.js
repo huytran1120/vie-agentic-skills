@@ -595,6 +595,35 @@
       : t('install.unreviewed');
     return icon('shield') + escapeHtml(t('install.risk', { risk: skill.risk || 'unknown' }) + ' ' + status);
   }
+  let trustIndex;
+  async function showTrust(skill, container) {
+    if (!container || !document.querySelector('[data-trust-link]')) return;
+    const en = state.language === 'en';
+    const labels = {
+      hold:['Công cụ khuyến cáo không cài','Scanner advises against installation'],
+      partial:['Quét chưa đủ','Incomplete scan'],review:['Cần xem xét','Review findings'],
+      scanned:['Đã quét tĩnh','Static scan'],caveats:['Đã quét, có giới hạn','Scanned with limitations'],
+      stale:['Cần quét lại','Rescan needed'],unscanned:['Chưa quét','Not scanned']
+    };
+    try {
+      trustIndex ||= fetch('./api/trust.json',{cache:'no-cache'}).then(response=>{
+        if (!response.ok) throw Error('Trust index unavailable');
+        return response.json();
+      });
+      const index = await trustIndex;
+      const [status,score] = Object.hasOwn(index,skill.id)?index[skill.id]:['unscanned',null];
+      const link = document.createElement('a');
+      link.href = (en?'./en/trust/':'./trust/') + (status==='unscanned'?'':'#skill-'+encodeURIComponent(skill.id));
+      link.className = 'trust-badge';
+      link.dataset.status = status;
+      link.textContent = 'VAS Trust · '+labels[status][Number(en)] +
+        (score===null?'':' · '+(en?'Risk ':'Rủi ro ')+score+'/100')+' ↗';
+      container.append(link);
+    } catch {
+      trustIndex = null;
+      container.textContent = en?'VAS Trust unavailable':'Chưa tải được VAS Trust';
+    }
+  }
   function renderDetail() {
     const skill = state.skills.find(skill => skill.id === state.selected);
     if (!skill) { state.selected = null; renderResults(); return; }
@@ -603,8 +632,9 @@
     detailRendered = detailKey;
     byId('skill-detail').innerHTML = `<nav class="breadcrumb" aria-label="${t('detail.breadcrumb')}"><button data-back-library>${t('library')}</button><span>›</span><code>${escapeHtml(skill.id)}</code></nav>
       <div class="detail-heading"><div class="detail-title-group"><div class="skill-symbol">${icon(skillIcon(skill))}</div><div><p class="eyebrow">Skill / Runbook</p><h1 tabindex="-1" id="detail-title">${escapeHtml(skill.id)}</h1></div></div><div class="detail-actions"><a class="button secondary" href="${escapeHtml(skillUrl(skill, skillBase))}" target="_blank" rel="noopener noreferrer">${icon('book')}${t('detail.read')}</a><button class="button secondary" data-share-skill="${escapeHtml(skill.id)}">${t('detail.share')}</button></div></div>
-      <p class="detail-description">${escapeHtml(skill.description)}</p><div class="detail-provenance">${provenance(skill)}</div>
+      <p class="detail-description">${escapeHtml(skill.description)}</p><div class="detail-provenance">${provenance(skill)}</div><div id="detail-trust"></div>
       <div class="detail-layout"><div><section class="runbook-panel"><header>${icon('book')}<code>SKILL.md</code><span>${t('detail.reader')}</span></header><p class="runbook-language-note">${t('detail.original')}</p><div id="runbook-content" class="runbook-content" aria-busy="true"><p role="status">${t('runbook.loading')}</p></div></section><div class="next-skills"><div><h2>${t('detail.next')}</h2><p>${t('detail.nextDescription')}</p></div><button class="button secondary" data-back-library>${t('detail.back')}</button></div></div>${installation(skill)}</div>`;
+    showTrust(skill, byId('detail-trust'));
     syncInstallation(); loadRunbook(skill);
   }
   let mediaMap;
@@ -874,6 +904,9 @@
   function syncDiscoveryLinks() {
     const context = `lang=${state.language}&agent=${state.target}`;
     const generated = (skillBase === '..' ? '../_site/' : './') + (state.language === 'en' ? 'en/' : '');
+    document.querySelectorAll('[data-trust-link]').forEach(link => {
+      link.href = generated + 'trust/?' + context;
+    });
     document.querySelectorAll('[data-arena-link]').forEach(link => {
       link.href = generated + 'arena/?' + context;
     });

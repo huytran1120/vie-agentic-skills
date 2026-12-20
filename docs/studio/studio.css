@@ -33,3 +33,14 @@
 #studio-sections { display: none; margin-block: 10px 16px; }
 .studio-grid > * { scroll-margin-top: 75px; }
 @media (max-width: 620px) { #studio-sections:not([hidden]) { display: flex; flex-wrap: wrap; } }
+#studio-verification { padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+#studio-verification summary { cursor: pointer; font-size: 1.04rem; font-weight: 650; }
+#studio-score { display: block; color: var(--accent); font-size: .87rem; font-weight: 500; margin-top: 4px; }
+#studio-measurement { font-weight: 550; color: var(--accent); }
+#studio-remeasure { display: block; margin-top: 8px; }
+.studio-criterion { border-top: 1px solid var(--line); }
+.studio-criterion .studio-field:first-child { font-weight: 600; }
+.studio-criterion select { font-weight: 400; }
+.studio-review-list textarea { font-size: .94rem; }
+.studio-main :is(.studio-field, .studio-criterion, #studio-artifact) { min-width: 0; }
+.studio-main :is(button, summary, textarea, input, select) { scroll-margin-block: 85px; }

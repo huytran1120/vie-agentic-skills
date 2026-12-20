@@ -267,6 +267,8 @@ class PagesBuildTests(unittest.TestCase):
             (root / "vercel-budget.json").write_text(json.dumps({"warning_bytes": 500, "max_bytes": 1000}))
             (root / "scripts").mkdir()
             shutil.copytree(ROOT / "scripts/site_builder", root / "scripts/site_builder")
+            (root / "vas_core").mkdir()
+            shutil.copy2(ROOT / "vas_core/trust.py", root / "vas_core/trust.py")
             shutil.copy2(ROOT / "scripts/build_pages.py", root / "scripts/build_pages.py")
             for command in (
                 ["git", "-c", "init.defaultBranch=main", "init", "-q"],
@@ -613,6 +615,23 @@ class PagesBuildTests(unittest.TestCase):
     def test_seo_hubs_flagship_skills_llms_and_sitemap_are_generated_for_full_catalog(self):
         with patch.dict(os.environ, {"VERCEL": "1", "VERCEL_OBSERVABILITY_CLIENT_CONFIG": "{}"}):
             output = PAGES.build(ROOT, revision=REVISION)
+        scans = json.loads((output / "api/trust.json").read_text())
+        self.assertEqual(set(scans),set(json.loads((ROOT / "data/trust.json").read_text())["skills"]))
+        for sid, (state, score) in scans.items():
+            report = json.loads((output / f"api/trust/{sid}.json").read_text())
+            self.assertEqual(report["status"], state)
+            self.assertEqual(report.get("score"), score)
+            if state == "stale":
+                self.assertIsNone(score)
+        for prefix in ("", "en/"):
+            page = (output / prefix / "trust/index.html").read_text()
+            self.assertEqual(page.count('class="trust-entry"'),len(scans))
+            for path in ("packs/frontend-ui/", "remix/frontend/"):
+                self.assertIn("trust/#skill-frontend-design", (output / prefix / path / "index.html").read_text())
+        self.assertIn("trust/#skill-frontend-design", (output / "skill/frontend-design/index.html").read_text())
+        checks = json.loads((output / "studio/checks.json").read_text())
+        self.assertEqual({v["slug"] for v in checks.values()},set(PAGES.WORKFLOWS))
+        self.assertTrue(all(len(v["criteria"])==4 for v in checks.values()))
         # Verify the published registry, reader and media split against the full catalog.
         registry = json.loads((output / "api/categories.json").read_text())
         expected = json.loads((ROOT / "skills_index.json").read_text())

@@ -18,6 +18,8 @@ import sys
 if str(Path(__file__).resolve().parent) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from site_builder import trust
 from site_builder.skill_directory import directory_html, extend_directory
 from site_builder.packs import generate_packs
 from site_builder.remix import generate_remix
@@ -258,6 +260,7 @@ def generate_seo_pages(root, output, manifests, analytics):
     index_list = json.loads((root / "skills_index.json").read_text(encoding="utf-8"))
     by_id = {skill["id"]: skill for skill in index_list}
     total = len(manifests)
+    scans = trust.reports(root, manifests)
     vi_total = f"{total:,}".replace(",", ".")
     en_total = f"{total:,}"
     versions = {
@@ -724,6 +727,8 @@ def generate_seo_pages(root, output, manifests, analytics):
             f'<span data-language="en" hidden>Author / Source: {escape(author)} · Standard SKILL.md for Claude Code, Cursor, Codex, Antigravity, Windsurf, Cline &amp; Copilot CLI</span></p></header>'
             f'<div class="guide-layout"><article class="guide-prose">'
             f'<p class="guide-lead">{escape(desc_raw)}</p>'
+            + (f'<span data-language="vi">{trust.badge(sid, scans, "../../", False)}</span>'
+               f'<span data-language="en" hidden>{trust.badge(sid, scans, "../../", True)}</span>' if sid in scans else "")
             + (f'<p>{escape(intro)}</p>' if intro and intro not in desc_raw else "")
             + f'<p class="skill-review">{escape(review)}</p>'
             + f'{deep_sections_html}'
@@ -936,9 +941,11 @@ def generate_seo_pages(root, output, manifests, analytics):
     llms_lines.extend(["", "## Practical Guides (English)", ""])
     for slug, info in sorted(blog_meta.items()):
         llms_lines.append(f"- [{info['title_en']}]({PRIMARY_ORIGIN}en/blog/{slug}/)")
-    pack_routes = generate_packs(output, by_id, total, versions, analytics, _seo_page_shell, flagship_set=flagship_set)
+    tool_routes.extend(trust.publish(output, scans, total, versions, analytics, _seo_page_shell))
+    pack_routes = generate_packs(output, by_id, total, versions, analytics, _seo_page_shell,
+                                flagship_set=flagship_set, scans=scans)
     tool_routes.extend(pack_routes)
-    remix_routes = generate_remix(output, by_id, total, versions, analytics, _seo_page_shell)
+    remix_routes = generate_remix(output, by_id, total, versions, analytics, _seo_page_shell, scans=scans)
     tool_routes.extend(remix_routes)
     arena_routes = generate_arena(root, output, total, versions, analytics, _seo_page_shell)
     tool_routes.extend(arena_routes)
@@ -982,6 +989,9 @@ def build(root=ROOT, revision=None, report=False):
         raise ValueError("Missing or ambiguous local skill-root marker")
     html = html.replace('data-skill-base=".."', 'data-skill-base="."')
     html = render_catalog_counts(html, len(manifests))
+    if (root / "data/trust.json").is_file():
+        html = html.replace('<nav class="guide-highlights" aria-label="VAS">',
+                            '<nav class="guide-highlights" aria-label="VAS"><a class="text-link" data-trust-link href="./trust/">VAS Trust ↗</a>')
     # Static links for crawlers and readers without JS. Local docs have no /en tree.
     html = html.replace('href="./blog/thiet-ke-ui-voi-ai-10-repo-github/" data-i18n="highlights.design"',
                         'href="./en/blog/thiet-ke-ui-voi-ai-10-repo-github/" data-i18n="highlights.design"')
@@ -1020,7 +1030,7 @@ def build(root=ROOT, revision=None, report=False):
     studio = output / "studio/index.html"
     if studio.is_file():
         page = studio.read_text(encoding="utf-8")
-        for relative in ("../catalog.css", "../workflow-format.js", "./studio.css", "./store.js", "./studio.js"):
+        for relative in ("../catalog.css", "../workflow-format.js", "./studio.css", "./verification.js", "./store.js", "./studio.js"):
             asset = (studio.parent / relative).resolve()
             version = sha256(asset.read_bytes()).hexdigest()[:12]
             page = page.replace(f'"{relative}"', f'"{relative}?v={version}"')

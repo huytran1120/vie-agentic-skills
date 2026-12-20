@@ -1,0 +1,43 @@
+name: Refresh VAS Trust
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'skills/**'
+      - 'docs/packs.json'
+      - 'scripts/site_builder/flagship_skills.py'
+      - 'scripts/site_builder/remix_data.py'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vas-trust-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install pinned upstream scanner in a separate environment
+        run: |
+          python3 -m venv "$RUNNER_TEMP/scanner"
+          "$RUNNER_TEMP/scanner/bin/python" -m pip install 'git+https://github.com/NVIDIA/SkillSpector.git@c41a67a6e4a1832d0af964e4880f3f930863f602'
+      - name: Inspect distributed files with no model credentials
+        run: |
+          PATH="$RUNNER_TEMP/scanner/bin:$PATH" python3 scripts/scan_trust.py --output "$RUNNER_TEMP/trust.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trust-review
+          path: ${{ runner.temp }}/trust.json
+          retention-days: 7
+          if-no-files-found: error

@@ -6,7 +6,7 @@
   "outputDirectory": "_site",
   "routes": [
     {
-      "src": "^/(?:blog|hub|tools|packs|remix|arena)(?:/.*)?$",
+      "src": "^/(?:blog|hub|tools|packs|remix|arena|trust)(?:/.*)?$",
       "has": [
         { "type": "query", "key": "lang", "value": "en" }
       ],
@@ -55,6 +55,16 @@
       "status": 308,
       "headers": {
         "Location": "/en/remix/$1"
+      }
+    },
+    {
+      "src": "^/trust(?:/(.*))?$",
+      "has": [
+        { "type": "header", "key": "x-vas-en-redirect", "value": "1" }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "/en/trust/$1"
       }
     },
     {

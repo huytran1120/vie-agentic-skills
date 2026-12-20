@@ -7,6 +7,7 @@ import subprocess
 import sys
 
 from .transactions import MANIFEST_NAME, load_manifest, manifest_target
+from . import trust
 
 # Each match records evidence for a skill and, where relevant, a broader starter pack.
 MARKERS = {
@@ -136,7 +137,7 @@ def check_installation(path, mode, source):
     return None
 
 
-def inspect_skills(root, directory, catalog, issues):
+def inspect_skills(root, directory, catalog, issues, reports, scans):
     """Use receipt IDs for namespaced skills. Never trust receipt source paths."""
     try:
         manifest = load_manifest(directory)
@@ -155,6 +156,12 @@ def inspect_skills(root, directory, catalog, issues):
         owners.add(name)
         if code:
             issues.append({"code": code, "path": str(path.relative_to(root)), "skill": sid})
+        if sid in reports:
+            try:
+                fingerprint = None if code else trust.installed_digest(path)
+            except OSError:
+                fingerprint = None
+            scans[str(path.relative_to(root))] = trust.current(reports[sid], fingerprint)
         # Reserve occupied names even on errors. Never advise overwriting local changes.
         installed.add(sid)
 
@@ -169,8 +176,9 @@ def inspect_skills(root, directory, catalog, issues):
     return sorted(installed)
 
 
-def diagnose(root, targets, target, catalog, packs):
+def diagnose(root, targets, target, catalog, packs, reports=None):
     issues = []
+    scans = {}
     evidence = detect(root, issues)
     instructions = []
     for name in INSTRUCTIONS:
@@ -187,7 +195,7 @@ def diagnose(root, targets, target, catalog, packs):
             issues.append({"code": "linked-directory", "path": str(relative)})
             folders[str(relative)] = None
         elif directory.is_dir():
-            folders[str(relative)] = inspect_skills(root, directory, catalog, issues)
+            folders[str(relative)] = inspect_skills(root, directory, catalog, issues, reports or {}, scans)
         elif directory.exists():
             issues.append({"code": "invalid-directory", "path": str(relative)})
             folders[str(relative)] = None
@@ -216,6 +224,7 @@ def diagnose(root, targets, target, catalog, packs):
         "root": str(root), "target": target, "destination": destination,
         "stack": sorted({label for label, _, _ in evidence}),
         "instructions": instructions, "folders": folders,
+        "trust": scans,
         "issues": issues, "skills": skills, "packs": bundles,
     }
 
@@ -247,6 +256,9 @@ def display(report, lang, explain):
     for path, entries in report["folders"].items():
         if entries:
             print(f"  {path} · {len(entries)} " + label("entries", "mục"))
+    for path, scan in report["trust"].items():
+        risk = f' · {label("Risk", "Rủi ro")} {scan["score"]}/100 · {scan["date"]}' if "score" in scan else ""
+        print(f'  VAS Trust · {path} · {label(*trust.LABELS[scan["status"]])}{risk}')
     print(label("Issues", "Vấn đề"), "·", len(report["issues"]))
     for issue in report["issues"]:
         code = issue["code"]

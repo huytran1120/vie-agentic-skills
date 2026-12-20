@@ -1,6 +1,23 @@
 (function () {
   'use strict';
   const main = document.getElementById('guide-main');
+  const search = document.getElementById('trust-search');
+  if (search) {
+    const rows = Array.from(main.querySelectorAll('.trust-entry'));
+    const state = document.getElementById('trust-filter');
+    function filter() {
+      let count = 0;
+      const term = search.value.trim().toLowerCase();
+      for (const row of rows) {
+        row.hidden = !row.id.slice(6).toLowerCase().includes(term) || !!state.value && row.dataset.status!==state.value;
+        if (!row.hidden) count++;
+      }
+      document.getElementById('trust-count').textContent = count + ' / ' + rows.length;
+    }
+    search.addEventListener('input', filter);
+    state.addEventListener('change', filter);
+    window.addEventListener('hashchange', () => { search.value = ''; state.value = ''; filter(); });
+  }
   const toggle = document.getElementById('blog-language');
   const theme = document.getElementById('blog-theme');
   const cleanGuide = main.hasAttribute('data-clean-guide-url');

@@ -23,7 +23,7 @@ class PackTests(unittest.TestCase):
         self.assertEqual(marker["has"], [{"type": "query", "key": "lang", "value": "en"}])
         self.assertTrue(marker["continue"])
         header = next(t for t in marker["transforms"] if t["type"] == "request.headers")
-        for section in ("packs", "remix", "arena"):
+        for section in ("packs", "remix", "arena", "trust"):
             redirect = next(r for r in routes if r["src"] == f"^/{section}(?:/(.*))?$")
             self.assertEqual(redirect["has"], [{"type": "header", "key": header["target"]["key"],
                                                 "value": header["args"]}])

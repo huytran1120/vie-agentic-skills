@@ -32,3 +32,43 @@ test('Memory bundle requires explicit rule selection and hides disabled rules', 
   assert.deepEqual(studio.readMemory(file).map(r=>r.text), ['Keep']);
   assert.throws(() => studio.readMemory('{"rules":[]}'));
 });
+
+const verify = require('../docs/studio/verification.js');
+const rubric = {criteria:['Render','Duration','Projection','Height'].map(x=>[x,x])};
+test('legacy backups work and review follows a saved project, not the current agent', () => {
+  const project = create();
+  assert.equal(studio.importBackup(studio.backup(project),'old',catalog).review,undefined);
+  project.review = verify.empty();
+  project.review[0].state='pass';
+  project.review[1]={state:'fail',note:'12s > 8s'};
+  const restored=studio.importBackup(studio.backup(project),'new',catalog);
+  restored.flow.target='claude';
+  const output=studio.handoff(restored,['Session only'],catalog,rubric);
+  assert.match(output.prompt,/claude/);
+  assert.match(output.prompt,/12s > 8s/);
+  assert.match(output.prompt,/Giữ nguyên các mục đã đạt/);
+  assert.match(output.prompt,/Cần xác minh/);
+  assert.doesNotMatch(studio.backup(restored),/Session only/);
+  assert.deepEqual(project.review,restored.review);
+  assert.deepEqual(project.progress,restored.progress);
+  assert.match(verify.feedback(project.review,rubric.criteria,true),/Fix these issues/);
+});
+test('unknown states, missing criteria and extra data are rejected',()=>{
+  const project=create();
+  for (const change of [r=>r.pop(),r=>r[0].state='ok',r=>r[0].note='x'.repeat(501),r=>r[1].file='raw']) {
+    project.review=verify.empty();
+    change(project.review);
+    assert.throws(()=>studio.importBackup(studio.backup(project),'copy',catalog));
+  }
+  assert.throws(()=>verify.measurements([0,-2,0],false));
+  assert.match(verify.measurements([54,31,0],false),/320 px → 54 px, 390 px → 31 px/);
+});
+test('additional layout measurements survive backup without deciding unrelated criteria',()=>{
+  const project=create();
+  project.overflow=[54,0,0];
+  const restored=studio.importBackup(studio.backup(project),'new',catalog);
+  assert.equal(restored.review,undefined);
+  assert.match(studio.handoff(restored,[],catalog,rubric).prompt,/320 px → 54 px/);
+  project.overflow=['file',0,0];
+  assert.throws(()=>studio.importBackup(studio.backup(project),'copy',catalog));
+});

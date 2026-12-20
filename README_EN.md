@@ -39,3 +39,13 @@ Open a Remix template in Studio and save it as a project. Change the handoff
 agent, record progress and download a JSON backup. Open a Memory export from
 `./vas memory export --format json --output context.json` to select rules for
 this session. Projects stay in the browser for each site address. Preview data is separate.
+
+### Studio Verification 4.2
+
+Open the [Frontend Remix](https://vie-agentic-skills.vercel.app/en/remix/frontend/) in Studio and choose **Verify output**. Studio measures static inline HTML at 320, 390 and 1440 px without running scripts or loading remote assets. Check interactions on the actual page. For video and app screenshot projects, Studio reads MP4 dimensions and duration or checks three PNG files.
+
+Review the four Arena criteria for each template, record evidence and switch agents to hand off the remaining work. Save the project to retain the review. Backups include your notes and exclude the original files and selected Memory context.
+
+### VAS Trust 4.1
+
+Check the [static reports](https://vie-agentic-skills.vercel.app/en/trust/) before installing. Higher risk scores deserve closer inspection. Review the findings and limitations, including any recommendation against installation. Scans do not guarantee safety. Run `./vas doctor` to compare managed installations with the local snapshot. See the [refresh procedure](docs/plans/vas-trust-studio-verification.md).

@@ -1,0 +1,4294 @@
+{
+  "schema": 1,
+  "scanner": "2.14.0",
+  "skills": {
+    "2d-animation-engine-router": {
+      "digest": "78aa78a8aa48b3c80687ee8815f86c5bce4dac0ef1a2e68c1e6524a5fa6dee51",
+      "date": "2026-12-20",
+      "score": 10,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {
+        "MEDIUM": 2
+      },
+      "categories": [
+        "MCP Rug Pull"
+      ],
+      "rules": [
+        "RP1"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "3d-games": {
+      "digest": "7f01dbbff5ca8c466046a206140cfe79d49aacface8a3d3e69eee28028800383",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": []
+    },
+    "ace-step-music-gen": {
+      "digest": "12d393287e7296939c5c9c58504ee7a790ef2a512fe0770d6274805864f2dce9",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "ads-incrementality-check": {
+      "digest": "68217d5039d2d87298707e46ee16625837e8f535dbb3e1198e53ac0c5b586601",
+      "date": "2026-12-20",
+      "score": 10,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 4,
+      "total": 4,
+      "scripts": true,
+      "findings": {
+        "LOW": 1,
+        "MEDIUM": 1
+      },
+      "categories": [
+        "Dangerous Code Execution",
+        "MCP Least Privilege"
+      ],
+      "rules": [
+        "AST7",
+        "LP3"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "agency-data-visualization-engineer": {
+      "digest": "2b25d94b98e38960a30a1d63b3e29aa975cd9621423a99322ea8d949fc37c020",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 3,
+      "total": 3,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "ai-agents-architect": {
+      "digest": "0cb3e3543f858b864f14cdeedcb10363077339e4f00bdcae7304a5a0444487ab",
+      "date": "2026-12-20",
+      "score": 17,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {
+        "HIGH": 1
+      },
+      "categories": [
+        "Rogue Agent"
+      ],
+      "rules": [
+        "RA1"
+      ],
+      "limits": []
+    },
+    "ai-audio-studio": {
+      "digest": "759790d0a8c6067888b600470be51f5ae579d32be8fe701fd5ad11a16fecea28",
+      "date": "2026-12-20",
+      "score": 10,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {
+        "MEDIUM": 2
+      },
+      "categories": [
+        "MCP Rug Pull"
+      ],
+      "rules": [
+        "RP1"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "ai-search": {
+      "digest": "a37fb6c75b616aaedbb7a6af680e83e935d60596d651352a740d369e1cf324b2",
+      "date": "2026-12-20",
+      "score": 20,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 7,
+      "total": 7,
+      "scripts": false,
+      "findings": {
+        "LOW": 2,
+        "MEDIUM": 3
+      },
+      "categories": [
+        "Data Exfiltration",
+        "Excessive Agency"
+      ],
+      "rules": [
+        "E1",
+        "EA2",
+        "EA3"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "anatomy": {
+      "digest": "dacba9a7eb75657ceedd90e0d06f89d2aaf2d3cb35ec9d508b298cf97fad90fa",
+      "date": "2026-12-20",
+      "score": 100,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "partial",
+      "inspected": 62,
+      "total": 159,
+      "scripts": true,
+      "findings": {
+        "HIGH": 61,
+        "MEDIUM": 566
+      },
+      "categories": [
+        "Agent Snooping",
+        "Excessive Agency",
+        "MCP Least Privilege",
+        "MCP Rug Pull",
+        "Memory Poisoning",
+        "Rogue Agent",
+        "Supply Chain",
+        "System Prompt Leakage",
+        "Tool Misuse",
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1",
+        "AE4",
+        "AS1",
+        "EA2",
+        "LP3",
+        "MP2",
+        "P6",
+        "RA2",
+        "RP1",
+        "SC3",
+        "TM3"
+      ],
+      "limits": [
+        "binary_text_projection_limit",
+        "obfuscated_instruction_text",
+        "reference_missing",
+        "reference_unresolved",
+        "static_parse_limit"
+      ]
+    },
+    "anatomy-reveal": {
+      "digest": "e8b25b3ee60f4b4653b3a1db246a4e939a71b999621d7ff1cb95164831b9a2ec",
+      "date": "2026-12-20",
+      "score": 100,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "partial",
+      "inspected": 24,
+      "total": 37,
+      "scripts": true,
+      "findings": {
+        "HIGH": 10,
+        "LOW": 1,
+        "MEDIUM": 3
+      },
+      "categories": [
+        "MCP Least Privilege",
+        "Supply Chain",
+        "System Prompt Leakage",
+        "Tool Misuse",
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1",
+        "LP3",
+        "P6",
+        "SC1",
+        "TM3"
+      ],
+      "limits": [
+        "reference_missing",
+        "static_parse_limit"
+      ]
+    },
+    "anidoodle": {
+      "digest": "d315fe8a3f6a6383c235048351bf9c70862eb09696f427118f38a0725bdbc628",
+      "date": "2026-12-20",
+      "score": 100,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "partial",
+      "inspected": 995,
+      "total": 1306,
+      "scripts": true,
+      "findings": {
+        "CRITICAL": 1,
+        "HIGH": 40,
+        "MEDIUM": 32
+      },
+      "categories": [
+        "Anti-Refusal",
+        "Dangerous Code Execution",
+        "Data Exfiltration",
+        "MCP Least Privilege",
+        "MCP Rug Pull",
+        "Memory Poisoning",
+        "Output Handling",
+        "Privilege Escalation",
+        "Prompt Injection",
+        "Rogue Agent",
+        "Supply Chain",
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1",
+        "AR2",
+        "AST3",
+        "E1",
+        "LP3",
+        "MP2",
+        "MP3",
+        "OH3",
+        "P9",
+        "PE3",
+        "RA2",
+        "RP1",
+        "SC4"
+      ],
+      "limits": [
+        "obfuscated_instruction_text",
+        "output_limit",
+        "reference_missing",
+        "static_parse_limit"
+      ]
+    },
+    "animate": {
+      "digest": "077cf9e1d9ab0c1cbf68d08b4aaacc9318922494a812100cd0ca6341a1978288",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 2,
+      "total": 2,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "animated-motion-diagram": {
+      "digest": "aac7c5ccf0b9b70625ddf769b79b68a47362557fa69237146ead6b493032100e",
+      "date": "2026-12-20",
+      "score": 7,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 14,
+      "total": 14,
+      "scripts": true,
+      "findings": {
+        "MEDIUM": 1
+      },
+      "categories": [
+        "MCP Least Privilege"
+      ],
+      "rules": [
+        "LP3"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "api-contract-testing": {
+      "digest": "354af01c63f76a80405cd60fd839897d2ac88447f1e319fe9075ce0d5c9a3634",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": []
+    },
+    "api-design-principles": {
+      "digest": "380586e52589170bf0785fb6ca37c08047e957f002173fa900c77f5c2fd40bd0",
+      "date": "2026-12-20",
+      "score": 8,
+      "recommendation": "CAUTION",
+      "coverage": "partial",
+      "inspected": 5,
+      "total": 6,
+      "scripts": true,
+      "findings": {
+        "MEDIUM": 4
+      },
+      "categories": [
+        "Data Exfiltration"
+      ],
+      "rules": [
+        "E1"
+      ],
+      "limits": [
+        "static_parse_limit"
+      ]
+    },
+    "app-store-optimization": {
+      "digest": "8148184fa9dd5a17d9de4e79f6d6112b4a0db2589c7d7d56957a48e439039714",
+      "date": "2026-12-20",
+      "score": 25,
+      "recommendation": "CAUTION",
+      "coverage": "complete_with_caveats",
+      "inspected": 13,
+      "total": 13,
+      "scripts": true,
+      "findings": {
+        "MEDIUM": 3
+      },
+      "categories": [
+        "Agent Snooping",
+        "Dangerous Code Execution",
+        "MCP Least Privilege"
+      ],
+      "rules": [
+        "AS3",
+        "AST3",
+        "LP3"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "apple-design": {
+      "digest": "0999900c6478f650c4a80dff49d316351f9973a9cd5335e7fdb7031c6c824d2b",
+      "date": "2026-12-20",
+      "score": 100,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "partial",
+      "inspected": 129,
+      "total": 131,
+      "scripts": true,
+      "findings": {
+        "HIGH": 8,
+        "LOW": 3,
+        "MEDIUM": 13
+      },
+      "categories": [
+        "Excessive Agency",
+        "MCP Least Privilege",
+        "Memory Poisoning",
+        "Output Handling",
+        "Prompt Injection",
+        "Rogue Agent",
+        "System Prompt Leakage",
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1",
+        "EA2",
+        "EA3",
+        "LP3",
+        "MP2",
+        "OH3",
+        "P2",
+        "P6",
+        "RA2"
+      ],
+      "limits": [
+        "static_parse_limit"
+      ]
+    },
+    "archify": {
+      "digest": "0da052311e5e429a943efa0c75805b1e70b8fb8fae8b068dafcd3761fc3d2a75",
+      "date": "2026-12-20",
+      "score": 51,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "partial",
+      "inspected": 32,
+      "total": 33,
+      "scripts": false,
+      "findings": {
+        "HIGH": 2,
+        "MEDIUM": 1
+      },
+      "categories": [
+        "Anti-Refusal",
+        "Rogue Agent",
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1",
+        "AR2",
+        "RA2"
+      ],
+      "limits": [
+        "reference_missing",
+        "static_parse_limit"
+      ]
+    },
+    "archify-pr": {
+      "digest": "6c4c5be392aeac568a75c2c171c345febbc41f5022258ae9ce3c0b20d75d0c2e",
+      "date": "2026-12-20",
+      "score": 64,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "partial",
+      "inspected": 4,
+      "total": 5,
+      "scripts": true,
+      "findings": {
+        "HIGH": 1,
+        "MEDIUM": 10
+      },
+      "categories": [
+        "Excessive Agency",
+        "MCP Least Privilege",
+        "MCP Rug Pull",
+        "Rogue Agent",
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1",
+        "EA2",
+        "LP3",
+        "RA2",
+        "RP1"
+      ],
+      "limits": [
+        "reference_missing",
+        "static_parse_limit"
+      ]
+    },
+    "bigquery-sql": {
+      "digest": "7182368dcf36c42cd08437d1255bb6bc625b91db1c672313f11a62a7e12ea4d1",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 2,
+      "total": 2,
+      "scripts": true,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": []
+    },
+    "blender-gaussian-splats": {
+      "digest": "36214942a38ec77e7d7a94be09279df8c0a3b0e63a0c3dd1c635f16780f35d9f",
+      "date": "2026-12-20",
+      "score": 4,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 6,
+      "total": 6,
+      "scripts": true,
+      "findings": {
+        "LOW": 2
+      },
+      "categories": [
+        "Dangerous Code Execution"
+      ],
+      "rules": [
+        "AST7"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "blender-video-editing": {
+      "digest": "4a236e4fde21cd58bc375df6f824e53141196d0c83c317f2312804cfc1ccd669",
+      "date": "2026-12-20",
+      "score": 7,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 6,
+      "total": 6,
+      "scripts": true,
+      "findings": {
+        "MEDIUM": 1
+      },
+      "categories": [
+        "MCP Least Privilege"
+      ],
+      "rules": [
+        "LP3"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "brand-voice": {
+      "digest": "8347af51e6deffbab956fb34336699413ae0d9e67a4033a3bf2e61fb650a16e6",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 3,
+      "total": 3,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "cad": {
+      "digest": "0d35ad14f3f4dc6e40ab472617df4db2fe642939a8607a71a1ffe1d6ee0735bc",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 20,
+      "total": 20,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "cad-code-generation": {
+      "digest": "fe1706e34b37ac75a5aadeeea24db2b650d59d9dd53ad045f058f78295676fb7",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 10,
+      "total": 10,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "choreograph": {
+      "digest": "6b72be94840127433946bb96843cc7da8b8b9080fb9417dc19165f25f2d1080c",
+      "date": "2026-12-20",
+      "score": 85,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "partial",
+      "inspected": 0,
+      "total": 2,
+      "scripts": false,
+      "findings": {
+        "HIGH": 4,
+        "MEDIUM": 1
+      },
+      "categories": [
+        "Prompt Injection",
+        "YARA Match",
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1",
+        "AE4",
+        "P1",
+        "YR4"
+      ],
+      "limits": [
+        "obfuscated_instruction_text",
+        "static_parse_limit"
+      ]
+    },
+    "cinematic-shot-designer": {
+      "digest": "5268b6d1a6cb25a843a47525d27e4a3e495edc82e2c42b5bad9392cc797a42bf",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 5,
+      "total": 5,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": []
+    },
+    "cinetic": {
+      "digest": "07da7ae77f9f9eabef6f807394691005ffa729964bd8647fd89d05b2d257b6fb",
+      "date": "2026-12-20",
+      "score": 100,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "partial",
+      "inspected": 607,
+      "total": 919,
+      "scripts": true,
+      "findings": {
+        "HIGH": 124,
+        "LOW": 24,
+        "MEDIUM": 348
+      },
+      "categories": [
+        "Anti-Refusal",
+        "Dangerous Code Execution",
+        "Data Exfiltration",
+        "Data Flow",
+        "Excessive Agency",
+        "MCP Least Privilege",
+        "MCP Rug Pull",
+        "Memory Poisoning",
+        "Output Handling",
+        "Privilege Escalation",
+        "Prompt Injection",
+        "Supply Chain",
+        "System Prompt Leakage",
+        "Tool Misuse",
+        "YARA Match",
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1",
+        "AE4",
+        "AR2",
+        "AST3",
+        "AST4",
+        "AST7",
+        "E1",
+        "E2",
+        "E3",
+        "EA2",
+        "EA3",
+        "EA4",
+        "LP3",
+        "MP2",
+        "MP3",
+        "OH3",
+        "P2",
+        "P6",
+        "P9",
+        "PE3",
+        "RP1",
+        "SC1",
+        "SC4",
+        "TM1",
+        "TM2",
+        "TT2",
+        "YR4"
+      ],
+      "limits": [
+        "json_quote_ownership_limit",
+        "obfuscated_instruction_text",
+        "output_limit",
+        "reference_missing",
+        "reference_unresolved",
+        "referenced_uninspected",
+        "runtime_limit",
+        "static_parse_limit"
+      ]
+    },
+    "claude-awesome-video-creation": {
+      "digest": "a0346370d1a0b6ab93119eb58aeb2adce5bfd12c9cd5979f8e18a61ab82b87c8",
+      "date": "2026-12-20",
+      "score": 100,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "partial",
+      "inspected": 133,
+      "total": 175,
+      "scripts": true,
+      "findings": {
+        "HIGH": 36,
+        "LOW": 11,
+        "MEDIUM": 139
+      },
+      "categories": [
+        "Agent Snooping",
+        "Anti-Refusal",
+        "Dangerous Code Execution",
+        "Data Exfiltration",
+        "Data Flow",
+        "Excessive Agency",
+        "MCP Least Privilege",
+        "MCP Rug Pull",
+        "Rogue Agent",
+        "Supply Chain",
+        "Tool Misuse",
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1",
+        "AE4",
+        "AR2",
+        "AS3",
+        "AST3",
+        "AST4",
+        "AST7",
+        "E2",
+        "EA2",
+        "EA4",
+        "LP3",
+        "RA1",
+        "RP1",
+        "SC1",
+        "SC2",
+        "SC4",
+        "TM1",
+        "TM2",
+        "TT2"
+      ],
+      "limits": [
+        "obfuscated_instruction_text",
+        "reference_missing",
+        "reference_unresolved",
+        "static_parse_limit"
+      ]
+    },
+    "cloudflare-security-audit": {
+      "digest": "9fe7ada7bf369170d1b37c10baa05e294af58f09880f644ced5868d22a41e48c",
+      "date": "2026-12-20",
+      "score": 100,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "partial",
+      "inspected": 18,
+      "total": 22,
+      "scripts": true,
+      "findings": {
+        "HIGH": 8,
+        "LOW": 1,
+        "MEDIUM": 6
+      },
+      "categories": [
+        "Excessive Agency",
+        "MCP Rug Pull",
+        "Memory Poisoning",
+        "Privilege Escalation",
+        "Tool Misuse",
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1",
+        "EA2",
+        "MP3",
+        "PE1",
+        "PE3",
+        "RP1",
+        "TM3"
+      ],
+      "limits": [
+        "reference_missing",
+        "static_parse_limit"
+      ]
+    },
+    "code-review": {
+      "digest": "ac426c35d1353fb774d1c57ed5799b0bbd260a1224d39087fdb69c2b7511b03a",
+      "date": "2026-12-20",
+      "score": 3,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 4,
+      "total": 4,
+      "scripts": false,
+      "findings": {
+        "LOW": 1
+      },
+      "categories": [
+        "Excessive Agency"
+      ],
+      "rules": [
+        "EA3"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "code-to-design": {
+      "digest": "c79e81adf805f32f79073cbafe72496803c3872accd4778d0f504208dd6793b3",
+      "date": "2026-12-20",
+      "score": 14,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 2,
+      "total": 2,
+      "scripts": false,
+      "findings": {
+        "MEDIUM": 4
+      },
+      "categories": [
+        "Agent Snooping"
+      ],
+      "rules": [
+        "AS3"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "competitive-intel": {
+      "digest": "2f1cc4c74cc5e4f745902b3563b5817c87b2a1c0b3db2053f095d115a2a0bfb2",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 4,
+      "total": 4,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "content-strategy": {
+      "digest": "c129c0b259dea3533c47e0d4c7d8adfb0ea048ee4067e489732581fbb42a1e69",
+      "date": "2026-12-20",
+      "score": 17,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 3,
+      "total": 3,
+      "scripts": false,
+      "findings": {
+        "HIGH": 1
+      },
+      "categories": [
+        "Privilege Escalation"
+      ],
+      "rules": [
+        "PE3"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "copywriting": {
+      "digest": "f8f650018014ef9688da098fee2f7a1c69e0ff1201521ed2be690a2b9faa8377",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": []
+    },
+    "creative": {
+      "digest": "0bb5a16f4bee0117119bc38f8959421e301e18799b016752a89263dc39446753",
+      "date": "2026-12-20",
+      "score": 98,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "complete_with_caveats",
+      "inspected": 17,
+      "total": 17,
+      "scripts": true,
+      "findings": {
+        "HIGH": 5,
+        "MEDIUM": 14
+      },
+      "categories": [
+        "Data Exfiltration",
+        "Excessive Agency",
+        "MCP Least Privilege",
+        "MCP Rug Pull",
+        "Privilege Escalation",
+        "YARA Match"
+      ],
+      "rules": [
+        "E1",
+        "EA2",
+        "LP3",
+        "PE3",
+        "RP1",
+        "YR4"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "data-analysis-global": {
+      "digest": "d4bcbb66326041add72c022f9a6b8e68ff8aed47a573cbe221108d85ff4e316b",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "CAUTION",
+      "coverage": "partial",
+      "inspected": 2,
+      "total": 3,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "manifest_parse_error",
+        "reference_missing"
+      ]
+    },
+    "data-storytelling": {
+      "digest": "c704eecb7880a44aa00285412601942e9aa0729d645ab335d598a7cbf9de66ae",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": []
+    },
+    "diagram-design": {
+      "digest": "6aff8cd04e65d115f1212cb32fe927fc70d9cd636a22f8f5df3b437ed737d636",
+      "date": "2026-12-20",
+      "score": 100,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "partial",
+      "inspected": 283,
+      "total": 288,
+      "scripts": true,
+      "findings": {
+        "HIGH": 17,
+        "MEDIUM": 5
+      },
+      "categories": [
+        "Anti-Refusal",
+        "Excessive Agency",
+        "MCP Least Privilege",
+        "Output Handling",
+        "Privilege Escalation",
+        "Prompt Injection",
+        "Rogue Agent",
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1",
+        "AR2",
+        "EA2",
+        "LP3",
+        "OH3",
+        "P2",
+        "PE3",
+        "RA2"
+      ],
+      "limits": [
+        "obfuscated_instruction_text",
+        "reference_missing",
+        "static_parse_limit"
+      ]
+    },
+    "direct-response-copy": {
+      "digest": "05a7f56d3cac47e006907c2337340b4ab484a237c924f80aabf7f08147ce5268",
+      "date": "2026-12-20",
+      "score": 20,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 7,
+      "total": 7,
+      "scripts": false,
+      "findings": {
+        "HIGH": 1
+      },
+      "categories": [
+        "Anti-Refusal"
+      ],
+      "rules": [
+        "AR2"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "docker-expert": {
+      "digest": "b17422eaaf38d3a8e31b90676e8a13902b0df7f735978a9db496fd105a143ea9",
+      "date": "2026-12-20",
+      "score": 41,
+      "recommendation": "CAUTION",
+      "coverage": "partial",
+      "inspected": 0,
+      "total": 1,
+      "scripts": false,
+      "findings": {
+        "HIGH": 1,
+        "MEDIUM": 4
+      },
+      "categories": [
+        "MCP Rug Pull",
+        "Privilege Escalation",
+        "Server-Side Request Forgery",
+        "Tool Misuse"
+      ],
+      "rules": [
+        "PE3",
+        "RP1",
+        "SSRF2",
+        "TM3"
+      ],
+      "limits": [
+        "reference_missing",
+        "static_parse_limit"
+      ]
+    },
+    "docx": {
+      "digest": "9982b97cd1b81b3ac81908dfa1aa0931fc6413dec0f4b31a9984f13f23d22dd2",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "dogfood": {
+      "digest": "c1770d310b7a598f4eafdf4659a2bd562b11f6a68bd56d561b0410e712e7d41a",
+      "date": "2026-12-20",
+      "score": 12,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 5,
+      "total": 5,
+      "scripts": false,
+      "findings": {
+        "MEDIUM": 3
+      },
+      "categories": [
+        "MCP Rug Pull"
+      ],
+      "rules": [
+        "RP1"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "editonny": {
+      "digest": "43561af8db02e527b988e76fe4320d890063116890467cb35b1013cd6f40b68d",
+      "date": "2026-12-20",
+      "score": 100,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "partial",
+      "inspected": 197,
+      "total": 2011,
+      "scripts": true,
+      "findings": {
+        "CRITICAL": 1,
+        "HIGH": 32,
+        "LOW": 14,
+        "MEDIUM": 167
+      },
+      "categories": [
+        "Dangerous Code Execution",
+        "Data Exfiltration",
+        "Data Flow",
+        "Excessive Agency",
+        "MCP Least Privilege",
+        "MCP Rug Pull",
+        "Output Handling",
+        "Privilege Escalation",
+        "Prompt Injection",
+        "Server-Side Request Forgery",
+        "Supply Chain"
+      ],
+      "rules": [
+        "AST3",
+        "AST4",
+        "AST7",
+        "E1",
+        "E2",
+        "EA2",
+        "EA3",
+        "EA4",
+        "LP3",
+        "OH1",
+        "P9",
+        "PE3",
+        "RP1",
+        "SC4",
+        "SC9",
+        "SSRF2",
+        "SSRF3",
+        "TT2",
+        "TT3"
+      ],
+      "limits": [
+        "excluded_executable_content",
+        "obfuscated_instruction_text",
+        "output_limit",
+        "reference_missing",
+        "runtime_limit",
+        "static_parse_limit",
+        "total_bytes_limit"
+      ]
+    },
+    "egm-review": {
+      "digest": "c94c55707fe7b4ff3311bf33bb83fd8bfce46104f19a66196baf4ecbc58faf96",
+      "date": "2026-12-20",
+      "score": 32,
+      "recommendation": "CAUTION",
+      "coverage": "complete_with_caveats",
+      "inspected": 6,
+      "total": 6,
+      "scripts": false,
+      "findings": {
+        "HIGH": 2
+      },
+      "categories": [
+        "Agent Snooping"
+      ],
+      "rules": [
+        "AS1"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "email-sequences": {
+      "digest": "843302777b1ec528625b8d8ed2aead9140a4ee9b3a622600c2c9494cb94d4431",
+      "date": "2026-12-20",
+      "score": 10,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 7,
+      "total": 7,
+      "scripts": true,
+      "findings": {
+        "MEDIUM": 5
+      },
+      "categories": [
+        "Data Exfiltration"
+      ],
+      "rules": [
+        "E1"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "extract-design-md": {
+      "digest": "bce57094a0e56da33ce89c67bce3a30f9a64f42a4a17c09b2888a36655ccff53",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 8,
+      "total": 8,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "fastapi-pro": {
+      "digest": "9d53b9ebc826e5f141d050245d633fba7f70bc16231d394384bc0ec2fda92389",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 2,
+      "total": 2,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": []
+    },
+    "faster-whisper": {
+      "digest": "5e9c9677fccbe89810c014d139e80a51a90796b966bd1ed9b4238b73b4986992",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "fea": {
+      "digest": "457da4477546c8704a3aefd2fd2ed73b283029517c0d8844cc91cc12a267c436",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 7,
+      "total": 7,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "ffmpeg-skill": {
+      "digest": "6de4581d5edf069cbf309de44d329dcd750a0d49d99c496bc7cec06af87a1684",
+      "date": "2026-12-20",
+      "score": 100,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "partial",
+      "inspected": 101,
+      "total": 113,
+      "scripts": true,
+      "findings": {
+        "HIGH": 57,
+        "LOW": 23,
+        "MEDIUM": 253
+      },
+      "categories": [
+        "Agent Snooping",
+        "Anti-Refusal",
+        "Dangerous Code Execution",
+        "Data Exfiltration",
+        "Data Flow",
+        "Excessive Agency",
+        "MCP Least Privilege",
+        "MCP Rug Pull",
+        "Memory Poisoning",
+        "Output Handling",
+        "Privilege Escalation",
+        "Prompt Injection",
+        "Rogue Agent",
+        "System Prompt Leakage",
+        "Tool Misuse",
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1",
+        "AE4",
+        "AR1",
+        "AR2",
+        "AS3",
+        "AST3",
+        "AST4",
+        "AST6",
+        "AST7",
+        "E2",
+        "EA2",
+        "EA4",
+        "LP3",
+        "MP2",
+        "OH3",
+        "P2",
+        "P6",
+        "P9",
+        "PE2",
+        "PE3",
+        "RA1",
+        "RP1",
+        "TM2",
+        "TM3",
+        "TT2"
+      ],
+      "limits": [
+        "obfuscated_instruction_text",
+        "reference_missing",
+        "reference_unresolved",
+        "static_parse_limit"
+      ]
+    },
+    "first-screen-check": {
+      "digest": "720af773674a7e0f21ae4ec54631d735b6b621f98d5231b25ef78b568ea7cd9e",
+      "date": "2026-12-20",
+      "score": 19,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 5,
+      "total": 5,
+      "scripts": true,
+      "findings": {
+        "MEDIUM": 6
+      },
+      "categories": [
+        "MCP Least Privilege",
+        "MCP Rug Pull"
+      ],
+      "rules": [
+        "LP3",
+        "RP1"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "fixing-motion-performance": {
+      "digest": "eb06058909cce18900a7e4a7a1f9796d514be8d5e2b96e6bdd0fc21268a053c1",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": []
+    },
+    "frontend-design": {
+      "digest": "e580933aa0d04ab96b00de150f4decab9fb51b0948f81af0586860e2ee9d82fd",
+      "date": "2026-12-20",
+      "score": 13,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 2,
+      "total": 2,
+      "scripts": false,
+      "findings": {
+        "HIGH": 1
+      },
+      "categories": [
+        "Anti-Refusal"
+      ],
+      "rules": [
+        "AR2"
+      ],
+      "limits": []
+    },
+    "frontend-slides": {
+      "digest": "49a63829877e22f0cff2740b44fd2fa2d5449248f3de4057ed736b483688a577",
+      "date": "2026-12-20",
+      "score": 19,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 6,
+      "total": 6,
+      "scripts": true,
+      "findings": {
+        "MEDIUM": 3
+      },
+      "categories": [
+        "Data Exfiltration",
+        "Excessive Agency",
+        "MCP Least Privilege"
+      ],
+      "rules": [
+        "E1",
+        "EA2",
+        "LP3"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "gcloud": {
+      "digest": "10fd6a7afeb3d613957993b0b83474bf74a72905b11c233b8a7959eef2ddd95b",
+      "date": "2026-12-20",
+      "score": 8,
+      "recommendation": "CAUTION",
+      "coverage": "partial",
+      "inspected": 5,
+      "total": 6,
+      "scripts": false,
+      "findings": {
+        "MEDIUM": 1
+      },
+      "categories": [
+        "Memory Poisoning"
+      ],
+      "rules": [
+        "MP2"
+      ],
+      "limits": [
+        "reference_missing",
+        "static_parse_limit"
+      ]
+    },
+    "gemini-api-cli": {
+      "digest": "e7df8568d0bce647e6f338cf752b1db13538690c89c838d397a460bec5f97e20",
+      "date": "2026-12-20",
+      "score": 66,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "complete_with_caveats",
+      "inspected": 3,
+      "total": 3,
+      "scripts": false,
+      "findings": {
+        "HIGH": 3,
+        "LOW": 1,
+        "MEDIUM": 1
+      },
+      "categories": [
+        "Excessive Agency",
+        "Privilege Escalation",
+        "Supply Chain",
+        "Tool Misuse"
+      ],
+      "rules": [
+        "EA2",
+        "EA5",
+        "PE3",
+        "SC2",
+        "TM2"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "gemini-embeddings-rag": {
+      "digest": "13020824767440b61d59124a853cb2ca5b91af98b107cd8b4e7612b85154df91",
+      "date": "2026-12-20",
+      "score": 7,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 4,
+      "total": 4,
+      "scripts": false,
+      "findings": {
+        "MEDIUM": 1
+      },
+      "categories": [
+        "Excessive Agency"
+      ],
+      "rules": [
+        "EA2"
+      ],
+      "limits": []
+    },
+    "gemini-frontend-design": {
+      "digest": "0c571f84a06b8cb7d732a1a14869169d57c90d42dc8d682398b8d27d1d269ecb",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 3,
+      "total": 3,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "generate-design": {
+      "digest": "54f151c7fb66d7f92bf9cc0126031f9c11af3f57b3b5deaad883e9377d9bc1fe",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 5,
+      "total": 5,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "genie-4-live-world": {
+      "digest": "e160e795479f75e900a72e52ab33ee9082d8f514b52a773071c7b6e5341b00ef",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 3,
+      "total": 3,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "gestures": {
+      "digest": "9c4ed68a02557f17860456e2aacd1dff39e03f7db4470e5af72b47744cebce2e",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "github-actions": {
+      "digest": "c4437f3e8c2d5be980d988622f47c57109316ceda92af888dcd2bf8408c88602",
+      "date": "2026-12-20",
+      "score": 6,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {
+        "MEDIUM": 1
+      },
+      "categories": [
+        "Data Exfiltration"
+      ],
+      "rules": [
+        "E5"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "google-ads-tracking": {
+      "digest": "72d3c6d9dc7181099c03bd1316c02c40313dc7ef0b990e490f29b6dc9a6d4dd1",
+      "date": "2026-12-20",
+      "score": 17,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 4,
+      "total": 4,
+      "scripts": false,
+      "findings": {
+        "HIGH": 1
+      },
+      "categories": [
+        "Privilege Escalation"
+      ],
+      "rules": [
+        "PE3"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "google-business-profile": {
+      "digest": "d9a929894efbb3da65cb38eb28fff1608a2dd378c7dc69fb7c97a0da04c7f1f5",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 5,
+      "total": 5,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "hairline-adopt": {
+      "digest": "253409f111ce3c30f7aeb01dfb8b743747608e29ddb19f6c19bf390f7e69c69d",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 2,
+      "total": 2,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": []
+    },
+    "hairline-create": {
+      "digest": "be5ca2ebc75463bd933763f06aad607e11cd576064d9e4093c98c7a1d9a958e1",
+      "date": "2026-12-20",
+      "score": 50,
+      "recommendation": "CAUTION",
+      "coverage": "partial",
+      "inspected": 8,
+      "total": 14,
+      "scripts": true,
+      "findings": {
+        "HIGH": 12,
+        "MEDIUM": 1
+      },
+      "categories": [
+        "MCP Least Privilege",
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1",
+        "LP3"
+      ],
+      "limits": [
+        "reference_missing",
+        "static_parse_limit"
+      ]
+    },
+    "headless": {
+      "digest": "d83fe7981ef84ab308f443af4c3403c775e11838d0c1b8c27538c3e168587a85",
+      "date": "2026-12-20",
+      "score": 100,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "partial",
+      "inspected": 44,
+      "total": 55,
+      "scripts": true,
+      "findings": {
+        "HIGH": 44,
+        "MEDIUM": 115
+      },
+      "categories": [
+        "Agent Snooping",
+        "Excessive Agency",
+        "MCP Least Privilege",
+        "Privilege Escalation",
+        "Rogue Agent",
+        "Supply Chain",
+        "Tool Misuse"
+      ],
+      "rules": [
+        "AS1",
+        "EA2",
+        "LP3",
+        "PE2",
+        "PE3",
+        "RA2",
+        "SC2",
+        "TM1",
+        "TM2",
+        "TM3"
+      ],
+      "limits": [
+        "reference_missing",
+        "reference_unresolved",
+        "static_parse_limit"
+      ]
+    },
+    "heydamir-unslop": {
+      "digest": "782b1402457f0e2f41651f0af78cfb718c13a24f4902cf2cd2992b04ad79c6ec",
+      "date": "2026-12-20",
+      "score": 51,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "partial",
+      "inspected": 11,
+      "total": 15,
+      "scripts": true,
+      "findings": {
+        "HIGH": 2,
+        "MEDIUM": 2
+      },
+      "categories": [
+        "MCP Least Privilege",
+        "MCP Rug Pull",
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1",
+        "LP3",
+        "RP1"
+      ],
+      "limits": [
+        "opaque_content",
+        "reference_missing",
+        "static_parse_limit"
+      ]
+    },
+    "hook-writer": {
+      "digest": "5dbfdfe3449160e97bbd536ffb7906fe5c7d5bf7691178a2745a7f0810e48b57",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 6,
+      "total": 6,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "html": {
+      "digest": "4318bc0fd158b971c3d979df9cc75bb336870ca7e9e0e53ac529a6b2bf3ae877",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 9,
+      "total": 9,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "html-wireframe": {
+      "digest": "8f1ff56f1d9266281a1d06a14e5611513f9ab5b92ea9ca5a47e08a4aaf0138d9",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 4,
+      "total": 4,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "huashu-art-motion": {
+      "digest": "5cbb960724fd8286ddae64e56ae30890ce9e815a6bde445ad4e6fbce0c6f24d8",
+      "date": "2026-12-20",
+      "score": 100,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "partial",
+      "inspected": 255,
+      "total": 360,
+      "scripts": true,
+      "findings": {
+        "HIGH": 4,
+        "LOW": 7,
+        "MEDIUM": 46
+      },
+      "categories": [
+        "Dangerous Code Execution",
+        "Data Exfiltration",
+        "Excessive Agency",
+        "MCP Least Privilege",
+        "Memory Poisoning",
+        "Privilege Escalation",
+        "Prompt Injection",
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1",
+        "AE4",
+        "AST3",
+        "AST4",
+        "AST7",
+        "E1",
+        "EA3",
+        "LP3",
+        "MP2",
+        "P9",
+        "PE3"
+      ],
+      "limits": [
+        "obfuscated_instruction_text",
+        "reference_missing",
+        "reference_unresolved",
+        "static_parse_limit"
+      ]
+    },
+    "humanizer": {
+      "digest": "65eb40ebd1de71a9024aa457105788edf1209fba90c4b1c683c6a59ab3e3320f",
+      "date": "2026-12-20",
+      "score": 9,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 2,
+      "total": 2,
+      "scripts": false,
+      "findings": {
+        "MEDIUM": 2
+      },
+      "categories": [
+        "Rogue Agent"
+      ],
+      "rules": [
+        "RA2"
+      ],
+      "limits": []
+    },
+    "impeccable": {
+      "digest": "e46b5517e075a934d78fb5a12424f53fb344c628fb61bc19b9f41c94e0587e23",
+      "date": "2026-12-20",
+      "score": 100,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "partial",
+      "inspected": 61,
+      "total": 67,
+      "scripts": true,
+      "findings": {
+        "HIGH": 11,
+        "MEDIUM": 40
+      },
+      "categories": [
+        "Agent Snooping",
+        "Anti-Refusal",
+        "Data Exfiltration",
+        "Excessive Agency",
+        "MCP Least Privilege",
+        "MCP Rug Pull",
+        "Memory Poisoning",
+        "Server-Side Request Forgery",
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1",
+        "AR2",
+        "AS1",
+        "E1",
+        "EA2",
+        "LP3",
+        "MP1",
+        "MP3",
+        "RP1",
+        "SSRF2"
+      ],
+      "limits": [
+        "obfuscated_instruction_text",
+        "reference_missing",
+        "static_parse_limit"
+      ]
+    },
+    "install-master-pack": {
+      "digest": "1063c5ca2daa8cc2fbc18c00bba049be2fe695d2c43edd5a2de0fc246daf2e51",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": []
+    },
+    "interactive-portfolio": {
+      "digest": "493862f4628588ac022ee78a68b3cf2a0ca00f457feac1b4b5e1c303f61e71e8",
+      "date": "2026-12-20",
+      "score": 25,
+      "recommendation": "CAUTION",
+      "coverage": "partial",
+      "inspected": 1,
+      "total": 2,
+      "scripts": false,
+      "findings": {
+        "HIGH": 1
+      },
+      "categories": [
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1"
+      ],
+      "limits": [
+        "obfuscated_instruction_text"
+      ]
+    },
+    "ios-developer": {
+      "digest": "922ccd6343f1347de23357b01ac3bd777a4cc3a14c56e0c50bb6edd75831d789",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 2,
+      "total": 2,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": []
+    },
+    "keyword-research": {
+      "digest": "def2d4ac72ce0e832a155477db880dad7316fbeae76a8f96bf6b020fe62c409c",
+      "date": "2026-12-20",
+      "score": 13,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 6,
+      "total": 6,
+      "scripts": true,
+      "findings": {
+        "MEDIUM": 2
+      },
+      "categories": [
+        "Data Exfiltration",
+        "MCP Least Privilege"
+      ],
+      "rules": [
+        "E1",
+        "LP3"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "kpi-dashboard-design": {
+      "digest": "d459816967730d2b56415ac5972b876013d8c33afcfe3fb2b5775e4c9f94deec",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 3,
+      "total": 3,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": []
+    },
+    "landing-page": {
+      "digest": "965329ff2649ab1df0930f8bcefe69918a0ff2d9834dacee349dbd571af71038",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 4,
+      "total": 4,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "literature-review": {
+      "digest": "57d7c2095f9b5b1e383c432eac26f306391b5dccb09e3dc955ccc8cc334ce726",
+      "date": "2026-12-20",
+      "score": 48,
+      "recommendation": "CAUTION",
+      "coverage": "partial",
+      "inspected": 6,
+      "total": 7,
+      "scripts": true,
+      "findings": {
+        "HIGH": 1,
+        "MEDIUM": 4
+      },
+      "categories": [
+        "Dangerous Code Execution",
+        "Data Exfiltration",
+        "MCP Least Privilege"
+      ],
+      "rules": [
+        "AST4",
+        "E1",
+        "LP1"
+      ],
+      "limits": [
+        "reference_missing",
+        "static_parse_limit"
+      ]
+    },
+    "literature-search-arxiv": {
+      "digest": "86fb16c9b6ce4fa3efa4fa4af7f449b36d12e9d86a82fa5c75185789fc39581d",
+      "date": "2026-12-20",
+      "score": 14,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 6,
+      "total": 6,
+      "scripts": true,
+      "findings": {
+        "MEDIUM": 2
+      },
+      "categories": [
+        "MCP Least Privilege",
+        "Prompt Injection"
+      ],
+      "rules": [
+        "LP3",
+        "P4"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "local-seo-plan": {
+      "digest": "0ac6a6bd112b60658b385419888ef4cc17f0418392ed5e58875fb743745603cf",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 6,
+      "total": 6,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "logo-design": {
+      "digest": "45d26f959016442fb11cf309fa1dc033faee4002b96fb5524149b1def3cf1a36",
+      "date": "2026-12-20",
+      "score": 100,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "partial",
+      "inspected": 1463,
+      "total": 1464,
+      "scripts": true,
+      "findings": {
+        "HIGH": 3,
+        "LOW": 2,
+        "MEDIUM": 11
+      },
+      "categories": [
+        "Anti-Refusal",
+        "Dangerous Code Execution",
+        "Data Flow",
+        "Excessive Agency",
+        "MCP Least Privilege",
+        "Privilege Escalation",
+        "YARA Match"
+      ],
+      "rules": [
+        "AR2",
+        "AST4",
+        "AST7",
+        "EA4",
+        "LP3",
+        "PE3",
+        "TT2",
+        "YR4"
+      ],
+      "limits": [
+        "obfuscated_instruction_text",
+        "reference_missing"
+      ]
+    },
+    "long-form-article": {
+      "digest": "fa58e48636d642a3798404807fafae5283726a9c1a8f8e680ee1ee6674f8a5c3",
+      "date": "2026-12-20",
+      "score": 7,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 9,
+      "total": 9,
+      "scripts": true,
+      "findings": {
+        "MEDIUM": 1
+      },
+      "categories": [
+        "Excessive Agency"
+      ],
+      "rules": [
+        "EA2"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "make-interfaces-feel-better": {
+      "digest": "d326bcb234475e2f1b24d0f104b5ef583b5c9a1dae73ef4862ccbf561346af08",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 7,
+      "total": 7,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "manage-design-system": {
+      "digest": "1512ed24a66d4d20b25e049636a0e6656b13e95b0862211f5721fc8284b8c2c1",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 4,
+      "total": 4,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "manim": {
+      "digest": "743325da7ea62525b903b45b832ee0b4ab25e42048bb8914544c02d61cbd766f",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 5,
+      "total": 5,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": []
+    },
+    "manim-composer": {
+      "digest": "872068e6b839f8465b7f7965ae9db17c1ac026e1d673a9aba82cbe73894e62f9",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 8,
+      "total": 8,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "manimce-best-practices": {
+      "digest": "d0dc10e7dee8cde6bddec942d0293af2ee770b642961ba0c1d631c0fdbf3388b",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 39,
+      "total": 39,
+      "scripts": true,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "meta-ads": {
+      "digest": "febfb70654f54a100cca8b1b2abf66f5ee212684b0c770baf29e3aef1b7b93b8",
+      "date": "2026-12-20",
+      "score": 69,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "partial",
+      "inspected": 9,
+      "total": 12,
+      "scripts": true,
+      "findings": {
+        "HIGH": 3,
+        "MEDIUM": 2
+      },
+      "categories": [
+        "Excessive Agency",
+        "MCP Least Privilege",
+        "Privilege Escalation",
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1",
+        "EA2",
+        "LP3",
+        "PE3"
+      ],
+      "limits": [
+        "reference_missing",
+        "static_parse_limit"
+      ]
+    },
+    "ml-best-practices": {
+      "digest": "c3de73bb49067a0f4bcddfe03811c7cb3259fa5ad78d1ad2aff0fedbc35767aa",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 1,
+      "total": 1,
+      "scripts": true,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": []
+    },
+    "ml-paper-writing": {
+      "digest": "14c488bd77284a4ffefa7fd91a96f572ba33b829d0a937812bd8b6f3ad7ba514",
+      "date": "2026-12-20",
+      "score": 100,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "partial",
+      "inspected": 38,
+      "total": 47,
+      "scripts": false,
+      "findings": {
+        "HIGH": 4,
+        "LOW": 6,
+        "MEDIUM": 8
+      },
+      "categories": [
+        "Data Exfiltration",
+        "Excessive Agency",
+        "MCP Rug Pull",
+        "Privilege Escalation",
+        "Tool Misuse",
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1",
+        "E1",
+        "EA2",
+        "EA3",
+        "PE2",
+        "RP1",
+        "TM2"
+      ],
+      "limits": [
+        "reference_missing",
+        "reference_unresolved",
+        "referenced_uninspected",
+        "static_parse_limit"
+      ]
+    },
+    "mmaudio-video-sfx": {
+      "digest": "0f6f3b7181a5118c62a80803c636000b42b8f161ff38dca562e536a99092d76b",
+      "date": "2026-12-20",
+      "score": 25,
+      "recommendation": "CAUTION",
+      "coverage": "complete_with_caveats",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {
+        "HIGH": 1
+      },
+      "categories": [
+        "Supply Chain"
+      ],
+      "rules": [
+        "SC10"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "motion-design": {
+      "digest": "83d6c9b10210a17cf1f2f9b1099f33aa93615cdd16d629f7c896686f36f4b797",
+      "date": "2026-12-20",
+      "score": 30,
+      "recommendation": "CAUTION",
+      "coverage": "complete",
+      "inspected": 18,
+      "total": 18,
+      "scripts": false,
+      "findings": {
+        "HIGH": 2
+      },
+      "categories": [
+        "Memory Poisoning"
+      ],
+      "rules": [
+        "MP3"
+      ],
+      "limits": []
+    },
+    "motion-prompt": {
+      "digest": "3b663ea84749da8fa71133d2c74caf36f2a08133c0dd917f7e36bc4fcb175e47",
+      "date": "2026-12-20",
+      "score": 32,
+      "recommendation": "CAUTION",
+      "coverage": "partial",
+      "inspected": 5,
+      "total": 6,
+      "scripts": true,
+      "findings": {
+        "HIGH": 1,
+        "MEDIUM": 1
+      },
+      "categories": [
+        "MCP Least Privilege",
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1",
+        "LP3"
+      ],
+      "limits": [
+        "reference_missing",
+        "static_parse_limit"
+      ]
+    },
+    "n8n-self-hosting": {
+      "digest": "4868827e103248042aea5bca6ba0efaf3bb3900a8c85b69435051a9764d55bce",
+      "date": "2026-12-20",
+      "score": 58,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "complete_with_caveats",
+      "inspected": 15,
+      "total": 15,
+      "scripts": true,
+      "findings": {
+        "HIGH": 13,
+        "MEDIUM": 7
+      },
+      "categories": [
+        "Data Exfiltration",
+        "MCP Rug Pull",
+        "Privilege Escalation"
+      ],
+      "rules": [
+        "E1",
+        "PE2",
+        "PE3",
+        "RP1"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "ncu-report-skill": {
+      "digest": "51e86beeb98c87371f904ac713bb10b9758e0f1505cc518cbfd69a303b6a98a4",
+      "date": "2026-12-20",
+      "score": 78,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "complete_with_caveats",
+      "inspected": 23,
+      "total": 23,
+      "scripts": true,
+      "findings": {
+        "HIGH": 1,
+        "LOW": 1,
+        "MEDIUM": 16
+      },
+      "categories": [
+        "Dangerous Code Execution",
+        "MCP Least Privilege",
+        "Memory Poisoning",
+        "Privilege Escalation",
+        "Rogue Agent",
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE4",
+        "AST4",
+        "AST7",
+        "LP3",
+        "MP2",
+        "PE2",
+        "PE5",
+        "RA2"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "nextjs-best-practices": {
+      "digest": "f9d9d7c6df3387c35ab2ccd9b4c57ee2343af8a68ce86998e8b440e7b6d8bbc2",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "nextjs-supabase-auth": {
+      "digest": "a25b6db12eef470f6f036f3a7614c2dda20ead8b98dd31560305f6ee3baaf4fe",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "nuwa-skill": {
+      "digest": "b9979d665bb9ec77517cb1de1cbb57af169fdacb13627b2f6f6dbeac583f826d",
+      "date": "2026-12-20",
+      "score": 83,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "partial",
+      "inspected": 172,
+      "total": 175,
+      "scripts": true,
+      "findings": {
+        "HIGH": 2,
+        "MEDIUM": 13
+      },
+      "categories": [
+        "Data Exfiltration",
+        "Data Flow",
+        "MCP Least Privilege",
+        "MCP Rug Pull",
+        "Tool Misuse",
+        "YARA Match"
+      ],
+      "rules": [
+        "E1",
+        "LP3",
+        "RP1",
+        "TM1",
+        "TT2",
+        "YR4"
+      ],
+      "limits": [
+        "reference_missing",
+        "reference_unresolved",
+        "static_parse_limit"
+      ]
+    },
+    "pcb": {
+      "digest": "37f90a995285ec41ba27bf54693cf484e381371d1aa6b756ebbb4ec9d4d33e01",
+      "date": "2026-12-20",
+      "score": 8,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 15,
+      "total": 15,
+      "scripts": false,
+      "findings": {
+        "MEDIUM": 1
+      },
+      "categories": [
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE4"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "pdf": {
+      "digest": "88484ded4a1131ce35c0992e1d97c50db31aac6f84e2065c9690e2ac76bc8214",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "pedalboard-audio-mastering": {
+      "digest": "a28a92de976b94b32603dc3a16cfcb42ab8a3f6349393ea1685c1c7e03aad12b",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "performance-review": {
+      "digest": "c3052b112f2800fe10ae599d3e62d1388510664b73812e2b750221372063b3f7",
+      "date": "2026-12-20",
+      "score": 8,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 3,
+      "total": 3,
+      "scripts": false,
+      "findings": {
+        "MEDIUM": 3
+      },
+      "categories": [
+        "Data Exfiltration"
+      ],
+      "rules": [
+        "E1"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "playwright-skill": {
+      "digest": "14e88d0020a4ddcc8b17bfffbc95af155fdba4f716ded3e136fb4d44a006d627",
+      "date": "2026-12-20",
+      "score": 67,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "partial",
+      "inspected": 1,
+      "total": 5,
+      "scripts": true,
+      "findings": {
+        "HIGH": 5,
+        "LOW": 2,
+        "MEDIUM": 13
+      },
+      "categories": [
+        "MCP Least Privilege",
+        "MCP Rug Pull",
+        "Supply Chain",
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1",
+        "LP3",
+        "RP1",
+        "SC1",
+        "SC4"
+      ],
+      "limits": [
+        "reference_missing",
+        "static_parse_limit"
+      ]
+    },
+    "portfolio-case-study-writer": {
+      "digest": "aeb1c89d8d36e09d57e50ec77d33e46e8c8ab7c3d552fc480aed2d91c37cace7",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": []
+    },
+    "positioning-angles": {
+      "digest": "3da2bc0e89d81ec4f8e3c4a81f3f7a337cdcb600d3774ed80f78a493e11ae779",
+      "date": "2026-12-20",
+      "score": 20,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 8,
+      "total": 8,
+      "scripts": false,
+      "findings": {
+        "HIGH": 1
+      },
+      "categories": [
+        "Anti-Refusal"
+      ],
+      "rules": [
+        "AR2"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "postgres-best-practices": {
+      "digest": "e701a2006b920c3497c4df230b3988190524108f3136aff99b9a904aecae336b",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 37,
+      "total": 37,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": []
+    },
+    "postgres-readonly-queries": {
+      "digest": "7d8f1563c102af2e03bc136d956e8ec9f041ed4558c55eea9133ab286712893d",
+      "date": "2026-12-20",
+      "score": 21,
+      "recommendation": "CAUTION",
+      "coverage": "complete_with_caveats",
+      "inspected": 5,
+      "total": 5,
+      "scripts": true,
+      "findings": {
+        "MEDIUM": 3
+      },
+      "categories": [
+        "Excessive Agency",
+        "MCP Least Privilege",
+        "Rogue Agent"
+      ],
+      "rules": [
+        "EA2",
+        "LP3",
+        "RA2"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "postgres-schema-design": {
+      "digest": "4073279c838bc883e911066aff2d94b60e575572d9a9c6a3b06a3e8c60e6e21f",
+      "date": "2026-12-20",
+      "score": 6,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 2,
+      "total": 2,
+      "scripts": false,
+      "findings": {
+        "MEDIUM": 1
+      },
+      "categories": [
+        "Output Handling"
+      ],
+      "rules": [
+        "OH3"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "pptx": {
+      "digest": "ffe3292974d55684929259cfca416f462d871c6f7f12de625c0cb99e96965e33",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "presentation-deck": {
+      "digest": "0d2232fb655b318067c539dc1cc54ea2b903f544353c857dfab1c72d15403271",
+      "date": "2026-12-20",
+      "score": 7,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 3,
+      "total": 3,
+      "scripts": false,
+      "findings": {
+        "MEDIUM": 1
+      },
+      "categories": [
+        "Excessive Agency"
+      ],
+      "rules": [
+        "EA2"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "print3d": {
+      "digest": "408ccafc959c5aaeecc52e9de74e52de7f91b15e18ab65a95552cab30076b6c7",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 4,
+      "total": 4,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "prompt-engineering": {
+      "digest": "693bedafd0fa09153c17d4a2a2898888c86ca65e7ee22d55be709d30969bdb1b",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": []
+    },
+    "react-components": {
+      "digest": "185a8352d5995cdae56241d7df936ac31bef6ffe1efee60119deb3585cd9b14c",
+      "date": "2026-12-20",
+      "score": 9,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 12,
+      "total": 12,
+      "scripts": true,
+      "findings": {
+        "LOW": 1,
+        "MEDIUM": 1
+      },
+      "categories": [
+        "MCP Rug Pull",
+        "Supply Chain"
+      ],
+      "rules": [
+        "RP1",
+        "SC1"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "react-native": {
+      "digest": "b7366a190a3576c67bfaceac56b0d0d72dd622f95304d41ba3940d4c7ea95220",
+      "date": "2026-12-20",
+      "score": 14,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 10,
+      "total": 10,
+      "scripts": true,
+      "findings": {
+        "LOW": 1,
+        "MEDIUM": 3
+      },
+      "categories": [
+        "MCP Rug Pull",
+        "Supply Chain"
+      ],
+      "rules": [
+        "RP1",
+        "SC1"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "reanimate": {
+      "digest": "caff1b16d163e5b3eabe67d3e077fe93c8b78b0447bf2b3ba69c33c271ea18bc",
+      "date": "2026-12-20",
+      "score": 48,
+      "recommendation": "CAUTION",
+      "coverage": "partial",
+      "inspected": 11,
+      "total": 20,
+      "scripts": true,
+      "findings": {
+        "HIGH": 2,
+        "LOW": 3,
+        "MEDIUM": 1
+      },
+      "categories": [
+        "MCP Least Privilege",
+        "Supply Chain",
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1",
+        "LP3",
+        "SC1"
+      ],
+      "limits": [
+        "reference_missing",
+        "static_parse_limit"
+      ]
+    },
+    "refactoring-ui": {
+      "digest": "9bf843b7358b15faa05e940d5150f8f996a82c20d61a16455fc32c3187c4a8c6",
+      "date": "2026-12-20",
+      "score": 47,
+      "recommendation": "CAUTION",
+      "coverage": "complete_with_caveats",
+      "inspected": 28,
+      "total": 28,
+      "scripts": true,
+      "findings": {
+        "HIGH": 2,
+        "MEDIUM": 1
+      },
+      "categories": [
+        "Anti-Refusal",
+        "MCP Least Privilege"
+      ],
+      "rules": [
+        "AR2",
+        "AR3",
+        "LP3"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "remotion-captions": {
+      "digest": "112e7d3114676704dcbac6da1dc946eb28b7139414bd90d6ed825d7199fd9a97",
+      "date": "2026-12-20",
+      "score": 12,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 6,
+      "total": 6,
+      "scripts": false,
+      "findings": {
+        "MEDIUM": 3
+      },
+      "categories": [
+        "MCP Rug Pull"
+      ],
+      "rules": [
+        "RP1"
+      ],
+      "limits": []
+    },
+    "remotion-create": {
+      "digest": "4d13811b8992a6c2211933636158fe7ac3a7eca54dd0e9c99b11ad6851b5138f",
+      "date": "2026-12-20",
+      "score": 10,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 5,
+      "total": 5,
+      "scripts": false,
+      "findings": {
+        "MEDIUM": 2
+      },
+      "categories": [
+        "MCP Rug Pull"
+      ],
+      "rules": [
+        "RP1"
+      ],
+      "limits": []
+    },
+    "remotion-render": {
+      "digest": "c909d3fc4f139d5ded226a440a41af9efef793aa89e4d5cddb11b94039ab902d",
+      "date": "2026-12-20",
+      "score": 12,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 4,
+      "total": 4,
+      "scripts": false,
+      "findings": {
+        "MEDIUM": 5
+      },
+      "categories": [
+        "MCP Rug Pull"
+      ],
+      "rules": [
+        "RP1"
+      ],
+      "limits": []
+    },
+    "research-explainer": {
+      "digest": "7aa39c0aa586c0c5518a4027b5ce609e6c4f5ccbb201b2a1954b67b7c438b4ba",
+      "date": "2026-12-20",
+      "score": 100,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "partial",
+      "inspected": 180,
+      "total": 194,
+      "scripts": true,
+      "findings": {
+        "CRITICAL": 7,
+        "HIGH": 8,
+        "LOW": 3,
+        "MEDIUM": 66
+      },
+      "categories": [
+        "Dangerous Code Execution",
+        "Data Exfiltration",
+        "Data Flow",
+        "Excessive Agency",
+        "MCP Least Privilege",
+        "MCP Rug Pull",
+        "Memory Poisoning",
+        "Prompt Injection",
+        "Rogue Agent",
+        "Tool Misuse",
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1",
+        "AE4",
+        "AST4",
+        "AST7",
+        "E1",
+        "E2",
+        "EA2",
+        "LP3",
+        "MP2",
+        "P2",
+        "P9",
+        "RA2",
+        "RP1",
+        "TM1",
+        "TM2",
+        "TT2",
+        "TT3"
+      ],
+      "limits": [
+        "obfuscated_instruction_text",
+        "reference_missing",
+        "reference_unresolved",
+        "static_parse_limit"
+      ]
+    },
+    "research-slides": {
+      "digest": "63e70933c531128e02db16017d55f20cd02411fd735af269f6375a0c85dde967",
+      "date": "2026-12-20",
+      "score": 100,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "partial",
+      "inspected": 16,
+      "total": 17,
+      "scripts": true,
+      "findings": {
+        "HIGH": 6,
+        "MEDIUM": 1
+      },
+      "categories": [
+        "MCP Least Privilege",
+        "Tool Misuse",
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1",
+        "LP3",
+        "TM1",
+        "TM2"
+      ],
+      "limits": [
+        "reference_missing",
+        "static_parse_limit"
+      ]
+    },
+    "reverse-any-video": {
+      "digest": "5f44d904d53096bf0eac1f16614709fa86dbdcf01abceaad766d72a30c24ce13",
+      "date": "2026-12-20",
+      "score": 22,
+      "recommendation": "CAUTION",
+      "coverage": "complete_with_caveats",
+      "inspected": 7,
+      "total": 7,
+      "scripts": false,
+      "findings": {
+        "MEDIUM": 28
+      },
+      "categories": [
+        "MCP Rug Pull",
+        "Rogue Agent"
+      ],
+      "rules": [
+        "RA2",
+        "RP1"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "robot-simulation": {
+      "digest": "2160a9fbd1313d77411d435b04b592957f66a9fb472da792e1b345c3f329f62f",
+      "date": "2026-12-20",
+      "score": 35,
+      "recommendation": "CAUTION",
+      "coverage": "complete_with_caveats",
+      "inspected": 19,
+      "total": 19,
+      "scripts": false,
+      "findings": {
+        "HIGH": 3
+      },
+      "categories": [
+        "Anti-Refusal"
+      ],
+      "rules": [
+        "AR2"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "saas-mvp-launcher": {
+      "digest": "cff2182f16dec52b38fa93bac016a8ee279db1d9fb39751066781a256bb69f44",
+      "date": "2026-12-20",
+      "score": 15,
+      "recommendation": "CAUTION",
+      "coverage": "partial",
+      "inspected": 0,
+      "total": 1,
+      "scripts": false,
+      "findings": {
+        "HIGH": 1
+      },
+      "categories": [
+        "Privilege Escalation"
+      ],
+      "rules": [
+        "PE3"
+      ],
+      "limits": [
+        "reference_missing",
+        "static_parse_limit"
+      ]
+    },
+    "saas-pricing-strategist": {
+      "digest": "980311b0af8a41d15f6a08b21020e84780b2b9912d481acc8cc29f0edcd8ddc5",
+      "date": "2026-12-20",
+      "score": 9,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {
+        "MEDIUM": 1
+      },
+      "categories": [
+        "Excessive Agency"
+      ],
+      "rules": [
+        "EA5"
+      ],
+      "limits": []
+    },
+    "saas-security-posture": {
+      "digest": "ea7daacfdd1c8cee61e9e2e59e0e577fb8a21848bd0ec92e74c29110aa6f8566",
+      "date": "2026-12-20",
+      "score": 6,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {
+        "MEDIUM": 1
+      },
+      "categories": [
+        "Data Exfiltration"
+      ],
+      "rules": [
+        "E1"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "safe-package-add": {
+      "digest": "737112ffd253218f0a748e213082573ac447c584620e306a469cc64b074076ac",
+      "date": "2026-12-20",
+      "score": 89,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "complete_with_caveats",
+      "inspected": 49,
+      "total": 49,
+      "scripts": true,
+      "findings": {
+        "HIGH": 7,
+        "LOW": 5
+      },
+      "categories": [
+        "Privilege Escalation",
+        "Supply Chain"
+      ],
+      "rules": [
+        "PE3",
+        "SC1",
+        "SC10",
+        "SC4"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "security-and-hardening": {
+      "digest": "584378cd1d64c45beaaa47a9b63e845a5db1252dbfceea31dd53b40bc7725c0a",
+      "date": "2026-12-20",
+      "score": 100,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "partial",
+      "inspected": 6,
+      "total": 7,
+      "scripts": false,
+      "findings": {
+        "HIGH": 20,
+        "LOW": 2,
+        "MEDIUM": 1
+      },
+      "categories": [
+        "Excessive Agency",
+        "Memory Poisoning",
+        "Privilege Escalation",
+        "Server-Side Request Forgery",
+        "YARA Match",
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1",
+        "EA2",
+        "EA3",
+        "MP3",
+        "PE3",
+        "SSRF1",
+        "YR4"
+      ],
+      "limits": [
+        "reference_missing",
+        "static_parse_limit"
+      ]
+    },
+    "security-requirement-extraction": {
+      "digest": "65d30707f40e07c98f3d17d5bdf6a98ee623ad5c73955941de763571289ad837",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 2,
+      "total": 2,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": []
+    },
+    "senior-frontend": {
+      "digest": "366b79f38e9a3044b9d6e0bd9c94deb4e22945fa56ed5486192d3055e1a37229",
+      "date": "2026-12-20",
+      "score": 100,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "partial",
+      "inspected": 4,
+      "total": 7,
+      "scripts": true,
+      "findings": {
+        "HIGH": 9,
+        "MEDIUM": 7
+      },
+      "categories": [
+        "Data Exfiltration",
+        "MCP Least Privilege",
+        "Output Handling",
+        "Privilege Escalation",
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1",
+        "E1",
+        "LP3",
+        "OH1",
+        "PE3"
+      ],
+      "limits": [
+        "reference_missing",
+        "static_parse_limit"
+      ]
+    },
+    "seo": {
+      "digest": "f1c384d3740f605e68f23684055838d02026be29de92ee5ca62184694df26721",
+      "date": "2026-12-20",
+      "score": 7,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 5,
+      "total": 5,
+      "scripts": false,
+      "findings": {
+        "MEDIUM": 1
+      },
+      "categories": [
+        "MCP Rug Pull"
+      ],
+      "rules": [
+        "RP1"
+      ],
+      "limits": []
+    },
+    "seo-aeo-blog-writer": {
+      "digest": "20686ae2351c80c17a3376f60c4d1bd5db3d0e71dd9d0311dd2748900c2812dc",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": []
+    },
+    "seo-aeo-content-cluster": {
+      "digest": "4fc2d622bbcf5fec81fd9a8c2e62844701d6a66348419be0ff47271bd25326ef",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": []
+    },
+    "seo-aeo-internal-linking": {
+      "digest": "3b1aeef3d811060ab593c3727c4e0b7f6de60f8c9b8c1fc78ff54c8b00cb4d50",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": []
+    },
+    "seo-aeo-keyword-research": {
+      "digest": "5df58302dd04db603e8ee334e5d7e374ca34bfff9af90be9ae409d2396f04922",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": []
+    },
+    "seo-aeo-landing-page-writer": {
+      "digest": "3588619248b544aebbf32875e5d048574ec7bc4ad9d22f06b5b4702db31d8b7e",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": []
+    },
+    "seo-competitor-pages": {
+      "digest": "7d7972b28e8e60a28028dc3e8e14234435e16317b6e58c6d1e4895805a0cd1d5",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "seo-geo": {
+      "digest": "ccccbd633a899d4d79bf51024c7cd43a0839751b470aa2235a712371d3997106",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "seo-page": {
+      "digest": "210feb799f4fa35bdce310d56add05dea6db84ef9e34452baaa8ee88d2874160",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "seo-technical": {
+      "digest": "fff2a05666b4712a486e4aba3e69ef7538bcce6daae97aaebab91f99d4a312d5",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": []
+    },
+    "service-area-pages": {
+      "digest": "913d3279bbf0d76a09fdce9fe4e1beca8d8b3a5fdd6e0d646c7a0e3b24b83ad2",
+      "date": "2026-12-20",
+      "score": 7,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 5,
+      "total": 5,
+      "scripts": true,
+      "findings": {
+        "MEDIUM": 1
+      },
+      "categories": [
+        "MCP Least Privilege"
+      ],
+      "rules": [
+        "LP3"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "shadcn-ui": {
+      "digest": "eee09e4daf980f126323a16f96576833d6d683317f9a3daa212a4a67a74add9b",
+      "date": "2026-12-20",
+      "score": 37,
+      "recommendation": "CAUTION",
+      "coverage": "partial",
+      "inspected": 10,
+      "total": 11,
+      "scripts": true,
+      "findings": {
+        "HIGH": 1,
+        "MEDIUM": 98
+      },
+      "categories": [
+        "MCP Rug Pull",
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1",
+        "RP1"
+      ],
+      "limits": [
+        "reference_missing",
+        "static_parse_limit"
+      ]
+    },
+    "site-audit": {
+      "digest": "d369276e245d5312607c34ad53232a8411b030ce2a401a16be9acdd8819daeb0",
+      "date": "2026-12-20",
+      "score": 100,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "complete_with_caveats",
+      "inspected": 6,
+      "total": 6,
+      "scripts": true,
+      "findings": {
+        "CRITICAL": 2,
+        "MEDIUM": 2
+      },
+      "categories": [
+        "Data Exfiltration",
+        "Data Flow",
+        "MCP Least Privilege"
+      ],
+      "rules": [
+        "E1",
+        "LP3",
+        "TT3"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "skill-inspector": {
+      "digest": "beffa2a085e3e57c260c47b77bbc037f0113c8f30d34479150931b10eded9e08",
+      "date": "2026-12-20",
+      "score": 60,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "partial",
+      "inspected": 2,
+      "total": 3,
+      "scripts": false,
+      "findings": {
+        "HIGH": 3
+      },
+      "categories": [
+        "Rogue Agent",
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1",
+        "RA1"
+      ],
+      "limits": [
+        "static_parse_limit"
+      ]
+    },
+    "skillevaluator": {
+      "digest": "b790bbe5143b93e70c105b6622180245e6210e7d8a53273f566cdba1940806d9",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 16,
+      "total": 16,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "skillopt-sleep": {
+      "digest": "c5d150d1d94948a7b48f3cb14d3130e3c0a15bc52ad56cac3d0850272df48163",
+      "date": "2026-12-20",
+      "score": 8,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 2,
+      "total": 2,
+      "scripts": false,
+      "findings": {
+        "MEDIUM": 1
+      },
+      "categories": [
+        "Agent Snooping"
+      ],
+      "rules": [
+        "AS3"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "skillshare": {
+      "digest": "e4df06446fd75dd19a1cb86df19d9f57fa679b28a5eec03594c211fc46d6f1bc",
+      "date": "2026-12-20",
+      "score": 100,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "partial",
+      "inspected": 17,
+      "total": 19,
+      "scripts": true,
+      "findings": {
+        "HIGH": 11,
+        "MEDIUM": 9
+      },
+      "categories": [
+        "Agent Snooping",
+        "Data Exfiltration",
+        "Excessive Agency",
+        "MCP Least Privilege",
+        "MCP Rug Pull",
+        "Memory Poisoning",
+        "Rogue Agent",
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1",
+        "AS1",
+        "E1",
+        "EA2",
+        "LP3",
+        "MP2",
+        "RA1",
+        "RP1"
+      ],
+      "limits": [
+        "obfuscated_instruction_text",
+        "reference_missing",
+        "static_parse_limit"
+      ]
+    },
+    "socratic-tutor": {
+      "digest": "9543b97f70b5b48e168699373f0ed3726820edebc60d829b4b4ee5784b60f014",
+      "date": "2026-12-20",
+      "score": 27,
+      "recommendation": "CAUTION",
+      "coverage": "complete_with_caveats",
+      "inspected": 3,
+      "total": 3,
+      "scripts": false,
+      "findings": {
+        "HIGH": 1,
+        "MEDIUM": 1
+      },
+      "categories": [
+        "Anti-Refusal",
+        "MCP Rug Pull"
+      ],
+      "rules": [
+        "AR2",
+        "RP1"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "speed-to-lead": {
+      "digest": "0471b9bbb6de87dcfc9c2a0b7389a25c1fa7c57a0d6efab77e49a61d9bc7ea4e",
+      "date": "2026-12-20",
+      "score": 15,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 6,
+      "total": 6,
+      "scripts": true,
+      "findings": {
+        "LOW": 1,
+        "MEDIUM": 2
+      },
+      "categories": [
+        "Dangerous Code Execution",
+        "Data Exfiltration",
+        "MCP Least Privilege"
+      ],
+      "rules": [
+        "AST7",
+        "E1",
+        "LP3"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "sql-pro": {
+      "digest": "9884bb75adfefd3707a63d380bc456f48d2c163f435651612495fd7fdb3d7fd8",
+      "date": "2026-12-20",
+      "score": 20,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {
+        "HIGH": 1
+      },
+      "categories": [
+        "Anti-Refusal"
+      ],
+      "rules": [
+        "AR3"
+      ],
+      "limits": []
+    },
+    "stack-diagram": {
+      "digest": "f64a02e611f8906d07e0e62dc4af2d56ccc1361b097432c2108fcf11e1e69de3",
+      "date": "2026-12-20",
+      "score": 40,
+      "recommendation": "CAUTION",
+      "coverage": "complete_with_caveats",
+      "inspected": 18,
+      "total": 18,
+      "scripts": true,
+      "findings": {
+        "MEDIUM": 5
+      },
+      "categories": [
+        "Dangerous Code Execution",
+        "MCP Least Privilege",
+        "MCP Rug Pull",
+        "Privilege Escalation",
+        "Rogue Agent"
+      ],
+      "rules": [
+        "AST4",
+        "LP3",
+        "PE2",
+        "RA2",
+        "RP1"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "stageshow": {
+      "digest": "7133d6d5b27cb01bc95ff7d05752d6e40ed75af2727eb31f25751295ac000a3b",
+      "date": "2026-12-20",
+      "score": 100,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "partial",
+      "inspected": 293,
+      "total": 356,
+      "scripts": true,
+      "findings": {
+        "CRITICAL": 2,
+        "HIGH": 3,
+        "LOW": 11,
+        "MEDIUM": 3
+      },
+      "categories": [
+        "Excessive Agency",
+        "MCP Least Privilege",
+        "Memory Poisoning",
+        "Supply Chain",
+        "System Prompt Leakage",
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1",
+        "EA3",
+        "LP3",
+        "MP2",
+        "MP3",
+        "P6",
+        "SC1",
+        "SC4"
+      ],
+      "limits": [
+        "obfuscated_instruction_text",
+        "reference_missing",
+        "static_parse_limit"
+      ]
+    },
+    "startup-metrics-framework": {
+      "digest": "adf27b696ed0f6f51bd9f28e2e77dfb5da170bbfbebbe11673fdb48b1431a5f3",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 2,
+      "total": 2,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": []
+    },
+    "stickman-2d-rigging": {
+      "digest": "c0bcf4086c8320c65e1ca1ea07acc5a4cba7adf42605ca7febb4af9a792f9297",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": []
+    },
+    "stickman-ai-video": {
+      "digest": "d31934893aa0a9ccea2ce56f7cc0de60dfcd5393b2970a46504323d8f151cb4a",
+      "date": "2026-12-20",
+      "score": 12,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {
+        "MEDIUM": 3
+      },
+      "categories": [
+        "MCP Rug Pull"
+      ],
+      "rules": [
+        "RP1"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "stickman-video-director": {
+      "digest": "75fdf78e3838ebf5e40d4b7494b14e5069bbf07732274b0dd773c1d720369a41",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "store-screenshots": {
+      "digest": "02ee5f764e48a588204dd2fe4594ba111556b1f3a79c21416920549eb9f57359",
+      "date": "2026-12-20",
+      "score": 100,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "partial",
+      "inspected": 51,
+      "total": 53,
+      "scripts": true,
+      "findings": {
+        "HIGH": 4,
+        "LOW": 2,
+        "MEDIUM": 11
+      },
+      "categories": [
+        "Dangerous Code Execution",
+        "Data Flow",
+        "Excessive Agency",
+        "MCP Least Privilege",
+        "Privilege Escalation",
+        "Prompt Injection"
+      ],
+      "rules": [
+        "AST3",
+        "AST4",
+        "EA3",
+        "LP3",
+        "P9",
+        "PE3",
+        "TT2",
+        "TT4"
+      ],
+      "limits": [
+        "json_quote_ownership_limit",
+        "reference_missing",
+        "runtime_limit",
+        "static_parse_limit"
+      ]
+    },
+    "stripe-integration": {
+      "digest": "703585db6a3b13a0589c4562b34f01009d335c533615caf30011f77d3cfd20ef",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "superpowers": {
+      "digest": "ec4e7827984394c72802ea647368c50f90a9bc17e5e4a54e1f9f31bcf865d432",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "swift-concurrency-expert": {
+      "digest": "998b423bb44e15a87d91b66edc8410948f5bb2b9a250d6672de7edc2454c01ca",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 5,
+      "total": 5,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": []
+    },
+    "swiftui-performance-audit": {
+      "digest": "7ae7927b1541961faea2681d8043f3a0f07dde5081ab448a0715a40c9f055017",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 9,
+      "total": 9,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": []
+    },
+    "swiftui-ui-patterns": {
+      "digest": "1276b4bcdd4f4b3ed3977d3fe77aae722b115d6f024ce1d49bcedfe2c95e0ff1",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 32,
+      "total": 32,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": []
+    },
+    "system-prompt-defense-audit": {
+      "digest": "6cc60280716240a37a74631e29911c630176c73ed62aa08ed11504d2912ee97a",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "systematic-debugging": {
+      "digest": "a9bc3d8845740bc062760faed61e291825283704d9efc3c7b04950a9d930601d",
+      "date": "2026-12-20",
+      "score": 58,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "partial",
+      "inspected": 9,
+      "total": 11,
+      "scripts": true,
+      "findings": {
+        "HIGH": 2,
+        "MEDIUM": 2
+      },
+      "categories": [
+        "Data Exfiltration",
+        "Excessive Agency",
+        "MCP Least Privilege",
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1",
+        "E4",
+        "EA4",
+        "LP3"
+      ],
+      "limits": [
+        "static_parse_limit"
+      ]
+    },
+    "tailwind-design-system": {
+      "digest": "a91bfb8b2f3e54231051edc40ef685e80ed36f75a4fe9777f4b7160a35b18b29",
+      "date": "2026-12-20",
+      "score": 37,
+      "recommendation": "CAUTION",
+      "coverage": "partial",
+      "inspected": 1,
+      "total": 2,
+      "scripts": false,
+      "findings": {
+        "HIGH": 2
+      },
+      "categories": [
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1"
+      ],
+      "limits": [
+        "static_parse_limit"
+      ]
+    },
+    "taste-design": {
+      "digest": "13f4aca101f56f3713f531b145c16ffcde227b484c31faaf725ba10052bb710f",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 3,
+      "total": 3,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "tdd-workflows-tdd-refactor": {
+      "digest": "78c9cdaff1f23b3e6370287e1ce70fdbf65e32aebafdfd6c89a98050cdf37546",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": []
+    },
+    "teardown": {
+      "digest": "fb927cd78bafd79bb593a957e73f8f30155b7658408dc97dd6d4cf4d302281ac",
+      "date": "2026-12-20",
+      "score": 100,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "partial",
+      "inspected": 46,
+      "total": 58,
+      "scripts": true,
+      "findings": {
+        "HIGH": 3,
+        "MEDIUM": 12
+      },
+      "categories": [
+        "Dangerous Code Execution",
+        "Data Flow",
+        "MCP Least Privilege",
+        "MCP Rug Pull",
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1",
+        "AE4",
+        "AST3",
+        "AST4",
+        "LP3",
+        "RP1",
+        "TT2"
+      ],
+      "limits": [
+        "reference_missing",
+        "reference_unresolved",
+        "static_parse_limit"
+      ]
+    },
+    "terraform-infrastructure": {
+      "digest": "fd3dc50e094329a323680a0326cc32254849a59f78cffa63555b3f35b4cd2470",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": []
+    },
+    "threads-growth": {
+      "digest": "fa3e59395475681ff8f7bd3488dfd97375da89d6a830037e50ae5a35708dde09",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 6,
+      "total": 6,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": []
+    },
+    "threat-modeling": {
+      "digest": "08e329912f56a83c99483b648bf30614c880c0fce9b1ec6100991dd5df0901ca",
+      "date": "2026-12-20",
+      "score": 26,
+      "recommendation": "CAUTION",
+      "coverage": "complete_with_caveats",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {
+        "HIGH": 2
+      },
+      "categories": [
+        "Privilege Escalation"
+      ],
+      "rules": [
+        "PE3"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "ui-motion": {
+      "digest": "14b83d7096faeaac69e49b8135d394bee83107b7a6a3dc91c839a950318118e4",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "ui-ux-pro-max": {
+      "digest": "67e01635bad999a301abd707ab5137260dc2f92769ad11391240bc5231aaa232",
+      "date": "2026-12-20",
+      "score": 100,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "partial",
+      "inspected": 62,
+      "total": 76,
+      "scripts": true,
+      "findings": {
+        "HIGH": 13,
+        "LOW": 1,
+        "MEDIUM": 56
+      },
+      "categories": [
+        "Dangerous Code Execution",
+        "Data Exfiltration",
+        "Excessive Agency",
+        "MCP Least Privilege",
+        "MCP Rug Pull",
+        "Memory Poisoning",
+        "Output Handling",
+        "Privilege Escalation",
+        "Prompt Injection",
+        "Tool Misuse",
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1",
+        "AST3",
+        "AST4",
+        "E1",
+        "E2",
+        "EA2",
+        "LP3",
+        "MP3",
+        "OH1",
+        "P1",
+        "PE1",
+        "PE3",
+        "RP1",
+        "TM3"
+      ],
+      "limits": [
+        "obfuscated_instruction_text",
+        "reference_missing",
+        "runtime_limit",
+        "static_parse_limit"
+      ]
+    },
+    "unslop": {
+      "digest": "de07e48126f6142a56633d580724357cb5f1bb6e90061159eef0fde46dca8162",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "video-production-orchestrator": {
+      "digest": "f8f52ef84c93af9015983b8ba8cb57251a9cd8360e11f81ba7be205520f94e5c",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 4,
+      "total": 4,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "video-shotcraft": {
+      "digest": "f29bb5664b7af65d25c6a70d8c5f73a4679ec756df4f8a8ab18d08d88eb7496e",
+      "date": "2026-12-20",
+      "score": 74,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "partial",
+      "inspected": 512,
+      "total": 515,
+      "scripts": true,
+      "findings": {
+        "HIGH": 1,
+        "MEDIUM": 29
+      },
+      "categories": [
+        "Dangerous Code Execution",
+        "MCP Least Privilege",
+        "MCP Rug Pull",
+        "analysis-evasion"
+      ],
+      "rules": [
+        "AE1",
+        "AE4",
+        "AST4",
+        "LP3",
+        "RP1"
+      ],
+      "limits": [
+        "obfuscated_instruction_text",
+        "reference_missing",
+        "static_parse_limit"
+      ]
+    },
+    "voxcpm-voice-design": {
+      "digest": "bf0ed1470c16ca4124c83df9333079e43a14fa67beb34ae4dff381a8ac07e89b",
+      "date": "2026-12-20",
+      "score": 7,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {
+        "MEDIUM": 1
+      },
+      "categories": [
+        "Privilege Escalation"
+      ],
+      "rules": [
+        "PE2"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "watch": {
+      "digest": "a7717b4041edb41894c116a54b454cff62faba746a0740bb324358a72c6b9e64",
+      "date": "2026-12-20",
+      "score": 100,
+      "recommendation": "DO_NOT_INSTALL",
+      "coverage": "complete_with_caveats",
+      "inspected": 16,
+      "total": 16,
+      "scripts": true,
+      "findings": {
+        "HIGH": 7,
+        "LOW": 1,
+        "MEDIUM": 13
+      },
+      "categories": [
+        "Dangerous Code Execution",
+        "Data Exfiltration",
+        "Excessive Agency",
+        "MCP Least Privilege",
+        "Privilege Escalation"
+      ],
+      "rules": [
+        "AST4",
+        "AST7",
+        "E1",
+        "E2",
+        "E5",
+        "EA2",
+        "EA4",
+        "LP1",
+        "PE2",
+        "PE3"
+      ],
+      "limits": [
+        "reference_missing"
+      ]
+    },
+    "web-design-guidelines": {
+      "digest": "d4226b299a3b9ba6e48eaca16486b28c7ddb2aab9d4e825a174c3515ee3e5bd7",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": []
+    },
+    "web-game-architecture": {
+      "digest": "ee5543e97a2da0cd413c129efa0aac7ed7d10b25d09f416fce3fd7205184f662",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": []
+    },
+    "webapp-testing": {
+      "digest": "581db22a71aac505872c2928f03cd1366d090a580a462baef426993fb11442e7",
+      "date": "2026-12-20",
+      "score": 49,
+      "recommendation": "CAUTION",
+      "coverage": "complete",
+      "inspected": 6,
+      "total": 6,
+      "scripts": true,
+      "findings": {
+        "HIGH": 1,
+        "MEDIUM": 3
+      },
+      "categories": [
+        "Dangerous Code Execution",
+        "MCP Least Privilege",
+        "Tool Misuse"
+      ],
+      "rules": [
+        "AST4",
+        "LP3",
+        "TM1"
+      ],
+      "limits": []
+    },
+    "xlsx": {
+      "digest": "a18aacc9164f81a26f857edf5b0d992a04cdbc5c4b32f2375eb6d8d84d778410",
+      "date": "2026-12-20",
+      "score": 0,
+      "recommendation": "SAFE",
+      "coverage": "complete_with_caveats",
+      "inspected": 1,
+      "total": 1,
+      "scripts": false,
+      "findings": {},
+      "categories": [],
+      "rules": [],
+      "limits": [
+        "reference_missing"
+      ]
+    }
+  }
+}

@@ -525,3 +525,19 @@ button.filter-chip { min-height: 44px; padding: 8px 14px; }
 #discovery-body button.text-link { background: transparent; border: none; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
 
 .guide-highlights { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 20px; }
+
+/* Trust summaries stay next to the matching installation or skill. */
+a.trust-badge, .guide-prose a.trust-badge {
+  display: inline-block; color: var(--accent); font-size: .88rem; line-height: 1.5;
+  padding: 4px 8px; border-radius: 6px; background: var(--soft); overflow-wrap: anywhere;
+}
+.trust-entry { border-top: 1px solid var(--line); padding: 18px 0; scroll-margin-top: 85px; overflow-wrap: anywhere; }
+.trust-entry:target { background: var(--soft); padding-inline: 14px; border-radius: 10px; }
+.guide-prose .trust-entry h2 { margin: 0 0 8px; font: 600 1.15rem/1.45 var(--mono); }
+.guide-prose .trust-entry p { margin: 4px 0; font-size: .94rem; }
+.trust-entry[data-status=hold] strong, .trust-entry[data-status=partial] strong { color: var(--warning); }
+.trust-filters { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.trust-filters label { display: grid; gap: 6px; flex: 1 1 265px; min-width: 0; }
+.trust-filters :is(input, select) { min-width: 0; font: inherit; color: var(--ink); background: var(--surface); padding: 10px; border: 1px solid var(--line); border-radius: 8px; width: 100%; }
+a.trust-badge[data-status=hold], .guide-prose a.trust-badge[data-status=hold] { color: var(--warning); font-weight: 650; }
+#detail-trust:not(:empty) { margin-bottom: 16px; }

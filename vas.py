@@ -785,13 +785,14 @@ def cmd_status(args):
 
 def cmd_doctor(args):
     from vas_core.doctor import diagnose, display
+    from vas_core.trust import load
 
     root = Path(args.path).expanduser().resolve()
     if not root.is_dir():
         raise ValueError(f"Not a project directory: {root}")
     targets = {key: path for key, (path, _, _) in AGENT_TARGET_MAP.items() if path}
     catalog = {skill["id"]: REPO_ROOT / skill["path"] for skill in load_index()}
-    report = diagnose(root, targets, args.target, catalog, load_packs())
+    report = diagnose(root, targets, args.target, catalog, load_packs(), load(REPO_ROOT))
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
     else:

@@ -5,6 +5,7 @@ import re
 
 from .config import PRIMARY_ORIGIN, REPOSITORY
 from .flagship_skills import SKILL_AGENT_TARGETS
+from .trust import badge
 
 
 # One concrete first task per pack. Keep the deliverable small and reviewable.
@@ -40,13 +41,13 @@ def _clip_desc(text, limit=155):
     return cut + "…"
 
 
-def _detail(pack, prefix, en, flagship_set=()):
+def _detail(pack, prefix, en, flagship_set=(), scans=None):
     slug = pack["id"]
     lang = "en" if en else "vi"
     links = "".join(
-        f'<li><a data-catalog-skill="{sid}" data-clean-guide-link href="{prefix}skill/{sid}/">{sid}</a></li>'
+        f'<li><a data-catalog-skill="{sid}" data-clean-guide-link href="{prefix}skill/{sid}/">{sid}</a> {badge(sid, scans or {}, prefix, en)}</li>'
         if sid in flagship_set else
-        f'<li><a data-catalog-skill="{sid}" href="{prefix}?lang={lang}&amp;skill={sid}">{sid}</a></li>'
+        f'<li><a data-catalog-skill="{sid}" href="{prefix}?lang={lang}&amp;skill={sid}">{sid}</a> {badge(sid, scans or {}, prefix, en)}</li>'
         for sid in pack["skills"]
     )
     rows = "".join(
@@ -68,7 +69,7 @@ def _detail(pack, prefix, en, flagship_set=()):
     <a data-guide-link data-clean-guide-link href="../">← {"All starter packs" if en else "Tất cả bộ skill"}</a>'''
 
 
-def generate_packs(output, by_id, total, versions, analytics, shell, flagship_set=()):
+def generate_packs(output, by_id, total, versions, analytics, shell, flagship_set=(), scans=None):
     source = output / "packs.json"
     if not source.is_file():
         return []
@@ -106,9 +107,11 @@ def generate_packs(output, by_id, total, versions, analytics, shell, flagship_se
             <h1>{escape(heading)}</h1></header><article class="guide-prose">
             <p class="guide-lead">{escape(descriptions[lang])}</p>'''
             if pack:
-                body += _detail(pack, prefix, en, flagship_set=flagship_set)
+                body += _detail(pack, prefix, en, flagship_set=flagship_set, scans=scans)
                 names = pack["skills"]
             else:
+                if scans:
+                    body += f'<a class="trust-badge" href="../trust/">VAS Trust · {"Static scan reports" if en else "Báo cáo quét tĩnh"} ↗</a>'
                 body += "".join(
                     f'<h2><a href="./{p["id"]}/" data-guide-link data-clean-guide-link>{escape(p[lang])}</a></h2>'
                     f'<p>{escape(p["description_" + lang])}</p>' for p in packs

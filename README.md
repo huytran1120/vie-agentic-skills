@@ -153,11 +153,11 @@ Doctor chỉ đọc dữ liệu cục bộ. Lệnh nhận diện công nghệ qu
 | Chuyên môn | Mã danh mục | Số skill |
 | --- | --- | ---: |
 | Phát triển phần mềm | `development` | 326 |
-| Bảo mật | `security` | 308 |
+| Bảo mật | `security` | 309 |
 | Vận hành và triển khai | `devops` | 232 |
 | Điện toán đám mây | `cloud` | 240 |
 | Kiểm thử | `testing` | 62 |
-| AI và học máy | `ai-ml` | 372 |
+| AI và học máy | `ai-ml` | 375 |
 
 </details>
 
@@ -263,3 +263,13 @@ Từ một mẫu Remix, chọn **Mở trong Studio** rồi lưu dự án. Bạn 
 ghi tiến độ và tải bản sao JSON. Để chọn quy tắc cho phiên hiện tại, mở bản xuất
 từ `./vas memory export --format json --output context.json` trong Studio.
 Dự án lưu trong trình duyệt theo từng địa chỉ website. Bản Preview có kho dữ liệu riêng.
+
+### Kiểm tra kết quả trong Studio 4.2
+
+Mở [mẫu Frontend](https://vie-agentic-skills.vercel.app/remix/frontend/) trong Studio, chọn **Kiểm tra kết quả** rồi mở tệp HTML. Studio đo tràn ngang ở 320, 390 và 1440 px trên bản bố cục tĩnh, không chạy JavaScript hay tải tài nguyên ngoài. Xác nhận tương tác trên trang thật. Mẫu video đọc kích thước và thời lượng MP4. Mẫu ảnh ứng dụng kiểm tra ba ảnh PNG.
+
+Cả 10 mẫu dùng tiêu chí Arena. Đánh dấu mục đạt hoặc cần sửa, ghi bằng chứng, chọn agent rồi sao chép prompt. Chọn **Lưu tiến độ** để giữ đánh giá trong dự án. Tệp gốc và quy tắc Memory đã chọn không đi vào bản sao. Nội dung bạn tự nhập trong ghi chú sẽ được lưu.
+
+### VAS Trust 4.1
+
+Tra cứu [báo cáo quét tĩnh](https://vie-agentic-skills.vercel.app/trust/) trước khi cài. Điểm càng cao, rủi ro ước tính càng lớn. Xem cả cảnh báo, giới hạn và khuyến cáo của công cụ. Kết quả không bảo đảm an toàn. Lệnh `./vas doctor` đối chiếu nội dung cài đặt có biên nhận với dữ liệu quét tại máy. Xem [quy trình cập nhật](docs/plans/vas-trust-studio-verification.md).

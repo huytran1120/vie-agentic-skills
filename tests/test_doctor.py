@@ -94,6 +94,14 @@ runpy.run_path(sys.argv[0], run_name='__main__')
         self.assertEqual({i["code"] for i in report["issues"]}, {"broken-link", "missing-skill"})
         self.assertTrue(link.is_symlink())
 
+    def test_trust_checks_every_installed_file_and_does_not_run_the_scanner(self):
+        subprocess.run([*CLI, "install", "frontend-design", "--target", "codex", "--mode", "copy"],
+                       cwd=self.project, capture_output=True, check=True)
+        key = ".codex/skills/frontend-design"
+        self.assertIn("score", self.doctor()["trust"][key])
+        (self.dest / "frontend-design/new.txt").write_text("local edit")
+        self.assertEqual(self.doctor()["trust"][key], {"status": "stale"})
+
     def test_bad_receipt_and_configs(self):
         self.dest.mkdir(parents=True)
         (self.dest / ".vas-manifest.json").write_text('{"seo":{"mode":"copy","target_name":"../x"}}')

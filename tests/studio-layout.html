@@ -24,10 +24,10 @@
       frame.src='../_site/'+route;
     });
   };
-  const upload=(selector,value)=>{
+  const upload=(selector,value,filename='input.json')=>{
     const input=find(selector);
     const transfer=new (win().DataTransfer)();
-    transfer.items.add(new (win().File)([value],'input.json',{type:'application/json'}));
+    transfer.items.add(new (win().File)([value],filename,{type:filename.endsWith('.html')?'text/html':'application/json'}));
     input.files=transfer.files;
     input.dispatchEvent(new (win().Event)('change',{bubbles:true}));
   };
@@ -77,6 +77,40 @@
     upload('#studio-import',JSON.stringify(current));
     await wait(()=>frame.contentDocument.querySelectorAll('.studio-project').length===2);
     check(find('#studio-result-0').value==='draft.mp4','valid backup restores into a new project');
+    await load('studio/?lang=vi&remix=frontend');
+    await wait(()=>find('#studio-artifact'));
+    find('#studio-verification').open=true;
+    upload('#studio-artifact','<style>body{margin:0}main{width:374px}</style><main>Sample</main><script>parent.__ran=true<\/script>','layout.html');
+    await wait(()=>find('#studio-check-3').value==='fail');
+    check(!win().__ran,'uploaded JavaScript was not executed');
+    check(find('#studio-prompt').value.includes('320 px → 54 px'),'evidence appears in the handoff');
+    find('#studio-agent').value='codex';
+    find('#studio-agent').dispatchEvent(new (win().Event)('change',{bubbles:true}));
+    check(find('#studio-prompt').value.includes('codex'),'fix request follows the chosen agent');
+    find('#studio-save').click();
+    await load('studio/?lang=vi');
+    await wait(()=>find('#studio-check-3'));
+    check(find('#studio-check-3').value==='fail','saved verification restored');
+    upload('#studio-artifact','bad','bad.html');
+    await wait(()=>find('#studio-measurement').textContent.includes('Không đọc'));
+    check(find('#studio-check-3').value==='fail','invalid input preserved review');
+    await load('studio/?lang=en&remix=portfolio');
+    await wait(()=>find('#studio-artifact'));
+    upload('#studio-artifact','<main style="width:440px">Wide</main>','layout.html');
+    await wait(()=>find('#studio-prompt').value.includes('320 px →'));
+    check(find('#studio-check-3').value==='pending','layout cannot verify keyboard navigation');
+    await load('studio/?lang=vi&remix=app-screenshot');
+    await wait(()=>find('#studio-artifact'));
+    const canvas=document.createElement('canvas');
+    canvas.width=1080;
+    canvas.height=1920;
+    const png=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+    const pictures=new (win().DataTransfer)();
+    for (let i=0;i<3;i++) pictures.items.add(new (win().File)([png],i+'.png',{type:'image/png'}));
+    find('#studio-artifact').files=pictures.files;
+    find('#studio-artifact').dispatchEvent(new (win().Event)('change',{bubbles:true}));
+    await wait(()=>find('#studio-check-3').value==='pass');
+    check(find('#studio-check-0').value==='pending','dimensions alone do not prove image content');
     for (const language of ['en','vi']) {
       await load('studio/?lang='+language);
       await wait(()=>find('#studio-save'));

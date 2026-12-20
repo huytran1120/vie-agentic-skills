@@ -6,6 +6,8 @@ import json
 from .config import PRIMARY_ORIGIN
 from .flagship_skills import SKILL_AGENT_TARGETS
 from .remix_data import COMPARISONS, WORKFLOWS
+from .trust import badge
+from .arena import CRITERIA
 
 
 GALLERY = {
@@ -92,7 +94,7 @@ def draft_preview(slug, lang):
     return f"<div><strong>{escape(title)}</strong>" + "".join(f"<p>{escape(line)}</p>" for line in lines) + "</div>"
 
 
-def studio(slug, lang, prefix, assets):
+def studio(slug, lang, prefix, assets, scans=None):
     workflow = WORKFLOWS[slug]
     text = workflow[lang]
     en = lang == "en"
@@ -104,8 +106,14 @@ def studio(slug, lang, prefix, assets):
     )
     steps = "".join(
         f'<li><a data-catalog-skill="{sid}" data-clean-guide-link href="{prefix}skill/{sid}/">{sid}</a>'
-        f'<p>{escape(step)}</p></li>' for sid, step in zip(workflow["skills"], text["steps"])
+        f' {badge(sid, scans or {}, prefix, en)}<p>{escape(step)}</p></li>' for sid, step in zip(workflow["skills"], text["steps"])
     )
+    held = [sid for sid in workflow["skills"] if (scans or {}).get(sid, {}).get("status") == "hold"]
+    warning = ""
+    if held:
+        link = prefix + ("en/" if en else "") + "trust/#skill-" + held[0]
+        label = ("Scanner advises against installing" if en else "Công cụ khuyến cáo không cài")
+        warning = f'<p><a class="trust-badge" data-status="hold" href="{link}">VAS Trust · {label} {escape(", ".join(held))} ↗</a></p>'
     downloads = "".join(
         f'<a href="{assets}{file}" download>↓ {file}</a>' for file in workflow["files"]
     )
@@ -142,6 +150,7 @@ def studio(slug, lang, prefix, assets):
         </div>
         <section class="remix-panel">
           <h2>{"Make it yours" if en else "Tạo phiên bản của bạn"}</h2>
+          {warning}
           <noscript>{"Use the CLI command and copy the editable text manually." if en else "Dùng lệnh CLI và sao chép thủ công nội dung bên dưới."}</noscript>
           <label for="remix-agent">{"Your agent" if en else "Agent đang dùng"}</label>
           <select id="remix-agent">{options}<option value="all">{"All seven agents" if en else "Cả 7 agent"}</option></select>
@@ -166,7 +175,7 @@ def studio(slug, lang, prefix, assets):
       </div>{related_links(slug, lang, assets)}</section>'''
 
 
-def generate_remix(output, by_id, total, versions, analytics, shell):
+def generate_remix(output, by_id, total, versions, analytics, shell, scans=None):
     if not (output / "remix.js").is_file():
         return []
     scripts = ("i18n.js", "runbook.js", "catalog.js", "workspace-store.js", "remix.js")
@@ -174,6 +183,12 @@ def generate_remix(output, by_id, total, versions, analytics, shell):
     for asset in (*scripts, "remix.css"):
         versions[asset] = sha256((output / asset).read_bytes()).hexdigest()[:12]
     if (output / "studio/index.html").is_file():
+        rubrics = {",".join(item["skills"]): {"slug":slug, "criteria":CRITERIA[slug],
+                   "held":[sid for sid in item["skills"] if (scans or {}).get(sid, {}).get("status") == "hold"]}
+                   for slug, item in WORKFLOWS.items()}
+        if len(rubrics) != len(WORKFLOWS):
+            raise ValueError("Ambiguous Studio verification rubric")
+        (output / "studio/checks.json").write_text(json.dumps(rubrics, ensure_ascii=False), encoding="utf-8")
         templates = {
             slug: {
                 lang: {
@@ -218,7 +233,7 @@ def generate_remix(output, by_id, total, versions, analytics, shell):
             depth = route.count("/")
             prefix = "../" * depth
             assets = prefix + "assets/remix/"
-            body = studio(slug, lang, prefix, assets) if slug else gallery(lang, assets)
+            body = studio(slug, lang, prefix, assets, scans) if slug else gallery(lang, assets)
             url = PRIMARY_ORIGIN + route
             schema = {"@context": "https://schema.org", "@type": "HowTo" if slug else "CollectionPage",
                       "name": item[lang]["title"], "url": url, "description": item[lang]["intro"], "inLanguage": lang}
