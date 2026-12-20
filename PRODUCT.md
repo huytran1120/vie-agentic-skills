@@ -106,3 +106,9 @@ source provides 94 MIT-licensed runbooks, their references and a credited render
 The latest request covers the whole catalog. Blender remains a featured
 collection alongside other technical domains. No commercial positioning or new
 supported agent is inferred.
+
+## Studio Preview
+
+Studio carries a Remix workflow into a local project with progress, results and
+an agent handoff. Users choose session context from a local Memory export. Studio
+backups contain project state, with Memory selections kept in the current view.

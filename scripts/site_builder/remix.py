@@ -1,6 +1,7 @@
 """Static VAS Remix gallery and bilingual, reusable workflow pages."""
 from hashlib import sha256
 from html import escape
+import json
 
 from .config import PRIMARY_ORIGIN
 from .flagship_skills import SKILL_AGENT_TARGETS
@@ -154,6 +155,7 @@ def studio(slug, lang, prefix, assets):
             <button id="remix-install" type="button" disabled>{"Copy setup only" if en else "Chỉ chép cài đặt"}</button>
             <button id="remix-copy" type="button" disabled>{"Copy prompt only" if en else "Chỉ chép prompt"}</button>
           </div>
+          <a class="text-link" id="remix-to-studio" href="{prefix}studio/?remix={slug}&amp;lang={lang}">{"Open in Studio" if en else "Mở trong Studio"} →</a>
           <details><summary>{"Install via CLI" if en else "Cài bằng CLI"}</summary>
           <p>{"Run from the VAS clone to install in that workspace. For another project, select one agent and add --dest with its skill folder." if en else "Chạy tại kho VAS để cài vào workspace đó. Với dự án khác, chọn một agent rồi thêm --dest kèm đường dẫn tới thư mục skill của agent."}</p>
           <code id="remix-cli">./vas install {" ".join(workflow["skills"])} --target antigravity --mode link</code></details>
@@ -171,6 +173,24 @@ def generate_remix(output, by_id, total, versions, analytics, shell):
     versions = dict(versions)
     for asset in (*scripts, "remix.css"):
         versions[asset] = sha256((output / asset).read_bytes()).hexdigest()[:12]
+    if (output / "studio/index.html").is_file():
+        templates = {
+            slug: {
+                lang: {
+                    "goal": workflow[lang]["prompt"],
+                    "flow": {
+                        "schema": "vas-workflow", "version": 1,
+                        "title": workflow[lang]["title"], "language": lang, "target": "antigravity",
+                        "steps": [{"skill": skill, "task": task} for skill, task in
+                                  zip(workflow["skills"], workflow[lang]["steps"])],
+                    },
+                }
+                for lang in ("vi", "en")
+            }
+            for slug, workflow in WORKFLOWS.items()
+        }
+        (output / "studio/remix-workflows.json").write_text(
+            json.dumps(templates, ensure_ascii=False), encoding="utf-8")
     routes = []
     for slug, item in [("", GALLERY), *WORKFLOWS.items()]:
         path = f"remix/{slug}/" if slug else "remix/"

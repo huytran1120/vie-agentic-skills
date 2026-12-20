@@ -288,6 +288,10 @@
           bar.append(select);
         } else folder='';
         importButton(bar);
+        const studioLink=el('a','text-link','VAS Studio →');
+        studioLink.href=path('studio/?lang='+language);
+        bar.append(studioLink);
+
         const contextFile=el('input');
         contextFile.id='ws-memory-file';
         contextFile.type='file';

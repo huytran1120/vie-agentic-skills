@@ -1017,6 +1017,14 @@ def build(root=ROOT, revision=None, report=False):
         shutil.rmtree(output)
     shutil.copytree(root / "docs", output, ignore=shutil.ignore_patterns("plans"))
     publish_catalog_data(output)
+    studio = output / "studio/index.html"
+    if studio.is_file():
+        page = studio.read_text(encoding="utf-8")
+        for relative in ("../catalog.css", "../workflow-format.js", "./studio.css", "./store.js", "./studio.js"):
+            asset = (studio.parent / relative).resolve()
+            version = sha256(asset.read_bytes()).hexdigest()[:12]
+            page = page.replace(f'"{relative}"', f'"{relative}?v={version}"')
+        studio.write_text(page, encoding="utf-8")
     remote = publish_skills(root, output, manifests)
     if remote:
         html = html.replace('data-skill-base="."', 'data-skill-base="." data-media-map="./media-links.json"')

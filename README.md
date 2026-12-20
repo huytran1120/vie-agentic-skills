@@ -256,3 +256,10 @@ python3 -m http.server 8765 --bind 127.0.0.1
 - **Tác giả & Người duy trì:** [Huy Tran (`@huytran1120`)](https://github.com/huytran1120) — xem thêm câu chuyện phát triển dự án tại [Giới thiệu Vie Agentic Skill & tác giả Huy Tran](https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/).
 - **Nguồn gốc:** Phát triển và mở rộng từ snapshot của [vietnam-agentic-skills](https://github.com/huytran1120/vietnam-agentic-skills). Tra cứu đầy đủ tác giả gốc và phiên bản nguồn trong [data/source-credits.json](data/source-credits.json) và [data/distribution-snapshot.json](data/distribution-snapshot.json).
 - **Giấy phép:** **Công cụ CLI và mã nguồn VAS phát hành theo giấy phép [MIT](LICENSE).** Từng skill và tài nguyên đi kèm có thể áp dụng giấy phép riêng (bao gồm một số mục giới hạn phi thương mại). Vui lòng xem tệp `LICENSE`, `NOTICE` hoặc metadata nguồn của từng skill trước khi sử dụng hoặc phân phối lại.
+
+### Thử VAS Studio
+
+Từ một mẫu Remix, chọn **Mở trong Studio** rồi lưu dự án. Bạn có thể đổi agent,
+ghi tiến độ và tải bản sao JSON. Để chọn quy tắc cho phiên hiện tại, mở bản xuất
+từ `./vas memory export --format json --output context.json` trong Studio.
+Dự án lưu trong trình duyệt theo từng địa chỉ website. Bản Preview có kho dữ liệu riêng.

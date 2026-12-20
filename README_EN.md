@@ -32,3 +32,10 @@ cd vie-agentic-skills
 ```
 
 See [README.md](README.md) and [CATALOG.md](CATALOG.md) for complete CLI options, license attribution, and security review guidelines.
+
+### Try VAS Studio
+
+Open a Remix template in Studio and save it as a project. Change the handoff
+agent, record progress and download a JSON backup. Open a Memory export from
+`./vas memory export --format json --output context.json` to select rules for
+this session. Projects stay in the browser for each site address. Preview data is separate.

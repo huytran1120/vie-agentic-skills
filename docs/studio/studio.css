@@ -1,0 +1,35 @@
+.studio-header .header-inner { justify-content: space-between; }
+.studio-nav { display: flex; align-items: center; gap: 16px; }
+.studio-main { padding-block: clamp(25px, 5vw, 68px); }
+.studio-main h1 { margin: 0; font-size: clamp(2.4rem, 5vw, 4.5rem); letter-spacing: -.055em; }
+.studio-main h2 { margin: 0 0 14px; font-size: 1.3rem; line-height: 1.25; }
+.studio-main h3 { margin: 0 0 6px; font-size: 1rem; }
+.studio-main p { margin-block: 6px 12px; }
+.studio-grid { display: grid; gap: 24px; grid-template-columns: minmax(155px, .72fr) minmax(0, 2fr) minmax(210px, 1.15fr); }
+.studio-grid > * { min-width: 0; overflow-wrap: anywhere; padding-block: 16px; border-top: 1px solid var(--line); }
+.studio-field { display: grid; gap: 6px; margin-block: 13px; }
+.studio-main input:not([type=checkbox]), .studio-main select, .studio-main textarea {
+  width: 100%; min-width: 0; padding: 9px; border: 1px solid var(--line); border-radius: 8px;
+  color: var(--ink); background: var(--surface); font: inherit;
+}
+.studio-main textarea { resize: vertical; }
+.studio-main [hidden] { display: none !important; }
+.studio-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-block: 12px; }
+.studio-main button { white-space: normal; text-align: start; }
+.studio-project { display: block; width: 100%; margin-block: 6px; }
+.studio-project[aria-current=true] { background: var(--soft); font-weight: 700; }
+.studio-step { padding: 12px 0; border-top: 1px solid var(--line); }
+.studio-step > p, .studio-note { color: var(--muted); font-size: .92rem; }
+.studio-check { display: flex; align-items: start; gap: 8px; margin-block: 10px; }
+.studio-check input { flex: none; margin-top: .35em; }
+.studio-memory-text { white-space: pre-wrap; }
+#studio-status { color: var(--accent); min-height: 1.6em; }
+@media (max-width: 920px) {
+  .studio-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .studio-projects { grid-column: 1 / -1; }
+}
+@media (max-width: 620px) { .studio-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+
+#studio-sections { display: none; margin-block: 10px 16px; }
+.studio-grid > * { scroll-margin-top: 75px; }
+@media (max-width: 620px) { #studio-sections:not([hidden]) { display: flex; flex-wrap: wrap; } }

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <title>VAS Studio</title>
+  <link rel="icon" href="../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../catalog.css">
+  <link rel="stylesheet" href="./studio.css">
+  <script src="../workflow-format.js" defer></script>
+  <script src="./store.js" defer></script>
+  <script src="./studio.js" defer></script>
+</head>
+<body>
+<header class="site-header studio-header">
+  <div class="shell header-inner">
+    <a href="../" class="brand"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+    <nav class="studio-nav" aria-label="VAS">
+      <a id="studio-remix" href="../remix/">Remix</a>
+      <a id="studio-language" href="?lang=en" hreflang="en">EN</a>
+      <button type="button" class="icon-button" id="studio-theme" aria-label="Đổi giao diện" aria-pressed="false">◐</button>
+    </nav>
+  </div>
+</header>
+<main class="shell studio-main">
+  <h1>VAS Studio</h1>
+  <p id="studio-status" role="status"></p>
+  <noscript>Studio cần JavaScript để lưu dự án trên trình duyệt. Studio requires JavaScript to save projects in your browser.</noscript>
+  <nav id="studio-sections" class="studio-nav" aria-label="Studio" hidden></nav>
+  <div id="studio-body" class="studio-grid" hidden>
+    <aside class="studio-projects" id="studio-projects"></aside>
+    <section id="studio-editor" aria-labelledby="studio-editor-title"></section>
+    <aside id="studio-handoff" aria-labelledby="studio-handoff-title"></aside>
+  </div>
+</main>
+</body>
+</html>

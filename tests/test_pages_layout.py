@@ -80,7 +80,7 @@ class PagesLayoutTests(unittest.TestCase):
                 f"--user-data-dir={temp}", "--dump-dom", "--window-size=1600,1100",
             ]
             query = "?artifact" if reduced_motion else ""
-            if fixture == "workspace-layout.html":
+            if fixture in ("workspace-layout.html", "studio-layout.html"):
                 # Virtual time can outrun asynchronous disk I/O in headless Chrome.
                 self.server.workspace_done.clear()
                 query = "?artifact&idb-test"
@@ -126,6 +126,9 @@ class PagesLayoutTests(unittest.TestCase):
 
     def test_workspace(self):
         self.check_layout(reduced_motion=True, fixture="workspace-layout.html")
+
+    def test_studio(self):
+        self.check_layout(reduced_motion=True, fixture="studio-layout.html")
 
     def test_home_workflow_generator(self):
         self.check_layout(reduced_motion=True, fixture="home-layout.html")

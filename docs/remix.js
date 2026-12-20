@@ -161,6 +161,22 @@
       copy.disabled = combined.disabled = !prompt.value.trim();
     }
   }
+  const studioLink = document.getElementById('remix-to-studio');
+  if (studioLink) {
+    const updateStudioLink = () => {
+      const url = new URL(studioLink.href);
+      url.searchParams.set('agent',picker.value);
+      studioLink.href = url.href;
+    };
+    picker.addEventListener('change',updateStudioLink);
+    updateStudioLink();
+    studioLink.addEventListener('click',()=>{
+      try {
+        const slug = new URL(studioLink.href).searchParams.get('remix');
+        sessionStorage.setItem('vas-studio-remix-v1',JSON.stringify({slug,lang,goal:prompt.value.slice(0,4000)}));
+      } catch { /* Studio can still open the public template. */ }
+    });
+  }
   picker.addEventListener('change', update);
   // A slow embedded preview can finish after a copy. Keep the fallback visible.
   window.addEventListener('pageshow', event => { if (event.persisted) update(); });

@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<title>Studio browser regression</title><pre id="layout-result">Running</pre>
+<script>
+(async()=>{
+  const hold=location.search.includes('idb-test');
+  if (hold) new Image().src='/__workspace_wait';
+  const errors=[], measurements=[];
+  const frame=document.createElement('iframe');
+  frame.height=900;
+  document.body.append(frame);
+  const find=selector=>frame.contentDocument.querySelector(selector);
+  const win=()=>frame.contentWindow;
+  const check=(ok,message)=>{if(!ok)throw Error(message);};
+  const wait=async assertion=>{
+    for(let i=0;i<260;i++){
+      if(assertion())return;
+      await new Promise(resolve=>setTimeout(resolve,25));
+    }
+    throw Error('Timed out waiting for Studio');
+  };
+  const load=async route=>{
+    await new Promise(resolve=>{
+      frame.onload=resolve;
+      frame.src='../_site/'+route;
+    });
+  };
+  const upload=(selector,value)=>{
+    const input=find(selector);
+    const transfer=new (win().DataTransfer)();
+    transfer.items.add(new (win().File)([value],'input.json',{type:'application/json'}));
+    input.files=transfer.files;
+    input.dispatchEvent(new (win().Event)('change',{bubbles:true}));
+  };
+  try {
+    await load('remix/manim/');
+    await wait(()=>!find('#remix-install')?.disabled && find('#remix-to-studio'));
+    find('#remix-agent').value='codex';
+    find('#remix-agent').dispatchEvent(new (win().Event)('change',{bubbles:true}));
+    find('#remix-prompt').value='Private test brief';
+    const loaded=new Promise(resolve=>{frame.onload=resolve;});
+    find('#remix-to-studio').click();
+    await loaded;
+    await wait(()=>find('#studio-save'));
+    check(find('#studio-goal').value==='Private test brief','Remix goal transfer');
+    check(find('#studio-agent').value==='codex','Remix agent transfer');
+    check(!win().location.href.includes('Private'),'Private text stays outside URL');
+    const steps=[...frame.contentDocument.querySelectorAll('.studio-step h3')].map(node=>node.textContent).join(',');
+    find('#studio-save').click();
+    await wait(()=>find('#studio-backup'));
+    find('#studio-agent').value='claude';
+    find('#studio-agent').dispatchEvent(new (win().Event)('change',{bubbles:true}));
+    check(find('#studio-command').value.includes('--target claude'),'updated agent handoff');
+    find('#studio-done-0').checked=true;
+    find('#studio-note-0').value='Draft reviewed';
+    find('#studio-result-0').value='draft.mp4';
+    upload('#studio-memory',JSON.stringify({schema:'vas-context',version:1,rules:[
+      {id:'subtitles',text:'Use Vietnamese subtitles',source:'review',active:true,expires:null},
+    ]}));
+    await wait(()=>find('#studio-handoff input[type=checkbox]'));
+    check(!find('#studio-prompt').value.includes('Use Vietnamese subtitles'),'context opt in');
+    find('#studio-handoff input[type=checkbox]').click();
+    check(find('#studio-prompt').value.includes('Use Vietnamese subtitles'),'selected context in prompt');
+    find('#studio-save').click();
+    const local=Object.values(localStorage).join('\n');
+    check(!local.includes('Use Vietnamese subtitles'),'Memory excluded from persisted state');
+    await load('studio/?lang=vi');
+    await wait(()=>find('#studio-backup'));
+    check(find('#studio-agent').value==='claude' && find('#studio-done-0').checked,'agent and progress restored');
+    check(find('#studio-note-0').value==='Draft reviewed' && find('#studio-result-0').value==='draft.mp4','saved output restored');
+    check([...frame.contentDocument.querySelectorAll('.studio-step h3')].map(node=>node.textContent).join(',')===steps,'unchanged steps');
+    const before=Object.values(localStorage).join('\n');
+    upload('#studio-import','{broken');
+    await wait(()=>find('#studio-status').textContent.includes('Không đọc'));
+    check(Object.values(localStorage).join('\n')===before,'invalid backup cannot modify local state');
+    const savedKey=Object.keys(localStorage).find(k=>k.startsWith('vas-studio-project-v1:'));
+    const {current}=JSON.parse(localStorage.getItem(savedKey));
+    upload('#studio-import',JSON.stringify(current));
+    await wait(()=>frame.contentDocument.querySelectorAll('.studio-project').length===2);
+    check(find('#studio-result-0').value==='draft.mp4','valid backup restores into a new project');
+    for (const language of ['en','vi']) {
+      await load('studio/?lang='+language);
+      await wait(()=>find('#studio-save'));
+      for (const width of [320,390,768,1024,1440]) {
+        frame.width=width;
+        const doc=frame.contentDocument.documentElement;
+        check(doc.scrollWidth<=doc.clientWidth+1,'overflow '+width+' '+language);
+        measurements.push({language,width});
+      }
+    }
+  } catch(error) { errors.push(String(error)); }
+  finally {
+    document.getElementById('layout-result').textContent=JSON.stringify({errors,measurements});
+    document.documentElement.dataset.layoutComplete='true';
+    if (hold) await fetch('/__workspace_done');
+  }
+})();
+</script></html>
