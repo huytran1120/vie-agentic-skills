@@ -21,7 +21,7 @@ import time
 import unittest
 import xml.etree.ElementTree as ET
 from unittest.mock import patch
-from urllib.parse import urlparse
+from urllib.parse import quote, urlparse
 from urllib.request import urlopen
 
 
@@ -633,6 +633,18 @@ class PagesBuildTests(unittest.TestCase):
             self.assertTrue(url.startswith(f"https://raw.githubusercontent.com/{PAGES.REPOSITORY}/{REVISION}/skills/"))
         for sid in ids:
             self.assertTrue((output / "skills" / sid / "SKILL.md").is_file(), sid)
+            manifest = json.loads((output / "install-manifests" / f"{sid}.json").read_text())
+            for record in manifest["files"]:
+                rel = Path(manifest["source_path"]) / record["path"]
+                if (output / rel).is_file():
+                    continue
+                # A smaller reader must still offer complete, immutable installs.
+                self.assertTrue(manifest["available"], rel)
+                self.assertEqual(record["url"],
+                                 f"https://raw.githubusercontent.com/{PAGES.REPOSITORY}/{REVISION}/{quote(rel.as_posix())}")
+                original = ROOT / rel
+                self.assertEqual(record["sha256"], sha256(original.read_bytes()).hexdigest(), rel)
+                self.assertEqual(record["executable"], bool(original.stat().st_mode & 0o111), rel)
         skill_pages = list((output / "skill").glob("*/index.html"))
         self.assertGreaterEqual(len(skill_pages), 500)
         for prefix in ("hub", "en/hub"):
