@@ -957,6 +957,7 @@ SKILL_DEEP_GUIDES = {
             "<ul>"
             "<li><strong>Hardware-first routing:</strong> Checks GPU VRAM, Apple Silicon MPS, disk space, and FFmpeg before recommending which stack to install.</li>"
             "<li><strong>Start-with-4 default:</strong> Prioritizes <code>VoxCPM2</code>, <code>MMAudio</code>, <code>faster-whisper</code>, and <code>ACE-Step 1.5</code>, with <code>Kokoro-82M</code> CPU/Mac fallback and <code>Spotify Pedalboard</code> mastering.</li>"
+            "<li><strong>Run on Google Colab GPU:</strong> Launch the zero-NPX starter notebook directly on a T4/L4/A100 GPU via <a href=\"https://colab.research.google.com/github/huytran1120/vie-agentic-skills/blob/main/notebooks/vas-ai-audio-video-studio.ipynb\" rel=\"noopener noreferrer\">Open in Google Colab ↗</a>.</li>"
             "</ul>"
         ),
         "prompts": (
