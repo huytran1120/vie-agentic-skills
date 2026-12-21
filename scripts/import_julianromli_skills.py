@@ -7,6 +7,7 @@ keeps upstream licenses/attributions intact, and omits large reference MP4 video
 """
 
 import json
+import os
 import shutil
 from pathlib import Path
 
@@ -15,8 +16,10 @@ UPSTREAM_REPO = "julianromli/ai-skills"
 UPSTREAM_REV = "98e0b9e705419b684748b8931ea55d66c3d0374d"
 AUTHOR = "julianromli"
 UPSTREAM_DIR = Path(
-    "/Users/huytran/.gemini/antigravity/brain/22476aa7-ad68-4405-9c81-a0132981a31d"
-    "/scratch/julianromli-ai-skills/skills"
+    os.environ.get(
+        "VAS_JULIANROMLI_SRC",
+        str(REPO_ROOT / ".tmp/julianromli-ai-skills/skills"),
+    )
 )
 
 SKILL_CATEGORIES = {

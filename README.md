@@ -9,7 +9,7 @@ VAS tập hợp **5.876 skill** thuộc **119 danh mục** — từ phát triể
 [![Zero NPX](https://img.shields.io/badge/CLI-Python%203%20Zero--NPX-2563eb)](#cai-bang-cli)
 [![License: MIT](https://img.shields.io/badge/Tooling%20License-MIT-slate)](LICENSE)
 
-**[Mở thư viện VAS](https://vie-agentic-skills.vercel.app/?lang=vi)** · [16 Trang chuyên đề](https://vie-agentic-skills.vercel.app/hub/) · [Blog hướng dẫn (60+ bài VI/EN)](https://vie-agentic-skills.vercel.app/blog/) · [Giới thiệu & Tác giả](https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/) · [Danh mục đầy đủ](CATALOG.md) · [Đóng góp](CONTRIBUTING.md)
+**[Mở thư viện VAS](https://vie-agentic-skills.vercel.app/?lang=vi)** · [16 Trang chuyên đề](https://vie-agentic-skills.vercel.app/hub/) · [Blog hướng dẫn (131 bài VI/EN)](https://vie-agentic-skills.vercel.app/blog/) · [Giới thiệu & Tác giả](https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/) · [Danh mục đầy đủ](CATALOG.md) · [Đóng góp](CONTRIBUTING.md)
 
 ---
 

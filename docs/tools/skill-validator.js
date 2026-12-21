@@ -255,9 +255,11 @@ license: MIT
     const hasAbsPath = /(?:\/Users\/|\/home\/|[A-Z]:\\Users\\)/.test(raw);
     if (hasNpx) {
       checks.push({ level: 'warn', text: T.checks.hygieneNpx });
-    } else if (hasAbsPath) {
+    }
+    if (hasAbsPath) {
       checks.push({ level: 'warn', text: T.checks.hygienePath });
-    } else {
+    }
+    if (!hasNpx && !hasAbsPath) {
       checks.push({ level: 'pass', text: T.checks.hygieneOk });
     }
 

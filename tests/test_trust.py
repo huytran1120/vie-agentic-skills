@@ -58,3 +58,34 @@ class TrustTests(unittest.TestCase):
             (bad["metadata"] if key=="llm_requested" else bad)[key] = value
             with self.assertRaises(ValueError):
                 summarize(bad)
+
+    def test_namespaced_skill_publishes_matching_json_report_and_link(self):
+        from scripts.site_builder import trust as site_trust
+
+        sid = "blender-skills/blender-director"
+        entry = {
+            "digest": "0" * 64,
+            "date": "2026-12-21",
+            "score": 0,
+            "recommendation": "SAFE",
+            "coverage": "complete",
+            "inspected": 1,
+            "total": 1,
+            "scripts": False,
+            "findings": {},
+            "categories": [],
+            "rules": [],
+            "limits": [],
+        }
+        entry["status"] = trust.status(entry)
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory)
+            site_trust.publish(
+                out, {sid: entry}, total=1, versions={}, analytics="",
+                shell=lambda **kw: kw["body_html"],
+            )
+            report_file = out / "api/trust/blender-skills/blender-director.json"
+            self.assertTrue(report_file.is_file())
+            self.assertEqual(json.loads(report_file.read_text())["skill"], sid)
+            html = (out / "trust/index.html").read_text()
+            self.assertIn('href="../api/trust/blender-skills/blender-director.json"', html)

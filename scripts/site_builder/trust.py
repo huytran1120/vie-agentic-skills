@@ -35,7 +35,8 @@ def row_html(sid, row, prefix, en, flagship_set=()):
         alerts = " · ".join(f'{k} {counts[k]}' for k in ("CRITICAL","HIGH","MEDIUM","LOW","INFO") if k in counts)
         if not alerts:
             alerts = t("Chưa phát hiện cảnh báo", "No findings reported")
-        data = f'{prefix}api/trust/{slug}.json'
+        report_slug = quote(sid, safe="/")
+        data = f'{prefix}api/trust/{report_slug}.json'
         coverage = {
             "complete": t("Đầy đủ", "Complete"),
             "complete_with_caveats": t("Có giới hạn", "With caveats"),
@@ -69,7 +70,9 @@ def publish(output, entries, total, versions, analytics, shell, flagship_set=())
     summary = {}
     for sid, row in entries.items():
         report = {"skill": sid, "scanner": f"SkillSpector {VERSION}", "mode": "static", **row}
-        (folder / (sid + ".json")).write_text(json.dumps(report, indent=2) + "\n")
+        target = folder / (sid + ".json")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps(report, indent=2) + "\n")
         summary[sid] = [row["status"], row.get("score")]
     (output / "api/trust.json").write_text(json.dumps(summary, separators=(",", ":")))
     paths = ["trust/", "en/trust/"]

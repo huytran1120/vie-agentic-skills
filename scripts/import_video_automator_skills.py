@@ -25,7 +25,7 @@ REQUIRED_NOTICE = "Required Notice: Copyright (c) 2026 bachdyon (https://github.
 DEFAULT_UPSTREAM_DIR = Path(
     os.environ.get(
         "VAS_VIDEO_AUTOMATOR_SRC",
-        "/Users/huytran/.gemini/antigravity/brain/22476aa7-ad68-4405-9c81-a0132981a31d/scratch/video-automator-skills",
+        str(REPO_ROOT / ".tmp/video-automator-skills"),
     )
 )
 

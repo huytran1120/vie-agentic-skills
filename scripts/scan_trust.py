@@ -38,6 +38,7 @@ def scan(sid, manifest, folder):
         if installed_digest(dest) != fingerprint:
             raise ValueError(f"The installation payload changed while staging {sid}")
         path = folder / (sid + ".json")
+        path.parent.mkdir(parents=True, exist_ok=True)
         result = subprocess.run(["skillspector", "scan", str(dest), "--no-llm", "--format", "json",
                                  "--output", str(path)], timeout=1800, cwd=temp,
                                 stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
