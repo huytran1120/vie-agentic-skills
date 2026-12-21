@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Self-host kho prompt nội bộ bằng prompts.chat &amp; Docker</title>
+  <meta name="description" content="Hướng dẫn tự triển khai prompts.chat bằng Docker Compose và PostgreSQL cho doanh nghiệp, kèm cấu hình OAuth, kiểm soát quyền riêng tư và skill VAS.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/tu-trien-khai-kho-prompt-noi-bo-prompts-chat-docker/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Self-host kho prompt nội bộ bằng prompts.chat &amp; Docker">
+  <meta property="og:description" content="Hướng dẫn tự triển khai prompts.chat bằng Docker Compose và PostgreSQL cho doanh nghiệp, kèm cấu hình OAuth, kiểm soát quyền riêng tư và skill VAS.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/tu-trien-khai-kho-prompt-noi-bo-prompts-chat-docker/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/tu-trien-khai-kho-prompt-noi-bo-prompts-chat-docker.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Self-host kho prompt nội bộ bằng prompts.chat &amp; Docker">
+  <meta name="twitter:description" content="Hướng dẫn tự triển khai prompts.chat bằng Docker Compose và PostgreSQL cho doanh nghiệp, kèm cấu hình OAuth, kiểm soát quyền riêng tư và skill VAS.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/tu-trien-khai-kho-prompt-noi-bo-prompts-chat-docker.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Self-host kho prompt nội bộ bằng prompts.chat & Docker","description":"Hướng dẫn tự triển khai prompts.chat bằng Docker Compose và PostgreSQL cho doanh nghiệp, kèm cấu hình OAuth, kiểm soát quyền riêng tư và skill VAS.","url":"https://vie-agentic-skills.vercel.app/blog/tu-trien-khai-kho-prompt-noi-bo-prompts-chat-docker/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/tu-trien-khai-kho-prompt-noi-bo-prompts-chat-docker/","inLanguage":["vi","en"],"datePublished":"2026-12-21","dateModified":"2026-12-21","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/tu-trien-khai-kho-prompt-noi-bo-prompts-chat-docker.jpg"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.876</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,876</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
+  data-page-titles="{&quot;vi&quot;: &quot;Self-host kho prompt nội bộ bằng prompts.chat &amp; Docker&quot;, &quot;en&quot;: &quot;Self-Host a Private Prompt Library with prompts.chat&quot;}"
+  data-page-descriptions="{&quot;vi&quot;: &quot;Hướng dẫn tự triển khai prompts.chat bằng Docker Compose và PostgreSQL cho doanh nghiệp, kèm cấu hình OAuth, kiểm soát quyền riêng tư và skill VAS.&quot;, &quot;en&quot;: &quot;Deploy a private prompts.chat library with Docker Compose and PostgreSQL, configure GitHub or Google OAuth, control telemetry, and pair VAS skills.&quot;}">
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Self-Hosting · Docker · PostgreSQL · prompts.chat</span><span data-language="en" hidden>Self-Hosting · Docker · PostgreSQL · prompts.chat</span></p>
+    <h1><span data-language="vi">Self-host kho prompt nội bộ cho doanh nghiệp với prompts.chat và Docker Compose</span><span data-language="en" hidden>Self-Host a Private Enterprise Prompt Library with prompts.chat and Docker Compose</span></h1>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-21">2026-12-21</time></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/tu-trien-khai-kho-prompt-noi-bo-prompts-chat-docker.jpg" alt="Biểu ngữ chính thức của nền tảng mã nguồn mở prompts.chat với tính năng tự triển khai, MCP Server và thư viện prompt cộng đồng" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
+
+      <p class="guide-lead" data-language="vi">Khi đội ngũ kỹ thuật chia sẻ prompt qua tài liệu rời rạc hoặc dán trực tiếp lên các kho công khai, rủi ro lộ quy trình nội bộ và thất lạc phiên bản tăng lên rất nhanh. Kho mã nguồn mở <a href="https://github.com/f/prompts.chat" target="_blank" rel="noopener noreferrer">f/prompts.chat</a> (tiền thân là <em>Awesome ChatGPT Prompts</em>, kiểm chứng tại commit <code>0b5fb18b</code>) cung cấp trọn bộ ứng dụng Next.js + Prisma + PostgreSQL cho phép tổ chức tự triển khai thư viện prompt riêng tư với kiểm soát phiên bản, quy trình Change Request và đăng nhập OAuth.</p>
+      <p class="guide-lead" data-language="en" hidden>Sharing internal prompts in ad-hoc docs or public boards quickly causes version drift and accidental exposure of proprietary workflows. The open-source repository <a href="https://github.com/f/prompts.chat" target="_blank" rel="noopener noreferrer">f/prompts.chat</a> (formerly <em>Awesome ChatGPT Prompts</em>, verified at commit <code>0b5fb18b</code>) ships a full Next.js, Prisma, and PostgreSQL application so teams can self-host a private prompt catalog with version history, change requests, and OAuth access control.</p>
+
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#kien-truc-va-giay-phep"><span data-language="vi">1. Kiến trúc hệ thống &amp; mô hình giấy phép kép MIT / CC0</span><span data-language="en" hidden>1. Architecture &amp; Dual MIT / CC0 Licensing Model</span></a></li>
+          <li><a href="#trien-khai-docker"><span data-language="vi">2. Triển khai nhanh bằng Docker Compose và biến môi trường</span><span data-language="en" hidden>2. Docker Compose Deployment &amp; Environment Variables</span></a></li>
+          <li><a href="#bao-mat-va-kiem-soat"><span data-language="vi">3. Lưu ý quyền riêng tư: tắt Sentry mặc định &amp; tách DB</span><span data-language="en" hidden>3. Privacy Hardening: Sentry Opt-Out &amp; Standalone Postgres</span></a></li>
+          <li><a href="#cai-skill-vas"><span data-language="vi">4. Kết hợp bộ skill Docker, Next.js và Prisma trên VAS</span><span data-language="en" hidden>4. Pair with Zero-NPX Docker, Next.js &amp; Prisma VAS Skills</span></a></li>
+          <li><a href="#faq-self-host"><span data-language="vi">5. Đánh đổi thực tế &amp; câu hỏi thường gặp</span><span data-language="en" hidden>5. Practical Tradeoffs &amp; Frequently Asked Questions</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="kien-truc-va-giay-phep"><span data-language="vi">1. Kiến trúc hệ thống &amp; mô hình giấy phép kép MIT / CC0</span><span data-language="en" hidden>1. Architecture &amp; Dual MIT / CC0 Licensing Model</span></h2>
+      <div data-language="vi">
+        <p>Khác với các kho chỉ lưu tệp Markdown tĩnh, mã nguồn <code>prompts.chat</code> vận hành như một ứng dụng web đa người dùng hoàn chỉnh. Dữ liệu đi từ giao diện Next.js (App Router) qua tầng ORM Prisma vào PostgreSQL, hỗ trợ tìm kiếm từ khóa, tìm kiếm ngữ nghĩa tùy chọn bằng <code>OPENAI_API_KEY</code>, bình chọn, lưu riêng tư và quản lý thay đổi tương tự Pull Request.</p>
+        <div class="guide-table-wrap"><table>
+          <thead><tr><th>Thành phần</th><th>Công nghệ / Đường dẫn nguồn</th><th>Giấy phép áp dụng</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Mã nguồn web &amp; giao diện</strong></td><td>Next.js, TypeScript (<code>src/</code>, <code>next.config.ts</code>)</td><td>MIT License (<code>LICENSE-MIT</code>)</td></tr>
+            <tr><td><strong>Cơ sở dữ liệu &amp; schema</strong></td><td>PostgreSQL + Prisma (<code>prisma/</code>)</td><td>MIT License</td></tr>
+            <tr><td><strong>Dữ liệu prompt cộng đồng</strong></td><td><code>prompts.csv</code>, <code>PROMPTS.md</code></td><td>CC0 1.0 Universal (Public Domain)</td></tr>
+            <tr><td><strong>Đóng gói container</strong></td><td><code>compose.yml</code>, <code>docker/Dockerfile</code></td><td>MIT License</td></tr>
+          </tbody>
+        </table></div>
+        <p><em>Ghi chú nguồn ảnh:</em> Ảnh bìa bài viết sử dụng tệp <code>public/og.png</code> từ kho mã nguồn mở <code>f/prompts.chat</code> dưới giấy phép MIT, được tối ưu kích thước về 1200×675 JPEG cho trang blog VAS.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Unlike static Markdown prompt lists, <code>prompts.chat</code> runs as a multi-user web platform. Requests move through the Next.js App Router and Prisma ORM into PostgreSQL, supporting category browsing, optional semantic search via <code>OPENAI_API_KEY</code>, private prompts, voting, and PR-style change requests.</p>
+        <div class="guide-table-wrap"><table>
+          <thead><tr><th>Component</th><th>Stack / Source Path</th><th>License</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Web application &amp; UI</strong></td><td>Next.js, TypeScript (<code>src/</code>, <code>next.config.ts</code>)</td><td>MIT License (<code>LICENSE-MIT</code>)</td></tr>
+            <tr><td><strong>Database &amp; migrations</strong></td><td>PostgreSQL + Prisma (<code>prisma/</code>)</td><td>MIT License</td></tr>
+            <tr><td><strong>Prompt dataset</strong></td><td><code>prompts.csv</code>, <code>PROMPTS.md</code></td><td>CC0 1.0 Universal (Public Domain)</td></tr>
+            <tr><td><strong>Container packaging</strong></td><td><code>compose.yml</code>, <code>docker/Dockerfile</code></td><td>MIT License</td></tr>
+          </tbody>
+        </table></div>
+        <p><em>Image attribution:</em> The cover image is adapted from <code>public/og.png</code> in <code>f/prompts.chat</code> under the MIT License and optimized to a 1200×675 JPEG for VAS.</p>
+      </div>
+
+      <h2 id="trien-khai-docker"><span data-language="vi">2. Triển khai nhanh bằng Docker Compose và biến môi trường</span><span data-language="en" hidden>2. Docker Compose Deployment &amp; Environment Variables</span></h2>
+      <div data-language="vi">
+        <p>Theo tài liệu <code>SELF-HOSTING.md</code> và <code>DOCKER.md</code> trong repo gốc, bản chạy cục bộ yêu cầu <strong>Node.js 24.x</strong> và <strong>PostgreSQL</strong>, hoặc chạy trọn gói bằng Docker Compose mà không cần cài Node trực tiếp lên máy chủ. Các lệnh dưới đây là hướng dẫn chính thức trích từ tài liệu nguồn (chưa thực thi trực tiếp trên máy xuất bản bài viết):</p>
+        <pre><code>git clone https://github.com/f/prompts.chat.git
+cd prompts.chat
+cp .env.example .env
+# Khởi chạy bằng image dựng sẵn hoặc thêm --build để build cục bộ
+docker compose up -d --build</code></pre>
+        <p>Sau khi container khởi động thành công, ứng dụng lắng nghe mặc định tại cổng <code>http://localhost:4444</code> (ánh xạ vào cổng <code>3000</code> bên trong container). Tối thiểu bạn cần khai báo <code>DATABASE_URL</code>, <code>AUTH_SECRET</code> (sinh bằng <code>openssl rand -base64 32</code>) và một nhà cung cấp OAuth (<code>AUTH_GITHUB_ID</code>/<code>AUTH_GITHUB_SECRET</code> hoặc <code>AUTH_GOOGLE_ID</code>/<code>AUTH_GOOGLE_SECRET</code>).</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>According to <code>SELF-HOSTING.md</code> and <code>DOCKER.md</code>, a native setup requires <strong>Node.js 24.x</strong> and <strong>PostgreSQL</strong>, while Docker Compose lets you boot the entire stack without installing Node on the host. The commands below follow the upstream docs (documented from source rather than executed on the publishing machine):</p>
+        <pre><code>git clone https://github.com/f/prompts.chat.git
+cd prompts.chat
+cp .env.example .env
+# Launch with the pre-built image or append --build to build locally
+docker compose up -d --build</code></pre>
+        <p>Once healthy, the service responds on <code>http://localhost:4444</code> (mapped to container port <code>3000</code>). At minimum, configure <code>DATABASE_URL</code>, <code>AUTH_SECRET</code> (generated via <code>openssl rand -base64 32</code>), and at least one OAuth provider (<code>AUTH_GITHUB_ID</code>/<code>AUTH_GITHUB_SECRET</code> or <code>AUTH_GOOGLE_ID</code>/<code>AUTH_GOOGLE_SECRET</code>).</p>
+      </div>
+
+      <h2 id="bao-mat-va-kiem-soat"><span data-language="vi">3. Lưu ý quyền riêng tư: tắt Sentry mặc định &amp; tách DB</span><span data-language="en" hidden>3. Privacy Hardening: Sentry Opt-Out &amp; Standalone Postgres</span></h2>
+      <div data-language="vi">
+        <p>Một chi tiết rất dễ bị bỏ qua trong <code>SELF-HOSTING.md</code> là biến <code>NEXT_PUBLIC_SENTRY_ENABLED</code>: bản build production sẽ gửi báo cáo lỗi về dự án Sentry của upstream nếu biến này không được đặt thành <code>false</code> <strong>ngay tại thời điểm build</strong>. Khi triển khai nội bộ, hãy luôn khóa chặt 3 điểm sau:</p>
+        <ul>
+          <li><strong>Tắt telemetry trước khi build image:</strong> Đặt <code>NEXT_PUBLIC_SENTRY_ENABLED=false</code> trong <code>.env</code> và đối số build để tránh rò rỉ stack trace nội bộ ra ngoài.</li>
+          <li><strong>Tách riêng PostgreSQL được quản lý:</strong> Với môi trường production, dùng container standalone trỏ <code>DATABASE_URL</code> tới PostgreSQL riêng có backup định kỳ và giới hạn mạng VPC.</li>
+          <li><strong>Chỉ bật tìm kiếm ngữ nghĩa khi được duyệt dữ liệu:</strong> Không đặt <code>OPENAI_API_KEY</code> nếu chính sách công ty cấm gửi nội dung prompt ra API bên thứ ba.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <p>One easy-to-miss detail in <code>SELF-HOSTING.md</code> is <code>NEXT_PUBLIC_SENTRY_ENABLED</code>: production builds report errors to the upstream Sentry project unless this variable is set to <code>false</code> <strong>at build time</strong>. For private deployments, apply three guardrails:</p>
+        <ul>
+          <li><strong>Disable upstream error reporting before building:</strong> Set <code>NEXT_PUBLIC_SENTRY_ENABLED=false</code> in <code>.env</code> and build args so stack traces never leave your network.</li>
+          <li><strong>Use managed or isolated PostgreSQL:</strong> Run the standalone container pointed at a backed-up Postgres instance inside your VPC.</li>
+          <li><strong>Gate semantic search:</strong> Omit <code>OPENAI_API_KEY</code> if company policy prohibits sending prompt text to external embedding APIs.</li>
+        </ul>
+      </div>
+
+      <h2 id="cai-skill-vas"><span data-language="vi">4. Kết hợp bộ skill Docker, Next.js và Prisma trên VAS</span><span data-language="en" hidden>4. Pair with Zero-NPX Docker, Next.js &amp; Prisma VAS Skills</span></h2>
+      <div data-language="vi">
+        <p>Để AI coding agent kiểm tra cấu hình Docker, tối ưu Dockerfile và rà soát schema Prisma trước khi đưa kho prompt nội bộ lên server, cài bộ skill chuyên biệt từ VAS bằng CLI Python 3 (không dùng <code>npx</code>):</p>
+        <pre><code>./vas install docker-expert nextjs-best-practices prisma-expert prompt-engineering --target codex --mode link</code></pre>
+        <p>Các runbook tương ứng trong thư viện: <a data-catalog-skill="docker-expert" href="../../?lang=vi&amp;skill=docker-expert&amp;agent=codex"><code>docker-expert</code></a>, <a data-catalog-skill="nextjs-best-practices" href="../../?lang=vi&amp;skill=nextjs-best-practices&amp;agent=codex"><code>nextjs-best-practices</code></a>, <a data-catalog-skill="prisma-expert" href="../../?lang=vi&amp;skill=prisma-expert&amp;agent=codex"><code>prisma-expert</code></a> và <a data-catalog-skill="prompt-engineering" href="../../?lang=vi&amp;skill=prompt-engineering&amp;agent=codex"><code>prompt-engineering</code></a>. Lưu ý: cài skill chỉ cung cấp quy trình kiểm tra cho agent, không tự cài Docker Engine hay PostgreSQL.</p>
+        <p><strong>Prompt dùng ngay để rà soát bản self-host trước khi chạy production:</strong></p>
+        <pre><code>Đầu vào: compose.yml, docker/Dockerfile, .env.example và prisma/schema.prisma trong repo prompts.chat.
+Nhiệm vụ: Kiểm tra toàn bộ cấu hình bảo mật và vận hành cho bản triển khai nội bộ.
+Ràng buộc: Xác minh NEXT_PUBLIC_SENTRY_ENABLED=false ở build-time, không lộ secret trong layer Docker, tách volume PostgreSQL và bật healthcheck.
+Đầu ra: Bảng lỗi theo mức độ rủi ro (Cao/Trung bình/Thấp) kèm patch compose.override.yml tối thiểu.
+Tự kiểm tra: Xác nhận mọi biến môi trường bắt buộc đều có mô tả rõ và không chứa khóa mẫu thật.</code></pre>
+        <p>Đọc tiếp các bài liên quan trong cụm VAS: <a href="../dong-goi-docker-chuan-production-voi-ai-agent/" data-guide-link>Đóng gói Docker chuẩn production với AI agent</a>, <a href="../ket-noi-prompts-chat-mcp-server-va-claude-code-plugin/" data-guide-link>Kết nối prompts.chat MCP Server &amp; Claude Code Plugin</a> và <a href="../agent-skills-mcp-agents-md/" data-guide-link>Phân biệt Agent Skills, MCP và AGENTS.md</a>.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>To have your coding agent harden Dockerfiles, validate Next.js production builds, and review Prisma migrations before shipping an internal prompt hub, install these VAS runbooks via Python 3 (Zero-NPX):</p>
+        <pre><code>./vas install docker-expert nextjs-best-practices prisma-expert prompt-engineering --target codex --mode link</code></pre>
+        <p>Explore each runbook in VAS: <a data-catalog-skill="docker-expert" href="../../?lang=en&amp;skill=docker-expert&amp;agent=codex"><code>docker-expert</code></a>, <a data-catalog-skill="nextjs-best-practices" href="../../?lang=en&amp;skill=nextjs-best-practices&amp;agent=codex"><code>nextjs-best-practices</code></a>, <a data-catalog-skill="prisma-expert" href="../../?lang=en&amp;skill=prisma-expert&amp;agent=codex"><code>prisma-expert</code></a>, and <a data-catalog-skill="prompt-engineering" href="../../?lang=en&amp;skill=prompt-engineering&amp;agent=codex"><code>prompt-engineering</code></a>. Installing skills gives your agent structured checklists; Docker and PostgreSQL remain separate prerequisites.</p>
+        <p><strong>Ready-to-use pre-production audit prompt:</strong></p>
+        <pre><code>Inputs: compose.yml, docker/Dockerfile, .env.example, and prisma/schema.prisma from prompts.chat.
+Task: Audit the self-hosted deployment for security, privacy, and operational reliability.
+Constraints: Verify NEXT_PUBLIC_SENTRY_ENABLED=false at build time, keep secrets out of image layers, persist Postgres volumes, and add container healthchecks.
+Deliverable: Severity-ranked findings table plus a minimal compose.override.yml patch.
+Self-check: Confirm every required environment variable is documented and no placeholder credentials remain active.</code></pre>
+        <p>Continue reading on VAS: <a href="../dong-goi-docker-chuan-production-voi-ai-agent/" data-guide-link>Production Docker packaging with AI agents</a>, <a href="../ket-noi-prompts-chat-mcp-server-va-claude-code-plugin/" data-guide-link>Connecting prompts.chat MCP Server &amp; Claude Code Plugin</a>, and <a href="../agent-skills-mcp-agents-md/" data-guide-link>Agent Skills vs MCP vs AGENTS.md</a>.</p>
+      </div>
+
+      <h2 id="faq-self-host"><span data-language="vi">5. Đánh đổi thực tế &amp; câu hỏi thường gặp</span><span data-language="en" hidden>5. Practical Tradeoffs &amp; Frequently Asked Questions</span></h2>
+      <div data-language="vi">
+        <ul>
+          <li><strong>Khi nào nên self-host <code>prompts.chat</code> thay vì chỉ dùng repo Git + VAS?</strong> Nếu đội ngũ có nhiều người phi kỹ thuật (marketing, CSKH, vận hành) cần giao diện web để tìm, điền biến và đề xuất chỉnh sửa prompt, self-host rất đáng giá. Nếu chỉ có lập trình viên làm việc trong IDE, lưu <code>SKILL.md</code> cục bộ với VAS sẽ nhẹ và không tốn chi phí vận hành PostgreSQL.</li>
+          <li><strong>Dữ liệu prompt gốc có được dùng cho thương mại không?</strong> Có — phần dữ liệu <code>prompts.csv</code> và <code>PROMPTS.md</code> phát hành theo CC0 1.0 Universal, còn mã nguồn ứng dụng theo MIT License.</li>
+          <li><strong>Có bắt buộc phải dùng OpenAI API không?</strong> Không. <code>OPENAI_API_KEY</code> chỉ tùy chọn cho tính năng tìm kiếm ngữ nghĩa; hệ thống vẫn chạy tìm kiếm từ khóa và lọc danh mục bình thường khi bỏ trống.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <ul>
+          <li><strong>When should you self-host <code>prompts.chat</code> instead of using Git + VAS alone?</strong> Self-hosting shines when non-engineering teams (marketing, support, operations) need a searchable web portal with inline variable filling and review workflows. For engineer-only teams working inside IDEs, local <code>SKILL.md</code> files managed via VAS avoid database hosting overhead.</li>
+          <li><strong>Can the upstream prompt dataset be used commercially?</strong> Yes—<code>prompts.csv</code> and <code>PROMPTS.md</code> are dedicated under CC0 1.0 Universal, while the application source code uses the MIT License.</li>
+          <li><strong>Is an OpenAI API key mandatory?</strong> No. <code>OPENAI_API_KEY</code> is optional for semantic search; keyword search and category filtering work without external AI keys.</li>
+        </ul>
+      </div>
+    </article>
+
+    <aside class="guide-companion" aria-label="Skill liên quan">
+      <p class="guide-eyebrow"><span data-language="vi">Bộ skill gợi ý</span><span data-language="en" hidden>Recommended skills</span></p>
+      <h2><span data-language="vi">Self-host &amp; Hạ tầng</span><span data-language="en" hidden>Self-Hosting Stack</span></h2>
+      <p><span data-language="vi">Cài nhanh các runbook Docker, Next.js và Prisma không cần NPX để vận hành kho prompt nội bộ an toàn.</span><span data-language="en" hidden>Install Zero-NPX Docker, Next.js, and Prisma runbooks to harden your private prompt server.</span></p>
+      <a class="button primary" data-catalog-skill="docker-expert" href="../../?lang=vi&amp;skill=docker-expert&amp;agent=codex"><span data-language="vi">Mở docker-expert →</span><span data-language="en" hidden>Open docker-expert →</span></a>
+      <a class="text-link" data-catalog-skill="nextjs-best-practices" href="../../?lang=vi&amp;skill=nextjs-best-practices&amp;agent=codex">nextjs-best-practices ↗</a>
+      <a class="text-link" data-catalog-skill="prisma-expert" href="../../?lang=vi&amp;skill=prisma-expert&amp;agent=codex">prisma-expert ↗</a>
+      <a class="text-link" data-catalog-skill="prompt-engineering" href="../../?lang=vi&amp;skill=prompt-engineering&amp;agent=codex">prompt-engineering ↗</a>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Thư viện skill AI mã nguồn mở. Quy trình rõ ràng, không cần NPX.</span><span data-language="en" hidden>Open-source AI agent skills. Clear playbooks, zero NPX.</span></p><div><a href="../../" data-home><span data-language="vi">Thư viện skill</span><span data-language="en" hidden>Skill library</span></a><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body>
+</html>

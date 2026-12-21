@@ -18,6 +18,11 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 PRIMARY = "https://vie-agentic-skills.vercel.app/"
 SLUGS = (
+    'tu-trien-khai-kho-prompt-noi-bo-prompts-chat-docker',
+    'ket-noi-prompts-chat-mcp-server-va-claude-code-plugin',
+    'xay-dung-va-kiem-dinh-prompt-chuan-typescript-voi-prompts-chat-sdk',
+    'chuyen-hoa-prompt-thanh-agent-skill-va-bot-teams-prompts-chat-vas',
+    'tom-luoc-the-interactive-book-of-prompting-prompts-chat',
     'viet-prompt-anh-chan-dung-ai-7-khoi-va-so-sanh-da-model',
     '13-cong-cu-ma-nguon-mo-san-xuat-video-ai-tu-dong-cho-agent',
     'tao-video-ugc-ai-nhat-quan-nhan-vat-5-buoc-character-sheet',

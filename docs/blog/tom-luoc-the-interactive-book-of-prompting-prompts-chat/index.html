@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tóm lược 29 chương Interactive Book of Prompting (VAS)</title>
+  <meta name="description" content="Hệ thống hóa 29 chương sách mã nguồn mở The Interactive Book of Prompting trong prompts.chat từ Role Prompting, JSON/YAML tới Context &amp; Loop Engineering.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/tom-luoc-the-interactive-book-of-prompting-prompts-chat/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Tóm lược 29 chương Interactive Book of Prompting (VAS)">
+  <meta property="og:description" content="Hệ thống hóa 29 chương sách mã nguồn mở The Interactive Book of Prompting trong prompts.chat từ Role Prompting, JSON/YAML tới Context &amp; Loop Engineering.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/tom-luoc-the-interactive-book-of-prompting-prompts-chat/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/tom-luoc-the-interactive-book-of-prompting-prompts-chat.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tóm lược 29 chương Interactive Book of Prompting (VAS)">
+  <meta name="twitter:description" content="Hệ thống hóa 29 chương sách mã nguồn mở The Interactive Book of Prompting trong prompts.chat từ Role Prompting, JSON/YAML tới Context &amp; Loop Engineering.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/tom-luoc-the-interactive-book-of-prompting-prompts-chat.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Tóm lược 29 chương Interactive Book of Prompting (VAS)","description":"Hệ thống hóa 29 chương sách mã nguồn mở The Interactive Book of Prompting trong prompts.chat từ Role Prompting, JSON/YAML tới Context & Loop Engineering.","url":"https://vie-agentic-skills.vercel.app/blog/tom-luoc-the-interactive-book-of-prompting-prompts-chat/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/tom-luoc-the-interactive-book-of-prompting-prompts-chat/","inLanguage":["vi","en"],"datePublished":"2026-12-21","dateModified":"2026-12-21","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/tom-luoc-the-interactive-book-of-prompting-prompts-chat.jpg"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.876</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,876</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
+  data-page-titles="{&quot;vi&quot;: &quot;Tóm lược 29 chương Interactive Book of Prompting (VAS)&quot;, &quot;en&quot;: &quot;29-Chapter Guide to The Interactive Book of Prompting&quot;}"
+  data-page-descriptions="{&quot;vi&quot;: &quot;Hệ thống hóa 29 chương sách mã nguồn mở The Interactive Book of Prompting trong prompts.chat từ Role Prompting, JSON/YAML tới Context &amp; Loop Engineering.&quot;, &quot;en&quot;: &quot;Distill all 29 open-source chapters of The Interactive Book of Prompting in prompts.chat—from role prompting and JSON schemas to loop engineering.&quot;}">
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Prompt Engineering · Context &amp; Loop Engineering · Book Guide</span><span data-language="en" hidden>Prompt Engineering · Context &amp; Loop Engineering · Book Guide</span></p>
+    <h1><span data-language="vi">Bản đồ 29 chương The Interactive Book of Prompting: từ cấu trúc cơ bản tới Context &amp; Loop Engineering</span><span data-language="en" hidden>29-Chapter Map of The Interactive Book of Prompting: From Core Anatomy to Context &amp; Loop Engineering</span></h1>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-21">2026-12-21</time></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/tom-luoc-the-interactive-book-of-prompting-prompts-chat.jpg" alt="Ảnh bìa cuốn The Interactive Book of Prompting của Fatih Kadir Akın đặt trên bàn gỗ cùng sổ ghi chép chiến lược prompt engineering" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
+
+      <p class="guide-lead" data-language="vi">Ít lập trình viên biết rằng bên trong thư mục <code>src/content/book/</code> của <a href="https://github.com/f/prompts.chat" target="_blank" rel="noopener noreferrer">f/prompts.chat</a> (commit <code>0b5fb18b</code>, giấy phép MIT) chứa trọn vẹn <strong>29 chương sách tương tác mã nguồn mở</strong> về kỹ thuật viết prompt hiện đại — đi từ nền tảng mô hình, cấu trúc JSON/YAML cho đến những chủ đề rất sát thực tế agent năm 2026 như <em>Context Engineering</em>, <em>Loop Engineering</em>, <em>From Prompt to Team</em> và <em>Agents &amp; Skills</em>.</p>
+      <p class="guide-lead" data-language="en" hidden>Many developers overlook that <code>src/content/book/</code> inside <a href="https://github.com/f/prompts.chat" target="_blank" rel="noopener noreferrer">f/prompts.chat</a> (commit <code>0b5fb18b</code>, MIT License) ships a complete <strong>29-chapter open-source interactive book</strong> on modern prompting—progressing from LLM fundamentals and JSON/YAML schemas all the way to agent-era topics like <em>Context Engineering</em>, <em>Loop Engineering</em>, <em>From Prompt to Team</em>, and <em>Agents &amp; Skills</em>.</p>
+
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#ban-do-4-phan"><span data-language="vi">1. Bản đồ 4 giai đoạn của 29 tệp chương MDX</span><span data-language="en" hidden>1. Four-Stage Map Across All 29 MDX Chapters</span></a></li>
+          <li><a href="#diem-nhan-agentic"><span data-language="vi">2. 3 chương quan trọng nhất cho kỹ sư làm việc với AI Agent</span><span data-language="en" hidden>2. Three Must-Read Chapters for Agentic Engineers</span></a></li>
+          <li><a href="#ap-dung-voi-vas"><span data-language="vi">3. Áp dụng lộ trình sách vào thực chiến cùng skill VAS</span><span data-language="en" hidden>3. Turn the Book's Roadmap into Daily Practice with VAS</span></a></li>
+          <li><a href="#faq-book"><span data-language="vi">4. Cách học hiệu quả &amp; câu hỏi thường gặp</span><span data-language="en" hidden>4. Study Strategy &amp; Frequently Asked Questions</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="ban-do-4-phan"><span data-language="vi">1. Bản đồ 4 giai đoạn của 29 tệp chương MDX</span><span data-language="en" hidden>1. Four-Stage Map Across All 29 MDX Chapters</span></h2>
+      <div data-language="vi">
+        <p>Thay vì đọc dàn trải từ đầu đến cuối, bạn có thể nhóm 29 chương xác nhận trong <code>src/content/book/</code> thành 4 chặng năng lực rõ ràng:</p>
+        <div class="guide-table-wrap"><table>
+          <thead><tr><th>Chặng</th><th>Các chương tiêu biểu trong repo</th><th>Mục tiêu thực hành</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Chặng 1 · Nền tảng</strong></td><td><code>01-understanding-ai-models</code> → <code>04-role-based-prompting</code></td><td>Hiểu cách token/ngữ cảnh hoạt động, giải phẫu prompt rõ vai trò và mục tiêu.</td></tr>
+            <tr><td><strong>Chặng 2 · Kỹ thuật cấu trúc</strong></td><td><code>05-structured-output</code> → <code>11-prompt-chaining</code></td><td>Ép đầu ra JSON/YAML, Chain-of-Thought, Few-Shot, system prompt và nối chuỗi tác vụ.</td></tr>
+            <tr><td><strong>Chặng 3 · Kỹ thuật Agentic</strong></td><td><code>12-handling-edge-cases</code> → <code>17-prompt-optimization</code> (gồm <code>14-context-engineering</code>, <code>14a-loop-engineering</code>)</td><td>Xử lý ngoại lệ, đa phương thức, quản trị cửa sổ ngữ cảnh, vòng lặp tự sửa và tối ưu hóa.</td></tr>
+            <tr><td><strong>Chặng 4 · Ứng dụng &amp; Đội ngũ</strong></td><td><code>18-writing-content</code> → <code>25-agents-and-skills</code> (gồm <code>24a-from-prompt-to-team</code>)</td><td>Áp dụng vào lập trình, nghiên cứu, kinh doanh và chuyển dịch sang Agent Skills.</td></tr>
+          </tbody>
+        </table></div>
+        <p><em>Ghi chú nguồn ảnh:</em> Ảnh bìa lấy từ tệp <code>public/book-cover-photo.jpg</code> trong kho <code>f/prompts.chat</code> (MIT License).</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Rather than reading linearly, organize the 29 verified MDX files in <code>src/content/book/</code> into four practical capability stages:</p>
+        <div class="guide-table-wrap"><table>
+          <thead><tr><th>Stage</th><th>Representative Repo Chapters</th><th>Engineering Outcome</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Stage 1 · Foundations</strong></td><td><code>01-understanding-ai-models</code> → <code>04-role-based-prompting</code></td><td>Understand token mechanics, prompt anatomy, and clear role framing.</td></tr>
+            <tr><td><strong>Stage 2 · Structured Patterns</strong></td><td><code>05-structured-output</code> → <code>11-prompt-chaining</code></td><td>Enforce JSON/YAML schemas, Chain-of-Thought, Few-Shot examples, system prompts, and chaining.</td></tr>
+            <tr><td><strong>Stage 3 · Agentic Engineering</strong></td><td><code>12-handling-edge-cases</code> → <code>17-prompt-optimization</code> (incl. <code>14-context-engineering</code>, <code>14a-loop-engineering</code>)</td><td>Handle edge cases, multimodal inputs, context budgets, self-correcting loops, and systematic tuning.</td></tr>
+            <tr><td><strong>Stage 4 · Domains &amp; Teams</strong></td><td><code>18-writing-content</code> → <code>25-agents-and-skills</code> (incl. <code>24a-from-prompt-to-team</code>)</td><td>Apply patterns to coding, research, and business before graduating to Agent Skills and teams.</td></tr>
+          </tbody>
+        </table></div>
+        <p><em>Image attribution:</em> Adapted from <code>public/book-cover-photo.jpg</code> in <code>f/prompts.chat</code> (MIT License).</p>
+      </div>
+
+      <h2 id="diem-nhan-agentic"><span data-language="vi">2. 3 chương quan trọng nhất cho kỹ sư làm việc với AI Agent</span><span data-language="en" hidden>2. Three Must-Read Chapters for Agentic Engineers</span></h2>
+      <div data-language="vi">
+        <p>Nếu bạn đã quen viết prompt cơ bản và đang chuyển sang xây workflow với Claude Code, Codex hay Antigravity, hãy đi thẳng vào 3 điểm chốt của bộ sách:</p>
+        <ul>
+          <li><strong><code>14-context-engineering.mdx</code> (Kỹ thuật ngữ cảnh):</strong> Thay vì nhồi thật nhiều hướng dẫn vào một prompt dài, hãy chọn lọc đúng tệp, tóm tắt trạng thái và giữ tỷ lệ tín hiệu/nhiễu cao trong mỗi lượt gọi.</li>
+          <li><strong><code>14a-loop-engineering.mdx</code> (Kỹ thuật vòng lặp):</strong> Thiết kế chu trình thực thi → kiểm thử → đọc lỗi → tự sửa với điều kiện dừng rõ ràng để tránh vòng lặp vô hạn tốn token.</li>
+          <li><strong><code>24a-from-prompt-to-team.mdx</code> &amp; <code>25-agents-and-skills.mdx</code>:</strong> Kết nối mạch tiến hóa từ câu lệnh đơn sang hệ thống skill tái sử dụng (<code>SKILL.md</code>) và phân vai rõ ràng giữa nhiều agent.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <p>If you already write solid prompts and now operate coding agents like Claude Code, Codex, or Antigravity, jump directly to three high-leverage chapters:</p>
+        <ul>
+          <li><strong><code>14-context-engineering.mdx</code>:</strong> Shift from writing longer prompts to curating the right files, state summaries, and signal-to-noise ratio on every turn.</li>
+          <li><strong><code>14a-loop-engineering.mdx</code>:</strong> Design act → test → inspect-failure → retry loops with explicit stop conditions to prevent runaway token burn.</li>
+          <li><strong><code>24a-from-prompt-to-team.mdx</code> &amp; <code>25-agents-and-skills.mdx</code>:</strong> Trace how single prompts evolve into modular <code>SKILL.md</code> playbooks and specialized multi-agent teams.</li>
+        </ul>
+      </div>
+
+      <h2 id="ap-dung-voi-vas"><span data-language="vi">3. Áp dụng lộ trình sách vào thực chiến cùng skill VAS</span><span data-language="en" hidden>3. Turn the Book's Roadmap into Daily Practice with VAS</span></h2>
+      <div data-language="vi">
+        <p>Biến lý thuyết trong 29 chương thành thói quen kiểm chứng tự động mỗi ngày bằng cách cài bộ 4 skill tương ứng từ VAS (Zero-NPX):</p>
+        <pre><code>./vas install prompt-engineering prompt-engineering-patterns context-engineering llm-prompt-optimizer --target codex --mode link</code></pre>
+        <p>Mở từng runbook trong thư viện VAS: <a data-catalog-skill="prompt-engineering" href="../../?lang=vi&amp;skill=prompt-engineering&amp;agent=codex"><code>prompt-engineering</code></a>, <a data-catalog-skill="prompt-engineering-patterns" href="../../?lang=vi&amp;skill=prompt-engineering-patterns&amp;agent=codex"><code>prompt-engineering-patterns</code></a>, <a data-catalog-skill="context-engineering" href="../../?lang=vi&amp;skill=context-engineering&amp;agent=codex"><code>context-engineering</code></a> và <a data-catalog-skill="llm-prompt-optimizer" href="../../?lang=vi&amp;skill=llm-prompt-optimizer&amp;agent=codex"><code>llm-prompt-optimizer</code></a>.</p>
+        <p><strong>Prompt dùng ngay để kiểm định một quy trình agent theo 4 trụ cột của sách:</strong></p>
+        <pre><code>Đầu vào: Một prompt hệ thống hoặc quy trình agent đang hay trả kết quả thiếu nhất quán.
+Nhiệm vụ: Đánh giá và viết lại theo 4 lớp: (1) Vai trò &amp; đầu ra JSON/schema rõ ràng, (2) 2 ví dụ Few-Shot bao phủ edge case, (3) Cắt bớt ngữ cảnh thừa theo Context Engineering, (4) Bổ sung điều kiện dừng vòng lặp tự kiểm tra.
+Ràng buộc: Giữ độ dài gọn hơn bản gốc ít nhất 20% mà không mất yêu cầu nghiệp vụ.
+Đầu ra: Bản prompt mới kèm bảng so sánh 4 điểm cải thiện cụ thể.
+Tự kiểm tra: Thử mô phỏng 1 đầu vào rỗng và 1 đầu vào sai định dạng để chắc chắn quy tắc xử lý ngoại lệ rõ ràng.</code></pre>
+        <p>Đọc tiếp các bài chuyên sâu trên VAS: <a href="../quan-ly-bo-nho-va-toi-uu-token-cho-tro-ly-ai-context-engineering/" data-guide-link>Quản lý bộ nhớ và tối ưu token (Context Engineering)</a>, <a href="../lam-chu-claude-api-prompt-engineering-tool-use/" data-guide-link>Làm chủ Claude API: Prompt Engineering và Tool Use</a> và <a href="../chuyen-hoa-prompt-thanh-agent-skill-va-bot-teams-prompts-chat-vas/" data-guide-link>Chuyển hóa prompt thành Agent Skill &amp; Bot Teams</a>.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Turn the book's 29 chapters into repeatable daily habits by installing the matching VAS skill stack via Python 3 (Zero-NPX):</p>
+        <pre><code>./vas install prompt-engineering prompt-engineering-patterns context-engineering llm-prompt-optimizer --target codex --mode link</code></pre>
+        <p>Inspect each runbook in VAS: <a data-catalog-skill="prompt-engineering" href="../../?lang=en&amp;skill=prompt-engineering&amp;agent=codex"><code>prompt-engineering</code></a>, <a data-catalog-skill="prompt-engineering-patterns" href="../../?lang=en&amp;skill=prompt-engineering-patterns&amp;agent=codex"><code>prompt-engineering-patterns</code></a>, <a data-catalog-skill="context-engineering" href="../../?lang=en&amp;skill=context-engineering&amp;agent=codex"><code>context-engineering</code></a>, and <a data-catalog-skill="llm-prompt-optimizer" href="../../?lang=en&amp;skill=llm-prompt-optimizer&amp;agent=codex"><code>llm-prompt-optimizer</code></a>.</p>
+        <p><strong>Ready-to-use prompt to audit a flaky prompt against the book's core pillars:</strong></p>
+        <pre><code>Inputs: An existing system prompt or agent instruction that produces inconsistent outputs.
+Task: Audit and rewrite it across four layers: (1) explicit role and structured JSON/schema contract, (2) two edge-case Few-Shot examples, (3) context-engineering trim of low-signal prose, and (4) bounded self-check loop criteria.
+Constraints: Reduce total length by at least 20% without dropping domain requirements.
+Deliverable: The revised prompt plus a 4-point before/after summary.
+Self-check: Walk through one empty input and one malformed input to verify fallback behavior is explicit.</code></pre>
+        <p>Continue reading on VAS: <a href="../quan-ly-bo-nho-va-toi-uu-token-cho-tro-ly-ai-context-engineering/" data-guide-link>Memory Management &amp; Token Optimization (Context Engineering)</a>, <a href="../lam-chu-claude-api-prompt-engineering-tool-use/" data-guide-link>Mastering Claude API: Prompt Engineering &amp; Tool Use</a>, and <a href="../chuyen-hoa-prompt-thanh-agent-skill-va-bot-teams-prompts-chat-vas/" data-guide-link>Turning Prompts into Agent Skills &amp; Bot Teams</a>.</p>
+      </div>
+
+      <h2 id="faq-book"><span data-language="vi">4. Cách học hiệu quả &amp; câu hỏi thường gặp</span><span data-language="en" hidden>4. Study Strategy &amp; Frequently Asked Questions</span></h2>
+      <div data-language="vi">
+        <ul>
+          <li><strong>Nội dung sách trong <code>src/content/book/</code> có miễn phí không?</strong> Có — theo tệp <code>LICENSE</code> của <code>f/prompts.chat</code>, toàn bộ nội dung sách tương tác trong <code>src/content/book/</code> được phát hành theo giấy phép MIT.</li>
+          <li><strong>Người mới nên bắt đầu từ chương nào?</strong> Đọc nhanh <code>02-anatomy-of-effective-prompt</code>, <code>05-structured-output</code> và <code>07-few-shot-learning</code>, sau đó thực hành ngay trên một tác vụ thật trong dự án thay vì đọc thuộc lòng.</li>
+          <li><strong>Sự khác biệt giữa Prompt Engineering và Context Engineering trong sách là gì?</strong> Prompt Engineering tập trung vào cách diễn đạt yêu cầu trong một lượt gọi; Context Engineering quản lý toàn bộ luồng thông tin (tệp, bộ nhớ, lịch sử, tool output) đi vào cửa sổ ngữ cảnh qua nhiều lượt làm việc của agent.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <ul>
+          <li><strong>Is the book content in <code>src/content/book/</code> free to read and adapt?</strong> Yes—<code>f/prompts.chat</code>'s <code>LICENSE</code> explicitly places the interactive book under the MIT License.</li>
+          <li><strong>Where should beginners start?</strong> Read <code>02-anatomy-of-effective-prompt</code>, <code>05-structured-output</code>, and <code>07-few-shot-learning</code> first, then apply them to one real task immediately.</li>
+          <li><strong>How do Prompt Engineering and Context Engineering differ?</strong> Prompt Engineering focuses on phrasing instructions for a single model call; Context Engineering manages every piece of state (files, memory, tool outputs, skills) flowing across a multi-turn agent session.</li>
+        </ul>
+      </div>
+    </article>
+
+    <aside class="guide-companion" aria-label="Skill liên quan">
+      <p class="guide-eyebrow"><span data-language="vi">Bộ skill gợi ý</span><span data-language="en" hidden>Recommended skills</span></p>
+      <h2><span data-language="vi">Prompt &amp; Context Mastery</span><span data-language="en" hidden>Prompt &amp; Context Mastery</span></h2>
+      <p><span data-language="vi">Cài nhanh bộ skill Prompt Engineering và Context Engineering không cần NPX trên VAS.</span><span data-language="en" hidden>Install Zero-NPX Prompt Engineering and Context Engineering runbooks on VAS.</span></p>
+      <a class="button primary" data-catalog-skill="prompt-engineering" href="../../?lang=vi&amp;skill=prompt-engineering&amp;agent=codex"><span data-language="vi">Mở prompt-engineering →</span><span data-language="en" hidden>Open prompt-engineering →</span></a>
+      <a class="text-link" data-catalog-skill="prompt-engineering-patterns" href="../../?lang=vi&amp;skill=prompt-engineering-patterns&amp;agent=codex">prompt-engineering-patterns ↗</a>
+      <a class="text-link" data-catalog-skill="context-engineering" href="../../?lang=vi&amp;skill=context-engineering&amp;agent=codex">context-engineering ↗</a>
+      <a class="text-link" data-catalog-skill="llm-prompt-optimizer" href="../../?lang=vi&amp;skill=llm-prompt-optimizer&amp;agent=codex">llm-prompt-optimizer ↗</a>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Thư viện skill AI mã nguồn mở. Quy trình rõ ràng, không cần NPX.</span><span data-language="en" hidden>Open-source AI agent skills. Clear playbooks, zero NPX.</span></p><div><a href="../../" data-home><span data-language="vi">Thư viện skill</span><span data-language="en" hidden>Skill library</span></a><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body>
+</html>

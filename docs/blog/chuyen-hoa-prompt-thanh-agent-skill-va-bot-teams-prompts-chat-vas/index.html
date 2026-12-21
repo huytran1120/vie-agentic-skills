@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chuyển Prompt thành Agent Skill &amp; Bot Teams với VAS</title>
+  <meta name="description" content="Cách nâng cấp prompt lẻ từ prompts.chat thành tệp SKILL.md chuẩn agentskills.io, kết hợp mô hình Bots và Bot Teams cho Claude Code, Codex và Cursor.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/chuyen-hoa-prompt-thanh-agent-skill-va-bot-teams-prompts-chat-vas/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Chuyển Prompt thành Agent Skill &amp; Bot Teams với VAS">
+  <meta property="og:description" content="Cách nâng cấp prompt lẻ từ prompts.chat thành tệp SKILL.md chuẩn agentskills.io, kết hợp mô hình Bots và Bot Teams cho Claude Code, Codex và Cursor.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/chuyen-hoa-prompt-thanh-agent-skill-va-bot-teams-prompts-chat-vas/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/chuyen-hoa-prompt-thanh-agent-skill-va-bot-teams-prompts-chat-vas.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chuyển Prompt thành Agent Skill &amp; Bot Teams với VAS">
+  <meta name="twitter:description" content="Cách nâng cấp prompt lẻ từ prompts.chat thành tệp SKILL.md chuẩn agentskills.io, kết hợp mô hình Bots và Bot Teams cho Claude Code, Codex và Cursor.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/chuyen-hoa-prompt-thanh-agent-skill-va-bot-teams-prompts-chat-vas.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Chuyển Prompt thành Agent Skill & Bot Teams với VAS","description":"Cách nâng cấp prompt lẻ từ prompts.chat thành tệp SKILL.md chuẩn agentskills.io, kết hợp mô hình Bots và Bot Teams cho Claude Code, Codex và Cursor.","url":"https://vie-agentic-skills.vercel.app/blog/chuyen-hoa-prompt-thanh-agent-skill-va-bot-teams-prompts-chat-vas/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/chuyen-hoa-prompt-thanh-agent-skill-va-bot-teams-prompts-chat-vas/","inLanguage":["vi","en"],"datePublished":"2026-12-21","dateModified":"2026-12-21","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/chuyen-hoa-prompt-thanh-agent-skill-va-bot-teams-prompts-chat-vas.jpg"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.876</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,876</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
+  data-page-titles="{&quot;vi&quot;: &quot;Chuyển Prompt thành Agent Skill &amp; Bot Teams với VAS&quot;, &quot;en&quot;: &quot;Turn Prompts into Agent Skills &amp; Bot Teams in VAS&quot;}"
+  data-page-descriptions="{&quot;vi&quot;: &quot;Cách nâng cấp prompt lẻ từ prompts.chat thành tệp SKILL.md chuẩn agentskills.io, kết hợp mô hình Bots và Bot Teams cho Claude Code, Codex và Cursor.&quot;, &quot;en&quot;: &quot;Upgrade standalone prompts from prompts.chat into reusable SKILL.md runbooks, wire Bots and Bot Teams handoffs, and install cleanly via Zero-NPX VAS.&quot;}">
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Agent Skills · Bot Teams · Multi-Agent Handoff</span><span data-language="en" hidden>Agent Skills · Bot Teams · Multi-Agent Handoff</span></p>
+    <h1><span data-language="vi">Từ Prompt lẻ sang Agent Skill (SKILL.md) và Đội ngũ Bot (Bot Teams) với prompts.chat &amp; VAS</span><span data-language="en" hidden>Upgrading Standalone Prompts into Agent Skills (SKILL.md) and Bot Teams with prompts.chat &amp; VAS</span></h1>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-21">2026-12-21</time></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/chuyen-hoa-prompt-thanh-agent-skill-va-bot-teams-prompts-chat-vas.jpg" alt="Chi tiết một Agent Skill chuẩn YAML frontmatter trong giao diện prompts.chat với thẻ SKILL, tác giả và danh mục" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
+
+      <p class="guide-lead" data-language="vi">Một câu prompt "Act as a..." chỉ đủ cho hội thoại đơn lẻ; khi bước vào dự án phần mềm nhiều bước, AI agent cần biết khi nào kích hoạt, đọc tệp nào, chạy script kiểm chứng ra sao và bàn giao cho agent tiếp theo theo định dạng gì. Repo <a href="https://github.com/f/prompts.chat" target="_blank" rel="noopener noreferrer">f/prompts.chat</a> (commit <code>0b5fb18b</code>) phản ánh rõ bước chuyển này với kiểu nội dung <strong>SKILL</strong>, danh mục <strong>Bots</strong> (OpenClaw, Hermes Agent, Grok Bot) và đồ thị <strong>Bot Teams</strong> — ăn khớp trực tiếp với chuẩn <code>SKILL.md</code> của VAS.</p>
+      <p class="guide-lead" data-language="en" hidden>A single "Act as a..." prompt works for one-off chat, but real engineering workflows require trigger rules, supporting scripts, verification gates, and clear handoffs between specialized agents. The repository <a href="https://github.com/f/prompts.chat" target="_blank" rel="noopener noreferrer">f/prompts.chat</a> (commit <code>0b5fb18b</code>) mirrors this shift with first-class <strong>SKILL</strong> entries, always-on <strong>Bots</strong> (OpenClaw, Hermes Agent, Grok Bot), and interactive <strong>Bot Teams</strong> graphs—mapping naturally onto VAS <code>SKILL.md</code> packages.</p>
+
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#so-sanh-3-cap-do"><span data-language="vi">1. So sánh 3 cấp độ: Prompt lẻ, Agent Skill và Bot Teams</span><span data-language="en" hidden>1. Three Tiers Compared: Prompt, Agent Skill, and Bot Teams</span></a></li>
+          <li><a href="#quy-trinh-chuyen-hoa"><span data-language="vi">2. 4 bước chuyển một prompt thành thư mục SKILL.md chuẩn VAS</span><span data-language="en" hidden>2. Four Steps to Convert a Prompt into a VAS SKILL.md Folder</span></a></li>
+          <li><a href="#cai-bo-skill-multi-agent"><span data-language="vi">3. Cài bộ skill kiến trúc Agent &amp; Multi-Agent trên VAS</span><span data-language="en" hidden>3. Install Agent Architecture &amp; Multi-Agent Skills on VAS</span></a></li>
+          <li><a href="#loi-thuong-gap"><span data-language="vi">4. Lỗi thường gặp khi ghép nhiều agent &amp; cách phòng tránh</span><span data-language="en" hidden>4. Common Multi-Agent Pitfalls &amp; How to Avoid Them</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="so-sanh-3-cap-do"><span data-language="vi">1. So sánh 3 cấp độ: Prompt lẻ, Agent Skill và Bot Teams</span><span data-language="en" hidden>1. Three Tiers Compared: Prompt, Agent Skill, and Bot Teams</span></h2>
+      <div data-language="vi">
+        <p>Trong <code>README.md</code> của <code>prompts.chat</code>, hệ thống phân tách rõ nơi chạy của từng bot (<strong>cloud</strong>, <strong>máy người dùng</strong>, hoặc <strong>cả hai</strong>) và cung cấp endpoint <code>GET /api/teams</code> để đọc đồ thị phối hợp. Khi kết hợp với VAS, bạn có thể định vị 3 cấp độ như sau:</p>
+        <div class="guide-table-wrap"><table>
+          <thead><tr><th>Cấp độ</th><th>Định dạng cốt lõi</th><th>Phạm vi giải quyết</th><th>Cách nạp vào ngữ cảnh</th></tr></thead>
+          <tbody>
+            <tr><td><strong>01 · Prompt lẻ</strong></td><td>Văn bản / biến <code>${name}</code></td><td>Một câu hỏi hoặc tác vụ đơn lẻ trong khung chat.</td><td>Dán thủ công hoặc kéo qua MCP <code>get_prompt</code>.</td></tr>
+            <tr><td><strong>02 · Agent Skill</strong></td><td><code>SKILL.md</code> + <code>scripts/</code> + <code>references/</code></td><td>Quy trình lặp lại nhiều bước trong dự án (review, test, deploy).</td><td>Progressive Disclosure: chỉ quét frontmatter, nạp thân bài khi khớp tác vụ.</td></tr>
+            <tr><td><strong>03 · Bot Teams</strong></td><td>Đồ thị nhiều bot + hợp đồng bàn giao</td><td>Chuỗi công việc liên phòng ban (nghiên cứu → viết mã → kiểm thử).</td><td>Mỗi bot chỉ giữ bộ skill đúng vai trò để tránh tràn ngữ cảnh.</td></tr>
+          </tbody>
+        </table></div>
+        <p><em>Ghi chú nguồn ảnh:</em> Ảnh bìa lấy từ <code>packages/raycast-extension/metadata/prompts-chat-3.png</code> trong repo <code>f/prompts.chat</code> (MIT License).</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>In <code>prompts.chat</code>'s <code>README.md</code>, each bot declares its execution environment (<strong>cloud</strong>, <strong>the user's computer</strong>, or <strong>both</strong>), and teams expose their graph as JSON via <code>GET /api/teams</code>. Combined with VAS, the three tiers map cleanly:</p>
+        <div class="guide-table-wrap"><table>
+          <thead><tr><th>Tier</th><th>Core Artifact</th><th>Scope</th><th>Context Loading</th></tr></thead>
+          <tbody>
+            <tr><td><strong>01 · Single Prompt</strong></td><td>Plain text / <code>${name}</code> variables</td><td>One-off question or generation in chat.</td><td>Manual copy or MCP <code>get_prompt</code>.</td></tr>
+            <tr><td><strong>02 · Agent Skill</strong></td><td><code>SKILL.md</code> + <code>scripts/</code> + <code>references/</code></td><td>Repeatable multi-step engineering procedures.</td><td>Progressive Disclosure: scan YAML frontmatter first, load body on demand.</td></tr>
+            <tr><td><strong>03 · Bot Teams</strong></td><td>Multi-bot graph + handoff schema</td><td>Cross-role pipelines (research → build → verify).</td><td>Each worker loads only its role-scoped skills to protect context budget.</td></tr>
+          </tbody>
+        </table></div>
+        <p><em>Image attribution:</em> Adapted from <code>packages/raycast-extension/metadata/prompts-chat-3.png</code> in <code>f/prompts.chat</code> (MIT License).</p>
+      </div>
+
+      <h2 id="quy-trinh-chuyen-hoa"><span data-language="vi">2. 4 bước chuyển một prompt thành thư mục SKILL.md chuẩn VAS</span><span data-language="en" hidden>2. Four Steps to Convert a Prompt into a VAS SKILL.md Folder</span></h2>
+      <div data-language="vi">
+        <p>Khi tìm thấy một prompt hiệu quả trên <code>prompts.chat</code> (ví dụ bộ khung phân tích repo hoặc kiểm tra bảo mật), hãy đóng gói lại theo 4 bước để dùng chung cho Claude Code, Codex, Cursor và Antigravity:</p>
+        <ol>
+          <li><strong>Viết YAML frontmatter chuẩn <code>agentskills.io</code>:</strong> Khai báo rõ <code>name</code>, <code>description</code> (nêu rõ khi nào kích hoạt và khi nào <em>không</em> kích hoạt), <code>category</code> và <code>tags</code>.</li>
+          <li><strong>Tách tài liệu dài sang <code>references/</code>:</strong> Giữ tệp <code>SKILL.md</code> ngắn gọn tập trung vào quy trình; bảng tra cứu dài hoặc mẫu JSON đưa vào <code>references/</code>.</li>
+          <li><strong>Đính kèm bước kiểm chứng bắt buộc:</strong> Mọi skill kỹ thuật phải chỉ rõ lệnh test, tiêu chí pass/fail và ranh giới không tự ý push/xóa dữ liệu.</li>
+          <li><strong>Kiểm tra phát hiện bằng VAS CLI:</strong> Cài bằng <code>./vas install &lt;slug&gt; --target codex --mode link</code> rồi chạy <code>./vas doctor</code> để chắc chắn liên kết và frontmatter hợp lệ.</li>
+        </ol>
+      </div>
+      <div data-language="en" hidden>
+        <p>Whenever a community prompt proves useful, convert it into a durable multi-agent skill in four steps:</p>
+        <ol>
+          <li><strong>Add compliant YAML frontmatter:</strong> Specify <code>name</code>, a trigger-clear <code>description</code> (when to use and when <em>not</em> to use), <code>category</code>, and <code>tags</code>.</li>
+          <li><strong>Offload bulky details to <code>references/</code>:</strong> Keep <code>SKILL.md</code> focused on execution steps while placing long rubrics or schemas inside <code>references/</code>.</li>
+          <li><strong>Define explicit verification gates:</strong> State exact test commands, pass/fail criteria, and safety boundaries (such as never pushing without approval).</li>
+          <li><strong>Verify discovery with VAS CLI:</strong> Link via <code>./vas install &lt;slug&gt; --target codex --mode link</code> and run <code>./vas doctor</code> to confirm clean frontmatter and symlinks.</li>
+        </ol>
+      </div>
+
+      <h2 id="cai-bo-skill-multi-agent"><span data-language="vi">3. Cài bộ skill kiến trúc Agent &amp; Multi-Agent trên VAS</span><span data-language="en" hidden>3. Install Agent Architecture &amp; Multi-Agent Skills on VAS</span></h2>
+      <div data-language="vi">
+        <p>Cài ngay 4 runbook cốt lõi về thiết kế skill, kiến trúc agent và điều phối đa tác tử từ VAS (hoàn toàn bằng Python 3, không dùng <code>npx</code>):</p>
+        <pre><code>./vas install skill-creator ai-agents-architect multi-agent-patterns context-engineering --target antigravity --mode link</code></pre>
+        <p>Khám phá từng skill: <a data-catalog-skill="skill-creator" href="../../?lang=vi&amp;skill=skill-creator&amp;agent=antigravity"><code>skill-creator</code></a>, <a data-catalog-skill="ai-agents-architect" href="../../?lang=vi&amp;skill=ai-agents-architect&amp;agent=antigravity"><code>ai-agents-architect</code></a>, <a data-catalog-skill="multi-agent-patterns" href="../../?lang=vi&amp;skill=multi-agent-patterns&amp;agent=antigravity"><code>multi-agent-patterns</code></a> và <a data-catalog-skill="context-engineering" href="../../?lang=vi&amp;skill=context-engineering&amp;agent=antigravity"><code>context-engineering</code></a>.</p>
+        <p><strong>Prompt dùng ngay để chuyển một prompt dài thành skill có hợp đồng bàn giao:</strong></p>
+        <pre><code>Đầu vào: Văn bản prompt mẫu về review PR lấy từ kho prompts.chat.
+Nhiệm vụ: Chuyển đổi thành cấu trúc thư mục skills/pr-risk-audit/ gồm SKILL.md và references/checklist.md.
+Ràng buộc: Tuân thủ Progressive Disclosure, không chứa lệnh npx, ghi rõ ranh giới quyền đọc/ghi và định dạng JSON bàn giao cho agent viết test.
+Đầu ra: Nội dung đầy đủ 2 tệp kèm 1 tình huống đầu vào/đầu ra kiểm thử.
+Tự kiểm tra: Xác nhận YAML frontmatter hợp lệ và không lặp lại quy tắc thừa giữa 2 tệp.</code></pre>
+        <p>Đọc thêm trên VAS: <a href="../agent-skills-la-gi/" data-guide-link>Agent Skills là gì? Cài skill đầu tiên vào dự án</a>, <a href="../kien-truc-agent-harness-pi-opencode-hermes-openclaw/" data-guide-link>Giải mã Agent Harness: Pi, OpenCode, Hermes &amp; OpenClaw</a> và <a href="../ket-noi-prompts-chat-mcp-server-va-claude-code-plugin/" data-guide-link>Kết nối prompts.chat MCP Server &amp; Claude Code Plugin</a>.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Install four core VAS runbooks for skill authoring, agent architecture, and multi-agent orchestration via Python 3 (Zero-NPX):</p>
+        <pre><code>./vas install skill-creator ai-agents-architect multi-agent-patterns context-engineering --target antigravity --mode link</code></pre>
+        <p>Inspect each runbook: <a data-catalog-skill="skill-creator" href="../../?lang=en&amp;skill=skill-creator&amp;agent=antigravity"><code>skill-creator</code></a>, <a data-catalog-skill="ai-agents-architect" href="../../?lang=en&amp;skill=ai-agents-architect&amp;agent=antigravity"><code>ai-agents-architect</code></a>, <a data-catalog-skill="multi-agent-patterns" href="../../?lang=en&amp;skill=multi-agent-patterns&amp;agent=antigravity"><code>multi-agent-patterns</code></a>, and <a data-catalog-skill="context-engineering" href="../../?lang=en&amp;skill=context-engineering&amp;agent=antigravity"><code>context-engineering</code></a>.</p>
+        <p><strong>Ready-to-use prompt to upgrade a raw prompt into a handoff-ready skill:</strong></p>
+        <pre><code>Inputs: A raw PR review prompt sourced from prompts.chat.
+Task: Convert it into skills/pr-risk-audit/ containing SKILL.md and references/checklist.md.
+Constraints: Follow Progressive Disclosure, avoid npx commands, declare read/write permissions explicitly, and specify a JSON handoff contract for a downstream QA agent.
+Deliverable: Complete contents of both files plus one sample input/output verification case.
+Self-check: Confirm valid YAML frontmatter and zero duplicated checklists across both files.</code></pre>
+        <p>Related VAS guides: <a href="../agent-skills-la-gi/" data-guide-link>What are Agent Skills? Install your first project skill</a>, <a href="../kien-truc-agent-harness-pi-opencode-hermes-openclaw/" data-guide-link>Decoding Agent Harnesses: Pi, OpenCode, Hermes &amp; OpenClaw</a>, and <a href="../ket-noi-prompts-chat-mcp-server-va-claude-code-plugin/" data-guide-link>Connecting prompts.chat MCP Server &amp; Claude Code Plugin</a>.</p>
+      </div>
+
+      <h2 id="loi-thuong-gap"><span data-language="vi">4. Lỗi thường gặp khi ghép nhiều agent &amp; cách phòng tránh</span><span data-language="en" hidden>4. Common Multi-Agent Pitfalls &amp; How to Avoid Them</span></h2>
+      <div data-language="vi">
+        <ul>
+          <li><strong>Cài quá nhiều skill chồng chéo vai trò:</strong> Nếu cùng lúc cài 5 skill review code có mô tả gần giống nhau, agent dễ chọn sai hoặc nạp thừa ngữ cảnh. Hãy chỉ giữ 1–2 skill chính mỗi vai trò.</li>
+          <li><strong>Thiếu hợp đồng bàn giao giữa các bot:</strong> Trong Bot Teams, bot trước cần trả về cấu trúc cố định (đường dẫn file, danh sách phát hiện, trạng thái kiểm thử) thay vì đoạn văn dài để bot sau không suy đoán sai.</li>
+          <li><strong>Bỏ qua kiểm tra môi trường thực thi:</strong> Luôn xác nhận bot/skill cần chạy trên máy local hay cloud trước khi cấp quyền tệp hoặc khóa API.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <ul>
+          <li><strong>Overlapping skill descriptions:</strong> Installing five near-identical code review skills causes ambiguous activation and wasted context. Pin one or two canonical skills per role.</li>
+          <li><strong>Unstructured bot handoffs:</strong> In Bot Teams, require upstream bots to output structured payloads (changed paths, findings, verification status) instead of loose prose so downstream bots never guess.</li>
+          <li><strong>Ignoring runtime placement:</strong> Always confirm whether a bot or skill runs locally or in the cloud before granting filesystem or API credentials.</li>
+        </ul>
+      </div>
+    </article>
+
+    <aside class="guide-companion" aria-label="Skill liên quan">
+      <p class="guide-eyebrow"><span data-language="vi">Bộ skill gợi ý</span><span data-language="en" hidden>Recommended skills</span></p>
+      <h2><span data-language="vi">Thiết kế Skill &amp; Multi-Agent</span><span data-language="en" hidden>Skill &amp; Multi-Agent Stack</span></h2>
+      <p><span data-language="vi">Biến prompt rời rạc thành runbook chuẩn SKILL.md và điều phối đội ngũ agent gọn sạch với VAS.</span><span data-language="en" hidden>Turn ad-hoc prompts into structured SKILL.md runbooks and clean multi-agent teams with VAS.</span></p>
+      <a class="button primary" data-catalog-skill="skill-creator" href="../../?lang=vi&amp;skill=skill-creator&amp;agent=antigravity"><span data-language="vi">Mở skill-creator →</span><span data-language="en" hidden>Open skill-creator →</span></a>
+      <a class="text-link" data-catalog-skill="ai-agents-architect" href="../../?lang=vi&amp;skill=ai-agents-architect&amp;agent=antigravity">ai-agents-architect ↗</a>
+      <a class="text-link" data-catalog-skill="multi-agent-patterns" href="../../?lang=vi&amp;skill=multi-agent-patterns&amp;agent=antigravity">multi-agent-patterns ↗</a>
+      <a class="text-link" data-catalog-skill="context-engineering" href="../../?lang=vi&amp;skill=context-engineering&amp;agent=antigravity">context-engineering ↗</a>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Thư viện skill AI mã nguồn mở. Quy trình rõ ràng, không cần NPX.</span><span data-language="en" hidden>Open-source AI agent skills. Clear playbooks, zero NPX.</span></p><div><a href="../../" data-home><span data-language="vi">Thư viện skill</span><span data-language="en" hidden>Skill library</span></a><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body>
+</html>

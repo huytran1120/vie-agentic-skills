@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Viết &amp; kiểm định prompt chuẩn TypeScript: prompts.chat</title>
+  <meta name="description" content="Dùng SDK prompts.chat viết prompt có kiểm kiểu TypeScript cho chat, ảnh, video, âm thanh kèm bộ chấm điểm quality.check và quy trình tối ưu trên VAS.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/xay-dung-va-kiem-dinh-prompt-chuan-typescript-voi-prompts-chat-sdk/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Viết &amp; kiểm định prompt chuẩn TypeScript: prompts.chat">
+  <meta property="og:description" content="Dùng SDK prompts.chat viết prompt có kiểm kiểu TypeScript cho chat, ảnh, video, âm thanh kèm bộ chấm điểm quality.check và quy trình tối ưu trên VAS.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/xay-dung-va-kiem-dinh-prompt-chuan-typescript-voi-prompts-chat-sdk/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/xay-dung-va-kiem-dinh-prompt-chuan-typescript-voi-prompts-chat-sdk.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Viết &amp; kiểm định prompt chuẩn TypeScript: prompts.chat">
+  <meta name="twitter:description" content="Dùng SDK prompts.chat viết prompt có kiểm kiểu TypeScript cho chat, ảnh, video, âm thanh kèm bộ chấm điểm quality.check và quy trình tối ưu trên VAS.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/xay-dung-va-kiem-dinh-prompt-chuan-typescript-voi-prompts-chat-sdk.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Viết & kiểm định prompt chuẩn TypeScript: prompts.chat","description":"Dùng SDK prompts.chat viết prompt có kiểm kiểu TypeScript cho chat, ảnh, video, âm thanh kèm bộ chấm điểm quality.check và quy trình tối ưu trên VAS.","url":"https://vie-agentic-skills.vercel.app/blog/xay-dung-va-kiem-dinh-prompt-chuan-typescript-voi-prompts-chat-sdk/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/xay-dung-va-kiem-dinh-prompt-chuan-typescript-voi-prompts-chat-sdk/","inLanguage":["vi","en"],"datePublished":"2026-12-21","dateModified":"2026-12-21","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/xay-dung-va-kiem-dinh-prompt-chuan-typescript-voi-prompts-chat-sdk.jpg"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.876</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,876</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
+  data-page-titles="{&quot;vi&quot;: &quot;Viết &amp; kiểm định prompt chuẩn TypeScript: prompts.chat&quot;, &quot;en&quot;: &quot;Type-Safe Prompt Builder &amp; Quality Checks in TypeScript&quot;}"
+  data-page-descriptions="{&quot;vi&quot;: &quot;Dùng SDK prompts.chat viết prompt có kiểm kiểu TypeScript cho chat, ảnh, video, âm thanh kèm bộ chấm điểm quality.check và quy trình tối ưu trên VAS.&quot;, &quot;en&quot;: &quot;Use the prompts.chat TypeScript SDK to build type-safe chat, image, video, and audio prompts, run local quality.check validation, and pair VAS skills.&quot;}">
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">TypeScript SDK · Prompt Builder · Quality Checker</span><span data-language="en" hidden>TypeScript SDK · Prompt Builder · Quality Checker</span></p>
+    <h1><span data-language="vi">Xây dựng &amp; kiểm định prompt chuẩn TypeScript với SDK prompts.chat</span><span data-language="en" hidden>Build and Validate Type-Safe Prompts in TypeScript with the prompts.chat SDK</span></h1>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-21">2026-12-21</time></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/xay-dung-va-kiem-dinh-prompt-chuan-typescript-voi-prompts-chat-sdk.jpg" alt="Danh mục phân loại prompt theo Image Generation, Coding, Vibe Coding, Web Development và Agent Skill trong prompts.chat" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
+
+      <p class="guide-lead" data-language="vi">Viết prompt bằng chuỗi template literal rải rác khắp codebase rất dễ gãy: sai tên biến <code>${...}</code>, thiếu ràng buộc đầu ra hoặc mỗi lập trình viên viết một kiểu. Gói <code>packages/prompts.chat</code> trong repo <a href="https://github.com/f/prompts.chat" target="_blank" rel="noopener noreferrer">f/prompts.chat</a> (kiểm chứng tại commit <code>0b5fb18b</code>) đóng gói bộ <strong>Fluent Builder</strong> đa phương thức (chat, ảnh, video, âm thanh) cùng các module <code>quality</code>, <code>variables</code>, <code>parser</code> và <code>similarity</code> chạy hoàn toàn cục bộ.</p>
+      <p class="guide-lead" data-language="en" hidden>Scattering raw template-literal prompts across an application quickly causes silent failures: misspelled <code>${...}</code> variables, missing output constraints, and inconsistent structure. Inside <a href="https://github.com/f/prompts.chat" target="_blank" rel="noopener noreferrer">f/prompts.chat</a> (verified at commit <code>0b5fb18b</code>), <code>packages/prompts.chat</code> provides a type-safe <strong>Fluent Builder</strong> for chat, image, video, and audio prompts plus local <code>quality</code>, <code>variables</code>, <code>parser</code>, and <code>similarity</code> modules.</p>
+
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#cac-module-sdk"><span data-language="vi">1. 5 module cốt lõi trong packages/prompts.chat</span><span data-language="en" hidden>1. Five Core Modules Inside packages/prompts.chat</span></a></li>
+          <li><a href="#vi-du-builder-va-quality"><span data-language="vi">2. Ví dụ Fluent Builder &amp; chấm điểm quality.check()</span><span data-language="en" hidden>2. Fluent Builder &amp; Local quality.check() Example</span></a></li>
+          <li><a href="#ket-hop-vas-ts"><span data-language="vi">3. Kết hợp skill TypeScript &amp; Prompt Optimizer của VAS</span><span data-language="en" hidden>3. Pair with VAS TypeScript &amp; Prompt Optimizer Skills</span></a></li>
+          <li><a href="#khi-nao-nen-dung"><span data-language="vi">4. Khi nào nên dùng SDK vs khi nào giữ prompt Markdown?</span><span data-language="en" hidden>4. Tradeoffs: Typed SDK vs Plain Markdown Prompts</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="cac-module-sdk"><span data-language="vi">1. 5 module cốt lõi trong packages/prompts.chat</span><span data-language="en" hidden>1. Five Core Modules Inside packages/prompts.chat</span></h2>
+      <div data-language="vi">
+        <p>Khi kiểm tra mã nguồn <code>packages/prompts.chat/src/</code>, thư viện được chia thành 5 nhóm chức năng độc lập kèm bộ unit test riêng (<code>*.test.ts</code>):</p>
+        <div class="guide-table-wrap"><table>
+          <thead><tr><th>Module</th><th>Đường dẫn nguồn</th><th>Vai trò kỹ thuật</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Builder đa phương thức</strong></td><td><code>src/builder/{chat,media,video,audio}.ts</code></td><td>Cung cấp API dạng chuỗi (<code>builder()</code>, <code>chat()</code>, <code>image()</code>, <code>audio()</code>) có gợi ý kiểu trong IDE.</td></tr>
+            <tr><td><strong>Quality Checker</strong></td><td><code>src/quality/index.ts</code></td><td>Kiểm tra cục bộ không gọi LLM: lọc chuỗi vô nghĩa, kiểm độ dài tối thiểu (20 ký tự / 5 từ), chấm điểm 0–1 dựa trên <code>hasRole</code>, <code>hasTask</code>, <code>hasConstraints</code>, <code>hasExamples</code>.</td></tr>
+            <tr><td><strong>Variables</strong></td><td><code>src/variables/index.ts</code></td><td>Trích xuất, kiểm tra biến bắt buộc và thay thế placeholder an toàn.</td></tr>
+            <tr><td><strong>Parser</strong></td><td><code>src/parser/index.ts</code></td><td>Phân tích cấu trúc prompt văn bản / có cấu trúc JSON, YAML.</td></tr>
+            <tr><td><strong>Similarity</strong></td><td><code>src/similarity/index.ts</code></td><td>Phát hiện prompt trùng lặp trước khi gộp vào kho chung.</td></tr>
+          </tbody>
+        </table></div>
+        <p><em>Ghi chú nguồn ảnh:</em> Ảnh bìa tối ưu từ tệp <code>packages/raycast-extension/metadata/prompts-chat-2.png</code> thuộc kho <code>f/prompts.chat</code> (MIT License).</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Inspecting <code>packages/prompts.chat/src/</code> reveals five cleanly separated modules, each backed by dedicated test suites (<code>*.test.ts</code>):</p>
+        <div class="guide-table-wrap"><table>
+          <thead><tr><th>Module</th><th>Source Path</th><th>Technical Responsibility</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Multimodal Builders</strong></td><td><code>src/builder/{chat,media,video,audio}.ts</code></td><td>Fluent IDE-autocompleted APIs (<code>builder()</code>, <code>chat()</code>, <code>image()</code>, <code>audio()</code>).</td></tr>
+            <tr><td><strong>Quality Checker</strong></td><td><code>src/quality/index.ts</code></td><td>Offline heuristic validation (no LLM call): gibberish check, length floors (20 chars / 5 words), and 0–1 scoring over <code>hasRole</code>, <code>hasTask</code>, <code>hasConstraints</code>, and <code>hasExamples</code>.</td></tr>
+            <tr><td><strong>Variables</strong></td><td><code>src/variables/index.ts</code></td><td>Extract, validate required placeholders, and interpolate values safely.</td></tr>
+            <tr><td><strong>Parser</strong></td><td><code>src/parser/index.ts</code></td><td>Parse plain-text and structured JSON/YAML prompt formats.</td></tr>
+            <tr><td><strong>Similarity</strong></td><td><code>src/similarity/index.ts</code></td><td>Detect near-duplicate prompts before merging into a shared catalog.</td></tr>
+          </tbody>
+        </table></div>
+        <p><em>Image attribution:</em> Cover adapted from <code>packages/raycast-extension/metadata/prompts-chat-2.png</code> in <code>f/prompts.chat</code> (MIT License).</p>
+      </div>
+
+      <h2 id="vi-du-builder-va-quality"><span data-language="vi">2. Ví dụ Fluent Builder &amp; chấm điểm quality.check()</span><span data-language="en" hidden>2. Fluent Builder &amp; Local quality.check() Example</span></h2>
+      <div data-language="vi">
+        <p>Sau khi cài gói phụ thuộc bằng <code>npm install prompts.chat</code> trong dự án Node/TypeScript, bạn có thể dựng prompt có kiểm kiểu và đưa <code>quality.check()</code> thẳng vào bước unit test CI (đoạn mã minh họa dựa theo <code>packages/prompts.chat/README.md</code> và <code>src/quality/index.ts</code>):</p>
+        <pre><code>import { chat, quality } from 'prompts.chat';
+
+const reviewPrompt = chat()
+  .role('Senior TypeScript Reviewer')
+  .expertise('TypeScript', 'Next.js', 'SQL')
+  .task('Inspect the diff for security and concurrency bugs')
+  .stepByStep()
+  .json()
+  .build();
+
+const report = quality.check(reviewPrompt);
+if (!report.valid || report.score &lt; 0.7) {
+  throw new Error(`Prompt quality failed: ${JSON.stringify(report.issues)}`);
+}</code></pre>
+        <p>Kết quả dự kiến của <code>report</code> trả về đối tượng <code>QualityResult</code> gồm <code>valid</code>, <code>score</code> (0–1), danh sách <code>issues</code> (<code>error</code> / <code>warning</code> / <code>suggestion</code>) và thống kê <code>stats</code> (số từ, số biến, cờ nhận diện role/task/constraints/examples).</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>After adding the library with <code>npm install prompts.chat</code> in a TypeScript project, you can construct typed prompts and enforce <code>quality.check()</code> in CI unit tests (illustrative snippet derived from <code>packages/prompts.chat/README.md</code> and <code>src/quality/index.ts</code>):</p>
+        <pre><code>import { chat, quality } from 'prompts.chat';
+
+const reviewPrompt = chat()
+  .role('Senior TypeScript Reviewer')
+  .expertise('TypeScript', 'Next.js', 'SQL')
+  .task('Inspect the diff for security and concurrency bugs')
+  .stepByStep()
+  .json()
+  .build();
+
+const report = quality.check(reviewPrompt);
+if (!report.valid || report.score &lt; 0.7) {
+  throw new Error(`Prompt quality failed: ${JSON.stringify(report.issues)}`);
+}</code></pre>
+        <p>The expected <code>QualityResult</code> payload contains <code>valid</code>, <code>score</code> (0–1), typed <code>issues</code> (<code>error</code>, <code>warning</code>, <code>suggestion</code>), and <code>stats</code> covering word/variable counts plus structural flags for role, task, constraints, and examples.</p>
+      </div>
+
+      <h2 id="ket-hop-vas-ts"><span data-language="vi">3. Kết hợp skill TypeScript &amp; Prompt Optimizer của VAS</span><span data-language="en" hidden>3. Pair with VAS TypeScript &amp; Prompt Optimizer Skills</span></h2>
+      <div data-language="vi">
+        <p>Để agent tự động chuyển các chuỗi prompt rải rác trong ứng dụng thành module TypeScript có test regression, cài bộ skill tương ứng từ VAS (Zero-NPX):</p>
+        <pre><code>./vas install typescript-pro prompt-engineering-patterns llm-prompt-optimizer agency-prompt-engineer --target cursor --mode link</code></pre>
+        <p>Xem runbook đầy đủ trên VAS: <a data-catalog-skill="typescript-pro" href="../../?lang=vi&amp;skill=typescript-pro&amp;agent=cursor"><code>typescript-pro</code></a>, <a data-catalog-skill="prompt-engineering-patterns" href="../../?lang=vi&amp;skill=prompt-engineering-patterns&amp;agent=cursor"><code>prompt-engineering-patterns</code></a>, <a data-catalog-skill="llm-prompt-optimizer" href="../../?lang=vi&amp;skill=llm-prompt-optimizer&amp;agent=cursor"><code>llm-prompt-optimizer</code></a> và <a data-catalog-skill="agency-prompt-engineer" href="../../?lang=vi&amp;skill=agency-prompt-engineer&amp;agent=cursor"><code>agency-prompt-engineer</code></a>.</p>
+        <p><strong>Prompt dùng ngay để chuẩn hóa thư mục prompts trong dự án TypeScript:</strong></p>
+        <pre><code>Đầu vào: Thư mục src/prompts/ chứa các chuỗi prompt viết tay rời rạc.
+Nhiệm vụ: Tái cấu trúc từng prompt sang builder có kiểu rõ ràng (vai trò, nhiệm vụ, ràng buộc, biến đầu vào) và thêm test kiểm định chất lượng cục bộ.
+Ràng buộc: Không thay đổi hợp đồng đầu ra JSON đang chạy production, giữ nguyên tên biến công khai, không thêm cuộc gọi mạng trong unit test.
+Đầu ra: Các tệp builder TypeScript gọn sạch kèm 1 file test kiểm tra đủ biến bắt buộc và ngưỡng điểm quality &gt;= 0.75.
+Tự kiểm tra: Chạy kiểm tra kiểu tsc --noEmit và bộ unit test sau khi sửa.</code></pre>
+        <p>Đọc tiếp cùng chủ đề: <a href="../lam-chu-claude-api-prompt-engineering-tool-use/" data-guide-link>Làm chủ Claude API: Prompt Engineering và Tool Use</a>, <a href="../tom-luoc-the-interactive-book-of-prompting-prompts-chat/" data-guide-link>Tóm lược 29 chương The Interactive Book of Prompting</a> và <a href="../tu-trien-khai-kho-prompt-noi-bo-prompts-chat-docker/" data-guide-link>Self-host kho prompt nội bộ bằng Docker</a>.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>To let your coding agent refactor scattered prompt strings into typed modules with offline regression tests, install these VAS runbooks via Python 3 (Zero-NPX):</p>
+        <pre><code>./vas install typescript-pro prompt-engineering-patterns llm-prompt-optimizer agency-prompt-engineer --target cursor --mode link</code></pre>
+        <p>View each runbook in VAS: <a data-catalog-skill="typescript-pro" href="../../?lang=en&amp;skill=typescript-pro&amp;agent=cursor"><code>typescript-pro</code></a>, <a data-catalog-skill="prompt-engineering-patterns" href="../../?lang=en&amp;skill=prompt-engineering-patterns&amp;agent=cursor"><code>prompt-engineering-patterns</code></a>, <a data-catalog-skill="llm-prompt-optimizer" href="../../?lang=en&amp;skill=llm-prompt-optimizer&amp;agent=cursor"><code>llm-prompt-optimizer</code></a>, and <a data-catalog-skill="agency-prompt-engineer" href="../../?lang=en&amp;skill=agency-prompt-engineer&amp;agent=cursor"><code>agency-prompt-engineer</code></a>.</p>
+        <p><strong>Ready-to-use prompt to refactor a TypeScript prompt folder:</strong></p>
+        <pre><code>Inputs: src/prompts/ containing ad-hoc string templates.
+Task: Refactor each template into a strongly typed builder (role, task, constraints, required variables) and add offline quality assertions.
+Constraints: Preserve existing production JSON output schemas and variable names; keep unit tests 100% offline with zero LLM API calls.
+Deliverable: Typed prompt modules plus a unit test asserting required variables and quality score &gt;= 0.75.
+Self-check: Run tsc --noEmit and the test suite, reporting any breaking signature changes.</code></pre>
+        <p>Related guides: <a href="../lam-chu-claude-api-prompt-engineering-tool-use/" data-guide-link>Mastering Claude API: Prompt Engineering &amp; Tool Use</a>, <a href="../tom-luoc-the-interactive-book-of-prompting-prompts-chat/" data-guide-link>29-Chapter Summary of The Interactive Book of Prompting</a>, and <a href="../tu-trien-khai-kho-prompt-noi-bo-prompts-chat-docker/" data-guide-link>Self-hosting prompts.chat with Docker</a>.</p>
+      </div>
+
+      <h2 id="khi-nao-nen-dung"><span data-language="vi">4. Khi nào nên dùng SDK vs khi nào giữ prompt Markdown?</span><span data-language="en" hidden>4. Tradeoffs: Typed SDK vs Plain Markdown Prompts</span></h2>
+      <div data-language="vi">
+        <ul>
+          <li><strong>Nên dùng SDK TypeScript khi:</strong> Ứng dụng production gọi nhiều model (chat, sinh ảnh, video, âm thanh), cần kiểm tra biến đầu vào ở thời điểm biên dịch và chặn prompt kém chất lượng ngay trên CI.</li>
+          <li><strong>Nên giữ tệp Markdown / <code>SKILL.md</code> khi:</strong> Prompt dành cho AI coding agent đọc trực tiếp trong IDE (Claude Code, Codex, Antigravity) hoặc cần biên tập viên không rành TypeScript chỉnh sửa nhanh.</li>
+          <li><strong>Giới hạn của <code>quality.check()</code>:</strong> Bộ kiểm tra cục bộ đo cấu trúc (có vai trò, nhiệm vụ, ràng buộc, độ dài) — nó giúp loại sớm lỗi hình thức nhưng <em>không thay thế</em> eval thực tế trên tập test đầu ra của LLM.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <ul>
+          <li><strong>Choose the TypeScript SDK when:</strong> Production apps orchestrate multiple modalities (chat, image, video, audio), require compile-time variable safety, and want fast CI quality gates.</li>
+          <li><strong>Keep plain Markdown / <code>SKILL.md</code> when:</strong> Instructions target coding agents directly (Claude Code, Codex, Antigravity) or non-engineers iterate on prose regularly.</li>
+          <li><strong>Scope of <code>quality.check()</code>:</strong> Heuristic checks catch structural omissions (missing role, task, or constraints) instantaneously, but they <em>complement</em> rather than replace real model evaluation suites.</li>
+        </ul>
+      </div>
+    </article>
+
+    <aside class="guide-companion" aria-label="Skill liên quan">
+      <p class="guide-eyebrow"><span data-language="vi">Bộ skill gợi ý</span><span data-language="en" hidden>Recommended skills</span></p>
+      <h2><span data-language="vi">TypeScript &amp; Prompt QA</span><span data-language="en" hidden>TypeScript &amp; Prompt QA</span></h2>
+      <p><span data-language="vi">Cài nhanh bộ runbook TypeScript và tối ưu hóa prompt từ VAS không cần NPX.</span><span data-language="en" hidden>Install Zero-NPX TypeScript and prompt optimization runbooks from VAS.</span></p>
+      <a class="button primary" data-catalog-skill="prompt-engineering-patterns" href="../../?lang=vi&amp;skill=prompt-engineering-patterns&amp;agent=cursor"><span data-language="vi">Mở prompt-engineering-patterns →</span><span data-language="en" hidden>Open prompt-engineering-patterns →</span></a>
+      <a class="text-link" data-catalog-skill="typescript-pro" href="../../?lang=vi&amp;skill=typescript-pro&amp;agent=cursor">typescript-pro ↗</a>
+      <a class="text-link" data-catalog-skill="llm-prompt-optimizer" href="../../?lang=vi&amp;skill=llm-prompt-optimizer&amp;agent=cursor">llm-prompt-optimizer ↗</a>
+      <a class="text-link" data-catalog-skill="agency-prompt-engineer" href="../../?lang=vi&amp;skill=agency-prompt-engineer&amp;agent=cursor">agency-prompt-engineer ↗</a>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Thư viện skill AI mã nguồn mở. Quy trình rõ ràng, không cần NPX.</span><span data-language="en" hidden>Open-source AI agent skills. Clear playbooks, zero NPX.</span></p><div><a href="../../" data-home><span data-language="vi">Thư viện skill</span><span data-language="en" hidden>Skill library</span></a><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body>
+</html>

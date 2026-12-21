@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kết nối prompts.chat MCP Server &amp; Claude Code Plugin</title>
+  <meta name="description" content="Hướng dẫn kết nối MCP Server của prompts.chat và plugin Claude Code để tra cứu prompt, skill, bot trực tiếp trong IDE kèm lệnh cài skill VAS Zero-NPX.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/ket-noi-prompts-chat-mcp-server-va-claude-code-plugin/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Kết nối prompts.chat MCP Server &amp; Claude Code Plugin">
+  <meta property="og:description" content="Hướng dẫn kết nối MCP Server của prompts.chat và plugin Claude Code để tra cứu prompt, skill, bot trực tiếp trong IDE kèm lệnh cài skill VAS Zero-NPX.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/ket-noi-prompts-chat-mcp-server-va-claude-code-plugin/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/ket-noi-prompts-chat-mcp-server-va-claude-code-plugin.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kết nối prompts.chat MCP Server &amp; Claude Code Plugin">
+  <meta name="twitter:description" content="Hướng dẫn kết nối MCP Server của prompts.chat và plugin Claude Code để tra cứu prompt, skill, bot trực tiếp trong IDE kèm lệnh cài skill VAS Zero-NPX.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/ket-noi-prompts-chat-mcp-server-va-claude-code-plugin.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Kết nối prompts.chat MCP Server & Claude Code Plugin","description":"Hướng dẫn kết nối MCP Server của prompts.chat và plugin Claude Code để tra cứu prompt, skill, bot trực tiếp trong IDE kèm lệnh cài skill VAS Zero-NPX.","url":"https://vie-agentic-skills.vercel.app/blog/ket-noi-prompts-chat-mcp-server-va-claude-code-plugin/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/ket-noi-prompts-chat-mcp-server-va-claude-code-plugin/","inLanguage":["vi","en"],"datePublished":"2026-12-21","dateModified":"2026-12-21","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/ket-noi-prompts-chat-mcp-server-va-claude-code-plugin.jpg"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.876</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,876</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
+  data-page-titles="{&quot;vi&quot;: &quot;Kết nối prompts.chat MCP Server &amp; Claude Code Plugin&quot;, &quot;en&quot;: &quot;Connect prompts.chat MCP Server &amp; Claude Code Plugin&quot;}"
+  data-page-descriptions="{&quot;vi&quot;: &quot;Hướng dẫn kết nối MCP Server của prompts.chat và plugin Claude Code để tra cứu prompt, skill, bot trực tiếp trong IDE kèm lệnh cài skill VAS Zero-NPX.&quot;, &quot;en&quot;: &quot;Connect the prompts.chat remote MCP server and official Claude Code plugin to search prompts, skills, and bots in your IDE with Zero-NPX VAS skills.&quot;}">
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">MCP Server · Claude Code Plugin · IDE Workflow</span><span data-language="en" hidden>MCP Server · Claude Code Plugin · IDE Workflow</span></p>
+    <h1><span data-language="vi">Kết nối prompts.chat MCP Server &amp; Claude Code Plugin để tìm prompt và skill ngay trong IDE</span><span data-language="en" hidden>Connect the prompts.chat MCP Server &amp; Claude Code Plugin to Query Prompts and Skills Inside Your IDE</span></h1>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-21">2026-12-21</time></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/ket-noi-prompts-chat-mcp-server-va-claude-code-plugin.jpg" alt="Giao diện tìm kiếm và lọc prompt theo loại Text, Image, Video trong hệ sinh thái prompts.chat" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
+
+      <p class="guide-lead" data-language="vi">Chuyển qua lại giữa trình duyệt và trình soạn thảo để sao chép prompt làm gián đoạn dòng suy nghĩ khi lập trình. Kho <a href="https://github.com/f/prompts.chat" target="_blank" rel="noopener noreferrer">f/prompts.chat</a> (kiểm chứng tại commit <code>0b5fb18b</code>) đã tích hợp sẵn <strong>Remote HTTP MCP Server</strong> cùng <strong>Claude Code Plugin</strong> chính thức, giúp agent gọi trực tiếp các công cụ tìm prompt, điền biến <code>${name}</code>, tra cứu skill và bot ngay trong phiên làm việc.</p>
+      <p class="guide-lead" data-language="en" hidden>Switching between browser tabs and your editor just to copy prompts breaks coding flow. The repository <a href="https://github.com/f/prompts.chat" target="_blank" rel="noopener noreferrer">f/prompts.chat</a> (verified at commit <code>0b5fb18b</code>) exposes an official <strong>Remote HTTP MCP Server</strong> and <strong>Claude Code Plugin</strong> so your agent can search prompts, fill <code>${name}</code> variables, and inspect skills or bots directly inside the IDE.</p>
+
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#luong-mcp-va-cong-cu"><span data-language="vi">1. Danh sách công cụ MCP trong prompts.chat</span><span data-language="en" hidden>1. Available MCP Tools in prompts.chat</span></a></li>
+          <li><a href="#cau-hinh-remote-mcp"><span data-language="vi">2. Cấu hình Remote HTTP MCP &amp; Plugin Claude Code</span><span data-language="en" hidden>2. Remote HTTP MCP Setup &amp; Claude Code Plugin Commands</span></a></li>
+          <li><a href="#ket-hop-vas-zero-npx"><span data-language="vi">3. Kết hợp MCP động với kho skill cục bộ của VAS</span><span data-language="en" hidden>3. Pairing Live MCP Discovery with Local Zero-NPX VAS Skills</span></a></li>
+          <li><a href="#gioi-han-va-faq"><span data-language="vi">4. Giới hạn bảo mật, chi phí token &amp; câu hỏi thường gặp</span><span data-language="en" hidden>4. Security Guardrails, Token Cost &amp; FAQ</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="luong-mcp-va-cong-cu"><span data-language="vi">1. Danh sách công cụ MCP trong prompts.chat</span><span data-language="en" hidden>1. Available MCP Tools in prompts.chat</span></h2>
+      <div data-language="vi">
+        <p>Theo <code>README.md</code> và <code>CLAUDE-PLUGIN.md</code> trong repo nguồn, MCP server tại <code>https://prompts.chat/api/mcp</code> mở ra bốn nhóm công cụ chính mà agent có thể gọi theo ngữ cảnh:</p>
+        <div class="guide-table-wrap"><table>
+          <thead><tr><th>Nhóm công cụ</th><th>Tên MCP tool xác nhận từ repo</th><th>Mục đích sử dụng</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Prompts</strong></td><td><code>search_prompts</code>, <code>get_prompt</code>, <code>save_prompt</code>, <code>improve_prompt</code></td><td>Tìm theo từ khóa/danh mục/loại, tự điền biến <code>${name}</code> và cải thiện prompt.</td></tr>
+            <tr><td><strong>Skills</strong></td><td><code>search_skills</code>, <code>get_skill</code></td><td>Tra cứu Agent Skills kèm toàn bộ tệp phụ trợ đi kèm.</td></tr>
+            <tr><td><strong>Bots</strong></td><td><code>search_bots</code>, <code>get_bot</code>, <code>save_bot</code>, <code>list_my_bots</code>, <code>get_my_bot</code></td><td>Khám phá hoặc quản lý các agent chạy thường trực theo nền tảng.</td></tr>
+            <tr><td><strong>Bot Teams</strong></td><td><code>list_teams</code>, <code>get_team</code>, <code>save_team</code></td><td>Đọc và lưu đồ thị phối hợp nhiều bot bàn giao công việc cho nhau.</td></tr>
+          </tbody>
+        </table></div>
+        <p><em>Ghi chú nguồn ảnh:</em> Ảnh minh họa cắt và nén từ ảnh chụp ứng dụng <code>packages/raycast-extension/metadata/prompts-chat-1.png</code> trong repo <code>f/prompts.chat</code> (MIT License).</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>Per <code>README.md</code> and <code>CLAUDE-PLUGIN.md</code>, the remote MCP endpoint at <code>https://prompts.chat/api/mcp</code> exposes four structured tool groups for coding agents:</p>
+        <div class="guide-table-wrap"><table>
+          <thead><tr><th>Tool Group</th><th>Verified Upstream Tool Names</th><th>Primary Workflow</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Prompts</strong></td><td><code>search_prompts</code>, <code>get_prompt</code>, <code>save_prompt</code>, <code>improve_prompt</code></td><td>Filter by keyword/category/type, interpolate <code>${name}</code> variables, and refine drafts.</td></tr>
+            <tr><td><strong>Skills</strong></td><td><code>search_skills</code>, <code>get_skill</code></td><td>Discover Agent Skills and fetch their complete file manifests.</td></tr>
+            <tr><td><strong>Bots</strong></td><td><code>search_bots</code>, <code>get_bot</code>, <code>save_bot</code>, <code>list_my_bots</code>, <code>get_my_bot</code></td><td>Search and manage always-on agents across supported runtimes.</td></tr>
+            <tr><td><strong>Bot Teams</strong></td><td><code>list_teams</code>, <code>get_team</code>, <code>save_team</code></td><td>Inspect and save multi-bot handoff graphs.</td></tr>
+          </tbody>
+        </table></div>
+        <p><em>Image attribution:</em> Adapted from <code>packages/raycast-extension/metadata/prompts-chat-1.png</code> in <code>f/prompts.chat</code> (MIT License).</p>
+      </div>
+
+      <h2 id="cau-hinh-remote-mcp"><span data-language="vi">2. Cấu hình Remote HTTP MCP &amp; Plugin Claude Code</span><span data-language="en" hidden>2. Remote HTTP MCP Setup &amp; Claude Code Plugin Commands</span></h2>
+      <div data-language="vi">
+        <p>Cách gọn nhất và không cần chạy gói Node cục bộ là khai báo trực tiếp endpoint HTTP từ <code>plugins/claude/prompts.chat/.mcp.json</code> trong cấu hình MCP của client:</p>
+        <pre><code>{
+  "mcpServers": {
+    "prompts.chat": {
+      "type": "http",
+      "url": "https://prompts.chat/api/mcp"
+    }
+  }
+}</code></pre>
+        <p>Với Claude Code, tài liệu <code>CLAUDE-PLUGIN.md</code> cung cấp thêm slash command <code>/prompts.chat:prompts &lt;query&gt;</code> và <code>/prompts.chat:skills &lt;query&gt;</code> sau khi thêm plugin marketplace <code>f/prompts.chat</code> (ví dụ <code>/prompts.chat:prompts code review --category coding</code>). Lưu ý: thao tác lưu mới như <code>save_prompt</code> yêu cầu API key cá nhân.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>The cleanest zero-install method is configuring the remote HTTP MCP server directly as defined in <code>plugins/claude/prompts.chat/.mcp.json</code>:</p>
+        <pre><code>{
+  "mcpServers": {
+    "prompts.chat": {
+      "type": "http",
+      "url": "https://prompts.chat/api/mcp"
+    }
+  }
+}</code></pre>
+        <p>In Claude Code, <code>CLAUDE-PLUGIN.md</code> also registers the slash commands <code>/prompts.chat:prompts &lt;query&gt;</code> and <code>/prompts.chat:skills &lt;query&gt;</code> once the <code>f/prompts.chat</code> plugin is added (for example, <code>/prompts.chat:prompts code review --category coding</code>). Write operations like <code>save_prompt</code> require a configured API key.</p>
+      </div>
+
+      <h2 id="ket-hop-vas-zero-npx"><span data-language="vi">3. Kết hợp MCP động với kho skill cục bộ của VAS</span><span data-language="en" hidden>3. Pairing Live MCP Discovery with Local Zero-NPX VAS Skills</span></h2>
+      <div data-language="vi">
+        <p>Mô hình hiệu quả nhất là tách rõ hai vai trò: dùng <strong>MCP của prompts.chat</strong> khi cần tra cứu nguồn cảm hứng hoặc prompt cộng đồng trực tuyến, và dùng <strong>VAS cục bộ (Zero-NPX)</strong> để khóa chặt các quy trình <code>SKILL.md</code> đã rà soát với mã băm SHA-256 trong dự án. Cài bộ skill xây dựng &amp; quản trị MCP trên VAS:</p>
+        <pre><code>./vas install mcp-builder agency-mcp-builder prompt-engineering skill-creator --target claude --mode link</code></pre>
+        <p>Xem chi tiết từng runbook: <a data-catalog-skill="mcp-builder" href="../../?lang=vi&amp;skill=mcp-builder&amp;agent=claude"><code>mcp-builder</code></a>, <a data-catalog-skill="agency-mcp-builder" href="../../?lang=vi&amp;skill=agency-mcp-builder&amp;agent=claude"><code>agency-mcp-builder</code></a>, <a data-catalog-skill="prompt-engineering" href="../../?lang=vi&amp;skill=prompt-engineering&amp;agent=claude"><code>prompt-engineering</code></a> và <a data-catalog-skill="skill-creator" href="../../?lang=vi&amp;skill=skill-creator&amp;agent=claude"><code>skill-creator</code></a>.</p>
+        <p><strong>Prompt dùng ngay để kiểm tra công cụ MCP và đóng gói thành skill nội bộ:</strong></p>
+        <pre><code>Đầu vào: Kết nối MCP prompts.chat đã cấu hình trong dự án và tác vụ "review bảo mật API Next.js".
+Nhiệm vụ: Gọi search_prompts để lấy 3 mẫu phù hợp nhất, so sánh tiêu chí kiểm tra rồi tổng hợp thành 1 file SKILL.md nội bộ.
+Ràng buộc: Không tự chạy lệnh ghi bên ngoài, không gọi save_prompt khi chưa được duyệt, lọc bỏ mọi câu lệnh cài gói bên thứ ba không cần thiết.
+Đầu ra: Bản thảo SKILL.md có YAML frontmatter chuẩn agentskills.io kèm danh sách biến đầu vào và bước kiểm chứng.
+Tự kiểm tra: Đảm bảo mô tả ngắn gọn dưới 200 ký tự để hỗ trợ Progressive Disclosure.</code></pre>
+        <p>Xem thêm: <a href="../agent-skills-mcp-agents-md/" data-guide-link>Agent Skills, MCP và AGENTS.md khác nhau thế nào?</a>, <a href="../cai-skill-cho-claude-code/" data-guide-link>Cài skill cho Claude Code theo phạm vi dự án và cá nhân</a> và <a href="../chuyen-hoa-prompt-thanh-agent-skill-va-bot-teams-prompts-chat-vas/" data-guide-link>Chuyển hóa prompt thành Agent Skill &amp; Bot Teams</a>.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>A resilient workflow separates discovery from execution: use the <strong>prompts.chat MCP server</strong> for live community lookup, while pinning audited <code>SKILL.md</code> runbooks locally in your repo through <strong>VAS (Zero-NPX)</strong> with SHA-256 verification. Install the companion MCP and skill-authoring runbooks from VAS:</p>
+        <pre><code>./vas install mcp-builder agency-mcp-builder prompt-engineering skill-creator --target claude --mode link</code></pre>
+        <p>Inspect each runbook in VAS: <a data-catalog-skill="mcp-builder" href="../../?lang=en&amp;skill=mcp-builder&amp;agent=claude"><code>mcp-builder</code></a>, <a data-catalog-skill="agency-mcp-builder" href="../../?lang=en&amp;skill=agency-mcp-builder&amp;agent=claude"><code>agency-mcp-builder</code></a>, <a data-catalog-skill="prompt-engineering" href="../../?lang=en&amp;skill=prompt-engineering&amp;agent=claude"><code>prompt-engineering</code></a>, and <a data-catalog-skill="skill-creator" href="../../?lang=en&amp;skill=skill-creator&amp;agent=claude"><code>skill-creator</code></a>.</p>
+        <p><strong>Ready-to-use prompt to harvest MCP templates into an audited local skill:</strong></p>
+        <pre><code>Inputs: Connected prompts.chat MCP server and the target workflow "Next.js API security review".
+Task: Query search_prompts for the top 3 relevant templates, compare their check criteria, and distill them into one local SKILL.md file.
+Constraints: Read-only MCP queries only (do not invoke save_prompt without approval); strip unverified external shell commands.
+Deliverable: A compliant SKILL.md draft with YAML frontmatter, explicit input variables, and verification steps.
+Self-check: Keep frontmatter description concise for Progressive Disclosure and verify no secrets appear in examples.</code></pre>
+        <p>Related VAS guides: <a href="../agent-skills-mcp-agents-md/" data-guide-link>Agent Skills, MCP and AGENTS.md: what belongs where?</a>, <a href="../cai-skill-cho-claude-code/" data-guide-link>Installing Claude Code skills by project and personal scope</a>, and <a href="../chuyen-hoa-prompt-thanh-agent-skill-va-bot-teams-prompts-chat-vas/" data-guide-link>Turning prompts into Agent Skills &amp; Bot Teams</a>.</p>
+      </div>
+
+      <h2 id="gioi-han-va-faq"><span data-language="vi">4. Giới hạn bảo mật, chi phí token &amp; câu hỏi thường gặp</span><span data-language="en" hidden>4. Security Guardrails, Token Cost &amp; FAQ</span></h2>
+      <div data-language="vi">
+        <ul>
+          <li><strong>Cẩn trọng với prompt cộng đồng (Indirect Prompt Injection):</strong> Nội dung trả về từ <code>get_prompt</code> hay <code>get_skill</code> là dữ liệu cộng đồng bên ngoài. Luôn đọc lại trước khi cho agent thực thi lệnh shell hoặc ghi tệp.</li>
+          <li><strong>Chi phí ngữ cảnh khi bật nhiều MCP:</strong> Mỗi tool MCP nạp schema vào system prompt. Nếu chỉ dùng thường xuyên 2–3 quy trình, cài skill tĩnh bằng VAS sẽ tiết kiệm token hơn giữ nhiều MCP server mở liên tục.</li>
+          <li><strong>Có thể trỏ MCP về bản tự triển khai không?</strong> Có — khi bạn tự chạy bản self-host từ repo <code>f/prompts.chat</code>, bạn có thể thay URL remote bằng domain nội bộ của tổ chức.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <ul>
+          <li><strong>Guard against indirect prompt injection:</strong> Community templates returned by <code>get_prompt</code> or <code>get_skill</code> are untrusted input. Review instructions before allowing shell execution or file writes.</li>
+          <li><strong>Context-window overhead:</strong> Every registered MCP tool consumes schema tokens in every turn. For workflows you run daily, local VAS skills loaded via Progressive Disclosure keep context smaller.</li>
+          <li><strong>Can MCP point to a private instance?</strong> Yes—if you self-host <code>f/prompts.chat</code>, swap the remote MCP URL for your private deployment endpoint.</li>
+        </ul>
+      </div>
+    </article>
+
+    <aside class="guide-companion" aria-label="Skill liên quan">
+      <p class="guide-eyebrow"><span data-language="vi">Bộ skill gợi ý</span><span data-language="en" hidden>Recommended skills</span></p>
+      <h2><span data-language="vi">MCP &amp; Thiết kế Skill</span><span data-language="en" hidden>MCP &amp; Skill Authoring</span></h2>
+      <p><span data-language="vi">Kết hợp tra cứu MCP trực tuyến với các runbook cục bộ có kiểm chứng SHA-256 trên VAS.</span><span data-language="en" hidden>Pair live MCP lookup with SHA-256 verified local runbooks in VAS.</span></p>
+      <a class="button primary" data-catalog-skill="mcp-builder" href="../../?lang=vi&amp;skill=mcp-builder&amp;agent=claude"><span data-language="vi">Mở mcp-builder →</span><span data-language="en" hidden>Open mcp-builder →</span></a>
+      <a class="text-link" data-catalog-skill="agency-mcp-builder" href="../../?lang=vi&amp;skill=agency-mcp-builder&amp;agent=claude">agency-mcp-builder ↗</a>
+      <a class="text-link" data-catalog-skill="skill-creator" href="../../?lang=vi&amp;skill=skill-creator&amp;agent=claude">skill-creator ↗</a>
+      <a class="text-link" data-catalog-skill="prompt-engineering" href="../../?lang=vi&amp;skill=prompt-engineering&amp;agent=claude">prompt-engineering ↗</a>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Thư viện skill AI mã nguồn mở. Quy trình rõ ràng, không cần NPX.</span><span data-language="en" hidden>Open-source AI agent skills. Clear playbooks, zero NPX.</span></p><div><a href="../../" data-home><span data-language="vi">Thư viện skill</span><span data-language="en" hidden>Skill library</span></a><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body>
+</html>

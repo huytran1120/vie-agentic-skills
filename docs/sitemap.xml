@@ -12,7 +12,7 @@
   <url><loc>https://vie-agentic-skills.vercel.app/blog/cai-agent-skills-cho-codex/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/cai-skill-cho-claude-code/</loc><lastmod>2026-11-06</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/agent-khong-nhan-skill/</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://vie-agentic-skills.vercel.app/blog/agent-skills-mcp-agents-md/</loc><lastmod>2026-11-06</lastmod></url>
+  <url><loc>https://vie-agentic-skills.vercel.app/blog/agent-skills-mcp-agents-md/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/review-pull-request-bang-ai/</loc><lastmod>2026-11-06</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/debug-voi-ai-agent/</loc><lastmod>2026-11-06</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/kiem-thu-dang-nhap-playwright/</loc><lastmod>2026-11-06</lastmod></url>
@@ -29,7 +29,7 @@
   <url><loc>https://vie-agentic-skills.vercel.app/blog/de-ai-agent-xem-video/</loc><lastmod>2026-11-11</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/danh-gia-kiem-thu-agent-skill-skillevaluator/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/lam-video-quang-cao-san-pham-remotion-video-shotcraft/</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://vie-agentic-skills.vercel.app/blog/lam-chu-claude-api-prompt-engineering-tool-use/</loc><lastmod>2026-11-13</lastmod></url>
+  <url><loc>https://vie-agentic-skills.vercel.app/blog/lam-chu-claude-api-prompt-engineering-tool-use/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/thiet-ke-ui-tu-prompt-den-code-voi-google-stitch/</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/minh-hoa-isometric-animation-phan-cung-anatomy/</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://vie-agentic-skills.vercel.app/blog/tu-vibe-coder-den-agentic-engineer/</loc><lastmod>2026-11-15</lastmod></url>
@@ -128,4 +128,9 @@
 <url><loc>https://vie-agentic-skills.vercel.app/blog/viet-prompt-anh-chan-dung-ai-7-khoi-va-so-sanh-da-model/</loc><lastmod>2026-12-20</lastmod></url>
 <url><loc>https://vie-agentic-skills.vercel.app/blog/13-cong-cu-ma-nguon-mo-san-xuat-video-ai-tu-dong-cho-agent/</loc><lastmod>2026-12-20</lastmod></url>
 <url><loc>https://vie-agentic-skills.vercel.app/blog/tao-video-ugc-ai-nhat-quan-nhan-vat-5-buoc-character-sheet/</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://vie-agentic-skills.vercel.app/blog/tu-trien-khai-kho-prompt-noi-bo-prompts-chat-docker/</loc><lastmod>2026-12-21</lastmod></url>
+<url><loc>https://vie-agentic-skills.vercel.app/blog/ket-noi-prompts-chat-mcp-server-va-claude-code-plugin/</loc><lastmod>2026-12-21</lastmod></url>
+<url><loc>https://vie-agentic-skills.vercel.app/blog/xay-dung-va-kiem-dinh-prompt-chuan-typescript-voi-prompts-chat-sdk/</loc><lastmod>2026-12-21</lastmod></url>
+<url><loc>https://vie-agentic-skills.vercel.app/blog/chuyen-hoa-prompt-thanh-agent-skill-va-bot-teams-prompts-chat-vas/</loc><lastmod>2026-12-21</lastmod></url>
+<url><loc>https://vie-agentic-skills.vercel.app/blog/tom-luoc-the-interactive-book-of-prompting-prompts-chat/</loc><lastmod>2026-12-21</lastmod></url>
 </urlset>
