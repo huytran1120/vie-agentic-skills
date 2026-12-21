@@ -10,7 +10,7 @@
 .arena-hero h1 { margin: 14px 0; font-size: clamp(48px, 7vw, 88px); letter-spacing: -.065em }
 .arena-hero > div p { font-size: clamp(16px, 1.6vw, 20px); margin-bottom: 20px; max-width: 50ch }
 .arena a, .arena summary { color: var(--accent); font-weight: 600 }
-.arena-tag { font: 600 12px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent) }
+.arena-tag { font: 600 12px/1.5 var(--mono); letter-spacing: 0; color: var(--accent) }
 .arena-board, .arena-result, .arena-agent, .arena .arena-card {
   padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
 }
@@ -19,7 +19,7 @@
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
 }
 .arena-board > div { border-bottom: 1px solid var(--line); padding-block: 10px }
-.arena-board output, .arena-score { color: var(--accent); font: 600 16px/1.4 var(--mono); white-space: nowrap }
+.arena-board output, .arena-score { color: var(--accent); font: 600 16px/1.4 var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap }
 #board-status { font-size: 13px; margin-top: 16px }
 .agent-name { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: var(--ink) }
 .agent-mark { width: 25px; height: 25px; flex-shrink: 0; object-fit: contain; border-radius: 5px }
@@ -33,7 +33,7 @@
 .arena-card img, .arena-reference img { width: 100%; height: auto; border-radius: 9px; display: block }
 .arena-card h3 { font-size: 19px; margin: 6px 0 9px; color: var(--ink); letter-spacing: -.025em }
 .arena .arena-card:hover { border-color: var(--accent) }
-.arena-progress { display: block; font-size: 13px; color: var(--muted); font-weight: 500 }
+.arena-progress { display: block; font-size: 13px; color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums }
 .arena-method { border-top: 1px solid var(--line); margin-top: 30px; padding-top: 8px; font-size: 14px }
 .arena summary { padding: 11px 0; min-height: 44px }
 .arena-method p { max-width: 75ch }
@@ -161,4 +161,7 @@
 [data-theme="dark"] #blog-theme { background-image: url("./assets/icons/sun.svg") }
 @media (forced-colors: active) {
   #blog-theme { background-image: none; font-size: 18px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arena, .arena * { transition: none !important; animation: none !important }
 }

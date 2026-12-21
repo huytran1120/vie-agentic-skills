@@ -9,9 +9,9 @@
 .remix-card > div { padding: 22px; flex: 1 }
 .remix-card h2 { margin: 10px 0; text-wrap: balance }
 .remix-card p, .remix-steps p, .remix figcaption, .remix-panel p { color: var(--muted) }
-.remix-label { color: var(--accent); font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .06em }
+.remix-label { color: var(--accent); font: 600 12px var(--mono); letter-spacing: 0 }
 .remix-card footer { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin: 0 22px; padding-block: 18px; border-top: 1px solid var(--line); color: var(--accent); font-size: 14px }
-.remix-card footer span { font: 12px var(--mono); color: var(--muted) }
+.remix-card footer span { font: 12px var(--mono); font-variant-numeric: tabular-nums; color: var(--muted) }
 .remix-path { font-size: 14px; color: var(--muted); margin-bottom: 22px }
 .remix-path a, .remix-files a, .remix-steps a { color: var(--accent); font-weight: 600 }
 .remix-workbench { margin-top: 34px; display: grid; grid-template-columns: minmax(0,1.65fr) minmax(335px,1fr); grid-template-rows: auto 1fr; gap: 24px 36px; align-items: start }
@@ -34,7 +34,7 @@
 .remix-steps h2 { margin-bottom: 12px }
 .remix-steps ol { padding-left: 24px; margin-block: 10px 22px }
 .remix-steps li { padding-left: 6px; margin-top: 6px }
-.remix-steps li::marker { font: 13px var(--mono); color: var(--muted) }
+.remix-steps li::marker { font: 13px var(--mono); font-variant-numeric: tabular-nums; color: var(--muted) }
 @media (max-width: 940px) {
   .remix-grid { grid-template-columns: repeat(2, minmax(0,1fr)) }
   .remix-workbench { grid-template-columns: minmax(0,1fr) }
@@ -116,4 +116,7 @@
   .remix-preview:not(.manim) iframe { min-height: 208px }
   .remix-preview.dashboard iframe { min-height: 234px }
   .remix-preview.seo iframe { min-height: 268px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .remix, .remix * { transition: none !important; animation: none !important }
 }

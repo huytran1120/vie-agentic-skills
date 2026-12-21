@@ -39,7 +39,7 @@
 .ws-check,.ws-form .ws-actions,.ws-preview { grid-column: 1/-1; }
 .ws-check { display: flex; gap: 8px; align-items: center; cursor: pointer; min-height: 36px; }
 #ws-brief { width: 18px; height: 18px; accent-color: var(--accent); }
-.ws-preview { white-space: pre-wrap; max-height: 32vh; overflow: auto; padding: 12px; background: var(--paper); border-radius: 9px; }
+.ws-preview { white-space: pre-wrap; max-height: 32dvh; overflow: auto; padding: 12px; background: var(--paper); border-radius: 9px; }
 .ws-preview strong { display: block; margin-block: 6px; }
 @media (max-width: 860px) {
   .home-tools { flex-wrap: wrap; justify-content: center; }
@@ -69,4 +69,11 @@
   color: inherit;
   background: transparent;
   resize: vertical;
+}
+#workspace :is(button, a, summary, input, select, textarea):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  #workspace, #workspace * { transition: none !important; animation: none !important; }
 }
