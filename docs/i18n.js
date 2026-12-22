@@ -43,6 +43,8 @@
     "home.brief": ["Mô tả ý tưởng", "Describe your idea"],
     "home.placeholder": ["Tôi muốn tạo video giải thích toán học…", "I want to make a video explaining a math concept…"],
     "home.agent": ["Chọn agent", "Choose agent"],
+    "home.start": ["Bắt đầu", "Get started"],
+    "home.browseExamples": ["Xem mẫu", "See examples"],
     "home.generate": ["Tạo quy trình", "Build workflow"],
     "home.design": ["Thiết kế", "Design"],
     "home.data": ["Dữ liệu", "Data"],
