@@ -68,6 +68,7 @@
   // Collision fading keeps the moving field clear of headings and controls.
   const field = document.querySelector('.hero-field');
   const intro = document.querySelector('.intro');
+  const banner = field.parentElement;
   const palette = ['#ddd2c3', '#b4a9c7', '#c29fa9', '#a6b59e', '#829db3', '#8e86b5'];
   let particles = [], width = 0, height = 0, blockers = [], pointer = null;
   let fieldFrame = 0, lastTime = 0, onScreen = true, energy = 0;
@@ -75,12 +76,9 @@
     const rect = field.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     width = rect.width; height = rect.height;
-    blockers = [...document.querySelectorAll('#intro-title > span, .intro-description, .composer')].map(node => {
-      let left = 0, top = 0, parent = node;
-      // Layout offsets stay stable during the entrance's translated keyframes.
-      while (parent && parent !== field.offsetParent) { left += parent.offsetLeft; top += parent.offsetTop; parent = parent.offsetParent; }
-      return { left: left - 14, top: top - 14, right: left + node.offsetWidth + 14, bottom: top + node.offsetHeight + 14 };
-    });
+    const logo = banner.querySelector('.vas-lockup').getBoundingClientRect();
+    blockers = [{ left: logo.left - rect.left, top: logo.top - rect.top,
+      right: logo.right - rect.left, bottom: logo.bottom - rect.top }];
     const total = width < 600 ? 12 : 26;
     if (particles.length !== total) {
       particles = Array.from({ length: total }, (_, i) => {
@@ -140,16 +138,32 @@
   }
   function stopField() { cancelAnimationFrame(fieldFrame); fieldFrame = 0; lastTime = 0; }
   function fieldSurge() { if (!reduce.matches) { energy = 1.8; wakeField(); } }
-  intro.addEventListener('pointermove', event => {
-    if (!finePointer.matches || reduce.matches) return;
-    const rect = field.getBoundingClientRect(); pointer = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+  function illuminate(event) {
+    if (reduce.matches) return;
+    const rect = field.getBoundingClientRect();
+    pointer = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+    banner.style.setProperty('--glow-x', pointer.x + 'px');
+    banner.style.setProperty('--glow-y', pointer.y + 'px');
+    banner.classList.add('is-lit');
+  }
+  function dim() {
+    pointer = null;
+    banner.classList.remove('is-lit');
+  }
+  banner.addEventListener('pointermove', illuminate, { passive: true });
+  banner.addEventListener('pointerdown', event => {
+    illuminate(event);
+    fieldSurge();
   }, { passive: true });
-  intro.addEventListener('pointerleave', () => { pointer = null; });
+  banner.addEventListener('pointerleave', dim);
+  banner.addEventListener('pointercancel', dim);
+  banner.addEventListener('pointerup', event => { if (event.pointerType !== 'mouse') dim(); });
   byId('hero-explore').addEventListener('click', fieldSurge);
   document.addEventListener('visibilitychange', () => { stopField(); if (!document.hidden) wakeField(); });
   if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => {
+    banner.classList.toggle('is-paused', !entry.isIntersecting);
     onScreen = entry.isIntersecting; if (onScreen) { measureField(); wakeField(); } else stopField();
-  }).observe(intro);
+  }).observe(banner);
 
   // Wordmark entrance and individual letter hover, with an unchanged accessible name.
   const wordmark = document.querySelector('#intro-title > span:first-child');
@@ -251,7 +265,7 @@
     } catch (_) { apply(); }
   }
   reduce.addEventListener('change', () => {
-    stopField(); pointer = null; energy = 0; cancelAnimationFrame(introFrame); settleReel();
+    stopField(); dim(); energy = 0; cancelAnimationFrame(introFrame); settleReel();
     if (reduce.matches) {
       document.getAnimations().forEach(animation => animation.cancel());
       document.querySelectorAll('[data-reveal="pending"]').forEach(node => { node.dataset.reveal = 'shown'; revealObserver?.unobserve(node); });

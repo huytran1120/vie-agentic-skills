@@ -22,9 +22,46 @@
   background: linear-gradient(to bottom, #ffffffdf, transparent 92%),
     linear-gradient(105deg, #d9caff, #c2dffe 44%, #c5f0e1 75%, #e2edc8);
 }
-.vas-banner .hero-field { opacity: .17; mask-image: linear-gradient(90deg, black, transparent 28% 72%, black); }
+.vas-banner::before, .vas-banner::after {
+  content: ""; position: absolute; pointer-events: none;
+}
+.vas-banner::before {
+  inset: -24%;
+  background: radial-gradient(ellipse 31% 65% at 22% 65%, #b787ff91, transparent),
+    radial-gradient(ellipse 27% 60% at 74% 40%, #57ebcc87, transparent),
+    radial-gradient(ellipse 32% 65% at 50% 82%, #6faeff94, transparent);
+}
+.vas-waves {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+  fill: none; stroke: white; stroke-width: 1.6; opacity: .64;
+  mask-image: linear-gradient(90deg, black, transparent 29% 71%, black);
+}
+:root[data-theme="dark"] .vas-waves { opacity: .28; }
+:root[data-theme="dark"] .vas-banner::before { opacity: .55; }
+@media (prefers-reduced-motion: no-preference) {
+  .vas-banner::before { animation: vas-aurora 9s ease-in-out infinite alternate; }
+  .wave-lines { transform-origin: center; animation: vas-flow 7s ease-in-out infinite alternate; }
+  .vas-banner::after {
+    left: 0; top: 0; width: min(38cqw, 420px); aspect-ratio: 1;
+    background: radial-gradient(closest-side, #ffffffb8, transparent);
+    transform: translate3d(var(--glow-x, 0px),var(--glow-y, 0px),0) translate(-50%,-50%);
+    opacity: 0; transition: opacity .42s ease;
+  }
+  .vas-banner.is-lit::after { opacity: .85; }
+  :root[data-theme="dark"] .vas-banner.is-lit::after { opacity: .24; }
+  .vas-banner.is-paused::before, .vas-banner.is-paused .wave-lines { animation-play-state: paused; }
+  @keyframes vas-aurora {
+    from { transform: translate(-7%, -7%) rotate(-5deg); }
+    to { transform: translate(8%, 6%) rotate(7deg) scale(1.08); }
+  }
+  @keyframes vas-flow {
+    from { transform: translateY(-10%) scaleY(1.18); }
+    to { transform: translateY(9%) scaleY(.64); }
+  }
+}
+.vas-banner .hero-field { opacity: .12; mask-image: linear-gradient(90deg, black, transparent 28% 72%, black); }
 .vas-lockup {
-  position: relative; display: flex; align-items: center; gap: .13em;
+  position: relative; z-index: 1; display: flex; align-items: center; gap: .13em;
   font: 700 clamp(84px, 22cqw, 248px)/1 var(--font); letter-spacing: -.052em;
   padding-right: .052em; user-select: none;
 }
