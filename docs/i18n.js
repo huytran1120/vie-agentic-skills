@@ -145,7 +145,7 @@
     'collections': ['Bộ sưu tập', 'Collections'],
     'guide': ['Hướng dẫn', 'Guide'],
     'search.action': ['Tìm kỹ năng', 'Search skills'],
-    'search.shortcut': ['Tìm kỹ năng (⌘/Ctrl K)', 'Search skills (⌘/Ctrl K)'],
+    'search.shortcut': ['Tìm kỹ năng (/)', 'Search skills (/)'],
     'search.label': ['Tìm theo tác vụ, stack, tác giả', 'Search by task, stack or author'],
     "search.placeholder": ["Bạn cần làm gì? Thử: kiểm thử web, thiết kế frontend…", "What do you need to do? Try: web testing, frontend design…"],
     'search.clear': ['Xóa', 'Clear'],

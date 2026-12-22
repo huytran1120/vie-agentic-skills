@@ -147,6 +147,22 @@
         kd.getElementById('language-toggle').focus();
         const event = new kw.KeyboardEvent('keydown', { ...shortcut, bubbles: true, cancelable: true });
         kd.activeElement.dispatchEvent(event);
+        if (shortcut.key === 'k') {
+          const palette = kd.getElementById('commands'), query = kd.getElementById('cmd-query');
+          check(palette.open && kd.activeElement === query && event.defaultPrevented, 'Command shortcut opens palette');
+          query.value = 'frontend-design';
+          query.dispatchEvent(new kw.Event('input'));
+          check(kd.getElementById(query.getAttribute('aria-activedescendant')).textContent === 'frontend-design', 'Exact skill is first');
+          query.dispatchEvent(new kw.KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+          check(query.getAttribute('aria-activedescendant') === 'option-1', 'Move to next command');
+          query.value = 'bo skill';
+          query.dispatchEvent(new kw.Event('input'));
+          const packs = kd.getElementById(query.getAttribute('aria-activedescendant'));
+          check(packs.href.includes('packs/?lang=vi&agent=codex'), 'Accent-free command lookup preserves agent');
+          kd.getElementById('cmd-close').click();
+          check(!palette.open && kd.activeElement === kd.getElementById('language-toggle'), 'Restore keyboard focus');
+          continue;
+        }
         check(kd.activeElement === search && event.defaultPrevented, `Search shortcut ${JSON.stringify(shortcut)} must focus search`);
       }
       const editing = new kw.KeyboardEvent('keydown', { key: '/', bubbles: true, cancelable: true });

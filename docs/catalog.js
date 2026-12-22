@@ -763,7 +763,7 @@
         if (!Array.isArray(data) || !data.length || data.some(skill => !skill || typeof skill.id !== 'string' || !skill.id || typeof skill.category !== 'string' || (skill.tags && (!Array.isArray(skill.tags) || skill.tags.some(tag => typeof tag !== 'string'))))) throw new Error(t('catalog.invalid'));
         data.forEach(skill => skillUrl(skill, skillBase));
         metadataReady = data.every(skill => Object.hasOwn(skill, 'path'));
-        state.skills = data; state.loaded = true;
+        state.skills = data; state.loaded = true; commands?.refresh();
         i18n.applyCatalogCount(document, state.language, catalogTotal());
         renderNavigation(); renderCategories();
         if (byId('filters-dialog').open) renderMobileFilters();
@@ -853,8 +853,12 @@
   byId('close-manual-copy').addEventListener('click', closeManualCopy);
   document.addEventListener('keydown', event => {
     const editing = event.target.closest('input, textarea, select, [contenteditable="true"]');
-    if (byId('filters-dialog').open) return;
-    if ((event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey)) || (event.key === '/' && !editing)) { event.preventDefault(); focusSearch(); }
+    if (byId('filters-dialog').open || byId('commands')?.open) return;
+    if (event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey)) {
+      event.preventDefault();
+      if (commands) commands.open();
+      else focusSearch();
+    } else if (event.key === '/' && !editing) { event.preventDefault(); focusSearch(); }
     else if (event.key === 'Escape') {
       if (!byId('manual-copy').hidden) closeManualCopy();
       else if (!byId('mobile-menu').hidden) { byId('mobile-menu').hidden = true; byId('menu-toggle').setAttribute('aria-expanded', 'false'); byId('menu-toggle').focus(); }
@@ -964,6 +968,7 @@
   function syncHeroAgent() {
     home?.sync();
     syncDiscoveryLinks();
+    commands?.render();
     const agent = agents.find(agent => agent[0] === state.target);
     const label = agent ? agentLabel(agent) : 'Antigravity';
     if (typeof window !== 'undefined' && window.VASMotion) window.VASMotion.setAgent(label, agents.map(agentLabel));
@@ -983,6 +988,9 @@
   });
   byId('hero-explore').addEventListener('click', home?.generate || focusSearch);
   byId('language-toggle').addEventListener('click', changeLanguage);
+  const commands = globalThis.VASCommands?.({
+    state, normalize, openSkill, focusSearch, skillBase
+  });
   applyLanguage(); revealLibraryFragment();
   byId('search-input').value = state.query; loadCatalog();
 })();
