@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 PRIMARY = "https://vie-agentic-skills.vercel.app/"
 SLUGS = (
+    '36-mau-landing-page-nextjs-shadcn-ui',
     'google-antigravity-mobile-ios-android-dieu-khien-tu-xa-cloud',
     'tu-trien-khai-kho-prompt-noi-bo-prompts-chat-docker',
     'ket-noi-prompts-chat-mcp-server-va-claude-code-plugin',
@@ -359,6 +360,22 @@ class BlogPagesTests(unittest.TestCase):
         self.assertEqual(set(routes), set(SLUGS))
         for slug in SLUGS:
             self.assertEqual(routes.count(slug), 2, slug)
+
+    def test_landing_page_gallery_matches_the_demo_picker(self):
+        article = GuideHTML((DOCS / "blog/36-mau-landing-page-nextjs-shadcn-ui/index.html").read_text())
+        viewer = GuideHTML((DOCS / "demos/landing-pages/index.html").read_text())
+        cards = [a["id"].removeprefix("sample-") for tag, a in article.nodes
+                 if tag == "section" and "data-group" in a]
+        options = [a for tag, a in viewer.nodes if tag == "option" and "data-live" in a]
+        self.assertEqual(len(set(cards)), 36)
+        self.assertEqual([a["value"] for a in options], cards)
+        links = {a.get("href") for tag, a in article.nodes if tag == "a"}
+        for option in options:
+            name = option["value"]
+            suffix = "-community" if name in {"lull", "inkling"} else ""
+            self.assertEqual(option["data-live"], f"https://{name}-lndev{suffix}.vercel.app")
+            for lang in ("vi", "en"):
+                self.assertIn(f"../../demos/landing-pages/?ui={lang}#{name}", links)
 
     def test_debugging_example_fails_before_and_passes_after_the_fix(self):
         document = GuideHTML((DOCS / "blog/debug-voi-ai-agent/index.html").read_text())

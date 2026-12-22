@@ -1,0 +1,56 @@
+/* Scoped to this field guide. Cards remain usable when the filters are unavailable. */
+.guide-prose.lp-guide { max-width: 100%; }
+.lp-actions, .lp-controls, .lp-summary, .lp-title {
+  display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+}
+.lp-guide .lp-start {
+  display: inline-flex; align-items: center; padding: 9px 16px; min-height: 44px;
+  background: var(--accent); color: var(--on-accent); border-radius: 9px;
+  text-decoration: none; font-weight: 600;
+}
+.lp-controls {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.lp-controls label { min-width: 0; flex: 1 1 188px; font-size: 14px; font-weight: 600; }
+.lp-controls input, .lp-controls select, .lp-summary button {
+  display: block; width: 100%; min-width: 0; min-height: 44px;
+  padding: 7px 11px; border: 1px solid var(--line); border-radius: 8px;
+  color: var(--ink); background: var(--surface); font: 400 16px var(--font);
+}
+.lp-summary { justify-content: space-between; margin-block: 10px 16px; font-size: 14px; color: var(--muted); }
+.lp-summary button { width: auto; min-height: 40px; font-size: 14px; color: var(--accent); }
+.lp-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+.lp-guide + .guide-companion .text-link { display: flex; width: fit-content; text-decoration: underline; }
+.lp-guide h2[id] { scroll-margin-top: 116px; }
+.lp-grid section {
+  position: relative;
+  display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); overflow: hidden; scroll-margin-top: 116px;
+}
+.lp-grid section:target, .lp-grid section:focus-within { border-color: var(--accent); }
+.lp-grid .lp-shot {
+  position: relative; width: 100%; aspect-ratio: 16/9; display: grid; place-items: center;
+  font: 600 26px var(--font); background: var(--soft); color: var(--accent);
+}
+.lp-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lp-title { justify-content: space-between; padding: 16px 16px 0; gap: 8px; }
+.lp-title h3 { margin: 0; font-size: 21px; letter-spacing: -.025em; }
+.lp-guide .lp-title small { font: 12px var(--mono); color: var(--muted); }
+.lp-guide .lp-grid p { margin: 7px 16px 10px; font-size: 14px; line-height: 1.55; }
+.lp-grid a { margin-top: auto; padding: 10px 16px 14px; font-weight: 600; }
+.lp-grid .lp-link a::before { content: ""; position: absolute; inset: 0; }
+.lp-grid a::after { content: " →"; }
+.lp-grid section:hover { border-color: var(--accent); }
+.lp-guide details { border-bottom: 1px solid var(--line); padding: 12px 0; }
+.lp-guide summary { cursor: pointer; font-weight: 600; }
+@media (max-width: 620px) { .lp-grid { grid-template-columns: minmax(0,1fr); } }
+
+.lp-grid .lp-link { margin-top: auto; }
+.lp-grid .lp-link a { display: inline-block; }
+.lp-guide #lp-booking {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 16px;
+}
+#lp-guests { accent-color: var(--accent); min-width: 0; height: 32px; flex: 1 1 150px; }
+#lp-deposit { font-weight: 600; font-variant-numeric: tabular-nums; }

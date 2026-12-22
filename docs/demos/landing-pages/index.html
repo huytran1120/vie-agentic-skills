@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta name="referrer" content="no-referrer">
+  <title>Landing page demo · VAS</title>
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <style>
+    body { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
+    header, footer { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 16px; }
+    header { border-bottom: 1px solid var(--line); }
+    header a { color: var(--accent); font-weight: 600; padding: 10px 0; }
+    header a:last-child { margin-left: auto; }
+    nav { display: flex; align-items: center; flex: 0 1 340px; min-width: 0; gap: 6px; }
+    button, select { min-height: 44px; min-width: 0; padding: 6px 12px; border: 1px solid var(--line);
+      background: var(--surface); color: var(--ink); border-radius: 9px; font-size: 16px; }
+    button { min-width: 44px; font-size: 18px; }
+    #size { width: auto; }
+    #page { flex: 1; font-weight: 600; }
+    main { flex: 1; min-height: 0; overflow: auto; background: var(--soft); }
+    iframe { display: block; height: 100%; width: 100%; border: 0; margin-inline: auto; background: white; }
+    #folder { font-family: var(--mono); }
+    footer { justify-content: space-between; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
+    @media (max-width: 840px) {
+      header, footer { padding: 6px 10px; gap: 6px; }
+      header { font-size: 14px; }
+      nav { flex: 1 1 54%; order: 2; }
+      #size { order: 3; max-width: 40%; }
+      header a:last-child { text-align: right; }
+      header a { width: 46%; }
+      footer { font-size: 12px; }
+      #host { display: none; }
+    }
+    @media (max-width: 480px) {
+      header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 10px; }
+      header a { width: auto; }
+      nav { grid-row: 2; grid-column: 1 / -1; }
+      #size { grid-row: 1; grid-column: 2; max-width: 100%; padding-inline: 5px; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <a id="back" href="../../blog/36-mau-landing-page-nextjs-shadcn-ui/">← VAS</a>
+  <nav>
+    <button id="prev" type="button" aria-label="Mẫu trước">←</button>
+    <select id="page" aria-label="Chọn mẫu">
+      <option value="mesa" data-live="https://mesa-lndev.vercel.app">Mesa</option>
+      <option value="argot" data-live="https://argot-lndev.vercel.app">Argot</option>
+      <option value="larder" data-live="https://larder-lndev.vercel.app">Larder</option>
+      <option value="keel" data-live="https://keel-lndev.vercel.app">Keel</option>
+      <option value="redline" data-live="https://redline-lndev.vercel.app">Redline</option>
+      <option value="tock" data-live="https://tock-lndev.vercel.app">Tock</option>
+      <option value="nightshift" data-live="https://nightshift-lndev.vercel.app">Nightshift</option>
+      <option value="knot" data-live="https://knot-lndev.vercel.app">Knot</option>
+      <option value="plumb" data-live="https://plumb-lndev.vercel.app">Plumb</option>
+      <option value="lapse" data-live="https://lapse-lndev.vercel.app">Lapse</option>
+      <option value="tally" data-live="https://tally-lndev.vercel.app">Tally</option>
+      <option value="tenth" data-live="https://tenth-lndev.vercel.app">Tenth</option>
+      <option value="kudo" data-live="https://kudo-lndev.vercel.app">Kudo</option>
+      <option value="hum" data-live="https://hum-lndev.vercel.app">Hum</option>
+      <option value="folio" data-live="https://folio-lndev.vercel.app">Folio</option>
+      <option value="wren" data-live="https://wren-lndev.vercel.app">Wren</option>
+      <option value="vesper" data-live="https://vesper-lndev.vercel.app">Vesper</option>
+      <option value="murmur" data-live="https://murmur-lndev.vercel.app">Murmur</option>
+      <option value="offcut" data-live="https://offcut-lndev.vercel.app">Offcut</option>
+      <option value="oddpress" data-live="https://oddpress-lndev.vercel.app">Oddpress</option>
+      <option value="crux" data-live="https://crux-lndev.vercel.app">Crux</option>
+      <option value="sundaze" data-live="https://sundaze-lndev.vercel.app">Sundaze</option>
+      <option value="maree" data-live="https://maree-lndev.vercel.app">Marée</option>
+      <option value="fallow" data-live="https://fallow-lndev.vercel.app">Fallow</option>
+      <option value="aero" data-live="https://aero-lndev.vercel.app">Aéro</option>
+      <option value="umbra" data-live="https://umbra-lndev.vercel.app">Umbra</option>
+      <option value="tessera" data-live="https://tessera-lndev.vercel.app">Tessera</option>
+      <option value="tempo" data-live="https://tempo-lndev.vercel.app">Tempo</option>
+      <option value="veillee" data-live="https://veillee-lndev.vercel.app">Veillée</option>
+      <option value="hollow" data-live="https://hollow-lndev.vercel.app">Hollow</option>
+      <option value="ficelle" data-live="https://ficelle-lndev.vercel.app">Ficelle</option>
+      <option value="passeline" data-live="https://passeline-lndev.vercel.app">Passeline</option>
+      <option value="aparte" data-live="https://aparte-lndev.vercel.app">Aparté</option>
+      <option value="ecrin" data-live="https://ecrin-lndev.vercel.app">Écrin</option>
+      <option value="inkling" data-live="https://inkling-lndev-community.vercel.app">Inkling</option>
+      <option value="lull" data-live="https://lull-lndev-community.vercel.app">Lull</option>
+    </select>
+    <button id="next" type="button" aria-label="Mẫu sau">→</button>
+  </nav>
+  <select id="size" aria-label="Độ rộng khung xem">
+    <option value="auto">Vừa khung</option>
+    <option value="320">320 px</option>
+    <option value="390">390 px</option>
+    <option value="768">768 px</option>
+    <option value="1440">1440 px</option>
+  </select>
+  <a id="original" target="_blank" rel="noopener noreferrer">Mở bản gốc ↗</a>
+</header>
+<main>
+  <noscript>Hãy bật JavaScript để xem demo. Enable JavaScript to view the live demo.</noscript>
+  <iframe title="Landing page demo" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin"></iframe>
+</main>
+<footer><code id="folder"></code><span id="host"></span><span id="help"></span></footer>
+<script>
+  const en = new URLSearchParams(location.search).get('ui') === 'en';
+  const byId = id => document.getElementById(id);
+  const page = byId('page');
+  const size = byId('size');
+  let frame = document.querySelector('iframe');
+  const options = Array.from(page.options);
+  document.documentElement.lang = en ? 'en' : 'vi';
+  document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  byId('back').setAttribute('aria-label', en ? 'Back to the VAS guide' : 'Trở lại bài viết VAS');
+  byId('original').textContent = en ? 'Open original ↗' : 'Mở bản gốc ↗';
+  byId('help').textContent = en ? 'If a feature is blocked, open the original.' : 'Nếu tính năng bị chặn, hãy mở bản gốc.';
+  if (en) {
+    size.options[0].textContent = 'Fit';
+    size.setAttribute('aria-label','Preview width');
+    page.setAttribute('aria-label','Choose template');
+    byId('prev').setAttribute('aria-label','Previous template');
+    byId('next').setAttribute('aria-label','Next template');
+  }
+  function render() {
+    // Only the fixed options in the selector map to upstream URLs.
+    const active = options.find(option => option.value === location.hash.slice(1)) || options[0];
+    page.value = active.value;
+    const url = new URL(active.dataset.live);
+    document.title = frame.title = active.textContent + ' · VAS demo';
+    byId('host').textContent = url.hostname;
+    const group = url.hostname.endsWith('-community.vercel.app') ? 'community' : 'landing-pages';
+    byId('folder').textContent = group + '/' + active.value;
+    byId('original').href = url.href;
+    byId('back').href = (en ? '../../en/' : '../../') + 'blog/36-mau-landing-page-nextjs-shadcn-ui/' + '#sample-' + active.value;
+    // A fresh frame prevents the previous site from remaining in the iframe history.
+    const nextFrame = frame.cloneNode(false);
+    nextFrame.src = url.href;
+    frame.replaceWith(nextFrame);
+    frame = nextFrame;
+  }
+  function step(amount) {
+    const index = (page.selectedIndex + amount + options.length) % options.length;
+    location.hash = options[index].value;
+  }
+  page.onchange = () => { location.hash = page.value; };
+  byId('prev').onclick = () => step(-1);
+  byId('next').onclick = () => step(1);
+  size.onchange = () => {
+    frame.style.width = size.value === 'auto' ? '100%' : size.value+'px';
+    document.querySelector('main').scrollLeft = 0;
+  };
+  window.addEventListener('hashchange',render);
+  render();
+</script>
+</body>
+</html>
