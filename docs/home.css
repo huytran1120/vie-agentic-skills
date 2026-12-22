@@ -28,9 +28,8 @@
   font: 700 clamp(84px, 22cqw, 248px)/1 var(--font); letter-spacing: -.052em;
   padding-right: .052em; user-select: none;
 }
-.vas-lockup svg { width: .72em; height: .72em; }
+.vas-lockup img { width: .72em; height: .72em; }
 :root[data-theme="dark"] .vas-banner { background: linear-gradient(110deg,#373048,#263953,#243e3c); color: #fafafa; }
-:root[data-theme="dark"] .vas-lockup path { stroke: #181617; }
 #workflow-brief { scroll-margin-top: 130px; }
 @container (max-width: 690px) {
   .hero-lead { grid-template-columns: 1fr; gap: 14px; }

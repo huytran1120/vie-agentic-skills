@@ -1,12 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <defs>
-    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#2563eb"/>
-      <stop offset="50%" stop-color="#4f46e5"/>
-      <stop offset="100%" stop-color="#0284c7"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="url(#grad)"/>
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#60a5fa" stroke-width="2" stroke-opacity="0.4"/>
-  <text x="32" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="28" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="-1">VA</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="256" height="256">
+  <title>VAS</title>
+  <rect width="100" height="100" rx="26" fill="#101114"/>
+  <g transform="translate(0 -3)">
+    <path fill="#fff" d="M16 28h12q5 0 7 5l14 31 13-31q2-5 8-5h14L61 74q-2.5 5-8 5h-7q-5 0-7.5-5Z"/>
+    <path fill="#adb5c4" d="m35.1 67.1 9.2-13.5L49 64l-6.6 14.3Q40 77 38.5 74Z"/>
+  </g>
 </svg>
