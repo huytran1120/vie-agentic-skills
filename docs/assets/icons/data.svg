@@ -1,19 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="jade" x2=".25" y2="1">
-      <stop stop-color="#76f5ce"/><stop offset=".5" stop-color="#22c595"/><stop offset="1" stop-color="#078565"/>
-    </linearGradient>
-    <linearGradient id="sky" x2=".3" y2="1">
-      <stop stop-color="#96e2ff"/><stop offset="1" stop-color="#2674ce"/>
-    </linearGradient>
-    <linearGradient id="amber" x2=".3" y2="1">
-      <stop stop-color="#ffdd85"/><stop offset="1" stop-color="#fa8031"/>
-    </linearGradient>
-  </defs>
-  <path d="m5 26 13-11 9 5L45 5" stroke="#1b9c77" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="m33 4 15-2-4 15Z" fill="#1b9c77"/>
-  <rect x="5" y="35" width="15" height="23" rx="4" fill="url(#amber)" stroke="#c37329"/>
-  <rect x="24.5" y="26" width="15" height="32" rx="4" fill="url(#sky)" stroke="#3665b1"/>
-  <rect x="44" y="17" width="15" height="41" rx="4" fill="url(#jade)" stroke="#08725e"/>
-  <path d="M9 39h7m13-9h6m13-9h7" stroke="white" opacity=".65" stroke-width="2.3" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #193653; }
+      g { stroke: #77c1ff; }
+    }
+  </style>
+  <rect class="tile" width="24" height="24" rx="6" fill="#e4efff"/>
+  <g fill="none" stroke="#2366e6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 5v12.2c0 1 .8 1.8 1.8 1.8H19"/>
+    <path stroke-width="2" d="M9 15v-4m4 4V6m4 9V9"/>
+  </g>
 </svg>
