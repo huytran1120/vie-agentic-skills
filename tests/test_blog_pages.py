@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 PRIMARY = "https://vie-agentic-skills.vercel.app/"
 SLUGS = (
+    'google-antigravity-mobile-ios-android-dieu-khien-tu-xa-cloud',
     'tu-trien-khai-kho-prompt-noi-bo-prompts-chat-docker',
     'ket-noi-prompts-chat-mcp-server-va-claude-code-plugin',
     'xay-dung-va-kiem-dinh-prompt-chuan-typescript-voi-prompts-chat-sdk',
