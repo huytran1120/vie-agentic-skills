@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Google Search Console MCP: Đo AI Overviews &amp; AI Mode</title>
+  <meta name="description" content="Hướng dẫn kết nối máy chủ MCP Google Search Console (searchconsole.googleapis.com/mcp), đo AI Overviews &amp; AI Mode với GENERATIVE_AI, 7 prompt SEO &amp; VAS.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3efea">
+  <link rel="canonical" href="https://vie-agentic-skills.vercel.app/blog/google-search-console-mcp-server-ai-overviews-ai-mode/">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (Tiếng Việt)" href="https://vie-agentic-skills.vercel.app/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Vie Agentic Skill Blog (English)" href="https://vie-agentic-skills.vercel.app/en/feed.xml">
+  <link rel="icon" href="../../assets/brand/vas-icon.png">
+  <link rel="stylesheet" href="../../catalog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vie Agentic Skill">
+  <meta property="og:title" content="Google Search Console MCP: Đo AI Overviews &amp; AI Mode">
+  <meta property="og:description" content="Hướng dẫn kết nối máy chủ MCP Google Search Console (searchconsole.googleapis.com/mcp), đo AI Overviews &amp; AI Mode với GENERATIVE_AI, 7 prompt SEO &amp; VAS.">
+  <meta property="og:url" content="https://vie-agentic-skills.vercel.app/blog/google-search-console-mcp-server-ai-overviews-ai-mode/">
+  <meta property="og:image" content="https://vie-agentic-skills.vercel.app/assets/blog/google-search-console-mcp-server-ai-overviews-ai-mode.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Google Search Console MCP: Đo AI Overviews &amp; AI Mode">
+  <meta name="twitter:description" content="Hướng dẫn kết nối máy chủ MCP Google Search Console (searchconsole.googleapis.com/mcp), đo AI Overviews &amp; AI Mode với GENERATIVE_AI, 7 prompt SEO &amp; VAS.">
+  <meta name="twitter:image" content="https://vie-agentic-skills.vercel.app/assets/blog/google-search-console-mcp-server-ai-overviews-ai-mode.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Google Search Console MCP: Đo AI Overviews & AI Mode","description":"Hướng dẫn kết nối máy chủ MCP Google Search Console (searchconsole.googleapis.com/mcp), đo AI Overviews & AI Mode với GENERATIVE_AI, 7 prompt SEO & VAS.","url":"https://vie-agentic-skills.vercel.app/blog/google-search-console-mcp-server-ai-overviews-ai-mode/","mainEntityOfPage":"https://vie-agentic-skills.vercel.app/blog/google-search-console-mcp-server-ai-overviews-ai-mode/","inLanguage":["vi","en"],"datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Person","name":"Huy Tran","url":"https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/"},"publisher":{"@type":"Organization","name":"Vie Agentic Skill","url":"https://vie-agentic-skills.vercel.app/"},"image":"https://vie-agentic-skills.vercel.app/assets/blog/google-search-console-mcp-server-ai-overviews-ai-mode.jpg"}</script>
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-main"><span data-language="vi">Đến nội dung chính</span><span data-language="en" hidden>Skip to content</span></a>
+<header class="site-header guide-header"><div class="shell header-inner">
+  <a class="brand" href="../../" data-home><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-short">VAS</span></a>
+  <nav class="guide-nav" aria-label="Điều hướng">
+    <a class="guide-library-return" href="../../#catalog" data-home data-library-return><span data-language="vi">← Về thư viện <span data-catalog-count="vi">5.876</span> skill</span><span data-language="en" hidden>← Back to <span data-catalog-count="en">5,876</span> skills</span></a>
+    <a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a>
+  </nav>
+  <div class="header-actions">
+    <button id="blog-language" class="icon-button" type="button" aria-label="Switch to English" lang="en">EN</button>
+    <button id="blog-theme" class="icon-button" type="button" aria-label="Bật giao diện tối" aria-pressed="false">◐</button>
+  </div>
+</div></header>
+<main id="guide-main" data-clean-guide-url class="shell guide-main" tabindex="-1"
+  data-page-titles="{&quot;vi&quot;: &quot;Google Search Console MCP: Đo AI Overviews &amp; AI Mode&quot;, &quot;en&quot;: &quot;Google Search Console MCP: Track AI Overviews &amp; AI Mode&quot;}"
+  data-page-descriptions="{&quot;vi&quot;: &quot;Hướng dẫn kết nối máy chủ MCP Google Search Console (searchconsole.googleapis.com/mcp), đo AI Overviews &amp; AI Mode với GENERATIVE_AI, 7 prompt SEO &amp; VAS.&quot;, &quot;en&quot;: &quot;Connect Google Search Console's native MCP server (searchconsole.googleapis.com/mcp) via read-only OAuth, query GENERATIVE_AI metrics, and run VAS SEO.&quot;}">
+  <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../" data-home>VAS</a><span aria-hidden="true">/</span><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a></nav>
+  <header class="guide-heading">
+    <p class="guide-eyebrow"><span data-language="vi">Google Search Console · Native MCP · AI Overviews &amp; AI Mode</span><span data-language="en" hidden>Google Search Console · Native MCP · AI Overviews &amp; AI Mode</span></p>
+    <h1><span data-language="vi">Google Search Console MCP Server: kết nối trực tiếp vào AI Agent và đo dữ liệu AI Overviews / AI Mode</span><span data-language="en" hidden>Google Search Console Native MCP Server: Direct OAuth Setup and AI Overviews / AI Mode Tracking</span></h1>
+    <p class="guide-byline"><span data-language="vi">Tác giả: <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Cập nhật </span><span data-language="en" hidden>By <a href="../gioi-thieu-du-an-vas-va-tac-gia-huy-tran/" data-guide-link>Huy Tran</a> · Updated </span><time datetime="2026-12-24">2026-12-24</time></p>
+  </header>
+  <div class="guide-layout">
+    <article class="guide-prose">
+      <figure class="guide-cover"><img src="../../assets/blog/google-search-console-mcp-server-ai-overviews-ai-mode.jpg" alt="Sơ đồ kiến trúc kết nối máy chủ MCP Google Search Console qua OAuth 2.0 chỉ đọc webmasters.readonly với công cụ sites_list, query và GENERATIVE_AI tới AI Agent và VAS" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>
+
+      <p class="guide-lead" data-language="vi">Trước đây, để AI agent đọc dữ liệu Google Search Console trực tiếp qua MCP, bạn buộc phải cài wrapper bên thứ ba hoặc tự dựng server riêng. Cuối tháng 12/2026, cộng đồng SEO (được Barry Schwartz đưa tin trên <em>Search Engine Roundtable</em> và kiểm chứng bởi Christian Amling, Birkhoff) phát hiện Google đã vận hành sẵn endpoint MCP gốc tại <code>https://searchconsole.googleapis.com/mcp</code> — hỗ trợ hai công cụ chỉ đọc <code>sites_list</code>, <code>query</code> và cho phép truy vấn hiệu suất <strong>AI Overviews / AI Mode</strong> qua tham số <code>GENERATIVE_AI</code>.</p>
+      <p class="guide-lead" data-language="en" hidden>Until recently, wiring Google Search Console into an AI agent required third-party MCP wrappers or custom API bridges. In late December 2026, SEO practitioners (reported by Barry Schwartz on <em>Search Engine Roundtable</em> and tested by Christian Amling and Birkhoff) surfaced Google's own hosted MCP endpoint at <code>https://searchconsole.googleapis.com/mcp</code>—exposing read-only <code>sites_list</code> and <code>query</code> tools plus <strong>AI Overviews and AI Mode</strong> metrics via <code>GENERATIVE_AI</code>.</p>
+
+      <nav class="guide-toc" aria-label="Mục lục / Table of contents">
+        <p class="guide-toc-title"><span data-language="vi">Mục lục</span><span data-language="en" hidden>Table of contents</span></p>
+        <ol>
+          <li><a href="#du-lieu-va-gioi-han"><span data-language="vi">1. Dữ liệu truy vấn được &amp; giới hạn của GENERATIVE_AI</span><span data-language="en" hidden>1. Available Metrics &amp; GENERATIVE_AI Limitations</span></a></li>
+          <li><a href="#thiet-lap-oauth-va-mcp"><span data-language="vi">2. Hướng dẫn bật API, tạo OAuth chỉ đọc &amp; kết nối vào Antigravity</span><span data-language="en" hidden>2. Enable API, Read-Only OAuth &amp; Connect in Antigravity</span></a></li>
+          <li><a href="#7-prompt-seo-thuc-chien"><span data-language="vi">3. 7 câu lệnh Prompt SEO &amp; AI Search dùng ngay với GSC MCP</span><span data-language="en" hidden>3. Seven Ready-to-Use SEO &amp; AI Search Prompts</span></a></li>
+          <li><a href="#ket-hop-vas-va-da-mcp"><span data-language="vi">4. Kết hợp GSC MCP với bộ skill SEO/AEO trên VAS (Zero-NPX)</span><span data-language="en" hidden>4. Pair GSC MCP with Zero-NPX VAS SEO &amp; AEO Skills</span></a></li>
+          <li><a href="#luu-y-rui-ro-va-faq"><span data-language="vi">5. Rủi ro endpoint chưa công bố chính thức &amp; FAQ</span><span data-language="en" hidden>5. Undocumented Endpoint Risks &amp; FAQ</span></a></li>
+        </ol>
+      </nav>
+
+      <h2 id="du-lieu-va-gioi-han"><span data-language="vi">1. Dữ liệu truy vấn được &amp; giới hạn của GENERATIVE_AI</span><span data-language="en" hidden>1. Available Metrics &amp; GENERATIVE_AI Limitations</span></h2>
+      <div data-language="vi">
+        <p>Theo các thử nghiệm cộng đồng đầu tiên, máy chủ <code>https://searchconsole.googleapis.com/mcp</code> hiện tập trung vào chế độ <strong>chỉ đọc (read-only)</strong> thông qua 2 công cụ chính là <code>sites_list</code> (liệt kê các property bạn có quyền truy cập) và <code>query</code> (truy vấn báo cáo hiệu suất):</p>
+        <div class="guide-table-wrap"><table>
+          <thead><tr><th>Nhóm dữ liệu</th><th>Trạng thái qua MCP</th><th>Chi tiết &amp; Giới hạn đã ghi nhận</th></tr></thead>
+          <tbody>
+            <tr><td><strong>SEO truyền thống (Web)</strong></td><td>Hỗ trợ đầy đủ</td><td>Lượt nhấp (Clicks), lượt hiển thị (Impressions), CTR, vị trí trung bình theo URL, từ khóa (query), ngày, thiết bị và quốc gia.</td></tr>
+            <tr><td><strong>AI Overviews &amp; AI Mode (<code>GENERATIVE_AI</code>)</strong></td><td>Hỗ trợ theo URL &amp; ngày</td><td>Đọc được Clicks, Impressions và CTR theo từng trang và từng ngày (dữ liệu lịch sử API từ 18/05/2026). <strong>Không có</strong> dữ liệu theo từng truy vấn lẻ và <strong>không có</strong> vị trí trung bình.</td></tr>
+            <tr><td><strong>URL Inspection &amp; Sitemaps</strong></td><td>Chưa hỗ trợ</td><td>Chưa phát hiện công cụ kiểm tra lập chỉ mục từng URL hay gửi/xóa sitemap qua endpoint MCP này.</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div data-language="en" hidden>
+        <p>Initial community tests show <code>https://searchconsole.googleapis.com/mcp</code> exposes a <strong>read-only</strong> surface built around two core tools—<code>sites_list</code> (lists accessible properties) and <code>query</code> (runs Search Analytics queries):</p>
+        <div class="guide-table-wrap"><table>
+          <thead><tr><th>Data Surface</th><th>MCP Status</th><th>Observed Capabilities &amp; Limits</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Classic Web Search</strong></td><td>Supported</td><td>Clicks, impressions, CTR, and average position broken down by URL, query, date, device, and country.</td></tr>
+            <tr><td><strong>AI Overviews &amp; AI Mode (<code>GENERATIVE_AI</code>)</strong></td><td>URL &amp; Daily only</td><td>Returns clicks, impressions, and CTR per page and day (API history available from May 18, 2026). <strong>No</strong> query-level strings and <strong>no</strong> average position.</td></tr>
+            <tr><td><strong>URL Inspection &amp; Sitemaps</strong></td><td>Not available</td><td>No URL inspection or sitemap management tools have been observed on this MCP endpoint yet.</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <h2 id="thiet-lap-oauth-va-mcp"><span data-language="vi">2. Hướng dẫn bật API, tạo OAuth chỉ đọc &amp; kết nối vào Antigravity</span><span data-language="en" hidden>2. Enable API, Read-Only OAuth &amp; Connect in Antigravity</span></h2>
+      <div data-language="vi">
+        <p>Thiết lập không tốn phí API và chỉ mất vài phút nếu bạn đã có Google Cloud project. Luôn giới hạn quyền tối thiểu ở phạm vi chỉ đọc <code>https://www.googleapis.com/auth/webmasters.readonly</code>:</p>
+        <ol>
+          <li><strong>Bật Google Search Console API:</strong> Trong Google Cloud Console, chọn project của bạn và bật <em>Google Search Console API</em>.</li>
+          <li><strong>Cấu hình màn hình chấp thuận OAuth:</strong> Mở <code>console.cloud.google.com/auth/overview</code>, chọn loại <em>External</em> (chế độ Testing) và thêm chính email Google quản trị Search Console vào danh sách <em>Test users</em>; chỉ thêm scope <code>https://www.googleapis.com/auth/webmasters.readonly</code>.</li>
+          <li><strong>Tạo OAuth Client ID:</strong> Mở <code>console.cloud.google.com/auth/clients</code>. Nếu kết nối từ <strong>Google Antigravity</strong>, thêm Redirect URI <code>https://antigravity.google/oauth-callback</code> (hoặc chọn loại <em>Desktop app</em> nếu client MCP của bạn dùng loopback OAuth).</li>
+          <li><strong>Thêm Custom MCP Server trong Antigravity:</strong> Vào <strong>Plugins → Installed → MCP Servers</strong> (ở bố cục <em>Software Engineering</em>) → bấm <strong>Add MCP Server (+)</strong> → <strong>+ Custom</strong>, nhập Server URL <code>https://searchconsole.googleapis.com/mcp</code>, đặt tên <code>google-search-console</code>, chọn <strong>Your own OAuth client</strong> để dán Client ID/Secret rồi bấm <strong>Authenticate</strong>.</li>
+        </ol>
+        <p>Hoặc đăng ký nhanh từ dòng lệnh <strong>Antigravity CLI</strong> (sau đó mở <code>/mcp</code> và chọn <em>Authenticate</em>):</p>
+        <pre><code>agy mcp add --type http google-search-console https://searchconsole.googleapis.com/mcp</code></pre>
+      </div>
+      <div data-language="en" hidden>
+        <p>Setup is free in Google Cloud and takes only a few minutes. Always enforce least privilege with the read-only scope <code>https://www.googleapis.com/auth/webmasters.readonly</code>:</p>
+        <ol>
+          <li><strong>Enable Google Search Console API:</strong> In your Google Cloud project, enable the <em>Google Search Console API</em>.</li>
+          <li><strong>Configure OAuth consent:</strong> Open <code>console.cloud.google.com/auth/overview</code>, keep the app in <em>Testing</em> mode, add your Search Console owner email under <em>Test users</em>, and restrict scopes to <code>https://www.googleapis.com/auth/webmasters.readonly</code>.</li>
+          <li><strong>Create OAuth credentials:</strong> Open <code>console.cloud.google.com/auth/clients</code>. For <strong>Google Antigravity</strong>, register <code>https://antigravity.google/oauth-callback</code> as an Authorized Redirect URI (or create a <em>Desktop app</em> client for loopback MCP clients).</li>
+          <li><strong>Add Custom MCP Server in Antigravity:</strong> Open <strong>Plugins → Installed → MCP Servers</strong> (in <em>Software Engineering</em> layout) → <strong>Add MCP Server (+)</strong> → <strong>+ Custom</strong>, enter <code>https://searchconsole.googleapis.com/mcp</code>, name it <code>google-search-console</code>, pick <strong>Your own OAuth client</strong> with your Client ID/Secret, and click <strong>Authenticate</strong>.</li>
+        </ol>
+        <p>Or register it via <strong>Antigravity CLI</strong> (then run <code>/mcp</code> and select <em>Authenticate</em>):</p>
+        <pre><code>agy mcp add --type http google-search-console https://searchconsole.googleapis.com/mcp</code></pre>
+      </div>
+
+      <h2 id="7-prompt-seo-thuc-chien"><span data-language="vi">3. 7 câu lệnh Prompt SEO &amp; AI Search dùng ngay với GSC MCP</span><span data-language="en" hidden>3. Seven Ready-to-Use SEO &amp; AI Search Prompts</span></h2>
+      <div data-language="vi">
+        <p>Sau khi xác thực thành công, bạn có thể giao thẳng các tác vụ kiểm toán định kỳ cho AI agent (nên kèm ràng buộc chỉ đọc và xuất bảng có số liệu đối chiếu):</p>
+        <pre><code>1. Cơ hội đẩy Top (Striking Distance):
+"Phân tích 28 ngày gần nhất trên Search Console. Tìm các từ khóa xếp hạng 4–15 có hơn 1.000 lượt hiển thị, xếp theo tiềm năng tăng click dựa trên CTR trung bình từng vị trí của chính website."
+
+2. Trang đang tụt traffic:
+"So sánh 28 ngày gần nhất với 28 ngày liền trước. Liệt kê 50 URL giảm click mạnh nhất và tách rõ nguyên nhân: tụt thứ hạng, giảm hiển thị hay giảm CTR."
+
+3. Phát hiện tự ăn thịt từ khóa (Keyword Cannibalization):
+"Tìm các truy vấn có từ 2 URL trở lên cùng xuất hiện thường xuyên trên Google. Chỉ rõ URL nào đang đổi chỗ thống trị và đề xuất phương án gộp hoặc gắn canonical."
+
+4. Tối ưu thẻ Title cho bài Top 5 có CTR thấp:
+"Lọc các trang đang ở top 5 có CTR thấp hơn mức trung bình cùng vị trí của site. Đối chiếu truy vấn liên quan và đề xuất 3 tiêu đề mới (tối đa 60 ký tự) cho mỗi trang."
+
+5. Đo hiệu suất AI Overviews &amp; AI Mode (GENERATIVE_AI):
+"Truy vấn nhóm GENERATIVE_AI trong 90 ngày gần nhất. Liệt kê top URL có nhiều hiển thị và click nhất từ tính năng AI tạo sinh và xu hướng tăng giảm theo tháng."
+
+6. Phát hiện trang hiện trong AI nhưng 0 click (Zero-Click AI):
+"Liệt kê mọi URL đạt trên 500 lượt hiển thị trong GENERATIVE_AI ở 28 ngày qua nhưng có 0 click, sắp xếp theo hiển thị giảm dần để bổ sung bảng dữ liệu, công cụ hoặc CTA khác biệt."
+
+7. Phân tích tác động sau Google Core Update:
+"So sánh 14 ngày trước và 14 ngày sau đợt cập nhật Google Core Update, nhóm mức tăng/giảm theo thư mục (/blog/, /skill/, /hub/), thiết bị và quốc gia."</code></pre>
+      </div>
+      <div data-language="en" hidden>
+        <p>Once authenticated, hand recurring audit workflows directly to your agent with clear output constraints:</p>
+        <pre><code>1. Striking-Distance Opportunities:
+"Analyze the last 28 days in Search Console. Find queries ranking positions 4–15 with 1,000+ impressions and rank them by click upside against this site's own CTR curve."
+
+2. Traffic Decay Triage:
+"Compare the last 28 days against the prior 28 days. List the top 50 URLs losing clicks and classify each drop by ranking loss, impression drop, or CTR decline."
+
+3. Keyword Cannibalization Audit:
+"Find queries where multiple URLs from this domain repeatedly compete on Google. Flag URL swaps and recommend consolidation or canonical fixes."
+
+4. Top-5 Low-CTR Title Upgrades:
+"Find pages ranking in the top 5 whose CTR trails this site's average for the same position. Inspect matching queries and propose 3 new titles (&lt;= 60 chars) per page."
+
+5. AI Overviews &amp; AI Mode Performance (GENERATIVE_AI):
+"Query GENERATIVE_AI metrics over the past 90 days. Rank the top URLs by AI impressions and clicks and summarize month-over-month trends."
+
+6. Zero-Click AI Visibility Gaps:
+"List every URL with 500+ GENERATIVE_AI impressions in the last 28 days and 0 clicks, sorted by impressions descending, so we can add deeper interactive value or CTAs."
+
+7. Core Update Impact Breakdown:
+"Compare the 14 days before and 14 days after a Google Core Update, grouped by directory (/blog/, /skill/, /hub/), device, and country."</code></pre>
+      </div>
+
+      <h2 id="ket-hop-vas-va-da-mcp"><span data-language="vi">4. Kết hợp GSC MCP với bộ skill SEO/AEO trên VAS (Zero-NPX)</span><span data-language="en" hidden>4. Pair GSC MCP with Zero-NPX VAS SEO &amp; AEO Skills</span></h2>
+      <div data-language="vi">
+        <p>Dữ liệu từ GSC MCP chỉ cho bạn biết <em>trang nào đang yếu</em>; để agent tự sửa đúng chuẩn kỹ thuật (Title/Description, Schema JSON-LD, cấu trúc Answer-First cho AI Search và kiểm thử build trước khi commit), hãy cài kèm bộ skill SEO &amp; MCP trên VAS bằng Python 3 (Zero-NPX):</p>
+        <pre><code>./vas install seo-audit ai-seo schema-markup mcp-builder agency-mcp-builder --target antigravity --mode link</code></pre>
+        <p>Xem runbook chi tiết: <a data-catalog-skill="seo-audit" href="../../?lang=vi&amp;skill=seo-audit&amp;agent=antigravity"><code>seo-audit</code></a>, <a data-catalog-skill="ai-seo" href="../../?lang=vi&amp;skill=ai-seo&amp;agent=antigravity"><code>ai-seo</code></a>, <a data-catalog-skill="schema-markup" href="../../?lang=vi&amp;skill=schema-markup&amp;agent=antigravity"><code>schema-markup</code></a>, <a data-catalog-skill="mcp-builder" href="../../?lang=vi&amp;skill=mcp-builder&amp;agent=antigravity"><code>mcp-builder</code></a> và <a data-catalog-skill="agency-mcp-builder" href="../../?lang=vi&amp;skill=agency-mcp-builder&amp;agent=antigravity"><code>agency-mcp-builder</code></a>. Khi kết nối song song GSC MCP + Vercel Analytics + skill kiểm toán trên VAS, bạn có thể lập lịch mỗi sáng thứ Hai để agent tự tổng hợp báo cáo tăng trưởng và đề xuất bản vá PR.</p>
+        <p>Đọc tiếp các bài cùng cụm trên VAS: <a href="../toi-uu-hoa-ai-search-perplexity-chatgpt-geo-aeo/" data-guide-link>Tối ưu hóa nội dung cho AI Search (GEO/AEO)</a>, <a href="../ket-noi-prompts-chat-mcp-server-va-claude-code-plugin/" data-guide-link>Kết nối prompts.chat MCP Server &amp; Claude Code Plugin</a> và <a href="../agent-skills-mcp-agents-md/" data-guide-link>Phân biệt Agent Skills, MCP và AGENTS.md</a>.</p>
+      </div>
+      <div data-language="en" hidden>
+        <p>GSC MCP tells you <em>which URLs need help</em>; pairing it with VAS SEO and AEO runbooks lets your agent rewrite titles, tighten JSON-LD schema, and verify builds cleanly via Python 3 (Zero-NPX):</p>
+        <pre><code>./vas install seo-audit ai-seo schema-markup mcp-builder agency-mcp-builder --target antigravity --mode link</code></pre>
+        <p>Inspect each runbook in VAS: <a data-catalog-skill="seo-audit" href="../../?lang=en&amp;skill=seo-audit&amp;agent=antigravity"><code>seo-audit</code></a>, <a data-catalog-skill="ai-seo" href="../../?lang=en&amp;skill=ai-seo&amp;agent=antigravity"><code>ai-seo</code></a>, <a data-catalog-skill="schema-markup" href="../../?lang=en&amp;skill=schema-markup&amp;agent=antigravity"><code>schema-markup</code></a>, <a data-catalog-skill="mcp-builder" href="../../?lang=en&amp;skill=mcp-builder&amp;agent=antigravity"><code>mcp-builder</code></a>, and <a data-catalog-skill="agency-mcp-builder" href="../../?lang=en&amp;skill=agency-mcp-builder&amp;agent=antigravity"><code>agency-mcp-builder</code></a>. Combining GSC MCP with Vercel Analytics and local VAS skills enables a weekly Monday morning audit that turns live search signals into tested PR patches.</p>
+        <p>Related VAS guides: <a href="../toi-uu-hoa-ai-search-perplexity-chatgpt-geo-aeo/" data-guide-link>Optimizing Content for AI Search (GEO &amp; AEO)</a>, <a href="../ket-noi-prompts-chat-mcp-server-va-claude-code-plugin/" data-guide-link>Connecting prompts.chat MCP Server &amp; Claude Code Plugin</a>, and <a href="../agent-skills-mcp-agents-md/" data-guide-link>Agent Skills vs MCP vs AGENTS.md</a>.</p>
+      </div>
+
+      <h2 id="luu-y-rui-ro-va-faq"><span data-language="vi">5. Rủi ro endpoint chưa công bố chính thức &amp; FAQ</span><span data-language="en" hidden>5. Undocumented Endpoint Risks &amp; FAQ</span></h2>
+      <div data-language="vi">
+        <ul>
+          <li><strong>Endpoint chưa có tài liệu công khai của Google:</strong> Vì <code>searchconsole.googleapis.com/mcp</code> mới được cộng đồng phát hiện và chưa có SLA/changelog chính thức, tên công cụ (<code>sites_list</code>, <code>query</code>) hoặc tham số <code>GENERATIVE_AI</code> có thể thay đổi bất ngờ — không nên phụ thuộc cứng vào nó cho pipeline production quan trọng.</li>
+          <li><strong>Tại sao nên khóa chặt quyền <code>webmasters.readonly</code>?</strong> Để đảm bảo AI agent chỉ đọc báo cáo phân tích và không bao giờ tự ý sửa đổi cấu hình hay sitemap tài sản Search Console.</li>
+          <li><strong>Không có từ khóa lẻ cho <code>GENERATIVE_AI</code> thì tối ưu kiểu gì?</strong> Hãy ghép dữ liệu URL có hiển thị AI cao từ <code>GENERATIVE_AI</code> với danh sách truy vấn web truyền thống của chính URL đó, rồi nâng cấp đoạn mở đầu Answer-First, bảng đối chiếu và Schema FAQ.</li>
+        </ul>
+      </div>
+      <div data-language="en" hidden>
+        <ul>
+          <li><strong>Undocumented endpoint caveat:</strong> Because <code>searchconsole.googleapis.com/mcp</code> has not been formally announced with a public SLA, tool names (<code>sites_list</code>, <code>query</code>) or <code>GENERATIVE_AI</code> parameters may change without notice—treat it as an analytical superpower rather than a mission-critical production dependency.</li>
+          <li><strong>Why enforce <code>webmasters.readonly</code>?</strong> Limiting OAuth scopes ensures your coding agent can inspect metrics freely while remaining incapable of mutating property settings or sitemaps.</li>
+          <li><strong>How to optimize without AI query-level strings?</strong> Cross-reference high-impression <code>GENERATIVE_AI</code> URLs against their top traditional web queries, then sharpen Answer-First openings, structured comparison tables, and FAQ schema.</li>
+        </ul>
+      </div>
+    </article>
+
+    <aside class="guide-companion" aria-label="Skill liên quan">
+      <p class="guide-eyebrow"><span data-language="vi">Bộ skill SEO &amp; MCP</span><span data-language="en" hidden>SEO &amp; MCP Stack</span></p>
+      <h2><span data-language="vi">Tự động hóa SEO / AEO</span><span data-language="en" hidden>Automated SEO / AEO</span></h2>
+      <p><span data-language="vi">Cài nhanh các runbook kiểm toán SEO, AI Search và thiết kế MCP server không cần NPX trên VAS.</span><span data-language="en" hidden>Install Zero-NPX SEO audit, AI Search, and MCP server playbooks from VAS.</span></p>
+      <a class="button primary" data-catalog-skill="seo-audit" href="../../?lang=vi&amp;skill=seo-audit&amp;agent=antigravity"><span data-language="vi">Mở seo-audit →</span><span data-language="en" hidden>Open seo-audit →</span></a>
+      <a class="text-link" data-catalog-skill="ai-seo" href="../../?lang=vi&amp;skill=ai-seo&amp;agent=antigravity">ai-seo ↗</a>
+      <a class="text-link" data-catalog-skill="schema-markup" href="../../?lang=vi&amp;skill=schema-markup&amp;agent=antigravity">schema-markup ↗</a>
+      <a class="text-link" data-catalog-skill="mcp-builder" href="../../?lang=vi&amp;skill=mcp-builder&amp;agent=antigravity">mcp-builder ↗</a>
+      <a class="text-link" data-catalog-skill="agency-mcp-builder" href="../../?lang=vi&amp;skill=agency-mcp-builder&amp;agent=antigravity">agency-mcp-builder ↗</a>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><strong>VAS / Vie Agentic Skill</strong><p><span data-language="vi">Thư viện skill AI mã nguồn mở. Quy trình rõ ràng, không cần NPX.</span><span data-language="en" hidden>Open-source AI agent skills. Clear playbooks, zero NPX.</span></p><div><a href="../../" data-home><span data-language="vi">Thư viện skill</span><span data-language="en" hidden>Skill library</span></a><a href="../" data-blog><span data-language="vi">Blog / Hướng dẫn</span><span data-language="en" hidden>Blog / Guides</span></a><a href="https://github.com/huytran1120/vie-agentic-skills">GitHub ↗</a></div></div></footer>
+</body>
+</html>
