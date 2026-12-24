@@ -63,7 +63,7 @@
         if (cafe) {
           check(copied.includes('/demos/landing-pages/sites/mesa/'),'Self-hosted demo in prompt');
           check(/github\.com\/huytran1120\/vie-agentic-skills\/tree\/[0-9a-f]{40}\/landing-pages\/mesa/.test(copied),'Pinned source in prompt');
-          check(copied.includes('mesa.zip') && copied.includes('pnpm install --frozen-lockfile'),'Bootstrap in prompt');
+          check(!copied.includes('mesa.zip') && copied.includes('read-tree -m -u FETCH_HEAD:landing-pages/mesa') && copied.includes('pnpm install --frozen-lockfile'),'Bootstrap in prompt');
         }
         find('#close-manual-copy').click();
         const navigation = new Promise(resolve=>{frame.onload=resolve;});
@@ -79,7 +79,7 @@
     await load('studio/?template=mesa&lang=en&agent=claude');
     await wait(()=>find('#studio-save'));
     check(find('#studio-agent').value==='claude' && find('#studio-prompt').value.includes('/landing-pages/mesa') &&
-      find('#studio-prompt').value.includes('mesa.zip'),'Studio directly from the template detail page');
+      find('#studio-prompt').value.includes('read-tree -m -u FETCH_HEAD:landing-pages/mesa'),'Studio directly from the template detail page');
     await load('remix/manim/');
     await wait(()=>!find('#remix-install')?.disabled && find('#remix-to-studio'));
     find('#remix-agent').value='codex';

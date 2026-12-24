@@ -1,9 +1,6 @@
 """Static bilingual SEO pages for the 36 self-hosted Next.js & shadcn/ui templates."""
 from html import escape, unescape
-from hashlib import sha256
-from zipfile import ZipFile
 import json
-import subprocess
 import re
 
 from .config import PRIMARY_ORIGIN, REPOSITORY
@@ -12,8 +9,7 @@ from .trust import badge
 
 
 # The public source snapshot is separate from the website deployment commit.
-SOURCE_REVISION = "b5b006a95cc78a2e867c4246e520a3edd3a7a020"
-ARCHIVES_SHA256 = "400edc2e9707bd006a722b27bb93a32c477e829334bf7a07c2eb2c45bd5e4511"
+SOURCE_REVISION = "8b7c688f87ad89ffceaa5a93c5f863ca77789aee"
 PUBLIC_SITE = "https://vie-agentic-skills.vercel.app/"
 TOPICS = {
     "mesa": "quán cà phê|cà phê|cafe|coffee shop|coffeehouse|nhà hàng|restaurant|bistro|thực đơn|menu|đặt bàn|restaurant bookings",
@@ -55,34 +51,33 @@ TOPICS = {
 }
 
 
-def source_bundle(root, item, tracked):
-    folder = root / item["group"] / item["slug"]
-    archive = root / "template-sources" / (item["slug"] + ".zip")
-    members = {path.relative_to(folder).as_posix(): path for path in tracked if path.is_relative_to(folder)}
-    members.setdefault("LICENSE", folder.parent / "LICENSE")
-    with ZipFile(archive) as bundle:
-        if sorted(bundle.namelist()) != sorted(members) or any(
-            bundle.read(name) != path.read_bytes() for name, path in members.items()
-        ):
-            raise ValueError(f"Source and pinned ZIP differ for {item['slug']}")
-    return {
-        "demo": f'{PUBLIC_SITE}demos/landing-pages/sites/{item["slug"]}/',
-        "source": f'https://github.com/{REPOSITORY}/tree/{SOURCE_REVISION}/{item["group"]}/{item["slug"]}',
-        "archive": f"https://raw.githubusercontent.com/{REPOSITORY}/{SOURCE_REVISION}/template-sources/{archive.name}",
-        "sha256": sha256(archive.read_bytes()).hexdigest(),
-    }
-
-
 def handoff(item, links, en):
+    group = item["group"]
+    folder = f"{group}/{item['slug']}"
     intro = f'VAS template: {item["name"]}' if en else f'Mẫu VAS: {item["name"]}'
     source = "Pinned source" if en else "Mã nguồn ghim commit"
-    setup = ("Extract the verified ZIP into the empty project "
-             "so package.json is at the project root. Keep LICENSE and font notices. "
-             "Run pnpm install --frozen-lockfile, then pnpm build."
-             if en else "Trong repo trống, giải nén ZIP sau khi đối chiếu SHA-256 để package.json nằm ở gốc dự án. "
-             "Giữ LICENSE và giấy phép font. Chạy pnpm install --frozen-lockfile rồi pnpm build.")
+    setup = ("Run this from the root of the empty project in a POSIX shell or Git Bash. "
+             "Git imports the selected directory, including hidden files, and its license."
+             if en else "Chạy trong thư mục gốc của repo trống bằng shell POSIX hoặc Git Bash. "
+             "Git lấy thư mục mẫu, kể cả tệp ẩn, cùng giấy phép của mẫu.")
+    # A separate Git index keeps the project's own history, remotes and staging area intact.
+    commands = f"""(
+set -eu
+test ! -e LICENSE
+test ! -L LICENSE
+template_repo=$(mktemp -d)
+trap 'rm -rf "$template_repo"' 0
+git init -q "$template_repo"
+git -C "$template_repo" remote add origin https://github.com/{REPOSITORY}.git
+git -C "$template_repo" fetch --depth=1 --no-tags --filter=blob:none origin {SOURCE_REVISION}
+git -C "$template_repo" show FETCH_HEAD:{group}/LICENSE > "$template_repo/LICENSE"
+git -C "$template_repo" --work-tree="$PWD" read-tree -m -u FETCH_HEAD:{folder}
+cp "$template_repo/LICENSE" ./LICENSE
+pnpm install --frozen-lockfile
+pnpm build
+)"""
     return "\n".join([intro, "Demo: " + links["demo"], source + ": " + links["source"],
-                      "ZIP: " + links["archive"], "SHA-256: " + links["sha256"], setup])
+                      setup, "```sh", commands, "```"])
 
 
 STYLE_LABELS = {
@@ -264,14 +259,6 @@ def generate_templates(root, output, by_id, total, versions, analytics, shell, f
         return []
     if len(templates) != len(TOPICS) or {item["slug"] for item in templates} != TOPICS.keys():
         raise ValueError("Template list and self-hosted demos must cover all 36 topics")
-    digest = sha256()
-    for archive in sorted((root / "template-sources").glob("*.zip")):
-        digest.update(archive.name.encode() + b"\0" + sha256(archive.read_bytes()).digest())
-    if digest.hexdigest() != ARCHIVES_SHA256:
-        raise ValueError("Template archives changed. Update the public source revision and archive checksum together.")
-    tracked = [root / path for path in subprocess.check_output(
-        ["git", "ls-files", "-z", "--", "landing-pages", "community"], cwd=root, text=True
-    ).split("\0") if path]
     scans = scans or {}
     routes = []
     counts = {}
@@ -403,7 +390,10 @@ def generate_templates(root, output, by_id, total, versions, analytics, shell, f
         style = item["style"]
         group = item["group"]
         skills = _pick_skills(style, by_id)
-        links = source_bundle(root, item, tracked)
+        links = {
+            "demo": f"{PUBLIC_SITE}demos/landing-pages/sites/{slug}/",
+            "source": f"https://github.com/{REPOSITORY}/tree/{SOURCE_REVISION}/{group}/{slug}",
+        }
         references = {lang: handoff(item, links, lang == "en") for lang in ("vi", "en")}
         template_index.append({
             "topics": TOPICS[slug].split("|"),
@@ -592,8 +582,7 @@ def generate_templates(root, output, by_id, total, versions, analytics, shell, f
                 comp_items.append('<li><code>app/globals.css</code></li>')
             arch_html = (
                 f'<h2>{t("Thành phần mã nguồn", "Source components & files")}</h2>'
-                f'<p><a href="{escape(links["source"])}">{t("Mở mã nguồn ghim commit", "View pinned source")}</a> · '
-                f'<a href="{escape(links["archive"])}" download>{t("Tải mã mẫu (ZIP)", "Download template (ZIP)")}</a></p>'
+                f'<p><a href="{escape(links["source"])}">{t("Mở mã nguồn ghim commit", "View pinned source")}</a></p>'
                 f'<p>{t("Thư mục mã nguồn của mẫu:", "Template source directory:")} <code>{escape(group)}/{escape(slug)}/</code></p>'
                 f'<ul class="tpl-meta-list">{"".join(comp_items)}</ul>'
                 if comp_items

@@ -1011,7 +1011,6 @@ class PagesBuildTests(unittest.TestCase):
             else:
                 self.assertLess(content.index(vi_rss_href), content.index(en_rss_href), rel_name)
 
-        from zipfile import ZipFile
         templates = json.loads((output / "templates.json").read_text())
         self.assertEqual(len(templates), 36)
         for item in templates:
@@ -1019,17 +1018,17 @@ class PagesBuildTests(unittest.TestCase):
             sha = item["source"].split("/tree/")[1].split("/")[0]
             self.assertRegex(sha, r"^[0-9a-f]{40}$")
             self.assertTrue(item["source"].endswith(f'/{item["group"]}/{slug}'))
-            self.assertTrue(item["archive"].endswith(f"/{sha}/template-sources/{slug}.zip"))
-            archive = ROOT / f"template-sources/{slug}.zip"
-            self.assertEqual(sha256(archive.read_bytes()).hexdigest(), item["sha256"])
-            with ZipFile(archive) as bundle:
-                self.assertIsNone(bundle.testzip())
-                self.assertEqual(bundle.read("package.json"), (ROOT / item["group"] / slug / "package.json").read_bytes())
-                self.assertIn("LICENSE", bundle.namelist())
-                self.assertIn("pnpm-lock.yaml", bundle.namelist())
+            self.assertNotIn("archive", item)
+            self.assertNotIn("sha256", item)
             for lang, prefix in [("vi", ""), ("en", "en/")]:
                 detail = (output / prefix / "templates" / slug / "index.html").read_text()
-                for name in ("source", "demo", "archive"):
+                handoff = item["handoff"][lang]
+                self.assertIn(f"--filter=blob:none origin {sha}", handoff)
+                self.assertIn(f"read-tree -m -u FETCH_HEAD:{item['group']}/{slug}\n", handoff)
+                self.assertIn(f"show FETCH_HEAD:{item['group']}/LICENSE", handoff)
+                self.assertNotIn(".zip", detail.lower())
+                self.assertNotIn(".zip", handoff.lower())
+                for name in ("source", "demo"):
                     self.assertIn(item[name], detail)
                     self.assertIn(item[name], item["handoff"][lang])
 
