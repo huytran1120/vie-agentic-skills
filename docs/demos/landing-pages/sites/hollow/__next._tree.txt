@@ -1,0 +1,6 @@
+:HL["/demos/landing-pages/sites/hollow/_next/static/chunks/0esm0hnh2i-03.css","style"]
+:HL["/demos/landing-pages/sites/hollow/_next/static/media/DMSerifDisplay_Italic-s.p.0k-28b0baskn8.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
+:HL["/demos/landing-pages/sites/hollow/_next/static/media/DMSerifDisplay_Regular-s.p.3mbsbnqmlutcw.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
+:HL["/demos/landing-pages/sites/hollow/_next/static/media/ibm_plex_mono_latin_400_normal-s.p.3xdfs0-p_zi4c.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"XPpQrQ7_u-TsRBmy33Hye","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

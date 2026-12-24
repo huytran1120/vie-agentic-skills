@@ -27,6 +27,7 @@ from site_builder.remix_data import WORKFLOWS
 from site_builder.arena import generate_arena
 from site_builder.catalog_data import publish_catalog_data
 from site_builder.assets import publish_skills, publish_registry
+from site_builder.templates import generate_templates
 from site_builder.config import (
     EXCLUDED,
     PAGES_LIMIT_BYTES,
@@ -950,6 +951,15 @@ def generate_seo_pages(root, output, manifests, analytics):
     tool_routes.extend(remix_routes)
     arena_routes = generate_arena(root, output, total, versions, analytics, _seo_page_shell)
     tool_routes.extend(arena_routes)
+    template_routes = generate_templates(root, output, by_id, total, versions, analytics, _seo_page_shell,
+                                         flagship_set=flagship_set, scans=scans)
+    tool_routes.extend(template_routes)
+    if template_routes:
+        llms_lines.extend([
+            "", "## Landing Page Templates (Self-Hosted Live Demos)",
+            f"- [36 Templates (EN)]({PRIMARY_ORIGIN}en/templates/)",
+            f"- [36 Templates (VI)]({PRIMARY_ORIGIN}templates/)",
+        ])
     if trust_routes:
         llms_lines.extend(["", "## VAS Trust", *(
             f"- [{route}]({PRIMARY_ORIGIN}{route})" for route in trust_routes if route.startswith("en/")

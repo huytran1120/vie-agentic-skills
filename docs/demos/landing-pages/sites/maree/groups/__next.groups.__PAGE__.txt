@@ -1,0 +1,58 @@
+1:"$Sreact.fragment"
+2:"/demos/landing-pages/sites/maree/_next/static/chunks/32yjan3awnn81.js"
+3:"/demos/landing-pages/sites/maree/_next/static/chunks/1yh9_1grbqehy.js"
+4:"/demos/landing-pages/sites/maree/_next/static/chunks/1ef2f2s6h5uig.js"
+5:I[13293,["$2","$3","$4"],"Header"]
+6:"/demos/landing-pages/sites/maree/_next/static/chunks/3qfy96eoyh-ek.js"
+7:I[39756,["$6"],"default"]
+8:I[37457,["$6"],"default"]
+9:"/demos/landing-pages/sites/maree/_next/static/chunks/1to3-k4evqm-a.js"
+a:"/demos/landing-pages/sites/maree/_next/static/chunks/2cniwp7m3emni.js"
+b:I[27930,["$2","$3","$4","$9","$a"],"Button"]
+c:I[22016,["$2","$3","$4"],""]
+d:I[24203,["$2","$3","$4"],"MotionSetup"]
+14:I[5500,["$2","$3","$4","$9","$a"],"Image"]
+1b:"ViewportBoundary"
+1c:I[97367,["$6"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$6"],"$1d"]
+1f:"$Sreact.suspense"
+:HL["/demos/landing-pages/sites/maree/_next/static/chunks/3417htbt5izq5.css","style"]
+f:X
+12:X
+12:C
+13:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","div",null,{"className":"inner-page","children":[["$","section",null,{"className":"group-intro","children":[["$","div",null,{"children":[["$","p",null,{"className":"eyebrow","children":"A little closer, together"}],["$","h1",null,{"children":["Your people.",["$","br",null,{}],"Your little",["$","br",null,{}],["$","em",null,{"children":"escape."}]]}],["$","p",null,{"children":"Some days deserve a little more space. Gather your favourite people for a private ritual, with the bath house all to yourselves. No rush. No one else’s agenda."}],["$","$Lb",null,{"data-slot":"button","nativeButton":false,"role":"link","className":"ui-button button","render":["$","a",null,{"href":"#enquiry"}],"children":["Imagine your gathering",["$","span",null,{"aria-hidden":"true","children":"↗︎"}]]}]]}],["$","div",null,{"className":"group-photo","children":["$","$L14",null,{"src":{"src":"/demos/landing-pages/sites/maree/_next/static/media/sauna.2cpylqxag6wr5.jpg","width":1500,"height":1001,"blurWidth":8,"blurHeight":5,"blurDataURL":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD/wAARCAAFAAgDAREAAhEBAxEB/9sAQwAKBwcIBwYKCAgICwoKCw4YEA4NDQ4dFRYRGCMfJSQiHyIhJis3LyYpNCkhIjBBMTQ5Oz4+PiUuRElDPEg3PT47/9sAQwEKCwsODQ4cEBAcOygiKDs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDJP2ObWIbZdPt4yISrOq/ez3xXDB2hc7qkW52vsf/Z"},"alt":"Warm wooden sauna benches beside a circular window","fill":true,"preload":true,"sizes":"(max-width:760px) 100vw, 45vw","placeholder":"blur"}]}]]}],"$L15","$L16"]}],["$L17","$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$f"}}]]
+10:[["children",{"s":"groups","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}]}]]}],"p":"$@11","v":"$12","s":"$f"},"c":"$Q13"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/demos/landing-pages/sites/maree/_next/static/chunks/3417htbt5izq5.css","precedence":"next"}],["$","script","script-0",{"src":"/demos/landing-pages/sites/maree/_next/static/chunks/32yjan3awnn81.js","async":true}],["$","script","script-1",{"src":"/demos/landing-pages/sites/maree/_next/static/chunks/1yh9_1grbqehy.js","async":true}],["$","script","script-2",{"src":"/demos/landing-pages/sites/maree/_next/static/chunks/1ef2f2s6h5uig.js","async":true}]],["$","html",null,{"lang":"en","className":"WIdxKW_variable wIuzGW_variable","children":["$","body",null,{"children":[["$","a",null,{"className":"skip-link","href":"#content","children":"Skip to content"}],["$","$L5",null,{}],["$","main",null,{"id":"content","children":["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}],"notFound":[["$","section",null,{"className":"not-found inner-page","children":[["$","p",null,{"className":"eyebrow","children":"404 · A little off the path"}],["$","h1",null,{"children":"Drifted a little too far."}],["$","p",null,{"children":"This page isn’t here. Let’s take you back to somewhere familiar."}],["$","$Lb",null,{"data-slot":"button","nativeButton":false,"role":"link","className":"ui-button button","render":["$","$Lc",null,{"href":"/"}],"children":["Back to the beginning ",["$","span",null,{"aria-hidden":"true","children":"↗︎"}]]}]]}],[]]}]}],["$","footer",null,{"className":"site-footer","children":[["$","div",null,{"className":"footer-top","children":[["$","$Lc",null,{"className":"footer-wordmark","href":"/","children":["Marée",["$","span",null,{"aria-hidden":"true","children":"↗︎"}]]}],["$","p",null,{"children":["A little closer to yourself.",["$","br",null,{}],"Stillwater Cove, North Cornwall"]}],["$","div",null,{"children":[["$","$Lc",null,{"href":"/book","children":"Find your quiet hour"}],["$","$Lc",null,{"href":"/groups","children":"Private gatherings"}],["$","$Lc",null,{"href":"/faq","children":"Questions & answers"}]]}]]}],["$","div",null,{"className":"footer-bottom","children":[["$","p",null,{"children":["©︎ 2026 ","Marée"," · A fictional brand, thoughtfully imagined."]}],["$","nav",null,{"aria-label":"Information","children":[["$","$Lc",null,{"href":"/privacy","children":"Privacy"}],["$","$Lc",null,{"href":"/terms","children":"Terms"}],["$","$Lc",null,{"href":"/accessibility","children":"Accessibility"}],["$","$Lc",null,{"href":"/credits","children":"Credits"}]]}]]}],["$","div",null,{"className":"footer-project","children":[["$","p",null,{"children":["Developed by ",["$","a",null,{"href":"https://vie-agentic-skills.vercel.app/","target":"_blank","rel":"noopener noreferrer","children":"VAS · Huy Tran (MIT)"}],"."]}],["$","a",null,{"href":"https://github.com/huytran1120/vas","target":"_blank","rel":"noopener noreferrer","children":"Open-source code · MIT License"}],["$","a",null,{"href":"https://github.com/huytran1120/vas","target":"_blank","rel":"noopener noreferrer","children":["VAS Catalog ",["$","span",null,{"aria-hidden":"true","children":"↗︎"}]]}]]}]]}],["$","$Ld",null,{}]]}]}]]}],"p":"$@e","v":null,"s":"$f"},"c":"$Q10"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f3f0e6"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Private gatherings | Marée"}],["$","meta","1",{"name":"description","content":"A private bath house ritual for 6–12 people. Explore an example gathering."}],["$","link","2",{"rel":"author","href":"https://github.com/huytran1120"}],["$","meta","3",{"name":"author","content":"Huy Tran"}],["$","meta","4",{"name":"keywords","content":"vie agentic skill,shadcn templates,shadcn/ui landing page,Next.js landing page template,Tailwind CSS landing page,free landing page template,open source"}],["$","meta","5",{"name":"creator","content":"Huy Tran"}],["$","meta","6",{"name":"publisher","content":"VAS · Huy Tran"}],["$","meta","7",{"name":"robots","content":"noindex, follow"}],["$","meta","8",{"property":"og:title","content":"Marée — A little closer to yourself."}],["$","meta","9",{"property":"og:description","content":"A fictional coastal bath house. Cedar warmth, cool water, and a quieter kind of time by the sea."}],["$","meta","10",{"property":"og:locale","content":"en_GB"}],["$","meta","11",{"property":"og:image","content":"http://localhost:3000/opengraph-image?02490a9f7c60a6d8"}],["$","meta","12",{"property":"og:image:type","content":"image/png"}],"$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a","$L2b","$L2c","$L2d"]}]}],null]}],"$L2e"]}],"p":"$@2f","v":null,"s":"$f"}},"a":"$@30","u":"$@31","b":"jrAuFW1jZNSzIk8uj4FNQ"}
+32:I[44992,["$2","$3","$4","$9","$a"],"GroupInquiry"]
+33:I[97367,["$6"],"OutletBoundary"]
+35:I[27201,["$6"],"IconMark"]
+15:["$","div",null,{"className":"group-details","children":[["$","div",null,{"children":[["$","strong",null,{"children":"6–12"}],["$","span",null,{"children":"ADULT GUESTS"}]]}],["$","div",null,{"children":[["$","strong",null,{"children":"90 min"}],["$","span",null,{"children":"YOUR OWN UNHURRIED RITUAL"}]]}],["$","div",null,{"children":[["$","strong",null,{"children":"£45"}],["$","span",null,{"children":"PER PERSON · ROBES & TEA INCLUDED"}]]}]]}]
+16:["$","$L32",null,{}]
+17:["$","script","script-0",{"src":"/demos/landing-pages/sites/maree/_next/static/chunks/1to3-k4evqm-a.js","async":true}]
+18:["$","script","script-1",{"src":"/demos/landing-pages/sites/maree/_next/static/chunks/2cniwp7m3emni.js","async":true}]
+19:["$","$L33",null,{"children":["$","$1f",null,{"name":"Next.MetadataOutlet","children":"$@34"}]}]
+20:["$","meta","13",{"property":"og:image:width","content":"1200"}]
+21:["$","meta","14",{"property":"og:image:height","content":"630"}]
+22:["$","meta","15",{"property":"og:image:alt","content":"Marée — Come back to your senses"}]
+23:["$","meta","16",{"property":"og:type","content":"website"}]
+24:["$","meta","17",{"name":"twitter:card","content":"summary_large_image"}]
+25:["$","meta","18",{"name":"twitter:title","content":"Marée — A little closer to yourself."}]
+26:["$","meta","19",{"name":"twitter:description","content":"A fictional coastal bath house. Cedar warmth, cool water, and a quieter kind of time by the sea."}]
+27:["$","meta","20",{"name":"twitter:image","content":"http://localhost:3000/opengraph-image?02490a9f7c60a6d8"}]
+28:["$","meta","21",{"name":"twitter:image:alt","content":"Marée — Come back to your senses"}]
+29:["$","meta","22",{"name":"twitter:image:type","content":"image/png"}]
+2a:["$","meta","23",{"name":"twitter:image:width","content":"1200"}]
+2b:["$","meta","24",{"name":"twitter:image:height","content":"630"}]
+2c:["$","link","25",{"rel":"icon","href":"/demos/landing-pages/sites/maree/icon.svg?icon.0g7sh_q1db406.svg","sizes":"any","type":"image/svg+xml"}]
+2d:["$","$L35","26",{}]
+2e:["$","meta",null,{"name":"next-size-adjust","content":""}]
+f:300
+34:null
+31:true
+f:C
+30:0
+11:"$undefined"
+e:"$undefined"
+2f:"$undefined"
+1a:"$undefined"

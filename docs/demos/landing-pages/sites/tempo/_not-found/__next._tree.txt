@@ -1,0 +1,4 @@
+:HL["/demos/landing-pages/sites/tempo/_next/static/chunks/2tk8i50pu52cy.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
+0:{"b":"0Q4UP8t27X-7tJOj7Q2s5","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

@@ -1,0 +1,6 @@
+:HL["/demos/landing-pages/sites/murmur/_next/static/chunks/0dytuztywktq6.css","style"]
+:HL["/demos/landing-pages/sites/murmur/_next/static/media/figtree_latin_wght_normal-s.p.08sr_7r2rzxl4.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/landing-pages/sites/murmur/_next/static/media/instrument_serif_latin_400_italic-s.p.1bk2-9tco4m7m.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/landing-pages/sites/murmur/_next/static/media/instrument_serif_latin_400_normal-s.p.3_vslfxq_--4i.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"9zHVTjX_Ti8nc5zFxJR9r","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

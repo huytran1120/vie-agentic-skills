@@ -1,0 +1,23 @@
+1:"$Sreact.fragment"
+2:"/demos/landing-pages/sites/knot/_next/static/chunks/1ua2kfq9s-me6.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+6:"/demos/landing-pages/sites/knot/_next/static/chunks/0q_gem_21b5tc.js"
+7:I[34467,["$2","$6"],"default"]
+8:I[97367,["$2"],"OutletBoundary"]
+9:"$Sreact.suspense"
+b:"ViewportBoundary"
+c:I[97367,["$2"],"$b"]
+e:"MetadataBoundary"
+f:I[97367,["$2"],"$e"]
+11:I[68027,["$2"],"default",1]
+:HL["/demos/landing-pages/sites/knot/_next/static/chunks/0ojoecn-rdbep.css","style"]
+:HL["/demos/landing-pages/sites/knot/_next/static/media/bricolage_grotesque_latin_standard_normal-s.p.1rpa4hul3gyzd.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/landing-pages/sites/knot/_next/static/media/dm_mono_latin_400_normal-s.p.3--he8xuwzehy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/landing-pages/sites/knot/_next/static/media/dm_mono_latin_500_normal-s.p.03h2ib040oua6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+5:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$L7",null,{}],[["$","script","script-0",{"src":"/demos/landing-pages/sites/knot/_next/static/chunks/0q_gem_21b5tc.js","async":true,"nonce":"$undefined"}]],["$","$L8",null,{"children":["$","$9",null,{"name":"Next.MetadataOutlet","children":"$@a"}]}]]}],"p":false,"v":null}}]]
+0:{"P":null,"c":["",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/demos/landing-pages/sites/knot/_next/static/chunks/0ojoecn-rdbep.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/demos/landing-pages/sites/knot/_next/static/chunks/1ua2kfq9s-me6.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"V1fnnq_variable j3LwFG_variable","children":["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","main",null,{"className":"lost","children":[["$","p",null,{"className":"mono","children":"404 · step not found"}],["$","h1",null,{"children":"This knot came undone."}],["$","a",null,{"className":"button","href":"/","children":"Tie it back home"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}],"p":false,"v":null},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$Lc",null,{"children":"$Ld"}],["$","$Lf",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$9",null,{"name":"Next.Metadata","children":"$L10"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$11",[["$","link","0",{"rel":"stylesheet","href":"/demos/landing-pages/sites/knot/_next/static/chunks/0ojoecn-rdbep.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"kqjsNSXcGXSgLpHqyVyOH"}
+d:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f1ecff"}]]
+12:I[27201,["$2"],"IconMark"]
+a:null
+10:[["$","title","0",{"children":"Knot — One sentence in. A working automation out."}],["$","meta","1",{"name":"description","content":"An imagined AI automation tool. Describe the chore in a sentence and Knot wires your apps, tests the flow and keeps it running."}],["$","link","2",{"rel":"author","href":"https://github.com/huytran1120"}],["$","meta","3",{"name":"author","content":"Huy Tran"}],["$","meta","4",{"name":"keywords","content":"vie agentic skill,shadcn templates,shadcn/ui landing page,Next.js landing page template,Tailwind CSS landing page,free landing page template,open source"}],["$","meta","5",{"name":"creator","content":"Huy Tran"}],["$","meta","6",{"name":"publisher","content":"VAS · Huy Tran"}],["$","link","7",{"rel":"icon","href":"/demos/landing-pages/sites/knot/icon.svg?icon.3sjald6ci0k7k.svg","sizes":"any","type":"image/svg+xml"}],["$","$L12","8",{}]]

@@ -34,7 +34,7 @@
     if (!Array.isArray(items) || !items.length) fail();
     for (const item of items) {
       if (!fields(item,['flow','folder','brief']) || typeof item.folder!=='string' || item.folder.length>80 ||
-          typeof item.brief!=='string' || item.brief.length>1200 || (item.brief+item.folder).includes('\0')) fail();
+          typeof item.brief!=='string' || item.brief.length>4000 || (item.brief+item.folder).includes('\0')) fail();
       // Validate structure even for retired IDs. The editor rechecks membership before any handoff.
       format.validate(item.flow,{has:id=>typeof id==='string' && id.length<=256},targets);
     }

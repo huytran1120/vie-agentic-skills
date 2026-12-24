@@ -1,0 +1,23 @@
+1:"$Sreact.fragment"
+2:"/demos/landing-pages/sites/tempo/_next/static/chunks/3qfy96eoyh-ek.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+6:"/demos/landing-pages/sites/tempo/_next/static/chunks/13qt--ys-q95x.js"
+7:"/demos/landing-pages/sites/tempo/_next/static/chunks/0gv8i_mnxwu-z.js"
+8:I[66082,["$2","$6","$7"],"default"]
+9:I[97367,["$2"],"OutletBoundary"]
+a:"$Sreact.suspense"
+c:"ViewportBoundary"
+d:I[97367,["$2"],"$c"]
+f:"MetadataBoundary"
+10:I[97367,["$2"],"$f"]
+12:I[68027,["$2"],"default",1]
+:HL["/demos/landing-pages/sites/tempo/_next/static/chunks/2tk8i50pu52cy.css","style"]
+:HL["/demos/landing-pages/sites/tempo/_next/static/media/Manrope-s.p.3rjk17h6oms_8.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
+:HL["/demos/landing-pages/sites/tempo/_next/static/media/archivo_latin_standard_normal-s.p.1h4hl0m83hjjz.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+5:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$L8",null,{}],[["$","script","script-0",{"src":"/demos/landing-pages/sites/tempo/_next/static/chunks/13qt--ys-q95x.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/demos/landing-pages/sites/tempo/_next/static/chunks/0gv8i_mnxwu-z.js","async":true,"nonce":"$undefined"}]],["$","$L9",null,{"children":["$","$a",null,{"name":"Next.MetadataOutlet","children":"$@b"}]}]]}],"p":false,"v":null}}]]
+0:{"P":null,"c":["",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/demos/landing-pages/sites/tempo/_next/static/chunks/2tk8i50pu52cy.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/demos/landing-pages/sites/tempo/_next/static/chunks/3qfy96eoyh-ek.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"IKOSVW_variable NyrHYW_variable","children":["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","main",null,{"className":"not-found","children":[["$","span",null,{"children":"404 / A LITTLE LOST"}],["$","h1",null,{"children":"Another way."}],["$","a",null,{"href":"/","children":"Back to the beginning →"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}],"p":false,"v":null},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$Ld",null,{"children":"$Le"}],["$","$L10",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$a",null,{"name":"Next.Metadata","children":"$L11"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$12",[["$","link","0",{"rel":"stylesheet","href":"/demos/landing-pages/sites/tempo/_next/static/chunks/2tk8i50pu52cy.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"0Q4UP8t27X-7tJOj7Q2s5"}
+e:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+13:I[27201,["$2"],"IconMark"]
+b:null
+11:[["$","title","0",{"children":"Tempo — Make room for a better move."}],["$","meta","1",{"name":"description","content":"A sculptural journey through sixty-four squares. Explore chess, one thoughtful move at a time."}],["$","link","2",{"rel":"author","href":"https://github.com/huytran1120"}],["$","meta","3",{"name":"author","content":"Huy Tran"}],["$","meta","4",{"name":"keywords","content":"vie agentic skill,shadcn templates,shadcn/ui landing page,Next.js landing page template,Tailwind CSS landing page,free landing page template,open source"}],["$","meta","5",{"name":"creator","content":"Huy Tran"}],["$","meta","6",{"name":"publisher","content":"VAS · Huy Tran"}],["$","link","7",{"rel":"icon","href":"/demos/landing-pages/sites/tempo/icon.svg?icon.0qei53fkmhwze.svg","sizes":"any","type":"image/svg+xml"}],["$","$L13","8",{}]]

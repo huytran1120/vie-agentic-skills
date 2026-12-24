@@ -1,0 +1,4 @@
+:HL["/demos/landing-pages/sites/lull/_next/static/chunks/295-97gsa2-hf.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
+0:{"b":"twi5ho1LnWmc0TJjv80aO","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

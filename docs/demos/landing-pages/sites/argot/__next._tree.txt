@@ -1,0 +1,6 @@
+:HL["/demos/landing-pages/sites/argot/_next/static/chunks/0piybe-_a9fam.css","style"]
+:HL["/demos/landing-pages/sites/argot/_next/static/media/host_grotesk_latin_wght_normal-s.p.15va9ht5r_l-h.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/landing-pages/sites/argot/_next/static/media/sometype_mono_latin_400_normal-s.p.0jwkysp166dqo.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/landing-pages/sites/argot/_next/static/media/sometype_mono_latin_500_normal-s.p.1vipzv8fa441z.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"M_3Npa2gbSkC6TT5j_ulI","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

@@ -1,0 +1,6 @@
+:HL["/demos/landing-pages/sites/maree/_next/static/chunks/3417htbt5izq5.css","style"]
+:HL["/demos/landing-pages/sites/maree/_next/static/media/DMSans%5Bopsz%2Cwght%5D-s.p.3-kxqdo2beoh6.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
+:HL["/demos/landing-pages/sites/maree/_next/static/media/InstrumentSerif_Italic-s.p.0ujh2vjvx3ucu.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":{"n":"document","t":"d","k":"credits","s":["book","faq","fonts","groups"]},"h":96,"c":"$Q2"}]]
+0:{"b":"jrAuFW1jZNSzIk8uj4FNQ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

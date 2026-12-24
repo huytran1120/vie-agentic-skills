@@ -44,6 +44,14 @@
         await wait(()=>find('.plan-actions .primary'));
         const rows = frame.contentDocument.querySelectorAll('#workflow-body .step-main > a');
         check([...rows].map(link=>link.textContent).join() === scenario.skills.join(), 'Planner skills: '+brief);
+        const cafe = scenario.skills[0]==='html-wireframe';
+        if (cafe) {
+          await wait(()=>find('[data-template-pick]'));
+          check(find('[data-template-pick]').dataset.templatePick==='mesa','First café suggestion');
+          check(!find('[data-template-pick="offcut"]'),'Exclude unrelated furniture');
+          find('[data-template-pick="mesa"]').click();
+          check(find('[data-template-pick="mesa"]').getAttribute('aria-pressed')==='true','Selected Mesa');
+        }
         Object.defineProperty(win().navigator,'clipboard',{value:undefined});
         find('.plan-actions .primary').click();
         await wait(()=>!find('#manual-copy').hidden);
@@ -52,17 +60,26 @@
           check(copied.includes('https://vie-agentic-skills.vercel.app/install-manifests/'+id+'.json'), 'Manifest: '+id);
         }
         check(copied.includes(brief) && copied.includes(scenario.check[languageIndex]), 'Combined task: '+brief);
+        if (cafe) {
+          check(copied.includes('/demos/landing-pages/sites/mesa/'),'Self-hosted demo in prompt');
+          check(/github\.com\/huytran1120\/vie-agentic-skills\/tree\/[0-9a-f]{40}\/landing-pages\/mesa/.test(copied),'Pinned source in prompt');
+          check(copied.includes('mesa.zip') && copied.includes('pnpm install --frozen-lockfile'),'Bootstrap in prompt');
+        }
         find('#close-manual-copy').click();
         const navigation = new Promise(resolve=>{frame.onload=resolve;});
         find('.plan-actions a[href*="handoff=1"]').click();
         await navigation;
         await wait(()=>find('#studio-save'));
-        check(find('#studio-goal').value===brief && find('#studio-agent').value==='codex','Studio context: '+brief);
+        check((cafe ? find('#studio-goal').value.startsWith(brief+'\n') && copied.includes(find('#studio-goal').value) : find('#studio-goal').value===brief) && find('#studio-agent').value==='codex','Studio context: '+brief);
         const headings = frame.contentDocument.querySelectorAll('.studio-step h3');
         check([...headings].map(h=>h.textContent).join()===scenario.skills.join(),'Studio steps: '+brief);
         check(find('#studio-prompt').value.includes(scenario.check[languageIndex]),'Studio task: '+brief);
       }
     }
+    await load('studio/?template=mesa&lang=en&agent=claude');
+    await wait(()=>find('#studio-save'));
+    check(find('#studio-agent').value==='claude' && find('#studio-prompt').value.includes('/landing-pages/mesa') &&
+      find('#studio-prompt').value.includes('mesa.zip'),'Studio directly from the template detail page');
     await load('remix/manim/');
     await wait(()=>!find('#remix-install')?.disabled && find('#remix-to-studio'));
     find('#remix-agent').value='codex';

@@ -1,0 +1,40 @@
+1:"$Sreact.fragment"
+3:"/demos/landing-pages/sites/umbra/_next/static/chunks/3qfy96eoyh-ek.js"
+4:I[39756,["$3"],"default"]
+5:I[37457,["$3"],"default"]
+6:"/demos/landing-pages/sites/umbra/_next/static/chunks/2-et09uf6xrx3.js"
+7:"/demos/landing-pages/sites/umbra/_next/static/chunks/3obnjk5xtmr-i.js"
+8:I[27930,["$6","$7"],"Button"]
+9:I[22016,["$6","$7"],""]
+a:I[3484,["$6"],"Toaster"]
+11:I[97367,["$3"],"OutletBoundary"]
+12:"$Sreact.suspense"
+15:"ViewportBoundary"
+16:I[97367,["$3"],"$15"]
+17:"MetadataBoundary"
+18:I[97367,["$3"],"$17"]
+:HL["/demos/landing-pages/sites/umbra/_next/static/chunks/39t1qfm2h3car.css","style"]
+2:["$","style",null,{"children":".loading-screen{display:none!important}.observatory-content{visibility:visible!important;opacity:1!important}html:has(.loading-screen),body:has(.loading-screen){overflow:auto!important}.skip{visibility:visible!important}"}]
+c:X
+f:X
+f:C
+10:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"id":"observatory","style":{"display":"flex","minHeight":"100svh","flexDirection":"column","alignItems":"flex-start","justifyContent":"center","gap":"1.5rem","padding":"clamp(2rem, 8vw, 8rem)","background":"#080d16","color":"#e9e2d6"},"children":[["$","p",null,{"style":{"fontFamily":"var(--font-mono)","color":"#e3b994","fontSize":12},"children":"UMBRA / SIGNAL 404"}],["$","h1",null,{"style":{"fontSize":"clamp(3rem, 8vw, 7rem)","lineHeight":1,"letterSpacing":"-.06em"},"children":"Beyond our orbit."}],["$","p",null,{"children":"This coordinate is outside the observatory."}],["$","$L8",null,{"data-slot":"button","nativeButton":false,"role":"link","className":"ui-button button","render":["$","$L9",null,{"href":"/"}],"children":"Return to UMBRA"}]]}],[["$","script","script-0",{"src":"/demos/landing-pages/sites/umbra/_next/static/chunks/3obnjk5xtmr-i.js","async":true}]],["$","$L11",null,{"children":["$","$12",null,{"name":"Next.MetadataOutlet","children":"$@13"}]}]]}],"p":"$@14","v":null,"s":"$c"}}]]
+d:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/demos/landing-pages/sites/umbra/_next/static/chunks/39t1qfm2h3car.css","precedence":"next"}],["$","script","script-0",{"src":"/demos/landing-pages/sites/umbra/_next/static/chunks/2-et09uf6xrx3.js","async":true}]],["$","html",null,{"lang":"en","className":"dark pYFQSa_variable PGlasa_variable","children":["$","body",null,{"className":"pYFQSa_className","children":[["$","noscript",null,{"children":"$2"}],["$","a",null,{"className":"skip","href":"#observatory","children":"Skip to the observatory"}],["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[["$","main",null,{"id":"observatory","style":{"display":"flex","minHeight":"100svh","flexDirection":"column","alignItems":"flex-start","justifyContent":"center","gap":"1.5rem","padding":"clamp(2rem, 8vw, 8rem)","background":"#080d16","color":"#e9e2d6"},"children":[["$","p",null,{"style":{"fontFamily":"var(--font-mono)","color":"#e3b994","fontSize":12},"children":"UMBRA / SIGNAL 404"}],["$","h1",null,{"style":{"fontSize":"clamp(3rem, 8vw, 7rem)","lineHeight":1,"letterSpacing":"-.06em"},"children":"Beyond our orbit."}],["$","p",null,{"children":"This coordinate is outside the observatory."}],["$","$L8",null,{"data-slot":"button","nativeButton":false,"role":"link","className":"ui-button button","render":["$","$L9",null,{"href":"/"}],"children":"Return to UMBRA"}]]}],[]]}],["$","$La",null,{"theme":"dark"}]]}]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#080d16"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$12",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"UMBRA — At the edge of light"}],["$","meta","1",{"name":"description","content":"An imaginary observatory at the edge of light. Explore an immersive, interactive eclipse through an original three-dimensional world."}],["$","meta","2",{"name":"application-name","content":"UMBRA"}],["$","link","3",{"rel":"author","href":"https://github.com/huytran1120"}],["$","meta","4",{"name":"author","content":"Huy Tran"}],["$","meta","5",{"name":"keywords","content":"vie agentic skill,shadcn templates,shadcn/ui landing page,Next.js landing page template,Tailwind CSS landing page,free landing page template,open source"}],["$","meta","6",{"name":"creator","content":"Huy Tran"}],["$","meta","7",{"name":"publisher","content":"VAS · Huy Tran"}],["$","meta","8",{"name":"robots","content":"index, follow"}],["$","link","9",{"rel":"canonical","href":"https://vie-agentic-skills.vercel.app/demos/landing-pages/sites/umbra/"}],["$","meta","10",{"property":"og:title","content":"UMBRA — At the edge of light"}],["$","meta","11",{"property":"og:description","content":"An imaginary observatory at the edge of light. Explore an immersive, interactive eclipse through an original three-dimensional world."}],["$","meta","12",{"property":"og:url","content":"https://vie-agentic-skills.vercel.app/demos/landing-pages/sites/umbra/"}],["$","meta","13",{"property":"og:site_name","content":"UMBRA"}],["$","meta","14",{"property":"og:locale","content":"en_US"}],["$","meta","15",{"property":"og:image","content":"https://vie-agentic-skills.vercel.app/demos/landing-pages/sites/umbra/opengraph-image?d08ff147d32d015b"}],["$","meta","16",{"property":"og:image:type","content":"image/png"}],["$","meta","17",{"property":"og:image:width","content":"1200"}],["$","meta","18",{"property":"og:image:height","content":"630"}],["$","meta","19",{"property":"og:image:alt","content":"UMBRA — At the edge of light. A fictional, interactive observatory."}],["$","meta","20",{"property":"og:type","content":"website"}],["$","meta","21",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","22",{"name":"twitter:title","content":"UMBRA — At the edge of light"}],["$","meta","23",{"name":"twitter:description","content":"An imaginary observatory at the edge of light. Explore an immersive, interactive eclipse through an original three-dimensional world."}],["$","meta","24",{"name":"twitter:image","content":"https://vie-agentic-skills.vercel.app/demos/landing-pages/sites/umbra/opengraph-image?d08ff147d32d015b"}],"$L19","$L1a","$L1b","$L1c","$L1d","$L1e"]}]}],null]}],"$L1f"]}],"p":"$@20","v":null,"s":"$c"}},"a":"$@21","u":"$@22","b":"MUMt4bBAchCmN5iRS3FeP"}
+23:I[27201,["$3"],"IconMark"]
+13:null
+19:["$","meta","25",{"name":"twitter:image:alt","content":"UMBRA — At the edge of light. A fictional, interactive observatory."}]
+1a:["$","meta","26",{"name":"twitter:image:type","content":"image/png"}]
+1b:["$","meta","27",{"name":"twitter:image:width","content":"1200"}]
+1c:["$","meta","28",{"name":"twitter:image:height","content":"630"}]
+1d:["$","link","29",{"rel":"icon","href":"/demos/landing-pages/sites/umbra/icon.svg?icon.455q7x4p0vlzw.svg","sizes":"any","type":"image/svg+xml"}]
+1e:["$","$L23","30",{}]
+1f:["$","meta",null,{"name":"next-size-adjust","content":""}]
+c:300
+22:true
+c:C
+21:0
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+14:"$undefined"

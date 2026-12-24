@@ -13,9 +13,21 @@
     const path = route => (skillBase === '..' ? '../_site/' : './') + (locale() ? 'en/' : '') + route + context();
     const studioPath = () => (skillBase === '..' ? '../_site/' : './') + 'studio/' + context();
     let example = null, active = null;
+    const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+    const words = value => ' ' + norm(value).replace(/[^a-z0-9]+/g,' ').trim() + ' ';
+    function templateScore(item, query) {
+      if (query.includes(words(item.slug))) return 100;
+      return Math.max(0, ...item.topics.filter(topic => query.includes(words(topic)))
+        .map(topic => words(topic).trim().split(' ').length + 1));
+    }
+    const isTemplateRelevant = (template, brief) =>
+      ['frontend','portfolio','saas-mvp','design-system'].includes(template) ||
+      /\b(landing page|website|web|trang dich|trang web|ung dung|app|dashboard|giao dien)\b/.test(words(brief)) ||
+      matchTemplates(brief).length > 0;
 
     function hideResult() {
       returnSkill = null;
+      selectedTemplate = null;
       request++;
       result.hidden = true;
       body.replaceChildren();
@@ -51,7 +63,28 @@
     const label = (key, values) => t('builder.' + key, values);
     const format = window.VASWorkflowFormat;
     const targets = agents.map(([id]) => id);
-    let editor, engine, rows, packs = [], failed = false, returnSkill, request = 0;
+    let editor, engine, rows, packs = [], siteTemplates = [], selectedTemplate = null, failed = false, returnSkill, request = 0;
+    function matchTemplates(rawBrief) {
+      const query = words(rawBrief);
+      return siteTemplates.map(item => ({item,score:templateScore(item,query)}))
+        .filter(hit => hit.score > 0)
+        .sort((a,b) => b.score - a.score)
+        .slice(0,4).map(hit => hit.item);
+    }
+    function buildBrief() {
+      return [brief.value.trim(), selectedTemplate?.handoff[state.language]].filter(Boolean).join('\n\n');
+    }
+    function restoreTemplate() {
+      if (!active || active.brief !== brief.value) return;
+      for (const item of siteTemplates) {
+        const context = item.handoff[active.flow.language];
+        if (context && brief.value.endsWith('\n\n' + context)) {
+          brief.value = brief.value.slice(0, -(context.length + 2));
+          selectedTemplate = item;
+          return;
+        }
+      }
+    }
     function prepare() {
       if (rows) return;
       rows = new Map(state.skills.map(skill => [skill.id, skill]));
@@ -62,6 +95,14 @@
         packs = data;
         engine = window.VASRanking.create(state.skills, catalog, window.VASWorkflows, packs);
       }).catch(() => { /* The compact catalog is sufficient offline. */ });
+      const tplUrl = (skillBase === '..' ? '../_site/' : './') + 'templates.json';
+      fetch(tplUrl).then(response => response.ok ? response.json() : []).then(data => {
+        if (!Array.isArray(data)) return;
+        siteTemplates = data.filter(item => item && typeof item.slug === 'string' && typeof item.name === 'string' && Array.isArray(item.topics) && item.handoff);
+        restoreTemplate();
+        if (!result.hidden && editor && isTemplateRelevant(editor.value.template, brief.value) &&
+            !body.querySelector('button[aria-busy="true"]')) render();
+      }).catch(() => { /* Templates remain optional offline or in unit tests. */ });
     }
     function element(tag, className, text) {
       const node = document.createElement(tag);
@@ -205,9 +246,53 @@
       box.append(actions); body.append(box);
     }
     function outputs(spec, template) {
-      const { command, prompt } = format.compile(spec,brief.value,rows,targets);
+      const effectiveBrief = buildBrief();
+      const { command, prompt } = format.compile(spec,effectiveBrief,rows,targets);
       const selected = spec.steps.map(s=>rows.get(s.skill));
       const onFailure = () => { failed = true; render(); };
+      const relevantTemplates = isTemplateRelevant(template, brief.value);
+      const matches = relevantTemplates ? matchTemplates(brief.value) : [];
+      if (matches.length) {
+        const section = element('section','tpl-suggest');
+        section.setAttribute('aria-label',t('home.templatesHeading'));
+        const head = element('div','tpl-suggest-head');
+        head.append(element('strong','',t('home.templatesHeading')));
+        const allLink = element('a','text-link',t('home.browseTemplates'));
+        allLink.href = path('templates/');
+        head.append(allLink);
+        const hint = element('p','tpl-suggest-hint',selectedTemplate
+          ? t('home.templatePicked',{name:selectedTemplate.name})
+          : t('home.templatesHint'));
+        const grid = element('div','tpl-suggest-grid');
+        for (const item of matches) {
+          const card = element('div','tpl-suggest-card');
+          const activePick = selectedTemplate?.slug === item.slug;
+          const pick = element('button','tpl-suggest-pick');
+          pick.type = 'button';
+          pick.dataset.templatePick = item.slug;
+          pick.setAttribute('aria-pressed',String(activePick));
+          const rowTop = element('span','tpl-suggest-title',item.name);
+          rowTop.append(element('span','tpl-suggest-style',item.style));
+          const rawDesc = (locale() ? item.en : item.vi) || '';
+          const shortDesc = rawDesc.length > 74 ? rawDesc.slice(0,73).trimEnd() + '…' : rawDesc;
+          const image = element('img','tpl-suggest-preview');
+          image.src = (skillBase === '..' ? '../_site/' : './') + item.preview_img;
+          image.alt = '';
+          image.loading = 'lazy';
+          pick.append(image,rowTop,element('small','',shortDesc));
+          pick.addEventListener('click',()=>{
+            selectedTemplate = activePick ? null : item;
+            render();
+            body.querySelector(`[data-template-pick="${item.slug}"]`)?.focus({preventScroll:true});
+          });
+          const detail = element('a','tpl-suggest-link',t('home.templateDemo'));
+          detail.href = path('templates/' + item.slug + '/');
+          card.append(pick,detail);
+          grid.append(card);
+        }
+        section.append(head,hint,grid);
+        body.append(section);
+      }
       const cli = element('div','plan-command');
       cli.append(element('code','',command));
       button(cli,t('home.install'),node=>copySkillBatch(selected,node,'',{command,onFailure})).disabled = failed;
@@ -220,11 +305,16 @@
         demo.href = path('remix/' + template + '/');
         actions.append(demo);
       }
+      if (relevantTemplates && !matches.length) {
+        const tplLink = element('a','text-link',t('home.browseTemplates'));
+        tplLink.href = path('templates/');
+        actions.append(tplLink);
+      }
       const openStudio = element('a','text-link',locale() ? 'Open in Studio →' : 'Mở trong Studio →');
       openStudio.href = studioPath() + '&handoff=1';
       openStudio.addEventListener('click', event => {
         try {
-          sessionStorage.setItem('vas-studio-handoff-v1', JSON.stringify({flow:spec, goal:brief.value}));
+          sessionStorage.setItem('vas-studio-handoff-v1', JSON.stringify({flow:spec, goal:effectiveBrief}));
         } catch {
           event.preventDefault();
           heading.textContent = locale() ? 'Enable session storage to open this workflow in Studio.' : 'Bật lưu trữ phiên để mở quy trình này trong Studio.';
@@ -266,7 +356,7 @@
       if (editor.canUndo) control(bar,'undo',()=>edit(()=>editor.undo(),0));
       body.append(bar);
       if (!steps.length || needsPayment) return;
-      control(bar,'save',()=>workspace.save(spec,active,brief.value),locale()?'Save to Workspace':'Lưu vào Workspace');
+      control(bar,'save',()=>workspace.save(spec,active,buildBrief()),locale()?'Save to Workspace':'Lưu vào Workspace');
       if (steps.some(step=>!rows.has(step.id))) {
         body.append(element('p','',locale()?'Draft only. Replace or remove unavailable skills before copying.':
           'Bản nháp. Hãy thay hoặc xóa skill không còn trong thư viện trước khi sao chép.'));
@@ -285,6 +375,7 @@
     async function choose(id) {
       workspace.close();
       active = null;
+      selectedTemplate = null;
       const token = ++request;
       if (!state.loaded) {
         result.hidden = false;
@@ -332,7 +423,7 @@
       return !!link;
     }
     brief.addEventListener('input', () => {
-      editor = example = active = null;
+      editor = example = active = selectedTemplate = null;
       workspace.close();
       hideResult();
     });
@@ -364,6 +455,7 @@
         const {flow} = item;
         restoreContext(flow.language,flow.target);
         brief.value = item.brief;
+        restoreTemplate();
         const steps = flow.steps.map(({skill,task})=>({id:skill,task,reason:'manual'}));
         // Retired IDs are editable drafts. Only live catalog IDs reach outputs().
         const allowed = new Set([...rows.keys(),...steps.map(step=>step.id)]);

@@ -1,0 +1,8 @@
+User-Agent: *
+Allow: /
+Disallow: /shop
+Disallow: /product
+Disallow: /chip-in/
+Disallow: /join/
+
+Sitemap: https://ecrin.example/sitemap.xml

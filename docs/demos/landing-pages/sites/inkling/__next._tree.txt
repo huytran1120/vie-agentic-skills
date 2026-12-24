@@ -1,0 +1,8 @@
+:HL["/demos/landing-pages/sites/inkling/_next/static/chunks/0zalvmw_2hxqo.css","style"]
+:HL["/demos/landing-pages/sites/inkling/_next/static/media/caveat_latin_wght_normal-s.p.2akhzcw1o7bxs.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/landing-pages/sites/inkling/_next/static/media/courier_prime_latin_400_normal-s.p.2ashtatb2u4bh.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/landing-pages/sites/inkling/_next/static/media/courier_prime_latin_700_normal-s.p.0s38pi-2mv7sn.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/landing-pages/sites/inkling/_next/static/media/hanken_grotesk_latin_wght_normal-s.p.3241148m1u9do.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/landing-pages/sites/inkling/_next/static/media/young_serif_latin_400_normal-s.p.3uwjipni3q_e1.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"EdxZWVxO5mhePQsa-P81i","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

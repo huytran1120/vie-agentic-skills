@@ -1,0 +1,4 @@
+:HL["/demos/landing-pages/sites/argot/_next/static/chunks/0piybe-_a9fam.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
+0:{"b":"M_3Npa2gbSkC6TT5j_ulI","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

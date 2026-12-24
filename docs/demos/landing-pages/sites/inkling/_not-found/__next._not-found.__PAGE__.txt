@@ -1,0 +1,27 @@
+1:"$Sreact.fragment"
+2:"/demos/landing-pages/sites/inkling/_next/static/chunks/1ua2kfq9s-me6.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+b:I[97367,["$2"],"OutletBoundary"]
+c:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[97367,["$2"],"$f"]
+11:"MetadataBoundary"
+12:I[97367,["$2"],"$11"]
+13:I[27201,["$2"],"IconMark"]
+:HL["/demos/landing-pages/sites/inkling/_next/static/chunks/0zalvmw_2hxqo.css","style"]
+6:X
+9:X
+9:C
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"className":"lost","children":[["$","p",null,{"className":"mono","children":"404 · a torn-out page"}],["$","h1",null,{"children":"Nothing was written here."}],["$","a",null,{"className":"ui-button button","href":"/","children":"Back to Inkling"}]]}],null,["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],"p":"$@e","v":null,"s":"$6"}}]]
+7:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@8","v":"$9","s":"$6"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/demos/landing-pages/sites/inkling/_next/static/chunks/0zalvmw_2hxqo.css","precedence":"next"}]],["$","html",null,{"lang":"en","className":"-Iugxq_variable Sk6OqG_variable -WSutq_variable W9wN2G_variable","children":["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[["$","main",null,{"className":"lost","children":[["$","p",null,{"className":"mono","children":"404 · a torn-out page"}],["$","h1",null,{"children":"Nothing was written here."}],["$","a",null,{"className":"ui-button button","href":"/","children":"Back to Inkling"}]]}],[]]}]}]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L10",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f7f5ee"}]]}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Inkling — A journal that asks first."}],["$","meta","1",{"name":"description","content":"An imagined journal: one good question every morning, three lines from you, and a letter on Sunday that shows the thread running through your week."}],["$","link","2",{"rel":"author","href":"https://github.com/huytran1120"}],["$","meta","3",{"name":"author","content":"Huy Tran"}],["$","meta","4",{"name":"keywords","content":"vie agentic skill,shadcn templates,shadcn/ui landing page,Next.js landing page template,Tailwind CSS landing page,free landing page template,open source"}],["$","meta","5",{"name":"creator","content":"Huy Tran"}],["$","meta","6",{"name":"publisher","content":"VAS · Huy Tran"}],["$","meta","7",{"property":"og:title","content":"Inkling — A journal that asks first."}],["$","meta","8",{"property":"og:description","content":"An imagined journal: one good question every morning, three lines from you, and a letter on Sunday that shows the thread running through your week."}],["$","meta","9",{"property":"og:image","content":"https://inkling-lndev-community.vercel.app/demos/landing-pages/sites/inkling/opengraph-image.jpg?opengraph-image.3k6inq0-6tr7_.jpg"}],["$","meta","10",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","11",{"property":"og:image:width","content":"1200"}],["$","meta","12",{"property":"og:image:height","content":"630"}],["$","meta","13",{"property":"og:image:alt","content":"Inkling, a journal that asks first: a page with a question about the weather in your head, a choice of skies and three handwritten lines"}],["$","meta","14",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","15",{"name":"twitter:title","content":"Inkling — A journal that asks first."}],["$","meta","16",{"name":"twitter:description","content":"An imagined journal: one good question every morning, three lines from you, and a letter on Sunday that shows the thread running through your week."}],["$","meta","17",{"name":"twitter:image","content":"https://inkling-lndev-community.vercel.app/demos/landing-pages/sites/inkling/opengraph-image.jpg?opengraph-image.3k6inq0-6tr7_.jpg"}],["$","meta","18",{"name":"twitter:image:alt","content":"Inkling, a journal that asks first: a page with a question about the weather in your head, a choice of skies and three handwritten lines"}],["$","meta","19",{"name":"twitter:image:type","content":"image/jpeg"}],["$","meta","20",{"name":"twitter:image:width","content":"1200"}],["$","meta","21",{"name":"twitter:image:height","content":"630"}],["$","link","22",{"rel":"icon","href":"/demos/landing-pages/sites/inkling/icon.svg?icon.1nz3a3b5gq22f.svg","sizes":"any","type":"image/svg+xml"}],["$","$L13","23",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@14","v":null,"s":"$6"}},"a":"$@15","u":"$@16","b":"EdxZWVxO5mhePQsa-P81i"}
+d:null
+6:300
+16:true
+6:C
+15:0
+8:"$undefined"
+5:"$undefined"
+14:"$undefined"
+e:"$undefined"

@@ -6,7 +6,7 @@
   "outputDirectory": "_site",
   "routes": [
     {
-      "src": "^/(?:blog|hub|tools|packs|remix|arena|trust)(?:/.*)?$",
+      "src": "^/(?:blog|hub|tools|packs|remix|arena|trust|templates)(?:/.*)?$",
       "has": [
         { "type": "query", "key": "lang", "value": "en" }
       ],
@@ -25,6 +25,16 @@
       "status": 308,
       "headers": {
         "Location": "/en/blog/$1"
+      }
+    },
+    {
+      "src": "^/templates(?:/(.*))?$",
+      "has": [
+        { "type": "header", "key": "x-vas-en-redirect", "value": "1" }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "/en/templates/$1"
       }
     },
     {
@@ -193,6 +203,13 @@
       "src": "^/api/(.*)$",
       "headers": {
         "Cache-Control": "public, max-age=300, stale-while-revalidate=3600"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/demos/landing-pages/(.*)$",
+      "headers": {
+        "X-Robots-Tag": "noindex, follow"
       },
       "continue": true
     },

@@ -1,0 +1,6 @@
+:HL["/demos/landing-pages/sites/lapse/_next/static/chunks/3nrjr3uijec2q.css","style"]
+:HL["/demos/landing-pages/sites/lapse/_next/static/media/azeret_mono_latin_400_normal-s.p.0qfnslku0j673.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/landing-pages/sites/lapse/_next/static/media/azeret_mono_latin_500_normal-s.p.1ukogfheyi7bw.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/landing-pages/sites/lapse/_next/static/media/mona_sans_latin_wght_normal-s.p.2k8ypl04_mg1v.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"5RAl_s3DYnoDmMf6bxvti","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

@@ -1,0 +1,9 @@
+:HL["/demos/landing-pages/sites/aparte/_next/static/chunks/0xqd-xswc_69t.css","style"]
+:HL["/demos/landing-pages/sites/aparte/_next/static/media/bodoni_moda_latin_standard_italic-s.p.2knu9oo8uyx5c.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/landing-pages/sites/aparte/_next/static/media/bodoni_moda_latin_standard_normal-s.p.0upi7cxdvpner.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/landing-pages/sites/aparte/_next/static/media/hanken_grotesk_latin_wght_italic-s.p.2823enpidxc33.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/landing-pages/sites/aparte/_next/static/media/hanken_grotesk_latin_wght_normal-s.p.3241148m1u9do.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":"courier-agreement","h":96,"c":"$Q3"}]]
+1:[["children",{"s":"(legal)","h":64,"c":"$Q2"}]]
+0:{"b":"Jf-CbmLjX_3u7P8rBAxUa","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

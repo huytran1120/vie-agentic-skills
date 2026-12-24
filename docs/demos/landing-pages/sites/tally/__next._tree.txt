@@ -1,0 +1,5 @@
+:HL["/demos/landing-pages/sites/tally/_next/static/chunks/3myeui83-2qw8.css","style"]
+:HL["/demos/landing-pages/sites/tally/_next/static/media/martian_mono_latin_standard_normal-s.p.0l5dt97quxm6j.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/landing-pages/sites/tally/_next/static/media/schibsted_grotesk_latin_wght_normal-s.p.1n5gamcxs9g-p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"ZHbGqZx1X7VO_A5zFCLmW","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

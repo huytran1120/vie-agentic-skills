@@ -1,0 +1,4 @@
+:HL["/demos/landing-pages/sites/ficelle/_next/static/chunks/032njq4mz69e7.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
+0:{"b":"Otfk7pc4XJn9NFf-3jfg5","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

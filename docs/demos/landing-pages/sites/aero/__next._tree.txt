@@ -1,0 +1,5 @@
+:HL["/demos/landing-pages/sites/aero/_next/static/chunks/1cngo7fvdg-7w.css","style"]
+:HL["/demos/landing-pages/sites/aero/_next/static/media/Manrope-s.p.3rjk17h6oms_8.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
+:HL["/demos/landing-pages/sites/aero/_next/static/media/SpaceGrotesk-s.p.3bk34495xijiu.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"8QnCEAtk5_-aa_DWfIEP4","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

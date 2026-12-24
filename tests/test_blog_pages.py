@@ -373,8 +373,10 @@ class BlogPagesTests(unittest.TestCase):
         links = {a.get("href") for tag, a in article.nodes if tag == "a"}
         for option in options:
             name = option["value"]
-            suffix = "-community" if name in {"lull", "inkling"} else ""
-            self.assertEqual(option["data-live"], f"https://{name}-lndev{suffix}.vercel.app")
+            group = "community" if name in {"lull", "inkling"} else "landing-pages"
+            self.assertEqual(option["data-live"], f"./sites/{name}/")
+            self.assertTrue((DOCS / "demos/landing-pages/sites" / name / "index.html").is_file(), name)
+            self.assertTrue((ROOT / group / name / "package.json").is_file(), f"{group}/{name}")
             for lang in ("vi", "en"):
                 self.assertIn(f"../../demos/landing-pages/?ui={lang}#{name}", links)
 

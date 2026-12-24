@@ -1,0 +1,5 @@
+:HL["/demos/landing-pages/sites/crux/_next/static/chunks/09tipeqpch3mb.css","style"]
+:HL["/demos/landing-pages/sites/crux/_next/static/media/BarlowCondensed_BlackItalic-s.p.0f6alg77yg3um.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
+:HL["/demos/landing-pages/sites/crux/_next/static/media/SpaceGrotesk%5Bwght%5D-s.p.3bk34495xijiu.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"HoTeK2VsQXouNcus3cK4z","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

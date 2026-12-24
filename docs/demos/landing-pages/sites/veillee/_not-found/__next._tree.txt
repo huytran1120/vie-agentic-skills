@@ -1,0 +1,4 @@
+:HL["/demos/landing-pages/sites/veillee/_next/static/chunks/21x4tta646gop.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
+0:{"b":"1U3FSTQPmSRCw-0lDZ9Fh","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

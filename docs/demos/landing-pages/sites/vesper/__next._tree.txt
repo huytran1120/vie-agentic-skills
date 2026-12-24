@@ -1,0 +1,6 @@
+:HL["/demos/landing-pages/sites/vesper/_next/static/chunks/1ucq72u3y5d85.css","style"]
+:HL["/demos/landing-pages/sites/vesper/_next/static/media/albert_sans_latin_wght_normal-s.p.1swkul-pmblcp.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/landing-pages/sites/vesper/_next/static/media/crimson_pro_latin_wght_italic-s.p.2u9jnw1-n_dm2.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/landing-pages/sites/vesper/_next/static/media/crimson_pro_latin_wght_normal-s.p.2_luz0903adma.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"fFn-7NFfecX3s9X3towGm","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

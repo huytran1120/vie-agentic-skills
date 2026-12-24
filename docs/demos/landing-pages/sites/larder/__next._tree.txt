@@ -1,0 +1,5 @@
+:HL["/demos/landing-pages/sites/larder/_next/static/chunks/3yk8mz961w128.css","style"]
+:HL["/demos/landing-pages/sites/larder/_next/static/media/chivo_mono_latin_wght_normal-s.p.3qwacyuwizwsr.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/landing-pages/sites/larder/_next/static/media/rethink_sans_latin_wght_normal-s.p.0w-lscvxn-p_t.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"kXR8NbbTNq_HUpTR9opYp","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

@@ -1,0 +1,25 @@
+1:"$Sreact.fragment"
+2:"/demos/landing-pages/sites/tally/_next/static/chunks/1ua2kfq9s-me6.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+8:"/demos/landing-pages/sites/tally/_next/static/chunks/3cdw_etl-x60s.js"
+9:I[78730,["$2","$8"],"default"]
+a:I[97367,["$2"],"OutletBoundary"]
+b:"$Sreact.suspense"
+e:"ViewportBoundary"
+f:I[97367,["$2"],"$e"]
+10:"MetadataBoundary"
+11:I[97367,["$2"],"$10"]
+12:I[27201,["$2"],"IconMark"]
+:HL["/demos/landing-pages/sites/tally/_next/static/chunks/3myeui83-2qw8.css","style"]
+6:X
+7:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$L9",null,{}],[["$","script","script-0",{"src":"/demos/landing-pages/sites/tally/_next/static/chunks/3cdw_etl-x60s.js","async":true}]],["$","$La",null,{"children":["$","$b",null,{"name":"Next.MetadataOutlet","children":"$@c"}]}]]}],"p":"$@d","v":null,"s":"$6"}}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/demos/landing-pages/sites/tally/_next/static/chunks/3myeui83-2qw8.css","precedence":"next"}],["$","script","script-0",{"src":"/demos/landing-pages/sites/tally/_next/static/chunks/1ua2kfq9s-me6.js","async":true}]],["$","html",null,{"lang":"en","className":"fpRO4a_variable ELHq3q_variable","children":["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[["$","main",null,{"className":"lost shell","children":[["$","p",null,{"className":"mono","children":"Error 404"}],["$","h1",null,{"children":["This page ",["$","em",null,{"children":"doesn’t add up."}]]}],["$","a",null,{"className":"button","href":"/","children":"Back to Tally"}]]}],[]]}]}]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$Lf",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffffff"}]]}],["$","$L11",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Tally — Receipts in. Taxes sorted."}],["$","meta","1",{"name":"description","content":"An imagined AI bookkeeper for freelancers. Tally reads every receipt, matches it to your bank, books it and tells you what to set aside for tax."}],["$","link","2",{"rel":"author","href":"https://github.com/huytran1120"}],["$","meta","3",{"name":"author","content":"Huy Tran"}],["$","meta","4",{"name":"keywords","content":"vie agentic skill,shadcn templates,shadcn/ui landing page,Next.js landing page template,Tailwind CSS landing page,free landing page template,open source"}],["$","meta","5",{"name":"creator","content":"Huy Tran"}],["$","meta","6",{"name":"publisher","content":"VAS · Huy Tran"}],["$","link","7",{"rel":"icon","href":"/demos/landing-pages/sites/tally/icon.svg?icon.0o-ypof72iy1r.svg","sizes":"any","type":"image/svg+xml"}],["$","$L12","8",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@13","v":null,"s":"$6"}},"a":"$@14","u":"$@15","b":"ZHbGqZx1X7VO_A5zFCLmW"}
+c:null
+6:300
+15:true
+6:C
+14:0
+5:"$undefined"
+13:"$undefined"
+d:"$undefined"

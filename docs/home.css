@@ -179,3 +179,98 @@
   .step-picker { grid-column: 1 / -1; }
   #step-search { font-size: 16px; }
 }
+
+/* Suggested landing page templates inside workflow result */
+.tpl-suggest {
+  margin-block: 14px 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+}
+.tpl-suggest-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  color: var(--ink);
+  font-size: 14px;
+}
+.tpl-suggest-hint {
+  margin: 6px 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.tpl-suggest-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.tpl-suggest-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+  transition: border-color .16s var(--ease), background-color .16s var(--ease);
+}
+.tpl-suggest-card:has([aria-pressed="true"]) {
+  border-color: var(--ring);
+  background: var(--selected);
+}
+.tpl-suggest-pick {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 12px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.tpl-suggest-pick:hover { background: var(--soft); }
+.tpl-suggest-pick:focus-visible,
+.tpl-suggest-link:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+.tpl-suggest-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.tpl-suggest-style {
+  font: 500 11px/1.2 var(--mono);
+  color: var(--muted);
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  text-transform: capitalize;
+}
+.tpl-suggest-pick small {
+  font: 400 12.5px/1.45 var(--font);
+  color: var(--muted);
+}
+.tpl-suggest-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+.tpl-suggest-link:hover { background: var(--soft); text-decoration: underline; }
+@media (max-width: 660px) {
+  .tpl-suggest-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.tpl-suggest-preview { width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 6px; }

@@ -1,0 +1,25 @@
+1:"$Sreact.fragment"
+2:"/demos/landing-pages/sites/lull/_next/static/chunks/1ua2kfq9s-me6.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+8:"/demos/landing-pages/sites/lull/_next/static/chunks/3lc5kvpnajyvr.js"
+9:I[15605,["$8"],"default"]
+a:I[97367,["$2"],"OutletBoundary"]
+b:"$Sreact.suspense"
+e:"ViewportBoundary"
+f:I[97367,["$2"],"$e"]
+10:"MetadataBoundary"
+11:I[97367,["$2"],"$10"]
+12:I[27201,["$2"],"IconMark"]
+:HL["/demos/landing-pages/sites/lull/_next/static/chunks/295-97gsa2-hf.css","style"]
+6:X
+7:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$L9",null,{}],[["$","script","script-0",{"src":"/demos/landing-pages/sites/lull/_next/static/chunks/3lc5kvpnajyvr.js","async":true}]],["$","$La",null,{"children":["$","$b",null,{"name":"Next.MetadataOutlet","children":"$@c"}]}]]}],"p":"$@d","v":null,"s":"$6"}}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/demos/landing-pages/sites/lull/_next/static/chunks/295-97gsa2-hf.css","precedence":"next"}]],["$","html",null,{"lang":"en","className":"kcqr9W_variable oHfbJW_variable j3LwFG_variable","children":["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[["$","main",null,{"className":"lost","children":[["$","p",null,{"className":"mono","children":"404 · still dark out"}],["$","h1",null,{"children":"This page is asleep."}],["$","a",null,{"className":"ui-button button","href":"/","children":"Back to Lull"}]]}],[]]}]}]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$Lf",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffebd4"}]]}],["$","$L11",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Lull — Fall asleep on purpose."}],["$","meta","1",{"name":"description","content":"An imagined bedtime app: pick when you want to be asleep and Lull lays out the half hour before it, lights down, phone away, four minutes of slow breathing."}],["$","link","2",{"rel":"author","href":"https://github.com/huytran1120"}],["$","meta","3",{"name":"author","content":"Huy Tran"}],["$","meta","4",{"name":"keywords","content":"vie agentic skill,shadcn templates,shadcn/ui landing page,Next.js landing page template,Tailwind CSS landing page,free landing page template,open source"}],["$","meta","5",{"name":"creator","content":"Huy Tran"}],["$","meta","6",{"name":"publisher","content":"VAS · Huy Tran"}],["$","meta","7",{"property":"og:title","content":"Lull — Fall asleep on purpose."}],["$","meta","8",{"property":"og:description","content":"An imagined bedtime app: pick when you want to be asleep and Lull lays out the half hour before it, lights down, phone away, four minutes of slow breathing."}],["$","meta","9",{"property":"og:image","content":"https://lull-lndev-community.vercel.app/demos/landing-pages/sites/lull/opengraph-image.jpg?opengraph-image.0zjmw1gzqkv0n.jpg"}],["$","meta","10",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","11",{"property":"og:image:width","content":"1200"}],["$","meta","12",{"property":"og:image:height","content":"630"}],["$","meta","13",{"property":"og:image:alt","content":"Lull, a bedtime app: the headline Fall asleep on purpose with dozing letters and a moon for a period, on a peach evening sky"}],["$","meta","14",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","15",{"name":"twitter:title","content":"Lull — Fall asleep on purpose."}],["$","meta","16",{"name":"twitter:description","content":"An imagined bedtime app: pick when you want to be asleep and Lull lays out the half hour before it, lights down, phone away, four minutes of slow breathing."}],["$","meta","17",{"name":"twitter:image","content":"https://lull-lndev-community.vercel.app/demos/landing-pages/sites/lull/opengraph-image.jpg?opengraph-image.0zjmw1gzqkv0n.jpg"}],["$","meta","18",{"name":"twitter:image:alt","content":"Lull, a bedtime app: the headline Fall asleep on purpose with dozing letters and a moon for a period, on a peach evening sky"}],["$","meta","19",{"name":"twitter:image:type","content":"image/jpeg"}],["$","meta","20",{"name":"twitter:image:width","content":"1200"}],["$","meta","21",{"name":"twitter:image:height","content":"630"}],["$","link","22",{"rel":"icon","href":"/demos/landing-pages/sites/lull/icon.svg?icon.07_gzqzhj6oqi.svg","sizes":"any","type":"image/svg+xml"}],["$","$L12","23",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@13","v":null,"s":"$6"}},"a":"$@14","u":"$@15","b":"twi5ho1LnWmc0TJjv80aO"}
+c:null
+6:300
+15:true
+6:C
+14:0
+5:"$undefined"
+13:"$undefined"
+d:"$undefined"

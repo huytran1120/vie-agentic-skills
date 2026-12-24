@@ -1,0 +1,7 @@
+:HL["/demos/landing-pages/sites/ecrin/_next/static/chunks/3kukb38ljvtiy.css","style"]
+:HL["/demos/landing-pages/sites/ecrin/_next/static/media/Geist_Variable-s.p.0mrjj4bg00-he.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/landing-pages/sites/ecrin/_next/static/media/unbounded_latin_wght_normal-s.p.1tz5lbfnvawi1.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":"legal","h":64,"c":"$Q3"}]]
+1:[["children",{"s":"(legal)","c":"$Q2"}]]
+0:{"b":"lI1WS9K_GFL94RGCxSi5v","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

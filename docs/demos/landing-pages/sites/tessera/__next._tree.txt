@@ -1,0 +1,5 @@
+:HL["/demos/landing-pages/sites/tessera/_next/static/chunks/0hhky5yp1uoro.css","style"]
+:HL["/demos/landing-pages/sites/tessera/_next/static/media/Manrope-s.p.3rjk17h6oms_8.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
+:HL["/demos/landing-pages/sites/tessera/_next/static/media/Syne-s.p.2e-t4p6ws0hhz.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"75VqjnmF4uHuLNJIDZwXd","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

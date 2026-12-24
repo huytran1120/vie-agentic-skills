@@ -81,7 +81,8 @@
     storage.setItem(activeKey,next.id);
     expected = saved;
     project = next;
-    if (params.has('remix') || params.has('handoff')) {
+    if (params.has('remix') || params.has('template') || params.has('handoff')) {
+      params.delete('template');
       params.delete('handoff');
       params.delete('remix');
       params.delete('agent');
@@ -414,6 +415,18 @@
       sessionStorage.removeItem('vas-studio-handoff-v1');
       report(t('Quy trình đã được chuyển vào Studio. Chọn Lưu dự án để lưu trên máy.',
         'Workflow loaded in Studio. Select Save project to keep it locally.'));
+    } else if (params.has('template')) {
+      const response = await fetch('./template-workflows.json');
+      if (!response.ok) throw Error('Template workflows unavailable');
+      const templates = await response.json();
+      const slug = params.get('template');
+      if (!Object.hasOwn(templates,slug)) throw Error('Unknown template');
+      const entry = templates[slug][en?'en':'vi'];
+      const target = params.get('agent');
+      const flow = {...entry.flow,target:studio.targets.includes(target)?target:entry.flow.target};
+      project = studio.create(flow,crypto.randomUUID(),catalog);
+      project.goal = entry.goal;
+      report(t('Mẫu giao diện đã sẵn sàng trong Studio.', 'Template ready in Studio.'));
     } else if (remix !== null) {
       const data = await fetch('./remix-workflows.json');
       if (!data.ok) throw Error('Remix templates unavailable');

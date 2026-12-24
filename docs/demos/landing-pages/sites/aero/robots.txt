@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://vie-agentic-skills.vercel.app/demos/landing-pages/sites/aero/sitemap.xml

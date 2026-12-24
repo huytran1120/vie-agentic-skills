@@ -1,0 +1,6 @@
+:HL["/demos/landing-pages/sites/kudo/_next/static/chunks/2erouvme-d7ea.css","style"]
+:HL["/demos/landing-pages/sites/kudo/_next/static/media/geist_mono_latin_400_normal-s.p.1pils9mz99gi8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/landing-pages/sites/kudo/_next/static/media/geist_mono_latin_500_normal-s.p.07nc5rf20ybdn.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/landing-pages/sites/kudo/_next/static/media/inter_tight_latin_wght_normal-s.p.1_fsb17gxmapx.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"DoV-frfW6xxiRa5NRSgfM","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

@@ -1,0 +1,32 @@
+1:"$Sreact.fragment"
+3:"/demos/landing-pages/sites/aero/_next/static/chunks/3qfy96eoyh-ek.js"
+4:I[39756,["$3"],"default"]
+5:I[37457,["$3"],"default"]
+6:"/demos/landing-pages/sites/aero/_next/static/chunks/2-et09uf6xrx3.js"
+7:"/demos/landing-pages/sites/aero/_next/static/chunks/3obnjk5xtmr-i.js"
+8:I[27930,["$6","$7"],"Button"]
+9:I[22016,["$6","$7"],""]
+a:I[3484,["$6"],"Toaster"]
+e:"/demos/landing-pages/sites/aero/_next/static/chunks/2klu8cy1m1_16.js"
+f:"/demos/landing-pages/sites/aero/_next/static/chunks/0sf76jk1hjko_.js"
+10:I[73215,["$6","$e","$f"],"Aero"]
+11:I[97367,["$3"],"OutletBoundary"]
+12:"$Sreact.suspense"
+15:"ViewportBoundary"
+16:I[97367,["$3"],"$15"]
+17:"MetadataBoundary"
+18:I[97367,["$3"],"$17"]
+19:I[27201,["$3"],"IconMark"]
+:HL["/demos/landing-pages/sites/aero/_next/static/chunks/1cngo7fvdg-7w.css","style"]
+2:["$","style",null,{"children":".preflight{display:none!important}.aero-content{visibility:visible!important}html:has(.preflight),body:has(.preflight){overflow:auto!important}.skip{visibility:visible!important}.folding{background:#2046ed!important}.aero-content button,.pilot-card,.flight-nav{display:none!important}.cockpit{min-height:850px!important}.cockpit .chapter-inner{min-height:750px!important}"}]
+c:X
+d:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$L10",null,{}],[["$","script","script-0",{"src":"/demos/landing-pages/sites/aero/_next/static/chunks/2klu8cy1m1_16.js","async":true}],["$","script","script-1",{"src":"/demos/landing-pages/sites/aero/_next/static/chunks/0sf76jk1hjko_.js","async":true}]],["$","$L11",null,{"children":["$","$12",null,{"name":"Next.MetadataOutlet","children":"$@13"}]}]]}],"p":"$@14","v":null,"s":"$c"}}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/demos/landing-pages/sites/aero/_next/static/chunks/1cngo7fvdg-7w.css","precedence":"next"}],["$","script","script-0",{"src":"/demos/landing-pages/sites/aero/_next/static/chunks/2-et09uf6xrx3.js","async":true}]],["$","html",null,{"lang":"en","className":"VQjeXW_variable ZJQXMq_variable","children":["$","body",null,{"children":[["$","noscript",null,{"children":"$2"}],["$","a",null,{"className":"skip","href":"#journey","children":"Skip to the journey"}],["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[["$","main",null,{"className":"lost","children":[["$","span",null,{"className":"brand","children":["AÉRO",["$","span",null,{"children":"®︎"}]]}],["$","p",null,{"className":"micro","children":"FLIGHT 404 / UNCHARTED AIRSPACE"}],["$","h1",null,{"children":["A little",["$","br",null,{}],"off course."]}],["$","p",null,{"children":"Even the best paper planes take the scenic route."}],["$","$L8",null,{"data-slot":"button","nativeButton":false,"role":"link","className":"ui-button button","render":["$","$L9",null,{"href":"/"}],"children":"Back to the departure gate ↗︎"}]]}],[]]}],["$","$La",null,{"theme":"light"}]]}]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$12",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"AÉRO — A little paper. A lot of elsewhere."}],["$","meta","1",{"name":"description","content":"A playful paper-flight bureau. Fold an idea, follow the currents and launch your own little elsewhere. An interactive 3D VAS demo adapted by Huy Tran (MIT)."}],["$","link","2",{"rel":"author","href":"https://github.com/huytran1120"}],["$","meta","3",{"name":"author","content":"Huy Tran"}],["$","meta","4",{"name":"keywords","content":"vie agentic skill,shadcn templates,shadcn/ui landing page,Next.js landing page template,Tailwind CSS landing page,free landing page template,open source"}],["$","meta","5",{"name":"creator","content":"Huy Tran"}],["$","meta","6",{"name":"publisher","content":"VAS · Huy Tran"}],["$","meta","7",{"name":"robots","content":"noindex, follow"}],["$","link","8",{"rel":"canonical","href":"https://vie-agentic-skills.vercel.app/demos/landing-pages/sites/aero/"}],["$","meta","9",{"property":"og:title","content":"AÉRO — A little paper. A lot of elsewhere."}],["$","meta","10",{"property":"og:description","content":"An imaginary flight bureau for real daydreamers."}],["$","meta","11",{"property":"og:url","content":"https://vie-agentic-skills.vercel.app/demos/landing-pages/sites/aero/"}],["$","meta","12",{"property":"og:site_name","content":"AÉRO"}],["$","meta","13",{"property":"og:image","content":"https://vie-agentic-skills.vercel.app/demos/landing-pages/sites/aero/opengraph-image?2cb41ba0ccd7cdc1"}],["$","meta","14",{"property":"og:image:type","content":"image/png"}],["$","meta","15",{"property":"og:image:width","content":"1200"}],["$","meta","16",{"property":"og:image:height","content":"630"}],["$","meta","17",{"property":"og:image:alt","content":"AÉRO — A little paper. A lot of elsewhere."}],["$","meta","18",{"property":"og:type","content":"website"}],["$","meta","19",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","20",{"name":"twitter:title","content":"AÉRO — A little paper. A lot of elsewhere."}],["$","meta","21",{"name":"twitter:description","content":"An imaginary flight bureau for real daydreamers."}],["$","meta","22",{"name":"twitter:image","content":"https://vie-agentic-skills.vercel.app/demos/landing-pages/sites/aero/opengraph-image?2cb41ba0ccd7cdc1"}],["$","meta","23",{"name":"twitter:image:alt","content":"AÉRO — A little paper. A lot of elsewhere."}],["$","meta","24",{"name":"twitter:image:type","content":"image/png"}],["$","meta","25",{"name":"twitter:image:width","content":"1200"}],["$","meta","26",{"name":"twitter:image:height","content":"630"}],["$","link","27",{"rel":"icon","href":"/demos/landing-pages/sites/aero/icon.svg?icon.0ly0ggxmhnovp.svg","sizes":"any","type":"image/svg+xml"}],["$","$L19","28",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1a","v":null,"s":"$c"}},"a":"$@1b","u":"$@1c","b":"8QnCEAtk5_-aa_DWfIEP4"}
+13:null
+c:300
+1c:true
+c:C
+1b:0
+b:"$undefined"
+1a:"$undefined"
+14:"$undefined"

@@ -1,0 +1,10 @@
+:HL["/demos/landing-pages/sites/ficelle/_next/static/chunks/032njq4mz69e7.css","style"]
+:HL["/demos/landing-pages/sites/ficelle/_next/static/media/archivo_latin_standard_italic-s.p.0l7x9kb-bit-i.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/landing-pages/sites/ficelle/_next/static/media/archivo_latin_standard_normal-s.p.1h4hl0m83hjjz.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/landing-pages/sites/ficelle/_next/static/media/ibm_plex_mono_latin_400_normal-s.p.3xdfs0-p_zi4c.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/landing-pages/sites/ficelle/_next/static/media/ibm_plex_mono_latin_500_normal-s.p.11q3guvgd1r20.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/landing-pages/sites/ficelle/_next/static/media/ibm_plex_mono_latin_600_normal-s.p.30e0eqd5fxn92.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":"merchant-agreement","h":64,"c":"$Q3"}]]
+1:[["children",{"s":"(legal)","c":"$Q2"}]]
+0:{"b":"Otfk7pc4XJn9NFf-3jfg5","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

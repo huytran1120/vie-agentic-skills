@@ -1,0 +1,5 @@
+:HL["/demos/landing-pages/sites/umbra/_next/static/chunks/39t1qfm2h3car.css","style"]
+:HL["/demos/landing-pages/sites/umbra/_next/static/media/GeistMono_Variable-s.p.3ms9vq719j3f8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/landing-pages/sites/umbra/_next/static/media/SpaceGrotesk_Variable-s.p.3bk34495xijiu.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"MUMt4bBAchCmN5iRS3FeP","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

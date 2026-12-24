@@ -1,0 +1,6 @@
+:HL["/demos/landing-pages/sites/veillee/_next/static/chunks/21x4tta646gop.css","style"]
+:HL["/demos/landing-pages/sites/veillee/_next/static/media/Manrope-s.p.3rjk17h6oms_8.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
+:HL["/demos/landing-pages/sites/veillee/_next/static/media/bodoni_moda_latin_standard_italic-s.p.2knu9oo8uyx5c.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/landing-pages/sites/veillee/_next/static/media/bodoni_moda_latin_standard_normal-s.p.0upi7cxdvpner.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"1U3FSTQPmSRCw-0lDZ9Fh","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

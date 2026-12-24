@@ -1,0 +1,24 @@
+1:"$Sreact.fragment"
+2:"/demos/landing-pages/sites/wren/_next/static/chunks/1ua2kfq9s-me6.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+6:"/demos/landing-pages/sites/wren/_next/static/chunks/32qmxbs0km_p1.js"
+7:I[54117,["$2","$6"],"default"]
+8:I[97367,["$2"],"OutletBoundary"]
+9:"$Sreact.suspense"
+b:"ViewportBoundary"
+c:I[97367,["$2"],"$b"]
+e:"MetadataBoundary"
+f:I[97367,["$2"],"$e"]
+11:I[68027,["$2"],"default",1]
+:HL["/demos/landing-pages/sites/wren/_next/static/chunks/2eome3h5yry3w.css","style"]
+:HL["/demos/landing-pages/sites/wren/_next/static/media/instrument_sans_latin_wght_normal-s.p.3h2wr6o8p949u.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/landing-pages/sites/wren/_next/static/media/red_hat_mono_latin_wght_normal-s.p.2h9e0x53v7hsg.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/landing-pages/sites/wren/_next/static/media/source_serif_4_latin_opsz_italic-s.p.357upjflixf5q.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/landing-pages/sites/wren/_next/static/media/source_serif_4_latin_opsz_normal-s.p.34w3mzf0pwje2.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+5:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$L7",null,{}],[["$","script","script-0",{"src":"/demos/landing-pages/sites/wren/_next/static/chunks/32qmxbs0km_p1.js","async":true,"nonce":"$undefined"}]],["$","$L8",null,{"children":["$","$9",null,{"name":"Next.MetadataOutlet","children":"$@a"}]}]]}],"p":false,"v":null}}]]
+0:{"P":null,"c":["",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/demos/landing-pages/sites/wren/_next/static/chunks/2eome3h5yry3w.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/demos/landing-pages/sites/wren/_next/static/chunks/1ua2kfq9s-me6.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"VTF94a_variable doA2ya_variable T-pDaa_variable","children":["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","main",null,{"className":"lost","children":[["$","p",null,{"className":"mono","children":"404 · NOTHING TO THINK ABOUT HERE"}],["$","h1",null,{"children":["This page ",["$","em",null,{"children":"doesn’t exist."}]]}],["$","a",null,{"className":"button","href":"/","children":"Back to Wren"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}],"p":false,"v":null},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$Lc",null,{"children":"$Ld"}],["$","$Lf",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$9",null,{"name":"Next.Metadata","children":"$L10"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$11",[["$","link","0",{"rel":"stylesheet","href":"/demos/landing-pages/sites/wren/_next/static/chunks/2eome3h5yry3w.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"UwnMVXfdNl548G9Rv_1iO"}
+d:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f3f4f1"}]]
+12:I[27201,["$2"],"IconMark"]
+a:null
+10:[["$","title","0",{"children":"Wren — A thinking partner for real work."}],["$","meta","1",{"name":"description","content":"An imagined AI assistant that reads what you share, asks before it assumes and writes alongside you."}],["$","link","2",{"rel":"author","href":"https://github.com/huytran1120"}],["$","meta","3",{"name":"author","content":"Huy Tran"}],["$","meta","4",{"name":"keywords","content":"vie agentic skill,shadcn templates,shadcn/ui landing page,Next.js landing page template,Tailwind CSS landing page,free landing page template,open source"}],["$","meta","5",{"name":"creator","content":"Huy Tran"}],["$","meta","6",{"name":"publisher","content":"VAS · Huy Tran"}],["$","link","7",{"rel":"icon","href":"/demos/landing-pages/sites/wren/icon.svg?icon.1jn36pwf0i_m7.svg","sizes":"any","type":"image/svg+xml"}],["$","$L12","8",{}]]
