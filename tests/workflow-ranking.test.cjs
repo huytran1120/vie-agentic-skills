@@ -49,3 +49,17 @@ test('partial and long briefs are marked for review rather than silently truncat
   assert.ok(engine.suggest('website, '.repeat(18)).unresolved);
   assert.deepEqual(ids('docker-expert và code-review'),['docker-expert','code-review']);
 });
+
+test('product briefs compose domain tasks in Vietnamese and English', () => {
+  for (const row of require('./fixtures/product-briefs.json')) {
+    for (const brief of [row.vi, row.en]) {
+      const plan = engine.suggest(brief);
+      assert.deepEqual(plan.steps.map(step => step.id), row.skills, brief);
+      assert.equal(plan.unresolved, false, brief);
+    }
+  }
+  assert.ok(!ids('Tạo bảng tính quản lý thu chi trên Excel').includes('frontend-design'));
+  assert.ok(!ids('Tạo ứng dụng quản lý thu chi, không cần xuất Excel').includes('xlsx'));
+  assert.ok(!ids('Dựng video quán cà phê').includes('html-wireframe'));
+  assert.ok(ids('Build a coffee shop website with Stripe').includes('stripe-integration'));
+});

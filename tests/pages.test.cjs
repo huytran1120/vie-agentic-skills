@@ -495,7 +495,7 @@ test('copying an installation prompt uses the selected agent and reuses a valida
   window.navigator = { clipboard: { writeText: async text => { copied = text; } } };
   const runtime = browserRuntime(async url => {
     if (url === './skills.min.json') return { ok: true, json: async () => skills };
-    assert.equal(url, '../_site/install-manifests/code-review.json');
+    assert.equal(url, 'https://vie-agentic-skills.vercel.app/install-manifests/code-review.json');
     requests++;
     return { ok: true, json: async () => manifestFixture(skill) };
   }, window);
@@ -798,7 +798,7 @@ test('TypeSafe invalid snapshots never copy and clipboard rejection provides the
     let available = false;
     const runtime = browserRuntime(async url => {
       if (url === './skills.min.json') return { ok: true, json: async () => skills };
-      assert.equal(url, '../_site/install-manifests/typesafe-ai.json');
+      assert.equal(url, 'https://vie-agentic-skills.vercel.app/install-manifests/typesafe-ai.json');
       return { ok: true, json: async () => ({ ...manifestFixture(skill), available }) };
     }, window);
     await new Promise(setImmediate);
@@ -871,7 +871,7 @@ test('Android snapshots must be available before copying and clipboard failure r
     let available = false;
     const runtime = browserRuntime(async url => {
       if (url === './skills.min.json') return { ok: true, json: async () => skills };
-      assert.equal(url, '../_site/install-manifests/play-policy-insights.json');
+      assert.equal(url, 'https://vie-agentic-skills.vercel.app/install-manifests/play-policy-insights.json');
       return { ok: true, json: async () => ({ ...manifestFixture(skill), available }) };
     }, window);
     await new Promise(setImmediate);
@@ -937,7 +937,7 @@ test('GameDev refuses unpublished manifests and recovers from clipboard errors i
     let available = false;
     const runtime = browserRuntime(async url => {
       if (url === './skills.min.json') return { ok: true, json: async () => skills };
-      assert.equal(url, '../_site/install-manifests/router.json');
+      assert.equal(url, 'https://vie-agentic-skills.vercel.app/install-manifests/router.json');
       return { ok: true, json: async () => ({ ...manifestFixture(skill), available }) };
     }, window);
     await new Promise(setImmediate);
@@ -2088,4 +2088,12 @@ test('motion graphics and Blender 5.x batch retains exact source filtering, lice
     assert.ok(html.includes(`data-source-count="${item.source}">${item.count}<`));
     assert.ok(html.includes(`id="${item.source}-collection"`));
   }
+});
+
+test('public copy validates the manifest URL included in the prompt', () => {
+  const skill = {id:'frontend-design'};
+  for (const hostname of ['vie-agentic-skills.vercel.app','vas-brown-eight.vercel.app']) {
+    assert.equal(catalog.manifestFetchUrl(skill,'.',{hostname}), catalog.installManifestUrl(skill));
+  }
+  assert.equal(catalog.manifestFetchUrl(skill,'../_site',{hostname:'127.0.0.1'}),'../_site/install-manifests/frontend-design.json');
 });

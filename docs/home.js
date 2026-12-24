@@ -220,6 +220,17 @@
         demo.href = path('remix/' + template + '/');
         actions.append(demo);
       }
+      const openStudio = element('a','text-link',locale() ? 'Open in Studio →' : 'Mở trong Studio →');
+      openStudio.href = studioPath() + '&handoff=1';
+      openStudio.addEventListener('click', event => {
+        try {
+          sessionStorage.setItem('vas-studio-handoff-v1', JSON.stringify({flow:spec, goal:brief.value}));
+        } catch {
+          event.preventDefault();
+          heading.textContent = locale() ? 'Enable session storage to open this workflow in Studio.' : 'Bật lưu trữ phiên để mở quy trình này trong Studio.';
+        }
+      });
+      actions.append(openStudio);
       const note = element('p','',failed ? label('blocked') : label('prompt',{count:selected.length}));
       if (failed) {
         note.setAttribute('role','alert');
@@ -241,7 +252,7 @@
         body.append(choices);
       }
       const spec = { schema:'vas-workflow',version:1,title:heading.textContent,language:state.language,target:state.target,
-        steps:steps.map(s=>({skill:s.id, task:s.task || task(s.id,s.origin)})) };
+        steps:steps.map(s=>({skill:s.id, task:s.task || s.instructions?.[locale()] || task(s.id,s.origin)})) };
       if (steps.length && editor.value.unresolved) body.append(element('p','',label('partial')));
       if (steps.length) {
         const list = element('ol','step-list');

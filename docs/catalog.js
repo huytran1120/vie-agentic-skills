@@ -120,6 +120,10 @@
     }
     return `${base}/install-manifests/${encodePath(skill.id)}.json`;
   }
+  function manifestFetchUrl(skill, localBase, location) {
+    const local = !location?.hostname || ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+    return installManifestUrl(skill, local ? localBase : publishedSite);
+  }
   function agentInstallPrompt(skill, target, language = 'vi') {
     if (!agents.some(agent => agent[0] === target)) throw new Error(i18n.translate('install.invalidAgent', language));
     const leaf = skillUrl(skill).split('/').slice(-2, -1)[0];
@@ -275,7 +279,7 @@
     return 'https://vie-agentic-skills.vercel.app/' + (location.search || '') + (location.hash || '');
   }
 
-  const api = { normalize, vietnameseTasks, matchesGroup, filterSkills, installCommand, installationPlan, skillUrl, sourceUrl, groups, agents, targetFolders, globalFolders, readCatalogState, catalogParams, matchesSource, renderMarkdown, agentInstallPrompt, installManifestUrl, validateInstallManifest, primaryWebsiteUrl };
+  const api = { normalize, vietnameseTasks, matchesGroup, filterSkills, installCommand, installationPlan, skillUrl, sourceUrl, groups, agents, targetFolders, globalFolders, readCatalogState, catalogParams, matchesSource, renderMarkdown, agentInstallPrompt, installManifestUrl, manifestFetchUrl, validateInstallManifest, primaryWebsiteUrl };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (typeof document === 'undefined') return;
   if (document.querySelector('#remix-studio[data-remix]')) {
@@ -334,7 +338,7 @@
     if (!manifestCache.has(skill.id)) {
       const base = skillBase === '..' ? '../_site' : '.';
       manifestCache.set(skill.id, (async () => {
-        const response = await fetch(installManifestUrl(skill, base));
+        const response = await fetch(manifestFetchUrl(skill, base, window.location));
         if (!response.ok) throw new Error(`Installation manifest: HTTP ${response.status}`);
         return validateInstallManifest(await response.json(), skill);
       })());

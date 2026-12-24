@@ -60,7 +60,7 @@
       for (const link of doc.querySelectorAll('[data-home-path], .plan-actions a, #workflow-body li a')) {
         const url = new URL(link.href);
         check(url.searchParams.get('lang') === language && url.searchParams.get('agent') === 'codex', link.href);
-        if (!url.searchParams.has('skill')) check(url.pathname.includes('/en/') === (language === 'en'), link.href);
+        if (!url.searchParams.has('skill') && !url.pathname.includes('/studio/')) check(url.pathname.includes('/en/') === (language === 'en'), link.href);
       }
       const cli = await copy('.plan-command button');
       check(cli === './vas install manim-composer manimce-best-practices manim --target codex --mode link', 'CLI copy');
@@ -95,7 +95,7 @@
     find('#hero-explore').click();
     const order = () => [...doc.querySelectorAll('#workflow-body ol a')].map(link => link.textContent);
     check(order().includes('stripe-integration') && order().includes('seo') &&
-      !find('.plan-actions a'), 'Compose multiple intents without claiming a demo');
+      !find('.plan-actions a[href*="/remix/"]') && !find('.plan-actions a[href*="remix="]'), 'Compose multiple intents without claiming a demo');
     const initial = order();
     find('[data-edit="down"]').click();
     check(order()[0] === initial[1] && doc.activeElement.dataset.edit === 'down','Move step and keep keyboard focus');
@@ -140,9 +140,9 @@
     change(brief, 'Dựng video du lịch', 'input');
     find('#hero-explore').click();
     const firstTask = find('.step-main > p').textContent;
-    check(find('.plan-actions a'), 'Original demo');
+    check(find('.plan-actions a[href*="/remix/"]'), 'Original demo');
     find('[data-edit="down"]').click();
-    check(!find('.plan-actions a') && doc.querySelectorAll('.step-main > p')[1].textContent === firstTask,
+    check(!find('.plan-actions a[href*="/remix/"]') && !find('.plan-actions a[href*="remix="]') && doc.querySelectorAll('.step-main > p')[1].textContent === firstTask,
       'Edited plans retain task descriptions but detach the original demo');
     let release;
     const pending = new Promise(resolve => { release = resolve; });

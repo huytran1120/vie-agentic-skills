@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "",
-  "buildCommand": "node --test tests/pages.test.cjs tests/ui-contract.test.cjs tests/analytics.test.cjs tests/arena.test.cjs tests/workflows.test.cjs && python3 scripts/build_pages.py",
+  "buildCommand": "node --test tests/pages.test.cjs tests/ui-contract.test.cjs tests/analytics.test.cjs tests/arena.test.cjs tests/workflows.test.cjs && python3 scripts/build_pages.py && node scripts/verify_install_downloads.cjs --production-build",
   "outputDirectory": "_site",
   "routes": [
     {

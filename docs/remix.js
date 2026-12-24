@@ -114,7 +114,7 @@
   }
   async function installation(target) {
     const parts = await Promise.all(skills.map(async skill => {
-      const response = await fetch(api.installManifestUrl(skill, studio.dataset.root.slice(0, -1)));
+      const response = await fetch(api.manifestFetchUrl(skill, studio.dataset.root.slice(0, -1), window.location));
       if (!response.ok) throw new Error('Manifest HTTP ' + response.status);
       api.validateInstallManifest(await response.json(), skill);
       return api.agentInstallPrompt(skill, target, lang);

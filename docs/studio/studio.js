@@ -81,7 +81,8 @@
     storage.setItem(activeKey,next.id);
     expected = saved;
     project = next;
-    if (params.has('remix')) {
+    if (params.has('remix') || params.has('handoff')) {
+      params.delete('handoff');
       params.delete('remix');
       params.delete('agent');
       history.replaceState(null,'',location.pathname+'?'+params.toString());
@@ -404,7 +405,16 @@
       if (checks.ok) rubrics = await checks.json();
     } catch { /* Older builds can still open existing projects. */ }
     const remix = params.get('remix');
-    if (remix !== null) {
+    if (params.get('handoff') === '1') {
+      const raw = sessionStorage.getItem('vas-studio-handoff-v1');
+      if (!raw) throw Error('Workflow transfer unavailable');
+      const {flow,goal} = JSON.parse(raw);
+      project = studio.create(flow,crypto.randomUUID(),catalog);
+      project.goal = typeof goal === 'string' ? goal.slice(0,4000) : '';
+      sessionStorage.removeItem('vas-studio-handoff-v1');
+      report(t('Quy trình đã được chuyển vào Studio. Chọn Lưu dự án để lưu trên máy.',
+        'Workflow loaded in Studio. Select Save project to keep it locally.'));
+    } else if (remix !== null) {
       const data = await fetch('./remix-workflows.json');
       if (!data.ok) throw Error('Remix templates unavailable');
       const templates = await data.json();

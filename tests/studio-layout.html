@@ -32,6 +32,37 @@
     input.dispatchEvent(new (win().Event)('change',{bubbles:true}));
   };
   try {
+    const cases = await fetch('fixtures/product-briefs.json').then(response => response.json());
+    for (const scenario of cases) {
+      for (const [languageIndex, language] of ['vi','en'].entries()) {
+        const brief = scenario[language];
+        await load('?lang='+language+'&agent=codex');
+        const field = find('#workflow-brief');
+        field.value = brief;
+        field.dispatchEvent(new (win().Event)('input',{bubbles:true}));
+        find('#hero-explore').click();
+        await wait(()=>find('.plan-actions .primary'));
+        const rows = frame.contentDocument.querySelectorAll('#workflow-body .step-main > a');
+        check([...rows].map(link=>link.textContent).join() === scenario.skills.join(), 'Planner skills: '+brief);
+        Object.defineProperty(win().navigator,'clipboard',{value:undefined});
+        find('.plan-actions .primary').click();
+        await wait(()=>!find('#manual-copy').hidden);
+        const copied = find('#manual-copy-text').value;
+        for (const id of scenario.skills) {
+          check(copied.includes('https://vie-agentic-skills.vercel.app/install-manifests/'+id+'.json'), 'Manifest: '+id);
+        }
+        check(copied.includes(brief) && copied.includes(scenario.check[languageIndex]), 'Combined task: '+brief);
+        find('#close-manual-copy').click();
+        const navigation = new Promise(resolve=>{frame.onload=resolve;});
+        find('.plan-actions a[href*="handoff=1"]').click();
+        await navigation;
+        await wait(()=>find('#studio-save'));
+        check(find('#studio-goal').value===brief && find('#studio-agent').value==='codex','Studio context: '+brief);
+        const headings = frame.contentDocument.querySelectorAll('.studio-step h3');
+        check([...headings].map(h=>h.textContent).join()===scenario.skills.join(),'Studio steps: '+brief);
+        check(find('#studio-prompt').value.includes(scenario.check[languageIndex]),'Studio task: '+brief);
+      }
+    }
     await load('remix/manim/');
     await wait(()=>!find('#remix-install')?.disabled && find('#remix-to-studio'));
     find('#remix-agent').value='codex';

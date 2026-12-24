@@ -45,6 +45,42 @@
   const ignored = new Set(('the a an this for and with my using please create build setup set up make use ' +
     'toi can minh muon dung su dung bang tao viet cho voi lam va tren mot giup de thu hien').split(' '));
 
+  // Match the business deliverable across clauses before ranking individual nouns.
+  const productBriefs = [
+    {
+      domain: /\b(ca phe|cafe|coffee shop|coffeehouse)\b/,
+      deliverable: /\b(landing page|website|web site|homepage|trang web|trang dich|trang gioi thieu)\b/,
+      features: /\b(menu|thuc don|gia mon|ban do|chi duong|directions|location|maps?|opening hours|gio mo cua)\b/,
+      steps: [
+        ['html-wireframe','Phác bố cục trang quán với thực đơn, giờ mở cửa và địa chỉ.','Lay out the café menu, opening hours and address.'],
+        ['frontend-design','Hiển thị món và giá trên điện thoại, thêm liên kết chỉ đường tới quán.','Build the mobile menu with prices and a directions link to the café.'],
+        ['webapp-testing','Kiểm tra giá món và đích đến của liên kết bản đồ trên màn hình nhỏ.','Verify menu prices and the map destination on a small screen.']
+      ]
+    },
+    {
+      domain: /\b(tiem nail|salon|tiem lam mong|nail studio|nail bar)\b/,
+      deliverable: /\b(dat lich|lich hen|giu cho|booking|book|appointments?|scheduling)\b/,
+      features: /\b(chon gio|khung gio|lich|ca trong|chu tiem|slot|slots|time|owner|calendar|schedule|appointments?)\b/,
+      steps: [
+        ['database-design','Mô hình hóa dịch vụ, khung giờ và lịch hẹn. Ngăn hai khách giữ cùng một chỗ.','Model services, time slots and appointments. Prevent overlapping bookings.'],
+        ['frontend-design','Cho khách chọn giờ trống và cho chủ tiệm xem lịch hẹn theo ngày.','Let customers pick a free slot and the owner view the daily schedule.'],
+        ['webapp-testing','Đặt thử một lịch hẹn, kiểm tra lịch của chủ tiệm và thử đặt trùng giờ.','Book an appointment, check the owner’s daily schedule and test a conflicting booking.']
+      ]
+    },
+    {
+      exportsTransactions: true,
+      domain: /\b(thu chi|chi tieu|expenses?|income and spending|income and expenditure|household budget|family budget)\b/,
+      deliverable: /\b(quan ly|theo doi|ghi chep|ung dung|tracker|track|tracking|manage|app)\b/,
+      features: /\b(thu nhap|chi tieu|chi phi|tong|danh muc|thang|income|spending|categor(y|ies)|monthly|totals?)\b/,
+      steps: [
+        ['database-design','Lưu khoản thu, khoản chi, ngày, danh mục và số tiền để tổng hợp theo tháng.','Model dated income and expense entries with categories and amounts for monthly totals.'],
+        ['frontend-design','Tạo màn hình nhập giao dịch, lọc theo tháng và xem số dư.','Build transaction entry, monthly filters and a balance view.'],
+        ['webapp-testing','Nhập một khoản thu và một khoản chi, đối chiếu số dư với phép tính tay.','Enter an income and an expense and reconcile the balance with a manual calculation.']
+      ]
+    }
+  ];
+  const spreadsheetExport = ['xlsx','Xuất giao dịch ra Excel và đối chiếu tổng với số dư trong ứng dụng.','Export transactions to Excel and reconcile totals with the app balance.'];
+
   function create(skills, catalog, templates, packs = [], retrieve = null) {
     const byId = new Map(skills.map(s => [s.id, s]));
     const { normalize, vietnameseTasks, filterSkills } = catalog;
@@ -108,9 +144,28 @@
       }
       if (!plain || /\b(or|hoac)\b/.test(text) || /^(website|web|video) (va|and) (website|web|video)$/.test(plain)) return result;
       const parts = text.split(/[,;\n+]|\b(?:va|roi|sau do|tiep theo|and|then|followed by)\b/).filter(p => p.trim());
+      const excluded = /\b(?:khong dung|khong can|khong su dung|without|exclude|excluding)\b/;
+      const positive = parts.map(part => part.split(excluded)[0]);
+      const requested = clean(positive.join(' '));
+      const matches = productBriefs.filter(p => p.domain.test(requested) && p.deliverable.test(requested));
+      // A named platform, media task or spreadsheet-only brief keeps its specialist route.
+      const otherFormat = /\b(ios|android|swiftui|flutter|react native|video|slides|seo|audit|kiem tra seo)\b/.test(requested)
+        && !/\b(landing page|website|trang web)\b/.test(requested);
+      const workbook = /\b(excel|xlsx|spreadsheet|bang tinh)\b/.test(requested);
+      const isExport = /\b(xuat|export|download)\b/.test(requested);
+      const profile = matches.length === 1 && !otherFormat && (!workbook || isExport) ? matches[0] : null;
+      if (profile) {
+        const rows = profile.steps.slice();
+        if (profile.exportsTransactions && workbook && isExport) rows.splice(-1, 0, spreadsheetExport);
+        for (const [id, vi, en] of rows) {
+          if (!byId.has(id)) continue;
+          used.add(id);
+          steps.push({id, reason:'intent', alternatives:[], instructions:[vi, en]});
+        }
+      }
       result.unresolved = parts.length > 12;
       for (const raw of parts.slice(0,12)) {
-        const part = raw.split(/\b(?:khong dung|khong can|khong su dung|without|exclude|excluding)\b/)[0];
+        const part = raw.split(excluded)[0];
         const clause = clean(part);
         if (!clause) continue;
         const goals = [];
@@ -119,8 +174,9 @@
         };
         for (const word of part.match(/[a-z0-9_]+(?:[./-][a-z0-9_]+)+/g) || []) capture(word, clean(word));
         for (const [id, phrase] of phrases) if (contains(clause, phrase)) capture(id, phrase);
-        const recipe = templates.match(clause) ||
-          (/\b(trang ban|cua hang online|online store|web shop|e commerce)\b/.test(clause) ? 'frontend' : null);
+        const inProfile = profile && (profile.domain.test(clause) || profile.features.test(clause) || profile.deliverable.test(clause));
+        const recipe = !inProfile && (templates.match(clause) ||
+          (/\b(trang ban|cua hang online|online store|web shop|e commerce)\b/.test(clause) ? 'frontend' : null));
         const specialist = goals.some(g => ['watch','webapp-testing','frontend-design','research-explainer',
           'claude-awesome-video-creation','i18n-localization','motion-prompt','playwright'].includes(g.id));
         const useRecipe = recipe && !specialist && !goals.some(g => templates.workflows[recipe].steps.some(s => s[0] === g.id));
@@ -138,7 +194,7 @@
         }
         goals.sort((a,b) => clause.indexOf(a.phrase)-clause.indexOf(b.phrase));
         for (const {id} of goals) add(id, 'intent');
-        if (recipe || goals.length || (needsPayment && /thanh toan|payment|checkout/.test(part))) continue;
+        if (inProfile || recipe || goals.length || (needsPayment && /thanh toan|payment|checkout/.test(part))) continue;
         if (part.includes('/')) { result.unresolved = true; continue; }
         const ranked = rank(part);
         const best = ranked[0];

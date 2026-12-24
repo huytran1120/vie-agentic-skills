@@ -1,0 +1,20 @@
+[
+  {
+    "vi": "Tôi muốn làm landing page cho quán cà phê, có menu và bản đồ chỉ đường",
+    "en": "Build a landing page for a coffee shop with a menu and directions",
+    "skills": ["html-wireframe", "frontend-design", "webapp-testing"],
+    "check": ["bản đồ", "map destination"]
+  },
+  {
+    "vi": "Tôi muốn làm trang đặt lịch cho tiệm nail, khách chọn giờ và chủ tiệm xem lịch trong ngày",
+    "en": "Build a booking page for a nail salon where customers pick a time and the owner sees the daily schedule",
+    "skills": ["database-design", "frontend-design", "webapp-testing"],
+    "check": ["trùng giờ", "conflicting booking"]
+  },
+  {
+    "vi": "Tôi muốn làm ứng dụng quản lý thu chi gia đình và xuất Excel",
+    "en": "Build a household expense tracker and export to Excel",
+    "skills": ["database-design", "frontend-design", "xlsx", "webapp-testing"],
+    "check": ["số dư", "balance"]
+  }
+]
