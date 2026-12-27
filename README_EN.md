@@ -1,17 +1,17 @@
 # Vie Agentic Skill (VAS) — English Overview
 
-> Full primary documentation is maintained in [README.md](README.md). Browse the English web interface at [vie-agentic-skills.vercel.app/?lang=en](https://vie-agentic-skills.vercel.app/?lang=en).
+> Full primary documentation is maintained in [README.md](README.md). Browse the English web interface at [vie-agentic-skills.vercel.app/?lang=en](https://vasbuilder.com/?lang=en).
 
 **Vie Agentic Skill (VAS)** is an open-source, zero-NPX catalog of modular `SKILL.md` playbooks (`agentskills.io` format) for **Claude Code, OpenAI Codex, Google Antigravity, Cursor, Windsurf, Cline, and GitHub Copilot CLI**.
 
 ## Key Features & English Entry Points
 
-- **[VAS 3.0 Workflow Planner](https://vie-agentic-skills.vercel.app/?lang=en)** — Describe what you want to build locally in your browser to get a matched 3-skill recipe, CLI command, and SHA-256 verified agent setup prompt.
-- **[VAS Remix (10 Interactive Workflows)](https://vie-agentic-skills.vercel.app/en/remix/)** — Live offline demos, downloadable starter files, before/after drafts, and one-click prompts across Manim, Frontend, Video Editing, Dashboard, Presentation, Motion Graphics, SEO Audit, Data Visualization, Portfolio, and App Store Screenshots.
-- **[VAS Arena](https://vie-agentic-skills.vercel.app/en/arena/)** — Side-by-side local evaluation scorecards comparing Claude Code, Codex, and Antigravity on 10 shared Remix briefs with JSON export/import.
-- **[VAS Arena Benchmark (30 First-Answer Trials)](https://vie-agentic-skills.vercel.app/en/arena/benchmark/)** — Auditable prompts, inert source outputs, generation times, and 4-criteria observations across 10 tasks ([reproduction protocol](docs/arena-benchmark.md)).
-- **[10 Role-Based Starter Packs](https://vie-agentic-skills.vercel.app/en/packs/)** — Install five curated skills per role (`frontend-ui`, `backend-api`, `devops-cloud`, `security-audit`, `seo-content`, `video-creator`, `indie-saas`, `mobile-ios`, `data-analytics`, `ai-research`) in one command.
-- **[Topic & Agent Hubs](https://vie-agentic-skills.vercel.app/en/hub/)** · **[SKILL.md Validator](https://vie-agentic-skills.vercel.app/en/tools/skill-validator/)** · **[English Engineering Guides](https://vie-agentic-skills.vercel.app/en/blog/)**
+- **[VAS 3.0 Workflow Planner](https://vasbuilder.com/?lang=en)** — Describe what you want to build locally in your browser to get a matched 3-skill recipe, CLI command, and SHA-256 verified agent setup prompt.
+- **[VAS Remix (10 Interactive Workflows)](https://vasbuilder.com/en/remix/)** — Live offline demos, downloadable starter files, before/after drafts, and one-click prompts across Manim, Frontend, Video Editing, Dashboard, Presentation, Motion Graphics, SEO Audit, Data Visualization, Portfolio, and App Store Screenshots.
+- **[VAS Arena](https://vasbuilder.com/en/arena/)** — Side-by-side local evaluation scorecards comparing Claude Code, Codex, and Antigravity on 10 shared Remix briefs with JSON export/import.
+- **[VAS Arena Benchmark (30 First-Answer Trials)](https://vasbuilder.com/en/arena/benchmark/)** — Auditable prompts, inert source outputs, generation times, and 4-criteria observations across 10 tasks ([reproduction protocol](docs/arena-benchmark.md)).
+- **[10 Role-Based Starter Packs](https://vasbuilder.com/en/packs/)** — Install five curated skills per role (`frontend-ui`, `backend-api`, `devops-cloud`, `security-audit`, `seo-content`, `video-creator`, `indie-saas`, `mobile-ios`, `data-analytics`, `ai-research`) in one command.
+- **[Topic & Agent Hubs](https://vasbuilder.com/en/hub/)** · **[SKILL.md Validator](https://vasbuilder.com/en/tools/skill-validator/)** · **[English Engineering Guides](https://vasbuilder.com/en/blog/)**
 
 ## Quickstart (Zero NPX — Python 3 Only)
 
@@ -42,10 +42,10 @@ this session. Projects stay in the browser for each site address. Preview data i
 
 ### Studio Verification 4.2
 
-Open the [Frontend Remix](https://vie-agentic-skills.vercel.app/en/remix/frontend/) in Studio and choose **Verify output**. Studio measures static inline HTML at 320, 390 and 1440 px without running scripts or loading remote assets. Check interactions on the actual page. For video and app screenshot projects, Studio reads MP4 dimensions and duration or checks three PNG files.
+Open the [Frontend Remix](https://vasbuilder.com/en/remix/frontend/) in Studio and choose **Verify output**. Studio measures static inline HTML at 320, 390 and 1440 px without running scripts or loading remote assets. Check interactions on the actual page. For video and app screenshot projects, Studio reads MP4 dimensions and duration or checks three PNG files.
 
 Review the four Arena criteria for each template, record evidence and switch agents to hand off the remaining work. Save the project to retain the review. Backups include your notes and exclude the original files and selected Memory context.
 
 ### VAS Trust 4.1
 
-Check the [static reports](https://vie-agentic-skills.vercel.app/en/trust/) before installing. Higher risk scores deserve closer inspection. Review the findings and limitations, including any recommendation against installation. Scans do not guarantee safety. Run `./vas doctor` to compare managed installations with the local snapshot. See the [refresh procedure](docs/plans/vas-trust-studio-verification.md).
+Check the [static reports](https://vasbuilder.com/en/trust/) before installing. Higher risk scores deserve closer inspection. Review the findings and limitations, including any recommendation against installation. Scans do not guarantee safety. Run `./vas doctor` to compare managed installations with the local snapshot. See the [refresh procedure](docs/plans/vas-trust-studio-verification.md).

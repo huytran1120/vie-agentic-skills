@@ -19,7 +19,7 @@ class PackTests(unittest.TestCase):
 
     def test_vercel_pack_redirect_and_api_cache(self):
         routes = json.loads((ROOT / "vercel.json").read_text())["routes"]
-        marker = routes[0]
+        marker = next(r for r in routes if r.get("transforms"))
         self.assertEqual(marker["has"], [{"type": "query", "key": "lang", "value": "en"}])
         self.assertTrue(marker["continue"])
         header = next(t for t in marker["transforms"] if t["type"] == "request.headers")
@@ -35,7 +35,7 @@ class PackTests(unittest.TestCase):
                 self.assertEqual(redirect["headers"]["Location"].replace("$1", suffix),
                                  "/en" + (path if path.endswith("/") else path + "/"))
             self.assertNotRegex(f"/en/{section}/", marker["src"])
-        cache = next(r for r in routes if re.fullmatch(r["src"], "/api/revisions.json"))
+        cache = next(r for r in routes if r.get("continue") and re.fullmatch(r["src"], "/api/revisions.json"))
         self.assertTrue(cache["continue"])
         self.assertEqual(cache["headers"]["Cache-Control"],
                          "public, max-age=300, stale-while-revalidate=3600")
