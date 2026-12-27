@@ -13,10 +13,8 @@ LIMIT = 2_000_000
 
 def sync_counts(write=False):
     skills = json.loads((ROOT / 'skills_index.json').read_text())
-    articles = len(list((ROOT / 'docs/blog').glob('*/index.html')))
     rules = [
         ('README.md', r'[\d.]+(?= skill\*\*)', f'{len(skills):,}'.replace(',', '.')),
-        ('README.md', r'\d+\+?(?= bài (?:viết song ngữ|blog song ngữ))', str(articles)),
         ('AGENTS.md', r'[\d,]+\+?(?= modular, agentic skills)', f'{len(skills):,}'),
     ]
     for filename, pattern, replacement in rules:

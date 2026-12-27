@@ -865,7 +865,7 @@ def cmd_sync(args):
         sys.exit(1)
 
     min_file = REPO_ROOT / "docs" / "skills.min.json"
-    if min_file.parent.exists():
+    if min_file.exists():
         summaries, metadata = [], {}
         for skill in scanned:
             summary = {key: skill[key] for key in ("id", "name", "category", "tags", "risk", "has_scripts") if key in skill}

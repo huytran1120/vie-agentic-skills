@@ -41,7 +41,7 @@ Khi làm việc cùng nhiều AI coding agent như Google Antigravity, Claude Co
 <a id="kien-truc"></a>
 ## 2. 4 Trụ cột kiến trúc của VAS
 
-1. **Zero-NPX / Zero External Dependencies:** Toàn bộ CLI (`vas.py` / `./vas`) và bộ build website (`scripts/build_pages.py`) viết hoàn toàn bằng **thư viện chuẩn Python 3** — không cài Node package bên thứ ba, không chạy `npx`, hoạt động ổn định trên macOS, Linux, Windows và CI/CD.
+1. **Zero-NPX / Zero External Dependencies:** Toàn bộ CLI (`vas.py` / `./vas`) viết hoàn toàn bằng **thư viện chuẩn Python 3** — không cài Node package bên thứ ba, không chạy `npx`, hoạt động ổn định trên macOS, Linux, Windows và CI/CD.
 2. **Progressive Disclosure (Nạp tri thức theo nhu cầu):** Agent chỉ quét phần YAML frontmatter gọn nhẹ (`name`, `description`) lúc khởi động và chỉ nạp toàn văn `SKILL.md` cùng `scripts/`, `examples/`, `references/` khi tác vụ thực sự cần — tránh phình cửa sổ ngữ cảnh.
 3. **An toàn Zero-Clone & Xác thực SHA-256:** Mọi skill đều có tệp manifest tĩnh gắn với commit cụ thể kèm dung lượng và mã băm **SHA-256** cho từng tệp. Quá trình cài CLI dùng khóa tệp đa nền tảng (`fcntl` / `msvcrt`) và thao tác ghi an toàn để không làm hỏng thư mục dự án.
 4. **Minh bạch nguồn gốc & Bản quyền:** Mọi skill tuyển chọn từ cộng đồng đều giữ nguyên tác giả, repo nguồn, `LICENSE` và `NOTICE`. Các bản thay thế viết mới độc lập (như `pdf`, `docx`, `pptx`, `xlsx`) được ghi rõ dưới giấy phép MIT.
@@ -177,7 +177,7 @@ Claude Code dùng Qwen2.5 Coder 3B cục bộ qua llama.cpp. Codex dùng phiên 
 2. Mở phiên mới với từng agent và dán cùng prompt. Dùng chung dữ liệu đầu vào, thời gian và số lần thử. Bạn tự chạy agent trong môi trường của mình.
 3. Xem ảnh, video hoặc mã dạng văn bản, ghi model và bằng chứng rồi chấm bốn tiêu chí. Mỗi mục đạt được một điểm. Bảng tổng chỉ tính các đề đã lưu và chấm đủ cả ba agent trong cùng ngôn ngữ.
 
-Phiếu lưu trong trình duyệt. JSON xuất ra chứa ghi chú, model và điểm, không chứa tệp sản phẩm. Kiểm tra ghi chú trước khi chia sẻ. Chạy `python3 scripts/check_arena.py` để kiểm tra lại 30 lượt cài CLI trong thư mục tạm. Kết quả cài đặt không đánh giá chất lượng đầu ra của agent.
+Phiếu lưu trong trình duyệt. JSON xuất ra chứa ghi chú, model và điểm, không chứa tệp sản phẩm. Kiểm tra ghi chú trước khi chia sẻ. Kết quả cài đặt không đánh giá chất lượng đầu ra của agent.
 
 ### VAS Remix
 
@@ -185,7 +185,7 @@ Phiếu lưu trong trình duyệt. JSON xuất ra chứa ghi chú, model và đi
 
 Các bản trước và sau là ví dụ minh họa do tác giả dựng sẵn. Nút đánh dấu lưu mã mẫu trong trình duyệt. Nút chia sẻ chỉ gửi tiêu đề và liên kết chuẩn, giữ riêng phần prompt đã sửa.
 
-Để xem thử trên máy, chạy `python3 scripts/build_pages.py` rồi `python3 -m http.server 8767 --bind 127.0.0.1 --directory _site` và mở [Remix local](http://127.0.0.1:8767/remix/).
+Truy cập trực tiếp tại [vasbuilder.com/remix/](https://vasbuilder.com/remix/) (mã nguồn website được phát triển và deploy riêng; repo công khai này phân phối `skills/`, CLI `./vas` và tài liệu tham chiếu).
 
 <a id="bo-suu-tap"></a>
 ### Bộ cài theo vai trò
@@ -216,9 +216,8 @@ Duyệt theo danh mục, tác giả hay nguồn gốc trên [website chính th�
 
 Mọi thay đổi trước khi hợp nhất vào `main` đều đi qua quy trình CI tự động gồm:
 
-- **Kiểm thử giao diện thực trên Chrome (`scripts/verify_vercel_ui.py`):** Kiểm tra 5 kích thước màn hình (`320`, `390`, `768`, `1024`, `1440 px`), song ngữ VI/EN, chế độ sáng/tối, *Reduced Motion*, điều hướng bàn phím và chống tràn ngang.
-- **Kiểm thử toàn vẹn dữ liệu & CLI (239+ unit tests Python & 111+ tests Node):** Đối chiếu mã băm SHA-256 của toàn bộ manifest cài đặt, kiểm tra liên kết nội bộ của tất cả bài blog, cấu trúc `SKILL.md` và đồng bộ `skills_index.json`.
-- **Kiểm soát ngân sách xuất bản:** Tự động đo tổng dung lượng `_site/` theo `vercel-budget.json` để giữ tốc độ build và tải trang luôn ổn định.
+- **Kiểm thử CLI & toàn vẹn skill (unit tests Python & Cloudflare tests):** Kiểm tra hành vi CLI (`./vas`), cấu trúc `SKILL.md`, metadata nguồn gốc, giới hạn media `<= 2 MB` và đồng bộ `skills_index.json` / `CATALOG.md`.
+- **Website chính thức:** Giao diện, blog song ngữ, Study, Gaming và bộ kiểm thử Chrome chạy riêng cho [vasbuilder.com](https://vasbuilder.com/).
 
 <a id="cau-hoi"></a>
 ## 7. Xử lý sự cố
@@ -234,21 +233,17 @@ VAS lưu trạng thái cài đặt trong `.vas-manifest.json` và không ghi đ�
 <a id="dong-gop"></a>
 ## 8. Đóng góp & Phát triển
 
-Đọc [hướng dẫn đóng góp](CONTRIBUTING.md) để đề xuất skill mới, báo lỗi hoặc gửi Pull Request. Khi gửi skill mới, vui lòng ghi rõ nguồn gốc, giữ nguyên giấy phép/ghi công và tránh trùng lặp. Xem thêm [quy tắc ứng xử](CODE_OF_CONDUCT.md), [cam kết khả năng tiếp cận](ACCESSIBILITY.md) và [chính sách bảo mật](SECURITY.md).
+Đọc [hướng dẫn đóng góp](CONTRIBUTING.md) để đề xuất skill mới, báo lỗi hoặc gửi Pull Request. Khi gửi skill mới, vui lòng ghi rõ nguồn gốc, giữ nguyên giấy phép/ghi công và tránh trùng lặp. Xem thêm [quy tắc ứng xử](CODE_OF_CONDUCT.md) và [chính sách bảo mật](SECURITY.md).
 
 | Đường dẫn | Nội dung |
 | --- | --- |
 | [`skills/`](skills/) | Runbook `SKILL.md`, script, tài nguyên và giấy phép từng skill. |
 | [`vas.py`](vas.py) · [`vas`](vas) | CLI tìm kiếm, xem, cài đặt, đồng bộ và gỡ skill (Python stdlib). |
 | [`data/`](data/) | Metadata nguồn, bản ghi nhập và đối chiếu giấy phép. |
-| [`docs/`](docs/) | Website tĩnh, 16 trang chuyên đề `/hub/` và 134 bài blog song ngữ. |
-| [`scripts/`](scripts/) · [`tests/`](tests/) | Build website Vercel, kiểm tra ngân sách, CLI và kiểm thử giao diện Chrome. |
+| [`docs/`](docs/) | Tài liệu tham chiếu chuyên đề (`*.md`, `plans/`, `packs.json`). Website chính thức chạy tại [vasbuilder.com](https://vasbuilder.com/). |
+| [`scripts/`](scripts/) · [`tests/`](tests/) | Tiện ích kiểm tra metadata/tài liệu, import skill và kiểm thử CLI. |
 
-Chạy lệnh từ thư mục gốc của repo. Sau khi thêm/sửa skill hoặc metadata, đồng bộ lại chỉ mục bằng `python3 vas.py sync`. Để xem trước website cục bộ (bao gồm cả liên kết runbook), khởi chạy máy chủ tĩnh và mở [http://127.0.0.1:8765/docs/](http://127.0.0.1:8765/docs/):
-
-```bash
-python3 -m http.server 8765 --bind 127.0.0.1
-```
+Chạy lệnh từ thư mục gốc của repo. Sau khi thêm/sửa skill hoặc metadata, đồng bộ lại chỉ mục bằng `python3 vas.py sync`. Website chính thức và các hướng dẫn tương tác trực tuyến được xuất bản tại [https://vasbuilder.com/](https://vasbuilder.com/) (đường dẫn cũ `https://vie-agentic-skills.vercel.app/` tự động chuyển hướng `308` sang domain mới).
 
 <a id="nguon-va-giay-phep"></a>
 ## 9. Tác giả, Nguồn gốc & Giấy phép

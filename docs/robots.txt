@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://vie-agentic-skills.vercel.app/sitemap.xml
-Sitemap: https://vie-agentic-skills.vercel.app/feed.xml
-Sitemap: https://vie-agentic-skills.vercel.app/en/feed.xml

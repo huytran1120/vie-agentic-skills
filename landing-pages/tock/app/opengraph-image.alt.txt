@@ -1,1 +1,0 @@
-Tock, a cron scheduler: a dial of sections above the headline Every job, on the tick

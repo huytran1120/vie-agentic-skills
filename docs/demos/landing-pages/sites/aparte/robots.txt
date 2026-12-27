@@ -1,8 +1,0 @@
-User-Agent: *
-Allow: /
-Disallow: /shop
-Disallow: /product
-Disallow: /chip-in/
-Disallow: /join/
-
-Sitemap: https://aparte.example/sitemap.xml
