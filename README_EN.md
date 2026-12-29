@@ -2,7 +2,7 @@
 
 > Full primary documentation is maintained in [README.md](README.md). Browse the English web interface at [vie-agentic-skills.vercel.app/?lang=en](https://vasbuilder.com/?lang=en).
 
-**Vie Agentic Skill (VAS)** is an open-source, zero-NPX catalog of modular `SKILL.md` playbooks (`agentskills.io` format) for **Claude Code, OpenAI Codex, Google Antigravity, Cursor, Windsurf, Cline, and GitHub Copilot CLI**.
+**Vie Agentic Skill (VAS)** is an open-source, zero-NPX catalog of modular `SKILL.md` playbooks (Open Agent Skills format) for **Claude Code, OpenAI Codex, Google Antigravity, Cursor, Windsurf, Cline, and GitHub Copilot CLI**.
 
 ## Key Features & English Entry Points
 
